@@ -141,62 +141,11 @@
       }
     ],
     "category": "review",
-    "rating": null
-  },
-  {
-    "id": "6b2421bd68e9dd4e6e39a3d4",
-    "title": "RRRomeo",
-    "url": "https://pitchfork.com/reviews/albums/girl-ultra-rrromeo/",
-    "source": "Pitchfork",
-    "published_at": "2026-12-22T05:00:00+00:00",
-    "summary": "The Mexican singer’s latest release, co-produced with Chromeo, is a manifesto on desire that combines moody, funk-infused pop with tales of hookups and fantasies.",
-    "image": "https://media.pitchfork.com/photos/6b24213a68dfde3444e4fa03/master/pass/Girl%20Ultra-Rrromeo%202.jpg",
-    "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://media.pitchfork.com/photos/6b24213a68dfde3444e4fa03/1:1/w_450%2Cc_limit/Girl%2520Ultra-Rrromeo%25202.jpg",
-        "alt": "Girl Ultra Rrromeo"
-      },
-      {
-        "type": "text",
-        "content": "No score yet, be the first to add."
-      },
-      {
-        "type": "text",
-        "content": "On recent releases like 2024’s blush EP and 2022’s EL SUR , Mexican singer Girl Ultra has shown off a knack for zeroing in on the small moments within a night—a drunk thought, an indiscernible mood, an outfit choice—and turning them, vividly, into a song. On RRRomeo , her latest album, she expands on this skill, training her lens on the disinhibition and eroticism that the social media panopticon has sapped from otherwise lost weekends. Co-produced with the help of electrofunk auteurs Chromeo , RRRomeo is Mariana de Miguel’s manifesto on desire and imagination, embodied in sheen and sleaze."
-      },
-      {
-        "type": "text",
-        "content": "That begins with its name, an unambiguous gesture at the romantic hero archetype. Its stylization both pokes fun at and indulges the lasciviousness often attributed to decadent, exaggerated rolled Rs. On its opening track, “¡El groove de Romeo!,” she stretches the name every which way over a rolling sitar and crackling static. It’s not a standalone track, but it’s an essential one; it realizes the physicality required of desire and art. Before either can exist, de Miguel investigates her impulses, breathing a name into the air to see how it sounds."
-      },
-      {
-        "type": "text",
-        "content": "Then, on “Te Caigo,” she conjures her vision with a sharp turn toward vintage synths and an elastic bassline, in tones that put me back in an Urban Outfitters in 2007 shopping to “ Fancy Footwork .” The song opens with the question of whether a memory of someone is real or just a waking dream, but later, de Miguel sings of invention: “El sueño que soñé/Con los labios que jamás besé/La noche de ayer entre discos viejos me los encontré” (“That dream I dreamed/With lips I never got to kiss/Last night, between old vinyl records/I found them”). RRRomeo ’s idea of romance isn’t just inseparable from art and music; art and music allow romance its possibility."
-      },
-      {
-        "type": "text",
-        "content": "De Miguel grew up dancing to Chromeo’s music in clubs around Mexico City, and their co-producing collaboration grew out of mutual appreciation. Chromeo’s Dave 1 told Billboard how rare it is that he cede any control over his Pro Tools sessions or stems—but for de Miguel, he made an exception, and she put a darker, moodier spin on his funk-infused tracks. Her production choices create a backdrop of unreality that lifts the album’s theme of yearning into the catalytic realm of fantasy. On the title track, she describes “RRRomeo” in leather pants as “Algo que nunca vi/Tal vez me lo he inventado” (“Something I’ve never seen/Maybe I’ve made it up”). Amid a pointed string riff typical of ’80s goth and new wave, de Miguel sings about transmitting a fantasy of herself, her lover—one and the same here—through light and sound as on television. Here, desire itself is a transformative act. A sitar loops throughout “Mentirasmentiras,” a song entirely about lies, giving it a suspended feel that allows the song to linger in the space before lies have consequences. Even when the lyrics end, the music drives forward the feeling, as the sitar warps and changes."
-      },
-      {
-        "type": "text",
-        "content": "When she applies that imagination to real people, the yearning is for resolution where there isn’t any. “Denisse” is about her actual high school best friend with whom she fell out of touch—a letter to someone she doesn’t know anymore. De Miguel imagines her old friend listening to Mecano in the morning against nostalgic synth-pop lilting with Andean flutes. These details make her vision of her friend’s life feel material and real, but the how of her friend’s arrival at a better present stays obscure—a secret to keep until their real reunion. When writers tell a story about someone else that feels true, it often says more about them than their subject; in this light, de Miguel’s willingness to fill that future with forgiveness turns the song into one of self-possession."
-      },
-      {
-        "type": "text",
-        "content": "RRRomeo is particularly inspired when it captures the micromoment when a vibe shifts. There’s the cheeky wordplay of “Tomás” / “tomas” (you take) on a track of the same name, featuring Empress Of , which turns the chorus from a named dedication to an indictment. On “Ramera,” de Miguel asserts that, “Yo sé que tú sabes que yo sé/Ya no te quiero como te quería ayer” (“I know that you know that I know/I don’t love you like I loved you yesterday”). When the music drifts to an interlude that wavers over the refrain—“Voy caminando sobre ti/Para poder salir” (“I’m walking over you/To get out”)—the sticky bass and overdriven guitars lock her back into conviction."
-      },
-      {
-        "type": "text",
-        "content": "“Ironía” is the apex of this impulse, written for those of us who act in service of the story we’re going to tell. She finds the titular irony in the little ritual of a hookup and the pretense of presentation: “Es un ironía/Vestirnos para vernos bien y quitárnoslo después” (“It’s ironic/How we dress up to look good/only to take it all off later”). When that pretense breaks, the driving synths guide a chorus of “todos los caminos me llevan a tu cama” (“all roads lead me to your bed”). For an album enamored of in-between moments and erotic fantasy, the refrain hits like a bolt of clarity about the power of being in the room and paying attention to how it feels."
-      },
-      {
-        "type": "image",
-        "url": "https://media.pitchfork.com/photos/6b24213a68dfde3444e4fa03/master/w_1280%2Cc_limit/Girl%2520Ultra-Rrromeo%25202.jpg",
-        "alt": "Girl Ultra: Rrromeo"
-      }
-    ],
-    "category": "review",
-    "rating": null
+    "rating": null,
+    "tags": [
+      "盘点",
+      "Underground"
+    ]
   },
   {
     "id": "https://www.shatterthestandards.com/p/album-review-against-the-stream-by",
@@ -258,7 +207,12 @@
       }
     ],
     "category": "review",
-    "rating": null
+    "rating": null,
+    "artist": "DZANA",
+    "tags": [
+      "Album",
+      "R&B"
+    ]
   },
   {
     "id": "https://www.shatterthestandards.com/p/album-review-pretty-strokes-by-qui",
@@ -316,7 +270,12 @@
       }
     ],
     "category": "review",
-    "rating": null
+    "rating": null,
+    "artist": "Qui",
+    "tags": [
+      "Album",
+      "R&B"
+    ]
   },
   {
     "id": "https://www.shatterthestandards.com/p/mixtape-review-money-in-the-bank",
@@ -378,7 +337,12 @@
       }
     ],
     "category": "review",
-    "rating": null
+    "rating": null,
+    "artist": "Lloyd Banks",
+    "tags": [
+      "Mixtape",
+      "Underground"
+    ]
   },
   {
     "id": "https://www.shatterthestandards.com/p/why-mos-defs-most-ignored-album-still",
@@ -452,7 +416,12 @@
       }
     ],
     "category": "review",
-    "rating": null
+    "rating": null,
+    "tags": [
+      "Album",
+      "Underground",
+      "经典回顾"
+    ]
   },
   {
     "id": "6b258373ca67de7db57f56ad",
@@ -467,10 +436,6 @@
         "type": "image",
         "url": "https://media.pitchfork.com/photos/6b2582f30b097c804baab050/1:1/w_450%2Cc_limit/xaviersobased%2520Mo%2520Control%2520aka%2520Moken%2520Trol.jpg",
         "alt": "Image may contain Electronics and Remote Control"
-      },
-      {
-        "type": "text",
-        "content": "No score yet, be the first to add."
       },
       {
         "type": "text",
@@ -498,7 +463,10 @@
       }
     ],
     "category": "review",
-    "rating": null
+    "rating": null,
+    "tags": [
+      "EP"
+    ]
   },
   {
     "id": "https://www.shatterthestandards.com/p/album-review-hang-in-there-it-gets",
@@ -564,226 +532,12 @@
       }
     ],
     "category": "review",
-    "rating": null
-  },
-  {
-    "id": "6b2413a468e9dd4e6e39a288",
-    "title": "Veedon Fleece",
-    "url": "https://pitchfork.com/reviews/albums/van-morrison-veedon-fleece/",
-    "source": "Pitchfork",
-    "published_at": "2026-12-20T05:00:00+00:00",
-    "summary": "Each Sunday, Pitchfork takes an in-depth look at a significant album from the past, and any record not in our archives is eligible. Today, we revisit a mystical and brokenhearted masterpiece by the Irish singer, working at the peak of his p...",
-    "image": "https://media.pitchfork.com/photos/6b2411e868e9dd4e6e39a27e/master/pass/Van%20Morrison%20Veedon%20Fleece.jpg",
-    "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://media.pitchfork.com/photos/6b2411e868e9dd4e6e39a27e/1:1/w_450%2Cc_limit/Van%2520Morrison%2520Veedon%2520Fleece.jpg",
-        "alt": "Image may contain Van Morrison Grass Plant Face Head Person Photography Portrait Adult Wedding Animal and Canine"
-      },
-      {
-        "type": "text",
-        "content": "No score yet, be the first to add."
-      },
-      {
-        "type": "text",
-        "content": "Veedon Fleece is the greatest album I’ve ever heard about being alone. Aloneness, as opposed to loneliness. Loneliness conveys neediness, self-pity, cheap sentiment; aloneness is simply the inability to be understood. Throughout Veedon Fleece , Van Morrison inhabits psychological solitude. Even though the backdrop is consistent—light folk, with jazz and blues overtones, mostly played slowly, mixed to conjure a pastoral setting—he never sings one song quite the same as another. For a person whose voice is so instantaneously recognizable, brassy and husky and commanding tremendous range and force, Morrison has never sounded as unsteady as he does on Veedon Fleece . Instead of obsessing over the permutations of a word or a phrase, he will typically drift, or return to a phrase briefly only to let it lapse again. He’s a jumble of indecision across a surface of serene mania, wrestling with recurring anxieties and implicitly wanting them to cease. It’s the torture of narcissism."
-      },
-      {
-        "type": "text",
-        "content": "Speaking of narcissism, I want to talk about how I first encountered Veedon Fleece . It was the spring of 2006, when I was 22 years old and trying to figure out what I wanted to do with my life. This was during the Iraq War and right after Hurricane Katrina, and I’d spent eight months outside the U.S.; nearly everyone I met abroad greeted me with a disdain reserved exclusively for Americans. But when I returned, I wasn’t relieved to be home. American society seemed decadent and ignorant. When I saw a cassette copy of Veedon Fleece in the used-tapes aisle of a record store, something about the cover called out to me. There is 28-year-old Morrison, tastefully dressed in a suit and tie, kneeling in a verdant expanse in front of a mansion, companioned by two majestically large Irish wolfhounds. You might believe it’s a portrayal of the spoils of a successful singer. But the look on his face contains an ocean of dissatisfaction. His stare is bottomlessly black, vacant, dispossessed of equilibrium."
-      },
-      {
-        "type": "text",
-        "content": "Morrison posed for the photograph in October 1973, outside the Sutton House Hotel in Dublin, in the midst of a three-week trip to the Republic of Ireland. Importantly, this was distinct from his native Northern Ireland, which he didn’t visit, because the expedition came at the height of the Troubles—the year before, nearly 500 people had died in various attacks throughout the island. He hadn’t been back to Ireland in six years, and during this journey home, Morrison wrote eight new songs, seven of which would end up on Veedon Fleece . The popular narrative of Veedon Fleece is that it’s about Ireland, inspired by this excursion in particular; Sinéad O’Connor , who repeatedly cited the album as one of her favorites, called it “the most obvious album he’s ever done about Ireland.”"
-      },
-      {
-        "type": "text",
-        "content": "In case you couldn’t tell from my byline, I’m not Irish. I can’t attest with any authority to the veracity of Veedon Fleece ’s Irishness. Yet as someone who’s listened to every Van Morrison album many times, I hear less Ireland in Veedon Fleece than in the hypnotizing Celtic jazz-folk hybrid of Astral Weeks , his artistic breakthrough, or Inarticulate Speech of the Heart, which pairs Uilleann pipes with synthesizers. To me, the music resembles ’70s British folk, people like Nick Drake , Bert Jansch , or John Martyn . And similar to Morrison, Drake and Martyn created albums around the same time that describe psychoemotional flash points."
-      },
-      {
-        "type": "text",
-        "content": "When I think of Veedon Fleece , I’m reminded of a story John Payne, who played flute in Morrison’s band around the time of Astral Weeks , told to the writer Johnny Rogan. Morrison was playing some warm-up gigs in Cambridge, Massachusetts, in 1974, and as Payne recalls, he approached Morrison onstage during the soundcheck to say hi. Morrison walked away, then turned back and extended a limp handshake. When Payne started talking, Morrison “was looking glazed and wasn’t really paying attention,” so he said, “good to see you,” and ended the exchange. Morrison’s set that night revolved around two lengthy tracks from Astral Weeks , “Madame George” and “Cyprus Avenue.” “I swear he was looking at me straight from the stage,” Payne told Rogan. It was the last time they ever saw each other."
-      },
-      {
-        "type": "text",
-        "content": "Now that sounds a lot like Morrison on Veedon Fleece , someone so disappointed in what adulthood has to offer that he moves through the world in a constant state of oscillation. He goes home and finds everything he knows to be unfamiliar and hollow. Sure, Morrison invokes Irish images—the Killarney lakes, or the coastal town of Arklow—but he never romanticizes them. He seems haunted by them, memories and impressions he can never recreate in the present, his surroundings now smaller, spoiled, and unfulfilling."
-      },
-      {
-        "type": "text",
-        "content": "Take the opener, “Fair Play,” a breathtaking demonstration of dissociation. The band plays at a 3/4 crawl, gradually joining in and sketching out their parts, more like a slow-motion jam than a composed backing track. Morrison’s voice sounds slightly strangled while he turns over a series of phrases, memories, and clichés: “Fair play to you/Killarney’s lakes are so blue/And the architecture I’m taking in with my mind/So fine.” You can see him in the back of a car on that trip to Ireland, gazing out the window while his surroundings whir by. In one verse he aches to be transported through books, summoning Edgar Allan Poe, Oscar Wilde, Henry Thoreau. By the end he’s just citing stock phrases: “Hi ho Silver,” “tit for tat,” “I love you for that.” It’s spare and spacious impressionism, fragments drifting to the ground like ripped scraps of paper."
-      },
-      {
-        "type": "text",
-        "content": "Veedon Fleece concluded Morrison’s greatest run of albums, which began in 1968 with Astral Weeks . In 1970 came Moondance , on which he put a light Celtic spin on the great blues and R&B singers who preceded him—people like Otis Redding , Wilson Pickett, and Solomon Burke—entered the pantheon of the greatest male rock’n’roll singers, and vaulted into permanent FM-radio rotation and lifelong affluence. In between Moondance and Veedon Fleece , he cut albums that, to varying degrees, hewed closer to the former’s tight, R&B-informed songs than to the lengthy explorations of Astral Weeks . All of these LPs had hit singles that kept Morrison on the charts, and though he began to experience stage fright in 1972 when performing for bigger audiences, his galvanizing 1973 tour, immortalized on It’s Too Late to Stop Now , certified him as a must-see live performer. That same year, his momentum stalled with Hard Nose the Highway , a wan and haphazard collection of songs that feel like they were released out of professional obligation rather than creative urgency."
-      },
-      {
-        "type": "text",
-        "content": "If Morrison appeared to be distracted, it’s likely because his marriage was falling apart. Back in Fairfax, California, where he resided with his family, he went through contentious divorce proceedings in which he lost primary custody of his three-year-old daughter, Shana. The woman he divorced, an American actress and model named Janet Rigsbee, had inspired Astral Weeks . That album musically embodied the combination of simmering anxiety and overpowering eagerness that comes with encountering adulthood, dilating an emotional experience into a mystical cyclone of gorgeous sound."
-      },
-      {
-        "type": "text",
-        "content": "Inevitably, writers and Morrison fans position Veedon Fleece against Astral Weeks . In that streak of releases from 1968 to 1974, both albums are introspective, jazz-folk fusions that bookend a series of rollicking R&B LPs. Yet in virtually every way, Veedon Fleece is the inverse of Astral Weeks . The latter reveals someone willing to embrace the world despite his trepidations, an overwhelming rush of love and compassion. Veedon Fleece is someone who withdraws further and further into an echoing chasm of isolation. The musical arrangements are similar to those on Astral Weeks —acoustic guitar, bass, drums, flute, strings—but there are rarely orchestral rushes or balletic basslines or glowing vibraphones. It’s primarily delicate, mellow, translucent, as fragile as the human psyche. Peruse other albums from 1974 and you’ll hear a lot of skepticism and bitterness: Neil Young ’s On the Beach , Joni Mitchell ’s Court and Spark , Leonard Cohen ’s New Skin for the Old Ceremony , John Cale ’s Fear . But Veedon Fleece is alone in the remarkable balance it strikes between sheer loveliness and unsettling pain. It insinuates that there is romance in despair."
-      },
-      {
-        "type": "text",
-        "content": "I’m not trying to suggest that depression is romantic. But personally, I understand the romance of certain strains of self-destructive behavior borne of depression: the thrill of gambling away money, or going on long drinking benders, or wishing you could just get behind the wheel of the car and keep driving until you feel like stopping. Life puts such pressure on you sometimes that you want to escape. Isn’t that what great music is, anyway? Escape? Abandon? Catharsis?"
-      },
-      {
-        "type": "text",
-        "content": "Such notions are typically irresponsible or juvenile, but to some degree, Veedon Fleece recasts wild abandon in an adult context with real stakes. It’s evident on “Linden Arden Stole the Highlights” and “Who Was That Masked Man,” two songs that are markedly different musically but bleed into and talk to each other. The former is a spare piano-and-bass ballad with string accompaniment, a brief tale of an outlaw; the latter is a light, bluesier track, backed by a full band, that’s a portrait of paranoia. The last line of “Linden” is “Now he’s livin’, livin’ with a gun,” and then the song cuts out completely; when “Masked Man” begins, Morrison sings, in a truly unnerving falsetto, “Oh, ain’t it lonely/When you’re livin’ with a gun.” Call me crazy, but when you end one song and begin the next singing about living with a gun, you are probably thinking a lot about living with a gun."
-      },
-      {
-        "type": "text",
-        "content": "When you zoom out, you see contrasting studies of characters in crisis. “Linden Arden” is one of Morrison’s most stunning moments, all the more so because it is so controlled. The pianist James Trumbo plays in such a way that the music surges and then recedes, while Morrison belts with utmost passion a story of a criminal and a drunk who’s chased down to San Francisco, where “they put his fingers through the glass.” But there’s also an outpouring of sympathy for Linden Arden, Morrison’s voice soaring along with the strings behind him: “And he loved the little children”—he stretches out “children” with unbearable poignancy—“like they were his very own.” Is Linden Arden just a character, or is it Morrison? You could ask the same question of the protagonist of “Masked Man,” who “just sit[s] there like a butterfly … all encased in glass.” In both cases, what Morrison so effectively communicates is pain . Few people have sung about pain as expressively as Van Morrison has. The artist I’ve heard who’s come closest is Future , who, incidentally, loves to repeat words and phrases throughout a single song and sings a lot about guns. (Likewise, an extremely male artist—male voice, male preoccupations, male emotions.)"
-      },
-      {
-        "type": "text",
-        "content": "Morrison’s gun lyrics are jarring, especially against the gracefulness of the music, which brings up another aspect of Veedon Fleece : It’s strange. And nowhere is it stranger than on “Bulbs.” At some point during the Marin County production of Veedon Fleece , Morrison flew to New York City and hired some top-level session musicians—including guitarist John Tropea and drummer Allan Schwartzberg—to record “Bulbs,” which he thought should be the album’s lone single, and its B-side, “Cul de Sac,” which follows it on the second side. “Bulbs” might be the most accessible song on Veedon Fleece , but it’s also the most incongruous, a weirdly chipper takedown of celebrity that opens with a bewildering soccer analogy: “I’m kicking off from center field/A question of bein’ down for the game.” Its left-field cheeriness reinforces the disturbing parts of Veedon Fleece and only makes Morrison’s mindstate more fascinating. Amid the stark pining of the tracks surrounding it, the oddly good-natured surface of “Bulbs” feels like relief—though it doesn’t persuade you that the album’s narrator has been healed. In between the “la-la-la” choruses are people who stand in shadows and the “lonely cry” of a woman no one but the song’s narrator can hear."
-      },
-      {
-        "type": "text",
-        "content": "In his 2010 book, When That Rough God Goes Riding , Greil Marcus recounts decades of listening to Morrison, examining his music through a cultural biography, one that finds connections in books and movies and history, documenting an entire adulthood with the singer coursing through it. He cites a quote attributed to the Irish tenor John McCormack: “You have to have the yarragh in your voice.” Marcus intermittently returns to the yarragh as a kind of transcendence, which, to be unfairly reductive, is when a song becomes a composite of forces greater than itself."
-      },
-      {
-        "type": "text",
-        "content": "In a chapter where he dismisses every album Morrison released between 1980 and 1996, Marcus homes in on “You Don’t Pull No Punches, but You Don’t Push the River,” the nearly nine-minute-long centerpiece of Veedon Fleece , as a showcase of this search for the yarragh . To me, the mood is too tense, almost as if the song itself is pacing back and forth, aching to achieve a release that never arrives. At the time, Morrison was undergoing Gestalt therapy, succinctly defined by Rogan as “a Zen branch of psychology that promoted self-awareness and emphasized the importance of obliterating the pain of the past through immersion in the present.” Morrison told the writer Steve Turner he was looking for “somewhere to put my feelings, to find out what they were.” In William Blake, whom Morrison mentions in “You Don’t Pull No Punches,” he said he found the closest equivalent to what that feeling was. “I came upon various other people who gave me pointers. I wouldn’t call them ‘gurus.’ I would call them ‘spiritual friends’ … So sometimes I would go on that and then I’d get off it again, and go back into the music business. You get pulled in different directions and it all depends on how strong the pull is.”"
-      },
-      {
-        "type": "text",
-        "content": "“You Don’t Pull No Punches” is about this seesawing between forces you wish you could control. It’s the one time Morrison mentions the album’s title: “William Blake and the Sisters of Mercy/Lookin’ for the Veedon Fleece.” What is the Veedon Fleece? Marcus describes it as a force above the music that “soon enough … was that river itself.” It’s an object of supreme mystery. Morrison supposedly told a fan, “It doesn’t mean anything, I made it up myself.” Because Morrison is a notoriously evasive interview subject, “truth” is a hard thing to establish with regard to his intentions. But in this case, I believe him. The Veedon Fleece comes from somewhere within the depths of the subconscious, something that’s impossible to describe."
-      },
-      {
-        "type": "text",
-        "content": "Anyone can hear what they want to in Veedon Fleece . When I listen to “Who Was That Masked Man,” I hear a description of someone who has had a complete nervous breakdown. But Sinéad O’Connor heard differently. She told the Daily Express that the song is “the most beautiful discussion of terrorism I’ve ever heard.” After I read that, I could suddenly imagine the subject of the song not as an avatar for Morrison, but as a Provo member during the 1970s. Some people can’t hear anything at first. Initial reviews of Veedon Fleece were lukewarm to hostile. When Rolling Stone reviewed it in 1975, writer Jim Miller called it “pompous tripe” and “mood music for mature hippies.”"
-      },
-      {
-        "type": "text",
-        "content": "What I’m trying to get at is that when Morrison has performed and recorded at his absolute highest caliber, he leaves space for you to bring your own life into his music. It’s an alchemical power. Projecting your own emotions onto the music you love is what everyone who loves listening to music does, but Morrison couples his extraordinary singing with an ambiguity that ventures, as befits the title of one of his most famous songs, into the mystic. Veedon Fleece is about quiet suffering, but the “Veedon Fleece” is the immaterial place where the alone can find fellowship. It reminds me of something a friend of mine, who’s afflicted with clinical depression, told me during the COVID-19 pandemic: He was the happiest he had ever been because other people could finally understand how he felt. There are so many records about being alone, but the majority of them adopt pain and suffering as mannerisms or ornamentation. Veedon Fleece never wallows. It is the only album I know of that is about being alone, yet offers solace for the alone in return. The album implicitly argues that we are all alone together."
-      },
-      {
-        "type": "text",
-        "content": "The last three songs on Veedon Fleece once again flow into each other, forming a trilogy of longing. They are all built around refrains of their titles. “Comfort You” is a bluesy number in which Morrison tenderly pleads for physical intimacy (“You put the weight on me/When it gets too much for me/I’ll do the same thing that you do/And I’ll put the weight on you”). “Come Here My Love” continues the theme but strips everything away except for Morrison’s voice and an acoustic guitar, a little more than two minutes in which he yearns for emotional understanding to alleviate his melancholy."
-      },
-      {
-        "type": "text",
-        "content": "“Come Here My Love” breezes into “Country Fair,” an awe-inspiring moment that’s one of the earliest examples of ambient-folk music. To this day, I can’t pinpoint the sound that appears at first, deep in the background of the music. It resembles a sitar or a hurdy-gurdy, but no such instrument is credited anywhere. There’s circular acoustic guitar playing with stand-up bass accompaniment, and Jim Rothermel’s recorder flutters around like a butterfly. Morrison can barely keep it together—with each line he begins committed and lightly gallops through the melody until it stumbles off. He flashes back to watching rivers flow, lying out in green grass, counting pebbles in the stream. It doesn’t register as sweet or appreciative. All you hear is ghosts. As the music fades, out where the sitar webs the background, there are voices drowning in the cosmos."
-      }
-    ],
-    "category": "review",
-    "rating": null
-  },
-  {
-    "id": "6b22dde004db83827115876d",
-    "title": "Wildflower",
-    "url": "https://pitchfork.com/reviews/albums/joanne-robertson-wildflower/",
-    "source": "Pitchfork",
-    "published_at": "2026-12-19T05:00:00+00:00",
-    "summary": "On a new vinyl reissue of a 2016 album, the British singer-songwriter and Dean Blunt associate plumbs the murkier depths of her mysterious style.",
-    "image": "https://media.pitchfork.com/photos/6b22dd715c99273ca0539f79/master/pass/Joanne%20Robertson%20-%20Wildflower%20album%20art.jpg",
-    "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://media.pitchfork.com/photos/6b22dd715c99273ca0539f79/1:1/w_450%2Cc_limit/Joanne%2520Robertson%2520-%2520Wildflower%2520album%2520art.jpg",
-        "alt": "Image may contain Clothing Coat Jacket Face Head Person Photography Portrait Adult Accessories and Jewelry"
-      },
-      {
-        "type": "text",
-        "content": "No score yet, be the first to add."
-      },
-      {
-        "type": "text",
-        "content": "Joanne Robertson has collaborated extensively with Dean Blunt and cites free improvisers like Derek Bailey as inspirations, yet the British-born, Glasgow-based musician and painter is neither a provocateur nor a noisenik. Her music feels overwhelmingly private, the sound of one person burrowing rapturously into a world of their own making. It typically features just guitar and voice, and sounds as though it were recorded at home—or, on occasion, in an empty stairwell, or a walk-in cooler. The music’s diaristic feel is accentuated by the fact that Robertson’s lyrics are often all but indecipherable, like knotty handwriting designed to keep would-be interlopers in the dark."
-      },
-      {
-        "type": "text",
-        "content": "Last year’s Blurrr , Robertson’s second album for AD 93, felt like a step up—honing her songwriting, focusing her sensibility—after nearly two decades as a solo artist. Now Escho, a Copenhagen label associated with avant-pop figures like Smerz , Fine , and Astrid Sonne , has released a remastered reissue of Robertson’s 2016 album Wildflower , rearranging the tracklisting slightly and adding to the vinyl two previously digital-only songs."
-      },
-      {
-        "type": "text",
-        "content": "If you’ve heard any of Robertson’s music, the album’s sound and mood will be instantly familiar, but Wildflower differs in subtle but crucial ways from her other work. The chilly folk of albums like 2008’s The Lighter and 2015’s Black Moon Days has darkened and curdled, and the contrast with the dreamlike elegance of Blurrr is even starker. If Blurrr was a clear stream flowing over gray-blue rocks, every darting fish and sunken twig as sharp as objects beneath a loupe, Wildflower is a storm drain after the rain, matted with leaves and swirled with motor oil."
-      },
-      {
-        "type": "text",
-        "content": "The album opens on a brooding note, tendrils of dubbed-out feedback curling upward as Robertson strums a clean-toned electric guitar. Across the album, which bears production and a co-writing credit from Jasper Baydala, aka Kool Music, she periodically shifts between electric and acoustic, but a similar murkiness dominates. Robertson is often compared to Grouper , and you can really hear the similarity here; strands of delay and overdubbed ambience muddy the desolate waters, and she sometimes sounds like she’s singing to us from the back of a long tunnel. GNOD ’s Paddy Shine plays drums on a few tracks, but the way his kit struggles to make itself heard above Robertson’s guitar, you wonder if a single mic was tasked with picking up everything."
-      },
-      {
-        "type": "text",
-        "content": "Yet Wildflower is more stylistically varied than some of Robertson’s records. “You Hear Me Go,” featuring Shine’s drumming beneath multi-tracked, vinelike guitar parts, is shambling noise pop in the tradition of Flying Nun; vinyl-exclusive cuts “Wild Hearts” and “Wildflower” extend her reach into drone rock, sticky as August pavement. “Below” is a previously digital-only song that’s reincorporated into the vinyl tracklist; a fingerpicked acoustic track in which Robertson sings in a small, bright head voice, sounds a little like Jessica Pratt or Karen Dalton . I’m often struck by Robertson’s resemblance to Cat Power ’s Chan Marshall; she has a similarly yearning way with melody, lazing her way up and down the scale and settling bluesily into the notes, and she doubletracks her voice in similar ways—often shadowing herself in unison, then unexpectedly breaking into heartwrenching close harmony."
-      },
-      {
-        "type": "text",
-        "content": "There’s no knowing what Robertson is singing about; she keeps her consonants close to her chest, and most of her words peel off into held vowels with a slightly nasal twinge. But that too seems by design. “I don’t always want a full word,” she once told The Wire . “I just want the feeling of a word.” Rather than melodies or even hooks, moodiness and mystique do most of the heavy lifting. Robertson’s compositions are not complex; strummed chords shuffle back and forth like a person preoccupied, shifting their weight from foot to foot as they ruminate. There’s a very strong sense that these songs come from a pre-linguistic, unconscious place, that she is playing purely by feel. There are seldom any obvious verse/chorus structures that I can discern; just her fingers and her voice moving in whichever direction feels right. Even the occasional wrong note or flubbed chord seems like part of the big picture."
-      },
-      {
-        "type": "text",
-        "content": "“It isn’t necessarily super academic,” Robertson has said of her artistic practice. “I’m interested in painting as an extension of the body, in the guitar as an extension of the body.” I can hear what she means by that on a song like “Heven.” She plays slowly and deliberately, worrying away at a single chord before adjusting her grip and bringing her pick down once more, and occasionally, when she hits a particular cluster of notes, you can feel it changing something in your own flesh, an explosion of frequencies opening something in you like a blush or a bruise. I can imagine how it must feel for her, hunched over her guitar, cradling her instrument, her whole body a resonant chamber. In moments like those, her voice seems less like a conscious expression of thought than a reflex—something unbidden, like a sigh or a shiver."
-      },
-      {
-        "type": "image",
-        "url": "https://media.pitchfork.com/photos/6b22dd715c99273ca0539f79/master/w_1280%2Cc_limit/Joanne%2520Robertson%2520-%2520Wildflower%2520album%2520art.jpg",
-        "alt": "Image may contain: Clothing, Coat, Jacket, Face, Head, Person, Photography, Portrait, Adult, Accessories, and Jewelry"
-      }
-    ],
-    "category": "review",
-    "rating": null
-  },
-  {
-    "id": "6b23df1aecfb7c969c0a4316",
-    "title": "Heavy Metal Redux",
-    "url": "https://pitchfork.com/reviews/albums/cameron-winter-dave-harrington-heavy-metal-redux/",
-    "source": "Pitchfork",
-    "published_at": "2026-12-18T05:02:00+00:00",
-    "summary": "Mysteriously furnished with the stems to Winter’s 2024 album, the Darkside guitarist channeled a stretch of late-night mischief-making into this semi-authorized bootleg of loosey-goosey dubs.",
-    "image": "https://media.pitchfork.com/photos/6b23dd427625c8d9c8ae577b/master/pass/Cameron%20Winter%20+%20Dave%20Harrington%20-%20Heavy%20Metal%20Redux.jpg",
-    "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://media.pitchfork.com/photos/6b23dd427625c8d9c8ae577b/1:1/w_450%2Cc_limit/Cameron%2520Winter%2520+%2520Dave%2520Harrington%2520-%2520Heavy%2520Metal%2520Redux.jpg",
-        "alt": "Image may contain Accessories Sunglasses Face Head Person Photography Portrait Adult Glasses and Beard"
-      },
-      {
-        "type": "text",
-        "content": "No score yet, be the first to add."
-      },
-      {
-        "type": "text",
-        "content": "Yeah yeah, the new Dylan. Generational pied piper, fine. PTA-approved, but who isn’t these days? If Cameron Winter really is set on speedrunning this whole idolatry gambit by cramming a decade’s worth of achievements into the delirious 24 months since Heavy Metal dropped, then here’s the million-dollar question, the great separator between pretenders and the divine: Can you give a little reggae to ’em, Cam?"
-      },
-      {
-        "type": "text",
-        "content": "To the gnashing irritation of anyone still convinced that Geese are a psyop, the answer wobbling off this unexpectedly lovely record is yes, yes he can. The genesis of Heavy Metal Redux , by now the third iteration of material initially shaded as too uncommercial to release, does sound like a tall tale. Dave Harrington mysteriously got his hands on stems for the entire album, plus fan favorite “Vines.” Winter approved it on the spot and even came up with all the song titles, including the unimpeachably sharp “Nausicaä (Dub Will Be Revealed).” As Winter put it to Harrington, “ hahahah ”? Whatever the case, we can unbox a remix package in time for the holidays, and while your mileage may vary, the project’s avoidance of wipeout status might be the greatest miracle of all."
-      },
-      {
-        "type": "text",
-        "content": "As a genre, dub reached its creative apex in the mid-1970s, when King Tubby , Lee “Scratch” Perry , and a melodica-toting Augustus Pablo graced the world with some of the greatest records ever to stretch the fabric of space-time. As a practice , though, it never stopped. Once the early tools of spring reverb and tape delay had upgraded to fuller desks, and a global listenership was suitably conditioned to hear that the songs they already loved could rebound and multiply infinitely, the establishment of a contiguous state we’ll hereby call White Boy Dub was inevitable."
-      },
-      {
-        "type": "text",
-        "content": "In the early days, trade crossed the border from both approaches, be it Sly & Robbie anchoring Ian Dury ’s rhythm section, or splendid Sheila Hylton versions of Reggatta de Blanc cuts. But come the 21st century, diplomatic relations had stalled, leading to some eyebrow-raising developments in the breakaway province. You can grip dub LPs by the usual suspects ( Panda Bear and Sonic Boom with Adrian Sherwood ), some unconventional surprises ( Bill Callahan , Godflesh ), right down the iceberg tier to Jäh Division and a Swiss quartet tackling covers of William S. Burroughs’ poetry. Spare originals lend themselves well to sound being massaged around, which puts any spin on Winter’s already spacious arrangements in a theoretically decent position. Still, as anyone equipped with a couple of delay units and a glint in their eye can have a crack without necessarily being able to locate Kingston on the map, it’s a fine line between homage and disgrace, even with the best intentions."
-      },
-      {
-        "type": "text",
-        "content": "Though Heavy Metal Redux wears the coat of dub lightly, the whole thing could have easily been spun as a joke at the expense of a hyperbolic fandom. Good thing it landed in the hands of Harrington, a seasoned jazz collaborator in New York circles and a believer at heart. His facility for enveloping Nicolas Jaar ’s brooding compositions with a cloak of fug gave their duo Darkside unique allure when they broke out in 2013. Psychic ’s “Metatron” sounds like a test run for some of his Winter work, and that’s before you draw for their spinoff Daftside, who ultimately proved more adept at reimagining Random Access Memories than its creators in 2023 . That same year, Harrington was at it again, pairing up with Spencer Zahn and Jeremy Gustin to wrest unsmirking jazz licks out of Harry’s House on a whim."
-      },
-      {
-        "type": "text",
-        "content": "This bootleg began as a similar flight of fancy, a one-track request for score adaptation that ensnared Harrington so deeply he would sneak to the studio after his daughter’s bedtime, baby monitor in hand, to lace Farfisa organ, congas, guitars, and sparkly blue drums over Winter’s junkyard compositions. All this midnight tinkering lends the set a vaguely illicit feel, the work of a producer so preoccupied with whether he could, he didn’t stop to think about whether he should."
-      },
-      {
-        "type": "text",
-        "content": "To A/B Heavy Metal and Heavy Metal Redux reveals plenty, not least your own sympathy to versioning. To my ears, a few attempts here make for no-fooling improvements, particularly when Harrington limbers up to fully embody the song’s integral spirit. The 2026 remake of “Nina + Field of Cops” sheds a few layers and is cast out into the cold night with little more than a bone chill for company. A sozzled and slurring “Drinking Dub” is even better, transmitted from 20,000 leagues under the table."
-      },
-      {
-        "type": "text",
-        "content": "Others fare worse. “0 Dub” loses half its runtime and most of its power by drowning the “How to Disappear Completely”-alike disaffection in slurry, while a vocoded Harrington ducks a full-throated endorsement of faith. Understandable, but a step down from the brilliant OG nevertheless. Bang in the middle sits “Cancer of the Dub,” which honestly converts very well, yet can’t quite wriggle loose of the drawback inherent to all minor-key variations of major-key works: They fundamentally make you want to slink back into the arms of the original."
-      },
-      {
-        "type": "text",
-        "content": "It seems possible that, over the coming years, Winter will begin backing off from the lofty expectations people have placed upon him. Heavy Metal Redux , an inherently silly enterprise that doesn't backfire on either of its creators, is a solid step in that devil-may-care direction. Assuming with a fistful of salt the story is true, we can be thankful Harrington got that email and saw it through, and that Winter heard enough charm in these oddball reimaginings to endorse it. In doing so, this 2024 record's life cycle has extended right up to the edge of 2027. Such is the magic of a half-century vibration that sways all comers, Winter included. Dub is actually for real, and, implausibly, he’s not kidding this time, either."
-      }
-    ],
-    "category": "review",
-    "rating": null
+    "rating": null,
+    "artist": "MIKE",
+    "tags": [
+      "Album",
+      "Underground"
+    ]
   },
   {
     "id": "6b2410b268e9dd4e6e39a23f",
@@ -798,10 +552,6 @@
         "type": "image",
         "url": "https://media.pitchfork.com/photos/6b240fe644efb73147d834c8/1:1/w_450%2Cc_limit/nowhere%2520else%2520to%2520be%2520nowhere%2520else%2520to%2520be.jpg",
         "alt": "Image may contain CAD Diagram Diagram Chart Plan and Plot"
-      },
-      {
-        "type": "text",
-        "content": "No score yet, be the first to add."
       },
       {
         "type": "text",
@@ -825,7 +575,10 @@
       }
     ],
     "category": "review",
-    "rating": null
+    "rating": null,
+    "tags": [
+      "乐评"
+    ]
   },
   {
     "id": "6b24043c68e9dd4e6e39a1f5",
@@ -840,10 +593,6 @@
         "type": "image",
         "url": "https://media.pitchfork.com/photos/6b2403c585429d4708d2e8ca/1:1/w_450%2Cc_limit/Joyce%2520Wrice%2520-%2520MACHIKO%2520album%2520art.jpg",
         "alt": "Image may contain Adult Person Face Head Photography Portrait Fashion Clothing Underwear and Lingerie"
-      },
-      {
-        "type": "text",
-        "content": "No score yet, be the first to add."
       },
       {
         "type": "text",
@@ -867,7 +616,11 @@
       }
     ],
     "category": "review",
-    "rating": null
+    "rating": null,
+    "tags": [
+      "Album",
+      "R&B"
+    ]
   },
   {
     "id": "https://www.shatterthestandards.com/p/album-review-psychological-cheat-7a9",
@@ -937,7 +690,12 @@
       }
     ],
     "category": "review",
-    "rating": null
+    "rating": null,
+    "artist": "Vic Spencer & August Fanon",
+    "tags": [
+      "Album",
+      "Underground"
+    ]
   },
   {
     "id": "https://www.shatterthestandards.com/p/album-review-no1livesforever-by-2dead",
@@ -999,113 +757,12 @@
       }
     ],
     "category": "review",
-    "rating": null
-  },
-  {
-    "id": "6b22bd908b80b1c3f5f96769",
-    "title": "Boognish Provides",
-    "url": "https://pitchfork.com/reviews/albums/ween-boognish-provides/",
-    "source": "Pitchfork",
-    "published_at": "2026-12-17T05:02:00+00:00",
-    "summary": "Ween continue a year of archival releases with a live compilation from the Chocolate & Cheese tour. This 2xLP selection showcases their striking musicianship and uncanny pop sensibilities.",
-    "image": "https://media.pitchfork.com/photos/6b22bce190c64fc05daacce4/master/pass/Ween%20Boognish%20Provides.jpg",
-    "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://media.pitchfork.com/photos/6b22bce190c64fc05daacce4/1:1/w_450%2Cc_limit/Ween%2520Boognish%2520Provides.jpg",
-        "alt": "Image may contain Book Publication Logo and Advertisement"
-      },
-      {
-        "type": "text",
-        "content": "No score yet, be the first to add."
-      },
-      {
-        "type": "text",
-        "content": "Whisper it quietly lest the Boognish deem you a doubter, but have Ween finally, fully, arrived? Having aged with surprising grace into one of the ’90s’ strongest legacy acts, Gener and Deaner seem to be broadly understood as geniuses in disguise—pop-rock savants hiding in the bodies of two giggling dirtbags from New Hope, PA. It sometimes feels as if we’re living in the world Ween envisioned when they were writing Motörhead rips , Jimmy Buffett pastiche , and Prince knockoffs : Authenticity is an increasingly outmoded concept, Gen X-style dadaism is in, and, emboldened by genre collapse, artists like Water From Your Eyes (themselves admitted Ween acolytes) and My New Band Believe toggle between styles at will. Millennial sincerity is on the fade; having a sense of humor is on the rise. Cameron Winter even credits Ween with inspiring him to embrace humor and “weird vocal affectation” with Geese . Credit to Spongebob , maybe, for introducing two generations of impressionable youth to the delights of “ Ocean Man ,” but for the first time in the duo’s 40-year career, you can tell people you like Ween and be met with something besides a blank stare, a piteous smile, or a look of disgust."
-      },
-      {
-        "type": "text",
-        "content": "Despite the duo’s burnished reputation, the 21st century has been less kind to the material lives of Gene Ween (Aaron Freeman) and Dean Ween (Mickey Melchiondo). Since releasing their last full-length, 2007’s La Cucaracha , they’ve cycled through breakups, reunions, and stints in rehab; two years ago, Melchiondo’s mental health struggles forced them into another break just as they prepared to celebrate the 30th anniversary of Chocolate and Cheese , their first masterpiece. Boognish Provides , part of their ongoing archival series, offers a snapshot of Ween on the road in the year or so after that album’s release. The CD-only box set captures seven shows that find the band in high form. The pared-down 2-LP version you’ll find on streaming largely frames the band as giddy kids who’ve just realized they were becoming the rock stars they’d always pretended to be."
-      },
-      {
-        "type": "text",
-        "content": "It was a fruitful era. Ween had already scored a minor MTV hit two years earlier with “Push Th’ Little Daisies,” an absurdist whippet fantasy sung through a squeaky pitchshifter with a video to match. They were, unbelievably, a major-label band, this group who claimed to huff Scotchgard and wrote songs like “She Fucks Me,” “Poopship Destroyer,” and the Prince pastiche “LMLYP” (Google the acronym). Chocolate and Cheese was recorded in a proper studio, unlike their earlier home recordings, and Elektra managed to generate enough buzz to get Gener and Deaner cast as themselves in the SNL spinoff movie It’s Pat . They were a professional band, albeit one who’d written a song from the perspective of a child with spinal meningitis . On Boognish Provides , they rip through songs from their first four records with focus and conviction and not a little irreverence. When Deaner shreds through “Take Me Away”’s mid-section, he plucks ideas from Eddie Van Halen, George Harrison , Jerry Garcia , and Frank Zappa —he’s fluid, idiosyncratic, and brilliant in the way the kid too smart for his sixth-grade class is brilliant. Over devil-stick percussion in opener “Don’t Sweat It,” his guitar smolders like a cigarette during the verses and rages through the solos."
-      },
-      {
-        "type": "text",
-        "content": "You can hear Boognish Provides as making a case for Melchiondo as one of the sharpest and most original lead guitarists in the ’90s alt-rock scene. The live setting removes some— some —of the shock from the lyrics, allowing the group’s sense of humor to recede and their craftsmanship to shine. The melody Melchiondo plays in “Papa Zit” crackles and kinks like the electricity in a plasma ball, pinging around Freeman’s vocals. On Chocolate and Cheese , the lyrics to the peppy “The HIV Song” (in full: “AIDS! HIV!”) can make it hard to notice just how weird the central riff is. The setting and punchier tempo of the version included here drain the shock away, making it easier to appreciate the song’s zany calliope bounce; you could imagine it playing in the background of a Sid Krofft kids’ show or soundtracking the merry-go-round at a very sketchy carnival. The same goes for “Mister, Would You Please Help My Pony.” One of three songs culled from an acoustic performance at McCabe’s Guitar Shop in Santa Monica, its skeletal form emphasizes the sidewise chords, sounding much closer to ECM jazz or French yé-yé than does the demented album version."
-      },
-      {
-        "type": "text",
-        "content": "That McCabe’s show also provides the collection’s best song. “Flutes of Chi” wouldn’t make it to a Ween record until 2000’s White Pepper , but it appears here in virtually finished form. It is—like “ Sarah ” and “ What Deaner Was Talking About ”—one of the most beautiful songs of its time and place. Its melody is so aching, so full of consolation, I still get choked up 26 years after I first heard it. I have no idea what it’s about. Squint politely and you might see a bit of Robert Hunter mysticism (or at least John Perry Barlow) in a lyric like “Times thine inequity/The flutes of the chi/Will sound again, my friend,” but, as with so many Ween songs, it doesn’t really matter what’s being said. Freeman is in full voice here as he assures the audience, “The fruits of the old/Are ripe to be told, my friend.”"
-      },
-      {
-        "type": "text",
-        "content": "Maybe it’s the rag-tag nature of these songs and the way the wigged-out “Reggaejunkiejew” is held together by little more than downhill momentum and the band’s willingness to fully send it, but more than anything, the Ween of Boognish Provides bring to mind another prolific band of rowdy Rust Belt freaks with uncanny pop senses. Like Guided by Voices , Ween in 1994 were cranking out weirdo jams and presumed novelties at a factory rate. See one for sale—on MTV, at your local record store—and be tickled. See how it comes together and be wowed by the quality of the build."
-      },
-      {
-        "type": "image",
-        "url": "https://media.pitchfork.com/photos/6b22bc9790c64fc05daaccde/master/w_1280%2Cc_limit/Ween%2520Boognish%2520Provides.jpg",
-        "alt": "Image may contain: Book, Publication, Logo, and Advertisement"
-      }
-    ],
-    "category": "review",
-    "rating": null
-  },
-  {
-    "id": "https://www.rollingstone.com/?p=1235669767",
-    "title": "Slayyyyter Drops the Bravado on ‘Wor$t Man in America’",
-    "url": "https://www.rollingstone.com/music/music-album-reviews/slayyyter-worst-man-in-america-album-review-1235669767/",
-    "source": "Rolling Stone",
-    "published_at": "2026-12-04T14:42:10+00:00",
-    "summary": "The breakout star shows a more vulnerable side on an album full of happy-sad music that takes no prisoners",
-    "image": "https://www.rollingstone.com/wp-content/uploads/2026/12/slayyyter-album-review-worst-man-in-america.jpg?crop=0px%2C128px%2C1800px%2C1015px&resize=1600%2C900",
-    "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/themes/vip/pmc-rollingstone-2022/assets/src/svg/google-preferred.svg",
-        "alt": ""
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2026/12/slayyyter-album-review-worst-man-in-america.jpg?w=1581&h=1054&crop=1",
-        "alt": "Alexa Zeliger*"
-      },
-      {
-        "type": "text",
-        "content": "It’s hard to believe now that Slayyyter had originally intended for Wor$t Girl in America to be her farewell. The brash, grimy electropop collection (and Rolling Stone ‘s seventh-best album of 2026 ) became one of the year’s defining pop releases almost almost immediately after its release in March, its ecstatic reshuffle of what she calls “iPod music” — the pre-algorithm hodgepodge of chart-toppers and indie-disco darlings, plus a curveball or two — propelling her to a new echelon of stardom. The album’s restless spirit was so insistent, Slayyyter felt compelled to make a companion piece to it."
-      },
-      {
-        "type": "text",
-        "content": "Wor$t Man in America , which Slayyyter has called an “inverse album” to this spring’s release, isn’t a song-by-song answer to Wor$t Girl . But it does have nods to its predecessor — the manic “Crank 2” is a claustrophobic successor to her delirious party jam “Crank,” while “Hey Boyyy” ups the intensity of “Old Flings” musically. Yet while the Wor$t Girl track was a broadside at a partner’s ex-flings trying to home in on the couple’s territory, the anthemic feel of “Hey Boyyy” surrounds lyrics that drop their guard: “Hey, boy, I got a funny little secret/I get so nervous when you talk to me/If you wanna sit closer, then come closer,” she coos, a slightly melted candy center for the swirling synths and pounding drums to orbit around. Trending Stories Frankie Valli, Four Seasons Singer and Doo-Wop Pioneer, Dead at 92 Inside the Hunt for Luigi Mangione Connor Storrie and Hudson Williams Made Us Believe in True Love Again Sadie Sink Stepped Out of the Shadows and Into the Spotlight"
-      },
-      {
-        "type": "heading",
-        "content": "Frankie Valli, Four Seasons Singer and Doo-Wop Pioneer, Dead at 92"
-      },
-      {
-        "type": "heading",
-        "content": "Inside the Hunt for Luigi Mangione"
-      },
-      {
-        "type": "heading",
-        "content": "Connor Storrie and Hudson Williams Made Us Believe in True Love Again"
-      },
-      {
-        "type": "heading",
-        "content": "Sadie Sink Stepped Out of the Shadows and Into the Spotlight"
-      },
-      {
-        "type": "text",
-        "content": "Much of Wor$t Man finds Slayyyter dropping her bravado and revealing the mushier emotions on her insides as the music clangs and chugs around her, as if she’s revealing secrets in the middle of a packed dancefloor. “I Think He’s Got a Girl” is a stunner, an exploded-mirrorball slow dance where Slayyyter laments her partner leaving her for a girl who’s “rich and from Manhattan”; the music’s heartbroken splendor cushions the lyrics, Slayyyter’s innermost thoughts audible only to those who really pay attention. “Perfect Woman” — which flips Wor$t Girl ’s “Brittany Murphy” — is similarly torn, Slayyter stretching out the vocals as she offers up a final goodbye to a partner she tried to please, to no avail."
-      },
-      {
-        "type": "text",
-        "content": "Slayyyter’s rise in 2026 has been one of pop’s more cheerful stories, with her coming back from the brink to lead frenzied parties at festivals and in arenas. With Wor$t Man in America, she’s taking the building blocks of its predecessor and pushing deeper, and that pressure has resulted in a compact work of happy-sad music that takes no prisoners."
-      }
-    ],
-    "category": "review",
-    "rating": null
+    "rating": null,
+    "artist": "2DEAD BOYZ",
+    "tags": [
+      "Album",
+      "Underground"
+    ]
   },
   {
     "id": "https://www.rollingstone.com/?p=1235662012",
@@ -1116,11 +773,6 @@
     "summary": "Featuring everyone from Travis Scott to Fuerza Regida to Michael McDonald, the soundtrack to the blockbuster video game is like a radio dial spinning on hyperspeed",
     "image": "https://www.rollingstone.com/wp-content/uploads/2026/11/gta-6-review-soundtrack.jpg?crop=0px%2C83px%2C1800px%2C1014px&resize=1600%2C900",
     "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/themes/vip/pmc-rollingstone-2022/assets/src/svg/google-preferred.svg",
-        "alt": ""
-      },
       {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2026/11/gta-6-review-soundtrack.jpg?w=1581&h=1054&crop=1",
@@ -1204,345 +856,10 @@
       }
     ],
     "category": "review",
-    "rating": null
-  },
-  {
-    "id": "https://www.rollingstone.com/?p=1235645569",
-    "title": "U2 Sound Revitalized on ‘Carnaval de Luz’",
-    "url": "https://www.rollingstone.com/music/music-album-reviews/u2-carnaval-de-luz-album-review-1235645569/",
-    "source": "Rolling Stone",
-    "published_at": "2026-11-08T16:29:02+00:00",
-    "summary": "The rock legends return with a tightly focused album that stands as a counterargument to pop-culture doomsaying",
-    "image": "https://www.rollingstone.com/wp-content/uploads/2026/10/u2-albumr-review.jpg?crop=0px%2C0px%2C1800px%2C1014px&resize=1600%2C900",
-    "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/themes/vip/pmc-rollingstone-2022/assets/src/svg/google-preferred.svg",
-        "alt": ""
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2026/10/u2-albumr-review.jpg?w=1581&h=1054&crop=1",
-        "alt": "Michael Schwartz*"
-      },
-      {
-        "type": "text",
-        "content": "In the 1988 documentary Rattle and Hum , B.B. King chats with Bono , then 27. The bluesman reflects on his station in life: “[People] say, ‘There he is, a 62-year-old — and what is he trying to do?'”"
-      },
-      {
-        "type": "text",
-        "content": "It’s a question that U2 ‘s members may have asked themselves as they worked on Carnaval de Luz , their 16th full-length and first album of original music in nearly a decade. They were teens when the group formed in Dublin half a century ago, in their thirties when their art-damaged rock started to “fuck up the mainstream,” middle-aged when they reinvented themselves with “Beautiful Day,” and old enough to know better when they brute-forced Songs of Innocence onto your iPhone. Their resume boasts multiplatinum Number One hits, instant sellout tours, and household-name status. But now, here they are, sixtysomething years old — and what are they trying to do?"
-      },
-      {
-        "type": "text",
-        "content": "U2 show they’re nowhere close to a finish line on Carnaval de Luz , whose central theme seems to be “it’s not too late”: It’s not too late to party (“Go [Carnaval de Luz]”), not too late to find God (“Midnight Sunshine”), not too late for empathy (“Torn”), not too late to save a relationship (“If the World Is at War We Better Not Be”), not too late to save the world (“Street of Dreams”), and just plain not too late (“Can’t Stop Us Now”)."
-      },
-      {
-        "type": "text",
-        "content": "Each song is tight and punchy, memorable and melodic. The music is the opposite of the blues, as well as U2’s legend-making hits; it’s big, bright pop music with more silver linings than clouds and only a few minor keys. As always, U2 work best when they’re not trying too hard. The songs on Carnaval never recall “Pride (in the Name of Love),” or “One,” or “Stuck in a Moment,” but they do sound like U2 every time Bono opens his mouth and croons something profound (“Nobody is alone but nobody knows that,” on “La Reina”) as much as when he belts something a little corny (“Sing-a-ling the reggaeton,” also on “La Reina”). They sound like U2 whenever the Edge ‘s guitar echoes and chimes (“Street of Dreams,” the intro to “The Mirror Maker [Rosalía]”), when Adam Clayton ‘s bass stabs and undulates (“La Reina”), and when Larry Mullen Jr . plays a propulsive, march-like rhythm (“Can’t Stop Us Now”) — affectations that come to them naturally. Editor’s picks The 250 Greatest Albums of the 21st Century So Far The 100 Best TV Episodes of All Time The 500 Greatest Albums of All Time 100 Best Movies of the 21st Century"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2024/12/250-Greatest-Songs-of-the-21st-Century-THUMB.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "The 250 Greatest Albums of the 21st Century So Far"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2024/08/Best-Eps-of-All-Time-_-Final-1.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "The 100 Best TV Episodes of All Time"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2020/09/R1344_TOC_Greatest_Albums.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "The 500 Greatest Albums of All Time"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2025/06/Movies-of-the-21st-Cent_Final.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "100 Best Movies of the 21st Century"
-      },
-      {
-        "type": "text",
-        "content": "Carnaval’s best song, “The Greatest Show on Earth,” does resemble The Joshua Tree’s big singles, thanks to an ambient soundscape assisted by that album’s producer, Brian Eno. But it also fits in with the lean, hook-focused essence of the rest of the LP, produced by Jacknife Lee. The band’s last collection of originals, 2017’s Songs of Experience , suffered from a bit too much experience — nine credited producers — and the songs went in too many directions. This time, they kept the production relatively simple and achieved a cohesive feel."
-      },
-      {
-        "type": "text",
-        "content": "They seem refreshed. Carnaval de Luz is an ambitious endeavor, connecting the previously released EPs Days of Ash and Easter Lily into a conceptual arc. Carnaval, at least the way they spell it, is Brazil’s colorful festival preceding Lent (which means Ash Wednesday, a day of ash) and, later, Easter."
-      },
-      {
-        "type": "text",
-        "content": "Days of Ash featured the punk rocker “American Obituary,” mourning the death of Renée Good at the hands of an ICE agent, and the powerful, Roy Orbison-like “The Tears of Things,” which obliquely addresses the divide between Gaza and Israel. Easter Lily , the better of the two EPs, featured “Song for Hal,” a classic-sounding U2 song about never feeling alone (“You are not alone when you close your eyes,” sings the Edge) and “In a Life,” which features more traditional U2 drama and sparkling guitar. The final song, “Coexist,” ends with the opening analog-synth notes of Carnaval , starting the cycle over again."
-      },
-      {
-        "type": "text",
-        "content": "When taken as a whole — and a deluxe edition of Carnaval de Luz does pair the LP with the EPs — the songs present an alternative argument to pop-culture doomsaying, since, as always, U2’s central message is preaching peace, hope, and love. And, well, the music is fun. Right from the word “Go,” the upbeat dance song that kicks off Carnaval , they fuse Nile Rodgers–style disco guitar, Suicide-inspired keys, and hooks galore into a dance-rock anthem with lyrics about how they “came to find other people who feel like this.” Best yet, the song runs under three minutes. Related Content U2 Are Heading on Their First Major Tour Since 2019 — Here's Where You Can Find Tickets Jon Landau Remembers U2’s Manager Paul McGuinness: ‘We Should Have Put Him in the Hall of Fame’ Paul McGuinness, U2’s Longtime Manager, Dead at 75 How to Watch U2 Live at the Tate Modern Streaming Online Free"
-      },
-      {
-        "type": "heading",
-        "content": "U2 Are Heading on Their First Major Tour Since 2019 — Here's Where You Can Find Tickets"
-      },
-      {
-        "type": "heading",
-        "content": "Jon Landau Remembers U2’s Manager Paul McGuinness: ‘We Should Have Put Him in the Hall of Fame’"
-      },
-      {
-        "type": "heading",
-        "content": "Paul McGuinness, U2’s Longtime Manager, Dead at 75"
-      },
-      {
-        "type": "heading",
-        "content": "How to Watch U2 Live at the Tate Modern Streaming Online Free"
-      },
-      {
-        "type": "text",
-        "content": "“La Reina” and “Street of Dreams” borrow the spirit of Latin pop without becoming Latin pop (though there is a little hip-hop on “Street of Dreams”), and Bono still aspires to transmit universal truths like “Everyone is on their own, everybody knows that” on the former and “Don’t you give up, and your dreams won’t give up on you” on the latter. On “The Mirror Maker (Rosalía),” Bono may be drawing inspiration from Rosalía, but the Edge is thinking of Pete Townshend as he strums big wind-milling chords on acoustic and electric guitars. Trending Stories Frankie Valli's Cause of Death Revealed The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries Nancy Mace Is Burning It Down On Her Way Out: ‘F--k You, People Need to Go to Jail’"
-      },
-      {
-        "type": "heading",
-        "content": "Frankie Valli's Cause of Death Revealed"
-      },
-      {
-        "type": "heading",
-        "content": "The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening"
-      },
-      {
-        "type": "heading",
-        "content": "Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries"
-      },
-      {
-        "type": "heading",
-        "content": "Nancy Mace Is Burning It Down On Her Way Out: ‘F--k You, People Need to Go to Jail’"
-      },
-      {
-        "type": "text",
-        "content": "The album’s best songs come toward the end, and they’re anything but quiet. The intro the Edge plays on “The Greatest Show on Earth” begins like a Joshua Tree single but then the guitar echoes shift out of phase, similar to Refused’s “The Shape of Punk to Come,” perhaps to show they’re in a new era. Then they settle into a gentle rumination on love, aging, and God. “Is this a church of love or fear?” Bono sings. “Have we made God feel like a stranger here?” Meanwhile, he repeats words for extra hooky oomph on the Martin Garrix co-produced “Glorify,” singing, “They’re looking for you to glorify, glorify.” And “Midnight Sunshine” feels like it could be both a sex jam and an end-of-the-world party song, since Bono’s lyrics — “In the dark, we discover midnight sunshine” — are open to interpretation."
-      },
-      {
-        "type": "text",
-        "content": "Carnaval ends with “Torn,” a country-ish duet with Dolly Parton in her final recorded vocal , which recalls Johnny Cash’s appearance on the band’s Zooropa . Just like “Sunday Bloody Sunday,” U2’s chronicle of the division wrought by Ireland’s troubles decades earlier, it’s not a “rebel song” but a humanitarian plea. Parton sounds emotional and cracked, and Bono deepens his voice for maximum gravitas as they describe “a family at war.” Neither Parton nor Bono calls out Republicans and Democrats, Catholics and Protestants, or any other ideologically divided people. It’s clear that Parton and U2 just want everyone in the world to try to understand one another on a fundamental level, before it’s too late. That is what U2 are trying to do."
-      }
-    ],
-    "category": "review",
-    "rating": null
-  },
-  {
-    "id": "https://www.rollingstone.com/?p=1235653832",
-    "title": "Willi Carlisle Says Life Is Dead Serious, Life Is a Joke on the Brilliant ‘Universal Bubba’",
-    "url": "https://www.rollingstone.com/music/music-album-reviews/willi-carlisle-the-universal-bubba-1235653832/",
-    "source": "Rolling Stone",
-    "published_at": "2026-11-06T17:18:26+00:00",
-    "summary": "The Ozarks songwriter celebrates all of America’s characters in their heartbreaking, funny, and hardworking glory on a double album produced by Tyler Childers",
-    "image": "https://www.rollingstone.com/wp-content/uploads/2026/11/DSC_6578.jpg?w=1600&h=900&crop=1",
-    "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/themes/vip/pmc-rollingstone-2022/assets/src/svg/google-preferred.svg",
-        "alt": ""
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2026/11/DSC_6578.jpg?w=1581&h=1046&crop=1",
-        "alt": "Willi Carlisle sings of America, old and weird, on his double album ‘The Universal Bubba.’ Brooke Cooper*"
-      },
-      {
-        "type": "text",
-        "content": "This week, states that most people never imagined could ever turn blue did just that, as part of a massive Democratic sweep in the midterm elections. Most people, that is, except for the residents actually living in them. Texas, Kansas, Iowa, possibly even Mississippi. No place is a monolith, and our country is a rich, vibrant, and diverse place in every corner, where real people rarely line up with the stereotypes we thrust upon them. They may not all be Instagram-glamorous, but they believe in meaningful work, family (chosen, born or both), and a good joke. They love hard, they struggle, and they get shit done."
-      },
-      {
-        "type": "text",
-        "content": "That’s who Willi Carlisle , the Kansas-born country songwriter, is singing about on his new Tyler Childers-produced double album, The Universal Bubba . It’s the place he is writing from, the stories he tells with equal parts craft, tenderness, and a lot of humor, and it proves that celebrating our differences is what helps us live in harmony. “I sing America old and weird, wide open borders and pioneers,” Carlisle sings on “The Universal Bubba, Part Two,” one of a pair of glorious Southern rockers. “Sing on a doubleshift ‘til I’m outta breath, a song about freedom, a song about death.”"
-      },
-      {
-        "type": "text",
-        "content": "America old and weird is the story of the brilliant Universal Bubba . It’s folk songs for the people in the Ozarks and Appalachia and hollers in between who get their story sung thanks to Carlisle’s endlessly vibrant mind. Recorded in a makeshift studio in the Bywater District of New Orleans with Childers and members of his ace band, the Food Stamps, The Universal Bubba feels both otherworldly and hilariously real, maybe because so many of us can easily be both things at once. You can explore Eastern religion and still top your yerba mate with a splash of bourbon on “Marlboro Vinyasa,” but you better be able to laugh at the absurdity. You can love your country but still think it’s brutal as hell as he does on “Master’s Hammer,” a folk offering to any wayward souls ready to rip it all up and start anew. Editor’s picks The 250 Greatest Albums of the 21st Century So Far The 100 Best TV Episodes of All Time The 500 Greatest Albums of All Time 100 Best Movies of the 21st Century"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2024/12/250-Greatest-Songs-of-the-21st-Century-THUMB.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "The 250 Greatest Albums of the 21st Century So Far"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2024/08/Best-Eps-of-All-Time-_-Final-1.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "The 100 Best TV Episodes of All Time"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2020/09/R1344_TOC_Greatest_Albums.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "The 500 Greatest Albums of All Time"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2025/06/Movies-of-the-21st-Cent_Final.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "100 Best Movies of the 21st Century"
-      },
-      {
-        "type": "text",
-        "content": "“I’m filled with grief, but I’m wild enough to win,” Carlisle sings as the harmonies ring like a wavelength we can all tap into to, humming out of the darkness. None of these things are actually paradoxes, unless you think people can’t be complex, strange, surprising. Carlisle sure as hell does, and he wants them all to shine. Trending Stories Frankie Valli's Cause of Death Revealed The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries Nancy Mace Is Burning It Down On Her Way Out: ‘F--k You, People Need to Go to Jail’"
-      },
-      {
-        "type": "heading",
-        "content": "Frankie Valli's Cause of Death Revealed"
-      },
-      {
-        "type": "heading",
-        "content": "The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening"
-      },
-      {
-        "type": "heading",
-        "content": "Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries"
-      },
-      {
-        "type": "heading",
-        "content": "Nancy Mace Is Burning It Down On Her Way Out: ‘F--k You, People Need to Go to Jail’"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2026/11/TheUniversalBubba_Cover.jpg?w=1024",
-        "alt": ""
-      },
-      {
-        "type": "text",
-        "content": "The Universal Bubba was the first time that the equally complex and probing Childers has produced a record other than his own, and it’s a delightfully perfect fit: the two artists met while Carlisle was on tour supporting Childers in Australia, and they quickly found a musical and spiritual kinship. Carlisle is a skilled picker, but he he’s not married to tradition — nor does it feel like he’s trying to intentionally escape from it either. Banjo and fiddle (on one song, “Bigger’n Dallas,” via Amanda Shires) are the record’s heart, but never its casing. It grooves, swings, it dances to the accordion on “Old Milwaukee Onestep.” And it all ends at the Chinese food buffet."
-      },
-      {
-        "type": "text",
-        "content": "“I wish you luck and health in business, in passion and divorce/I wish you imitation crab, wish you moo-shoo-pork,” Carlisle sings on his end-of-life prayer “Golden Dragon Buffet,” where his last request is to be sliced up and tossed in a pile of fried rice. It’s both absurd and heartbreaking, but maybe he has a point: How many of us spend more hours hunched over a greasy meal than we do with our fingers in the dirt? Life is dead serious, life is a total joke. Somewhere in between is what makes us human, and that’s where The Universal Bubba lingers."
-      }
-    ],
-    "category": "review",
-    "rating": null
-  },
-  {
-    "id": "https://www.rollingstone.com/?p=1235651962",
-    "title": "Dominic Fike Might Be Growing Up, But He’s Angsty as Ever",
-    "url": "https://www.rollingstone.com/music/music-album-reviews/dominic-fike-how-to-quit-smoking-review-1235651962/",
-    "source": "Rolling Stone",
-    "published_at": "2026-11-03T20:28:14+00:00",
-    "summary": "On his new album, How to Quit Smoking, Fike sketches out his anxieties while keeping his music refreshingly catchy",
-    "image": "https://www.rollingstone.com/wp-content/uploads/2026/11/dominic-fike-album-review.jpg?w=1600&h=900&crop=1",
-    "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/themes/vip/pmc-rollingstone-2022/assets/src/svg/google-preferred.svg",
-        "alt": ""
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2026/11/dominic-fike-album-review.jpg?w=1581&h=1054&crop=1",
-        "alt": "Jack Balaban*"
-      },
-      {
-        "type": "text",
-        "content": "Across How to Quit Smoking, it’s clear that Dominic Fike has mastered the art of a distinctively Dominic Fike sound. It’s in his distorted, sunburned guitars, in the quake of his voice as he sing-raps, in all of the Florida nostalgia baked into his lyrics. This is his third album, but it doesn’t feel so far removed from the 22-year-old kid who sparked a label war after uploading low-fi songs to SoundCloud in the late 2010s — and who went wildly viral for hits like “3 Nights” and “Babydoll,” the latter of which is still sitting high on the charts. The angst and anguish and the ability to come up with a damn good hook are still there, even if the pressures and the stress of adulthood have taken on aching new heights."
-      },
-      {
-        "type": "text",
-        "content": "How to Quit Smoking finds Fike at 30, now a dad and still figuring a lot of things out. Throughout his past albums, he’s detailed pretty clearly what he’s gone through: Fike recorded his first EP while under house arrest for battery of a police officer; when it started blowing up, he was in jail for violating his parole. Once Columbia won the label bidding war and signed Fike for a reported $4 million, he used a lot of that money to bail his mom out of prison, where she was serving time on drug charges. (“Everybody looking at me like I’m not invested/Bitch, you know how hard I was stressing?” he raps on “How Much Is Weed,” the jittery track that opened 2023’s excellent Sunburn .)"
-      },
-      {
-        "type": "text",
-        "content": "He’s outlined his journey with sobriety and addiction in his music, all while dealing with loneliness and some highly public breakups. His lyrics dwell on the things that he misses or wishes had gone differently, and How to Quit Smoking circles the same existential anxieties as Fike tries to kick bad habits and own up to mistakes. “I don’t even go up the street for a cup of ice,” he sings on the surprisingly sunny “Pangea.” “If I fuck it up, I’m going back to the hood.” On the dreamy “Cabby,” with Emma Ogier and Love Spells, he admits, “I’m not sanctified, I’m not Jesus Christ/But if this wine was water, I’d feel fit to drive.” It’s especially thrilling to see him pull in different guests across the album; Ogier also appears on the bouncy “Small Town” with Gabriel Jacoby; Grace Ives hops onto the smoky “Honeylove.” Editor’s picks The 250 Greatest Albums of the 21st Century So Far The 100 Best TV Episodes of All Time The 500 Greatest Albums of All Time 100 Best Movies of the 21st Century"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2024/12/250-Greatest-Songs-of-the-21st-Century-THUMB.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "The 250 Greatest Albums of the 21st Century So Far"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2024/08/Best-Eps-of-All-Time-_-Final-1.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "The 100 Best TV Episodes of All Time"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2020/09/R1344_TOC_Greatest_Albums.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "The 500 Greatest Albums of All Time"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2025/06/Movies-of-the-21st-Cent_Final.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "100 Best Movies of the 21st Century"
-      },
-      {
-        "type": "text",
-        "content": "There’s a void as he tries to give up his vices, and Fike is trying to find anything that’ll fill it: past memories, late-night drives, relationships he knows didn’t work out. But a lot of Fike’s songs can feel fleeting, like he’s too itchy to fully sit in whatever emotion he’s conjuring up. He traces a mood and moves on before revealing too much. He’s struggling on “Casting Call,” trying to reconnect with anyone who can help him escape for a while. “I’m sobrie, I’m sobri- I’m sober for right now,” he stammers on the song, suggesting he’s anything but — yet he doesn’t go any further into his turmoil. Most tracks barely hit the three-minute mark; a large majority end up as quick, two-minute sketches. Trending Stories Frankie Valli's Cause of Death Revealed The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries Nancy Mace Is Burning It Down On Her Way Out: ‘F--k You, People Need to Go to Jail’"
-      },
-      {
-        "type": "heading",
-        "content": "Frankie Valli's Cause of Death Revealed"
-      },
-      {
-        "type": "heading",
-        "content": "The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening"
-      },
-      {
-        "type": "heading",
-        "content": "Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries"
-      },
-      {
-        "type": "heading",
-        "content": "Nancy Mace Is Burning It Down On Her Way Out: ‘F--k You, People Need to Go to Jail’"
-      },
-      {
-        "type": "text",
-        "content": "And yet, even in their brevity, the songs are good, layered, and surprisingly upbeat. The opener, “Wallflower,” welcomes fans right in, with tons of intricate guitar work and rich textures folded into the production, not to mention endlessly catchy ways into each verse. “Squeeze” is infectiously bright; “White Keys” gets stuck in your head immediately. Fike is a particularly good live performer; a lot of these are begging for the gritty makeover he often gives his songs onstage. They’re indebted to alt-rock and especially Weezer, who joined Fike on Sunburn’ s standout “Think Fast.”"
-      },
-      {
-        "type": "text",
-        "content": "When Fike does lean into deeper, heavier feelings, he can land a serious gut punch. “Spotlight/Inner Child” closes the album, and it finally lays out everything he’s been searching for a way to say. He sets it up as a conversation with the artist Tay-K, who raps from prison, where he’s serving an 80-year sentence on multiple counts of murder and aggravated robbery. Fike lets it out as he invites him onto the song: “We been moving throughout the world, I just had a son,” he says. “We been touring a lot, I’m feeling disconnected from my home, um/And I’m growing up at the same time/And so it’s just, I don’t know, being 30, the culmination of all these things, being 30/I don’t know where you’re at with life right now/But I’d be curious to hear it.” Tay-K raps about his childhood hardships, his mom, and trying to stay connected to his inner child in his darkest moments. The two of them seem to land on a central idea that Fike sings about earlier in the song: “Whatever happens, up next, I will do my best.” Throughout the losses and grief and tantamount fuck-ups, he finds a way to get through."
-      }
-    ],
-    "category": "review",
-    "rating": null
+    "rating": null,
+    "tags": [
+      "Album"
+    ]
   },
   {
     "id": "https://www.rollingstone.com/?p=1235649228",
@@ -1553,11 +870,6 @@
     "summary": "The Texas rapper is living large and making hits, but that doesn’t always mean life is easy",
     "image": "https://www.rollingstone.com/wp-content/uploads/2026/10/bigX-album-review.jpg?w=1600&h=900&crop=1",
     "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/themes/vip/pmc-rollingstone-2022/assets/src/svg/google-preferred.svg",
-        "alt": ""
-      },
       {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2026/10/bigX-album-review.jpg?w=1581&h=1054&crop=1",
@@ -1666,160 +978,9 @@
       }
     ],
     "category": "review",
-    "rating": null
-  },
-  {
-    "id": "https://www.rollingstone.com/?p=1235637835",
-    "title": "On the New Queens of the Stone Age album, Josh Homme Picks Up the Pieces",
-    "url": "https://www.rollingstone.com/music/music-album-reviews/queens-of-the-stone-age-perfecth-review-1235637835/",
-    "source": "Rolling Stone",
-    "published_at": "2026-10-29T15:27:44+00:00",
-    "summary": "Taking a more introspective tone, the band's latest LP offers a toned-down, introspective version of its modern hard rock",
-    "image": "https://www.rollingstone.com/wp-content/uploads/2026/10/Queens-of-the-Stone-Age-review.jpg?crop=0px%2C141px%2C1800px%2C1014px&resize=1600%2C900",
-    "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/themes/vip/pmc-rollingstone-2022/assets/src/svg/google-preferred.svg",
-        "alt": ""
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2026/10/Queens-of-the-Stone-Age-review.jpg?w=1581&h=1054&crop=1",
-        "alt": "Andreas Neumann*"
-      },
-      {
-        "type": "text",
-        "content": "“I throw myself upon the tracks,” Josh Homme sings at the jagged, forlorn beginning of the ninth Queens of the Stone Age album. It’s just him and his acoustic guitar, and to drive home those lyrics, we hear the sound of an elevated train rushing by, as if we’re sitting with him in his lonely apartment on the worst part of town, a down-on-his-luck dude truly starting over. Indeed, Homme has had his struggles, including a messy public divorce, a child custody battle, and a recent cancer-related surgery. On Perfecth , he tries to build something new inside his wreckage. It’s his band’s most subdued and introspective work; where Queens’ last album, 2023’s In Times New Roman … , saw him strike out against the world while offering a nuanced, grown-up take on the kind of sleek hard rock that made QOTSA’s rep, this album sounds like it’s designed for brooding bedrooms not loud arenas. Trending Stories Frankie Valli's Cause of Death Revealed The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries Nancy Mace Is Burning It Down On Her Way Out: ‘F--k You, People Need to Go to Jail’"
-      },
-      {
-        "type": "heading",
-        "content": "Frankie Valli's Cause of Death Revealed"
-      },
-      {
-        "type": "heading",
-        "content": "The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening"
-      },
-      {
-        "type": "heading",
-        "content": "Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries"
-      },
-      {
-        "type": "heading",
-        "content": "Nancy Mace Is Burning It Down On Her Way Out: ‘F--k You, People Need to Go to Jail’"
-      },
-      {
-        "type": "text",
-        "content": "“Phantom Limb” is like an acoustic X-ray of a heavy-rock tune, with Homme singing about trying to pilot friendless isolation. He breaks out his best decadent English-rocker warble for acoustic songs like “From the Cliff” and “Easy Street,” as he wonders about the weird ins and outs of trying to trust new relationships. The latter song comes with a lyric that analogizes his experience to being “punched in the face” by bad luck, an unfortunate metaphor for someone who’s been accused of domestic violence by his ex-wife, Brody Dalle of the Distillers."
-      },
-      {
-        "type": "text",
-        "content": "The stuff that works here manages to blast past personal malaise with music that rocks. “Sunday” ties his best Bowie voice to a slithering Iggy Pop-style track as Homme sings about searching for solace in a cold world. “I’m a wreck, what did you expect,” he admits. With its low-slung riff and stuttering stomping groove, “Where the Goth Girls At” breaks past its less-than-promising title to deliver gutter-glam thrills. “Insignificant Other” is a Seventies Stones stroll backing lyrics that pick through the smoldering embers of a past he can’t rewrite. “We all make plans until life gets in the way and there’s nothing left of us to hold onto,” Homme sings, sounding genuinely depleted. He hasn’t always come off as the most sympathetic figure during his myriad personal upheavals, but here the sense of honest reckoning feels earned. It’s enough to make you hope he finds his way up off the mat."
-      }
-    ],
-    "category": "review",
-    "rating": null
-  },
-  {
-    "id": "https://www.rollingstone.com/?p=1235643070",
-    "title": "Chuwi’s Debut Album ‘Libertad’ Is As Powerful As It Is Catchy",
-    "url": "https://www.rollingstone.com/music/music-album-reviews/chuwis-album-libertad-review-bad-bunny-1235643070/",
-    "source": "Rolling Stone",
-    "published_at": "2026-10-15T15:09:07+00:00",
-    "summary": "The Puerto Rican quartet, known for collaborating with and opening for Bad Bunny, tackle colonialism, survival, and resistance on their new LP",
-    "image": "https://www.rollingstone.com/wp-content/uploads/2026/10/chuwi-album-review.jpg?crop=95px%2C0px%2C1705px%2C960px&resize=1600%2C900",
-    "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/themes/vip/pmc-rollingstone-2022/assets/src/svg/google-preferred.svg",
-        "alt": ""
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2026/10/chuwi-album-review.jpg?w=1581&h=1054&crop=1",
-        "alt": "Eric Rojas*"
-      },
-      {
-        "type": "text",
-        "content": "Two years ago, the Puerto Rican quartet Chuwi , made up of siblings Wester, Lorén, and Willy Aldarondo and their family friend Adrián Lopez, were a young indie band. They had two EPs under their belt and a small but devoted following on the island. Then Bad Bunny thrust them into the international spotlight by giving the band a feature, “Weltita,” on his blockbuster album Debi Tirar Más Fotos . In the months that followed, Chuwi performed at every show during Bad Bunny’s residency in Puerto Rico, recorded an NPR Tiny Desk concert, served as Bad Bunny’s opening act on the highest-grossing music tour of 2026, and found themselves on countless industry lists of up-and-coming bands to watch. Now, after a whirlwind ascent, the band is releasing their first full-length project, Libertad ."
-      },
-      {
-        "type": "text",
-        "content": "Chuwi’s music has captured audiences with their futuristic Caribbean-fusion sound. For their debut full-length album, the easiest path would have been to lean into the beachy, playful vibes of “Weltita.” But Libertad underscores that there is far too much at stake in Puerto Rico at this moment for the band to operate from a place of complacency. The album, produced by Wester and Willy, is intensely political, focused on the struggles of Puerto Ricans under U.S. colonial rule. In a departure from their previous work, the sonic landscape of the album is often dark and foreboding, matching the urgency of the political lyrics. But one of the most striking features of Libertad is that even its most intense tracks feature catchy melodies and irresistible grooves."
-      },
-      {
-        "type": "text",
-        "content": "The opening tracks of the album, including the previously released singles “Plei” and “Falta Algo,” begin light and breezy but get progressively more complex in sound and theme, as the songs describe the struggle for survival faced by Puerto Ricans, including gentrification, forced migration, water and power shortages, and escalating austerity measures imposed by the U.S."
-      },
-      {
-        "type": "text",
-        "content": "By “Bashiata,” Chuwi’s anger and anxiety is boiling over. Set to a downtempo bachata, the track features Lorén’s penetrating vocals filled with anguish at the impossible cycle of working endlessly to make ends meet. Sonically, Wester and Willy’s production incorporates distorted instrument samples that create the feeling of a haunted video game where players are on a perilous journey. But this journey is bringing them to the breaking point that pushes them into action. Editor’s picks The 250 Greatest Albums of the 21st Century So Far The 100 Best TV Episodes of All Time The 500 Greatest Albums of All Time 100 Best Movies of the 21st Century"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2024/12/250-Greatest-Songs-of-the-21st-Century-THUMB.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "The 250 Greatest Albums of the 21st Century So Far"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2024/08/Best-Eps-of-All-Time-_-Final-1.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "The 100 Best TV Episodes of All Time"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2020/09/R1344_TOC_Greatest_Albums.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "The 500 Greatest Albums of All Time"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2025/06/Movies-of-the-21st-Cent_Final.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "100 Best Movies of the 21st Century"
-      },
-      {
-        "type": "text",
-        "content": "In the second half of the album Libertad blossoms into a masterpiece, with its sonic intensity and searing political messages balanced by playful production. The tracks “Ay Mio,” “Cuco” and “Libertad,” in particular, are exceptional showcases of Chuwi’s ability to blend serious political lyrics with eclectic sounds. Inspired by the Cuban genres of pilón and timba, the funky “Ay Mio” rebels against the debt crisis in Puerto Rico that escalated when the members of the band were just children. This heavy content is balanced by a captivating hook that twists a popular children’s game in Puerto Rico called “1, 2, 3, Pescao.” Trending Stories Frankie Valli's Cause of Death Revealed The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries Nancy Mace Is Burning It Down On Her Way Out: ‘F--k You, People Need to Go to Jail’"
-      },
-      {
-        "type": "heading",
-        "content": "Frankie Valli's Cause of Death Revealed"
-      },
-      {
-        "type": "heading",
-        "content": "The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening"
-      },
-      {
-        "type": "heading",
-        "content": "Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries"
-      },
-      {
-        "type": "heading",
-        "content": "Nancy Mace Is Burning It Down On Her Way Out: ‘F--k You, People Need to Go to Jail’"
-      },
-      {
-        "type": "text",
-        "content": "Grounded in a charging rhythm blending Afro-Cuban abakuá and palo mayombe rhythms, “Cuco” (a boogeyman in Puerto Rican folklore) recounts the U.S. surveillance and assassination of many of Puerto Rico’s independence activists and leaders, including a member of the band’s family. The song was inspired by graffiti the band members saw as children that said “Cuco FBI.” The track weaves together experiences of colonialism, trauma, and resistance, with the innocence of childhood as a backdrop. The spiritual heart of the album is the title track “Libertad,” which builds on a slow and nostalgic cha-cha rhythm, evoking a Fifties Latin night club, and showcases Lorén’s intoxicating vocals as she describes a dream of a truly free Puerto Rico. The song grows in volume and in hope until it is shockingly interrupted by an ending that references the Jayuya Uprising of 1950, in which U.S. military planes bombed the Puerto Rican town of Jayuya to suppress growing nationalist sentiment."
-      },
-      {
-        "type": "text",
-        "content": "Libertad highlights that, in the face of suffocating and delimiting colonialism, Puerto Ricans have always fought for a better future. It announces Chuwi’s emergence as a powerful voice in that fight and one of the most important and exciting bands in Latin music today."
-      }
-    ],
-    "category": "review",
-    "rating": null
+    "rating": null,
+    "tags": [
+      "乐评"
+    ]
   }
 ]

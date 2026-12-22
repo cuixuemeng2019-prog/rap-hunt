@@ -1,0 +1,17 @@
+{
+  "comment": "配置你在 X (Twitter) 上关注的说唱音乐博主。支持三种接入方式：1) X_USER_ACCESS_TOKEN + X_USER_ID 自动同步你账号的 Following 时间线；2) X_BEARER_TOKEN 拉取下方 handles 列表；3) RSSHUB_BASE_URL 或下方 rss_feeds 免 API Key 拉取。",
+  "handles": [
+    "HipHopDX",
+    "XXL",
+    "HotNewHipHop",
+    "ComplexMusic",
+    "NFR_Podcast",
+    "Kurrco",
+    "OnThinIce",
+    "Rap",
+    "pitchfork"
+  ],
+  "rss_feeds": [],
+  "max_tweets_per_handle": 4,
+  "max_following_tweets": 30
+}

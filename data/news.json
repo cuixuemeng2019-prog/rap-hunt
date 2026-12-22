@@ -10,11 +10,6 @@
     "content_blocks": [
       {
         "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/themes/vip/pmc-rollingstone-2022/assets/src/svg/google-preferred.svg",
-        "alt": ""
-      },
-      {
-        "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2026/12/Rumi-Carter-jay-z-super-bowl-trailer.jpg?w=1581&h=1054&crop=1",
         "alt": "Blue Ivy Carter, Jay-Z and Rumi Carter at the Super Bowl LVIII Pregame on Feb. 11, 2024 in Las Vegas, NV. Kevin Mazur/Getty Images for Roc Nation"
       },
@@ -37,10 +32,6 @@
       {
         "type": "text",
         "content": "The trailer ends with the words: “Next Stop: Super Bowl LXI [Apple] Music Halftime Show.”"
-      },
-      {
-        "type": "text",
-        "content": "View this post on Instagram"
       },
       {
         "type": "text",
@@ -67,7 +58,10 @@
         "content": "Jay-Z confirmed himself as the headliner for Super Bowl LXI back in October. The music mogul has been a key figure in the decision-making process behind the halftime show since 2019 through Roc Nation’s ongoing co-production partnership with the NFL."
       }
     ],
-    "category": "news"
+    "category": "news",
+    "tags": [
+      "现场"
+    ]
   },
   {
     "id": "https://www.rollingstone.com/?p=1235681413",
@@ -78,11 +72,6 @@
     "summary": "Spears defended her ex after he addressed her abortion and cheating allegations on camera",
     "image": "https://www.rollingstone.com/wp-content/uploads/2026/12/britney-spears-justin-timberlake-doc-1.jpg?w=1600&h=900&crop=1",
     "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/themes/vip/pmc-rollingstone-2022/assets/src/svg/google-preferred.svg",
-        "alt": ""
-      },
       {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2026/12/britney-spears-justin-timberlake-doc-1.jpg?w=1581&h=1054&crop=1",
@@ -134,14 +123,13 @@
       },
       {
         "type": "text",
-        "content": "View this post on Instagram"
-      },
-      {
-        "type": "text",
         "content": "In his doc, Timberlake explained his version of how he and Spears came to the decision, which differs from Spears’ account of events. “This is something that we both agreed we’d never talk about. 20 years later, it’s being weaponized against me. That’s what hurt so much when the book came out,” he said in the series. “What I said to her was ‘Listen, at the end of the day, if you, we decide to keep this child, I am going to take care of you. I am going to take care of this child. If you decide to have this abortion, I will keep our secret forever.'”"
       }
     ],
-    "category": "news"
+    "category": "news",
+    "tags": [
+      "资讯"
+    ]
   },
   {
     "id": "https://www.rollingstone.com/?p=1235681143",
@@ -152,11 +140,6 @@
     "summary": "Stevie Van Zandt and the Four Seasons' Bob Gaudio also paid tribute to the legendary singer",
     "image": "https://www.rollingstone.com/wp-content/uploads/2026/12/frankie-valli-tributes.jpg?w=1600&h=900&crop=1",
     "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/themes/vip/pmc-rollingstone-2022/assets/src/svg/google-preferred.svg",
-        "alt": ""
-      },
       {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2026/12/frankie-valli-tributes.jpg?w=1581&h=1054&crop=1",
@@ -173,10 +156,6 @@
       {
         "type": "text",
         "content": "Sinatra ended her note by writing, “There will never be anyone else like Frankie. I love you, Frankie. Thank you for the music, the memories and the lifetime of friendship. My eyes will always adore you. Godspeed, old friend.”"
-      },
-      {
-        "type": "text",
-        "content": "View this post on Instagram"
       },
       {
         "type": "text",
@@ -219,7 +198,10 @@
         "content": "“As a songwriter, I was given an extraordinary gift in Frankie,” Gaudio said. “His voice could take something I had imagined and turn it into something greater than I ever envisioned.” He continued, “I have lost my partner, my dear friend, and an irreplaceable part of my life. I will forever be grateful that our paths crossed and that we had the privilege of taking this extraordinary journey together.”"
       }
     ],
-    "category": "news"
+    "category": "news",
+    "tags": [
+      "资讯"
+    ]
   },
   {
     "id": "https://www.rollingstone.com/?p=1235681145",
@@ -230,11 +212,6 @@
     "summary": "Butler said settlement talks are ongoing after Stefani \"cribbed\" elements of \"Christmas Wrapping\" for her song \"Shake the Snow Globe\"",
     "image": "https://www.rollingstone.com/wp-content/uploads/2026/12/The-Waitresses-gwen-stefani.jpg?crop=0px%2C0px%2C1800px%2C1014px&resize=1600%2C900",
     "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/themes/vip/pmc-rollingstone-2022/assets/src/svg/google-preferred.svg",
-        "alt": ""
-      },
       {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2026/12/The-Waitresses-gwen-stefani.jpg?w=1581&h=1054&crop=1",
@@ -285,7 +262,10 @@
         "content": "He also noted that Rodrigo reached out to him about “Take me Home (4 Christmas),” shared it with him over the summer, and invited Butler to see one of her recent concerts. Of Stefani and her team, Butler said, “Most critically, they did not reach out to me and say, ‘We’ve done something that has attributes of your song. We need to let you know and we need to work out some kind of arrangement.’ They did not do that. Olivia … cruised me to get my blessing. And I listened to her song and there were no actual elements that they cribbed. Vibe? Maybe.”"
       }
     ],
-    "category": "news"
+    "category": "news",
+    "tags": [
+      "资讯"
+    ]
   },
   {
     "id": "https://uproxx.com/?p=404364845",
@@ -325,7 +305,10 @@
         "content": "Honda Stage is the brand’s flagship platform for music, culture, and emerging talent. Building on Honda’s deep foundation of celebrating breakthrough artists and their journeys of discovery as they pursue their dreams, Honda Stage offers exclusive content and live experiences where fans can delve deeper into what inspires these artists. From breakout moments to unique expressions of fashion, dance and music culture, Honda Stage showcases their creativity, passion, and drive to make it big."
       }
     ],
-    "category": "news"
+    "category": "news",
+    "tags": [
+      "现场"
+    ]
   },
   {
     "id": "https://www.rollingstone.com/?p=1235680797",
@@ -336,11 +319,6 @@
     "summary": "The Brazilian guitarist was diagnosed with the disease in 2024, which has impacted his ability to play guitar",
     "image": "https://www.rollingstone.com/wp-content/uploads/2026/12/sergio-dias-os-mutantes-retirement.jpg?w=1600&h=900&crop=1",
     "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/themes/vip/pmc-rollingstone-2022/assets/src/svg/google-preferred.svg",
-        "alt": ""
-      },
       {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2026/12/sergio-dias-os-mutantes-retirement.jpg?w=1581&h=1054&crop=1",
@@ -361,10 +339,6 @@
       {
         "type": "text",
         "content": "According to Johns Hopkins Medicine , atypical Parkinsonism manifests in a series of neurological symptoms similar to Parkinson’s Disease, but do not respond to treatment with the drug levodopa. These progressive disorders include dementia with Lewy bodies, progressive supranuclear palsy, multiple system atrophy, and corticobasal syndrome. A cure for atypical Parkinsonism has not been found."
-      },
-      {
-        "type": "text",
-        "content": "View this post on Instagram"
       },
       {
         "type": "text",
@@ -395,7 +369,10 @@
         "content": "As the sole consistent member of Os Mutantes, Sérgio Dias led the charge on their 2006 reunion. Their 2009 album, Haih Or Amortecedor , was nominated for Best Brazilian Rock Album at the 2011 Latin Grammys. Their most recent album, Zzyzx , was released in 2020."
       }
     ],
-    "category": "news"
+    "category": "news",
+    "tags": [
+      "资讯"
+    ]
   },
   {
     "id": "https://www.rollingstone.com/?p=1235681073",
@@ -406,11 +383,6 @@
     "summary": "The legendary Four Seasons crooner died from pneumonia, a rep confirms to Rolling Stone",
     "image": "https://www.rollingstone.com/wp-content/uploads/2026/12/GettyImages-1463013520.jpg?w=1600&h=900&crop=1",
     "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/themes/vip/pmc-rollingstone-2022/assets/src/svg/google-preferred.svg",
-        "alt": ""
-      },
       {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2026/12/GettyImages-1463013520.jpg?w=1581&h=1054&crop=1",
@@ -457,7 +429,10 @@
         "content": "Earlier this month, Valli was hospitalized as a precautionary measure, with a rep saying at the time, “It is always an abundance of caution anytime [Valli] gets a sniffle.” While Valli’s family and team had hoped he’d be able to leave the hospital soon, he was eventually moved to the intensive care unit at the advice of his medical team."
       }
     ],
-    "category": "news"
+    "category": "news",
+    "tags": [
+      "资讯"
+    ]
   },
   {
     "id": "https://www.rollingstone.com/?p=1235680436",
@@ -468,11 +443,6 @@
     "summary": "Gaudio, who co-wrote many of the group’s biggest hits, remembered the handshake promise that that cemented his friendship and musical partnership with Valli",
     "image": "https://www.rollingstone.com/wp-content/uploads/2026/12/GettyImages-112448307.jpg?w=1600&h=900&crop=1",
     "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/themes/vip/pmc-rollingstone-2022/assets/src/svg/google-preferred.svg",
-        "alt": ""
-      },
       {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2026/12/GettyImages-112448307.jpg?w=1581&h=1054&crop=1",
@@ -531,7 +501,10 @@
         "content": "The statement added, “Frankie was known around the world for a voice unlike any other, a voice that became part of the soundtrack of generations. To us, he was so much more. He was family, a loyal friend, a mentor, and a man whose heart was every bit as extraordinary as the music he gave the world.”"
       }
     ],
-    "category": "news"
+    "category": "news",
+    "tags": [
+      "资讯"
+    ]
   },
   {
     "id": "https://www.rollingstone.com/?p=1235680404",
@@ -542,11 +515,6 @@
     "summary": "Organizers of the Indian Sneaker Festival said the drone that crashed into Drew Taggart was not associated with their team and profusely apologized",
     "image": "https://www.rollingstone.com/wp-content/uploads/2026/12/chainsmokers-drone-festival.jpg?w=1600&h=900&crop=1",
     "content_blocks": [
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/themes/vip/pmc-rollingstone-2022/assets/src/svg/google-preferred.svg",
-        "alt": ""
-      },
       {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2026/12/chainsmokers-drone-festival.jpg?w=1581&h=1054&crop=1",
@@ -563,10 +531,6 @@
       {
         "type": "text",
         "content": "The post continued: “For the last five years, ISF has been about bringing people, artists and cultures together. The safety and experience of everyone who is part of this festival mean everything to us. We are sincerely apologetic for this incident and grateful at the same time for Andrew’s big heart to finish their set regardless of this incident. We genuinely hope you and the people of ISF can forgive us for this incident.”"
-      },
-      {
-        "type": "text",
-        "content": "View this post on Instagram"
       },
       {
         "type": "text",
@@ -613,7 +577,10 @@
         "content": "The Chainsmokers released their Light Year EP last week."
       }
     ],
-    "category": "news"
+    "category": "news",
+    "tags": [
+      "现场"
+    ]
   },
   {
     "id": "https://uproxx.com/?p=404364964",
@@ -681,7 +648,10 @@
         "alt": "converse"
       }
     ],
-    "category": "news"
+    "category": "news",
+    "tags": [
+      "资讯"
+    ]
   },
   {
     "id": "https://uproxx.com/?p=404364862",
@@ -740,7 +710,10 @@
         "content": "The festival also had plenty of thoughtful touches. I particularly enjoyed that a DJ set kicked off on a side stage the moment main-stage performers wrapped, giving folks something to listen to as they grabbed food or wandered to a nearby area. And the karaoke cab, which let fans be stars themselves, never lacked eager participants. But my lasting impression will be of what the festival means to the attendees. I loved taking moments to soak in the surrounding skyscrapers, walk the harbor to and from the festival, and even notice those who didn’t buy tickets still surrounding the grounds to take in some of the music from afar. And while Clockenflap was an excellent excuse to see a part of the world that felt as far away as it gets, it mostly reminded me of how important these events are for local music fans, as a chance to catch artists they’d otherwise have to travel far to see. Working on both levels feels like the rarest kind of festival magic: a trip worth taking for those of us passing through, and a moment worth the wait for everyone who calls Hong Kong home."
       }
     ],
-    "category": "news"
+    "category": "news",
+    "tags": [
+      "现场"
+    ]
   },
   {
     "id": "https://uproxx.com/?p=404364776",
@@ -776,7 +749,10 @@
         "content": "Honda Stage is the brand’s flagship platform for music, culture, and emerging talent. Building on Honda’s deep foundation of celebrating breakthrough artists and their journeys of discovery as they pursue their dreams, Honda Stage offers exclusive content and live experiences where fans can delve deeper into what inspires these artists. From breakout moments to unique expressions of fashion, dance and music culture, Honda Stage showcases their creativity, passion, and drive to make it big."
       }
     ],
-    "category": "news"
+    "category": "news",
+    "tags": [
+      "资讯"
+    ]
   },
   {
     "id": "https://uproxx.com/?p=404364847",
@@ -787,7 +763,10 @@
     "summary": "UPROXX",
     "image": "https://uproxx.com/wp-content/uploads/2026/12/KASHUS_TIMELINE_Image-Set_Hero-Image.jpg?w=1600&h=660&crop=1",
     "content_blocks": [],
-    "category": "news"
+    "category": "news",
+    "tags": [
+      "资讯"
+    ]
   },
   {
     "id": "https://uproxx.com/?p=404363962",
@@ -955,7 +934,10 @@
         "content": "It still stings to talk about Tom Petty, but the music he left behind is something time can’t diminish, and this new box set captures his earliest days after Mudcrutch, giving real insight into how he found his own voice. Every configuration of Origins 1971-1978 is built around five albums: the first two Heartbreakers records, two collections of rarities and outtakes that each paint a different portrait of Petty, and the 1977 live session Live From The Record Plant . That adds up to 27 rarities, some of which have never been heard before. One of my favorite parts isn’t the music at all, though: The fanzine, with writing from legends David Fricke, Bud Scoppa, and Bob Harris, puts everything in context. At one end of the spectrum there’s an Uber Deluxe edition, and at the other a standalone release of the No Sleep Til L.A. rarities collection, so there’s a buy-in level for every Petty fan on your list, from casual listener to completist."
       }
     ],
-    "category": "news"
+    "category": "news",
+    "tags": [
+      "资讯"
+    ]
   },
   {
     "id": "https://uproxx.com/?p=404363965",
@@ -1121,7 +1103,10 @@
         "content": "It still stings a bit to talk about Tom Petty, as his death came as such a surprise, especially since he’d been performing so recently. But the legacy of music he left behind is something that time can’t diminish, and this new collection captures his earliest days following his work in Mudcrutch and gives new insight into how he found his own voice, collecting some of his best songs in a really special box set."
       }
     ],
-    "category": "news"
+    "category": "news",
+    "tags": [
+      "资讯"
+    ]
   },
   {
     "id": "https://uproxx.com/?p=404364578",
@@ -1163,12 +1148,11 @@
       {
         "type": "text",
         "content": "Stream MOSHIER★PIT now, and for more MARIS, check out her episode of Songs That Feel Like here to get a sense of the songs and artists that resonate with her:"
-      },
-      {
-        "type": "text",
-        "content": "View this post on Instagram"
       }
     ],
-    "category": "news"
+    "category": "news",
+    "tags": [
+      "EP"
+    ]
   }
 ]

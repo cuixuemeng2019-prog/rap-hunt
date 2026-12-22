@@ -1,168 +1,20 @@
 [
   {
-    "id": "https://drop-watch.com/artist/Chef%20QRE?country=RS",
-    "title": "Chef QRE",
-    "url": "https://drop-watch.com/artist/Chef%20QRE?country=RS",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T06:02:04.742001+00:00",
-    "summary": "来源：Drop-Watch",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
-  },
-  {
-    "id": "https://drop-watch.com/artist/Dollar%20Prync?country=CZ",
-    "title": "Dollar Prync",
-    "url": "https://drop-watch.com/artist/Dollar%20Prync?country=CZ",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T06:02:04.742180+00:00",
-    "summary": "来源：Drop-Watch",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
-  },
-  {
-    "id": "https://drop-watch.com/artist/MIKE",
-    "title": "MIKE",
-    "url": "https://drop-watch.com/artist/MIKE",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T06:02:04.742308+00:00",
-    "summary": "来源：Drop-Watch",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
-  },
-  {
     "id": "https://music.apple.com/us/album/hang-in-there-it-gets-worse/6836806428",
-    "title": "hang in there, it gets worse",
+    "title": "MIKE - Hang in There, It Gets Worse",
     "url": "https://music.apple.com/us/album/hang-in-there-it-gets-worse/6836806428",
     "source": "Drop-Watch",
     "published_at": "2026-12-22T06:02:04.742365+00:00",
-    "summary": "来源：Drop-Watch",
+    "summary": "Album · Apple Music 流媒体收听",
     "image": null,
     "image_type": "none",
-    "category": "releases"
-  },
-  {
-    "id": "https://drop-watch.com/artist/Max%20B",
-    "title": "Max B",
-    "url": "https://drop-watch.com/artist/Max%20B",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T06:02:04.742481+00:00",
-    "summary": "来源：Drop-Watch",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
-  },
-  {
-    "id": "https://drop-watch.com/artist/Cletus%20Strap",
-    "title": "Cletus Strap",
-    "url": "https://drop-watch.com/artist/Cletus%20Strap",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T06:02:04.742605+00:00",
-    "summary": "来源：Drop-Watch",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
-  },
-  {
-    "id": "https://drop-watch.com/artist/Sideshow",
-    "title": "Sideshow",
-    "url": "https://drop-watch.com/artist/Sideshow",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T06:02:04.742709+00:00",
-    "summary": "来源：Drop-Watch",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
-  },
-  {
-    "id": "https://drop-watch.com/artist/Omari%20Lyseight?country=GB",
-    "title": "Omari Lyseight",
-    "url": "https://drop-watch.com/artist/Omari%20Lyseight?country=GB",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T06:02:04.742820+00:00",
-    "summary": "来源：Drop-Watch",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
-  },
-  {
-    "id": "https://drop-watch.com/artist/Theravada",
-    "title": "Theravada",
-    "url": "https://drop-watch.com/artist/Theravada",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T06:02:04.742918+00:00",
-    "summary": "来源：Drop-Watch",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
-  },
-  {
-    "id": "https://drop-watch.com/artist/dj%20blackpower",
-    "title": "dj blackpower",
-    "url": "https://drop-watch.com/artist/dj%20blackpower",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T06:02:04.743018+00:00",
-    "summary": "来源：Drop-Watch",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
-  },
-  {
-    "id": "https://drop-watch.com/artist/Rbchmbrs",
-    "title": "Rbchmbrs",
-    "url": "https://drop-watch.com/artist/Rbchmbrs",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T06:02:04.743116+00:00",
-    "summary": "来源：Drop-Watch",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
-  },
-  {
-    "id": "https://drop-watch.com/artist/Chris%20Patrick",
-    "title": "Chris Patrick",
-    "url": "https://drop-watch.com/artist/Chris%20Patrick",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T06:02:04.743220+00:00",
-    "summary": "来源：Drop-Watch",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/albums/",
-    "title": "Albums",
-    "url": "https://respecta.is/albums/",
-    "source": "Respecta",
-    "published_at": "2026-12-22T06:02:05.287443+00:00",
-    "summary": "来源：Respecta",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/audio/lossless/",
-    "title": "Lossless",
-    "url": "https://respecta.is/audio/lossless/",
-    "source": "Respecta",
-    "published_at": "2026-12-22T06:02:05.287516+00:00",
-    "summary": "来源：Respecta",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/albums/144080-mike-hang-in-there-it-gets-worse.html",
-    "title": "Mike - Hang in There, It Gets Worse",
-    "url": "https://respecta.is/albums/144080-mike-hang-in-there-it-gets-worse.html",
-    "source": "Respecta",
-    "published_at": "2026-12-22T06:02:05.287584+00:00",
-    "summary": "来源：Respecta",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
+    "category": "releases",
+    "artist": "MIKE",
+    "release_type": "Album",
+    "tags": [
+      "Album",
+      "Apple Music"
+    ]
   },
   {
     "id": "https://respecta.is/albums/144079-lloyd-banks-money-in-the-bank-part-6.html",
@@ -170,10 +22,15 @@
     "url": "https://respecta.is/albums/144079-lloyd-banks-money-in-the-bank-part-6.html",
     "source": "Respecta",
     "published_at": "2026-12-22T06:02:05.287638+00:00",
-    "summary": "来源：Respecta",
+    "summary": "Album · 新发行收录（Respecta）",
     "image": null,
     "image_type": "none",
-    "category": "releases"
+    "category": "releases",
+    "artist": "Lloyd Banks",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ]
   },
   {
     "id": "https://respecta.is/albums/144078-ill-bill-ill-bill-is-the-future-vol-2-20th-anniversary-edition.html",
@@ -181,10 +38,15 @@
     "url": "https://respecta.is/albums/144078-ill-bill-ill-bill-is-the-future-vol-2-20th-anniversary-edition.html",
     "source": "Respecta",
     "published_at": "2026-12-22T06:02:05.287691+00:00",
-    "summary": "来源：Respecta",
+    "summary": "Deluxe · 新发行收录（Respecta）",
     "image": null,
     "image_type": "none",
-    "category": "releases"
+    "category": "releases",
+    "artist": "Ill Bill",
+    "release_type": "Deluxe",
+    "tags": [
+      "Deluxe"
+    ]
   },
   {
     "id": "https://respecta.is/albums/144077-don-trip-roosevelt.html",
@@ -192,43 +54,15 @@
     "url": "https://respecta.is/albums/144077-don-trip-roosevelt.html",
     "source": "Respecta",
     "published_at": "2026-12-22T06:02:05.287740+00:00",
-    "summary": "来源：Respecta",
+    "summary": "Album · 新发行收录（Respecta）",
     "image": null,
     "image_type": "none",
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/audio/",
-    "title": "Audio",
-    "url": "https://respecta.is/audio/",
-    "source": "Respecta",
-    "published_at": "2026-12-22T06:02:05.287782+00:00",
-    "summary": "来源：Respecta",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/audio/sng_rap/",
-    "title": "Russian Rap",
-    "url": "https://respecta.is/audio/sng_rap/",
-    "source": "Respecta",
-    "published_at": "2026-12-22T06:02:05.287825+00:00",
-    "summary": "来源：Respecta",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/audio/sng_rap/144076-rynochnye-otnosheniya-26.html",
-    "title": "Рыночные Отношения - 26",
-    "url": "https://respecta.is/audio/sng_rap/144076-rynochnye-otnosheniya-26.html",
-    "source": "Respecta",
-    "published_at": "2026-12-22T06:02:05.287873+00:00",
-    "summary": "来源：Respecta",
-    "image": null,
-    "image_type": "none",
-    "category": "releases"
+    "category": "releases",
+    "artist": "Don Trip",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ]
   },
   {
     "id": "https://respecta.is/albums/144075-the-underachievers-the-lords-of-flatbush-4.html",
@@ -236,10 +70,15 @@
     "url": "https://respecta.is/albums/144075-the-underachievers-the-lords-of-flatbush-4.html",
     "source": "Respecta",
     "published_at": "2026-12-22T06:02:05.287920+00:00",
-    "summary": "来源：Respecta",
+    "summary": "Album · 新发行收录（Respecta）",
     "image": null,
     "image_type": "none",
-    "category": "releases"
+    "category": "releases",
+    "artist": "The Underachievers",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ]
   },
   {
     "id": "https://respecta.is/albums/144074-bishop-lamont-the-night-before-christmas-when-that-crazy-shit-happened.html",
@@ -247,10 +86,15 @@
     "url": "https://respecta.is/albums/144074-bishop-lamont-the-night-before-christmas-when-that-crazy-shit-happened.html",
     "source": "Respecta",
     "published_at": "2026-12-22T06:02:05.287990+00:00",
-    "summary": "来源：Respecta",
+    "summary": "Album · 新发行收录（Respecta）",
     "image": null,
     "image_type": "none",
-    "category": "releases"
+    "category": "releases",
+    "artist": "Bishop Lamont",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ]
   },
   {
     "id": "https://respecta.is/audio/rnb/144073-va-death-row-records-oh-christmas-trees.html",
@@ -258,9 +102,15 @@
     "url": "https://respecta.is/audio/rnb/144073-va-death-row-records-oh-christmas-trees.html",
     "source": "Respecta",
     "published_at": "2026-12-22T06:02:05.288070+00:00",
-    "summary": "来源：Respecta",
+    "summary": "Compilation · 新发行收录（Respecta）",
     "image": null,
     "image_type": "none",
-    "category": "releases"
+    "category": "releases",
+    "artist": "VA",
+    "release_type": "Compilation",
+    "tags": [
+      "Compilation",
+      "R&B"
+    ]
   }
 ]

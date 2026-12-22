@@ -9,34 +9,107 @@ import feedparser
 import httpx
 from bs4 import BeautifulSoup
 
+from fetch_x_news import fetch_x_news
+from media_finder import find_artist_photo
 from translator import translate_items
 
 DATA_DIR = Path("data")
 DATA_DIR.mkdir(exist_ok=True)
+
+MAX_SAVED_ITEMS = 60
 
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
     ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "en-US,en;q=0.9",
 }
 
+# hiphop_only=True 表示该源本身垂直聚焦说唱/Hip-Hop/R&B；False 表示综合音乐媒体，需经说唱相关性过滤
 NEWS_FEEDS = [
-    {"name": "Rolling Stone", "url": "https://www.rollingstone.com/music/music-news/feed/"},
-    {"name": "Uproxx", "url": "https://uproxx.com/music/feed/"},
+    {"name": "HotNewHipHop", "url": "https://www.hotnewhiphop.com/rss/news.xml", "hiphop_only": True},
+    {"name": "HipHopMagz", "url": "https://hiphopmagz.com/feed/", "hiphop_only": True},
+    {"name": "HipHopDX", "url": "https://hiphopdx.com/rss/news.xml", "hiphop_only": True},
+    {"name": "XXL Mag", "url": "https://www.xxlmag.com/feed/", "hiphop_only": True},
+    {"name": "AllHipHop", "url": "https://allhiphop.com/feed/", "hiphop_only": True},
+    {"name": "Rap-Up", "url": "https://www.rap-up.com/feed/", "hiphop_only": True},
+    {"name": "Uproxx Hip-Hop", "url": "https://uproxx.com/music/hip-hop/feed/", "hiphop_only": True},
+    {"name": "Rolling Stone", "url": "https://www.rollingstone.com/music/music-news/feed/", "hiphop_only": False},
+    {"name": "Uproxx", "url": "https://uproxx.com/music/feed/", "hiphop_only": False},
 ]
 
 NEWS_HTML_SOURCES = [
-    {"name": "HotNewHipHop", "url": "https://www.hotnewhiphop.com/news"},
-    {"name": "Revolt", "url": "https://www.revolt.tv/news"},
+    {"name": "HotNewHipHop", "url": "https://www.hotnewhiphop.com/news", "hiphop_only": True},
+    {"name": "HipHopMagz", "url": "https://hiphopmagz.com/", "hiphop_only": True},
+    {"name": "Revolt", "url": "https://www.revolt.tv/news", "hiphop_only": True},
 ]
 
 REVIEW_FEEDS = [
-    {"name": "Pitchfork", "url": "https://pitchfork.com/feed/feed-album-reviews/rss"},
-    {"name": "Rolling Stone", "url": "https://www.rollingstone.com/music/music-album-reviews/feed/"},
-    {"name": "Shatter The Standards", "url": "https://www.shatterthestandards.com/feed"},
+    {"name": "Shatter The Standards", "url": "https://www.shatterthestandards.com/feed", "hiphop_only": True},
+    {"name": "HipHopDX", "url": "https://hiphopdx.com/rss/reviews.xml", "hiphop_only": True},
+    {"name": "Pitchfork", "url": "https://pitchfork.com/feed/feed-album-reviews/rss", "hiphop_only": False},
+    {"name": "Rolling Stone", "url": "https://www.rollingstone.com/music/music-album-reviews/feed/", "hiphop_only": False},
 ]
+
+# 说唱 / Hip-Hop 主题关键词（避免常见英文单词如 future / common / logic / bars 导致误判）
+HIPHOP_KEYWORDS_RE = re.compile(
+    r"\b("
+    r"hip[- ]?hop|rap|rapper|rappers|emcee|mixtape|freestyle|cypher|boom[- ]?bap|"
+    r"trap music|uk drill|chicago drill|ny drill|grime|cloud rap|rage rap|pluggn?b|g[- ]?funk|"
+    r"chopped and screwed|diss track|beatmaker|turntablist|spit(?:ting)? bars|16 bars|"
+    r"roc nation|def jam|top dawg|tde|pgLang|dreamville|griselda|cactus jack|"
+    r"young money|cash money|death row|bad boy records|aftermath|shady records|quality control|"
+    r"stones throw|rhymesayers|brainfeeder|mass appeal|maybach music|ovo sound|"
+    r"backwoodz|mello music|10k\.global|"
+    r"kendrick lamar|drake|j\.?\s*cole|kanye west|jay-?z|eminem|lil wayne|"
+    r"travis scott|metro boomin|playboi carti|tyler,?\s*the creator|"
+    r"a\$ap rocky|asap rocky|asap ferg|nicki minaj|cardi b|megan thee stallion|"
+    r"doja cat|glorilla|sexxy red|ice spice|doechii|little simz|noname|rapsody|"
+    r"snoop dogg|dr\.?\s*dre|50 cent|lloyd banks|raekwon|ghostface killah|wu-?tang|"
+    r"mf doom|madlib|j dilla|the alchemist|conductor williams|hit-?boy|"
+    r"pharrell|timbaland|swizz beatz|dj premier|pete rock|9th wonder|kaytranada|"
+    r"21 savage|young thug|gunna|lil baby|lil durk|lil uzi vert|kodak black|"
+    r"nba youngboy|rod wave|polo g|baby keem|denzel curry|freddie gibbs|"
+    r"benny the butcher|westside gunn|conway the machine|boldy james|rome streetz|"
+    r"billy woods|armand hammer|earl sweatshirt|navy blue|mach-?hommy|"
+    r"action bronson|joey bada\$\$|flatbush zombies|meechy darko|underachievers|"
+    r"pusha t|clipse|killer mike|run the jewels|danny brown|jpegmafia|"
+    r"schoolboy q|ab-?soul|jay rock|vince staples|isaiah rashad|big k\.?r\.?i\.?t\.?|lupe fiasco|"
+    r"mos def|yasiin bey|talib kweli|black thought|the roots|outkast|andre 3000|"
+    r"missy elliott|lauryn hill|busta rhymes|redman|method man|rakim|ice cube|"
+    r"tupac|2pac|notorious b\.?i\.?g\.?|biggie|mac miller|nipsey hussle|pop smoke|"
+    r"juice wrld|xxxtentacion|chief keef|gucci mane|rick ross|meek mill|big sean|"
+    r"wiz khalifa|kid cudi|jack harlow|central cee|stormzy|skepta|"
+    r"yeat|ken carson|destroy lonely|xaviersobased|nettspend|osamason|bigxthaplug|"
+    r"don toliver|quavo|offset|takeoff|migos|rae sremmurd|swae lee|ty dolla|"
+    r"vic spencer|don trip|ill bill|bishop lamont|max b|french montana|fabolous|"
+    r"jadakiss|cam'?ron|jim jones|dipset|g-?unit|bone thugs|three 6 mafia|juicy j|"
+    r"project pat|bun b|geto boys|curren\$y|larry june|dom kennedy|"
+    r"sza|frank ocean|the weeknd|brent faiyaz|summer walker|kehlani|joyce wrice|beyonc[eé]"
+    r")\b",
+    re.I,
+)
+
+JUNK_IMAGE_RE = re.compile(
+    r"(\.svg(\?|$)|/assets/src/|/wp-content/themes/|google-preferred|"
+    r"logo|avatar|icon|sprite|pixel|1x1|spacer|placeholder|badge|button|share|newsletter|"
+    r"gravatar\.com|doubleclick|googlesyndication|facebook\.com/tr)",
+    re.I,
+)
+
+JUNK_TEXT_RE = re.compile(
+    r"^("
+    r"no score yet,?\s*be the first to add\.?|"
+    r"view this post on instagram|a post shared by|"
+    r"subscribe|sign up|read more|follow us|copyright|all rights reserved|cookie|"
+    r"advertisement|sponsored|trending stories|most popular|recommended for you|"
+    r"related(?: stories| articles)?|get the latest|join our newsletter|"
+    r"share this article|leave a comment|loading\.\.\."
+    r")",
+    re.I,
+)
 
 
 def normalize_time(entry) -> str:
@@ -62,21 +135,58 @@ def clean_text(text: str, max_len: Optional[int] = None) -> str:
     return plain
 
 
-def extract_image_from_entry(entry) -> Optional[str]:
+def resolve_url(raw_url: str, base_url: str) -> str:
+    src = (raw_url or "").strip()
+    if not src or src.startswith("data:"):
+        return ""
+    if src.startswith("//"):
+        return "https:" + src
+    if src.startswith("http://") or src.startswith("https://"):
+        return src
+    try:
+        return str(httpx.URL(base_url).join(src))
+    except Exception:
+        return ""
+
+
+def is_valid_image_url(url: str) -> bool:
+    return bool(url) and url.startswith("http") and not JUNK_IMAGE_RE.search(url)
+
+
+def extract_img_src(img_tag, base_url: str) -> str:
+    for attr in ("data-src", "data-lazy-src", "data-original", "src"):
+        val = (img_tag.get(attr) or "").strip()
+        if val and not val.startswith("data:"):
+            resolved = resolve_url(val, base_url)
+            if is_valid_image_url(resolved):
+                return resolved
+    srcset = (img_tag.get("srcset") or img_tag.get("data-srcset") or "").strip()
+    if srcset:
+        parts = [p.strip().split(" ")[0] for p in srcset.split(",") if p.strip()]
+        for cand in reversed(parts):
+            resolved = resolve_url(cand, base_url)
+            if is_valid_image_url(resolved):
+                return resolved
+    return ""
+
+
+def extract_image_from_entry(entry, base_url: str = "") -> Optional[str]:
     if entry.get("media_content"):
         for m in entry.media_content:
-            url = m.get("url")
-            if url and url.startswith("http"):
+            url = resolve_url(m.get("url", ""), base_url)
+            if is_valid_image_url(url):
                 return url
     if entry.get("media_thumbnail"):
         for m in entry.media_thumbnail:
-            url = m.get("url")
-            if url and url.startswith("http"):
+            url = resolve_url(m.get("url", ""), base_url)
+            if is_valid_image_url(url):
                 return url
     if entry.get("enclosures"):
         for enc in entry.enclosures:
             if enc.get("type", "").startswith("image/") and enc.get("href"):
-                return enc["href"]
+                url = resolve_url(enc["href"], base_url)
+                if is_valid_image_url(url):
+                    return url
     html_blob = ""
     if entry.get("content"):
         html_blob = entry.content[0].get("value", "")
@@ -84,42 +194,230 @@ def extract_image_from_entry(entry) -> Optional[str]:
         html_blob = entry.get("summary", "")
     if html_blob:
         soup = BeautifulSoup(html_blob, "html.parser")
-        img = soup.find("img", src=True)
-        if img and img["src"].startswith("http"):
-            return img["src"]
+        for img in soup.find_all("img"):
+            url = extract_img_src(img, base_url)
+            if url:
+                return url
     return None
 
 
-def extract_rating_hint(text: str) -> Optional[float]:
-    match = re.search(r"\b([0-9](?:\.\d{1,2})?|10(?:\.0)?)\s*/\s*10\b", text)
-    if match:
-        val = float(match.group(1))
-        if 0 <= val <= 10:
-            return val
+def _normalize_rating_value(val: float, scale: float = 10.0) -> Optional[float]:
+    if scale <= 0:
+        return None
+    if scale == 5.0 and 0 <= val <= 5:
+        return round(val * 2.0, 1)
+    if scale == 10.0 and 0 <= val <= 10:
+        return round(val, 1)
+    if scale == 100.0 and 0 <= val <= 100:
+        return round(val / 10.0, 1)
     return None
+
+
+def extract_rating_from_text(text: str) -> Optional[float]:
+    if not text:
+        return None
+    m10 = re.search(r"\b([0-9](?:\.\d{1,2})?|10(?:\.0)?)\s*(?:/|out of)\s*10\b", text, re.I)
+    if m10:
+        return _normalize_rating_value(float(m10.group(1)), 10.0)
+    m5 = re.search(r"\b([0-5](?:\.\d)?)\s*(?:/|out of)\s*5(?:\s*stars?)?\b", text, re.I)
+    if m5:
+        return _normalize_rating_value(float(m5.group(1)), 5.0)
+    m_star = re.search(r"(?:rating|score)\s*[:：]\s*([0-9](?:\.\d{1,2})?|10(?:\.0)?)\b", text, re.I)
+    if m_star:
+        val = float(m_star.group(1))
+        if val <= 10:
+            return round(val, 1)
+    return None
+
+
+def extract_page_metadata(soup: BeautifulSoup, source_name: str = "") -> dict:
+    """从文章 HTML 的 JSON-LD、meta 和乐评评分节点提取评分、流派、Best New Music 等元信息。"""
+    meta = {
+        "rating": None,
+        "genres": [],
+        "artist": "",
+        "is_bnm": False,
+    }
+
+    # 1) JSON-LD 结构化数据（Pitchfork / Rolling Stone / HipHopDX 等常见）
+    for script in soup.find_all("script", type="application/ld+json"):
+        raw = script.string or script.get_text() or ""
+        if not raw.strip():
+            continue
+        try:
+            parsed = json.loads(raw)
+        except Exception:
+            continue
+        objs = parsed if isinstance(parsed, list) else [parsed]
+        expanded = []
+        for obj in objs:
+            if isinstance(obj, dict):
+                expanded.append(obj)
+                if isinstance(obj.get("@graph"), list):
+                    expanded.extend(g for g in obj["@graph"] if isinstance(g, dict))
+        for obj in expanded:
+            rr = obj.get("reviewRating")
+            if isinstance(rr, dict) and rr.get("ratingValue") is not None and meta["rating"] is None:
+                try:
+                    rv = float(rr["ratingValue"])
+                    best = float(rr.get("bestRating", 10))
+                    meta["rating"] = _normalize_rating_value(rv, best)
+                except Exception:
+                    pass
+            genre = obj.get("genre") or obj.get("articleSection")
+            if isinstance(genre, str):
+                meta["genres"].append(genre)
+            elif isinstance(genre, list):
+                meta["genres"].extend(str(g) for g in genre if g)
+            item_rev = obj.get("itemReviewed")
+            if isinstance(item_rev, dict) and not meta["artist"]:
+                by_artist = item_rev.get("byArtist")
+                if isinstance(by_artist, dict) and by_artist.get("name"):
+                    meta["artist"] = str(by_artist["name"]).strip()
+                elif isinstance(by_artist, list) and by_artist and isinstance(by_artist[0], dict):
+                    meta["artist"] = str(by_artist[0].get("name", "")).strip()
+
+    # 2) Pitchfork DOM 评分节点兜底
+    if meta["rating"] is None and source_name == "Pitchfork":
+        for sel in (
+            "[class*='ScoreCircle'] p",
+            "[class*='ScoreCircle']",
+            "[class*='Rating-']",
+            "[data-testid='ScoreCircle']",
+        ):
+            el = soup.select_one(sel)
+            if el:
+                txt = el.get_text(" ", strip=True)
+                m = re.match(r"^([0-9](?:\.\d)?|10(?:\.0)?)$", txt)
+                if m:
+                    meta["rating"] = round(float(m.group(1)), 1)
+                    break
+
+    # 3) 页面流派标签与 Best New Music 检测
+    page_text_head = clean_text(soup.get_text(" ", strip=True))[:1200]
+    if source_name == "Pitchfork":
+        if re.search(r"\bBest New (?:Music|Album|Reissue)\b", page_text_head, re.I):
+            meta["is_bnm"] = True
+        for el in soup.select("[class*='Genre'] a, [class*='InfoSlice'] a, meta[name='parsely-tags'], meta[name='keywords']"):
+            val = el.get("content") if el.name == "meta" else el.get_text(" ", strip=True)
+            if val:
+                meta["genres"].extend(v.strip() for v in str(val).split(",") if v.strip())
+
+    return meta
+
+
+def is_hiphop_related(
+    title: str,
+    summary: str = "",
+    tags_text: str = "",
+    genres: Optional[list[str]] = None,
+    blocks: Optional[list[dict]] = None,
+) -> bool:
+    """判断来自综合音乐媒体的内容是否与说唱 / Hip-Hop / R&B 强相关。"""
+    genre_blob = " ".join(genres or [])
+    if re.search(r"\b(rap|hip[- ]?hop|trap|drill|grime|r&b|rnb)\b", f"{tags_text} {genre_blob}", re.I):
+        return True
+    head_text = f"{title} {summary}"
+    if HIPHOP_KEYWORDS_RE.search(head_text):
+        return True
+    # 检查正文前 3 段，要求命中至少 2 次说唱关键词以防偶然提及
+    if blocks:
+        body_sample = " ".join(
+            b.get("content", "")
+            for b in blocks[:5]
+            if b.get("type") in ("text", "heading")
+        )
+        matches = HIPHOP_KEYWORDS_RE.findall(body_sample)
+        if len(set(m.lower() for m in matches)) >= 2:
+            return True
+    return False
+
+
+def infer_tags(
+    title: str,
+    summary: str = "",
+    category: str = "news",
+    rating: Optional[float] = None,
+    is_bnm: bool = False,
+    genres: Optional[list[str]] = None,
+) -> list[str]:
+    blob = f"{title} {summary} {' '.join(genres or [])}"
+    tags: list[str] = []
+
+    if is_bnm or (rating is not None and rating >= 8.2):
+        tags.append("高分推荐")
+    if re.search(r"\bmixtape\b", blob, re.I):
+        tags.append("Mixtape")
+    elif re.search(r"\bep\b", blob, re.I):
+        tags.append("EP")
+    elif re.search(r"\balbum\b", blob, re.I):
+        tags.append("Album")
+    elif re.search(r"\b(single|new song|drops new track|music video)\b", blob, re.I):
+        tags.append("Single")
+
+    if re.search(r"\b(roundup|best albums|best songs|list)\b", blob, re.I):
+        tags.append("盘点")
+    if re.search(r"\b(tour|festival|concert|halftime|performance|live)\b", blob, re.I):
+        tags.append("现场")
+    if re.search(r"\b(beef|diss|feud|lawsuit|arrest|court)\b", blob, re.I):
+        tags.append("热点")
+    if re.search(r"\b(interview|cover story|talks|opens up|podcast)\b", blob, re.I):
+        tags.append("专访")
+    if re.search(r"\b(underground|abstract|drumless|boom[- ]?bap|griselda|backwoodz)\b", blob, re.I):
+        tags.append("Underground")
+    if re.search(r"\b(r&b|rnb|neo[- ]?soul)\b", blob, re.I):
+        tags.append("R&B")
+    if re.search(r"\b(reissue|anniversary|classic|retrospective)\b", blob, re.I):
+        tags.append("经典回顾")
+
+    if not tags:
+        tags.append("乐评" if category == "review" else "资讯")
+
+    # 去重并最多保留 3 个
+    deduped = []
+    for t in tags:
+        if t not in deduped:
+            deduped.append(t)
+    return deduped[:3]
+
+
+def infer_artist_from_title(title: str) -> str:
+    m = re.search(r"\bby\s+([A-Za-z0-9$&\s'.-]+?)(?:\s*[\(|—–:]|$)", title)
+    if m:
+        return m.group(1).strip()
+    if " - " in title:
+        left = title.split(" - ", 1)[0].strip()
+        if 1 < len(left) <= 45:
+            return left
+    return ""
 
 
 def fetch_article_blocks(
     client: httpx.Client,
     url: str,
     fallback_text: str = "",
-) -> tuple[list[dict], Optional[str]]:
+    source_name: str = "",
+) -> tuple[list[dict], Optional[str], dict]:
     blocks: list[dict] = []
     og_image: Optional[str] = None
+    page_meta = {"rating": None, "genres": [], "artist": "", "is_bnm": False}
+
     try:
         resp = client.get(url, timeout=15.0, follow_redirects=True)
         if resp.status_code == 200:
             soup = BeautifulSoup(resp.text, "html.parser")
+            page_meta = extract_page_metadata(soup, source_name=source_name)
 
             meta_og = (
                 soup.find("meta", property="og:image")
                 or soup.find("meta", attrs={"name": "twitter:image"})
             )
-            if meta_og and str(meta_og.get("content", "")).startswith("http"):
-                og_image = str(meta_og["content"]).strip()
+            if meta_og:
+                cand = resolve_url(str(meta_og.get("content", "")), url)
+                if is_valid_image_url(cand):
+                    og_image = cand
 
             selectors = [
-                "article",
                 "[itemprop='articleBody']",
                 ".article-body",
                 ".article-content",
@@ -127,6 +425,8 @@ def fetch_article_blocks(
                 ".entry-content",
                 ".c-entry-content",
                 ".story-body",
+                ".body__inner-container",
+                "article",
                 "main",
             ]
             containers = [soup.select_one(sel) for sel in selectors]
@@ -135,8 +435,11 @@ def fetch_article_blocks(
 
             if container:
                 for junk in container.select(
-                    "script, style, noscript, nav, footer, aside, form, iframe, "
-                    ".ad, .ads, .advertisement, .related, .related-posts, .newsletter, .share, .social"
+                    "script, style, noscript, nav, footer, aside, form, iframe, svg, "
+                    ".ad, .ads, .advertisement, .related, .related-posts, .related-content, "
+                    ".newsletter, .share, .social, .pmc-adm, .c-related-links, "
+                    "[class*='Recirc'], [class*='Newsletter'], [class*='Related'], "
+                    "[data-testid*='Related'], [data-testid*='Newsletter'], [class*='Paywall']"
                 ):
                     junk.decompose()
 
@@ -147,50 +450,34 @@ def fetch_article_blocks(
                     if node.name == "img":
                         if node.find_parent("figure"):
                             continue
-                        src = (node.get("data-src") or node.get("data-lazy-src") or node.get("src") or "").strip()
-                        if src.startswith("//"):
-                            src = "https:" + src
-                        if (
-                            src.startswith("http")
-                            and src not in seen_imgs
-                            and not re.search(r"(logo|avatar|icon|sprite|pixel|1x1)", src, re.I)
-                        ):
+                        src = extract_img_src(node, url)
+                        if src and src not in seen_imgs:
                             seen_imgs.add(src)
                             blocks.append({"type": "image", "url": src, "alt": clean_text(node.get("alt", ""))})
                     elif node.name == "figure":
                         img = node.find("img")
                         if not img:
                             continue
-                        src = (img.get("data-src") or img.get("data-lazy-src") or img.get("src") or "").strip()
-                        if src.startswith("//"):
-                            src = "https:" + src
+                        src = extract_img_src(img, url)
                         caption = clean_text(
                             node.find("figcaption").get_text(" ", strip=True) if node.find("figcaption") else ""
                         )
-                        if (
-                            src.startswith("http")
-                            and src not in seen_imgs
-                            and not re.search(r"(logo|avatar|icon|sprite|pixel|1x1)", src, re.I)
-                        ):
+                        if src and src not in seen_imgs:
                             seen_imgs.add(src)
                             blocks.append({"type": "image", "url": src, "alt": caption})
                     else:
                         text = clean_text(node.get_text(" ", strip=True))
-                        min_len = 8 if node.name in ("h2", "h3", "blockquote") else 14
+                        min_len = 8 if node.name in ("h2", "h3", "blockquote") else 18
                         if len(text) < min_len or text in seen_texts:
                             continue
-                        if re.search(
-                            r"^(subscribe|sign up|read more|follow us|copyright|all rights reserved|cookie)",
-                            text,
-                            re.I,
-                        ):
+                        if JUNK_TEXT_RE.search(text):
                             continue
                         seen_texts.add(text)
                         blocks.append({
                             "type": "heading" if node.name in ("h2", "h3") else "text",
                             "content": text,
                         })
-                        if len(blocks) >= 60:
+                        if len(blocks) >= 55:
                             break
     except Exception as e:
         print(f"  [WARN] article fetch failed ({url}): {e}")
@@ -198,10 +485,10 @@ def fetch_article_blocks(
     if not any(b.get("type") in ("text", "heading") for b in blocks) and fallback_text:
         for para in re.split(r"(?<=[.!?])\s+|\n+", clean_text(fallback_text)):
             para = para.strip()
-            if len(para) >= 12:
+            if len(para) >= 14 and not JUNK_TEXT_RE.search(para):
                 blocks.append({"type": "text", "content": para})
 
-    return blocks, og_image
+    return blocks, og_image, page_meta
 
 
 def fetch_feed_group(
@@ -214,6 +501,7 @@ def fetch_feed_group(
     for feed_cfg in feeds:
         source_name = feed_cfg["name"]
         feed_url = feed_cfg["url"]
+        hiphop_only = feed_cfg.get("hiphop_only", False)
         print(f"Fetching [{category}] {source_name} -> {feed_url}")
         try:
             resp = client.get(feed_url, timeout=12.0, follow_redirects=True)
@@ -224,29 +512,75 @@ def fetch_feed_group(
             continue
 
         count = 0
-        for entry in parsed.entries:
+        skipped_non_hiphop = 0
+        # 对非垂直媒体多扫描几条 RSS，确保过滤后依然有足够说唱条目
+        scan_limit = limit_per_source * 3 if not hiphop_only else limit_per_source * 2
+
+        for entry in parsed.entries[:scan_limit]:
             if count >= limit_per_source:
                 break
-            title = (entry.get("title") or "").strip()
+            title = clean_text(entry.get("title") or "")
             link = (entry.get("link") or "").strip()
             if not title or not link:
                 continue
-            if source_name == "Shatter The Standards":
-                tags_text = " ".join(t.get("term", "") for t in entry.get("tags", [])).lower()
-                if "review" not in tags_text and "album" not in title.lower() and "review" not in title.lower():
-                    continue
-            summary = clean_text(entry.get("summary") or entry.get("description") or "", max_len=240)
-            image_url = extract_image_from_entry(entry)
 
+            tags_text = " ".join(t.get("term", "") for t in entry.get("tags", []))
+            if source_name == "Shatter The Standards":
+                t_low = f"{tags_text} {title}".lower()
+                if not any(k in t_low for k in ("review", "album", "mixtape", "roundup", "ep")):
+                    continue
+
+            summary = clean_text(entry.get("summary") or entry.get("description") or "", max_len=240)
+            # 先基于标题/摘要/RSS tags 快速过滤明显的非说唱条目，减少不必要的全文抓取请求
+            if not hiphop_only and category == "news":
+                if not is_hiphop_related(title, summary, tags_text):
+                    skipped_non_hiphop += 1
+                    continue
+
+            image_url = extract_image_from_entry(entry, base_url=link)
             raw_body = (
                 (entry.get("content")[0].get("value") if entry.get("content") else "")
                 or entry.get("summary")
                 or entry.get("description")
                 or ""
             )
-            content_blocks, og_img = fetch_article_blocks(client, link, fallback_text=raw_body)
+            content_blocks, og_img, page_meta = fetch_article_blocks(
+                client, link, fallback_text=raw_body, source_name=source_name
+            )
             if not image_url and og_img:
                 image_url = og_img
+
+            if not hiphop_only:
+                if not is_hiphop_related(
+                    title,
+                    summary,
+                    tags_text,
+                    genres=page_meta.get("genres"),
+                    blocks=content_blocks,
+                ):
+                    skipped_non_hiphop += 1
+                    continue
+
+            rating = None
+            if category == "review":
+                rating = page_meta.get("rating")
+                if rating is None:
+                    rating = extract_rating_from_text(f"{title} {summary}")
+                if rating is None and content_blocks:
+                    body_join = " ".join(
+                        b.get("content", "") for b in content_blocks if b.get("type") in ("text", "heading")
+                    )
+                    rating = extract_rating_from_text(body_join)
+
+            artist = page_meta.get("artist") or infer_artist_from_title(title)
+            tags = infer_tags(
+                title=title,
+                summary=summary,
+                category=category,
+                rating=rating,
+                is_bnm=page_meta.get("is_bnm", False),
+                genres=page_meta.get("genres"),
+            )
 
             item = {
                 "id": entry.get("id") or link,
@@ -258,12 +592,15 @@ def fetch_feed_group(
                 "image": image_url,
                 "content_blocks": content_blocks,
                 "category": category,
+                "tags": tags,
             }
+            if artist:
+                item["artist"] = artist
             if category == "review":
-                item["rating"] = extract_rating_hint(f"{title} {summary}")
+                item["rating"] = rating
             results.append(item)
             count += 1
-        print(f"  [OK] {source_name}: {count} items")
+        print(f"  [OK] {source_name}: {count} items (filtered non-hiphop: {skipped_non_hiphop})")
     return results
 
 
@@ -271,10 +608,14 @@ def fetch_html_news(
     client: httpx.Client,
     sources: list[dict],
     limit_per_source: int = 8,
+    existing_sources: Optional[set[str]] = None,
 ) -> list[dict]:
     results = []
+    existing_sources = existing_sources or set()
     for src in sources:
         name = src["name"]
+        if name in existing_sources:
+            continue
         url = src["url"]
         print(f"Fetching [news-html] {name} -> {url}")
         try:
@@ -287,32 +628,28 @@ def fetch_html_news(
 
         seen_links = set()
         count = 0
-        for a in soup.select("article a[href], h2 a[href], h3 a[href]"):
+        for a in soup.select("article a[href], h2 a[href], h3 a[href], [class*='card'] a[href], [class*='post'] a[href]"):
             if count >= limit_per_source:
                 break
             title = clean_text(a.get_text(" ", strip=True), max_len=140)
-            href = (a.get("href") or "").strip()
-            if not title or len(title) < 12 or not href:
+            href = resolve_url(a.get("href") or "", url)
+            if not title or len(title) < 14 or not href or href in seen_links:
                 continue
-            if href.startswith("/"):
-                href = str(httpx.URL(url).join(href))
-            if not href.startswith("http") or href in seen_links:
-                continue
-            if re.search(r"/(tag|category|author|login|about|contact|privacy|terms)(/|$)", href, re.I):
+            if re.search(r"/(tag|category|author|login|about|contact|privacy|terms|search|video)(/|$)", href, re.I):
                 continue
 
             container = a.find_parent(["article", "div", "li"])
             img_url = None
             if container:
-                img = container.find("img", src=True)
+                img = container.find("img")
                 if img:
-                    raw_src = (img.get("data-src") or img.get("src") or "").strip()
-                    if raw_src.startswith("//"):
-                        raw_src = "https:" + raw_src
-                    if raw_src.startswith("http") and not re.search(r"(logo|avatar|icon|sprite)", raw_src, re.I):
-                        img_url = raw_src
+                    cand = extract_img_src(img, url)
+                    if cand:
+                        img_url = cand
 
-            content_blocks, og_img = fetch_article_blocks(client, href, fallback_text=title)
+            content_blocks, og_img, page_meta = fetch_article_blocks(
+                client, href, fallback_text=title, source_name=name
+            )
             if not img_url and og_img:
                 img_url = og_img
 
@@ -323,6 +660,7 @@ def fetch_html_news(
                     break
 
             seen_links.add(href)
+            tags = infer_tags(title=title, summary=summary, category="news", genres=page_meta.get("genres"))
             results.append({
                 "id": href,
                 "title": title,
@@ -333,10 +671,35 @@ def fetch_html_news(
                 "image": img_url,
                 "content_blocks": content_blocks,
                 "category": "news",
+                "tags": tags,
             })
             count += 1
         print(f"  [OK] {name}: {count} items")
     return results
+
+
+def merge_with_existing(out_path: Path, fresh_items: list[dict], max_items: int = MAX_SAVED_ITEMS) -> list[dict]:
+    """将新抓条目与历史 JSON 按 URL 去重合并，防止个别抓取源临时故障导致页面清空。"""
+    existing: list[dict] = []
+    if out_path.exists():
+        try:
+            loaded = json.loads(out_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                existing = loaded
+        except Exception:
+            existing = []
+
+    merged_by_url: dict[str, dict] = {}
+    for item in existing:
+        if item.get("url"):
+            merged_by_url[item["url"]] = item
+    for item in fresh_items:
+        if item.get("url"):
+            merged_by_url[item["url"]] = item
+
+    unique_items = list(merged_by_url.values())
+    unique_items.sort(key=lambda x: x.get("published_at", ""), reverse=True)
+    return unique_items[:max_items]
 
 
 def dedupe_sort_translate(filename: str, items: list[dict]) -> None:
@@ -347,15 +710,61 @@ def dedupe_sort_translate(filename: str, items: list[dict]) -> None:
             continue
         seen.add(item["url"])
         unique_items.append(item)
-    unique_items.sort(key=lambda x: x["published_at"], reverse=True)
-
-    translate_items(unique_items)
 
     out_path = DATA_DIR / filename
+    if unique_items:
+        unique_items = merge_with_existing(out_path, unique_items, max_items=MAX_SAVED_ITEMS)
+    elif out_path.exists():
+        print(f"  [WARN] 本次未抓取到 {filename} 新条目，保留历史数据")
+        return
+
+    translate_items(unique_items, cache_path=out_path)
+
     out_path.write_text(json.dumps(unique_items, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"=> Saved {len(unique_items)} items to {out_path}\n")
 
 
+def enrich_missing_article_images(client: httpx.Client, items: list[dict]) -> None:
+    """若资讯/乐评原站无配图但明确涉及某位艺人，则仅检索该艺人真实高清照片，绝不虚构图片。"""
+    for item in items:
+        if item.get("image"):
+            item.setdefault("image_type", "article")
+            continue
+        artist = (item.get("artist") or "").strip()
+        if not artist:
+            m = HIPHOP_KEYWORDS_RE.search(item.get("title", ""))
+            if m:
+                cand = m.group(1).strip()
+                if cand.lower() not in ("hip hop", "hip-hop", "rap", "rapper", "rappers", "mixtape", "freestyle", "grime", "boom-bap"):
+                    artist = cand
+        if artist:
+            photo_url, img_type = find_artist_photo(client, artist)
+            if photo_url:
+                item["image"] = photo_url
+                item["image_type"] = img_type
+                continue
+        item.setdefault("image_type", "none")
+
+
 def main():
     with httpx.Client(headers=HEADERS) as client:
-        news_items = fetch_
+        x_news = fetch_x_news(client)
+        news_rss = fetch_feed_group(client, NEWS_FEEDS, category="news", limit_per_source=8)
+        rss_sources_with_data = {item["source"] for item in news_rss}
+        news_html = fetch_html_news(
+            client,
+            NEWS_HTML_SOURCES,
+            limit_per_source=8,
+            existing_sources=rss_sources_with_data,
+        )
+        all_news = x_news + news_rss + news_html
+        enrich_missing_article_images(client, all_news)
+        dedupe_sort_translate("news.json", all_news)
+
+        review_items = fetch_feed_group(client, REVIEW_FEEDS, category="review", limit_per_source=8)
+        enrich_missing_article_images(client, review_items)
+        dedupe_sort_translate("reviews.json", review_items)
+
+
+if __name__ == "__main__":
+    main()
