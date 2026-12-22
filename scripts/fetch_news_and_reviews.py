@@ -288,3 +288,74 @@ def fetch_html_news(
         seen_links = set()
         count = 0
         for a in soup.select("article a[href], h2 a[href], h3 a[href]"):
+            if count >= limit_per_source:
+                break
+            title = clean_text(a.get_text(" ", strip=True), max_len=140)
+            href = (a.get("href") or "").strip()
+            if not title or len(title) < 12 or not href:
+                continue
+            if href.startswith("/"):
+                href = str(httpx.URL(url).join(href))
+            if not href.startswith("http") or href in seen_links:
+                continue
+            if re.search(r"/(tag|category|author|login|about|contact|privacy|terms)(/|$)", href, re.I):
+                continue
+
+            container = a.find_parent(["article", "div", "li"])
+            img_url = None
+            if container:
+                img = container.find("img", src=True)
+                if img:
+                    raw_src = (img.get("data-src") or img.get("src") or "").strip()
+                    if raw_src.startswith("//"):
+                        raw_src = "https:" + raw_src
+                    if raw_src.startswith("http") and not re.search(r"(logo|avatar|icon|sprite)", raw_src, re.I):
+                        img_url = raw_src
+
+            content_blocks, og_img = fetch_article_blocks(client, href, fallback_text=title)
+            if not img_url and og_img:
+                img_url = og_img
+
+            summary = ""
+            for b in content_blocks:
+                if b.get("type") == "text":
+                    summary = clean_text(b.get("content", ""), max_len=200)
+                    break
+
+            seen_links.add(href)
+            results.append({
+                "id": href,
+                "title": title,
+                "url": href,
+                "source": name,
+                "published_at": datetime.now(timezone.utc).isoformat(),
+                "summary": summary,
+                "image": img_url,
+                "content_blocks": content_blocks,
+                "category": "news",
+            })
+            count += 1
+        print(f"  [OK] {name}: {count} items")
+    return results
+
+
+def dedupe_sort_translate(filename: str, items: list[dict]) -> None:
+    seen = set()
+    unique_items = []
+    for item in items:
+        if item["url"] in seen:
+            continue
+        seen.add(item["url"])
+        unique_items.append(item)
+    unique_items.sort(key=lambda x: x["published_at"], reverse=True)
+
+    translate_items(unique_items)
+
+    out_path = DATA_DIR / filename
+    out_path.write_text(json.dumps(unique_items, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"=> Saved {len(unique_items)} items to {out_path}\n")
+
+
+def main():
+    with httpx.Client(headers=HEADERS) as client:
+        news_items = fetch_
