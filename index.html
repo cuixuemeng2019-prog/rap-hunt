@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -14,7 +14,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           }
         }
@@ -22,85 +22,163 @@
     }
   </script>
   <style>
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-[#fafafa] text-[#111111] dark:bg-[#0d0d0d] dark:text-[#f0f0f0] transition-colors duration-200 min-h-screen">
-  <header class="sticky top-0 z-30 bg-[#fafafa]/90 dark:bg-[#0d0d0d]/90 backdrop-blur border-b border-black/10 dark:border-white/10">
-    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-6">
-        <a href="#" class="flex items-center gap-2 font-bold tracking-tight text-lg">
-          <span class="mono text-xs px-1.5 py-0.5 bg-black text-white dark:bg-white dark:text-black rounded">RH</span>
-          <span>RAP HUNT</span>
+<body class="bg-[#fcfcfc] text-[#111111] dark:bg-[#0b0b0b] dark:text-[#ececec] transition-colors duration-200 min-h-screen antialiased">
+
+  <!-- Sticky Minimal Header -->
+  <header class="sticky top-0 z-30 bg-[#fcfcfc]/90 dark:bg-[#0b0b0b]/90 backdrop-blur border-b border-black/[0.08] dark:border-white/[0.08]">
+    <div class="max-w-[820px] mx-auto px-4 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-5 min-w-0">
+        <a href="#" id="brandReset" class="flex items-center gap-2 shrink-0">
+          <span class="mono text-[11px] font-semibold px-1.5 py-0.5 bg-black text-white dark:bg-white dark:text-black rounded">RH</span>
+          <span class="font-bold tracking-tight text-[15px]">RAP HUNT</span>
         </a>
-        <nav class="hidden sm:flex items-center gap-1">
-          <button data-tab="news" class="tab-btn px-3 py-1.5 text-sm font-medium rounded-md transition">音乐资讯</button>
-          <button data-tab="releases" class="tab-btn px-3 py-1.5 text-sm font-medium rounded-md transition">新音乐</button>
-          <button data-tab="reviews" class="tab-btn px-3 py-1.5 text-sm font-medium rounded-md transition">音乐评论</button>
+        <nav class="hidden sm:flex items-center gap-1" id="desktopTabs">
+          <button data-tab="news" class="tab-btn px-2.5 py-1 text-[13px] font-medium rounded transition">音乐资讯</button>
+          <button data-tab="releases" class="tab-btn px-2.5 py-1 text-[13px] font-medium rounded transition">新音乐</button>
+          <button data-tab="reviews" class="tab-btn px-2.5 py-1 text-[13px] font-medium rounded transition">音乐评论</button>
         </nav>
       </div>
-      <div class="flex items-center gap-2">
-        <button id="reloadBtn" class="mono text-xs px-2.5 py-1.5 border border-black/15 dark:border-white/15 rounded hover:bg-black/5 dark:hover:bg-white/10 transition">↻ 刷新数据</button>
-        <button id="themeToggle" class="w-8 h-8 flex items-center justify-center border border-black/15 dark:border-white/15 rounded hover:bg-black/5 dark:hover:bg-white/10 transition text-sm">◐</button>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="bookmarkFilterBtn" title="只看收藏" class="mono text-[11px] px-2 py-1 border border-black/15 dark:border-white/15 rounded hover:bg-black/5 dark:hover:bg-white/10 transition">
+          ☆ <span id="bookmarkCount">0</span>
+        </button>
+        <button id="reloadBtn" title="重新读取 JSON" class="mono text-[11px] px-2 py-1 border border-black/15 dark:border-white/15 rounded hover:bg-black/5 dark:hover:bg-white/10 transition">
+          ↻
+        </button>
+        <button id="themeToggle" title="切换深浅色" class="w-7 h-7 flex items-center justify-center border border-black/15 dark:border-white/15 rounded hover:bg-black/5 dark:hover:bg-white/10 transition text-xs">
+          ◐
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Tabs -->
+    <div class="sm:hidden border-t border-black/[0.06] dark:border-white/[0.06] px-4 py-1.5 flex gap-1">
+      <button data-tab="news" class="tab-btn flex-1 py-1 text-xs font-medium rounded transition">音乐资讯</button>
+      <button data-tab="releases" class="tab-btn flex-1 py-1 text-xs font-medium rounded transition">新音乐</button>
+      <button data-tab="reviews" class="tab-btn flex-1 py-1 text-xs font-medium rounded transition">音乐评论</button>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-      <div class="flex flex-wrap items-center gap-1.5" id="sourceFilters"></div>
-      <input id="searchInput" type="text" placeholder="搜索标题、来源或关键词..."
-        class="w-full sm:w-64 px-3 py-1.5 text-sm bg-white dark:bg-[#161616] border border-black/15 dark:border-white/15 rounded focus:outline-none focus:border-black dark:focus:border-white" />
+  <!-- Main Single-Column Reading Stream -->
+  <main class="max-w-[820px] mx-auto px-4 pt-5 pb-16">
+
+    <!-- Sub Toolbar: Search + Meta -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0" id="sourceFilters"></div>
+      <div class="relative shrink-0">
+        <input id="searchInput" type="text" placeholder="搜索艺人、专辑或关键词..."
+          class="w-full sm:w-56 pl-3 pr-3 py-1.5 text-[13px] bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.1] dark:border-white/[0.1] rounded-md focus:outline-none focus:border-black/40 dark:focus:border-white/40 transition" />
+      </div>
     </div>
-    <div id="statusBar" class="mono text-xs text-black/50 dark:text-white/50 mb-4 flex items-center justify-between">
-      <span id="statusText">正在加载本地 JSON 数据...</span>
-      <span id="bookmarkCount">收藏: 0</span>
+
+    <!-- Meta Status Strip -->
+    <div class="flex items-center justify-between py-2 border-y border-black/[0.07] dark:border-white/[0.07] mono text-[11px] text-black/45 dark:text-white/45 mb-2">
+      <span id="statusText">正在同步最新数据...</span>
+      <span id="lastUpdated"></span>
     </div>
-    <div id="feedContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+    <!-- Tag Filters (auto appears when items have tags) -->
+    <div id="tagFilters" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2"></div>
+
+    <!-- Daily Grouped Feed -->
+    <div id="feedContainer"></div>
+
+    <!-- Load More Pagination -->
+    <div id="loadMoreWrap" class="hidden pt-8 flex justify-center">
+      <button id="loadMoreBtn" class="mono text-xs px-5 py-2 border border-black/15 dark:border-white/15 rounded-md hover:bg-black/5 dark:hover:bg-white/10 transition text-black/75 dark:text-white/75">
+        加载更多
+      </button>
+    </div>
   </main>
 
-  <div id="drawerOverlay" class="fixed inset-0 bg-black/40 z-40 hidden"></div>
-  <aside id="detailDrawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-white dark:bg-[#141414] z-50 border-l border-black/10 dark:border-white/10 transform translate-x-full transition-transform duration-200 flex flex-col">
-    <div class="px-5 py-4 border-b border-black/10 dark:border-white/10 flex items-center justify-between">
-      <span id="drawerSource" class="mono text-xs px-2 py-0.5 bg-black/5 dark:bg-white/10 rounded"></span>
-      <button id="closeDrawer" class="text-sm px-2 py-1 rounded hover:bg-black/5 dark:hover:bg-white/10">关闭 ✕</button>
+  <!-- Minimal Reading Drawer -->
+  <div id="drawerOverlay" class="fixed inset-0 bg-black/35 z-40 hidden"></div>
+  <aside id="detailDrawer" class="fixed top-0 right-0 h-full w-full max-w-[520px] bg-[#fcfcfc] dark:bg-[#111111] z-50 border-l border-black/10 dark:border-white/10 transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="px-5 h-14 border-b border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between shrink-0">
+      <span id="drawerMeta" class="mono text-[11px] text-black/55 dark:text-white/55 truncate pr-3"></span>
+      <button id="closeDrawer" class="mono text-xs px-2 py-1 rounded hover:bg-black/5 dark:hover:bg-white/10 shrink-0">ESC 关闭</button>
     </div>
-    <div id="drawerBody" class="p-5 overflow-y-auto flex-1 space-y-4"></div>
-    <div class="p-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3">
-      <button id="drawerBookmark" class="px-3 py-2 text-sm border border-black/15 dark:border-white/15 rounded hover:bg-black/5 dark:hover:bg-white/10 transition"></button>
-      <a id="drawerLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-sm font-medium bg-black text-white dark:bg-white dark:text-black rounded hover:opacity-85 transition">阅读原文 ↗</a>
+    <div id="drawerBody" class="p-6 overflow-y-auto flex-1 space-y-5"></div>
+    <div class="px-5 py-4 border-t border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between gap-3 shrink-0">
+      <button id="drawerBookmark" class="px-3 py-1.5 text-xs mono border border-black/15 dark:border-white/15 rounded hover:bg-black/5 dark:hover:bg-white/10 transition"></button>
+      <a id="drawerLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 text-xs font-medium bg-black text-white dark:bg-white dark:text-black rounded hover:opacity-85 transition">
+        阅读原文 ↗
+      </a>
     </div>
   </aside>
 
   <script>
+    const PAGE_SIZE = 20;
+
     const state = {
       tab: 'news',
       source: '全部',
+      tag: '全部',
       search: '',
+      onlyBookmarked: false,
+      visibleCount: PAGE_SIZE,
       data: { news: [], releases: [], reviews: [] },
       bookmarks: JSON.parse(localStorage.getItem('raphunt_bookmarks') || '[]'),
       currentItem: null
     };
-    const escapeHtml = (s = '') => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    const formatTime = (iso) => {
+
+    const escapeHtml = (s = '') => String(s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const formatRelative = (iso) => {
       if (!iso) return '';
       const d = new Date(iso);
       if (isNaN(d)) return '';
-      const h = Math.floor((Date.now() - d.getTime()) / 3600000);
-      if (h >= 0 && h < 1) return '刚刚';
-      if (h >= 1 && h < 24) return `${h}h 前`;
-      const day = Math.floor(h / 24);
-      if (day >= 1 && day < 7) return `${day}d 前`;
-      return `${d.getMonth()+1}/${d.getDate()}`;
+      const diffM = Math.floor((Date.now() - d.getTime()) / 60000);
+      if (diffM >= 0 && diffM < 1) return '刚刚';
+      if (diffM >= 1 && diffM < 60) return `${diffM}m 前`;
+      const diffH = Math.floor(diffM / 60);
+      if (diffH >= 1 && diffH < 24) return `${diffH}h 前`;
+      return `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     };
-    async function loadJsonSafe(p) {
-      try { const r = await fetch(`${p}?t=${Date.now()}`); if (!r.ok) return []; const j = await r.json(); return Array.isArray(j) ? j : []; }
-      catch { return []; }
+
+    const getDayKey = (iso) => {
+      if (!iso) return '未知日期';
+      const d = new Date(iso);
+      if (isNaN(d)) return '未知日期';
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    };
+
+    const formatDayLabel = (dayKey) => {
+      if (dayKey === '未知日期') return dayKey;
+      const now = new Date();
+      const todayKey = getDayKey(now.toISOString());
+      const yest = new Date(now.getTime() - 86400000);
+      const yestKey = getDayKey(yest.toISOString());
+      if (dayKey === todayKey) return `${dayKey} · 今天`;
+      if (dayKey === yestKey) return `${dayKey} · 昨天`;
+      return dayKey;
+    };
+
+    async function loadJsonSafe(path) {
+      try {
+        const res = await fetch(`${path}?t=${Date.now()}`);
+        if (!res.ok) return [];
+        const json = await res.json();
+        return Array.isArray(json) ? json : [];
+      } catch {
+        return [];
+      }
     }
+
     async function loadAllData() {
+      document.getElementById('statusText').textContent = '正在同步 data/*.json ...';
       const [news, reviews, releases] = await Promise.all([
         loadJsonSafe('./data/news.json'),
         loadJsonSafe('./data/reviews.json'),
@@ -109,101 +187,336 @@
       state.data = { news, reviews, releases };
       render();
     }
+
     function getFilteredItems() {
       let list = state.data[state.tab] || [];
-      if (state.source !== '全部') list = list.filter(i => i.source === state.source);
+      if (state.onlyBookmarked) {
+        list = list.filter(i => state.bookmarks.includes(i.url));
+      }
+      if (state.source !== '全部') {
+        list = list.filter(i => i.source === state.source);
+      }
+      if (state.tag !== '全部') {
+        list = list.filter(i => Array.isArray(i.tags) && i.tags.includes(state.tag));
+      }
       if (state.search.trim()) {
         const q = state.search.trim().toLowerCase();
-        list = list.filter(i => (i.title||'').toLowerCase().includes(q) || (i.summary||'').toLowerCase().includes(q) || (i.source||'').toLowerCase().includes(q));
+        list = list.filter(i =>
+          (i.title || '').toLowerCase().includes(q) ||
+          (i.title_en || '').toLowerCase().includes(q) ||
+          (i.summary || '').toLowerCase().includes(q) ||
+          (i.artist || '').toLowerCase().includes(q) ||
+          (i.source || '').toLowerCase().includes(q)
+        );
       }
       return list;
     }
-    function render() {
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        const active = b.dataset.tab === state.tab;
-        b.className = active
-          ? 'tab-btn px-3 py-1.5 text-sm font-medium rounded-md bg-black text-white dark:bg-white dark:text-black transition'
-          : 'tab-btn px-3 py-1.5 text-sm font-medium rounded-md text-black/60 dark:text-white/60 hover:bg-black/5 dark:hover:bg-white/10 transition';
+
+    function renderTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.tab;
+        btn.className = active
+          ? 'tab-btn px-2.5 py-1 text-[13px] font-medium rounded bg-black text-white dark:bg-white dark:text-black transition'
+          : 'tab-btn px-2.5 py-1 text-[13px] font-medium rounded text-black/55 dark:text-white/55 hover:text-black dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition';
       });
+    }
+
+    function renderSourceAndTags() {
       const list = state.data[state.tab] || [];
       const sources = ['全部', ...new Set(list.map(i => i.source).filter(Boolean))];
       if (!sources.includes(state.source)) state.source = '全部';
-      const sf = document.getElementById('sourceFilters');
-      sf.innerHTML = sources.map(s => `<button data-source="${escapeHtml(s)}" class="src-btn mono text-xs px-2.5 py-1 rounded border transition ${s===state.source ? 'bg-black text-white border-black dark:bg-white dark:text-black dark:border-white' : 'border-black/15 dark:border-white/15 text-black/70 dark:text-white/70 hover:bg-black/5 dark:hover:bg-white/10'}">${escapeHtml(s)}</button>`).join('');
-      sf.querySelectorAll('.src-btn').forEach(b => b.addEventListener('click', () => { state.source = b.dataset.source; render(); }));
 
+      const sf = document.getElementById('sourceFilters');
+      sf.innerHTML = sources.map(s => {
+        const active = s === state.source;
+        return `<button data-source="${escapeHtml(s)}" class="src-btn shrink-0 mono text-[11px] px-2 py-1 rounded border transition ${
+          active
+            ? 'bg-black text-white border-black dark:bg-white dark:text-black dark:border-white'
+            : 'border-transparent text-black/55 dark:text-white/55 hover:bg-black/[0.05] dark:hover:bg-white/[0.08]'
+        }">${escapeHtml(s)}</button>`;
+      }).join('');
+      sf.querySelectorAll('.src-btn').forEach(b => b.addEventListener('click', () => {
+        state.source = b.dataset.source;
+        state.visibleCount = PAGE_SIZE;
+        render();
+      }));
+
+      const allTags = [...new Set(list.flatMap(i => Array.isArray(i.tags) ? i.tags : []).filter(Boolean))];
+      const tf = document.getElementById('tagFilters');
+      if (!allTags.length) {
+        tf.classList.add('hidden');
+        state.tag = '全部';
+      } else {
+        tf.classList.remove('hidden');
+        const tags = ['全部', ...allTags.slice(0, 10)];
+        if (!tags.includes(state.tag)) state.tag = '全部';
+        tf.innerHTML = tags.map(t => {
+          const active = t === state.tag;
+          return `<button data-tag="${escapeHtml(t)}" class="tag-btn shrink-0 mono text-[11px] px-2 py-0.5 rounded transition ${
+            active
+              ? 'bg-black/10 dark:bg-white/15 text-black dark:text-white font-medium'
+              : 'text-black/45 dark:text-white/45 hover:text-black dark:hover:text-white'
+          }">${t === '全部' ? '#全部' : '#' + escapeHtml(t)}</button>`;
+        }).join('');
+        tf.querySelectorAll('.tag-btn').forEach(b => b.addEventListener('click', () => {
+          state.tag = b.dataset.tag;
+          state.visibleCount = PAGE_SIZE;
+          render();
+        }));
+      }
+    }
+
+    function renderRow(item, globalIdx) {
+      const saved = state.bookmarks.includes(item.url);
+      const tagsHtml = (Array.isArray(item.tags) ? item.tags.slice(0, 2) : [])
+        .map(t => `<span class="mono text-[10px] px-1.5 py-0.5 rounded bg-black/[0.04] dark:bg-white/[0.07] text-black/55 dark:text-white/55">#${escapeHtml(t)}</span>`)
+        .join('');
+
+      // Meta line shared across all 3 sections
+      const metaLine = `
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mono text-[11px] text-black/45 dark:text-white/45">
+          <span class="font-medium text-black/65 dark:text-white/65">${escapeHtml(item.source || '')}</span>
+          <span>·</span>
+          <span>${formatRelative(item.published_at)}</span>
+          ${item.release_type ? `<span>·</span><span>${escapeHtml(item.release_type)}</span>` : ''}
+          ${saved ? '<span class="text-amber-600 dark:text-amber-400">★</span>' : ''}
+          ${tagsHtml}
+        </div>
+      `;
+
+      // Releases layout: 1:1 square cover on the left
+      if (state.tab === 'releases') {
+        const cover = item.image
+          ? `<img src="${escapeHtml(item.image)}" loading="lazy" alt="" onerror="this.parentElement.innerHTML='<span class=\\'mono text-[10px] text-black/35 dark:text-white/35\\'>NO COVER</span>'" class="w-full h-full object-cover" />`
+          : `<span class="mono text-[10px] text-black/35 dark:text-white/35">${escapeHtml((item.release_type || 'NEW').slice(0, 6).toUpperCase())}</span>`;
+        return `
+          <article data-idx="${globalIdx}" class="feed-row group py-4 flex items-start gap-4 cursor-pointer hover:bg-black/[0.015] dark:hover:bg-white/[0.02] -mx-2 px-2 rounded transition">
+            <div class="w-16 h-16 shrink-0 rounded-md overflow-hidden bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.08] flex items-center justify-center">
+              ${cover}
+            </div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <h2 class="text-[15px] font-semibold leading-snug group-hover:underline underline-offset-2 decoration-1">
+                ${escapeHtml(item.title)}
+              </h2>
+              ${item.summary && item.summary !== `来源：${item.source}` ? `<p class="text-[13px] text-black/55 dark:text-white/55 line-clamp-2 leading-relaxed">${escapeHtml(item.summary)}</p>` : ''}
+              ${metaLine}
+            </div>
+          </article>
+        `;
+      }
+
+      // Reviews layout: Mono rating anchor on the right
+      if (state.tab === 'reviews') {
+        const hasRating = item.rating !== null && item.rating !== undefined && item.rating !== '';
+        const isHigh = hasRating && Number(item.rating) >= 8.0;
+        const ratingBlock = hasRating ? `
+          <div class="w-14 h-14 shrink-0 rounded-md border flex flex-col items-center justify-center ${
+            isHigh
+              ? 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300'
+              : 'border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.04] text-black/80 dark:text-white/80'
+          }">
+            <span class="mono text-[16px] font-semibold leading-none">${escapeHtml(item.rating)}</span>
+            <span class="mono text-[9px] opacity-60 mt-1">/ 10</span>
+          </div>
+        ` : '';
+        return `
+          <article data-idx="${globalIdx}" class="feed-row group py-4 flex items-start justify-between gap-4 cursor-pointer hover:bg-black/[0.015] dark:hover:bg-white/[0.02] -mx-2 px-2 rounded transition">
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <h2 class="text-[15px] font-semibold leading-snug group-hover:underline underline-offset-2 decoration-1">
+                ${escapeHtml(item.title)}
+              </h2>
+              ${item.summary ? `<p class="text-[13px] text-black/60 dark:text-white/60 line-clamp-2 leading-relaxed">${escapeHtml(item.summary)}</p>` : ''}
+              ${metaLine}
+            </div>
+            ${ratingBlock}
+          </article>
+        `;
+      }
+
+      // News layout: Text left, fixed compact thumbnail right (if real image exists)
+      const thumb = item.image ? `
+        <div class="w-[104px] h-[68px] sm:w-[120px] sm:h-[76px] shrink-0 rounded-md overflow-hidden bg-black/[0.04] dark:bg-white/[0.05] border border-black/[0.05] dark:border-white/[0.06]">
+          <img src="${escapeHtml(item.image)}" loading="lazy" alt="" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover" />
+        </div>
+      ` : '';
+      return `
+        <article data-idx="${globalIdx}" class="feed-row group py-4 flex items-start justify-between gap-4 cursor-pointer hover:bg-black/[0.015] dark:hover:bg-white/[0.02] -mx-2 px-2 rounded transition">
+          <div class="flex-1 min-w-0 space-y-1.5">
+            <h2 class="text-[15px] font-semibold leading-snug group-hover:underline underline-offset-2 decoration-1">
+              ${escapeHtml(item.title)}
+            </h2>
+            ${item.summary ? `<p class="text-[13px] text-black/60 dark:text-white/60 line-clamp-2 leading-relaxed">${escapeHtml(item.summary)}</p>` : ''}
+            ${metaLine}
+          </div>
+          ${thumb}
+        </article>
+      `;
+    }
+
+    function renderFeed() {
       const items = getFilteredItems();
-      document.getElementById('statusText').textContent = `当前 ${items.length} 条（news: ${state.data.news.length} / reviews: ${state.data.reviews.length} / releases: ${state.data.releases.length}）`;
-      document.getElementById('bookmarkCount').textContent = `收藏: ${state.bookmarks.length}`;
-      const c = document.getElementById('feedContainer');
-      if (!items.length) {
-        c.innerHTML = `<div class="col-span-full py-16 text-center border border-dashed border-black/20 dark:border-white/20 rounded-lg text-sm text-black/60 dark:text-white/60">${state.tab==='releases' ? '新音乐 releases.json 还未生成' : '暂无数据'}</div>`;
+      const visibleItems = items.slice(0, state.visibleCount);
+      const container = document.getElementById('feedContainer');
+
+      document.getElementById('bookmarkCount').textContent = state.bookmarks.length;
+      const bmBtn = document.getElementById('bookmarkFilterBtn');
+      bmBtn.className = state.onlyBookmarked
+        ? 'mono text-[11px] px-2 py-1 border border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-300 rounded transition'
+        : 'mono text-[11px] px-2 py-1 border border-black/15 dark:border-white/15 rounded hover:bg-black/5 dark:hover:bg-white/10 transition';
+
+      document.getElementById('statusText').textContent =
+        `共 ${items.length} 条${state.onlyBookmarked ? '收藏' : ''} · 资讯 ${state.data.news.length} / 新音乐 ${state.data.releases.length} / 评论 ${state.data.reviews.length}`;
+
+      const latestIso = items[0]?.published_at;
+      document.getElementById('lastUpdated').textContent = latestIso ? `最新: ${formatRelative(latestIso)}` : '';
+
+      if (!visibleItems.length) {
+        container.innerHTML = `<div class="py-16 text-center text-sm text-black/45 dark:text-white/45">没有匹配的内容</div>`;
+        document.getElementById('loadMoreWrap').classList.add('hidden');
         return;
       }
-      c.innerHTML = items.map((item, i) => {
-        const hasImg = !!item.image;
-        const rating = (item.rating !== null && item.rating !== undefined) ? `<span class="mono text-xs font-semibold px-1.5 py-0.5 bg-amber-400/20 text-amber-700 dark:text-amber-300 rounded">${escapeHtml(item.rating)} / 10</span>` : '';
-        const saved = state.bookmarks.includes(item.url);
-        return `<article data-idx="${i}" class="card cursor-pointer group bg-white dark:bg-[#141414] border border-black/10 dark:border-white/10 rounded-lg overflow-hidden hover:border-black/40 dark:hover:border-white/40 transition flex flex-col">
-          ${hasImg ? `<div class="aspect-video w-full overflow-hidden bg-black/5 dark:bg-white/5"><img src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" /></div>` : ''}
-          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="mono text-[11px] text-black/55 dark:text-white/55">${escapeHtml(item.source||'')}</span>
-                <div class="flex items-center gap-2">${rating}<span class="mono text-[11px] text-black/45 dark:text-white/45">${formatTime(item.published_at)}</span></div>
-              </div>
-              <h2 class="font-semibold text-[15px] leading-snug line-clamp-2 group-hover:underline">${escapeHtml(item.title)}</h2>
-              ${item.summary ? `<p class="text-xs text-black/60 dark:text-white/60 leading-relaxed line-clamp-3">${escapeHtml(item.summary)}</p>` : ''}
+
+      // Group by day (Daily Digest)
+      const groups = new Map();
+      visibleItems.forEach((item, idx) => {
+        const key = getDayKey(item.published_at);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push({ item, idx });
+      });
+
+      let html = '';
+      for (const [dayKey, entries] of groups.entries()) {
+        html += `
+          <section class="mt-5 first:mt-2">
+            <div class="mono text-[11px] font-medium text-black/45 dark:text-white/45 pb-1.5 border-b border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between">
+              <span>${formatDayLabel(dayKey)}</span>
+              <span>${entries.length}</span>
             </div>
-            <div class="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5 mono text-[11px] text-black/40 dark:text-white/40">
-              <span>${hasImg ? 'HAS IMAGE' : 'TEXT ONLY'}</span>
-              <span>${saved ? '★ 已收藏' : '点击详情'}</span>
+            <div class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
+              ${entries.map(e => renderRow(e.item, e.idx)).join('')}
             </div>
-          </div>
-        </article>`;
-      }).join('');
-      c.querySelectorAll('.card').forEach(el => el.addEventListener('click', () => openDrawer(items[Number(el.dataset.idx)])));
+          </section>
+        `;
+      }
+      container.innerHTML = html;
+
+      container.querySelectorAll('.feed-row').forEach(el => {
+        el.addEventListener('click', () => openDrawer(visibleItems[Number(el.dataset.idx)]));
+      });
+
+      const loadMoreWrap = document.getElementById('loadMoreWrap');
+      const remaining = items.length - visibleItems.length;
+      if (remaining > 0) {
+        loadMoreWrap.classList.remove('hidden');
+        document.getElementById('loadMoreBtn').textContent = `加载更多（剩余 ${remaining} 条）`;
+      } else {
+        loadMoreWrap.classList.add('hidden');
+      }
     }
+
     function openDrawer(item) {
       state.currentItem = item;
-      document.getElementById('drawerSource').textContent = `${item.source} · ${formatTime(item.published_at)}`;
+      document.getElementById('drawerMeta').textContent = `${item.source || ''} · ${getDayKey(item.published_at)}`;
       document.getElementById('drawerLink').href = item.url;
       updateBookmarkBtn();
+
       document.getElementById('drawerBody').innerHTML = `
         ${item.image ? `<img src="${escapeHtml(item.image)}" onerror="this.style.display='none'" class="w-full rounded-md border border-black/10 dark:border-white/10" />` : ''}
-        <h3 class="text-xl font-bold leading-snug">${escapeHtml(item.title)}</h3>
-        ${(item.rating !== null && item.rating !== undefined) ? `<div class="mono text-sm font-semibold text-amber-600 dark:text-amber-400">评分: ${escapeHtml(item.rating)} / 10</div>` : ''}
-        <p class="text-sm leading-relaxed text-black/75 dark:text-white/75">${escapeHtml(item.summary || '暂无摘要，点击下方按钮查看原文。')}</p>
-        <div class="pt-3 border-t border-black/10 dark:border-white/10 mono text-xs text-black/45 dark:text-white/45 break-all">${escapeHtml(item.url)}</div>
+        <div class="space-y-2">
+          <h3 class="text-[20px] font-bold leading-snug">${escapeHtml(item.title)}</h3>
+          ${item.title_en ? `<p class="text-[13px] text-black/45 dark:text-white/45 leading-snug">${escapeHtml(item.title_en)}</p>` : ''}
+        </div>
+        ${(item.rating !== null && item.rating !== undefined && item.rating !== '') ? `<div class="mono text-sm font-semibold text-amber-600 dark:text-amber-400">评分: ${escapeHtml(item.rating)} / 10</div>` : ''}
+        <p class="text-[14px] leading-relaxed text-black/80 dark:text-white/80">${escapeHtml(item.summary || '暂无摘要，点击下方按钮查看原文。')}</p>
+        ${item.summary_en ? `<div class="p-3 rounded bg-black/[0.03] dark:bg-white/[0.04] text-[12px] text-black/55 dark:text-white/55 leading-relaxed"><div class="mono text-[10px] mb-1 opacity-70">ORIGINAL</div>${escapeHtml(item.summary_en)}</div>` : ''}
+        <div class="pt-3 border-t border-black/[0.08] dark:border-white/[0.08] mono text-[11px] text-black/40 dark:text-white/40 break-all">${escapeHtml(item.url)}</div>
       `;
       document.getElementById('drawerOverlay').classList.remove('hidden');
       document.getElementById('detailDrawer').classList.remove('translate-x-full');
     }
+
     function closeDrawer() {
       document.getElementById('drawerOverlay').classList.add('hidden');
       document.getElementById('detailDrawer').classList.add('translate-x-full');
     }
+
     function updateBookmarkBtn() {
       if (!state.currentItem) return;
-      document.getElementById('drawerBookmark').textContent = state.bookmarks.includes(state.currentItem.url) ? '★ 取消收藏' : '☆ 收藏';
+      document.getElementById('drawerBookmark').textContent =
+        state.bookmarks.includes(state.currentItem.url) ? '★ 取消收藏' : '☆ 收藏';
     }
-    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.tab; state.source = '全部'; render(); }));
-    document.getElementById('searchInput').addEventListener('input', (e) => { state.search = e.target.value; render(); });
+
+    function render() {
+      renderTabs();
+      renderSourceAndTags();
+      renderFeed();
+    }
+
+    // Events
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        state.source = '全部';
+        state.tag = '全部';
+        state.visibleCount = PAGE_SIZE;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('brandReset').addEventListener('click', (e) => {
+      e.preventDefault();
+      state.source = '全部';
+      state.tag = '全部';
+      state.onlyBookmarked = false;
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      state.visibleCount = PAGE_SIZE;
+      render();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      state.visibleCount = PAGE_SIZE;
+      renderFeed();
+    });
+
+    document.getElementById('loadMoreBtn').addEventListener('click', () => {
+      state.visibleCount += PAGE_SIZE;
+      renderFeed();
+    });
+
+    document.getElementById('bookmarkFilterBtn').addEventListener('click', () => {
+      state.onlyBookmarked = !state.onlyBookmarked;
+      state.visibleCount = PAGE_SIZE;
+      renderFeed();
+    });
+
     document.getElementById('reloadBtn').addEventListener('click', loadAllData);
     document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
     document.getElementById('drawerOverlay').addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+
     document.getElementById('drawerBookmark').addEventListener('click', () => {
       if (!state.currentItem) return;
       const u = state.currentItem.url;
-      state.bookmarks = state.bookmarks.includes(u) ? state.bookmarks.filter(x => x !== u) : [...state.bookmarks, u];
+      state.bookmarks = state.bookmarks.includes(u)
+        ? state.bookmarks.filter(x => x !== u)
+        : [...state.bookmarks, u];
       localStorage.setItem('raphunt_bookmarks', JSON.stringify(state.bookmarks));
-      updateBookmarkBtn(); render();
+      updateBookmarkBtn();
+      renderFeed();
     });
+
     document.getElementById('themeToggle').addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
       localStorage.setItem('raphunt_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
     });
-    if (localStorage.getItem('raphunt_theme') === 'dark') document.documentElement.classList.add('dark');
+
+    if (localStorage.getItem('raphunt_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+
     loadAllData();
   </script>
 </body>
