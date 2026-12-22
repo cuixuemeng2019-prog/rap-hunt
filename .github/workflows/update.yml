@@ -26,8 +26,6 @@ jobs:
       - name: Fetch news and reviews
         run: python scripts/fetch_news_and_reviews.py
 
-      - name: Fetch releases
-        run: python scripts/fetch_releases.py
 
       - name: Commit updated JSON
         run: |
