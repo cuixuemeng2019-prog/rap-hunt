@@ -99,86 +99,107 @@ def extract_rating_hint(text: str) -> Optional[float]:
     return None
 
 
-def fetch_article_blocks(client: httpx.Client, url: str) -> tuple[list[dict], Optional[str]]:
-    """
-    二次请求原文页，按顺序提取图文块：
-    [{"type": "text", "content": "..."}, {"type": "image", "url": "...", "alt": "..."}]
-    同时返回兜底头图 og:image。
-    """
+def fetch_article_blocks(
+    client: httpx.Client,
+    url: str,
+    fallback_text: str = "",
+) -> tuple[list[dict], Optional[str]]:
     blocks: list[dict] = []
     og_image: Optional[str] = None
     try:
-        resp = client.get(url, timeout=12.0, follow_redirects=True)
-        if resp.status_code != 200:
-            return blocks, og_image
-        soup = BeautifulSoup(resp.text, "html.parser")
+        resp = client.get(url, timeout=15.0, follow_redirects=True)
+        if resp.status_code == 200:
+            soup = BeautifulSoup(resp.text, "html.parser")
 
-        # 1. 提取 og:image 作为头图兜底
-        meta_og = soup.find("meta", property="og:image")
-        if meta_og and meta_og.get("content", "").startswith("http"):
-            og_image = meta_og["content"]
+            meta_og = (
+                soup.find("meta", property="og:image")
+                or soup.find("meta", attrs={"name": "twitter:image"})
+            )
+            if meta_og and str(meta_og.get("content", "")).startswith("http"):
+                og_image = str(meta_og["content"]).strip()
 
-        # 2. 定位正文容器（适配常见媒体站结构）
-        container = (
-            soup.select_one("article")
-            or soup.select_one(".article-content, .post-content, .entry-content, .c-entry-content, main")
-        )
-        if not container:
-            return blocks, og_image
+            selectors = [
+                "article",
+                "[itemprop='articleBody']",
+                ".article-body",
+                ".article-content",
+                ".post-content",
+                ".entry-content",
+                ".c-entry-content",
+                ".story-body",
+                "main",
+            ]
+            containers = [soup.select_one(sel) for sel in selectors]
+            containers = [c for c in containers if c is not None]
+            container = max(containers, key=lambda c: len(c.find_all("p")), default=None)
 
-        # 3. 过滤无关噪声节点
-        for junk in container.select("script, style, nav, footer, aside, .ad, .advertisement, .related-posts, .newsletter"):
-            junk.decompose()
-
-        seen_imgs = set()
-        seen_texts = set()
-
-        for node in container.find_all(["p", "h2", "h3", "figure", "img", "blockquote"]):
-            if node.name == "img":
-                # 避免 figure 内的 img 重复抓取
-                if node.find_parent("figure"):
-                    continue
-                src = (node.get("data-src") or node.get("data-lazy-src") or node.get("src") or "").strip()
-                if src.startswith("//"):
-                    src = "https:" + src
-                if (
-                    src.startswith("http")
-                    and src not in seen_imgs
-                    and not re.search(r"(logo|avatar|icon|sprite|pixel|tracking|1x1)", src, re.I)
+            if container:
+                for junk in container.select(
+                    "script, style, noscript, nav, footer, aside, form, iframe, "
+                    ".ad, .ads, .advertisement, .related, .related-posts, .newsletter, .share, .social"
                 ):
-                    seen_imgs.add(src)
-                    blocks.append({"type": "image", "url": src, "alt": clean_text(node.get("alt", ""))})
-            elif node.name == "figure":
-                img = node.find("img")
-                if not img:
-                    continue
-                src = (img.get("data-src") or img.get("data-lazy-src") or img.get("src") or "").strip()
-                if src.startswith("//"):
-                    src = "https:" + src
-                caption = clean_text(node.find("figcaption").get_text(" ", strip=True) if node.find("figcaption") else "")
-                if (
-                    src.startswith("http")
-                    and src not in seen_imgs
-                    and not re.search(r"(logo|avatar|icon|sprite|pixel|1x1)", src, re.I)
-                ):
-                    seen_imgs.add(src)
-                    blocks.append({"type": "image", "url": src, "alt": caption})
-            else:
-                text = clean_text(node.get_text(" ", strip=True))
-                # 过滤过短的版权/按钮提示文字
-                if len(text) < 25 or text in seen_texts:
-                    continue
-                if re.search(r"^(subscribe|sign up|read more|follow us|copyright|all rights reserved)", text, re.I):
-                    continue
-                seen_texts.add(text)
-                blocks.append({
-                    "type": "heading" if node.name in ("h2", "h3") else "text",
-                    "content": text,
-                })
-                if len(blocks) >= 35:
-                    break
-    except Exception:
-        pass
+                    junk.decompose()
+
+                seen_imgs = set()
+                seen_texts = set()
+
+                for node in container.find_all(["p", "h2", "h3", "figure", "img", "blockquote", "li"]):
+                    if node.name == "img":
+                        if node.find_parent("figure"):
+                            continue
+                        src = (node.get("data-src") or node.get("data-lazy-src") or node.get("src") or "").strip()
+                        if src.startswith("//"):
+                            src = "https:" + src
+                        if (
+                            src.startswith("http")
+                            and src not in seen_imgs
+                            and not re.search(r"(logo|avatar|icon|sprite|pixel|1x1)", src, re.I)
+                        ):
+                            seen_imgs.add(src)
+                            blocks.append({"type": "image", "url": src, "alt": clean_text(node.get("alt", ""))})
+                    elif node.name == "figure":
+                        img = node.find("img")
+                        if not img:
+                            continue
+                        src = (img.get("data-src") or img.get("data-lazy-src") or img.get("src") or "").strip()
+                        if src.startswith("//"):
+                            src = "https:" + src
+                        caption = clean_text(
+                            node.find("figcaption").get_text(" ", strip=True) if node.find("figcaption") else ""
+                        )
+                        if (
+                            src.startswith("http")
+                            and src not in seen_imgs
+                            and not re.search(r"(logo|avatar|icon|sprite|pixel|1x1)", src, re.I)
+                        ):
+                            seen_imgs.add(src)
+                            blocks.append({"type": "image", "url": src, "alt": caption})
+                    else:
+                        text = clean_text(node.get_text(" ", strip=True))
+                        min_len = 8 if node.name in ("h2", "h3", "blockquote") else 14
+                        if len(text) < min_len or text in seen_texts:
+                            continue
+                        if re.search(
+                            r"^(subscribe|sign up|read more|follow us|copyright|all rights reserved|cookie)",
+                            text,
+                            re.I,
+                        ):
+                            continue
+                        seen_texts.add(text)
+                        blocks.append({
+                            "type": "heading" if node.name in ("h2", "h3") else "text",
+                            "content": text,
+                        })
+                        if len(blocks) >= 60:
+                            break
+    except Exception as e:
+        print(f"  [WARN] article fetch failed ({url}): {e}")
+
+    if not any(b.get("type") in ("text", "heading") for b in blocks) and fallback_text:
+        for para in re.split(r"(?<=[.!?])\s+|\n+", clean_text(fallback_text)):
+            para = para.strip()
+            if len(para) >= 12:
+                blocks.append({"type": "text", "content": para})
 
     return blocks, og_image
 
@@ -217,8 +238,13 @@ def fetch_feed_group(
             summary = clean_text(entry.get("summary") or entry.get("description") or "", max_len=240)
             image_url = extract_image_from_entry(entry)
 
-            # 二次抓取完整正文与文中插图
-            content_blocks, og_img = fetch_article_blocks(client, link)
+            raw_body = (
+                (entry.get("content")[0].get("value") if entry.get("content") else "")
+                or entry.get("summary")
+                or entry.get("description")
+                or ""
+            )
+            content_blocks, og_img = fetch_article_blocks(client, link, fallback_text=raw_body)
             if not image_url and og_img:
                 image_url = og_img
 
@@ -261,85 +287,4 @@ def fetch_html_news(
 
         seen_links = set()
         count = 0
-        for a in soup.select("article a[href], h2 a[href], h3 a[href]"):
-            if count >= limit_per_source:
-                break
-            title = clean_text(a.get_text(" ", strip=True), max_len=140)
-            href = (a.get("href") or "").strip()
-            if not title or len(title) < 12 or not href:
-                continue
-            if href.startswith("/"):
-                href = str(httpx.URL(url).join(href))
-            if not href.startswith("http") or href in seen_links:
-                continue
-            if re.search(r"/(tag|category|author|login|about|contact|privacy|terms)(/|$)", href, re.I):
-                continue
-
-            container = a.find_parent(["article", "div", "li"])
-            img_url = None
-            if container:
-                img = container.find("img", src=True)
-                if img:
-                    raw_src = (img.get("data-src") or img.get("src") or "").strip()
-                    if raw_src.startswith("//"):
-                        raw_src = "https:" + raw_src
-                    if raw_src.startswith("http") and not re.search(r"(logo|avatar|icon|sprite)", raw_src, re.I):
-                        img_url = raw_src
-
-            # 二次抓取完整正文与插图
-            content_blocks, og_img = fetch_article_blocks(client, href)
-            if not img_url and og_img:
-                img_url = og_img
-
-            summary = ""
-            for b in content_blocks:
-                if b["type"] == "text":
-                    summary = clean_text(b["content"], max_len=200)
-                    break
-
-            seen_links.add(href)
-            results.append({
-                "id": href,
-                "title": title,
-                "url": href,
-                "source": name,
-                "published_at": datetime.now(timezone.utc).isoformat(),
-                "summary": summary,
-                "image": img_url,
-                "content_blocks": content_blocks,
-                "category": "news",
-            })
-            count += 1
-        print(f"  [OK] {name}: {count} items")
-    return results
-
-
-def dedupe_sort_translate(filename: str, items: list[dict]) -> None:
-    seen = set()
-    unique_items = []
-    for item in items:
-        if item["url"] in seen:
-            continue
-        seen.add(item["url"])
-        unique_items.append(item)
-    unique_items.sort(key=lambda x: x["published_at"], reverse=True)
-
-    translate_items(unique_items)
-
-    out_path = DATA_DIR / filename
-    out_path.write_text(json.dumps(unique_items, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"=> Saved {len(unique_items)} items to {out_path}\n")
-
-
-def main():
-    with httpx.Client(headers=HEADERS) as client:
-        news_items = fetch_feed_group(client, NEWS_FEEDS, category="news", limit_per_source=8)
-        news_items.extend(fetch_html_news(client, NEWS_HTML_SOURCES, limit_per_source=8))
-        dedupe_sort_translate("news.json", news_items)
-
-        review_items = fetch_feed_group(client, REVIEW_FEEDS, category="review", limit_per_source=8)
-        dedupe_sort_translate("reviews.json", review_items)
-
-
-if __name__ == "__main__":
-    main()
+        for a in soup.select("article a[href], h2 a[href], h3
