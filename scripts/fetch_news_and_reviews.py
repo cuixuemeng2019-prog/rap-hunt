@@ -27,7 +27,6 @@ NEWS_FEEDS = [
     {"name": "Uproxx", "url": "https://uproxx.com/music/feed/"},
 ]
 
-# 404 的 RSS 源改为直接解析网页列表
 NEWS_HTML_SOURCES = [
     {"name": "HotNewHipHop", "url": "https://www.hotnewhiphop.com/news"},
     {"name": "Revolt", "url": "https://www.revolt.tv/news"},
@@ -53,12 +52,14 @@ def normalize_time(entry) -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def clean_html(text: str, max_len: int = 220) -> str:
+def clean_text(text: str, max_len: Optional[int] = None) -> str:
     if not text:
         return ""
     plain = BeautifulSoup(text, "html.parser").get_text(" ", strip=True)
     plain = re.sub(r"\s+", " ", plain).strip()
-    return plain[:max_len] + ("..." if len(plain) > max_len else "")
+    if max_len and len(plain) > max_len:
+        return plain[:max_len] + "..."
+    return plain
 
 
 def extract_image_from_entry(entry) -> Optional[str]:
@@ -98,6 +99,90 @@ def extract_rating_hint(text: str) -> Optional[float]:
     return None
 
 
+def fetch_article_blocks(client: httpx.Client, url: str) -> tuple[list[dict], Optional[str]]:
+    """
+    二次请求原文页，按顺序提取图文块：
+    [{"type": "text", "content": "..."}, {"type": "image", "url": "...", "alt": "..."}]
+    同时返回兜底头图 og:image。
+    """
+    blocks: list[dict] = []
+    og_image: Optional[str] = None
+    try:
+        resp = client.get(url, timeout=12.0, follow_redirects=True)
+        if resp.status_code != 200:
+            return blocks, og_image
+        soup = BeautifulSoup(resp.text, "html.parser")
+
+        # 1. 提取 og:image 作为头图兜底
+        meta_og = soup.find("meta", property="og:image")
+        if meta_og and meta_og.get("content", "").startswith("http"):
+            og_image = meta_og["content"]
+
+        # 2. 定位正文容器（适配常见媒体站结构）
+        container = (
+            soup.select_one("article")
+            or soup.select_one(".article-content, .post-content, .entry-content, .c-entry-content, main")
+        )
+        if not container:
+            return blocks, og_image
+
+        # 3. 过滤无关噪声节点
+        for junk in container.select("script, style, nav, footer, aside, .ad, .advertisement, .related-posts, .newsletter"):
+            junk.decompose()
+
+        seen_imgs = set()
+        seen_texts = set()
+
+        for node in container.find_all(["p", "h2", "h3", "figure", "img", "blockquote"]):
+            if node.name == "img":
+                # 避免 figure 内的 img 重复抓取
+                if node.find_parent("figure"):
+                    continue
+                src = (node.get("data-src") or node.get("data-lazy-src") or node.get("src") or "").strip()
+                if src.startswith("//"):
+                    src = "https:" + src
+                if (
+                    src.startswith("http")
+                    and src not in seen_imgs
+                    and not re.search(r"(logo|avatar|icon|sprite|pixel|tracking|1x1)", src, re.I)
+                ):
+                    seen_imgs.add(src)
+                    blocks.append({"type": "image", "url": src, "alt": clean_text(node.get("alt", ""))})
+            elif node.name == "figure":
+                img = node.find("img")
+                if not img:
+                    continue
+                src = (img.get("data-src") or img.get("data-lazy-src") or img.get("src") or "").strip()
+                if src.startswith("//"):
+                    src = "https:" + src
+                caption = clean_text(node.find("figcaption").get_text(" ", strip=True) if node.find("figcaption") else "")
+                if (
+                    src.startswith("http")
+                    and src not in seen_imgs
+                    and not re.search(r"(logo|avatar|icon|sprite|pixel|1x1)", src, re.I)
+                ):
+                    seen_imgs.add(src)
+                    blocks.append({"type": "image", "url": src, "alt": caption})
+            else:
+                text = clean_text(node.get_text(" ", strip=True))
+                # 过滤过短的版权/按钮提示文字
+                if len(text) < 25 or text in seen_texts:
+                    continue
+                if re.search(r"^(subscribe|sign up|read more|follow us|copyright|all rights reserved)", text, re.I):
+                    continue
+                seen_texts.add(text)
+                blocks.append({
+                    "type": "heading" if node.name in ("h2", "h3") else "text",
+                    "content": text,
+                })
+                if len(blocks) >= 35:
+                    break
+    except Exception:
+        pass
+
+    return blocks, og_image
+
+
 def fetch_feed_group(
     client: httpx.Client,
     feeds: list[dict],
@@ -129,8 +214,14 @@ def fetch_feed_group(
                 tags_text = " ".join(t.get("term", "") for t in entry.get("tags", [])).lower()
                 if "review" not in tags_text and "album" not in title.lower() and "review" not in title.lower():
                     continue
-            summary = clean_html(entry.get("summary") or entry.get("description") or "")
+            summary = clean_text(entry.get("summary") or entry.get("description") or "", max_len=240)
             image_url = extract_image_from_entry(entry)
+
+            # 二次抓取完整正文与文中插图
+            content_blocks, og_img = fetch_article_blocks(client, link)
+            if not image_url and og_img:
+                image_url = og_img
+
             item = {
                 "id": entry.get("id") or link,
                 "title": title,
@@ -139,6 +230,7 @@ def fetch_feed_group(
                 "published_at": normalize_time(entry),
                 "summary": summary,
                 "image": image_url,
+                "content_blocks": content_blocks,
                 "category": category,
             }
             if category == "review":
@@ -154,7 +246,6 @@ def fetch_html_news(
     sources: list[dict],
     limit_per_source: int = 8,
 ) -> list[dict]:
-    """针对 RSS 失效站点的网页解析兜底（修复 HotNewHipHop / Revolt 404）"""
     results = []
     for src in sources:
         name = src["name"]
@@ -173,7 +264,7 @@ def fetch_html_news(
         for a in soup.select("article a[href], h2 a[href], h3 a[href]"):
             if count >= limit_per_source:
                 break
-            title = clean_html(a.get_text(" ", strip=True), max_len=140)
+            title = clean_text(a.get_text(" ", strip=True), max_len=140)
             href = (a.get("href") or "").strip()
             if not title or len(title) < 12 or not href:
                 continue
@@ -195,6 +286,17 @@ def fetch_html_news(
                     if raw_src.startswith("http") and not re.search(r"(logo|avatar|icon|sprite)", raw_src, re.I):
                         img_url = raw_src
 
+            # 二次抓取完整正文与插图
+            content_blocks, og_img = fetch_article_blocks(client, href)
+            if not img_url and og_img:
+                img_url = og_img
+
+            summary = ""
+            for b in content_blocks:
+                if b["type"] == "text":
+                    summary = clean_text(b["content"], max_len=200)
+                    break
+
             seen_links.add(href)
             results.append({
                 "id": href,
@@ -202,8 +304,9 @@ def fetch_html_news(
                 "url": href,
                 "source": name,
                 "published_at": datetime.now(timezone.utc).isoformat(),
-                "summary": "",
+                "summary": summary,
                 "image": img_url,
+                "content_blocks": content_blocks,
                 "category": "news",
             })
             count += 1
