@@ -287,4 +287,4 @@ def fetch_html_news(
 
         seen_links = set()
         count = 0
-        for a in soup.select("article a[href], h2 a[href], h3
+        for a in soup.select("article a[href], h2 a[href], h3 a[href]"):
