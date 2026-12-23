@@ -57,8 +57,18 @@ def load_x_config() -> dict:
 
 
 def _clean_tweet_text(text: str) -> str:
-    cleaned = re.sub(r"(?:Details|Read more|Full story|Watch|Listen)\s*[:：]?\s*https?://\S*", "", text or "", flags=re.I)
-    cleaned = re.sub(r"https?://(?:t\.co|buff\.ly|bit\.ly|dlvr\.it|tinyurl\.com|ow\.ly|ift\.tt)\S*", "", cleaned, flags=re.I)
+    cleaned = re.sub(
+        r"(?:Details|Read more|Full story|Watch|Listen|详情|全文|原文)\s*[:：]?\s*https?://\S*",
+        "",
+        text or "",
+        flags=re.I,
+    )
+    cleaned = re.sub(
+        r"https?://(?:t\.co|buff\.ly|bit\.ly|dlvr\.it|tinyurl\.com|ow\.ly|ift\.tt)\S*",
+        "",
+        cleaned,
+        flags=re.I,
+    )
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     return cleaned
 
@@ -146,12 +156,12 @@ def enrich_tweet_via_fxtwitter_api(client: httpx.Client, item: dict) -> dict:
     images: list[str] = []
     seen_imgs = set()
 
-    def _add_img(url: str, alt: str = ""):
+    def _add_img(url: str, alt: str = "", media_kind: str = "photo"):
         u = (url or "").strip()
         if u.startswith("http") and u not in seen_imgs:
             seen_imgs.add(u)
             images.append(u)
-            blocks.append({"type": "image", "url": u, "alt": alt})
+            blocks.append({"type": "image", "url": u, "alt": alt, "media_kind": media_kind})
 
     # 1) 完整推文正文（或 X 长文 Article）
     article = tw.get("article")
@@ -161,7 +171,7 @@ def enrich_tweet_via_fxtwitter_api(client: httpx.Client, item: dict) -> dict:
             item["title"] = art_title
         cover_url = ((article.get("cover_media") or {}).get("media_info") or {}).get("original_img_url")
         if cover_url:
-            _add_img(cover_url, alt=art_title)
+            _add_img(cover_url, alt=art_title, media_kind="photo")
         raw_blocks = ((article.get("content") or {}).get("blocks")) or []
         for ab in raw_blocks:
             txt = _clean_tweet_text(ab.get("text", ""))
@@ -183,20 +193,37 @@ def enrich_tweet_via_fxtwitter_api(client: httpx.Client, item: dict) -> dict:
     # 2) 原推全部高清媒体图（photos / videos 封面）
     media = tw.get("media") or {}
     for ph in media.get("photos") or []:
-        _add_img(ph.get("url", ""), alt=ph.get("altText") or f"@{handle} 推文配图")
+        _add_img(ph.get("url", ""), alt=ph.get("altText") or f"@{handle} 推文配图", media_kind="photo")
     for vid in media.get("videos") or []:
-        _add_img(vid.get("thumbnail_url", ""), alt=f"@{handle} 视频封面")
+        _add_img(vid.get("thumbnail_url", ""), alt=f"@{handle} 视频封面", media_kind="video")
 
     # 3) 引用推文（Quote Tweet）上下文
     quote = tw.get("quote")
     if isinstance(quote, dict):
-        q_author = ((quote.get("author") or {}).get("screen_name")) or ""
+        q_author_obj = quote.get("author") or {}
+        q_author = q_author_obj.get("screen_name") or ""
         q_text = _clean_tweet_text(quote.get("text") or "")
+        q_images: list[str] = []
+        for ph in (quote.get("media") or {}).get("photos") or []:
+            if ph.get("url"):
+                q_images.append(ph.get("url"))
+        for vid in (quote.get("media") or {}).get("videos") or []:
+            if vid.get("thumbnail_url"):
+                q_images.append(vid.get("thumbnail_url"))
+        if q_text or q_images:
+            item["quote"] = {
+                "author_name": str(q_author_obj.get("name") or q_author).strip(),
+                "handle": f"@{q_author}" if q_author else "",
+                "avatar": str(q_author_obj.get("avatar_url") or "").strip(),
+                "text": q_text,
+                "url": _canonical_x_url(quote.get("url") or ""),
+                "images": q_images[:4],
+            }
         if q_text:
             prefix = f"引用 @{q_author}：" if q_author else "引用推文："
             blocks.append({"type": "text", "content": f"{prefix}{q_text}"})
-        for ph in (quote.get("media") or {}).get("photos") or []:
-            _add_img(ph.get("url", ""), alt=f"@{q_author or handle} 引用推文配图")
+        for img_url in q_images:
+            _add_img(img_url, alt=f"@{q_author or handle} 引用推文配图", media_kind="photo")
 
     if blocks:
         item["content_blocks"] = blocks
@@ -207,6 +234,14 @@ def enrich_tweet_via_fxtwitter_api(client: httpx.Client, item: dict) -> dict:
     author_obj = tw.get("author") or {}
     if author_obj.get("name"):
         item["author_name"] = str(author_obj["name"]).strip()
+    if author_obj.get("avatar_url"):
+        item["author_avatar"] = str(author_obj["avatar_url"]).strip()
+    if tw.get("likes") is not None:
+        item["likes"] = int(tw.get("likes") or 0)
+    if tw.get("retweets") is not None:
+        item["retweets"] = int(tw.get("retweets") or 0)
+    if tw.get("replies") is not None:
+        item["replies"] = int(tw.get("replies") or 0)
     if tw.get("likes") is not None or tw.get("retweets") is not None:
         item["engagement"] = int(tw.get("likes") or 0) + int(tw.get("retweets") or 0) * 2
 

@@ -28,9 +28,10 @@ SYSTEM_PROMPT = """你是资深说唱音乐编辑与专业英译中译者。请�
 1. 所有人名（艺人、制作人、组合、厂牌）、专辑名、Mixtape 名、EP 名、单曲名、歌曲名和英文媒体名保留英文原文，不要硬译。
 2. 保留数字、评分（如 7.8/10）、年份、常见缩写与专有名词。
 3. 除明确标注 keep_title_en=true 的条目外，title_zh 必须翻译为自然流畅的简体中文标题（仅保留其中的艺人名、专辑/单曲名等专有名词为英文），严禁整句照抄英文标题！
-4. 当输入提供 summary 且 need_summary=true 时，summary_zh 必须结合标题与正文提炼 2~3 句精炼简体中文导读摘要；若 need_summary=false 则原样返回输入 summary。
-5. paragraphs_zh 的数组长度必须与输入 paragraphs 完全一致，按顺序逐段完整翻译为简体中文，严禁省略、合并、返回空数组或原样照抄英文句子。
-6. 仅返回合法的 JSON 数组，数组长度和顺序必须与输入完全一致，不要输出任何 Markdown 代码块或解释文字。
+4. 当条目为 X 快讯（is_x_flash=true）时：title_zh 请根据推文内容提炼一句简洁明了的中文标题；summary_zh 与 paragraphs_zh 请直接忠实翻译推文原文内容，不要添加“详细内容请点击链接查看”等无关套话。
+5. 当输入提供 summary 且 need_summary=true 时，summary_zh 必须结合标题与正文提炼 2~3 句精炼简体中文导读摘要；若 need_summary=false 则原样返回输入 summary。
+6. paragraphs_zh 的数组长度必须与输入 paragraphs 完全一致，按顺序逐段完整翻译为简体中文，严禁省略、合并、返回空数组或原样照抄英文句子。
+7. 仅返回合法的 JSON 数组，数组长度和顺序必须与输入完全一致，不要输出任何 Markdown 代码块或解释文字。
 """
 
 REPAIR_SYSTEM_PROMPT = """你是专业英译中说唱音乐编辑。输入 JSON 中包含之前遗漏未翻译的英文标题、摘要或正文段落。
@@ -375,6 +376,7 @@ def _request_batch(
         payload_input.append(
             {
                 "title": it.get("title", ""),
+                "is_x_flash": (it.get("category") == "flash" or it.get("source_type") == "x"),
                 "keep_title_en": _should_keep_title_english(it) or not task["need_title"],
                 "summary": it.get("summary", ""),
                 "need_summary": task["need_summary"],

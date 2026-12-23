@@ -1020,6 +1020,260 @@ function renderContentBlocks(item) {
   return content ? `<div class="article-content">${content}</div>` : '';
 }
 
+const X_LOGO_SVG = `<svg class="x-platform-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`;
+
+const X_HEART_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.884 13.19c-1.351 2.48-4.001 5.12-8.379 7.67l-.503.3-.504-.3c-4.379-2.55-7.029-5.19-8.382-7.67-1.36-2.5-1.41-4.86-.514-6.67.887-1.79 2.647-2.91 4.601-3.01 1.651-.09 3.368.56 4.798 2.01 1.429-1.45 3.146-2.1 4.796-2.01 1.954.1 3.714 1.22 4.601 3.01.896 1.81.846 4.17-.514 6.67z"/></svg>`;
+
+const X_REPLY_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.751 10c0-4.42 3.584-8 8.005-8h4.366c4.49 0 8.129 3.64 8.129 8.13 0 2.96-1.607 5.68-4.196 7.11l-8.054 4.46v-3.69h-.067c-4.49.1-8.183-3.51-8.183-8.01z"/></svg>`;
+
+const X_LINK_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.36 5.64c-1.95-1.96-5.11-1.96-7.07 0L9.88 7.05 8.46 5.64l1.42-1.42c2.73-2.73 7.16-2.73 9.9 0 2.73 2.74 2.73 7.17 0 9.9l-1.42 1.42-1.41-1.42 1.41-1.41c1.96-1.96 1.96-5.12 0-7.07zm-2.12 3.53l-7.07 7.07-1.41-1.41 7.07-7.07 1.41 1.41zm-12.02.71l1.42-1.42 1.41 1.42-1.41 1.41c-1.96 1.96-1.96 5.12 0 7.07 1.95 1.96 5.11 1.96 7.07 0l1.41-1.41 1.42 1.41-1.42 1.42c-2.73 2.73-7.16 2.73-9.9 0-2.73-2.74-2.73-7.17 0-9.9z"/></svg>`;
+
+const X_PLAY_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.14v14l11-7-11-7z"/></svg>`;
+
+function extractXHandle(item) {
+  const src = String(item?.source || '').trim();
+  if (src.startsWith('@') && src.length > 1) return src.slice(1);
+  const urlMatch = String(item?.url || '').match(/https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,20})\/status\//i);
+  if (urlMatch) return urlMatch[1];
+  return src.replace(/^@+/, '') || 'X';
+}
+
+function formatXEmbedDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const timeStr = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+  const dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  return `${timeStr} · ${dateStr}`;
+}
+
+function formatCompactCount(n) {
+  const num = Number(n || 0);
+  if (!Number.isFinite(num) || num <= 0) return '';
+  if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`;
+  if (num >= 1_000) return `${(num / 1_000).toFixed(1).replace(/\.0$/, '')}K`;
+  return String(num);
+}
+
+function cleanXText(text) {
+  return String(text || '')
+    .replace(/\s*(?:详情|全文|原文|Details|Read more)\s*[:：]?\s*https?:\/\/\S+/gi, '')
+    .replace(/[，。]?\s*(?:详细内容请点击链接查看详情|详细内容请通过链接了解|详细信息可点击链接查看|相关细节可通过指定链接进一步了解)[。！!.]*$/g, '')
+    .trim();
+}
+
+function formatTweetRichText(text) {
+  return escapeHtml(cleanXText(text))
+    .replace(/(^|\s)([@#][A-Za-z0-9_]+)/g, '$1<span class="x-embed-token">$2</span>')
+    .replace(/\n/g, '<br/>');
+}
+
+function buildXTranslatedBodyHtml(item, mode) {
+  const blocks = Array.isArray(item.content_blocks) ? item.content_blocks : [];
+  const textBlocks = blocks
+    .filter((b) => b && (b.type === 'text' || b.type === 'heading'))
+    .map((b) => ({
+      zh: cleanXText(b.content || ''),
+      en: cleanXText(b.content_en || ''),
+    }))
+    .filter((b) => b.zh || b.en);
+
+  const summaryZh = cleanXText(item.summary || '');
+  const summaryEn = cleanXText(item.summary_en || '');
+
+  // 判断逐段译文是否完整流畅；若存在碎片未译片段或与标题完全重复，优先使用完整直译摘要
+  const hasCjk = (s) => /[\u4e00-\u9fff]/.test(s);
+  const zhLines = textBlocks.map((b) => b.zh).filter(Boolean);
+  const enLines = textBlocks.map((b) => b.en || b.zh).filter(Boolean);
+  const zhJoined = zhLines.join(' ').trim();
+  const hasUntranslatedFragment = zhLines.some((line) => !hasCjk(line) && /[A-Za-z]{3,}/.test(line) && !line.startsWith('#') && !line.startsWith('@'));
+  const duplicatesTitle = zhJoined && cleanXText(item.title || '') && zhJoined === cleanXText(item.title || '');
+  const preferSummaryZh = Boolean(summaryZh && hasCjk(summaryZh) && (!zhLines.length || hasUntranslatedFragment || duplicatesTitle));
+
+  if (mode === 'en') {
+    const srcParas = enLines.length ? enLines : summaryEn ? [summaryEn] : [];
+    return srcParas.map((p) => `<p class="article-paragraph">${escapeHtml(p)}</p>`).join('');
+  }
+
+  if (preferSummaryZh) {
+    if (mode === 'bi' && summaryEn && summaryEn !== summaryZh) {
+      return `
+        <div>
+          <p class="article-paragraph">${escapeHtml(summaryZh)}</p>
+          <p class="article-paragraph-en">${escapeHtml(summaryEn)}</p>
+        </div>
+      `;
+    }
+    return `<p class="article-paragraph">${escapeHtml(summaryZh)}</p>`;
+  }
+
+  return textBlocks
+    .map((b) => {
+      if (mode === 'bi' && b.en && b.en !== b.zh) {
+        return `
+          <div>
+            <p class="article-paragraph">${escapeHtml(b.zh)}</p>
+            <p class="article-paragraph-en">${escapeHtml(b.en)}</p>
+          </div>
+        `;
+      }
+      return `<p class="article-paragraph">${escapeHtml(b.zh || b.en)}</p>`;
+    })
+    .join('');
+}
+
+function renderXEmbedCard(item, handleNoAt) {
+  const tweetUrl = item.url || `https://x.com/${handleNoAt}`;
+  const profileUrl = `https://x.com/${handleNoAt}`;
+  const authorName = String(item.author_name || handleNoAt).trim();
+  const initials = getInitials(authorName || handleNoAt);
+
+  const blocks = Array.isArray(item.content_blocks) ? item.content_blocks : [];
+  const rawTextLines = blocks
+    .filter((b) => b && (b.type === 'text' || b.type === 'heading'))
+    .map((b) => cleanXText(b.content_en || b.content || ''))
+    .filter(Boolean);
+
+  // 解析引用推文（支持结构化 item.quote 或旧数据中的 “引用 @handle：...” 文本块）
+  let quoteObj = item.quote && typeof item.quote === 'object' ? item.quote : null;
+  const mainLines = [];
+  rawTextLines.forEach((line) => {
+    const qMatch = line.match(/^引用\s*@([A-Za-z0-9_]+)\s*[：:]\s*(.+)$/);
+    if (qMatch) {
+      if (!quoteObj) {
+        quoteObj = {
+          author_name: qMatch[1],
+          handle: `@${qMatch[1]}`,
+          text: qMatch[2],
+          url: tweetUrl,
+          images: [],
+        };
+      }
+    } else {
+      mainLines.push(line);
+    }
+  });
+
+  const embedBodyText = mainLines.length
+    ? mainLines.join('\n')
+    : cleanXText(item.summary_en || item.title_en || item.summary || item.title || '');
+
+  // 收集推文配图 / 视频封面（最多 4 张，按 X 原生 1 / 2 / 3 / 4 宫格排布）
+  const mediaItems = [];
+  const seenMedia = new Set();
+  blocks.forEach((b) => {
+    if (b && b.type === 'image' && b.url && !seenMedia.has(b.url)) {
+      seenMedia.add(b.url);
+      const isVideo =
+        b.media_kind === 'video' ||
+        /video_thumb/i.test(b.url) ||
+        /视频/.test(b.alt || '');
+      mediaItems.push({ url: b.url, alt: b.alt || `@${handleNoAt} 推文媒体`, isVideo });
+    }
+  });
+  if (!mediaItems.length && item.image) {
+    mediaItems.push({
+      url: item.image,
+      alt: `@${handleNoAt} 推文配图`,
+      isVideo: /video_thumb/i.test(item.image),
+    });
+  }
+  const visibleMedia = mediaItems.slice(0, 4);
+
+  const mediaGridHtml = visibleMedia.length
+    ? `
+      <a href="${escapeHtml(tweetUrl)}" target="_blank" rel="noopener noreferrer" class="x-embed-media x-embed-media--${visibleMedia.length}" aria-label="前往 X 查看原推媒体">
+        ${visibleMedia
+          .map(
+            (m) => `
+              <span class="x-embed-media-tile">
+                <img src="${escapeHtml(m.url)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(m.alt)}" onerror="this.parentElement.style.display='none'" />
+                ${m.isVideo ? `<span class="x-embed-play-badge" aria-hidden="true">${X_PLAY_SVG}</span>` : ''}
+              </span>
+            `
+          )
+          .join('')}
+      </a>
+    `
+    : '';
+
+  const quoteHtml = quoteObj && quoteObj.text
+    ? `
+      <a href="${escapeHtml(quoteObj.url || tweetUrl)}" target="_blank" rel="noopener noreferrer" class="x-embed-quote">
+        <div class="x-embed-quote-head">
+          <span class="x-embed-quote-name">${escapeHtml(quoteObj.author_name || quoteObj.handle || 'X')}</span>
+          ${quoteObj.handle ? `<span class="x-embed-quote-handle">${escapeHtml(quoteObj.handle.startsWith('@') ? quoteObj.handle : '@' + quoteObj.handle)}</span>` : ''}
+        </div>
+        <div class="x-embed-quote-text">${formatTweetRichText(quoteObj.text)}</div>
+      </a>
+    `
+    : '';
+
+  const avatarHtml = item.author_avatar
+    ? `<span class="x-embed-avatar">
+         <img src="${escapeHtml(item.author_avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()" />
+         <span class="x-embed-avatar-fallback" aria-hidden="true">${escapeHtml(initials)}</span>
+       </span>`
+    : `<span class="x-embed-avatar" aria-hidden="true">
+         <span class="x-embed-avatar-fallback">${escapeHtml(initials)}</span>
+       </span>`;
+
+  const likeCount = Number(item.likes || item.engagement || 0);
+  const likeLabel = formatCompactCount(likeCount);
+  const replyCount = Number(item.replies || 0);
+  const ctaText = replyCount > 0 ? `在 X 上查看原文及 ${formatCompactCount(replyCount)} 条回复` : '在 X 上查看原文';
+  const embedDate = formatXEmbedDate(item.published_at);
+
+  return `
+    <section class="x-embed-card" aria-label="X 原推分享卡片">
+      <div class="x-embed-head">
+        <a href="${escapeHtml(profileUrl)}" target="_blank" rel="noopener noreferrer" class="x-embed-author">
+          ${avatarHtml}
+          <span class="x-embed-author-meta">
+            <span class="x-embed-name">${escapeHtml(authorName)}</span>
+            <span class="x-embed-sub">
+              <span>@${escapeHtml(handleNoAt)}</span>
+              <span aria-hidden="true">·</span>
+              <span class="x-embed-follow">Follow</span>
+            </span>
+          </span>
+        </a>
+        <a href="${escapeHtml(tweetUrl)}" target="_blank" rel="noopener noreferrer" class="x-embed-x-link" title="在 X 上查看原帖" aria-label="在 X 上查看原帖">
+          ${X_LOGO_SVG}
+        </a>
+      </div>
+
+      ${
+        embedBodyText
+          ? `<a href="${escapeHtml(tweetUrl)}" target="_blank" rel="noopener noreferrer" class="x-embed-text-link">${formatTweetRichText(embedBodyText)}</a>`
+          : ''
+      }
+
+      ${quoteHtml}
+      ${mediaGridHtml}
+
+      <div class="x-embed-time-row">
+        <a href="${escapeHtml(tweetUrl)}" target="_blank" rel="noopener noreferrer" class="x-embed-time">${escapeHtml(embedDate)}</a>
+        <a href="${escapeHtml(tweetUrl)}" target="_blank" rel="noopener noreferrer" class="x-embed-info-icon" title="跳转 X 原帖" aria-label="跳转 X 原帖">ⓘ</a>
+      </div>
+
+      <div class="x-embed-actions">
+        ${
+          likeLabel
+            ? `<a href="${escapeHtml(tweetUrl)}" target="_blank" rel="noopener noreferrer" class="x-embed-action x-embed-action--heart">${X_HEART_SVG}<span>${escapeHtml(likeLabel)}</span></a>`
+            : ''
+        }
+        <a href="${escapeHtml(tweetUrl)}" target="_blank" rel="noopener noreferrer" class="x-embed-action x-embed-action--reply">${X_REPLY_SVG}<span>Reply</span></a>
+        <button type="button" class="x-embed-action x-embed-copy-btn" data-copy-url="${escapeHtml(tweetUrl)}">${X_LINK_SVG}<span>Copy link</span></button>
+      </div>
+
+      <a href="${escapeHtml(tweetUrl)}" target="_blank" rel="noopener noreferrer" class="x-embed-cta">
+        ${escapeHtml(ctaText)}
+      </a>
+    </section>
+  `;
+}
+
 function renderDrawerContent() {
   const item = state.drawerList[state.drawerIndex];
   if (!item) return;
@@ -1027,9 +1281,21 @@ function renderDrawerContent() {
   const translated = hasTranslation(item);
   const mode = translated ? state.langMode : 'en';
   const readMins = estimateReadMinutes(item);
+  const xMode = isXItem(item);
 
-  const kindLabel = isXItem(item) ? 'X 快讯' : '官方媒体';
-  document.getElementById('drawerMeta').textContent = `${kindLabel} · ${item.source || ''} · ${getDayKey(item.published_at)} ${formatClockTime(item.published_at)}`;
+  const drawerMetaEl = document.getElementById('drawerMeta');
+  if (xMode) {
+    const handleNoAt = extractXHandle(item);
+    drawerMetaEl.innerHTML = `
+      <a href="https://x.com/${escapeHtml(handleNoAt)}" target="_blank" rel="noopener noreferrer" class="drawer-x-brand">
+        ${X_LOGO_SVG}
+        <span class="drawer-x-handle">@${escapeHtml(handleNoAt)}</span>
+      </a>
+    `;
+  } else {
+    drawerMetaEl.textContent = `官方媒体 · ${item.source || ''} · ${getDayKey(item.published_at)} ${formatClockTime(item.published_at)}`;
+  }
+
   document.getElementById('drawerLink').href = item.url;
 
   const langSwitch = document.getElementById('langSwitch');
@@ -1041,13 +1307,63 @@ function renderDrawerContent() {
   const primaryTitle = mode === 'en' && item.title_en ? item.title_en : item.title;
   const secondaryTitle = mode === 'bi' && item.title_en && item.title_en !== item.title ? item.title_en : '';
 
+  const drawerBody = document.getElementById('drawerBody');
+
+  if (xMode) {
+    const handleNoAt = extractXHandle(item);
+    const bodyHtml = buildXTranslatedBodyHtml(item, mode);
+    const embedCardHtml = renderXEmbedCard(item, handleNoAt);
+    const heatCount = formatCompactCount(item.engagement || item.likes || 0);
+    const shortDisplayUrl = String(item.url || '').replace(/^https?:\/\//i, '');
+
+    drawerBody.innerHTML = `
+      <div class="drawer-article drawer-article--x ${state.largeFont ? 'font-lg' : ''}">
+        <div>
+          <h2 class="drawer-title">${escapeHtml(primaryTitle)}</h2>
+          ${secondaryTitle ? `<p class="drawer-title-en">${escapeHtml(secondaryTitle)}</p>` : ''}
+        </div>
+        ${bodyHtml ? `<div class="x-translated-body">${bodyHtml}</div>` : ''}
+        ${embedCardHtml}
+        <div class="x-drawer-footmeta">
+          <div class="x-drawer-footmeta-left">
+            ${heatCount ? `<span class="x-foot-stat" title="互动热度">♥ ${escapeHtml(heatCount)}</span>` : ''}
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="x-foot-url">${escapeHtml(shortDisplayUrl)}</a>
+          </div>
+          <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="x-drawer-footmeta-right" title="跳转 X 原文">
+            <span>${escapeHtml(formatRelative(item.published_at))}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    `;
+
+    drawerBody.querySelector('.x-embed-copy-btn')?.addEventListener('click', async (ev) => {
+      const btn = ev.currentTarget;
+      const copyUrl = btn.dataset.copyUrl || item.url;
+      const label = btn.querySelector('span');
+      try {
+        await navigator.clipboard.writeText(copyUrl);
+        if (label) label.textContent = 'Copied';
+      } catch {
+        if (label) label.textContent = 'Failed';
+      }
+      setTimeout(() => {
+        if (label) label.textContent = 'Copy link';
+      }, 1400);
+    });
+
+    drawerBody.scrollTop = 0;
+    document.getElementById('drawerProgressBar').style.transform = 'scaleX(0)';
+    updateBookmarkBtn();
+    document.getElementById('prevArticleBtn').disabled = state.drawerIndex <= 0;
+    document.getElementById('nextArticleBtn').disabled = state.drawerIndex >= state.drawerList.length - 1;
+    return;
+  }
+
   const primarySummary = mode === 'en' && item.summary_en ? item.summary_en : item.summary;
   const secondarySummary = mode === 'bi' && item.summary_en && item.summary_en !== item.summary ? item.summary_en : '';
 
   const badges = [];
-  if (isXItem(item)) {
-    badges.push(`<span class="x-handle-pill">${escapeHtml(item.source || 'X 快讯')}</span>`);
-  }
   if (item.rating !== null && item.rating !== undefined && item.rating !== '' && Number(item.rating) > 0) {
     badges.push(`<span class="drawer-rating-pill">评分 ${escapeHtml(item.rating)} / 10</span>`);
   }
@@ -1085,7 +1401,6 @@ function renderDrawerContent() {
        </figure>`
     : '';
 
-  const drawerBody = document.getElementById('drawerBody');
   drawerBody.innerHTML = `
     <div class="drawer-article ${state.largeFont ? 'font-lg' : ''}">
       ${heroSection}

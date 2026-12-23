@@ -31,7 +31,8 @@
       {
         "type": "image",
         "url": "https://pbs.twimg.com/amplify_video_thumb/2135483189221015552/img/JcsEWp0p96BRKHlV.jpg",
-        "alt": "@Kurrco 视频封面"
+        "alt": "@Kurrco 视频封面",
+        "media_kind": "video"
       }
     ],
     "category": "flash",
@@ -67,27 +68,32 @@
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/HaLHCRlWwAEzdWQ.jpg?name=orig",
-        "alt": "@Kurrco 推文配图"
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/HaLHCRkWEAAgG85.jpg?name=orig",
-        "alt": "@Kurrco 推文配图"
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/HaLHCRqXEAAlqis.jpg?name=orig",
-        "alt": "@Kurrco 推文配图"
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/HaLHCRkXMAAISKT.jpg?name=orig",
-        "alt": "@Kurrco 推文配图"
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/amplify_video_thumb/2135488015573102592/img/CijSix_NnFJGn_fe.jpg",
-        "alt": "@Kurrco 视频封面"
+        "alt": "@Kurrco 视频封面",
+        "media_kind": "video"
       }
     ],
     "category": "flash",
@@ -123,12 +129,14 @@
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/HaLQC7LXYAEG1mW.jpg?name=orig",
-        "alt": "@Kurrco 推文配图"
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/HaLQDRbW4AIvpV7.jpg?name=orig",
-        "alt": "@Kurrco 推文配图"
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
       }
     ],
     "category": "flash",
@@ -159,7 +167,8 @@
       {
         "type": "image",
         "url": "https://pbs.twimg.com/amplify_video_thumb/2135401219992489984/img/OOW-psyTrMpx4XEj.jpg",
-        "alt": "@Kurrco 视频封面"
+        "alt": "@Kurrco 视频封面",
+        "media_kind": "video"
       }
     ],
     "category": "flash",
@@ -198,17 +207,20 @@
       {
         "type": "image",
         "url": "https://pbs.twimg.com/amplify_video_thumb/2135512304913469440/img/kyxZsrvQ9TdTLJM_.jpg",
-        "alt": "@Kurrco 视频封面"
+        "alt": "@Kurrco 视频封面",
+        "media_kind": "video"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/amplify_video_thumb/2135512375407026176/img/rN6m7QLzaku-TDu5.jpg",
-        "alt": "@Kurrco 视频封面"
+        "alt": "@Kurrco 视频封面",
+        "media_kind": "video"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/amplify_video_thumb/2135512388447113216/img/Y-wh0TaGBm05J4fw.jpg",
-        "alt": "@Kurrco 视频封面"
+        "alt": "@Kurrco 视频封面",
+        "media_kind": "video"
       }
     ],
     "category": "flash",
@@ -227,19 +239,20 @@
     "source": "@ComplexMusic",
     "source_type": "x",
     "published_at": "2026-12-23T01:24:17.760311+00:00",
-    "summary": "Daniel Radcliffe 近日谈到了与 Megan Thee Stallion 合作舞蹈戏份的幕后趣事。他表示自己事先特意调低了对方的心理预期，以确保拍摄顺利。详细内容请点击链接查看详情。",
+    "summary": "Daniel Radcliffe 近日谈到了与 Megan Thee Stallion 合作舞蹈戏份的幕后趣事。他表示自己事先特意调低了对方的心理预期，以确保拍摄顺利。",
     "image": "https://pbs.twimg.com/media/HaLoHLbXoAA0rnE.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Daniel Radcliffe 称他降低了 Megan Thee Stallion 对他们舞蹈戏份的期待详情：https://buff.ly/ElLgw8L",
+        "content": "Daniel Radcliffe 称他降低了 Megan Thee Stallion 对他们舞蹈戏份的期待",
         "content_en": "Daniel Radcliffe Says He Set Megan Thee Stallion's Expectations Low for Their Dance Scene"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/HaLoHLbXoAA0rnE.jpg?name=orig",
-        "alt": "Daniel Radcliffe Says He Set Megan Thee Stallion's Expectations Low for Their Dance Scene"
+        "alt": "Daniel Radcliffe Says He Set Megan Thee Stallion's Expectations Low for Their Dance Scene",
+        "media_kind": "photo"
       }
     ],
     "category": "flash",
@@ -258,19 +271,20 @@
     "source": "@ComplexMusic",
     "source_type": "x",
     "published_at": "2026-12-23T01:24:17.397150+00:00",
-    "summary": "在被判入狱服刑 25 年之后，知名说唱歌手 Shyne 终于获得了纽约州长的正式特赦。这一重磅消息引发了嘻哈圈的广泛关注与热议，详细内容请通过链接了解。",
+    "summary": "在被判入狱服刑 25 年之后，知名说唱歌手 Shyne 终于获得了纽约州长的正式特赦。这一重磅消息引发了嘻哈圈的广泛关注与热议。",
     "image": "https://pbs.twimg.com/media/HaLrpe6WkAAUl9I.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Shyne 获得纽约州长特赦，距离他被判入狱已过去 25 年详情：http://buff.ly/jAohUyy",
+        "content": "Shyne 获得纽约州长特赦，距离他被判入狱已过去 25 年",
         "content_en": "Shyne Pardoned By New York Governor, 25 Years After He Was Sentenced To Prison"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/HaLrpe6WkAAUl9I.jpg?name=orig",
-        "alt": "Shyne Pardoned By New York Governor, 25 Years After He Was Sentenced To Prison"
+        "alt": "Shyne Pardoned By New York Governor, 25 Years After He Was Sentenced To Prison",
+        "media_kind": "photo"
       }
     ],
     "category": "flash",
@@ -289,19 +303,20 @@
     "source": "@ComplexMusic",
     "source_type": "x",
     "published_at": "2026-12-23T01:24:17.047914+00:00",
-    "summary": "说唱歌手 DaBaby 近期暖心举动不断，他自掏腰包为参加其假日玩具捐赠活动的粉丝家庭报销了车辆拖车费用。这一善举获得了众多粉丝与媒体的点赞，详细信息可点击链接查看。",
+    "summary": "说唱歌手 DaBaby 近期暖心举动不断，他自掏腰包为参加其假日玩具捐赠活动的粉丝家庭报销了车辆拖车费用。这一善举获得了众多粉丝与媒体的点赞。",
     "image": "https://pbs.twimg.com/media/HaL0Bw3XQAEw6o0.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "DaBaby 为参加其假日玩具捐赠活动的家庭报销拖车费用详情：https://buff.ly/HmTyelc",
+        "content": "DaBaby 为参加其假日玩具捐赠活动的家庭报销拖车费用",
         "content_en": "DaBaby Covers Towing Tab for Families That Attended His Holiday Toy Drive"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/HaL0Bw3XQAEw6o0.jpg?name=orig",
-        "alt": "DaBaby Covers Towing Tab for Families That Attended His Holiday Toy Drive"
+        "alt": "DaBaby Covers Towing Tab for Families That Attended His Holiday Toy Drive",
+        "media_kind": "photo"
       }
     ],
     "category": "flash",
@@ -336,7 +351,8 @@
       {
         "type": "image",
         "url": "https://pbs.twimg.com/amplify_video_thumb/2135540049991102464/img/TudMHNGBDyS0VLbP.jpg",
-        "alt": "@ComplexMusic 视频封面"
+        "alt": "@ComplexMusic 视频封面",
+        "media_kind": "video"
       }
     ],
     "category": "flash",
@@ -355,7 +371,7 @@
     "source": "@ComplexMusic",
     "source_type": "x",
     "published_at": "2026-12-23T01:24:16.330434+00:00",
-    "summary": "Mysonne 公开批评 Nelly 与反黑人群体同流合污，引发外界关注。相关细节可通过指定链接进一步了解。",
+    "summary": "Mysonne 公开批评 Nelly 与反黑人群体同流合污，引发外界关注。",
     "image": "https://pbs.twimg.com/media/HaL8K0xXoAAKRoj.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
@@ -367,7 +383,8 @@
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/HaL8K0xXoAAKRoj.jpg?name=orig",
-        "alt": "Mysonne Calls Out Nelly For Aligning Himself With  'Anti Black' People"
+        "alt": "Mysonne Calls Out Nelly For Aligning Himself With  'Anti Black' People",
+        "media_kind": "photo"
       }
     ],
     "category": "flash",
