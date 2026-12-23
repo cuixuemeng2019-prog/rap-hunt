@@ -8,7 +8,7 @@
    - **X (Twitter) 关注的音乐博主**：通过 `scripts/fetch_x_news.py` 与 `config/x_accounts.json` 支持三种接入方式（见下方配置）。
    - **说唱与音乐媒体**：HotNewHipHop、HipHopMagz、Revolt、HipHopDX、XXL Mag、AllHipHop、Rap-Up、Uproxx Hip-Hop、Rolling Stone（综合媒体自动进行说唱主题过滤）。
 2. **新音乐发行（`data/releases.json`）**
-   - 来源：Drop-Watch、HotNewHipHop New、Respecta。
+   - 来源：HipHopa（`hiphopa.net`）、HotNewHipHop New、Respecta。
    - 真实配图策略（`scripts/media_finder.py`）：优先使用官方封面；若原站无封面，依次通过 Apple iTunes 检索官方高清封面 → Deezer / Wikipedia 检索音乐人真实高清照片替代；严禁虚构配图，无匹配则保持无图。
 3. **音乐评论（`data/reviews.json`）**
    - 来源：Shatter The Standards、Pitchfork、Rolling Stone、HipHopDX Reviews。
