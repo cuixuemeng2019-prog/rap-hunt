@@ -39,7 +39,80 @@ RSS_RELEASE_FALLBACKS = [
 ]
 
 JUNK_IMAGE_RE = re.compile(
-    r"(\.svg(\?|$)|logo|avatar|icon|sprite|pixel|1x1|spacer|placeholder|badge|button)",
+    r"(\.svg(\?|$)|logo|avatar|icon|sprite|pixel|1x1|spacer|placeholder|badge|button|fotos/foto_)",
+    re.I,
+)
+
+# 详情页抓取时遇到下载/网盘/相关推荐等噪声内容立即终止
+DETAIL_STOP_LINE_RE = re.compile(
+    r"^(?:download\b|turbobit\b|rapidgator\b|hitfile\b|katfile\b|nitroflare\b|uploadgig\b|"
+    r"zippyshare\b|mega\.nz\b|mediafire\b|related\s+articles?|warning!|comments?\b|"
+    r"leave\s+a\s+reply|share\s+this|follow\s+us|tags?\s*:|categories?\s*:|320\s*turbobit|"
+    r"flac\s*turbobit|mp3\s*/\s*flac|stream\s*/\s*download)",
+    re.I,
+)
+
+DETAIL_FIELD_MAP = {
+    "name": "name",
+    "title": "name",
+    "album": "name",
+    "release": "name",
+    "genre": "genre",
+    "genres": "genre",
+    "style": "genre",
+    "year": "year",
+    "released": "year",
+    "release date": "year",
+    "date": "year",
+    "artist": "artist",
+    "artists": "artist",
+    "label": "label",
+    "record label": "label",
+    "featuring": "featuring",
+    "features": "featuring",
+    "guests": "featuring",
+    "feat": "featuring",
+    "feat.": "featuring",
+    "producers": "producers",
+    "producer": "producers",
+    "produced by": "producers",
+    "production": "producers",
+    "duration": "duration",
+    "length": "duration",
+    "total time": "duration",
+    "runtime": "duration",
+    "description": "description",
+    "info": "description",
+    "notes": "description",
+}
+
+IGNORED_DETAIL_FIELDS = {
+    "format",
+    "size",
+    "quality",
+    "bitrate",
+    "kbps",
+    "rip",
+    "source",
+    "password",
+    "pass",
+    "mirror",
+    "download",
+    "links",
+    "file",
+    "codec",
+    "host",
+}
+
+TRACKLIST_START_RE = re.compile(r"^(?:track\s*list(?:ing)?|tracks)\s*:?\s*$", re.I)
+TRACK_LINE_RE = re.compile(
+    r"^(?:\[\s*\d{1,2}:\d{2}(?::\d{2})?\s*\]\s*)?\d{1,3}[\.\)\-]\s+\S+|"
+    r"^\[\s*\d{1,2}:\d{2}(?::\d{2})?\s*\]\s+\S+",
+    re.I,
+)
+SECTION_HEADER_HINT_RE = re.compile(
+    r"(?:anniversary|bonus|deluxe|edition|version|disc\s*\d+|cd\s*\d+|side\s*[a-z0-9]|"
+    r"part\s*\d+|vol\.?\s*\d+|act\s*[ivx0-9]+|lp\s*\d+|chapter|instrumental|acoustic|live|remix|outtakes|vault)",
     re.I,
 )
 
@@ -124,7 +197,14 @@ def _parse_iso_datetime(raw: str) -> str:
             dt = dt.replace(tzinfo=timezone.utc)
         return dt.astimezone(timezone.utc).isoformat()
     except Exception:
-        return datetime.now(timezone.utc).isoformat()
+        pass
+    for fmt in ("%d %B %Y", "%B %d, %Y", "%d %b %Y", "%b %d, %Y", "%Y-%m-%d"):
+        try:
+            dt = datetime.strptime(s, fmt).replace(hour=12, tzinfo=timezone.utc)
+            return dt.isoformat()
+        except Exception:
+            continue
+    return datetime.now(timezone.utc).isoformat()
 
 
 def _clean_hiphopa_title(raw_title: str) -> str:
@@ -147,7 +227,6 @@ def format_release_summary(release_type: str, published_at: str) -> str:
         "compilation": "新发行合辑",
     }
     label = type_map.get(rtype_low, "新发行专辑")
-    ym = ""
     try:
         dt = datetime.fromisoformat((published_at or "").replace("Z", "+00:00"))
         ym = f"{dt.year}年{dt.month}月"
@@ -157,6 +236,179 @@ def format_release_summary(release_type: str, published_at: str) -> str:
     return f"{label} · {ym}"
 
 
+def _extract_detail_lines(container) -> list[str]:
+    """将详情页 HTML 容器按 <br>/段落/块级标签干净拆分为逐行纯文本。"""
+    if not container:
+        return []
+    frag = BeautifulSoup(str(container), "html.parser")
+    for junk in frag.select(
+        "script, style, iframe, form, audio, nav, footer, .down_links, .related, .dle-comments, .ratebox, .share, .social"
+    ):
+        junk.decompose()
+    for br in frag.find_all("br"):
+        br.replace_with("\n")
+    for block_tag in frag.find_all(["p", "div", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6"]):
+        block_tag.append("\n")
+
+    raw_text = frag.get_text()
+    lines: list[str] = []
+    for raw_line in raw_text.splitlines():
+        line = clean_text(raw_line)
+        if line:
+            lines.append(line)
+    return lines
+
+
+def parse_release_detail_html(
+    html: str,
+    base_url: str,
+    fallback_artist: str = "",
+    fallback_title: str = "",
+) -> dict:
+    """从 Respecta / HipHopa 发行详情页 HTML 提取结构化元数据、曲目列表与高清原站封面（剔除网盘/音质/体积/下载链接）。"""
+    result: dict = {
+        "release_details": {},
+        "tracklist": [],
+        "detail_cover": None,
+        "published_at": None,
+    }
+    if not html or len(html.strip()) < 20:
+        return result
+
+    soup = BeautifulSoup(html, "html.parser")
+
+    # 1) 提取 Respecta 发布日期（若存在）
+    info_date = soup.select_one("div.publication.full div.info > span, div.info > span")
+    if info_date:
+        date_txt = clean_text(info_date.get_text(" ", strip=True))
+        if re.search(r"\b(?:19|20)\d{2}\b", date_txt):
+            result["published_at"] = _parse_iso_datetime(date_txt)
+
+    # 2) 定位正文区域
+    story = (
+        soup.select_one("div.publication.full div.story")
+        or soup.select_one("div.story")
+        or soup.select_one("article .entry-content")
+        or soup.select_one(".entry-content")
+        or soup.select_one("article")
+        or soup
+    )
+
+    # 3) 提取高清详情页封面（优先 Respecta highslide 原图，其次正文 img，再兜底 og:image）
+    detail_cover = None
+    hs_link = story.select_one("a.highslide[href], a[rel='highslide'][href]")
+    if hs_link:
+        cand = resolve_url(hs_link.get("href") or "", base_url)
+        if cand and cand.startswith("http") and not JUNK_IMAGE_RE.search(cand):
+            detail_cover = cand
+    if not detail_cover:
+        detail_cover = extract_cover_image(story, base_url)
+    if not detail_cover:
+        og_img = soup.find("meta", attrs={"property": "og:image"})
+        if og_img and og_img.get("content"):
+            cand = resolve_url(og_img["content"], base_url)
+            if cand and cand.startswith("http") and not JUNK_IMAGE_RE.search(cand):
+                detail_cover = cand
+    if detail_cover and "respecta.is/uploads/posts/" in detail_cover:
+        detail_cover = detail_cover.replace("http://respecta.is/", "https://respecta.is/")
+    result["detail_cover"] = detail_cover
+
+    # 4) 逐行解析元数据字段与曲目列表
+    lines = _extract_detail_lines(story)
+    details: dict[str, str] = {}
+    tracklist: list[dict] = []
+    in_tracklist = False
+
+    for line in lines:
+        if DETAIL_STOP_LINE_RE.search(line):
+            break
+        if "http://" in line.lower() or "https://" in line.lower():
+            if in_tracklist:
+                break
+            continue
+
+        if TRACKLIST_START_RE.match(line):
+            in_tracklist = True
+            continue
+
+        if not in_tracklist:
+            # 识别 "Key: Value" 结构化元数据行
+            m_kv = re.match(r"^([A-Za-z][A-Za-z\s\.]{1,22}):\s*(.*)$", line)
+            if m_kv:
+                raw_key = clean_text(m_kv.group(1)).lower()
+                val = clean_text(m_kv.group(2))
+                if raw_key in IGNORED_DETAIL_FIELDS:
+                    continue
+                mapped = DETAIL_FIELD_MAP.get(raw_key)
+                if mapped:
+                    if val and mapped not in details:
+                        details[mapped] = val
+                    continue
+                if raw_key in ("tracklist", "track list", "tracks"):
+                    in_tracklist = True
+                    if val and TRACK_LINE_RE.match(val):
+                        tracklist.append({"type": "track", "text": val})
+                    continue
+
+            # 若未显式出现 Tracklist: 标题但直接出现编号曲目（部分 HipHopa 页面）
+            if TRACK_LINE_RE.match(line):
+                in_tracklist = True
+                tracklist.append({"type": "track", "text": line})
+                continue
+        else:
+            # 曲目列表内遇到网盘/音质提示立即终止
+            if re.search(r"\b(?:turbobit|rapidgator|hitfile|katfile|320\s*kbps|download\s+from|mirror)\b", line, re.I):
+                break
+            if TRACK_LINE_RE.match(line):
+                tracklist.append({"type": "track", "text": line})
+                continue
+            # 识别曲目分组小标题（如 "10 Year Anniversary:"、"Bonus Tracks:"、"Disc 2:"）
+            if len(line) <= 84 and (
+                line.endswith(":")
+                or line.endswith("：")
+                or SECTION_HEADER_HINT_RE.search(line)
+            ):
+                # 过滤明显非分段标题的句子或下载提示
+                if not re.search(r"\b(?:click|here|password|archive|zip|rar|mb|gb)\b", line, re.I):
+                    tracklist.append({"type": "section", "text": line})
+
+    # 5) 整理与去重 release_details（确保 Name 与 Artist 完整，避免 Label 与 Artist 重复）
+    if details or tracklist:
+        if not details.get("name") and fallback_title:
+            details["name"] = fallback_title
+        parsed_artist, _ = split_artist_title(details.get("name") or fallback_title)
+        artist_val = details.get("artist") or fallback_artist or parsed_artist
+        label_val = details.get("label") or ""
+
+        if not artist_val and label_val:
+            artist_val = label_val
+            label_val = ""
+        elif artist_val and label_val and normalize_key(artist_val) == normalize_key(label_val):
+            label_val = ""
+
+        clean_details: dict[str, str] = {}
+        ordered_keys = (
+            ("name", details.get("name", "")),
+            ("genre", details.get("genre", "")),
+            ("year", details.get("year", "")),
+            ("artist", artist_val),
+            ("label", label_val),
+            ("featuring", details.get("featuring", "")),
+            ("producers", details.get("producers", "")),
+            ("duration", details.get("duration", "")),
+            ("description", details.get("description", "")),
+        )
+        for k, v in ordered_keys:
+            v_clean = clean_text(v)
+            if v_clean:
+                clean_details[k] = v_clean
+
+        result["release_details"] = clean_details
+        result["tracklist"] = tracklist[:80]
+
+    return result
+
+
 def _build_hiphopa_item(
     raw_title: str,
     href: str,
@@ -164,6 +416,7 @@ def _build_hiphopa_item(
     published_at: str,
     img_url: Optional[str],
     extra_tags: Optional[list[str]] = None,
+    detail_html: str = "",
 ) -> Optional[dict]:
     cleaned_title = _clean_hiphopa_title(raw_title)
     if not cleaned_title or len(cleaned_title) < 4 or not href:
@@ -175,7 +428,8 @@ def _build_hiphopa_item(
         t = clean_text(tg)
         if t and t not in tags and len(t) <= 20:
             tags.append(t)
-    return {
+
+    item = {
         "id": href,
         "title": display_title,
         "artist": artist,
@@ -190,6 +444,20 @@ def _build_hiphopa_item(
         "category": "releases",
     }
 
+    if detail_html:
+        parsed = parse_release_detail_html(detail_html, href, fallback_artist=artist, fallback_title=display_title)
+        if parsed["release_details"]:
+            item["release_details"] = parsed["release_details"]
+        if parsed["tracklist"]:
+            item["tracklist"] = parsed["tracklist"]
+        if parsed["release_details"] or parsed["tracklist"]:
+            item["detail_fetched"] = True
+        if not item["image"] and parsed["detail_cover"]:
+            item["image"] = parsed["detail_cover"]
+            item["image_type"] = "cover"
+
+    return item
+
 
 def parse_hiphopa_html(html: str, base_url: str, source_name: str, limit: int = 16) -> list[dict]:
     """解析 HipHopa (WordPress) 首页文章卡片。"""
@@ -197,7 +465,6 @@ def parse_hiphopa_html(html: str, base_url: str, source_name: str, limit: int = 
     items: list[dict] = []
     seen_urls: set[str] = set()
 
-    # 优先扫描标准 WordPress 文章节点，再回退到标题链接
     cards = soup.select("article, .post, .type-post, .entry")
     if cards:
         for card in cards:
@@ -223,7 +490,6 @@ def parse_hiphopa_html(html: str, base_url: str, source_name: str, limit: int = 
                 if len(items) >= limit:
                     return items
 
-    # 兜底：直接匹配 WordPress 日期型详情链接 /YYYY/MM/DD/slug/
     for a in soup.find_all("a", href=True):
         href = resolve_url(a.get("href") or "", base_url)
         if not href or href in seen_urls:
@@ -249,7 +515,7 @@ def parse_hiphopa_html(html: str, base_url: str, source_name: str, limit: int = 
 
 
 def fetch_hiphopa(client: httpx.Client, base_url: str, source_name: str, limit: int = 16) -> list[dict]:
-    """多路抓取 HipHopa：优先 WP REST API，其次 RSS /feed/，最后回退首页 HTML 解析。"""
+    """多路抓取 HipHopa：优先 WP REST API（含正文元数据与曲目表），其次 RSS /feed/，最后回退首页 HTML 解析。"""
     base = base_url.rstrip("/")
 
     # 1) WordPress REST API
@@ -268,6 +534,7 @@ def fetch_hiphopa(client: httpx.Client, base_url: str, source_name: str, limit: 
                     continue
                 raw_title = BeautifulSoup((post.get("title") or {}).get("rendered") or "", "html.parser").get_text(" ", strip=True)
                 published_at = _parse_iso_datetime(post.get("date_gmt") or post.get("date") or "")
+                content_html = (post.get("content") or {}).get("rendered") or ""
 
                 img_url = None
                 embedded = post.get("_embedded") or {}
@@ -276,11 +543,12 @@ def fetch_hiphopa(client: httpx.Client, base_url: str, source_name: str, limit: 
                     if cand and not JUNK_IMAGE_RE.search(cand):
                         img_url = cand
                         break
-                if not img_url:
-                    content_html = (post.get("content") or {}).get("rendered") or ""
+                if not img_url and content_html:
                     img_url = extract_cover_image(BeautifulSoup(content_html, "html.parser"), base_url)
 
-                item = _build_hiphopa_item(raw_title, href, source_name, published_at, img_url)
+                item = _build_hiphopa_item(
+                    raw_title, href, source_name, published_at, img_url, detail_html=content_html
+                )
                 if item:
                     seen_urls.add(href)
                     items.append(item)
@@ -306,20 +574,22 @@ def fetch_hiphopa(client: httpx.Client, base_url: str, source_name: str, limit: 
                     continue
                 raw_title = clean_text(entry.get("title") or "")
                 published_at = _parse_iso_datetime(entry.get("published") or entry.get("updated") or "")
+                raw_html = (
+                    (entry.get("content")[0].get("value") if entry.get("content") else "")
+                    or entry.get("summary")
+                    or ""
+                )
                 img_url = None
                 if entry.get("media_content"):
                     cand = resolve_url(entry.media_content[0].get("url", ""), href)
                     if cand and not JUNK_IMAGE_RE.search(cand):
                         img_url = cand
-                if not img_url:
-                    raw_html = (
-                        (entry.get("content")[0].get("value") if entry.get("content") else "")
-                        or entry.get("summary")
-                        or ""
-                    )
+                if not img_url and raw_html:
                     img_url = extract_cover_image(BeautifulSoup(raw_html, "html.parser"), href)
                 extra_tags = [t.get("term", "") for t in (entry.get("tags") or []) if isinstance(t, dict)][:2]
-                item = _build_hiphopa_item(raw_title, href, source_name, published_at, img_url, extra_tags=extra_tags)
+                item = _build_hiphopa_item(
+                    raw_title, href, source_name, published_at, img_url, extra_tags=extra_tags, detail_html=raw_html
+                )
                 if item:
                     seen_urls.add(href)
                     items.append(item)
@@ -347,7 +617,6 @@ def parse_respecta(html: str, base_url: str, source_name: str, limit: int = 16) 
         href = resolve_url(a.get("href") or "", base_url)
         if not href or href in seen_urls:
             continue
-        # 只接收真实发行条目页，排除 /albums/、/audio/lossless/、/audio/sng_rap/ 等分类入口
         if not re.search(r"/\d+-[^/]+\.html$", href):
             continue
         if "/sng_rap/" in href:
@@ -546,7 +815,6 @@ def _is_duplicate_release(item_a: dict, item_b: dict) -> bool:
         if art_str_a == art_str_b or art_str_a in art_str_b or art_str_b in art_str_a:
             artist_match = True
         elif toks_a and toks_b and (toks_a[0] == toks_b[0] or len(set(toks_a) & set(toks_b)) >= 1):
-            # 只要主艺人一致或存在明确艺人交集
             overlap = len(set(toks_a) & set(toks_b))
             if overlap >= min(len(set(toks_a)), len(set(toks_b))):
                 artist_match = True
@@ -563,26 +831,47 @@ def _is_duplicate_release(item_a: dict, item_b: dict) -> bool:
     return SequenceMatcher(None, base_alb_a, base_alb_b).ratio() >= 0.88
 
 
-def _release_quality_score(item: dict) -> tuple[int, int, str]:
+def _release_quality_score(item: dict) -> tuple[int, int, int, str]:
+    has_details = 1 if (item.get("release_details") or item.get("tracklist")) else 0
     img_type = item.get("image_type") or ""
     img_score = 3 if (item.get("image") and img_type == "cover") else 1 if item.get("image") else 0
     has_artist = 1 if item.get("artist") else 0
-    return (img_score, has_artist, item.get("published_at") or "")
+    return (has_details, img_score, has_artist, item.get("published_at") or "")
+
+
+def _merge_release_fields(winner: dict, loser: dict) -> dict:
+    """跨源合并去重时，若败选条目已有详情/曲目列表或更佳封面，自动补齐到胜出条目。"""
+    if not winner.get("release_details") and loser.get("release_details"):
+        winner["release_details"] = loser["release_details"]
+    if not winner.get("tracklist") and loser.get("tracklist"):
+        winner["tracklist"] = loser["tracklist"]
+    if loser.get("detail_fetched") and (winner.get("release_details") or winner.get("tracklist")):
+        winner["detail_fetched"] = True
+    if (not winner.get("image") or winner.get("image_type") != "cover") and loser.get("image") and loser.get("image_type") == "cover":
+        winner["image"] = loser["image"]
+        winner["image_type"] = "cover"
+    return winner
 
 
 def dedupe_releases(items: list[dict]) -> list[dict]:
-    """按 URL 与跨源艺人/专辑智能查重；同一张作品只保留一条（优先保留带官方封面的版本）。"""
+    """按 URL 与跨源艺人/专辑智能查重；同一张作品只保留一条（优先保留含详情与官方封面的版本）。"""
     kept: list[dict] = []
-    seen_urls: set[str] = set()
+    url_to_idx: dict[str, int] = {}
     merged_count = 0
 
     for item in items:
         url = item.get("url", "")
-        if not url or url in seen_urls:
+        if not url:
             continue
-        seen_urls.add(url)
-
         if not normalize_key(item.get("title", "")):
+            continue
+
+        if url in url_to_idx:
+            idx = url_to_idx[url]
+            if _release_quality_score(item) > _release_quality_score(kept[idx]):
+                kept[idx] = _merge_release_fields(item, kept[idx])
+            else:
+                kept[idx] = _merge_release_fields(kept[idx], item)
             continue
 
         dup_idx = None
@@ -592,17 +881,77 @@ def dedupe_releases(items: list[dict]) -> list[dict]:
                 break
 
         if dup_idx is None:
+            url_to_idx[url] = len(kept)
             kept.append(item)
         else:
             merged_count += 1
             if _release_quality_score(item) > _release_quality_score(kept[dup_idx]):
-                kept[dup_idx] = item
+                kept[dup_idx] = _merge_release_fields(item, kept[dup_idx])
+                url_to_idx[url] = dup_idx
+            else:
+                kept[dup_idx] = _merge_release_fields(kept[dup_idx], item)
 
     if merged_count:
         print(f"  [Dedupe] 合并 {merged_count} 条跨源重复新音乐")
 
     kept.sort(key=lambda x: x.get("published_at", ""), reverse=True)
     return kept[:MAX_SAVED_RELEASES]
+
+
+def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -> None:
+    """抓取发行详情元数据/曲目列表，并优先通过 Discogs / iTunes / Deezer 补全真实专辑封面。"""
+    detail_fetched_count = 0
+    cover_upgraded_count = 0
+
+    for item in items:
+        detail_cover = None
+        url = item.get("url") or ""
+        source = item.get("source") or ""
+        artist, album = _split_release_parts(item)
+
+        # 1) 抓取 Respecta / HipHopa 详情页元数据与曲目列表（跳过已抓取的缓存条目）
+        need_detail = not item.get("detail_fetched") and not item.get("release_details")
+        if need_detail and url and source in ("Respecta", "HipHopa"):
+            try:
+                resp = client.get(url, timeout=12.0)
+                if resp.status_code == 200 and resp.text:
+                    parsed = parse_release_detail_html(
+                        resp.text, url, fallback_artist=artist, fallback_title=item.get("title") or ""
+                    )
+                    if parsed["release_details"]:
+                        item["release_details"] = parsed["release_details"]
+                    if parsed["tracklist"]:
+                        item["tracklist"] = parsed["tracklist"]
+                    if parsed["detail_cover"]:
+                        detail_cover = parsed["detail_cover"]
+                    if parsed["published_at"] and source == "Respecta":
+                        item["published_at"] = parsed["published_at"]
+                        item["summary"] = format_release_summary(item.get("release_type") or "Album", parsed["published_at"])
+                    item["detail_fetched"] = True
+                    detail_fetched_count += 1
+            except Exception as e:
+                print(f"  [Detail-Skip] {source} {url}: {e}")
+
+        # 2) 优先通过 Discogs / iTunes / Deezer / CAA 匹配真实高清专辑封面
+        prev_img = item.get("image")
+        prev_type = item.get("image_type") or "none"
+        img_url, img_type = enrich_release_image(
+            client,
+            artist,
+            album,
+            existing_image=prev_img,
+            existing_image_type=prev_type,
+            fallback_cover=detail_cover,
+        )
+        if img_url and (img_url != prev_img or img_type != prev_type):
+            item["image"] = img_url
+            item["image_type"] = img_type
+            cover_upgraded_count += 1
+
+    if detail_fetched_count:
+        print(f"  [Details] 已抓取 {detail_fetched_count} 条新音乐的发行信息与曲目列表")
+    if cover_upgraded_count:
+        print(f"  [Media] 已为 {cover_upgraded_count} 条新音乐补全/升级真实专辑封面")
 
 
 def main():
@@ -634,7 +983,7 @@ def main():
             print("  [WARN] 本次未抓取到新音乐条目，保留历史数据")
             return
 
-        # 合并历史有效条目（排除已下线的旧信源，如 Drop-Watch）
+        # 合并历史有效条目（排除已下线的旧信源，保留已抓取的详情/翻译缓存）
         if out_path.exists():
             try:
                 old = json.loads(out_path.read_text(encoding="utf-8"))
@@ -647,24 +996,8 @@ def main():
                 pass
 
         deduped = dedupe_releases(all_items)
-
-        # 对缺少封面的发行：依次搜索官方专辑封面 -> 音乐人真实照片替代（绝不虚构图片）
-        enriched_count = 0
-        for item in deduped:
-            if item.get("image"):
-                item.setdefault("image_type", "cover")
-                continue
-            artist = item.get("artist") or ""
-            album = item.get("title") or ""
-            if artist and album.lower().startswith(artist.lower() + " - "):
-                album = album[len(artist) + 3 :].strip()
-            img_url, img_type = enrich_release_image(client, artist, album, item.get("image"))
-            if img_url:
-                item["image"] = img_url
-                item["image_type"] = img_type
-                enriched_count += 1
-        if enriched_count:
-            print(f"  [Media] 已为 {enriched_count} 条新音乐补全真实封面/音乐人照片")
+        enrich_release_details_and_covers(client, deduped)
+        deduped.sort(key=lambda x: x.get("published_at", ""), reverse=True)
 
     translate_items(deduped, cache_path=out_path)
 

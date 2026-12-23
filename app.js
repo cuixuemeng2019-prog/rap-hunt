@@ -1397,7 +1397,11 @@ function renderDrawerContent() {
     drawerMetaEl.textContent = `官方媒体 · ${item.source || ''} · ${getDayKey(item.published_at)} ${formatClockTime(item.published_at)}`;
   }
 
-  document.getElementById('drawerLink').href = item.url;
+  const drawerLinkEl = document.getElementById('drawerLink');
+  if (drawerLinkEl) {
+    drawerLinkEl.href = item.url;
+    drawerLinkEl.classList.toggle('is-hidden', releaseMode);
+  }
 
   const langSwitch = document.getElementById('langSwitch');
   langSwitch.classList.toggle('is-hidden', !translated || releaseMode);
@@ -1466,20 +1470,100 @@ function renderDrawerContent() {
   }
 
   if (releaseMode) {
-    const heroSection = item.image
-      ? `<figure class="article-figure" style="margin:0">
-           <img src="${escapeHtml(item.image)}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" />
-           ${item.image_type === 'artist_photo' ? `<figcaption>配图说明：原条目无官方配图，已自动匹配音乐人真实照片</figcaption>` : ''}
-         </figure>`
+    const rd = item.release_details && typeof item.release_details === 'object' ? item.release_details : {};
+    const tracklist = Array.isArray(item.tracklist) ? item.tracklist : [];
+
+    const coverFallback = `<div class="vinyl-monogram"><span class="vinyl-initials">${escapeHtml(
+      getInitials(item.artist || item.title)
+    )}</span><span class="vinyl-type">${escapeHtml((item.release_type || 'NEW').slice(0, 6))}</span></div>`;
+
+    const coverHtml = item.image
+      ? `<div class="release-detail-cover">
+           <img src="${escapeHtml(item.image)}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.innerHTML='${coverFallback.replace(/"/g, '&quot;')}'" />
+         </div>`
+      : `<div class="release-detail-cover">${coverFallback}</div>`;
+
+    const metaRows = [
+      { label: '名称', value: rd.name || item.title || '', isMono: false },
+      { label: '风格', value: rd.genre || '', isMono: false },
+      { label: '发行时间', value: rd.year || '', isMono: true },
+      { label: '艺人', value: rd.artist || item.artist || '', isMono: false },
+      { label: '厂牌', value: rd.label || '', isMono: false },
+      { label: '助阵艺人', value: rd.featuring || '', isMono: false },
+      { label: '制作人', value: rd.producers || '', isMono: false },
+      { label: '总时长', value: rd.duration || '', isMono: true },
+      { label: '简要', value: rd.description_zh || rd.description || '', isMono: false },
+    ].filter((r) => String(r.value || '').trim());
+
+    const metaCardHtml = metaRows.length
+      ? `
+        <section class="release-meta-card" aria-label="专辑发行信息">
+          <dl class="release-meta-list">
+            ${metaRows
+              .map(
+                (row) => `
+                  <div class="release-meta-row">
+                    <dt class="release-meta-label">${escapeHtml(row.label)}</dt>
+                    <dd class="release-meta-value ${row.isMono ? 'release-meta-value--mono' : ''}">${escapeHtml(row.value)}</dd>
+                  </div>
+                `
+              )
+              .join('')}
+          </dl>
+        </section>
+      `
+      : '';
+
+    const trackCount = tracklist.filter((t) => t && t.type !== 'section').length;
+    const tracklistHtml = tracklist.length
+      ? `
+        <section class="release-tracklist-box" aria-label="曲目列表">
+          <div class="release-tracklist-head">
+            <h3 class="release-tracklist-title">曲目列表</h3>
+            ${trackCount ? `<span class="release-tracklist-count">${trackCount} 首</span>` : ''}
+          </div>
+          <ol class="release-tracklist">
+            ${tracklist
+              .map((entry) => {
+                if (!entry) return '';
+                if (entry.type === 'section') {
+                  const secLabel = entry.text_zh || entry.text || '';
+                  return `<li class="release-track-section">${escapeHtml(secLabel)}</li>`;
+                }
+                const rawTrack = String(entry.text || '').trim();
+                if (!rawTrack) return '';
+                const m = rawTrack.match(/^(\[\d{1,2}:\d{2}(?::\d{2})?\])\s*(.*)$/);
+                if (m) {
+                  return `
+                    <li class="release-track-item">
+                      <span class="release-track-time">${escapeHtml(m[1])}</span>
+                      <span class="release-track-name">${escapeHtml(m[2])}</span>
+                    </li>
+                  `;
+                }
+                return `
+                  <li class="release-track-item">
+                    <span class="release-track-name">${escapeHtml(rawTrack)}</span>
+                  </li>
+                `;
+              })
+              .join('')}
+          </ol>
+        </section>
+      `
       : '';
 
     drawerBody.innerHTML = `
-      <div class="drawer-article ${state.largeFont ? 'font-lg' : ''}">
-        ${heroSection}
-        <div>
-          <h2 class="drawer-title">${escapeHtml(primaryTitle)}</h2>
-          <p class="drawer-title-en">${escapeHtml(formatReleaseSubline(item))}</p>
+      <div class="drawer-article drawer-article--release ${state.largeFont ? 'font-lg' : ''}">
+        <div class="release-detail-hero">
+          ${coverHtml}
+          <div class="release-detail-heading">
+            <h2 class="drawer-title">${escapeHtml(primaryTitle)}</h2>
+            <p class="release-detail-subline">${escapeHtml(formatReleaseSubline(item))}</p>
+          </div>
         </div>
+        ${metaCardHtml}
+        ${tracklistHtml}
       </div>
     `;
     drawerBody.scrollTop = 0;

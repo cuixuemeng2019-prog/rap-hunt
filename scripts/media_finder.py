@@ -1,13 +1,16 @@
 """真实配图与封面补全工具（严禁臆想/生成假图，仅检索官方真实封面或艺人高清照片）。
 
-检索优先级（全部免费、无需额外 API Key）：
-1. 专辑/单曲封面：Apple iTunes Search API（返回 600x600 官方高清封面）
-2. 艺人真实照片：
-   - Deezer Public Artist Search API（返回 picture_xl 官方艺人照片）
-   - Wikipedia REST Summary API（返回百科真实艺人高清肖像）
-若均未精确匹配，则返回 (None, "none")，前端保持无图排版，绝不虚构图片。
+专辑/单曲封面检索优先级：
+1. Discogs Official API（配置环境变量 DISCOGS_TOKEN 时最优先，返回 i.discogs.com 真实唱片封面）
+2. Apple iTunes Search API（免费免 Key，自动去除 Deluxe/Anniversary 等后缀二次匹配，返回 600x600 官方高清封面）
+3. Deezer Album Search API（免费免 Key，返回 1000x1000 官方专辑封面）
+4. MusicBrainz + Cover Art Archive（免费免 Key 兜底）
+5. 原站详情页高清封面（若由抓取器提供）
+6. 艺人真实照片兜底（Deezer Artist -> Wikipedia REST Summary）
+若均未精确匹配，则返回 (None, "none")，前端保持优雅黑胶占位，绝不虚构图片。
 """
 
+import os
 import re
 from typing import Optional
 from urllib.parse import quote
@@ -16,9 +19,268 @@ import httpx
 
 _CACHE: dict[str, tuple[Optional[str], str]] = {}
 
+USER_AGENT = "DopeMusicCN/1.0 (+https://cuixuemeng2019-prog.github.io/rap-hunt/)"
+
+EDITION_BRACKET_RE = re.compile(
+    r"[\(\[]\s*(?:[^)\]]*?(?:deluxe|expanded|anniversary|remaster(?:ed)?|edition|version|bonus|chopped|screwed|instrumental|explicit|clean|ep|lp|mixtape|single|album|320\s*kbps|itunes|flac|(?:19|20)\d{2})[^)\]]*)\s*[\)\]]",
+    re.I,
+)
+EDITION_TAIL_RE = re.compile(
+    r"\b(?:\d+\s*(?:th|st|nd|rd)?\s*(?:year|yr)?\s*anniversary|deluxe|expanded|remaster(?:ed)?|collector'?s|special|complete|reissue|bonus\s*tracks?)\b.*$",
+    re.I,
+)
+
 
 def _norm(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", (text or "").lower())
+
+
+def _primary_artist(artist: str) -> str:
+    s = (artist or "").strip()
+    if not s:
+        return ""
+    s = re.sub(r"\([^)]*\)", " ", s).strip()
+    primary = re.split(r"\s*(?:&|,|feat\.|ft\.|x|with)\s*", s, maxsplit=1, flags=re.I)[0].strip()
+    return primary or s
+
+
+def _strip_edition(album: str) -> str:
+    s = (album or "").strip()
+    if not s:
+        return ""
+    s = EDITION_BRACKET_RE.sub(" ", s)
+    s = EDITION_TAIL_RE.sub(" ", s)
+    s = re.sub(r"\s*[-–—:/|]+\s*$", "", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def _artist_matches(target_artist: str, candidate_artist: str) -> bool:
+    t_full = _norm(target_artist)
+    t_prim = _norm(_primary_artist(target_artist))
+    c_norm = _norm(candidate_artist)
+    if not t_full:
+        return True
+    if not c_norm:
+        return False
+    if t_full in c_norm or c_norm in t_full:
+        return True
+    if t_prim and len(t_prim) >= 2 and (t_prim in c_norm or c_norm in t_prim):
+        return True
+    return False
+
+
+def _album_matches(target_album: str, candidate_album: str) -> bool:
+    t_full = _norm(target_album)
+    t_base = _norm(_strip_edition(target_album))
+    c_full = _norm(candidate_album)
+    c_base = _norm(_strip_edition(candidate_album))
+    if not t_full:
+        return True
+    if not c_full:
+        return False
+    if t_full in c_full or c_full in t_full:
+        return True
+    if t_base and len(t_base) >= 3:
+        if t_base in c_full or (c_base and (t_base in c_base or c_base in t_base)):
+            return True
+    return False
+
+
+def _query_variants(artist: str, album: str) -> list[tuple[str, str]]:
+    """构造（完整标题 -> 去除版本后缀 -> 主艺人+基础专辑名）去重查询序列。"""
+    a_clean = (artist or "").strip()
+    b_clean = (album or "").strip()
+    b_base = _strip_edition(b_clean)
+    a_prim = _primary_artist(a_clean)
+
+    candidates = [
+        (a_clean, b_clean),
+        (a_clean, b_base),
+        (a_prim, b_base),
+    ]
+    out: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for a, b in candidates:
+        q = f"{a} {b}".strip()
+        key = _norm(q)
+        if q and key and key not in seen:
+            seen.add(key)
+            out.append((a, b))
+    return out
+
+
+def find_discogs_cover(
+    client: httpx.Client,
+    artist: str,
+    album: str,
+) -> tuple[Optional[str], str]:
+    """通过 Discogs Official API 搜索真实唱片封面（需配置 DISCOGS_TOKEN）。"""
+    token = os.getenv("DISCOGS_TOKEN", "").strip()
+    if not token:
+        return None, "none"
+
+    artist_clean = (artist or "").strip()
+    album_clean = (album or "").strip()
+    if not album_clean and not artist_clean:
+        return None, "none"
+
+    cache_key = f"discogs:{_norm(artist_clean)}:{_norm(album_clean)}"
+    if cache_key in _CACHE:
+        return _CACHE[cache_key]
+
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Authorization": f"Discogs token={token}",
+        "Accept": "application/json",
+    }
+
+    for q_artist, q_album in _query_variants(artist_clean, album_clean):
+        params: dict[str, str | int] = {"type": "release", "per_page": 6}
+        if q_artist and q_album:
+            params["artist"] = q_artist
+            params["release_title"] = q_album
+        else:
+            params["q"] = f"{q_artist} {q_album}".strip()
+
+        try:
+            resp = client.get(
+                "https://api.discogs.com/database/search",
+                params=params,
+                headers=headers,
+                timeout=10.0,
+            )
+            if resp.status_code == 401:
+                # Token 无效时避免重复无效请求
+                break
+            if resp.status_code != 200:
+                continue
+            results = resp.json().get("results") or []
+            for r in results:
+                cover = (r.get("cover_image") or "").strip()
+                if not cover or "spacer.gif" in cover.lower() or not cover.startswith("http"):
+                    continue
+                r_title = r.get("title") or ""
+                if " - " in r_title:
+                    r_artist, r_album = r_title.split(" - ", 1)
+                else:
+                    r_artist, r_album = r_title, r_title
+                if _artist_matches(artist_clean, r_artist) and _album_matches(album_clean, r_album):
+                    _CACHE[cache_key] = (cover, "cover")
+                    return cover, "cover"
+        except Exception:
+            continue
+
+    _CACHE[cache_key] = (None, "none")
+    return None, "none"
+
+
+def find_itunes_cover(
+    client: httpx.Client,
+    artist: str,
+    album: str,
+) -> tuple[Optional[str], str]:
+    """通过 Apple iTunes Search API 查找 600x600 官方高清专辑封面。"""
+    artist_clean = (artist or "").strip()
+    album_clean = (album or "").strip()
+    if not album_clean and not artist_clean:
+        return None, "none"
+
+    for q_artist, q_album in _query_variants(artist_clean, album_clean):
+        query = f"{q_artist} {q_album}".strip()
+        try:
+            resp = client.get(
+                "https://itunes.apple.com/search",
+                params={"term": query, "media": "music", "entity": "album", "limit": 6},
+                timeout=8.0,
+            )
+            if resp.status_code != 200:
+                continue
+            results = resp.json().get("results") or []
+            for r in results:
+                art = r.get("artworkUrl100") or r.get("artworkUrl60")
+                if not art:
+                    continue
+                if _artist_matches(artist_clean, r.get("artistName", "")) and _album_matches(
+                    album_clean, r.get("collectionName", "")
+                ):
+                    hi_res = re.sub(r"/\d+x\d+bb\.", "/600x600bb.", art)
+                    return hi_res, "cover"
+        except Exception:
+            continue
+
+    return None, "none"
+
+
+def find_deezer_cover(
+    client: httpx.Client,
+    artist: str,
+    album: str,
+) -> tuple[Optional[str], str]:
+    """通过 Deezer Album Search API 查找 1000x1000 官方专辑封面（免费免 Key）。"""
+    artist_clean = (artist or "").strip()
+    album_clean = (album or "").strip()
+    if not album_clean and not artist_clean:
+        return None, "none"
+
+    for q_artist, q_album in _query_variants(artist_clean, album_clean):
+        query = f"{q_artist} {q_album}".strip()
+        try:
+            resp = client.get(
+                "https://api.deezer.com/search/album",
+                params={"q": query, "limit": 6},
+                timeout=8.0,
+            )
+            if resp.status_code != 200:
+                continue
+            results = resp.json().get("data") or []
+            for r in results:
+                cover = r.get("cover_xl") or r.get("cover_big") or r.get("cover_medium")
+                if not cover or "default" in cover.lower():
+                    continue
+                r_artist = (r.get("artist") or {}).get("name", "")
+                r_album = r.get("title", "")
+                if _artist_matches(artist_clean, r_artist) and _album_matches(album_clean, r_album):
+                    return cover, "cover"
+        except Exception:
+            continue
+
+    return None, "none"
+
+
+def find_caa_cover(
+    client: httpx.Client,
+    artist: str,
+    album: str,
+) -> tuple[Optional[str], str]:
+    """通过 MusicBrainz + Cover Art Archive 兜底检索官方专辑封面。"""
+    artist_clean = _primary_artist(artist)
+    album_clean = _strip_edition(album) or (album or "").strip()
+    if not album_clean or not artist_clean:
+        return None, "none"
+
+    try:
+        query = f'artist:"{artist_clean}" AND releasegroup:"{album_clean}"'
+        resp = client.get(
+            "https://musicbrainz.org/ws/2/release-group",
+            params={"query": query, "fmt": "json", "limit": 3},
+            headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+            timeout=6.0,
+        )
+        if resp.status_code != 200:
+            return None, "none"
+        for rg in resp.json().get("release-groups") or []:
+            mbid = rg.get("id")
+            if not mbid or not _album_matches(album, rg.get("title", "")):
+                continue
+            caa_url = f"https://coverartarchive.org/release-group/{mbid}/front-500"
+            head = client.head(caa_url, headers={"User-Agent": USER_AGENT}, timeout=6.0, follow_redirects=True)
+            if head.status_code == 200 and str(head.url).startswith("http"):
+                return str(head.url), "cover"
+    except Exception:
+        pass
+
+    return None, "none"
 
 
 def find_album_cover(
@@ -26,7 +288,7 @@ def find_album_cover(
     artist: str,
     album: str,
 ) -> tuple[Optional[str], str]:
-    """通过 Apple iTunes Search API 查找真实专辑/单曲高清封面。"""
+    """按优先级多路检索官方专辑封面：Discogs -> Apple iTunes -> Deezer -> Cover Art Archive。"""
     artist_clean = (artist or "").strip()
     album_clean = (album or "").strip()
     if not album_clean and not artist_clean:
@@ -36,31 +298,11 @@ def find_album_cover(
     if cache_key in _CACHE:
         return _CACHE[cache_key]
 
-    query = f"{artist_clean} {album_clean}".strip()
-    try:
-        resp = client.get(
-            "https://itunes.apple.com/search",
-            params={"term": query, "media": "music", "entity": "album", "limit": 5},
-            timeout=8.0,
-        )
-        if resp.status_code == 200:
-            results = resp.json().get("results") or []
-            target_artist = _norm(artist_clean)
-            target_album = _norm(album_clean)
-            for r in results:
-                r_artist = _norm(r.get("artistName", ""))
-                r_album = _norm(r.get("collectionName", ""))
-                art = r.get("artworkUrl100") or r.get("artworkUrl60")
-                if not art:
-                    continue
-                artist_ok = not target_artist or (target_artist in r_artist or r_artist in target_artist)
-                album_ok = not target_album or (target_album in r_album or r_album in target_album)
-                if artist_ok and album_ok:
-                    hi_res = re.sub(r"/\d+x\d+bb\.", "/600x600bb.", art)
-                    _CACHE[cache_key] = (hi_res, "cover")
-                    return hi_res, "cover"
-    except Exception:
-        pass
+    for finder in (find_discogs_cover, find_itunes_cover, find_deezer_cover, find_caa_cover):
+        cover_url, kind = finder(client, artist_clean, album_clean)
+        if cover_url:
+            _CACHE[cache_key] = (cover_url, kind)
+            return cover_url, kind
 
     _CACHE[cache_key] = (None, "none")
     return None, "none"
@@ -74,12 +316,10 @@ def find_artist_photo(
     artist_clean = (artist or "").strip()
     if not artist_clean or len(artist_clean) < 2:
         return None, "none"
-    # 排除多人合辑占位名
     if artist_clean.lower() in ("va", "various artists", "various"):
         return None, "none"
 
-    # 若是多艺人合作（如 "Vic Spencer & August Fanon"），取首位主艺人
-    primary = re.split(r"\s*(?:&|,|feat\.|ft\.|x|with)\s*", artist_clean, maxsplit=1, flags=re.I)[0].strip()
+    primary = _primary_artist(artist_clean)
     if not primary:
         return None, "none"
 
@@ -89,7 +329,7 @@ def find_artist_photo(
 
     target = _norm(primary)
 
-    # 1) Deezer Artist Search（返回官方艺人写真，无需 API Key）
+    # 1) Deezer Artist Search
     try:
         resp = client.get(
             "https://api.deezer.com/search/artist",
@@ -106,12 +346,13 @@ def find_artist_photo(
     except Exception:
         pass
 
-    # 2) Wikipedia REST Summary（兜底获取艺人真实肖像）
+    # 2) Wikipedia REST Summary
     for candidate_title in (f"{primary} (rapper)", primary):
         try:
             slug = quote(candidate_title.replace(" ", "_"))
             resp = client.get(
                 f"https://en.wikipedia.org/api/rest_v1/page/summary/{slug}",
+                headers={"User-Agent": USER_AGENT},
                 timeout=8.0,
                 follow_redirects=True,
             )
@@ -119,7 +360,10 @@ def find_artist_photo(
                 continue
             data = resp.json()
             desc = f"{data.get('description', '')} {data.get('extract', '')}".lower()
-            if not any(k in desc for k in ("rapper", "hip hop", "hip-hop", "singer", "musician", "producer", "songwriter", "record")):
+            if not any(
+                k in desc
+                for k in ("rapper", "hip hop", "hip-hop", "singer", "musician", "producer", "songwriter", "record")
+            ):
                 continue
             img = (data.get("originalimage") or {}).get("source") or (data.get("thumbnail") or {}).get("source")
             if img and img.startswith("http") and not img.lower().endswith(".svg"):
@@ -137,17 +381,36 @@ def enrich_release_image(
     artist: str,
     album: str,
     existing_image: Optional[str] = None,
+    existing_image_type: str = "none",
+    fallback_cover: Optional[str] = None,
 ) -> tuple[Optional[str], str]:
-    """新音乐配图逻辑：已有封面 > 搜索官方专辑封面 > 搜索音乐人真实照片替代 > None。"""
-    if existing_image:
+    """新音乐配图逻辑：Discogs/官方高清专辑封面 > 原站详情封面 > 已有封面 > 艺人真实照片 > None。"""
+    has_discogs_token = bool(os.getenv("DISCOGS_TOKEN", "").strip())
+
+    # 若已有高置信度官方封面（且无需升级为 Discogs 或非低清缩略图），直接复用
+    if (
+        existing_image
+        and existing_image_type == "cover"
+        and "/thumbs/" not in existing_image
+        and (not has_discogs_token or "i.discogs.com" in existing_image)
+    ):
         return existing_image, "cover"
 
     cover_url, kind = find_album_cover(client, artist, album)
     if cover_url:
         return cover_url, kind
 
+    if fallback_cover:
+        return fallback_cover, "cover"
+
+    if existing_image and existing_image_type == "cover":
+        return existing_image, "cover"
+
     photo_url, kind = find_artist_photo(client, artist)
     if photo_url:
         return photo_url, kind
+
+    if existing_image:
+        return existing_image, existing_image_type or "artist_photo"
 
     return None, "none"

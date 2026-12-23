@@ -565,6 +565,7 @@ def translate_items(
         print(f"  [Translator] 命中完整翻译缓存 {cached_hits} 条")
 
     if not pending_tasks:
+        translate_release_details(items, cache_path=cache_path)
         return items
 
     api_key = os.getenv("GEMINI_API_KEY", GEMINI_API_KEY).strip()
@@ -572,6 +573,7 @@ def translate_items(
 
     if not api_key:
         print(f"  [Translator] 未检测到 GEMINI_API_KEY，跳过 {len(pending_tasks)} 条翻译（保留英文原文）")
+        translate_release_details(items, cache_path=cache_path)
         return items
 
     model_candidates = _build_model_candidates(model)
@@ -640,4 +642,171 @@ def translate_items(
                 f"  [Translator] 已分块翻译长文 {idx}/{len(long_tasks)}（共 {len(task['block_indices'])} 段）"
             )
 
+    translate_release_details(items, cache_path=cache_path)
     return items
+
+
+RELEASE_DETAIL_SYSTEM_PROMPT = """你是资深说唱音乐编辑与专业英译中译者。输入是一个英文短语数组，来自新音乐专辑详情的“简要描述（Description）”或“曲目列表分组小标题（如 10 Year Anniversary:、Bonus Tracks:、Disc 2:）”。
+请逐条翻译为简洁、自然、地道的简体中文：
+1. 常见译法参考：
+   - "New" -> "新音乐"
+   - "New / 10 Year Anniversary Deluxe (17 tracks)" -> "新音乐 / 10周年豪华纪念版（17首曲目）"
+   - "10 Year Anniversary:" -> "10周年纪念版："
+   - "Bonus Tracks:" -> "附赠曲目："
+   - "Debut studio album" -> "首张录音室专辑"
+   - "Remastered Deluxe" -> "重制豪华版"
+   - "Expanded Edition" -> "扩展版"
+2. 若原文末尾有冒号（:），译文末尾保留中文冒号（：）；若原文包含专有专辑名或人名，保留英文。
+3. 仅返回合法的 JSON 字符串数组，长度与顺序必须与输入完全一致。
+"""
+
+RELEASE_DETAIL_SCHEMA = {
+    "type": "ARRAY",
+    "items": {"type": "STRING"},
+}
+
+
+def _fallback_translate_release_phrase(text: str) -> str:
+    """无 API Key 或个别短语漏译时的确定性中译兜底。"""
+    s = (text or "").strip()
+    if not s or _has_chinese(s):
+        return s
+
+    trailing_colon = s.endswith(":") or s.endswith("：")
+    core = s.rstrip(":：").strip()
+
+    replacements = [
+        (r"\b(\d+)\s*(?:th|st|nd|rd)?\s*(?:year|yr)\s+anniversary\s+deluxe(?:\s+edition)?\b", r"\1周年豪华纪念版"),
+        (r"\b(\d+)\s*(?:th|st|nd|rd)?\s*(?:year|yr)?\s*anniversary(?:\s+edition)?\b", r"\1周年纪念版"),
+        (r"\bremastered\s+deluxe(?:\s+edition)?\b", "重制豪华版"),
+        (r"\bexpanded\s+deluxe(?:\s+edition)?\b", "扩展豪华版"),
+        (r"\bexpanded\s+edition\b", "扩展版"),
+        (r"\bdeluxe\s+edition\b", "豪华版"),
+        (r"\bdeluxe\b", "豪华版"),
+        (r"\bremastered\b", "重制版"),
+        (r"\banniversary\b", "周年纪念版"),
+        (r"\bbonus\s+tracks?\b", "附赠曲目"),
+        (r"\bbonus\s+disc\b", "附赠碟"),
+        (r"\bbonus\b", "附赠"),
+        (r"\bdebut\s+studio\s+album\b", "首张录音室专辑"),
+        (r"\bstudio\s+album\b", "录音室专辑"),
+        (r"\bcollaboration\s+album\b", "合作专辑"),
+        (r"\bcollab\s+album\b", "合作专辑"),
+        (r"\bcompilation\s+album\b", "合辑"),
+        (r"\bsoundtrack\b", "原声带"),
+        (r"\bdisc\s*(\d+)\b", r"碟片 \1"),
+        (r"\bcd\s*(\d+)\b", r"CD \1"),
+        (r"\bside\s*([a-d])\b", r"\1 面"),
+        (r"\bacoustic\s+version\b", "原声版"),
+        (r"\binstrumental\s+version\b", "纯伴奏版"),
+        (r"\binstrumentals?\b", "纯伴奏"),
+        (r"\breissue\b", "再版"),
+        (r"\bnew\b", "新音乐"),
+        (r"\(\s*(\d+)\s*tracks?\s*\)", r"（\1首曲目）"),
+        (r"\b(\d+)\s*tracks?\b", r"\1首曲目"),
+    ]
+
+    out = core
+    for pattern, repl in replacements:
+        out = re.sub(pattern, repl, out, flags=re.I)
+
+    out = re.sub(r"\s+", " ", out).strip()
+    out = out.replace(" （", "（")
+    if trailing_colon:
+        out = out.rstrip(":：") + "："
+    return out
+
+
+def _load_release_phrase_cache(cache_path: Optional[Path]) -> dict[str, str]:
+    phrase_map: dict[str, str] = {}
+    if not cache_path or not cache_path.exists():
+        return phrase_map
+    try:
+        raw = json.loads(cache_path.read_text(encoding="utf-8"))
+        if not isinstance(raw, list):
+            return phrase_map
+        for it in raw:
+            if not isinstance(it, dict):
+                continue
+            rd = it.get("release_details") or {}
+            if isinstance(rd, dict) and rd.get("description") and rd.get("description_zh") and _has_chinese(rd["description_zh"]):
+                phrase_map[rd["description"]] = rd["description_zh"]
+            for trk in it.get("tracklist") or []:
+                if isinstance(trk, dict) and trk.get("type") == "section" and trk.get("text") and trk.get("text_zh") and _has_chinese(trk["text_zh"]):
+                    phrase_map[trk["text"]] = trk["text_zh"]
+    except Exception:
+        pass
+    return phrase_map
+
+
+def translate_release_details(items: list[dict], cache_path: Optional[Path] = None) -> None:
+    """仅翻译新音乐详情的 description（简要）与曲目表分组小标题（如 10 Year Anniversary:），保持艺人/专辑/曲目名为英文。"""
+    if not items:
+        return
+
+    phrase_cache = _load_release_phrase_cache(cache_path)
+    pending_phrases: list[str] = []
+    seen_pending: set[str] = set()
+
+    def _collect(text: str, existing_zh: str) -> None:
+        raw = (text or "").strip()
+        if not raw or _has_chinese(raw) or _has_chinese(existing_zh):
+            return
+        if raw in phrase_cache:
+            return
+        if raw not in seen_pending:
+            seen_pending.add(raw)
+            pending_phrases.append(raw)
+
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        rd = it.get("release_details")
+        if isinstance(rd, dict) and rd.get("description"):
+            _collect(rd["description"], rd.get("description_zh") or "")
+        for trk in it.get("tracklist") or []:
+            if isinstance(trk, dict) and trk.get("type") == "section" and trk.get("text"):
+                _collect(trk["text"], trk.get("text_zh") or "")
+
+    api_key = os.getenv("GEMINI_API_KEY", GEMINI_API_KEY).strip()
+    model = os.getenv("GEMINI_MODEL", GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
+
+    if pending_phrases and api_key:
+        model_candidates = _build_model_candidates(model)
+        with httpx.Client(timeout=60.0) as client:
+            for start in range(0, len(pending_phrases), 25):
+                if not model_candidates:
+                    break
+                chunk = pending_phrases[start : start + 25]
+                raw = _post_gemini_json(
+                    client=client,
+                    model_candidates=model_candidates,
+                    api_key=api_key,
+                    system_prompt=RELEASE_DETAIL_SYSTEM_PROMPT,
+                    user_payload=chunk,
+                    response_schema=RELEASE_DETAIL_SCHEMA,
+                    max_retries=2,
+                )
+                parsed = _extract_json_array(raw) if raw else None
+                if isinstance(parsed, list) and len(parsed) == len(chunk):
+                    for src_txt, zh_txt in zip(chunk, parsed):
+                        zh_clean = str(zh_txt or "").strip()
+                        if zh_clean and _has_chinese(zh_clean):
+                            phrase_cache[src_txt] = zh_clean
+        print(f"  [Translator] 已翻译 {len(pending_phrases)} 条新音乐简要与曲目分组标题")
+
+    # 回填结果（Gemini 译文优先，无 API Key 或漏译时自动使用确定性短语翻译兜底）
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        rd = it.get("release_details")
+        if isinstance(rd, dict) and rd.get("description"):
+            src = rd["description"].strip()
+            if not _has_chinese(rd.get("description_zh") or ""):
+                rd["description_zh"] = phrase_cache.get(src) or _fallback_translate_release_phrase(src)
+        for trk in it.get("tracklist") or []:
+            if isinstance(trk, dict) and trk.get("type") == "section" and trk.get("text"):
+                src = trk["text"].strip()
+                if not _has_chinese(trk.get("text_zh") or ""):
+                    trk["text_zh"] = phrase_cache.get(src) or _fallback_translate_release_phrase(src)
+
