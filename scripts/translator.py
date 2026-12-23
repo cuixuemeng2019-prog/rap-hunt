@@ -13,21 +13,127 @@ FALLBACK_GEMINI_MODELS = ("gemini-3.8-flash", "gemini-3.6-flash")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
 
-SYSTEM_PROMPT = """你是资深说唱音乐编辑。请将输入的 JSON 数组中的每条新闻/乐评/新音乐整理翻译为简洁、地道的简体中文。
+MAX_PARAGRAPHS_PER_REQUEST = 12
+
+CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+LATIN_WORD_RE = re.compile(r"[A-Za-z]{2,}")
+STRIP_TOKENS_RE = re.compile(r"(?:https?://\S+|@[A-Za-z0-9_]+|#[A-Za-z0-9_]+)")
+REVIEW_SENTENCE_HINT_RE = re.compile(
+    r"(?::|\b(?:review|roundup|roundups|best|album|mixtape|why|how|makes|drops|reveals|says|calls|gets|still|matters|new|the|on|in|to|for|with|from|after|about)\b)",
+    re.I,
+)
+
+SYSTEM_PROMPT = """你是资深说唱音乐编辑与专业英译中译者。请将输入 JSON 数组中的每条新闻、X 快讯、乐评或新音乐条目完整、忠实、地道地翻译为简体中文。
 严格遵守以下规则：
-1. 所有人名（艺人、制作人、组合、厂牌）、专辑名、Mixtape 名、EP 名、单曲名、歌曲名必须保留英文原文，不要翻译。
-2. 保留数字、评分（如 7.8/10）、年份、地名简称和媒体名称。
-3. summary_zh 必须结合标题与正文提炼 2~3 句精炼中文核心导读摘要（用于新闻开头摘要整理），即使输入 summary 较短也要提炼完整重点。
-4. 如果某条标题本身只是“艺人名 - 专辑名”或纯专辑名（没有其他英文描述语），title_zh 保持英文原文不变。
-5. 仅返回合法的 JSON 数组，不要包含 Markdown 代码块或任何额外解释文字。数组长度和顺序必须与输入完全一致，每项只包含：
-   - "title_zh": 字符串
-   - "summary_zh": 字符串（2~3 句中文导读摘要）
-   - "paragraphs_zh": 与输入 paragraphs 等长的完整中文翻译字符串数组
+1. 所有人名（艺人、制作人、组合、厂牌）、专辑名、Mixtape 名、EP 名、单曲名、歌曲名和英文媒体名保留英文原文，不要硬译。
+2. 保留数字、评分（如 7.8/10）、年份、常见缩写与专有名词。
+3. 除明确标注 keep_title_en=true 的条目外，title_zh 必须翻译为自然流畅的简体中文标题（仅保留其中的艺人名、专辑/单曲名等专有名词为英文），严禁整句照抄英文标题！
+4. 当输入提供 summary 且 need_summary=true 时，summary_zh 必须结合标题与正文提炼 2~3 句精炼简体中文导读摘要；若 need_summary=false 则原样返回输入 summary。
+5. paragraphs_zh 的数组长度必须与输入 paragraphs 完全一致，按顺序逐段完整翻译为简体中文，严禁省略、合并、返回空数组或原样照抄英文句子。
+6. 仅返回合法的 JSON 数组，数组长度和顺序必须与输入完全一致，不要输出任何 Markdown 代码块或解释文字。
 """
+
+REPAIR_SYSTEM_PROMPT = """你是专业英译中说唱音乐编辑。输入 JSON 中包含之前遗漏未翻译的英文标题、摘要或正文段落。
+请务必将所有非空待翻译字段完整翻译为地道简体中文：
+1. 仅保留艺人名、专辑名、单曲名、厂牌名与英文媒体名为英文，其余英文句子和短语必须全部翻译成简体中文，绝不能照抄原文。
+2. paragraphs_zh 数组长度必须与输入 paragraphs 完全一致。
+3. 仅返回合法的 JSON 对象，包含 title_zh、summary_zh、paragraphs_zh 三个字段。
+"""
+
+BATCH_RESPONSE_SCHEMA = {
+    "type": "ARRAY",
+    "items": {
+        "type": "OBJECT",
+        "properties": {
+            "title_zh": {"type": "STRING"},
+            "summary_zh": {"type": "STRING"},
+            "paragraphs_zh": {
+                "type": "ARRAY",
+                "items": {"type": "STRING"},
+            },
+        },
+        "required": ["title_zh", "summary_zh", "paragraphs_zh"],
+    },
+}
+
+REPAIR_RESPONSE_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "title_zh": {"type": "STRING"},
+        "summary_zh": {"type": "STRING"},
+        "paragraphs_zh": {
+            "type": "ARRAY",
+            "items": {"type": "STRING"},
+        },
+    },
+    "required": ["title_zh", "summary_zh", "paragraphs_zh"],
+}
+
+
+def _has_chinese(text: str) -> bool:
+    return bool(CJK_RE.search(text or ""))
+
+
+def _needs_chinese_translation(text: str) -> bool:
+    s = (text or "").strip()
+    if not s or _has_chinese(s):
+        return False
+    prose = STRIP_TOKENS_RE.sub(" ", s)
+    prose = re.sub(r"\s+", " ", prose).strip()
+    if not prose:
+        return False
+    words = LATIN_WORD_RE.findall(prose)
+    return len(words) >= 2 or (len(words) >= 1 and len(prose) >= 12)
+
+
+def _should_keep_title_english(item: dict) -> bool:
+    category = (item.get("category") or "").lower()
+    if category in ("releases", "release"):
+        return True
+    title = (item.get("title") or "").strip()
+    if category in ("review", "reviews"):
+        # Pitchfork 等纯专辑名标题（如 "NITROUS"、"MACHIKO"、"nowhere else to be"）保持原文
+        words = title.split()
+        if len(words) <= 4 and not REVIEW_SENTENCE_HINT_RE.search(title):
+            return True
+    return False
+
+
+def _sanitize_item_translations(item: dict) -> None:
+    """清理历史脏缓存：若译文字段不含中文且保留了 *_en，则回滚为干净英文原文等待重新翻译。"""
+    if item.get("title_en") and not _has_chinese(item.get("title", "")):
+        item["title"] = item.pop("title_en")
+    if item.get("summary_en") and not _has_chinese(item.get("summary", "")):
+        item["summary"] = item.pop("summary_en")
+    for b in item.get("content_blocks") or []:
+        if isinstance(b, dict) and b.get("content_en") and not _has_chinese(b.get("content", "")):
+            b["content"] = b.pop("content_en")
+
+
+def _get_untranslated_block_indices(item: dict) -> list[int]:
+    indices: list[int] = []
+    for idx, b in enumerate(item.get("content_blocks") or []):
+        if not isinstance(b, dict) or b.get("type") not in ("text", "heading"):
+            continue
+        if _needs_chinese_translation(b.get("content", "")):
+            indices.append(idx)
+    return indices
+
+
+def _inspect_pending_fields(item: dict) -> tuple[bool, bool, list[int]]:
+    need_title = (not _should_keep_title_english(item)) and _needs_chinese_translation(item.get("title", ""))
+    need_summary = _needs_chinese_translation(item.get("summary", ""))
+    untranslated_blocks = _get_untranslated_block_indices(item)
+    return need_title, need_summary, untranslated_blocks
+
+
+def _is_item_fully_translated(item: dict) -> bool:
+    need_title, need_summary, untranslated_blocks = _inspect_pending_fields(item)
+    return not need_title and not need_summary and not untranslated_blocks
 
 
 def load_translation_cache(json_path: Path) -> dict[str, dict]:
-    """从已有数据 JSON 中加载已翻译条目，避免定时抓取重复消耗 API 额度。"""
+    """从已有数据 JSON 中加载已翻译字段，避免重复消耗 API 额度。"""
     if not json_path.exists():
         return {}
     try:
@@ -36,16 +142,20 @@ def load_translation_cache(json_path: Path) -> dict[str, dict]:
             return {}
         cache: dict[str, dict] = {}
         for item in raw:
+            if not isinstance(item, dict):
+                continue
             url = item.get("url")
             if not url:
                 continue
-            # 只有真正包含中文译文（title_en 或已翻译段落）的条目才写入缓存
+            _sanitize_item_translations(item)
             has_block_zh = any(
-                b.get("content_en")
+                b.get("content_en") and _has_chinese(b.get("content", ""))
                 for b in (item.get("content_blocks") or [])
                 if isinstance(b, dict)
             )
-            if item.get("title_en") or item.get("summary_en") or has_block_zh:
+            has_title_zh = bool(item.get("title_en") and _has_chinese(item.get("title", "")))
+            has_summary_zh = bool(item.get("summary_en") and _has_chinese(item.get("summary", "")))
+            if has_title_zh or has_summary_zh or has_block_zh:
                 cache[url] = item
         return cache
     except Exception as e:
@@ -54,52 +164,61 @@ def load_translation_cache(json_path: Path) -> dict[str, dict]:
 
 
 def _apply_cached_translation(item: dict, cached: dict) -> bool:
-    """将缓存中的译文回填到新抓取的条目上，返回是否命中完整缓存。"""
-    if cached.get("title_en"):
-        item["title_en"] = cached["title_en"]
+    """将缓存中已成功翻译的中文部分回填到条目上，仅当全部字段翻译完整时返回 True。"""
+    _sanitize_item_translations(item)
+
+    if cached.get("title_en") and _has_chinese(cached.get("title", "")) and not _has_chinese(item.get("title", "")):
+        item["title_en"] = item.get("title", "") or cached["title_en"]
         item["title"] = cached["title"]
-    if cached.get("summary_en"):
-        item["summary_en"] = cached["summary_en"]
+
+    if cached.get("summary_en") and _has_chinese(cached.get("summary", "")) and not _has_chinese(item.get("summary", "")):
+        item["summary_en"] = item.get("summary", "") or cached["summary_en"]
         item["summary"] = cached["summary"]
 
     cached_blocks = cached.get("content_blocks") or []
     cached_text_map = {
         b["content_en"]: b["content"]
         for b in cached_blocks
-        if isinstance(b, dict) and b.get("content_en") and b.get("content")
+        if isinstance(b, dict) and b.get("content_en") and _has_chinese(b.get("content", ""))
     }
     blocks = item.get("content_blocks") or []
     if blocks and cached_text_map:
         for b in blocks:
-            if b.get("type") in ("text", "heading"):
+            if isinstance(b, dict) and b.get("type") in ("text", "heading"):
                 orig = b.get("content", "")
-                if orig in cached_text_map:
+                if orig in cached_text_map and not _has_chinese(orig):
                     b["content_en"] = orig
                     b["content"] = cached_text_map[orig]
-    return bool(item.get("title_en") or item.get("summary_en"))
+
+    return _is_item_fully_translated(item)
 
 
-def _extract_json_array(raw_text: str) -> Optional[list]:
-    """容错解析 Gemini 返回的 JSON 数组（兼容 Markdown 代码块或包装对象）。"""
-    text = raw_text.strip()
+def _extract_json_value(raw_text: str):
+    """容错解析 Gemini 返回的 JSON 数组或对象（兼容 Markdown 代码块）。"""
+    text = (raw_text or "").strip()
     if text.startswith("```"):
         text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.I)
         text = re.sub(r"\s*```$", "", text)
         text = text.strip()
 
     try:
-        parsed = json.loads(text)
+        return json.loads(text)
     except json.JSONDecodeError:
-        start = text.find("[")
-        end = text.rfind("]")
+        pass
+
+    for open_ch, close_ch in (("[", "]"), ("{", "}")):
+        start = text.find(open_ch)
+        end = text.rfind(close_ch)
         if start != -1 and end > start:
             try:
-                parsed = json.loads(text[start : end + 1])
+                return json.loads(text[start : end + 1])
             except json.JSONDecodeError:
-                return None
-        else:
-            return None
+                continue
+    return None
 
+
+def _extract_json_array(raw_text: str) -> Optional[list]:
+    parsed = _extract_json_value(raw_text)
     if isinstance(parsed, list):
         return parsed
     if isinstance(parsed, dict):
@@ -109,28 +228,39 @@ def _extract_json_array(raw_text: str) -> Optional[list]:
     return None
 
 
-def _apply_translation_result(item: dict, tr: dict) -> None:
+def _apply_translation_result(
+    item: dict,
+    tr: dict,
+    block_indices: list[int],
+    apply_title: bool = True,
+    apply_summary: bool = True,
+) -> None:
     t_zh = str(tr.get("title_zh") or "").strip()
     s_zh = str(tr.get("summary_zh") or "").strip()
     p_zh = tr.get("paragraphs_zh") or []
 
-    if t_zh and t_zh != item.get("title", ""):
-        item["title_en"] = item.get("title", "")
-        item["title"] = t_zh
-    if s_zh and s_zh != item.get("summary", ""):
-        item["summary_en"] = item.get("summary", "")
-        item["summary"] = s_zh
+    if apply_title and t_zh and t_zh != item.get("title", ""):
+        if _has_chinese(t_zh) or _should_keep_title_english(item):
+            item.setdefault("title_en", item.get("title", ""))
+            item["title"] = t_zh
+
+    if apply_summary and s_zh and s_zh != item.get("summary", ""):
+        if _has_chinese(s_zh):
+            item.setdefault("summary_en", item.get("summary", ""))
+            item["summary"] = s_zh
 
     blocks = item.get("content_blocks") or []
-    p_idx = 0
-    for b in blocks:
-        if b.get("type") in ("text", "heading"):
-            if p_idx < len(p_zh):
-                zh_val = str(p_zh[p_idx]).strip()
-                if zh_val and zh_val != b.get("content", ""):
-                    b["content_en"] = b["content"]
-                    b["content"] = zh_val
-            p_idx += 1
+    for pos, blk_idx in enumerate(block_indices):
+        if pos >= len(p_zh) or blk_idx >= len(blocks):
+            break
+        b = blocks[blk_idx]
+        if not isinstance(b, dict):
+            continue
+        zh_val = str(p_zh[pos] or "").strip()
+        orig = b.get("content", "")
+        if zh_val and zh_val != orig and (_has_chinese(zh_val) or not _needs_chinese_translation(orig)):
+            b.setdefault("content_en", orig)
+            b["content"] = zh_val
 
 
 def _build_model_url(model: str) -> str:
@@ -146,33 +276,26 @@ def _build_model_candidates(primary_model: str) -> list[str]:
     return candidates
 
 
-def _request_batch(
+def _post_gemini_json(
     client: httpx.Client,
     model_candidates: list[str],
     api_key: str,
-    batch: list[dict],
+    system_prompt: str,
+    user_payload,
+    response_schema: dict,
     max_retries: int = 3,
-) -> Optional[list]:
-    payload_input = []
-    for it in batch:
-        blocks = it.get("content_blocks") or []
-        text_blocks = [b["content"] for b in blocks if b.get("type") in ("text", "heading")]
-        payload_input.append({
-            "title": it.get("title", ""),
-            "summary": it.get("summary", ""),
-            "paragraphs": text_blocks[:18],
-        })
-
+):
     body = {
-        "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+        "system_instruction": {"parts": [{"text": system_prompt}]},
         "contents": [
             {
                 "role": "user",
-                "parts": [{"text": json.dumps(payload_input, ensure_ascii=False)}],
+                "parts": [{"text": json.dumps(user_payload, ensure_ascii=False)}],
             }
         ],
         "generationConfig": {
             "responseMimeType": "application/json",
+            "responseSchema": response_schema,
         },
     }
 
@@ -207,14 +330,7 @@ def _request_batch(
                 parts = candidates[0].get("content", {}).get("parts") or []
                 if not parts:
                     return None
-                text = parts[0].get("text", "")
-                parsed = _extract_json_array(text)
-                if isinstance(parsed, list) and len(parsed) == len(batch):
-                    return parsed
-                print(
-                    f"  [Translator] 返回条数不匹配 ({current_model}, expected={len(batch)}, got={len(parsed) if isinstance(parsed, list) else 'invalid'})"
-                )
-                return None
+                return parts[0].get("text", "")
             except httpx.TimeoutException:
                 if attempt < max_retries:
                     wait = 2.0 * attempt
@@ -244,71 +360,282 @@ def _request_batch(
     return None
 
 
+def _request_batch(
+    client: httpx.Client,
+    model_candidates: list[str],
+    api_key: str,
+    tasks: list[dict],
+    max_retries: int = 3,
+) -> Optional[list]:
+    payload_input = []
+    for task in tasks:
+        it = task["item"]
+        blocks = it.get("content_blocks") or []
+        paragraphs = [blocks[idx].get("content", "") for idx in task["block_indices"]]
+        payload_input.append(
+            {
+                "title": it.get("title", ""),
+                "keep_title_en": _should_keep_title_english(it) or not task["need_title"],
+                "summary": it.get("summary", ""),
+                "need_summary": task["need_summary"],
+                "paragraphs": paragraphs,
+            }
+        )
+
+    text = _post_gemini_json(
+        client=client,
+        model_candidates=model_candidates,
+        api_key=api_key,
+        system_prompt=SYSTEM_PROMPT,
+        user_payload=payload_input,
+        response_schema=BATCH_RESPONSE_SCHEMA,
+        max_retries=max_retries,
+    )
+    if not text:
+        return None
+    parsed = _extract_json_array(text)
+    if isinstance(parsed, list) and len(parsed) == len(tasks):
+        return parsed
+    active = model_candidates[0] if model_candidates else "none"
+    print(
+        f"  [Translator] 返回条数不匹配 ({active}, expected={len(tasks)}, got={len(parsed) if isinstance(parsed, list) else 'invalid'})"
+    )
+    return None
+
+
+def _repair_item_if_needed(
+    client: httpx.Client,
+    model_candidates: list[str],
+    api_key: str,
+    item: dict,
+) -> None:
+    """若翻译后仍存在遗漏的英文标题、摘要或段落，发起针对性补译，确保无半翻译条目。"""
+    if not model_candidates:
+        return
+    need_title, need_summary, missing_blocks = _inspect_pending_fields(item)
+    if not need_title and not need_summary and not missing_blocks:
+        return
+
+    blocks = item.get("content_blocks") or []
+    # 分块补译，确保单次请求段落数不超上限
+    chunks = [
+        missing_blocks[i : i + MAX_PARAGRAPHS_PER_REQUEST]
+        for i in range(0, len(missing_blocks), MAX_PARAGRAPHS_PER_REQUEST)
+    ] or [[]]
+
+    for c_idx, blk_chunk in enumerate(chunks):
+        if not model_candidates:
+            break
+        ask_title = need_title and c_idx == 0
+        ask_summary = need_summary and c_idx == 0
+        payload = {
+            "title": item.get("title", "") if ask_title else "",
+            "summary": item.get("summary", "") if ask_summary else "",
+            "paragraphs": [blocks[i].get("content", "") for i in blk_chunk],
+        }
+        raw = _post_gemini_json(
+            client=client,
+            model_candidates=model_candidates,
+            api_key=api_key,
+            system_prompt=REPAIR_SYSTEM_PROMPT,
+            user_payload=payload,
+            response_schema=REPAIR_RESPONSE_SCHEMA,
+            max_retries=2,
+        )
+        if not raw:
+            continue
+        parsed = _extract_json_value(raw)
+        if isinstance(parsed, list) and parsed and isinstance(parsed[0], dict):
+            parsed = parsed[0]
+        if isinstance(parsed, dict):
+            _apply_translation_result(
+                item,
+                parsed,
+                blk_chunk,
+                apply_title=ask_title,
+                apply_summary=ask_summary,
+            )
+
+
+def _translate_long_item(
+    client: httpx.Client,
+    model_candidates: list[str],
+    api_key: str,
+    item: dict,
+    need_title: bool,
+    need_summary: bool,
+    block_indices: list[int],
+) -> None:
+    """按块翻译长文（如 20~60 段深度新闻/乐评），彻底消除截断漏翻。"""
+    for start in range(0, len(block_indices), MAX_PARAGRAPHS_PER_REQUEST):
+        if not model_candidates:
+            break
+        chunk = block_indices[start : start + MAX_PARAGRAPHS_PER_REQUEST]
+        is_first = start == 0
+        task = {
+            "item": item,
+            "need_title": need_title and is_first,
+            "need_summary": need_summary and is_first,
+            "block_indices": chunk,
+        }
+        res = _request_batch(client, model_candidates, api_key, [task], max_retries=3)
+        if res:
+            _apply_translation_result(
+                item,
+                res[0],
+                chunk,
+                apply_title=task["need_title"],
+                apply_summary=task["need_summary"],
+            )
+    _repair_item_if_needed(client, model_candidates, api_key, item)
+
+
+def _pack_short_batches(tasks: list[dict], batch_size: int) -> list[list[dict]]:
+    """按条目数与段落总数双上限打包批次，避免单次请求输出过长导致截断或漏段。"""
+    batches: list[list[dict]] = []
+    cur_batch: list[dict] = []
+    cur_paras = 0
+
+    for task in tasks:
+        p_count = len(task["block_indices"])
+        if cur_batch and (
+            len(cur_batch) >= batch_size or cur_paras + p_count > MAX_PARAGRAPHS_PER_REQUEST
+        ):
+            batches.append(cur_batch)
+            cur_batch = []
+            cur_paras = 0
+        cur_batch.append(task)
+        cur_paras += p_count
+
+    if cur_batch:
+        batches.append(cur_batch)
+    return batches
+
+
 def translate_items(
     items: list[dict],
     batch_size: int = 5,
     cache_path: Optional[Path] = None,
 ) -> list[dict]:
-    """批量翻译 title、summary 与正文段落；支持增量缓存复用与失败拆分重试。"""
+    """批量翻译 title、summary 与全部正文段落；支持完整度校验、分块翻译、补译修复与增量缓存复用。"""
     if not items:
         return items
 
     cache = load_translation_cache(cache_path) if cache_path else {}
-    pending: list[dict] = []
+    pending_tasks: list[dict] = []
     cached_hits = 0
 
     for it in items:
+        _sanitize_item_translations(it)
         if it.get("url") in cache and _apply_cached_translation(it, cache[it["url"]]):
             cached_hits += 1
             continue
+
         # 纯“艺人 - 专辑”且无摘要无正文的新音乐条目无需浪费 API
-        has_blocks = any(b.get("type") in ("text", "heading") for b in (it.get("content_blocks") or []))
+        has_blocks = any(
+            isinstance(b, dict) and b.get("type") in ("text", "heading")
+            for b in (it.get("content_blocks") or [])
+        )
         summary = (it.get("summary") or "").strip()
         is_minimal_release = (
-            it.get("category") == "releases"
+            it.get("category") in ("releases", "release")
             and not has_blocks
             and (not summary or summary.startswith("来源："))
         )
         if is_minimal_release:
             continue
-        pending.append(it)
+
+        need_title, need_summary, untranslated_blocks = _inspect_pending_fields(it)
+        if not need_title and not need_summary and not untranslated_blocks:
+            cached_hits += 1
+            continue
+
+        pending_tasks.append(
+            {
+                "item": it,
+                "need_title": need_title,
+                "need_summary": need_summary,
+                "block_indices": untranslated_blocks,
+            }
+        )
 
     if cached_hits:
-        print(f"  [Translator] 命中本地翻译缓存 {cached_hits} 条")
+        print(f"  [Translator] 命中完整翻译缓存 {cached_hits} 条")
 
-    if not pending:
+    if not pending_tasks:
         return items
 
     api_key = os.getenv("GEMINI_API_KEY", GEMINI_API_KEY).strip()
     model = os.getenv("GEMINI_MODEL", GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
 
     if not api_key:
-        print(f"  [Translator] 未检测到 GEMINI_API_KEY，跳过 {len(pending)} 条翻译（保留英文原文）")
+        print(f"  [Translator] 未检测到 GEMINI_API_KEY，跳过 {len(pending_tasks)} 条翻译（保留英文原文）")
         return items
 
     model_candidates = _build_model_candidates(model)
 
-    with httpx.Client(timeout=75.0) as client:
-        for i in range(0, len(pending), batch_size):
+    long_tasks = [t for t in pending_tasks if len(t["block_indices"]) > MAX_PARAGRAPHS_PER_REQUEST]
+    short_tasks = [t for t in pending_tasks if len(t["block_indices"]) <= MAX_PARAGRAPHS_PER_REQUEST]
+
+    with httpx.Client(timeout=90.0) as client:
+        # 1) 常规/短条目动态打包翻译
+        packed_batches = _pack_short_batches(short_tasks, batch_size=batch_size)
+        done_count = 0
+        for batch in packed_batches:
             if not model_candidates:
                 break
-            batch = pending[i : i + batch_size]
+            start_idx = done_count + 1
+            end_idx = done_count + len(batch)
+            done_count = end_idx
+
             translated = _request_batch(client, model_candidates, api_key, batch)
             if translated is not None:
-                for it, tr in zip(batch, translated):
-                    _apply_translation_result(it, tr)
-                print(f"  [Translator] 已翻译第 {i + 1}~{i + len(batch)} 条（含正文）")
+                for task, tr in zip(batch, translated):
+                    _apply_translation_result(
+                        task["item"],
+                        tr,
+                        task["block_indices"],
+                        apply_title=task["need_title"],
+                        apply_summary=task["need_summary"],
+                    )
+                    _repair_item_if_needed(client, model_candidates, api_key, task["item"])
+                print(f"  [Translator] 已翻译第 {start_idx}~{end_idx} 条（含完整性校验）")
             elif len(batch) > 1 and model_candidates:
-                # 整批失败时降级为逐条翻译，避免单篇长文拖垮整批
-                print(f"  [Translator] 批次 {i + 1}~{i + len(batch)} 降级为逐条翻译")
-                for idx, single in enumerate(batch, start=i + 1):
+                print(f"  [Translator] 批次 {start_idx}~{end_idx} 降级为逐条翻译")
+                for offset, task in enumerate(batch, start=start_idx):
                     if not model_candidates:
                         break
-                    single_res = _request_batch(client, model_candidates, api_key, [single], max_retries=2)
+                    single_res = _request_batch(client, model_candidates, api_key, [task], max_retries=2)
                     if single_res:
-                        _apply_translation_result(single, single_res[0])
-                        print(f"    [Translator] 单条 {idx} 翻译成功")
+                        _apply_translation_result(
+                            task["item"],
+                            single_res[0],
+                            task["block_indices"],
+                            apply_title=task["need_title"],
+                            apply_summary=task["need_summary"],
+                        )
+                        _repair_item_if_needed(client, model_candidates, api_key, task["item"])
+                        print(f"    [Translator] 单条 {offset} 翻译成功")
                     else:
-                        print(f"    [Translator] 单条 {idx} 保留原文")
+                        print(f"    [Translator] 单条 {offset} 保留原文")
+            elif model_candidates:
+                _repair_item_if_needed(client, model_candidates, api_key, batch[0]["item"])
+
+        # 2) 长文逐篇分块翻译（不截断任何段落）
+        for idx, task in enumerate(long_tasks, start=1):
+            if not model_candidates:
+                break
+            _translate_long_item(
+                client=client,
+                model_candidates=model_candidates,
+                api_key=api_key,
+                item=task["item"],
+                need_title=task["need_title"],
+                need_summary=task["need_summary"],
+                block_indices=task["block_indices"],
+            )
+            print(
+                f"  [Translator] 已分块翻译长文 {idx}/{len(long_tasks)}（共 {len(task['block_indices'])} 段）"
+            )
 
     return items

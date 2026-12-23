@@ -1,25 +1,29 @@
 const PAGE_SIZE = 20;
+const PAGE_MODE = document.body.dataset.page || 'home'; // 'home' | 'flash'
 
-const SECTION_META = {
-  news: { label: '音乐资讯', subtitle: 'HIP-HOP NEWS' },
-  releases: { label: '新音乐发行', subtitle: 'FRESH DROPS' },
-  reviews: { label: '音乐评论', subtitle: 'ALBUM REVIEWS' },
+const TAB_META = {
+  home: { title: '官方媒体资讯', sub: 'OFFICIAL MEDIA · 与 X 快讯分离' },
+  news: { title: '官方媒体资讯', sub: 'OFFICIAL MEDIA · 权威说唱站点全文' },
+  releases: { title: '新音乐发行', sub: 'FRESH DROPS · 专辑 / Mixtape / EP' },
+  reviews: { title: '权威音乐评论', sub: 'ALBUM REVIEWS · 深度乐评与评分' },
 };
 
 const state = {
-  tab: 'news',
+  tab: 'home', // 'home' | 'news' | 'releases' | 'reviews' (only used on index.html)
   source: '全部',
   tag: '全部',
   sort: 'latest',
   search: '',
   onlyBookmarked: false,
+  onlyWithMedia: false,
   visibleCount: PAGE_SIZE,
-  data: { news: [], releases: [], reviews: [] },
+  data: { news: [], flash: [], releases: [], reviews: [] },
+  xConfig: null,
   bookmarks: JSON.parse(localStorage.getItem('raphunt_bookmarks') || '[]'),
   langMode: localStorage.getItem('raphunt_lang') || 'zh', // 'zh' | 'bi' | 'en'
   largeFont: localStorage.getItem('raphunt_font_lg') === '1',
-  currentList: [],
-  currentIndex: -1,
+  drawerList: [],
+  drawerIndex: -1,
 };
 
 const escapeHtml = (s = '') =>
@@ -30,16 +34,49 @@ const escapeHtml = (s = '') =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
+function isXItem(item) {
+  if (!item || typeof item !== 'object') return false;
+  if (item.source_type === 'x' || item.category === 'flash') return true;
+  const src = String(item.source || '').trim();
+  const url = String(item.url || '').trim();
+  const tags = Array.isArray(item.tags) ? item.tags : [];
+  return (
+    src.startsWith('@') ||
+    /^https?:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(url) ||
+    tags.includes('X快讯')
+  );
+}
+
 function formatRelative(iso) {
   if (!iso) return '';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
   const diffM = Math.floor((Date.now() - d.getTime()) / 60000);
   if (diffM >= 0 && diffM < 1) return '刚刚';
-  if (diffM >= 1 && diffM < 60) return `${diffM}m 前`;
+  if (diffM >= 1 && diffM < 60) return `${diffM}分钟前`;
   const diffH = Math.floor(diffM / 60);
-  if (diffH >= 1 && diffH < 24) return `${diffH}h 前`;
+  if (diffH >= 1 && diffH < 24) return `${diffH}小时前`;
   return `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function formatClockTime(iso) {
+  if (!iso) return '--:--';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '--:--';
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
+
+function formatShortTimestamp(iso) {
+  if (!iso) return '--:--';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '--:--';
+  const todayKey = getDayKey(new Date().toISOString());
+  const itemKey = getDayKey(iso);
+  const hm = formatClockTime(iso);
+  if (itemKey === todayKey) return hm;
+  return `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${hm}`;
 }
 
 function getDayKey(iso) {
@@ -88,32 +125,132 @@ function getInitials(title = '') {
   return cleaned.slice(0, 2).toUpperCase();
 }
 
-async function loadJsonSafe(path) {
+function isReliableHeroImage(url = '') {
+  if (!url) return false;
+  // AllHipHop 等站点常带 Cross-Origin-Resource-Policy: same-origin 限制，头版大图优先选稳定可加载的媒体配图
+  return !/allhiphop\.com/i.test(url);
+}
+
+function collectItemImages(item) {
+  const imgs = [];
+  const seen = new Set();
+  const add = (u) => {
+    if (u && typeof u === 'string' && !seen.has(u)) {
+      seen.add(u);
+      imgs.push(u);
+    }
+  };
+  if (item.image) add(item.image);
+  for (const b of item.content_blocks || []) {
+    if (b && b.type === 'image' && b.url) add(b.url);
+  }
+  return imgs;
+}
+
+async function loadJsonSafe(path, fallback = []) {
   try {
     const res = await fetch(`${path}?t=${Date.now()}`);
-    if (!res.ok) return [];
-    const json = await res.json();
-    return Array.isArray(json) ? json : [];
+    if (!res.ok) return fallback;
+    return await res.json();
   } catch {
-    return [];
+    return fallback;
   }
 }
 
+function dedupeByUrl(items) {
+  const seen = new Set();
+  const out = [];
+  for (const it of items) {
+    if (!it || !it.url || seen.has(it.url)) continue;
+    seen.add(it.url);
+    out.push(it);
+  }
+  out.sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')));
+  return out;
+}
+
 async function loadAllData() {
-  document.getElementById('statusText').textContent = '正在同步 data/*.json ...';
-  const [news, reviews, releases] = await Promise.all([
-    loadJsonSafe('./data/news.json'),
-    loadJsonSafe('./data/reviews.json'),
-    loadJsonSafe('./data/releases.json'),
-  ]);
-  state.data = { news, reviews, releases };
+  const statusEl = document.getElementById('statusText');
+  if (statusEl) statusEl.textContent = '正在同步最新说唱数据...';
+
+  const reqs = [
+    loadJsonSafe('./data/news.json', []),
+    loadJsonSafe('./data/flash.json', []),
+    loadJsonSafe('./data/reviews.json', []),
+    loadJsonSafe('./data/releases.json', []),
+  ];
+  if (PAGE_MODE === 'flash') {
+    reqs.push(loadJsonSafe('./config/x_accounts.json', null));
+  }
+
+  const [rawNews, rawFlash, reviews, releases, xConfig] = await Promise.all(reqs);
+  const newsArr = Array.isArray(rawNews) ? rawNews : [];
+  const flashArr = Array.isArray(rawFlash) ? rawFlash : [];
+
+  // 严格分离：任何 X 推文一律归入 flash，官方媒体网站文章归入 news
+  const legacyXFromNews = newsArr.filter(isXItem);
+  const officialNews = dedupeByUrl(newsArr.filter((it) => !isXItem(it)));
+  const allFlash = dedupeByUrl([...flashArr, ...legacyXFromNews]);
+
+  state.data = {
+    news: officialNews,
+    flash: allFlash,
+    reviews: dedupeByUrl(Array.isArray(reviews) ? reviews : []),
+    releases: dedupeByUrl(Array.isArray(releases) ? releases : []),
+  };
+  if (xConfig && typeof xConfig === 'object') {
+    state.xConfig = xConfig;
+  }
+
   render();
 }
 
-function getFilteredItems() {
-  let list = [...(state.data[state.tab] || [])];
+function updateNavCounts() {
+  const counts = {
+    news: state.data.news.length,
+    flash: state.data.flash.length,
+    releases: state.data.releases.length,
+    reviews: state.data.reviews.length,
+  };
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const key = el.dataset.count;
+    if (key in counts) el.textContent = counts[key];
+  });
+  const bmCountEl = document.getElementById('bookmarkCount');
+  if (bmCountEl) bmCountEl.textContent = state.bookmarks.length;
+
+  const bmBtn = document.getElementById('bookmarkFilterBtn');
+  if (bmBtn) {
+    bmBtn.classList.toggle('is-active', state.onlyBookmarked);
+    bmBtn.setAttribute('aria-pressed', state.onlyBookmarked ? 'true' : 'false');
+  }
+}
+
+/* ==================================================
+   HOME PAGE (index.html) RENDERING
+   ================================================== */
+function getActiveDatasetKey() {
+  if (PAGE_MODE === 'flash') return 'flash';
+  return state.tab === 'home' ? 'news' : state.tab;
+}
+
+function isFilterActive() {
+  return (
+    state.source !== '全部' ||
+    state.tag !== '全部' ||
+    state.onlyBookmarked ||
+    state.onlyWithMedia ||
+    state.search.trim() !== ''
+  );
+}
+
+function filterList(baseList) {
+  let list = [...baseList];
   if (state.onlyBookmarked) {
     list = list.filter((i) => state.bookmarks.includes(i.url));
+  }
+  if (state.onlyWithMedia) {
+    list = list.filter((i) => collectItemImages(i).length > 0);
   }
   if (state.source !== '全部') {
     list = list.filter((i) => i.source === state.source);
@@ -136,8 +273,8 @@ function getFilteredItems() {
 
   if (state.sort === 'rating') {
     list.sort((a, b) => {
-      const ra = a.rating != null && a.rating !== '' ? Number(a.rating) : -1;
-      const rb = b.rating != null && b.rating !== '' ? Number(b.rating) : -1;
+      const ra = a.rating != null && Number(a.rating) > 0 ? Number(a.rating) : -1;
+      const rb = b.rating != null && Number(b.rating) > 0 ? Number(b.rating) : -1;
       if (rb !== ra) return rb - ra;
       return String(b.published_at || '').localeCompare(String(a.published_at || ''));
     });
@@ -147,137 +284,304 @@ function getFilteredItems() {
   return list;
 }
 
-function renderEditionHeader() {
-  const meta = SECTION_META[state.tab];
-  document.getElementById('editionSectionName').textContent = meta.label;
-  const now = new Date();
-  const dateStr = now.toLocaleDateString('zh-CN', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    weekday: 'short',
-  });
-  document.getElementById('editionDate').textContent = `${meta.subtitle} · ${dateStr}`;
+function renderTickerStrip() {
+  const wrap = document.getElementById('tickerStripWrap');
+  const strip = document.getElementById('tickerStrip');
+  if (!wrap || !strip) return;
 
-  const sortSelect = document.getElementById('sortSelect');
-  const ratingOpt = sortSelect.querySelector('option[value="rating"]');
-  if (state.tab === 'reviews') {
-    ratingOpt.hidden = false;
-  } else {
-    ratingOpt.hidden = true;
-    if (state.sort === 'rating') {
-      state.sort = 'latest';
-      sortSelect.value = 'latest';
+  const drops = state.data.releases.slice(0, 5);
+  if (!drops.length || state.tab === 'releases') {
+    wrap.classList.add('is-hidden');
+    return;
+  }
+  wrap.classList.remove('is-hidden');
+
+  const cardsHtml = drops
+    .map((item, idx) => {
+      const mono = `<div class="vinyl-monogram"><span class="vinyl-initials">${escapeHtml(
+        getInitials(item.artist || item.title)
+      )}</span></div>`;
+      const cover = item.image
+        ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
+        : mono;
+      return `
+        <article class="ticker-card" data-ticker-idx="${idx}" title="${escapeHtml(item.title)}">
+          <div class="ticker-cover">${cover}</div>
+          <div class="ticker-info">
+            <div class="ticker-top">
+              <span class="ticker-type">${escapeHtml(item.release_type || 'NEW')}</span>
+              <span class="ticker-time">${formatRelative(item.published_at)}</span>
+            </div>
+            <div class="ticker-title">${escapeHtml(item.title)}</div>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  strip.innerHTML =
+    cardsHtml +
+    `<button type="button" id="tickerMoreBtn" class="ticker-more-btn"><span>新音乐</span><span>全部 ›</span></button>`;
+
+  strip.querySelectorAll('.ticker-card').forEach((el) => {
+    el.addEventListener('click', () => {
+      openDrawerWithList(state.data.releases, Number(el.dataset.tickerIdx));
+    });
+  });
+
+  const moreBtn = document.getElementById('tickerMoreBtn');
+  if (moreBtn) {
+    moreBtn.addEventListener('click', () => switchTab('releases'));
+  }
+}
+
+function selectHeroItems(officialNews) {
+  if (officialNews.length < 3) return [];
+  const withReliableImg = officialNews.filter((it) => isReliableHeroImage(it.image));
+  const others = officialNews.filter((it) => !isReliableHeroImage(it.image));
+  const ordered = [...withReliableImg, ...others];
+  return ordered.slice(0, 5);
+}
+
+function renderHeroMosaic(officialNews) {
+  const heroEl = document.getElementById('heroMosaic');
+  if (!heroEl) return new Set();
+
+  if (state.tab !== 'home' || isFilterActive()) {
+    heroEl.classList.add('is-hidden');
+    heroEl.innerHTML = '';
+    return new Set();
+  }
+
+  const picks = selectHeroItems(officialNews);
+  if (picks.length < 3) {
+    heroEl.classList.add('is-hidden');
+    return new Set();
+  }
+
+  heroEl.classList.remove('is-hidden');
+  const [lead, ...rest] = picks;
+
+  const renderCard = (item, idx, isLead) => {
+    const hasImg = Boolean(item.image);
+    return `
+      <article class="hero-card ${isLead ? 'hero-card--lead' : ''} ${hasImg ? '' : 'is-text-only'}" data-hero-idx="${idx}">
+        ${
+          hasImg
+            ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="${
+                isLead ? 'eager' : 'lazy'
+              }" onerror="this.closest('.hero-card').classList.add('is-text-only'); this.remove();" />`
+            : ''
+        }
+        <div class="hero-scrim">
+          <div class="hero-kicker">
+            <span class="hero-source-badge">${escapeHtml(item.source || '官方媒体')}</span>
+            <span>${formatRelative(item.published_at)}</span>
+          </div>
+          <h2 class="hero-title">${escapeHtml(item.title)}</h2>
+          ${isLead && item.summary ? `<p class="hero-summary">${escapeHtml(item.summary)}</p>` : ''}
+        </div>
+      </article>
+    `;
+  };
+
+  heroEl.innerHTML = `
+    ${renderCard(lead, 0, true)}
+    <div class="hero-subgrid">
+      ${rest.map((item, i) => renderCard(item, i + 1, false)).join('')}
+    </div>
+  `;
+
+  heroEl.querySelectorAll('.hero-card').forEach((el) => {
+    el.addEventListener('click', () => {
+      const target = picks[Number(el.dataset.heroIdx)];
+      const globalIdx = officialNews.findIndex((x) => x.url === target.url);
+      openDrawerWithList(officialNews, globalIdx >= 0 ? globalIdx : 0);
+    });
+  });
+
+  return new Set(picks.map((p) => p.url));
+}
+
+function renderHomeSidebar() {
+  // 1) 右侧 7x24 X 实时快讯时间轴
+  const flashEl = document.getElementById('sidebarFlashList');
+  if (flashEl) {
+    const flashes = state.data.flash.slice(0, 8);
+    if (!flashes.length) {
+      flashEl.innerHTML = `<div class="empty-state" style="padding:28px 14px">暂无 X 博主快讯，待定时任务同步。</div>`;
+    } else {
+      flashEl.innerHTML = flashes
+        .map((item, idx) => {
+          const thumb = item.image
+            ? `<div class="flash-rail-thumb">
+                 <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.remove()" />
+               </div>`
+            : '';
+          const showSummary = item.summary && item.summary !== item.title;
+          return `
+            <article class="flash-rail-item" data-side-flash="${idx}">
+              <div class="flash-rail-head">
+                <span class="time-pill">${formatShortTimestamp(item.published_at)}</span>
+                <span class="x-handle-pill">${escapeHtml(item.source || '@X')}</span>
+              </div>
+              <h3 class="flash-rail-title">${escapeHtml(item.title)}</h3>
+              ${showSummary ? `<p class="flash-rail-summary">${escapeHtml(item.summary)}</p>` : ''}
+              ${thumb}
+            </article>
+          `;
+        })
+        .join('');
+
+      flashEl.querySelectorAll('.flash-rail-item').forEach((el) => {
+        el.addEventListener('click', () => {
+          openDrawerWithList(state.data.flash, Number(el.dataset.sideFlash));
+        });
+      });
+    }
+  }
+
+  // 2) 精选乐评侧边栏（在乐评频道时隐藏避免重复）
+  const revCard = document.getElementById('sidebarReviewsCard');
+  const revEl = document.getElementById('sidebarReviewsList');
+  if (revCard && revEl) {
+    if (state.tab === 'reviews') {
+      revCard.classList.add('is-hidden');
+    } else {
+      revCard.classList.remove('is-hidden');
+      const sortedReviews = [...state.data.reviews].sort((a, b) => {
+        const ra = a.rating != null && Number(a.rating) > 0 ? Number(a.rating) : -1;
+        const rb = b.rating != null && Number(b.rating) > 0 ? Number(b.rating) : -1;
+        if (rb !== ra) return rb - ra;
+        return String(b.published_at || '').localeCompare(String(a.published_at || ''));
+      });
+      const topReviews = sortedReviews.slice(0, 5);
+      revEl.innerHTML = topReviews.length
+        ? topReviews
+            .map((item, idx) => {
+              const hasScore = item.rating !== null && item.rating !== undefined && item.rating !== '' && Number(item.rating) > 0;
+              const high = hasScore && Number(item.rating) >= 8.0;
+              return `
+                <article class="side-review-item" data-side-review="${idx}">
+                  <div class="side-score ${high ? 'is-high' : hasScore ? '' : 'is-unrated'}">
+                    ${hasScore ? escapeHtml(item.rating) : '乐评'}
+                  </div>
+                  <div class="side-item-body">
+                    <div class="side-item-title">${escapeHtml(item.title)}</div>
+                    <div class="side-item-meta">${escapeHtml(item.source || '')} · ${formatRelative(item.published_at)}</div>
+                  </div>
+                </article>
+              `;
+            })
+            .join('')
+        : `<div class="empty-state" style="padding:24px 14px">暂无乐评</div>`;
+
+      revEl.querySelectorAll('.side-review-item').forEach((el) => {
+        el.addEventListener('click', () => {
+          openDrawerWithList(sortedReviews, Number(el.dataset.sideReview));
+        });
+      });
+    }
+  }
+
+  // 3) 新音乐速递侧边栏
+  const relCard = document.getElementById('sidebarReleasesCard');
+  const relEl = document.getElementById('sidebarReleasesList');
+  if (relCard && relEl) {
+    if (state.tab === 'releases') {
+      relCard.classList.add('is-hidden');
+    } else {
+      relCard.classList.remove('is-hidden');
+      const topDrops = state.data.releases.slice(0, 6);
+      relEl.innerHTML = topDrops.length
+        ? topDrops
+            .map((item, idx) => {
+              const mono = `<div class="vinyl-monogram"><span class="vinyl-initials" style="font-size:12px">${escapeHtml(
+                getInitials(item.artist || item.title)
+              )}</span></div>`;
+              const cover = item.image
+                ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
+                : mono;
+              return `
+                <article class="side-review-item" data-side-release="${idx}">
+                  <div class="ticker-cover">${cover}</div>
+                  <div class="side-item-body">
+                    <div class="side-item-title">${escapeHtml(item.title)}</div>
+                    <div class="side-item-meta">${escapeHtml(item.release_type || 'Album')} · ${escapeHtml(item.source || '')}</div>
+                  </div>
+                </article>
+              `;
+            })
+            .join('')
+        : `<div class="empty-state" style="padding:24px 14px">暂无新音乐</div>`;
+
+      relEl.querySelectorAll('.side-review-item').forEach((el) => {
+        el.addEventListener('click', () => {
+          openDrawerWithList(state.data.releases, Number(el.dataset.sideRelease));
+        });
+      });
     }
   }
 }
 
-function renderTabs() {
-  const counts = {
-    news: state.data.news.length,
-    releases: state.data.releases.length,
-    reviews: state.data.reviews.length,
-  };
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
-    const key = btn.dataset.tab;
-    const active = key === state.tab;
-    btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    const countEl = btn.querySelector('.tab-count');
-    if (countEl) countEl.textContent = counts[key];
-  });
-}
-
-function renderSourceAndTags() {
-  const list = state.data[state.tab] || [];
-  const sources = ['全部', ...new Set(list.map((i) => i.source).filter(Boolean))];
+function renderSourceAndTags(baseList) {
+  const sources = ['全部', ...new Set(baseList.map((i) => i.source).filter(Boolean))];
   if (!sources.includes(state.source)) state.source = '全部';
 
   const sf = document.getElementById('sourceFilters');
-  sf.innerHTML = sources
-    .map(
-      (s) => `
-      <button type="button" data-source="${escapeHtml(s)}" class="pill-btn ${
-        s === state.source ? 'is-active' : ''
-      }">${escapeHtml(s)}</button>`
-    )
-    .join('');
-
-  sf.querySelectorAll('.pill-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.source = btn.dataset.source;
-      state.visibleCount = PAGE_SIZE;
-      render();
-    });
-  });
-
-  const allTags = [...new Set(list.flatMap((i) => (Array.isArray(i.tags) ? i.tags : [])).filter(Boolean))];
-  const tf = document.getElementById('tagFilters');
-  if (!allTags.length) {
-    tf.classList.add('is-hidden');
-    state.tag = '全部';
-  } else {
-    tf.classList.remove('is-hidden');
-    const tags = ['全部', ...allTags.slice(0, 12)];
-    if (!tags.includes(state.tag)) state.tag = '全部';
-    tf.innerHTML = tags
+  if (sf) {
+    const allLabel = PAGE_MODE === 'flash' ? '全部 X 博主' : state.tab === 'home' || state.tab === 'news' ? '全部官方媒体' : '全部来源';
+    sf.innerHTML = sources
       .map(
-        (t) => `
-        <button type="button" data-tag="${escapeHtml(t)}" class="tag-btn ${
-          t === state.tag ? 'is-active' : ''
-        }">${t === '全部' ? '#全部标签' : '#' + escapeHtml(t)}</button>`
+        (s) => `
+        <button type="button" data-source="${escapeHtml(s)}" class="pill-btn ${
+          s === state.source ? 'is-active' : ''
+        }">${s === '全部' ? allLabel : escapeHtml(s)}</button>`
       )
       .join('');
 
-    tf.querySelectorAll('.tag-btn').forEach((btn) => {
+    sf.querySelectorAll('.pill-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.tag = btn.dataset.tag;
+        state.source = btn.dataset.source;
         state.visibleCount = PAGE_SIZE;
         render();
       });
     });
   }
+
+  const tf = document.getElementById('tagFilters');
+  if (tf) {
+    const allTags = [
+      ...new Set(baseList.flatMap((i) => (Array.isArray(i.tags) ? i.tags : [])).filter((t) => t && t !== 'X快讯')),
+    ];
+    if (!allTags.length) {
+      tf.classList.add('is-hidden');
+      state.tag = '全部';
+    } else {
+      tf.classList.remove('is-hidden');
+      const tags = ['全部', ...allTags.slice(0, 12)];
+      if (!tags.includes(state.tag)) state.tag = '全部';
+      tf.innerHTML = tags
+        .map(
+          (t) => `
+          <button type="button" data-tag="${escapeHtml(t)}" class="tag-btn ${
+            t === state.tag ? 'is-active' : ''
+          }">${t === '全部' ? '#全部标签' : '#' + escapeHtml(t)}</button>`
+        )
+        .join('');
+
+      tf.querySelectorAll('.tag-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.tag = btn.dataset.tag;
+          state.visibleCount = PAGE_SIZE;
+          render();
+        });
+      });
+    }
+  }
 }
 
-function renderLeadFeature(item, idx) {
-  const readMins = estimateReadMinutes(item);
-  const hasImg = Boolean(item.image);
-  const tagsHtml = (Array.isArray(item.tags) ? item.tags.slice(0, 3) : [])
-    .map((t) => `<span class="row-tag">#${escapeHtml(t)}</span>`)
-    .join('');
-
-  return `
-    <article data-idx="${idx}" class="lead-feature feed-row-trigger ${hasImg ? '' : 'no-media'}">
-      ${
-        hasImg
-          ? `<div class="lead-media">
-               <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="eager"
-                    onerror="this.closest('.lead-feature').classList.add('no-media'); this.parentElement.remove();" />
-             </div>`
-          : ''
-      }
-      <div class="lead-body">
-        <div class="space-stack">
-          <div class="lead-kicker">
-            <span>头版推荐</span>
-            <span>·</span>
-            <span>${escapeHtml(item.source || '')}</span>
-            ${item.rating != null && item.rating !== '' ? `<span>· ${escapeHtml(item.rating)} / 10</span>` : ''}
-          </div>
-          <h2 class="lead-title">${escapeHtml(item.title)}</h2>
-          ${item.summary ? `<p class="lead-summary">${escapeHtml(item.summary)}</p>` : ''}
-        </div>
-        <div class="row-meta">
-          <span>${formatRelative(item.published_at)}</span>
-          ${readMins ? `<span>·</span><span>约 ${readMins} 分钟阅读</span>` : ''}
-          ${tagsHtml}
-        </div>
-      </div>
-    </article>
-  `;
-}
-
-function renderRow(item, globalIdx) {
+function renderFeedRow(item, idx, activeKey) {
   const saved = state.bookmarks.includes(item.url);
   const readMins = estimateReadMinutes(item);
   const tagsHtml = (Array.isArray(item.tags) ? item.tags.slice(0, 2) : [])
@@ -290,23 +594,22 @@ function renderRow(item, globalIdx) {
       <span>·</span>
       <span>${formatRelative(item.published_at)}</span>
       ${item.release_type ? `<span>·</span><span>${escapeHtml(item.release_type)}</span>` : ''}
-      ${readMins ? `<span>·</span><span class="row-fulltext-dot">全文 ${readMins}m</span>` : ''}
+      ${readMins ? `<span>·</span><span>约 ${readMins} 分钟阅读</span>` : ''}
       ${saved ? '<span class="row-bookmark-star" title="已收藏">★</span>' : ''}
       ${tagsHtml}
     </div>
   `;
 
-  if (state.tab === 'releases') {
+  if (activeKey === 'releases') {
     const fallbackHtml = `<div class="vinyl-monogram"><span class="vinyl-initials">${escapeHtml(
       getInitials(item.artist || item.title)
     )}</span><span class="vinyl-type">${escapeHtml((item.release_type || 'NEW').slice(0, 6))}</span></div>`;
-
     const cover = item.image
-      ? `<img src="${escapeHtml(item.image)}" loading="lazy" alt="${escapeHtml(item.title)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
+      ? `<img src="${escapeHtml(item.image)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(item.title)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
       : fallbackHtml;
 
     return `
-      <article data-idx="${globalIdx}" class="feed-row feed-row--release feed-row-trigger">
+      <article data-idx="${idx}" class="feed-row feed-row-trigger">
         <div class="release-cover">${cover}</div>
         <div class="row-body">
           <h3 class="row-title">${escapeHtml(item.title)}</h3>
@@ -320,8 +623,8 @@ function renderRow(item, globalIdx) {
     `;
   }
 
-  if (state.tab === 'reviews') {
-    const hasRating = item.rating !== null && item.rating !== undefined && item.rating !== '';
+  if (activeKey === 'reviews') {
+    const hasRating = item.rating !== null && item.rating !== undefined && item.rating !== '' && Number(item.rating) > 0;
     const isHigh = hasRating && Number(item.rating) >= 8.0;
     const ratingBlock = hasRating
       ? `<div class="rating-seal ${isHigh ? 'is-high' : ''}">
@@ -329,112 +632,133 @@ function renderRow(item, globalIdx) {
            <span class="rating-scale">/ 10</span>
          </div>`
       : `<div class="rating-seal rating-seal--unrated">
-           <span class="rating-scale" style="margin-top:0;opacity:0.9">REVIEW</span>
+           <span class="rating-scale" style="margin-top:0">乐评</span>
          </div>`;
 
     return `
-      <article data-idx="${globalIdx}" class="feed-row feed-row-trigger">
+      <article data-idx="${idx}" class="feed-row feed-row-trigger">
+        ${ratingBlock}
         <div class="row-body">
           <h3 class="row-title">${escapeHtml(item.title)}</h3>
-          ${item.title_en ? `<p class="row-subtitle-en">${escapeHtml(item.title_en)}</p>` : ''}
           ${item.summary ? `<p class="row-summary">${escapeHtml(item.summary)}</p>` : ''}
           ${metaLine}
         </div>
-        ${ratingBlock}
       </article>
     `;
   }
 
+  // 官方媒体新闻：华尔街见闻经典左图右文卡片
   const thumb = item.image
     ? `<div class="news-thumb">
-         <img src="${escapeHtml(item.image)}" loading="lazy" alt="${escapeHtml(item.title)}" onerror="this.parentElement.style.display='none'" />
+         <img src="${escapeHtml(item.image)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(item.title)}" onerror="this.parentElement.remove()" />
        </div>`
     : '';
 
   return `
-    <article data-idx="${globalIdx}" class="feed-row feed-row-trigger">
+    <article data-idx="${idx}" class="feed-row feed-row-trigger">
+      ${thumb}
       <div class="row-body">
         <h3 class="row-title">${escapeHtml(item.title)}</h3>
-        ${item.title_en ? `<p class="row-subtitle-en">${escapeHtml(item.title_en)}</p>` : ''}
         ${item.summary ? `<p class="row-summary">${escapeHtml(item.summary)}</p>` : ''}
         ${metaLine}
       </div>
-      ${thumb}
     </article>
   `;
 }
 
-function renderFeed() {
-  const items = getFilteredItems();
-  state.currentList = items;
-  const visibleItems = items.slice(0, state.visibleCount);
-  const container = document.getElementById('feedContainer');
+function renderHomePage() {
+  const activeKey = getActiveDatasetKey();
+  const baseList = state.data[activeKey] || [];
+  const meta = TAB_META[state.tab] || TAB_META.home;
 
-  document.getElementById('bookmarkCount').textContent = state.bookmarks.length;
-  const bmBtn = document.getElementById('bookmarkFilterBtn');
-  bmBtn.classList.toggle('is-active', state.onlyBookmarked);
-  bmBtn.setAttribute('aria-pressed', state.onlyBookmarked ? 'true' : 'false');
+  // Nav active highlight
+  document.querySelectorAll('.nav-link[data-tab]').forEach((btn) => {
+    const active = btn.dataset.tab === state.tab;
+    btn.classList.toggle('is-active', active);
+    if (active) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
+  });
 
-  const isFiltered =
-    state.source !== '全部' ||
-    state.tag !== '全部' ||
-    state.onlyBookmarked ||
-    state.search.trim() !== '';
+  document.getElementById('feedPanelTitle').textContent = meta.title;
+  document.getElementById('feedPanelSub').textContent = meta.sub;
 
-  document.getElementById('resetFiltersBtn').classList.toggle('is-hidden', !isFiltered);
+  const sortSelect = document.getElementById('sortSelect');
+  const ratingOpt = sortSelect?.querySelector('option[value="rating"]');
+  if (ratingOpt) {
+    if (activeKey === 'reviews') {
+      ratingOpt.hidden = false;
+    } else {
+      ratingOpt.hidden = true;
+      if (state.sort === 'rating') {
+        state.sort = 'latest';
+        sortSelect.value = 'latest';
+      }
+    }
+  }
+
+  renderTickerStrip();
+  const heroUrls = renderHeroMosaic(state.data.news);
+  renderSourceAndTags(baseList);
+  renderHomeSidebar();
+
+  let filtered = filterList(baseList);
+  const fullForDrawer = filtered;
+
+  // 首页未筛选时，下方资讯流自动跳过头版 1+4 已展示的 5 条，避免重复
+  const streamItems =
+    state.tab === 'home' && !isFilterActive() && heroUrls.size
+      ? filtered.filter((it) => !heroUrls.has(it.url))
+      : filtered;
+
+  const visibleItems = streamItems.slice(0, state.visibleCount);
+
+  document.getElementById('resetFiltersBtn').classList.toggle('is-hidden', !isFilterActive());
   document.getElementById('searchClear').classList.toggle('is-hidden', !state.search);
 
-  document.getElementById('statusText').textContent = `显示 ${items.length} 条${
+  document.getElementById('statusText').textContent = `当前频道 ${filtered.length} 条${
     state.onlyBookmarked ? '收藏' : ''
-  } · 资讯 ${state.data.news.length} / 新音乐 ${state.data.releases.length} / 评论 ${state.data.reviews.length}`;
+  } · 官方资讯 ${state.data.news.length} / X 快讯 ${state.data.flash.length} / 新音乐 ${state.data.releases.length} / 乐评 ${state.data.reviews.length}`;
 
-  const latestIso = items[0]?.published_at;
-  document.getElementById('lastUpdated').textContent = latestIso ? `最新同步: ${formatRelative(latestIso)}` : '';
+  const latestIso = filtered[0]?.published_at;
+  document.getElementById('lastUpdated').textContent = latestIso ? `最新同步 ${formatRelative(latestIso)}` : '';
 
+  const container = document.getElementById('feedContainer');
   if (!visibleItems.length) {
-    container.innerHTML = `<div class="empty-state">没有匹配的说唱内容，试试切换来源或清空筛选条件。</div>`;
+    container.innerHTML = `<div class="empty-state">没有匹配的说唱内容，试试切换媒体来源或清空筛选条件。</div>`;
     document.getElementById('loadMoreWrap').classList.add('is-hidden');
     return;
   }
 
-  let html = '';
-  let listStartIdx = 0;
-
-  // 默认未筛选的资讯/乐评页首条以头版编辑卡片展示
-  if (!isFiltered && state.tab !== 'releases' && visibleItems.length >= 2) {
-    html += renderLeadFeature(visibleItems[0], 0);
-    listStartIdx = 1;
-  }
-
   const groups = new Map();
-  for (let idx = listStartIdx; idx < visibleItems.length; idx += 1) {
-    const item = visibleItems[idx];
+  for (const item of visibleItems) {
     const key = getDayKey(item.published_at);
     if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push({ item, idx });
+    const drawerIdx = fullForDrawer.findIndex((x) => x.url === item.url);
+    groups.get(key).push({ item, drawerIdx });
   }
 
+  let html = '';
   for (const [dayKey, entries] of groups.entries()) {
     html += `
-      <section class="day-group">
-        <div class="day-header">
-          <span>${formatDayLabel(dayKey)}</span>
-          <span>${entries.length} 条</span>
-        </div>
-        <div class="day-list">
-          ${entries.map((e) => renderRow(e.item, e.idx)).join('')}
-        </div>
-      </section>
+      <div class="day-divider">
+        <span>${formatDayLabel(dayKey)}</span>
+        <span>${entries.length} 条</span>
+      </div>
+      <div>
+        ${entries.map((e) => renderFeedRow(e.item, e.drawerIdx, activeKey)).join('')}
+      </div>
     `;
   }
 
   container.innerHTML = html;
   container.querySelectorAll('.feed-row-trigger').forEach((el) => {
-    el.addEventListener('click', () => openDrawerByIndex(Number(el.dataset.idx)));
+    el.addEventListener('click', () => {
+      openDrawerWithList(fullForDrawer, Number(el.dataset.idx));
+    });
   });
 
   const loadMoreWrap = document.getElementById('loadMoreWrap');
-  const remaining = items.length - visibleItems.length;
+  const remaining = streamItems.length - visibleItems.length;
   if (remaining > 0) {
     loadMoreWrap.classList.remove('is-hidden');
     document.getElementById('loadMoreBtn').textContent = `加载更多（剩余 ${remaining} 条）`;
@@ -443,6 +767,218 @@ function renderFeed() {
   }
 }
 
+/* ==================================================
+   DEDICATED FLASH SUB-PAGE (flash.html) RENDERING
+   ================================================== */
+function renderFlashPageSidebar() {
+  // 1) 关注 X 博主清单
+  const accGrid = document.getElementById('trackedAccountsGrid');
+  if (accGrid) {
+    const countMap = new Map();
+    for (const it of state.data.flash) {
+      const s = it.source || '';
+      if (s) countMap.set(s, (countMap.get(s) || 0) + 1);
+    }
+
+    const configuredHandles = [];
+    if (state.xConfig) {
+      for (const h of [...(state.xConfig.handles || []), ...(state.xConfig.mixed_handles || [])]) {
+        const label = h.startsWith('@') ? h : `@${h}`;
+        if (!configuredHandles.includes(label)) configuredHandles.push(label);
+      }
+    }
+    for (const s of countMap.keys()) {
+      if (!configuredHandles.includes(s)) configuredHandles.unshift(s);
+    }
+
+    accGrid.innerHTML = configuredHandles.length
+      ? configuredHandles
+          .map((handle) => {
+            const cnt = countMap.get(handle) || 0;
+            const active = state.source === handle;
+            return `
+              <button type="button" class="account-chip ${active ? 'is-active' : ''}" data-account="${escapeHtml(handle)}">
+                <span>${escapeHtml(handle)}</span>
+                ${cnt ? `<span class="account-chip-count">${cnt}</span>` : ''}
+              </button>
+            `;
+          })
+          .join('')
+      : `<span class="panel-subtitle">暂无已配置博主</span>`;
+
+    accGrid.querySelectorAll('.account-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.account;
+        state.source = state.source === target ? '全部' : target;
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+    });
+  }
+
+  // 2) 官方媒体要闻交叉入口
+  const officialEl = document.getElementById('sidebarOfficialNewsList');
+  if (officialEl) {
+    const topOfficial = state.data.news.slice(0, 6);
+    officialEl.innerHTML = topOfficial.length
+      ? topOfficial
+          .map(
+            (item, idx) => `
+            <article class="side-review-item" data-side-official="${idx}">
+              <div class="side-score is-unrated" style="min-width:30px;height:28px;font-size:12px">${idx + 1}</div>
+              <div class="side-item-body">
+                <div class="side-item-title">${escapeHtml(item.title)}</div>
+                <div class="side-item-meta">${escapeHtml(item.source || '')} · ${formatRelative(item.published_at)}</div>
+              </div>
+            </article>
+          `
+          )
+          .join('')
+      : `<div class="empty-state" style="padding:24px 14px">暂无官方资讯</div>`;
+
+    officialEl.querySelectorAll('.side-review-item').forEach((el) => {
+      el.addEventListener('click', () => {
+        openDrawerWithList(state.data.news, Number(el.dataset.sideOfficial));
+      });
+    });
+  }
+}
+
+function renderFlashPage() {
+  const baseList = state.data.flash;
+  renderSourceAndTags(baseList);
+  renderFlashPageSidebar();
+
+  const filtered = filterList(baseList);
+  const visibleItems = filtered.slice(0, state.visibleCount);
+
+  const mediaBtn = document.getElementById('onlyMediaBtn');
+  if (mediaBtn) {
+    mediaBtn.classList.toggle('is-active', state.onlyWithMedia);
+    mediaBtn.setAttribute('aria-pressed', state.onlyWithMedia ? 'true' : 'false');
+  }
+
+  document.getElementById('resetFiltersBtn').classList.toggle('is-hidden', !isFilterActive());
+  document.getElementById('searchClear').classList.toggle('is-hidden', !state.search);
+  document.getElementById('statusText').textContent = `显示 ${filtered.length} 条 X 快讯（总计 ${baseList.length} 条，已与官方媒体资讯分离）`;
+
+  const latestIso = filtered[0]?.published_at;
+  document.getElementById('lastUpdated').textContent = latestIso ? `最新推文 ${formatRelative(latestIso)}` : '';
+
+  const container = document.getElementById('flashTimelineContainer');
+  if (!visibleItems.length) {
+    container.innerHTML = `<div class="empty-state">当前筛选条件下暂无 X 快讯，试试点击「清除筛选」或查看全部博主。</div>`;
+    document.getElementById('loadMoreWrap').classList.add('is-hidden');
+    return;
+  }
+
+  const groups = new Map();
+  visibleItems.forEach((item, idx) => {
+    const key = getDayKey(item.published_at);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push({ item, idx });
+  });
+
+  let html = '';
+  for (const [dayKey, entries] of groups.entries()) {
+    html += `
+      <section class="live-timeline-group">
+        <div class="day-divider">
+          <span>${formatDayLabel(dayKey)}</span>
+          <span>${entries.length} 条快讯</span>
+        </div>
+        <div class="live-timeline-list">
+          ${entries
+            .map(({ item, idx }) => {
+              const saved = state.bookmarks.includes(item.url);
+              const imgs = collectItemImages(item).slice(0, 4);
+              const textParagraphs = (item.content_blocks || [])
+                .filter((b) => b && b.type === 'text' && b.content)
+                .map((b) => b.content);
+              const bodyText =
+                textParagraphs.length > 0
+                  ? textParagraphs.join('\n')
+                  : item.summary && item.summary !== item.title
+                  ? item.summary
+                  : '';
+              const showBody = bodyText && bodyText.trim() !== (item.title || '').trim();
+              const mediaHtml = imgs.length
+                ? `<div class="live-entry-media">
+                     ${imgs
+                       .map(
+                         (u) =>
+                           `<img src="${escapeHtml(u)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()" />`
+                       )
+                       .join('')}
+                   </div>`
+                : '';
+
+              return `
+                <article class="live-entry">
+                  <div class="live-entry-timecol">
+                    <span class="live-entry-time">${formatClockTime(item.published_at)}</span>
+                    <span class="live-entry-rel">${formatRelative(item.published_at)}</span>
+                  </div>
+                  <div class="live-entry-main" data-flash-idx="${idx}">
+                    <div class="live-entry-card">
+                      <div class="live-entry-head">
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                          <span class="x-handle-pill">${escapeHtml(item.source || '@X')}</span>
+                          ${item.author_name ? `<span class="panel-subtitle">${escapeHtml(item.author_name)}</span>` : ''}
+                        </div>
+                        ${saved ? '<span class="row-bookmark-star" title="已收藏">★ 已收藏</span>' : ''}
+                      </div>
+                      <h3 class="live-entry-title">${escapeHtml(item.title)}</h3>
+                      ${showBody ? `<p class="live-entry-body">${escapeHtml(bodyText).replace(/\n/g, '<br/>')}</p>` : ''}
+                      ${mediaHtml}
+                      <div class="live-entry-actions">
+                        <span>点击卡片查看双语全文与原图</span>
+                        <div class="live-action-links">
+                          <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="live-inline-link" onclick="event.stopPropagation()">
+                            X 原文 ↗
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join('')}
+        </div>
+      </section>
+    `;
+  }
+
+  container.innerHTML = html;
+  container.querySelectorAll('.live-entry-main').forEach((el) => {
+    el.addEventListener('click', () => {
+      openDrawerWithList(filtered, Number(el.dataset.flashIdx));
+    });
+  });
+
+  const loadMoreWrap = document.getElementById('loadMoreWrap');
+  const remaining = filtered.length - visibleItems.length;
+  if (remaining > 0) {
+    loadMoreWrap.classList.remove('is-hidden');
+    document.getElementById('loadMoreBtn').textContent = `加载更多快讯（剩余 ${remaining} 条）`;
+  } else {
+    loadMoreWrap.classList.add('is-hidden');
+  }
+}
+
+function render() {
+  updateNavCounts();
+  if (PAGE_MODE === 'flash') {
+    renderFlashPage();
+  } else {
+    renderHomePage();
+  }
+}
+
+/* ==================================================
+   SHARED FULL-TEXT READING DRAWER
+   ================================================== */
 function renderContentBlocks(item) {
   const blocks = Array.isArray(item.content_blocks) ? item.content_blocks : [];
   if (!blocks.length) return '';
@@ -461,7 +997,7 @@ function renderContentBlocks(item) {
       }
       return `
         <figure class="article-figure">
-          <img src="${escapeHtml(b.url)}" loading="lazy" alt="${escapeHtml(b.alt || '')}" onerror="this.parentElement.style.display='none'" />
+          <img src="${escapeHtml(b.url)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(b.alt || '')}" onerror="this.parentElement.style.display='none'" />
           ${b.alt ? `<figcaption>${escapeHtml(b.alt)}</figcaption>` : ''}
         </figure>
       `;
@@ -492,14 +1028,15 @@ function renderContentBlocks(item) {
 }
 
 function renderDrawerContent() {
-  const item = state.currentList[state.currentIndex];
+  const item = state.drawerList[state.drawerIndex];
   if (!item) return;
 
   const translated = hasTranslation(item);
   const mode = translated ? state.langMode : 'en';
   const readMins = estimateReadMinutes(item);
 
-  document.getElementById('drawerMeta').textContent = `${item.source || ''} · ${getDayKey(item.published_at)}`;
+  const kindLabel = isXItem(item) ? 'X 快讯' : '官方媒体';
+  document.getElementById('drawerMeta').textContent = `${kindLabel} · ${item.source || ''} · ${getDayKey(item.published_at)} ${formatClockTime(item.published_at)}`;
   document.getElementById('drawerLink').href = item.url;
 
   const langSwitch = document.getElementById('langSwitch');
@@ -509,18 +1046,16 @@ function renderDrawerContent() {
   });
 
   const primaryTitle = mode === 'en' && item.title_en ? item.title_en : item.title;
-  const secondaryTitle =
-    mode === 'bi' && item.title_en
-      ? item.title_en
-      : mode === 'zh' && item.title_en
-      ? item.title_en
-      : '';
+  const secondaryTitle = mode === 'bi' && item.title_en && item.title_en !== item.title ? item.title_en : '';
 
   const primarySummary = mode === 'en' && item.summary_en ? item.summary_en : item.summary;
-  const secondarySummary = mode === 'bi' && item.summary_en ? item.summary_en : '';
+  const secondarySummary = mode === 'bi' && item.summary_en && item.summary_en !== item.summary ? item.summary_en : '';
 
   const badges = [];
-  if (item.rating !== null && item.rating !== undefined && item.rating !== '') {
+  if (isXItem(item)) {
+    badges.push(`<span class="x-handle-pill">${escapeHtml(item.source || 'X 快讯')}</span>`);
+  }
+  if (item.rating !== null && item.rating !== undefined && item.rating !== '' && Number(item.rating) > 0) {
     badges.push(`<span class="drawer-rating-pill">评分 ${escapeHtml(item.rating)} / 10</span>`);
   }
   if (item.artist) {
@@ -542,7 +1077,7 @@ function renderDrawerContent() {
   const blocksHtml = renderContentBlocks(item);
   const summarySection = primarySummary
     ? `<div class="drawer-summary-box">
-         <div class="drawer-box-label">内容摘要</div>
+         <div class="drawer-box-label">核心导读摘要</div>
          <div>${escapeHtml(primarySummary)}</div>
          ${secondarySummary ? `<div class="drawer-summary-en">${escapeHtml(secondarySummary)}</div>` : ''}
        </div>`
@@ -552,8 +1087,8 @@ function renderDrawerContent() {
 
   const heroSection = item.image
     ? `<figure class="article-figure" style="margin:0">
-         <img src="${escapeHtml(item.image)}" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" />
-         ${item.image_type === 'artist_photo' ? `<figcaption>配图说明：原条目无官方封面/新闻图，已自动匹配音乐人真实照片</figcaption>` : ''}
+         <img src="${escapeHtml(item.image)}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" />
+         ${item.image_type === 'artist_photo' ? `<figcaption>配图说明：原条目无官方配图，已自动匹配音乐人真实照片</figcaption>` : ''}
        </figure>`
     : '';
 
@@ -578,27 +1113,38 @@ function renderDrawerContent() {
   document.getElementById('drawerProgressBar').style.width = '0%';
 
   updateBookmarkBtn();
-  document.getElementById('prevArticleBtn').disabled = state.currentIndex <= 0;
-  document.getElementById('nextArticleBtn').disabled = state.currentIndex >= state.currentList.length - 1;
+  document.getElementById('prevArticleBtn').disabled = state.drawerIndex <= 0;
+  document.getElementById('nextArticleBtn').disabled = state.drawerIndex >= state.drawerList.length - 1;
 }
 
-function openDrawerByIndex(idx) {
-  if (idx < 0 || idx >= state.currentList.length) return;
-  state.currentIndex = idx;
+function openDrawerWithList(list, idx) {
+  if (!Array.isArray(list) || idx < 0 || idx >= list.length) return;
+  state.drawerList = list;
+  state.drawerIndex = idx;
   renderDrawerContent();
-  document.getElementById('drawerOverlay').classList.add('is-open');
-  document.getElementById('detailDrawer').classList.add('is-open');
+  const overlay = document.getElementById('drawerOverlay');
+  const drawer = document.getElementById('detailDrawer');
+  overlay.classList.add('is-open');
+  overlay.setAttribute('aria-hidden', 'false');
+  drawer.classList.add('is-open');
+  drawer.setAttribute('aria-hidden', 'false');
+  drawer.removeAttribute('inert');
   document.body.style.overflow = 'hidden';
 }
 
 function closeDrawer() {
-  document.getElementById('drawerOverlay').classList.remove('is-open');
-  document.getElementById('detailDrawer').classList.remove('is-open');
+  const overlay = document.getElementById('drawerOverlay');
+  const drawer = document.getElementById('detailDrawer');
+  overlay.classList.remove('is-open');
+  overlay.setAttribute('aria-hidden', 'true');
+  drawer.classList.remove('is-open');
+  drawer.setAttribute('aria-hidden', 'true');
+  drawer.setAttribute('inert', '');
   document.body.style.overflow = '';
 }
 
 function updateBookmarkBtn() {
-  const item = state.currentList[state.currentIndex];
+  const item = state.drawerList[state.drawerIndex];
   if (!item) return;
   const saved = state.bookmarks.includes(item.url);
   const btn = document.getElementById('drawerBookmark');
@@ -606,78 +1152,108 @@ function updateBookmarkBtn() {
   btn.classList.toggle('is-active', saved);
 }
 
+function switchTab(nextTab) {
+  if (PAGE_MODE !== 'home') return;
+  state.tab = nextTab;
+  state.source = '全部';
+  state.tag = '全部';
+  state.visibleCount = PAGE_SIZE;
+  const newHash = nextTab === 'home' ? '' : `#${nextTab}`;
+  if (window.location.hash !== newHash) {
+    history.replaceState(null, '', `${window.location.pathname}${newHash}`);
+  }
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function resetFilters() {
   state.source = '全部';
   state.tag = '全部';
   state.onlyBookmarked = false;
+  state.onlyWithMedia = false;
   state.search = '';
   state.visibleCount = PAGE_SIZE;
-  document.getElementById('searchInput').value = '';
+  const searchEl = document.getElementById('searchInput');
+  if (searchEl) searchEl.value = '';
   render();
 }
 
-function render() {
-  renderEditionHeader();
-  renderTabs();
-  renderSourceAndTags();
-  renderFeed();
+function syncTabFromHash() {
+  if (PAGE_MODE !== 'home') return;
+  const h = (window.location.hash || '').replace(/^#/, '');
+  if (h === 'news' || h === 'releases' || h === 'reviews') {
+    state.tab = h;
+  } else {
+    state.tab = 'home';
+  }
 }
 
-// Event Bindings
-document.querySelectorAll('.tab-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    state.tab = btn.dataset.tab;
-    state.source = '全部';
-    state.tag = '全部';
-    state.visibleCount = PAGE_SIZE;
-    render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+/* ==================================================
+   EVENT BINDINGS
+   ================================================== */
+document.querySelectorAll('.nav-link[data-tab]').forEach((btn) => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+const brandReset = document.getElementById('brandReset');
+if (brandReset && PAGE_MODE === 'home') {
+  brandReset.addEventListener('click', (e) => {
+    e.preventDefault();
+    state.tab = 'home';
+    history.replaceState(null, '', window.location.pathname);
+    resetFilters();
   });
+}
+
+document.getElementById('goReviewsBtn')?.addEventListener('click', () => switchTab('reviews'));
+document.getElementById('goReleasesBtn')?.addEventListener('click', () => switchTab('releases'));
+document.getElementById('resetFiltersBtn')?.addEventListener('click', resetFilters);
+
+document.getElementById('onlyMediaBtn')?.addEventListener('click', () => {
+  state.onlyWithMedia = !state.onlyWithMedia;
+  state.visibleCount = PAGE_SIZE;
+  render();
 });
 
-document.getElementById('brandReset').addEventListener('click', (e) => {
-  e.preventDefault();
-  resetFilters();
-});
-
-document.getElementById('resetFiltersBtn').addEventListener('click', resetFilters);
-
-document.getElementById('searchInput').addEventListener('input', (e) => {
+document.getElementById('searchInput')?.addEventListener('input', (e) => {
   state.search = e.target.value;
   state.visibleCount = PAGE_SIZE;
-  renderFeed();
+  render();
 });
 
-document.getElementById('searchClear').addEventListener('click', () => {
+document.getElementById('searchClear')?.addEventListener('click', () => {
   state.search = '';
-  document.getElementById('searchInput').value = '';
+  const el = document.getElementById('searchInput');
+  if (el) {
+    el.value = '';
+    el.focus();
+  }
   state.visibleCount = PAGE_SIZE;
-  renderFeed();
-  document.getElementById('searchInput').focus();
+  render();
 });
 
-document.getElementById('sortSelect').addEventListener('change', (e) => {
+document.getElementById('sortSelect')?.addEventListener('change', (e) => {
   state.sort = e.target.value;
   state.visibleCount = PAGE_SIZE;
-  renderFeed();
+  render();
 });
 
-document.getElementById('loadMoreBtn').addEventListener('click', () => {
+document.getElementById('loadMoreBtn')?.addEventListener('click', () => {
   state.visibleCount += PAGE_SIZE;
-  renderFeed();
+  render();
 });
 
-document.getElementById('bookmarkFilterBtn').addEventListener('click', () => {
+document.getElementById('bookmarkFilterBtn')?.addEventListener('click', () => {
   state.onlyBookmarked = !state.onlyBookmarked;
   state.visibleCount = PAGE_SIZE;
-  renderFeed();
+  render();
 });
 
-document.getElementById('reloadBtn').addEventListener('click', loadAllData);
-document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
-document.getElementById('drawerOverlay').addEventListener('click', closeDrawer);
+document.getElementById('reloadBtn')?.addEventListener('click', loadAllData);
+document.getElementById('closeDrawer')?.addEventListener('click', closeDrawer);
+document.getElementById('drawerOverlay')?.addEventListener('click', closeDrawer);
 
-document.getElementById('drawerBody').addEventListener('scroll', (e) => {
+document.getElementById('drawerBody')?.addEventListener('scroll', (e) => {
   const el = e.currentTarget;
   const max = el.scrollHeight - el.clientHeight;
   const pct = max > 0 ? Math.min(100, Math.round((el.scrollTop / max) * 100)) : 0;
@@ -692,23 +1268,25 @@ document.querySelectorAll('#langSwitch .lang-btn').forEach((btn) => {
   });
 });
 
-document.getElementById('fontSizeToggle').addEventListener('click', () => {
+document.getElementById('fontSizeToggle')?.addEventListener('click', () => {
   state.largeFont = !state.largeFont;
   localStorage.setItem('raphunt_font_lg', state.largeFont ? '1' : '0');
   document.getElementById('fontSizeToggle').classList.toggle('is-active', state.largeFont);
   renderDrawerContent();
 });
 
-document.getElementById('prevArticleBtn').addEventListener('click', () => {
-  if (state.currentIndex > 0) openDrawerByIndex(state.currentIndex - 1);
+document.getElementById('prevArticleBtn')?.addEventListener('click', () => {
+  if (state.drawerIndex > 0) openDrawerWithList(state.drawerList, state.drawerIndex - 1);
 });
 
-document.getElementById('nextArticleBtn').addEventListener('click', () => {
-  if (state.currentIndex < state.currentList.length - 1) openDrawerByIndex(state.currentIndex + 1);
+document.getElementById('nextArticleBtn')?.addEventListener('click', () => {
+  if (state.drawerIndex < state.drawerList.length - 1) {
+    openDrawerWithList(state.drawerList, state.drawerIndex + 1);
+  }
 });
 
-document.getElementById('drawerBookmark').addEventListener('click', () => {
-  const item = state.currentList[state.currentIndex];
+document.getElementById('drawerBookmark')?.addEventListener('click', () => {
+  const item = state.drawerList[state.drawerIndex];
   if (!item) return;
   const u = item.url;
   state.bookmarks = state.bookmarks.includes(u)
@@ -716,11 +1294,11 @@ document.getElementById('drawerBookmark').addEventListener('click', () => {
     : [...state.bookmarks, u];
   localStorage.setItem('raphunt_bookmarks', JSON.stringify(state.bookmarks));
   updateBookmarkBtn();
-  renderFeed();
+  render();
 });
 
-document.getElementById('copyLinkBtn').addEventListener('click', async () => {
-  const item = state.currentList[state.currentIndex];
+document.getElementById('copyLinkBtn')?.addEventListener('click', async () => {
+  const item = state.drawerList[state.drawerIndex];
   if (!item) return;
   const btn = document.getElementById('copyLinkBtn');
   try {
@@ -734,39 +1312,51 @@ document.getElementById('copyLinkBtn').addEventListener('click', async () => {
   }, 1500);
 });
 
-document.getElementById('themeToggle').addEventListener('click', () => {
+document.getElementById('themeToggle')?.addEventListener('click', () => {
   const isDark = document.documentElement.classList.toggle('dark');
   localStorage.setItem('raphunt_theme', isDark ? 'dark' : 'light');
   document.getElementById('themeToggle').textContent = isDark ? '☀' : '◐';
 });
 
+window.addEventListener('hashchange', () => {
+  if (PAGE_MODE === 'home') {
+    syncTabFromHash();
+    state.source = '全部';
+    state.tag = '全部';
+    state.visibleCount = PAGE_SIZE;
+    render();
+  }
+});
+
 document.addEventListener('keydown', (e) => {
-  const drawerOpen = document.getElementById('detailDrawer').classList.contains('is-open');
+  const drawerOpen = document.getElementById('detailDrawer')?.classList.contains('is-open');
   if (e.key === 'Escape' && drawerOpen) {
     closeDrawer();
     return;
   }
-  if (drawerOpen && e.key === 'ArrowLeft' && state.currentIndex > 0) {
-    openDrawerByIndex(state.currentIndex - 1);
+  if (drawerOpen && e.key === 'ArrowLeft' && state.drawerIndex > 0) {
+    openDrawerWithList(state.drawerList, state.drawerIndex - 1);
     return;
   }
-  if (drawerOpen && e.key === 'ArrowRight' && state.currentIndex < state.currentList.length - 1) {
-    openDrawerByIndex(state.currentIndex + 1);
+  if (drawerOpen && e.key === 'ArrowRight' && state.drawerIndex < state.drawerList.length - 1) {
+    openDrawerWithList(state.drawerList, state.drawerIndex + 1);
     return;
   }
   if (e.key === '/' && !drawerOpen && document.activeElement.tagName !== 'INPUT') {
     e.preventDefault();
-    document.getElementById('searchInput').focus();
+    document.getElementById('searchInput')?.focus();
   }
 });
 
 // Init saved theme & font preference
 if (localStorage.getItem('raphunt_theme') === 'dark') {
   document.documentElement.classList.add('dark');
-  document.getElementById('themeToggle').textContent = '☀';
+  const tBtn = document.getElementById('themeToggle');
+  if (tBtn) tBtn.textContent = '☀';
 }
 if (state.largeFont) {
-  document.getElementById('fontSizeToggle').classList.add('is-active');
+  document.getElementById('fontSizeToggle')?.classList.add('is-active');
 }
 
+syncTabFromHash();
 loadAllData();

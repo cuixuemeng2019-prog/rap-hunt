@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X 实时快讯 — RAP HUNT / 说唱日报 7×24 推文直播</title>
+  <meta name="description" content="RAP HUNT X 实时快讯专页：7×24 聚合追踪说唱圈 X (Twitter) 博主动态与突发快讯，按时间轴展示中英双语全文与原图。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d5ef0'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='700' fill='%23ffffff'%3ERH%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="flash">
+
+  <!-- Sticky Portal Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="./index.html" class="brand-link" aria-label="返回 RAP HUNT 首页">
+          <span class="brand-mark">RH</span>
+          <span class="brand-text">
+            <h1 class="brand-title">RAP HUNT</h1>
+            <span class="brand-sub">说唱日报 · X LIVE FLASH</span>
+          </span>
+        </a>
+
+        <nav class="nav-tabs nav-tabs--desktop" aria-label="主导航">
+          <a href="./index.html" class="nav-link">首页</a>
+          <a href="./index.html#news" class="nav-link">
+            官方资讯 <span class="nav-count" data-count="news">0</span>
+          </a>
+          <a href="./flash.html" class="nav-link is-active" aria-current="page">
+            <span class="nav-live-dot" aria-hidden="true"></span>
+            快讯 <span class="nav-count" data-count="flash">0</span>
+          </a>
+          <a href="./index.html#releases" class="nav-link">
+            新音乐 <span class="nav-count" data-count="releases">0</span>
+          </a>
+          <a href="./index.html#reviews" class="nav-link">
+            乐评 <span class="nav-count" data-count="reviews">0</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <div class="header-search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <label for="searchInput" class="sr-only">搜索 X 快讯或博主</label>
+          <input
+            id="searchInput"
+            type="text"
+            class="search-input"
+            placeholder="搜索快讯 / @博主 (/)"
+            autocomplete="off"
+          />
+          <button type="button" id="searchClear" class="search-clear is-hidden" aria-label="清空搜索">×</button>
+        </div>
+        <button type="button" id="bookmarkFilterBtn" class="icon-btn" title="只看收藏" aria-pressed="false">
+          ☆ <span id="bookmarkCount">0</span>
+        </button>
+        <button type="button" id="reloadBtn" class="icon-btn" title="重新同步数据" aria-label="重新同步数据">
+          ↻
+        </button>
+        <button type="button" id="themeToggle" class="icon-btn" title="切换深浅色" aria-label="切换深浅色">
+          ◐
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="nav-tabs nav-tabs--mobile" aria-label="移动端主导航">
+      <a href="./index.html" class="nav-link">首页</a>
+      <a href="./index.html#news" class="nav-link">
+        官方资讯 <span class="nav-count" data-count="news">0</span>
+      </a>
+      <a href="./flash.html" class="nav-link is-active">
+        <span class="nav-live-dot" aria-hidden="true"></span>
+        快讯 <span class="nav-count" data-count="flash">0</span>
+      </a>
+      <a href="./index.html#releases" class="nav-link">
+        新音乐 <span class="nav-count" data-count="releases">0</span>
+      </a>
+      <a href="./index.html#reviews" class="nav-link">
+        乐评 <span class="nav-count" data-count="reviews">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- Main Two-Column 7x24 Live Stream Layout -->
+  <main class="container main-shell">
+    <div class="portal-grid">
+
+      <!-- Left Main Column: 7x24 X Flash Timeline -->
+      <div class="portal-main">
+        <section class="panel-card" aria-label="X 实时快讯时间轴">
+          <div class="flash-hero-bar">
+            <div>
+              <h2 class="flash-hero-title">
+                X 实时快讯
+                <span class="live-badge"><span class="live-dot"></span>7×24 LIVE</span>
+              </h2>
+              <p class="flash-hero-desc">
+                独立聚合 X (Twitter) 头部说唱博主与媒体账号动态，与官方媒体长文资讯严格区分。
+              </p>
+            </div>
+            <div class="toolbar-controls">
+              <button type="button" id="onlyMediaBtn" class="icon-btn" aria-pressed="false">仅看含图</button>
+              <span id="lastUpdated" class="panel-subtitle"></span>
+            </div>
+          </div>
+
+          <div class="filter-toolbar">
+            <div class="filter-row">
+              <div class="pill-list" id="sourceFilters" aria-label="X 博主筛选"></div>
+            </div>
+          </div>
+
+          <div class="status-bar">
+            <span id="statusText">正在同步 X 快讯...</span>
+            <button type="button" id="resetFiltersBtn" class="reset-filter-btn is-hidden">清除筛选</button>
+          </div>
+
+          <div id="flashTimelineContainer"></div>
+
+          <div id="loadMoreWrap" class="load-more-wrap is-hidden">
+            <button type="button" id="loadMoreBtn" class="load-more-btn">加载更多快讯</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Sidebar: Tracked X Accounts + Official Media Headlines -->
+      <aside class="portal-sidebar" aria-label="关注博主与官方媒体要闻">
+
+        <section class="panel-card" aria-label="关注 X 博主列表">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">关注 X 博主</h2>
+              <span class="panel-subtitle">X ACCOUNTS</span>
+            </div>
+          </div>
+          <div id="trackedAccountsGrid" class="accounts-grid"></div>
+          <div class="accounts-note">
+            点击博主标签可快速筛选对应推文；推文来源可在仓库 <code>config/x_accounts.json</code> 自由增删。
+          </div>
+        </section>
+
+        <section class="panel-card" aria-label="官方媒体要闻">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">官方媒体要闻</h2>
+              <span class="panel-subtitle">MEDIA NEWS</span>
+            </div>
+            <a href="./index.html#news" class="panel-more">全部资讯 ›</a>
+          </div>
+          <div id="sidebarOfficialNewsList" class="side-list"></div>
+        </section>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- Full-Text Reading Drawer -->
+  <div id="drawerOverlay" class="drawer-overlay" aria-hidden="true"></div>
+  <aside id="detailDrawer" class="detail-drawer" role="dialog" aria-modal="true" aria-hidden="true" inert aria-label="快讯阅读器">
+    <div class="drawer-progress-track">
+      <div id="drawerProgressBar" class="drawer-progress-bar"></div>
+    </div>
+
+    <div class="drawer-header">
+      <span id="drawerMeta" class="drawer-meta"></span>
+      <div class="drawer-header-tools">
+        <div id="langSwitch" class="lang-switch is-hidden" role="group" aria-label="语言视图">
+          <button type="button" data-lang="zh" class="lang-btn is-active">中文</button>
+          <button type="button" data-lang="bi" class="lang-btn">双语</button>
+          <button type="button" data-lang="en" class="lang-btn">原文</button>
+        </div>
+        <button type="button" id="fontSizeToggle" class="icon-btn" title="切换大号字体">A+</button>
+        <button type="button" id="closeDrawer" class="icon-btn" title="关闭 (ESC)">ESC</button>
+      </div>
+    </div>
+
+    <div id="drawerBody" class="drawer-body"></div>
+
+    <div class="drawer-footer">
+      <div class="drawer-footer-left">
+        <button type="button" id="prevArticleBtn" class="icon-btn" title="上一条 (←)">← 上一条</button>
+        <button type="button" id="nextArticleBtn" class="icon-btn" title="下一条 (→)">下一条 →</button>
+      </div>
+      <div class="drawer-footer-right">
+        <button type="button" id="copyLinkBtn" class="icon-btn">复制链接</button>
+        <button type="button" id="drawerBookmark" class="icon-btn">☆ 收藏</button>
+        <a id="drawerLink" href="#" target="_blank" rel="noopener noreferrer" class="primary-link-btn">
+          查看原文 ↗
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <script src="./app.js"></script>
+</body>
+</html>

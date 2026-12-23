@@ -57,7 +57,8 @@ def load_x_config() -> dict:
 
 
 def _clean_tweet_text(text: str) -> str:
-    cleaned = re.sub(r"https://t\.co/\S+", "", text or "")
+    cleaned = re.sub(r"(?:Details|Read more|Full story|Watch|Listen)\s*[:：]?\s*https?://\S*", "", text or "", flags=re.I)
+    cleaned = re.sub(r"https?://(?:t\.co|buff\.ly|bit\.ly|dlvr\.it|tinyurl\.com|ow\.ly|ift\.tt)\S*", "", cleaned, flags=re.I)
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     return cleaned
 
@@ -286,7 +287,7 @@ def _parse_rss_feed(
             "image": images[0] if images else None,
             "image_type": "article" if images else "none",
             "content_blocks": blocks,
-            "category": "news",
+            "category": "flash",
             "tags": ["X快讯"],
         }
 
@@ -389,7 +390,7 @@ def _parse_v2_tweets_payload(
             "image": images[0] if images else None,
             "image_type": "article" if images else "none",
             "content_blocks": content_blocks,
-            "category": "news",
+            "category": "flash",
             "tags": ["X快讯"],
             "engagement": (metrics.get("like_count", 0) or 0) + (metrics.get("retweet_count", 0) or 0) * 2,
         })

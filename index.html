@@ -3,42 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RAP HUNT / 说唱日报 — Hip-Hop 资讯、新音乐与乐评聚合</title>
-  <meta name="description" content="RAP HUNT 说唱日报：每日自动聚合全球 Hip-Hop 音乐资讯、新专辑/Mixtape 发行与权威乐评，支持中英双语全文图文阅读。" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151412'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='700' fill='%23f7f5f0'%3ERH%3C/text%3E%3C/svg%3E" />
+  <title>RAP HUNT / 说唱日报 — 全球 Hip-Hop 官方资讯、X 实时快讯与乐评门户</title>
+  <meta name="description" content="RAP HUNT 说唱日报：参考华尔街见闻门户布局，分离官方权威媒体资讯与 7×24 X 实时快讯，一站追踪全球 Hip-Hop 新闻、新专辑发行与权威乐评。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d5ef0'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='700' fill='%23ffffff'%3ERH%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body>
+<body data-page="home">
 
-  <!-- Sticky Editorial Header -->
+  <!-- Sticky Portal Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand-group">
-        <a href="#" id="brandReset" class="brand-link" aria-label="RAP HUNT 说唱日报首页">
+      <div class="header-left">
+        <a href="./index.html" id="brandReset" class="brand-link" aria-label="RAP HUNT 说唱日报首页">
           <span class="brand-mark">RH</span>
           <span class="brand-text">
             <h1 class="brand-title">RAP HUNT</h1>
-            <span class="brand-sub">说唱日报 · DAILY DIGEST</span>
+            <span class="brand-sub">说唱日报 · HIP-HOP NEWSROOM</span>
           </span>
         </a>
 
-        <nav class="nav-tabs nav-tabs--desktop" aria-label="频道切换">
-          <button type="button" data-tab="news" class="tab-btn is-active" aria-pressed="true">
-            音乐资讯 <span class="tab-count">0</span>
+        <nav class="nav-tabs nav-tabs--desktop" aria-label="主导航">
+          <button type="button" data-tab="home" class="nav-link is-active" aria-current="page">
+            首页
           </button>
-          <button type="button" data-tab="releases" class="tab-btn" aria-pressed="false">
-            新音乐 <span class="tab-count">0</span>
+          <button type="button" data-tab="news" class="nav-link">
+            官方资讯 <span class="nav-count" data-count="news">0</span>
           </button>
-          <button type="button" data-tab="reviews" class="tab-btn" aria-pressed="false">
-            音乐评论 <span class="tab-count">0</span>
+          <a href="./flash.html" class="nav-link" data-nav="flash">
+            <span class="nav-live-dot" aria-hidden="true"></span>
+            快讯 <span class="nav-count" data-count="flash">0</span>
+          </a>
+          <button type="button" data-tab="releases" class="nav-link">
+            新音乐 <span class="nav-count" data-count="releases">0</span>
+          </button>
+          <button type="button" data-tab="reviews" class="nav-link">
+            乐评 <span class="nav-count" data-count="reviews">0</span>
           </button>
         </nav>
       </div>
 
-      <div class="header-actions">
+      <div class="header-right">
+        <div class="header-search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <label for="searchInput" class="sr-only">搜索艺人、专辑或关键词</label>
+          <input
+            id="searchInput"
+            type="text"
+            class="search-input"
+            placeholder="搜索艺人 / 专辑 (/)"
+            autocomplete="off"
+          />
+          <button type="button" id="searchClear" class="search-clear is-hidden" aria-label="清空搜索">×</button>
+        </div>
         <button type="button" id="bookmarkFilterBtn" class="icon-btn" title="只看收藏" aria-pressed="false">
           ☆ <span id="bookmarkCount">0</span>
         </button>
@@ -51,80 +70,123 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Tabs -->
-    <nav class="nav-tabs nav-tabs--mobile" aria-label="移动端频道切换">
-      <button type="button" data-tab="news" class="tab-btn is-active" aria-pressed="true">
-        音乐资讯 <span class="tab-count">0</span>
+    <!-- Mobile Navigation -->
+    <nav class="nav-tabs nav-tabs--mobile" aria-label="移动端主导航">
+      <button type="button" data-tab="home" class="nav-link is-active">首页</button>
+      <button type="button" data-tab="news" class="nav-link">
+        官方资讯 <span class="nav-count" data-count="news">0</span>
       </button>
-      <button type="button" data-tab="releases" class="tab-btn" aria-pressed="false">
-        新音乐 <span class="tab-count">0</span>
+      <a href="./flash.html" class="nav-link" data-nav="flash">
+        <span class="nav-live-dot" aria-hidden="true"></span>
+        快讯 <span class="nav-count" data-count="flash">0</span>
+      </a>
+      <button type="button" data-tab="releases" class="nav-link">
+        新音乐 <span class="nav-count" data-count="releases">0</span>
       </button>
-      <button type="button" data-tab="reviews" class="tab-btn" aria-pressed="false">
-        音乐评论 <span class="tab-count">0</span>
+      <button type="button" data-tab="reviews" class="nav-link">
+        乐评 <span class="nav-count" data-count="reviews">0</span>
       </button>
     </nav>
   </header>
 
-  <!-- Main Single-Column Editorial Stream -->
-  <main class="container main-content">
+  <!-- Top Fresh Drops Ticker Strip (WallstreetCN Market Strip Inspired) -->
+  <section id="tickerStripWrap" class="container ticker-strip-wrap" aria-label="最新说唱发行速递">
+    <div id="tickerStrip" class="ticker-strip"></div>
+  </section>
 
-    <!-- Section Masthead -->
-    <div class="edition-strip">
-      <div class="edition-heading">
-        <h2 id="editionSectionName" class="edition-section-name">音乐资讯</h2>
-        <span id="editionDate" class="edition-date">HIP-HOP NEWS</span>
+  <!-- Main Two-Column Portal Body -->
+  <main class="container main-shell">
+    <div class="portal-grid">
+
+      <!-- Left Primary Column: Official Media Hero + Feed -->
+      <div class="portal-main">
+        <!-- 1+4 Featured Official Media Hero Mosaic -->
+        <section id="heroMosaic" class="hero-mosaic is-hidden" aria-label="头版要闻"></section>
+
+        <!-- Primary Feed Panel -->
+        <section class="panel-card" aria-label="主信息流">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <h2 id="feedPanelTitle" class="panel-title">官方媒体资讯</h2>
+              <span id="feedPanelSub" class="panel-subtitle">OFFICIAL MEDIA · 不含 X 推文</span>
+            </div>
+            <span id="lastUpdated" class="panel-subtitle"></span>
+          </div>
+
+          <div class="filter-toolbar">
+            <div class="filter-row">
+              <div class="pill-list" id="sourceFilters" aria-label="来源筛选"></div>
+              <div class="toolbar-controls">
+                <label for="sortSelect" class="sr-only">排序方式</label>
+                <select id="sortSelect" class="sort-select" aria-label="排序方式">
+                  <option value="latest">最新时间</option>
+                  <option value="rating" hidden>评分最高</option>
+                </select>
+              </div>
+            </div>
+            <div id="tagFilters" class="tag-row is-hidden" aria-label="标签筛选"></div>
+          </div>
+
+          <div class="status-bar">
+            <span id="statusText">正在同步最新数据...</span>
+            <button type="button" id="resetFiltersBtn" class="reset-filter-btn is-hidden">清除筛选</button>
+          </div>
+
+          <div id="feedContainer"></div>
+
+          <div id="loadMoreWrap" class="load-more-wrap is-hidden">
+            <button type="button" id="loadMoreBtn" class="load-more-btn">加载更多</button>
+          </div>
+        </section>
       </div>
-      <div class="edition-meta">
-        <span id="lastUpdated"></span>
-      </div>
-    </div>
 
-    <!-- Source Filters, Sort & Search -->
-    <div class="toolbar">
-      <div class="filter-scroll" id="sourceFilters" aria-label="媒体来源筛选"></div>
+      <!-- Right Sidebar: 7x24 X Live Flash + Reviews + Releases -->
+      <aside class="portal-sidebar" aria-label="快讯与精选侧边栏">
 
-      <div class="toolbar-right">
-        <label for="sortSelect" class="sr-only">排序方式</label>
-        <select id="sortSelect" class="sort-select" aria-label="排序方式">
-          <option value="latest">最新时间</option>
-          <option value="rating" hidden>评分最高</option>
-        </select>
+        <!-- 7x24 X Flash Timeline Widget -->
+        <section class="panel-card" aria-label="X 实时快讯">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">X 实时快讯</h2>
+              <span class="live-badge"><span class="live-dot"></span>7×24</span>
+            </div>
+            <a href="./flash.html" class="panel-more">查看更多 ›</a>
+          </div>
+          <div id="sidebarFlashList" class="flash-rail"></div>
+          <a href="./flash.html" class="panel-footer-link">进入 X 快讯专页 →</a>
+        </section>
 
-        <div class="search-box">
-          <label for="searchInput" class="sr-only">搜索艺人、专辑或关键词</label>
-          <input
-            id="searchInput"
-            type="text"
-            class="search-input"
-            placeholder="搜索艺人 / 专辑 (/)"
-            autocomplete="off"
-          />
-          <button type="button" id="searchClear" class="search-clear is-hidden" aria-label="清空搜索">×</button>
-        </div>
-      </div>
-    </div>
+        <!-- Featured Album Reviews Widget -->
+        <section id="sidebarReviewsCard" class="panel-card" aria-label="精选乐评">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">精选乐评</h2>
+              <span class="panel-subtitle">REVIEWS</span>
+            </div>
+            <button type="button" id="goReviewsBtn" class="panel-more">全部乐评 ›</button>
+          </div>
+          <div id="sidebarReviewsList" class="side-list"></div>
+        </section>
 
-    <!-- Tag Filters -->
-    <div id="tagFilters" class="tag-bar is-hidden" aria-label="标签筛选"></div>
+        <!-- Latest Releases Widget -->
+        <section id="sidebarReleasesCard" class="panel-card" aria-label="新音乐速递">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">新音乐速递</h2>
+              <span class="panel-subtitle">FRESH DROPS</span>
+            </div>
+            <button type="button" id="goReleasesBtn" class="panel-more">全部发行 ›</button>
+          </div>
+          <div id="sidebarReleasesList" class="side-list"></div>
+        </section>
 
-    <!-- Status Strip -->
-    <div class="status-strip">
-      <span id="statusText">正在同步最新数据...</span>
-      <button type="button" id="resetFiltersBtn" class="reset-filter-btn is-hidden">清除筛选</button>
-    </div>
-
-    <!-- Feed Stream -->
-    <div id="feedContainer"></div>
-
-    <!-- Pagination -->
-    <div id="loadMoreWrap" class="load-more-wrap is-hidden">
-      <button type="button" id="loadMoreBtn" class="load-more-btn">加载更多</button>
+      </aside>
     </div>
   </main>
 
   <!-- Full-Text Reading Drawer -->
   <div id="drawerOverlay" class="drawer-overlay" aria-hidden="true"></div>
-  <aside id="detailDrawer" class="detail-drawer" role="dialog" aria-modal="true" aria-label="文章阅读器">
+  <aside id="detailDrawer" class="detail-drawer" role="dialog" aria-modal="true" aria-hidden="true" inert aria-label="文章阅读器">
     <div class="drawer-progress-track">
       <div id="drawerProgressBar" class="drawer-progress-bar"></div>
     </div>

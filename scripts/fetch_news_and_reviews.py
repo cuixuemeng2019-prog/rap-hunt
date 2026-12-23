@@ -678,7 +678,29 @@ def fetch_html_news(
     return results
 
 
-def merge_with_existing(out_path: Path, fresh_items: list[dict], max_items: int = MAX_SAVED_ITEMS) -> list[dict]:
+def is_x_item(item: dict) -> bool:
+    if not isinstance(item, dict):
+        return False
+    if item.get("source_type") == "x" or item.get("category") == "flash":
+        return True
+    src = str(item.get("source") or "").strip()
+    url = str(item.get("url") or "").strip()
+    tags = item.get("tags") or []
+    return (
+        src.startswith("@")
+        or bool(re.match(r"^https?://(?:www\.)?(?:x|twitter)\.com/", url, re.I))
+        or "X快讯" in tags
+    )
+
+
+def merge_with_existing(
+    out_path: Path,
+    fresh_items: list[dict],
+    max_items: int = MAX_SAVED_ITEMS,
+    keep_x_only: bool = False,
+    exclude_x: bool = False,
+    legacy_fallback_path: Optional[Path] = None,
+) -> list[dict]:
     """将新抓条目与历史 JSON 按 URL 去重合并，防止个别抓取源临时故障导致页面清空。"""
     existing: list[dict] = []
     if out_path.exists():
@@ -688,21 +710,46 @@ def merge_with_existing(out_path: Path, fresh_items: list[dict], max_items: int 
                 existing = loaded
         except Exception:
             existing = []
+    elif legacy_fallback_path and legacy_fallback_path.exists() and keep_x_only:
+        try:
+            loaded = json.loads(legacy_fallback_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                existing = [it for it in loaded if is_x_item(it)]
+        except Exception:
+            existing = []
 
     merged_by_url: dict[str, dict] = {}
     for item in existing:
-        if item.get("url"):
-            merged_by_url[item["url"]] = item
+        if not item.get("url"):
+            continue
+        if keep_x_only and not is_x_item(item):
+            continue
+        if exclude_x and is_x_item(item):
+            continue
+        merged_by_url[item["url"]] = item
     for item in fresh_items:
-        if item.get("url"):
-            merged_by_url[item["url"]] = item
+        if not item.get("url"):
+            continue
+        if keep_x_only:
+            item["category"] = "flash"
+            item["source_type"] = "x"
+        elif exclude_x and is_x_item(item):
+            continue
+        merged_by_url[item["url"]] = item
 
     unique_items = list(merged_by_url.values())
     unique_items.sort(key=lambda x: x.get("published_at", ""), reverse=True)
     return unique_items[:max_items]
 
 
-def dedupe_sort_translate(filename: str, items: list[dict]) -> None:
+def dedupe_sort_translate(
+    filename: str,
+    items: list[dict],
+    *,
+    keep_x_only: bool = False,
+    exclude_x: bool = False,
+    legacy_fallback_path: Optional[Path] = None,
+) -> None:
     seen = set()
     unique_items = []
     for item in items:
@@ -712,13 +759,24 @@ def dedupe_sort_translate(filename: str, items: list[dict]) -> None:
         unique_items.append(item)
 
     out_path = DATA_DIR / filename
-    if unique_items:
-        unique_items = merge_with_existing(out_path, unique_items, max_items=MAX_SAVED_ITEMS)
-    elif out_path.exists():
-        print(f"  [WARN] 本次未抓取到 {filename} 新条目，保留历史数据")
+    unique_items = merge_with_existing(
+        out_path,
+        unique_items,
+        max_items=MAX_SAVED_ITEMS,
+        keep_x_only=keep_x_only,
+        exclude_x=exclude_x,
+        legacy_fallback_path=legacy_fallback_path,
+    )
+    if not unique_items:
+        if out_path.exists():
+            print(f"  [WARN] 本次未抓取到 {filename} 新条目，保留历史数据")
+        else:
+            out_path.write_text("[]\n", encoding="utf-8")
+            print(f"=> Saved 0 items to {out_path}\n")
         return
 
-    translate_items(unique_items, cache_path=out_path)
+    cache_source = out_path if out_path.exists() else legacy_fallback_path
+    translate_items(unique_items, cache_path=cache_source)
 
     out_path.write_text(json.dumps(unique_items, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"=> Saved {len(unique_items)} items to {out_path}\n")
@@ -748,7 +806,20 @@ def enrich_missing_article_images(client: httpx.Client, items: list[dict]) -> No
 
 def main():
     with httpx.Client(headers=HEADERS) as client:
+        # 1) X 博主推文单独归入快讯 data/flash.json，与官方媒体资讯区分
         x_news = fetch_x_news(client, hiphop_filter=is_hiphop_related)
+        for it in x_news:
+            it["category"] = "flash"
+            it["source_type"] = "x"
+        enrich_missing_article_images(client, x_news)
+        dedupe_sort_translate(
+            "flash.json",
+            x_news,
+            keep_x_only=True,
+            legacy_fallback_path=DATA_DIR / "news.json",
+        )
+
+        # 2) 官方媒体（网站）资讯写入 data/news.json
         news_rss = fetch_feed_group(client, NEWS_FEEDS, category="news", limit_per_source=8)
         rss_sources_with_data = {item["source"] for item in news_rss}
         news_html = fetch_html_news(
@@ -757,10 +828,13 @@ def main():
             limit_per_source=8,
             existing_sources=rss_sources_with_data,
         )
-        all_news = x_news + news_rss + news_html
-        enrich_missing_article_images(client, all_news)
-        dedupe_sort_translate("news.json", all_news)
+        official_news = news_rss + news_html
+        for it in official_news:
+            it.setdefault("source_type", "media")
+        enrich_missing_article_images(client, official_news)
+        dedupe_sort_translate("news.json", official_news, exclude_x=True)
 
+        # 3) 权威乐评写入 data/reviews.json
         review_items = fetch_feed_group(client, REVIEW_FEEDS, category="review", limit_per_source=8)
         enrich_missing_article_images(client, review_items)
         dedupe_sort_translate("reviews.json", review_items)
