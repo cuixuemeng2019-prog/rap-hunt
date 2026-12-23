@@ -105,11 +105,55 @@ JUNK_TEXT_RE = re.compile(
     r"view this post on instagram|a post shared by|"
     r"subscribe|sign up|read more|follow us|copyright|all rights reserved|cookie|"
     r"advertisement|sponsored|trending stories|most popular|recommended for you|"
-    r"related(?: stories| articles)?|get the latest|join our newsletter|"
-    r"share this article|leave a comment|loading\.\.\."
+    r"related(?: stories| articles| news)?|get the latest|join our newsletter|"
+    r"share this article|leave a comment|leave a reply|reader interactions|"
+    r"comments?|loading\.\.\.|more from\b|more on\b|editor['’]?s picks|"
+    r"in this article|click here|watch now|listen now"
     r")",
     re.I,
 )
+
+# 遇到以下标题/文本时说明正文已结束（评论区、读者互动、延展阅读等），立即截断后续节点
+STOP_SECTION_RE = re.compile(
+    r"^("
+    r"reader interactions|leave a reply(?:\s+cancel reply)?|"
+    r"\d+\s+thoughts?\s+on\b|"
+    r"related(?:\s+(?:news|stories|articles|posts|content))?\s*:?$|"
+    r"more\s+(?:from|on|in)\b|"
+    r"recommended(?:\s+for\s+you)?\s*:?$|"
+    r"trending(?:\s+(?:stories|now))?\s*:?$|"
+    r"popular(?:\s+(?:stories|now))?\s*:?$|"
+    r"you\s+may\s+also\s+like\b|"
+    r"read\s+next\s*:?$|read\s+more\s*:?$|"
+    r"in\s+this\s+article\s*:?$|comments?\s*:?$"
+    r")",
+    re.I,
+)
+
+# 纯外部链接文本行（如 https://www.youtube.com/... / https://instagram.com/...）
+BARE_URL_RE = re.compile(r"^https?://\S+$", re.I)
+
+# XXL Mag / HipHopDX 等站点的外链媒体/图集引导标题与引导语
+EXTERNAL_MEDIA_HEADING_RE = re.compile(
+    r"^(?:watch|listen(?:\s+to)?|see|check\s+out|stream|read\s+more|view)\b",
+    re.I,
+)
+EMBED_LEADIN_RE = re.compile(
+    r"^(?:check\s+out|watch|listen\s+to|see|stream|view)\b.{0,140}\bbelow[.!?:]?\s*$",
+    re.I,
+)
+
+
+def parse_iso_timestamp(iso_str: str) -> float:
+    if not iso_str:
+        return 0.0
+    try:
+        dt = datetime.fromisoformat(str(iso_str).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.timestamp()
+    except Exception:
+        return 0.0
 
 
 def normalize_time(entry) -> str:
@@ -121,7 +165,13 @@ def normalize_time(entry) -> str:
                 dt = dt.replace(tzinfo=timezone.utc)
             return dt.astimezone(timezone.utc).isoformat()
         except Exception:
-            pass
+            try:
+                dt = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                return dt.astimezone(timezone.utc).isoformat()
+            except Exception:
+                pass
     return datetime.now(timezone.utc).isoformat()
 
 
@@ -392,6 +442,190 @@ def infer_artist_from_title(title: str) -> str:
     return ""
 
 
+SOURCE_BODY_SELECTORS = {
+    "AllHipHop": [".entry-content", ".post-content", "[itemprop='articleBody']"],
+    "XXL Mag": [".pod-content", ".article-body", ".article-content", ".entry-content", "[itemprop='articleBody']"],
+    "Rolling Stone": [".pmc-paywall", ".a-content", "[itemprop='articleBody']", ".article-content"],
+    "HipHopDX": [".entry-content", ".article-content", ".article-body", ".post-content", "[itemprop='articleBody']"],
+}
+
+SPECIFIC_BODY_SELECTORS = [
+    "[itemprop='articleBody']",
+    ".pmc-paywall",
+    ".a-content",
+    ".pod-content",
+    ".article-body",
+    ".article-content",
+    ".post-content",
+    ".entry-content",
+    ".c-entry-content",
+    ".story-body",
+    ".body__inner-container",
+]
+
+BASE_JUNK_SELECTORS = (
+    "script, style, noscript, nav, footer, aside, form, iframe, svg, "
+    "#comments, #respond, .comments, .comments-area, .comment-list, .comment-respond, "
+    ".entry-comments, .reader-interactions, .after-entry, .entry-footer, "
+    ".ad, .ads, .advertisement, .related, .related-posts, .related-content, "
+    ".newsletter, .share, .social, .pmc-adm, .c-related-links, "
+    ".twitter-tweet, .instagram-media, .wp-block-embed, .wp-block-gallery, "
+    "[class*='comment' i], [id*='comment' i], [class*='respond' i], [id*='respond' i], "
+    "[class*='Recirc'], [class*='recirc'], [class*='Newsletter'], "
+    "[class*='Related'], [class*='related'], [class*='Trending'], [class*='trending'], "
+    "[class*='MoreFrom'], [class*='more-from'], [class*='Recommended'], [class*='recommended'], "
+    "[class*='Popular'], [class*='popular'], [class*='Outbrain'], [class*='outbrain'], "
+    "[class*='Taboola'], [class*='taboola'], [class*='Paywall'], "
+    "[class*='byline'], [class*='Byline'], [class*='author-bio'], [class*='AuthorBio'], "
+    "[data-testid*='Related'], [data-testid*='Newsletter']"
+)
+
+SOURCE_EXTRA_JUNK_SELECTORS = {
+    "AllHipHop": "[class*='interaction' i], [class*='reply' i], [class*='after-entry' i]",
+    "XXL Mag": (
+        ".gallery, [class*='gallery' i], [class*='video' i], [class*='embed' i], "
+        "[class*='external' i], [class*='listicle' i], [class*='promo' i], [class*='card' i]"
+    ),
+    "Rolling Stone": (
+        "[class*='editor' i], [class*='card' i], [class*='story-list' i], "
+        "[class*='article-grid__related' i], .pmc-fallback-related, .lrv-a-unstyle-list"
+    ),
+    "HipHopDX": (
+        "[class*='embed' i], [class*='video' i], [class*='gallery' i], "
+        "[class*='promo' i], [class*='more-news' i], [class*='read-more' i], [class*='card' i]"
+    ),
+}
+
+
+def _select_article_container(soup: BeautifulSoup, source_name: str = ""):
+    """优先命中精确的正文容器，避免退化为包含评论区与延展阅读的 <main>/<article>。"""
+    ordered: list[str] = []
+    for sel in SOURCE_BODY_SELECTORS.get(source_name, []) + SPECIFIC_BODY_SELECTORS:
+        if sel not in ordered:
+            ordered.append(sel)
+
+    for sel in ordered:
+        cand = soup.select_one(sel)
+        if cand is None:
+            continue
+        p_texts = [clean_text(p.get_text(" ", strip=True)) for p in cand.find_all("p")]
+        long_ps = [t for t in p_texts if len(t) >= 30]
+        if len(long_ps) >= 2 or (len(long_ps) >= 1 and sum(len(t) for t in long_ps) >= 120):
+            return cand
+
+    for fallback_sel in ("article", "main"):
+        cand = soup.select_one(fallback_sel)
+        if cand is not None:
+            return cand
+    return None
+
+
+def _is_link_only_node(node, text: str) -> bool:
+    """判断标题或列表项是否本质上是一个指向其它文章/外链的纯链接卡片。"""
+    links = node.find_all("a", href=True)
+    if not links:
+        return False
+    link_len = sum(len(clean_text(a.get_text(" ", strip=True))) for a in links)
+    return bool(text) and (link_len / max(len(text), 1)) >= 0.8
+
+
+def _is_likely_byline_heading(text: str) -> bool:
+    """识别 Rolling Stone 等媒体正文顶部被抓进来的纯作者署名标题（如 Charisma Madarang）。"""
+    if re.search(r"[.!?:;，。！？：；“”\"'()0-9]", text):
+        return False
+    words = text.split()
+    return 2 <= len(words) <= 3 and all(w[0].isupper() for w in words if w)
+
+
+def clean_article_blocks(blocks: list[dict], source_name: str = "") -> list[dict]:
+    """对已提取的图文块做二次净化：移除评论/互动、外链及其上方标题、延展阅读集群与尾随悬空标题。"""
+    if not blocks:
+        return blocks
+
+    is_xxl = source_name == "XXL Mag"
+    is_rs = source_name == "Rolling Stone"
+    is_dx = source_name == "HipHopDX"
+    is_ahh = source_name == "AllHipHop"
+
+    cleaned: list[dict] = []
+    for idx, b in enumerate(blocks):
+        if not isinstance(b, dict):
+            continue
+        btype = b.get("type")
+        if btype == "image":
+            cleaned.append(b)
+            continue
+
+        raw_en = (b.get("content_en") or "").strip()
+        raw_cur = (b.get("content") or "").strip()
+        probe = raw_en or raw_cur
+        if not probe:
+            continue
+
+        # 1) 硬截断边界：读者互动 / 评论区 / 底部延展阅读开始处
+        if (
+            STOP_SECTION_RE.search(probe)
+            or re.match(r"^(?:读者互动|发表回复|发表评论(?:\s*取消回复)?|延展阅读|延伸阅读)\s*[:：]?$", raw_cur)
+        ):
+            break
+
+        # 2) 纯外部 URL 段落（YouTube / Instagram / X 链接等），同时移除紧邻其上方的外链引导标题
+        if BARE_URL_RE.match(probe) or BARE_URL_RE.match(raw_cur):
+            if (is_xxl or is_dx or is_ahh) and cleaned and cleaned[-1].get("type") == "heading":
+                cleaned.pop()
+            continue
+
+        # 3) 通用垃圾文案（含 Rolling Stone 正文中间插入的“编辑精选”等）
+        if JUNK_TEXT_RE.search(probe) or re.match(r"^(?:编辑精选|编辑推荐|热门文章|热门故事)\s*[:：]?$", raw_cur):
+            continue
+
+        # 4) XXL Mag & HipHopDX：过滤外链媒体/图集标题及 “Check out ... below.” 引导句
+        if is_xxl or is_dx:
+            if btype == "heading" and EXTERNAL_MEDIA_HEADING_RE.search(probe):
+                continue
+            if btype == "text" and EMBED_LEADIN_RE.search(probe):
+                continue
+            if is_dx and re.search(r"\bReply\s*$", probe):
+                continue
+
+        # 5) Rolling Stone：过滤顶部作者署名标题与插播的 Editor's picks
+        if is_rs and btype == "heading":
+            if len(cleaned) <= 1 and _is_likely_byline_heading(probe):
+                continue
+            if re.match(r"^editor['’]?s\s+picks?$", probe, re.I):
+                continue
+
+        cleaned.append(b)
+
+    # 6) Rolling Stone：清除插在正文中间或末尾的连续 3+ 条纯标题推荐位（如 Trending Stories / Editor's picks）
+    if is_rs and cleaned:
+        filtered_rs: list[dict] = []
+        i = 0
+        n = len(cleaned)
+        while i < n:
+            if cleaned[i].get("type") == "heading":
+                j = i
+                heading_count = 0
+                while j < n and cleaned[j].get("type") in ("heading", "image"):
+                    if cleaned[j].get("type") == "heading":
+                        heading_count += 1
+                    j += 1
+                if heading_count >= 3:
+                    i = j
+                    continue
+            filtered_rs.append(cleaned[i])
+            i += 1
+        cleaned = filtered_rs
+
+    # 7) 清除末尾悬空的无正文标题（如外链嵌入或延伸阅读模块上方的孤立标题）
+    while cleaned and cleaned[-1].get("type") == "heading":
+        if is_dx and "—" in (cleaned[-1].get("content_en") or cleaned[-1].get("content") or ""):
+            break
+        cleaned.pop()
+
+    return cleaned
+
+
 def fetch_article_blocks(
     client: httpx.Client,
     url: str,
@@ -417,34 +651,20 @@ def fetch_article_blocks(
                 if is_valid_image_url(cand):
                     og_image = cand
 
-            selectors = [
-                "[itemprop='articleBody']",
-                ".article-body",
-                ".article-content",
-                ".post-content",
-                ".entry-content",
-                ".c-entry-content",
-                ".story-body",
-                ".body__inner-container",
-                "article",
-                "main",
-            ]
-            containers = [soup.select_one(sel) for sel in selectors]
-            containers = [c for c in containers if c is not None]
-            container = max(containers, key=lambda c: len(c.find_all("p")), default=None)
+            container = _select_article_container(soup, source_name=source_name)
 
             if container:
-                for junk in container.select(
-                    "script, style, noscript, nav, footer, aside, form, iframe, svg, "
-                    ".ad, .ads, .advertisement, .related, .related-posts, .related-content, "
-                    ".newsletter, .share, .social, .pmc-adm, .c-related-links, "
-                    "[class*='Recirc'], [class*='Newsletter'], [class*='Related'], "
-                    "[data-testid*='Related'], [data-testid*='Newsletter'], [class*='Paywall']"
-                ):
+                junk_selector = BASE_JUNK_SELECTORS
+                extra_sel = SOURCE_EXTRA_JUNK_SELECTORS.get(source_name)
+                if extra_sel:
+                    junk_selector = f"{junk_selector}, {extra_sel}"
+
+                for junk in container.select(junk_selector):
                     junk.decompose()
 
                 seen_imgs = set()
                 seen_texts = set()
+                skip_link_headings = source_name in ("XXL Mag", "Rolling Stone", "HipHopDX", "AllHipHop")
 
                 for node in container.find_all(["p", "h2", "h3", "figure", "img", "blockquote", "li"]):
                     if node.name == "img":
@@ -467,6 +687,16 @@ def fetch_article_blocks(
                             blocks.append({"type": "image", "url": src, "alt": caption})
                     else:
                         text = clean_text(node.get_text(" ", strip=True))
+                        if not text:
+                            continue
+                        if STOP_SECTION_RE.search(text):
+                            break
+                        if BARE_URL_RE.match(text):
+                            if source_name in ("XXL Mag", "HipHopDX", "AllHipHop") and blocks and blocks[-1].get("type") == "heading":
+                                blocks.pop()
+                            continue
+                        if skip_link_headings and node.name in ("h2", "h3", "li") and _is_link_only_node(node, text):
+                            continue
                         min_len = 8 if node.name in ("h2", "h3", "blockquote") else 18
                         if len(text) < min_len or text in seen_texts:
                             continue
@@ -482,10 +712,12 @@ def fetch_article_blocks(
     except Exception as e:
         print(f"  [WARN] article fetch failed ({url}): {e}")
 
+    blocks = clean_article_blocks(blocks, source_name=source_name)
+
     if not any(b.get("type") in ("text", "heading") for b in blocks) and fallback_text:
         for para in re.split(r"(?<=[.!?])\s+|\n+", clean_text(fallback_text)):
             para = para.strip()
-            if len(para) >= 14 and not JUNK_TEXT_RE.search(para):
+            if len(para) >= 14 and not JUNK_TEXT_RE.search(para) and not BARE_URL_RE.match(para):
                 blocks.append({"type": "text", "content": para})
 
     return blocks, og_image, page_meta
@@ -738,7 +970,12 @@ def merge_with_existing(
         merged_by_url[item["url"]] = item
 
     unique_items = list(merged_by_url.values())
-    unique_items.sort(key=lambda x: x.get("published_at", ""), reverse=True)
+    for item in unique_items:
+        if isinstance(item.get("content_blocks"), list):
+            item["content_blocks"] = clean_article_blocks(
+                item["content_blocks"], source_name=item.get("source", "")
+            )
+    unique_items.sort(key=lambda x: parse_iso_timestamp(x.get("published_at", "")), reverse=True)
     return unique_items[:max_items]
 
 

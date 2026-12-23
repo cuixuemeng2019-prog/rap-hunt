@@ -9,11 +9,6 @@
     "image": "https://www.rollingstone.com/wp-content/uploads/2026/12/MIKE-album-review-hitigw.jpg?w=1600&h=900&crop=1",
     "content_blocks": [
       {
-        "type": "heading",
-        "content": "杰夫·伊哈扎",
-        "content_en": "Jeff Ihaza"
-      },
-      {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2026/12/MIKE-album-review-hitigw.jpg?w=1581&h=1054&crop=1",
         "alt": "Dre Fidalgo*"
@@ -34,49 +29,9 @@
         "content_en": "That kind of thing — a left-field linkup that actually makes sense when you listen to it — is a MIKE specialty. Another great example is his joint tape with Earl Sweatshirt comprised of beats from Surf Gang, the ascendant New York label whose frenetic take on sample drill has grown into a sonic palette including everything from Skrillex-era dubstep to ambient. There’s equal parts curiosity and mischief in these departures from expected sounds. Despite a relentless touring schedule and even more relentless pace of releases, MIKE keeps a set of tricks up his sleeves, seemingly at all times. Editor’s picks The 250 Greatest Albums of the 21st Century So Far The 100 Best TV Episodes of All Time The 500 Greatest Albums of All Time 100 Best Movies of the 21st Century"
       },
       {
-        "type": "heading",
-        "content": "编者精选",
-        "content_en": "Editor’s picks"
-      },
-      {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2024/12/250-Greatest-Songs-of-the-21st-Century-THUMB.jpg?w=225&h=225&crop=1",
         "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "21 世纪至今最伟大的 250 张专辑",
-        "content_en": "The 250 Greatest Albums of the 21st Century So Far"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2024/08/Best-Eps-of-All-Time-_-Final-1.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "有史以来最好的 100 集电视剧",
-        "content_en": "The 100 Best TV Episodes of All Time"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2020/09/R1344_TOC_Greatest_Albums.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "有史以来最伟大的 500 张专辑",
-        "content_en": "The 500 Greatest Albums of All Time"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2025/06/Movies-of-the-21st-Cent_Final.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "21 世纪 100 部最佳电影",
-        "content_en": "100 Best Movies of the 21st Century"
       },
       {
         "type": "text",
@@ -92,26 +47,6 @@
         "type": "text",
         "content": "在 10k 厂牌（MIKE 于 2017 年创立）的话题方面，除了发行了 Jespfur 在 2024 年的出道专辑《Pedestrians of Bright Silence》之外，该厂牌还在 2 月份推出了 Sideshow 的优秀唱片《Tigray Funk》。随着 MIKE 每次新专辑的发布，该厂牌更广阔的生态系统变得愈发清晰。Sideshow 在《Pop Rocks》中献声，而 Earl Sweatshirt 旗下的 Tan Cressida Records 最近签约的艺人 Cletus Strap 则在《LochNess》中亮相。这种真正的、充满活力的地下说唱呈现出一种内在的一致性。热门报道：荣获奥斯卡奖的演员兼导演 Clint Eastwood 去世，享年 96 岁；The Womack Sisters 挖掘出经典之音，世界正在聆听；Frankie Valli 的死因公之于众；Jay-Z 与 Beyoncé 的女儿 Rumi Carter 为第 61 届超级碗中场秀预告片担任旁白。",
         "content_en": "On the topic of 10k, the label (which MIKE founded in 2017) released the excellent Sideshow record, Tigray Funk , from February, in addition to Jespfur’s 2024 debut, Pedestrians of Bright Silence . The label’s wider ecosystem only comes sharper into focus with each MIKE release. Sideshow offers a verse on “Pop Rocks” and Cletus Strap, a recent signee to Earl Sweatshirt’s Tan Cressida Records, rounds out “LochNess.” There’s a coherence to what lands as a genuine and dynamic hip-hop underground. Trending Stories Clint Eastwood, Oscar-Winning Actor and Director, Dead at 96 The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening Frankie Valli’s Cause of Death Revealed Jay-Z and Beyoncé’s Daughter Rumi Carter Narrates Trailer for Super Bowl LXI Halftime Show"
-      },
-      {
-        "type": "heading",
-        "content": "荣获奥斯卡奖的演员兼导演 Clint Eastwood 去世，享年 96 岁",
-        "content_en": "Clint Eastwood, Oscar-Winning Actor and Director, Dead at 96"
-      },
-      {
-        "type": "heading",
-        "content": "The Womack Sisters 汲取经典之声——世界正在倾听",
-        "content_en": "The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening"
-      },
-      {
-        "type": "heading",
-        "content": "Frankie Valli 的死因揭晓",
-        "content_en": "Frankie Valli’s Cause of Death Revealed"
-      },
-      {
-        "type": "heading",
-        "content": "Jay-Z 与 Beyoncé 的女儿 Rumi Carter 为 Super Bowl LXI 中场秀预告片担任旁白",
-        "content_en": "Jay-Z and Beyoncé’s Daughter Rumi Carter Narrates Trailer for Super Bowl LXI Halftime Show"
       },
       {
         "type": "text",
@@ -695,11 +630,6 @@
         "type": "text",
         "content": "一切在最后一曲中达到了顶点。失眠且痛苦的他回想着自己做过的一切错事；他和妈妈在一起却感觉不对劲，知道自己需要大声呼救。而带着典型的 Xavier 风格，这张磁带中最痛彻心扉的歌词几乎紧接着就是最愚蠢的一句。“哦天哪，我太难过了，我不相信任何人，”他用极度依赖 Auto-Tune 的声音尖叫着，听起来就像电路在苏打水下发出嘶嘶声。“斯米蒂·韦本·杰曼·詹森（Smitty Werbenjägermanjensen），太棒了，他就是那个男人。该死，他才是第一名。”",
         "content_en": "Everything comes to a head on the closer. Sleepless and agonized, he thinks about everything he’s done wrong; he’s hanging with his mom but feeling off, knows he needs to cry for help. And in classic Xavier fashion, the tape’s most gut-wrenching line is almost immediately followed by the silliest. “Oh my god, I’m so sad, I do not trust no one,” he yelps with so much Auto-Tune it’s like circuitry fizzling under soda. “Smitty Werbenjägermanjensen, hell yeah, he was the one. Damn, he was number one.”"
-      },
-      {
-        "type": "heading",
-        "content": "读者评论",
-        "content_en": "Reader Reviews"
       }
     ],
     "category": "review",
@@ -888,11 +818,6 @@
         "type": "text",
         "content": "Wrice 的优势之一在于她对经典 R&B 专辑形式的欣赏，即丰富多变的制作、黄金时段的表演风范以及一系列客串嘉宾如何能够展现个性并捕捉某个时刻的情绪。Overgrown 为我们带来了一首永恒的夏日聚会歌曲，其中 Freddie Gibbs 和 Westside Gunn 贡献了 brrrrt 的伴唱；现在，我们有 Rio 在鸡尾酒会上带来了他 Flint 风格的说唱，而 Salimata 在《Fly》中听起来就像是后现代的 Ladybug Mecca。最好的 Rich Harrison 模仿秀出现在《2AM》中，Wrice 在 Pennsylvania 年轻的数字化制作人 Eem Triplin 的现场鼓点循环中，疯狂地试图将欲望从嫉妒中剥离出来（“是我还是我喜欢这种感觉？”）。但这张专辑真正的主角是她和她的声音。她在《On Time》中从未显得如此性感，在这首以职场角色扮演为主题的歌曲中，她运用了丝滑的粗哑嗓音。“这不是你的工作，这是你的职业，宝贝，”她低声呢喃着鼓励她的伴侣。她暗示，两者的区别在于你是否能够果断地表现，从而成长为能够胜任自己角色的成熟女性。",
         "content_en": "One of Wrice’s strengths is her appreciation for the classic R&B album form, the way varied productions, prime-time showmanship, and a range of guests can bring out personality and capture the mood of a moment. Overgrown gave us a timeless summer kickback song with Freddie Gibbs and Westside Gunn doing brrrrt ad-libs; now we have Rio bringing his Flint flows to the cocktail party and Salimata sounding like a latter-day Ladybug Mecca on “Fly.” The best Rich Harrison emulation comes on “2AM,” as Wrice tries frantically to sort desire from jealousy (“Is it you or the feeling I like?”) over a flurry of live drum loops alongside Pennsylvania’s young, digitized Eem Triplin . But this album’s really about her and her voice. She’s never sounded as sultry as on “On Time,” where she deploys a gliding rasp for a song themed for workplace roleplay. “This ain’t your job, this your career, baby,” she purrs to encourage her partner. The difference, she suggests, is whether you can perform decisively enough to grow into your role."
-      },
-      {
-        "type": "heading",
-        "content": "读者评论",
-        "content_en": "Reader Reviews"
       }
     ],
     "category": "review",
@@ -1132,11 +1057,6 @@
         "type": "text",
         "content": "Toliver 之所以成名，是因为他理解时代精神并懂得将其扭曲成有趣的形状，但 NITROUS 听起来却反应迟钝。听上两遍之后，光泽便会褪去，专辑开始变得像是一段后期剪辑中未被剔除的、令人反感或半心半意的糟糕选择的高光混剪：我们在《NEW LIFE》中听到了 Ye 那毫无牙齿的戏剧表演，在《Company pt. 4》中听到了 Usher 将他的《Lovers & Friends》式的假音重新演绎，而在《CENTERSTAGE》中听到了听起来像是 Sixpence None the Richer 乐队的吉他。毫无疑问，其中一些单曲（尤其是《VOGUE》、《SURREAL》和《MSG》）在他的现场演出和 DJ セット 中绝对会炸场，但就大体而言，NITROUS 在你听完之后瞬间就挥发了。它那种毫无阻力的光滑质感说明了算法是如何重塑受众和艺术家的。Travis Scott 至少还带有一种可辨认的哥特风范，让人觉得忠于他的个性和热情；而 Toliver 则拥有一种海绵般的能力，能够吸收他觉得最有趣的点子，但在这次榨取中，这一切最终都变成了灰色的洗碗水。",
         "content_en": "Toliver got famous because he understood the zeitgeist and how to bend it into interesting shapes, but NITROUS feels reactive. The shine comes off after a couple of listens, and the album starts to feel like a highlight reel of the off-putting or half-hearted choices that passed through the editing process: We’re left with some toothless Ye histrionics on “NEW LIFE,” Usher interpolating his “ Lovers & Friends ” croon on “Company pt. 4,” and guitar on “CENTERSTAGE” that sounds like Sixpence None the Richer . I have no doubt that some of these tracks, “VOGUE,” “SURREAL,” and “MSG” especially, will absolutely go off at his shows and in DJ sets, but for the most part, NITROUS evaporates moments after you listen. Its frictionless gloss speaks to how algorithms have shaped both audience and artist. Travis Scott at least had some recognizable gothic flair that felt true to his personality and passions; Toliver has a sponge-like ability to absorb the ideas he finds most interesting, and here, it all comes out as grey dishwater in the squeeze."
-      },
-      {
-        "type": "heading",
-        "content": "读者评论",
-        "content_en": "Reader Reviews"
       }
     ],
     "category": "review",
@@ -1157,11 +1077,6 @@
     "image": "https://www.rollingstone.com/wp-content/uploads/2026/12/slayyyter-album-review-worst-man-in-america.jpg?crop=0px%2C128px%2C1800px%2C1015px&resize=1600%2C900",
     "content_blocks": [
       {
-        "type": "heading",
-        "content": "作者：Maura Johnston",
-        "content_en": "Maura Johnston"
-      },
-      {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2026/12/slayyyter-album-review-worst-man-in-america.jpg?w=1581&h=1054&crop=1",
         "alt": "Alexa Zeliger*"
@@ -1175,26 +1090,6 @@
         "type": "text",
         "content": "Slayyyter 曾将《Wor$t Man in America》称为今年春季那张作品的“倒置专辑”，它并不是对《Wor$t Girl》一歌对一歌的简单回应。但它确实有着对前作的致敬——狂乱的《Crank 2》是她那首令人神魂颠倒的派对狂欢曲《Crank》的幽闭恐惧版续作，而《Hey Boyyy》则在音乐上提升了《Old Flings》的强度。然而，虽然《Wor$t Girl》的那首歌是对伴侣的前任们试图染指二人领地的一次猛烈回击，但《Hey Boyyy》的赞歌感却包裹着卸下防备的歌词：“嘿，男孩，我有个有趣的小秘密/当你在跟我说话时我总是那么紧张/如果你想坐近一点，那就靠近点吧，”她轻声呢喃着，成为了盘旋的合成器和重击鼓点所环绕的一颗微微融化的糖心。热门故事：弗兰基·瓦利（Frankie Valli）死因揭晓；The Womack Sisters 汲取经典之音，世界正在聆听；Jay-Z 与碧昂丝的女儿 Rumi Carter 为第61届超级碗中场秀预告片配音；布兰妮·斯皮尔斯敦促人们在“贾斯汀”纪录片上映之际“放过贾斯汀”。",
         "content_en": "Wor$t Man in America , which Slayyyter has called an “inverse album” to this spring’s release, isn’t a song-by-song answer to Wor$t Girl . But it does have nods to its predecessor — the manic “Crank 2” is a claustrophobic successor to her delirious party jam “Crank,” while “Hey Boyyy” ups the intensity of “Old Flings” musically. Yet while the Wor$t Girl track was a broadside at a partner’s ex-flings trying to home in on the couple’s territory, the anthemic feel of “Hey Boyyy” surrounds lyrics that drop their guard: “Hey, boy, I got a funny little secret/I get so nervous when you talk to me/If you wanna sit closer, then come closer,” she coos, a slightly melted candy center for the swirling synths and pounding drums to orbit around. Trending Stories Frankie Valli’s Cause of Death Revealed The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening Jay-Z and Beyoncé’s Daughter Rumi Carter Narrates Trailer for Super Bowl LXI Halftime Show Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries"
-      },
-      {
-        "type": "heading",
-        "content": "弗兰基·瓦利死因揭晓",
-        "content_en": "Frankie Valli’s Cause of Death Revealed"
-      },
-      {
-        "type": "heading",
-        "content": "The Womack Sisters 汲取经典之音，世界正在聆听",
-        "content_en": "The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening"
-      },
-      {
-        "type": "heading",
-        "content": "Jay-Z 与碧昂丝的女儿 Rumi Carter 为第61届超级碗中场秀预告片配音",
-        "content_en": "Jay-Z and Beyoncé’s Daughter Rumi Carter Narrates Trailer for Super Bowl LXI Halftime Show"
-      },
-      {
-        "type": "heading",
-        "content": "布兰妮·斯皮尔斯敦促人们在“贾斯汀”纪录片上映之际“放过贾斯汀”",
-        "content_en": "Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries"
       },
       {
         "type": "text",
@@ -1226,11 +1121,6 @@
     "image": "https://www.rollingstone.com/wp-content/uploads/2026/11/gta-6-review-soundtrack.jpg?crop=0px%2C83px%2C1800px%2C1014px&resize=1600%2C900",
     "content_blocks": [
       {
-        "type": "heading",
-        "content": "作者：Maura Johnston",
-        "content_en": "Maura Johnston"
-      },
-      {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2026/11/gta-6-review-soundtrack.jpg?w=1581&h=1054&crop=1",
         "alt": ""
@@ -1251,74 +1141,14 @@
         "content_en": "If Grand Theft Auto VI: The Album were just a collection of homages to the good-ish old days of neon T-shirts paired with blazers, it would probably be a solid listen, as evidenced by the genre-splicing Justice-SZA-King Gizzard-Tame Impala team-up “Flower In A Hurricane” and the training-montage-ready Dua Lipa cut “Go Easy.” But this collection is more than that — similar to the game, whose intricate details firmly place it in a heightened version of the present, it’s a wide-ranging representation of popular music’s current moment. “That’s It,” the collaboration between Swedish MC Yung Lean, Atlanta kingpin Future, and superproducer Metro Boomin, follows the Justice-McDonald collab, and even though it opens with icy synths that feel connected to the previous track, the fluttering trap snares and bone-rattling bass, as well as Lean’s anxiety-ridden lyrics, jolt the milieu back to 2026. Editor’s picks The 250 Greatest Albums of the 21st Century So Far The 100 Best TV Episodes of All Time The 500 Greatest Albums of All Time 100 Best Movies of the 21st Century"
       },
       {
-        "type": "heading",
-        "content": "编辑精选",
-        "content_en": "Editor’s picks"
-      },
-      {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2024/12/250-Greatest-Songs-of-the-21st-Century-THUMB.jpg?w=225&h=225&crop=1",
         "alt": ""
       },
       {
-        "type": "heading",
-        "content": "21世纪至今最伟大的250张专辑",
-        "content_en": "The 250 Greatest Albums of the 21st Century So Far"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2024/08/Best-Eps-of-All-Time-_-Final-1.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "有史以来最伟大的100集电视剧",
-        "content_en": "The 100 Best TV Episodes of All Time"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2020/09/R1344_TOC_Greatest_Albums.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "有史以来最伟大的500张专辑",
-        "content_en": "The 500 Greatest Albums of All Time"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2025/06/Movies-of-the-21st-Cent_Final.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "21世纪100部最佳电影",
-        "content_en": "100 Best Movies of the 21st Century"
-      },
-      {
         "type": "text",
         "content": "嘻哈音乐在21世纪的先锋力量在《GTAVI: TA》中得到了充分展现，说唱谜题 Travis Scott 携手由蠢朋克（Daft Punk）成员 Guy-Manuel de Homem-Christo 制作的迷幻之作《RHYNO》，以及 Kodak Black 与 Don Toliver 疯狂合作的《Let’s Rock》领衔了一众强大的阵容，其中还包括 Playboi Carti、Cardi B 和 Young Thug。来自西班牙语流行音乐 diaspora 的音乐也供应充足；墨西哥地区天团 Fuerza Regida 动感十足的《Suzuki》火力全开，而唱作人 Helado Negro 与梦幻流行浪漫派 Kali Uchis 的合作曲《Largate》则是专辑的真正亮点之一，两位歌手在吉他弹奏营造的迷雾中低回沉思着一段破碎的恋情。热门故事：弗兰基·瓦利死因揭晓；The Womack Sisters 汲取经典之音，世界正在聆听；Jay-Z 与碧昂丝的女儿 Rumi Carter 为第61届超级碗中场秀预告片配音；布兰妮·斯皮尔斯敦促人们在“贾斯汀”纪录片上映之际“放过贾斯汀”。",
         "content_en": "Hip-hop’s 21st-century vanguard is well-represented on GTAVI: TA, with rap enigma Travis Scott’ s spaced-out “RHYNO” — produced by Daft Punk’s Guy-Manuel de Homem-Christo — and the frantic Kodak Black/Don Toliver collaboration “Let’s Rock” heading a pack that also includes Playboi Carti, Cardi B, and Young Thug. Music from pop’s Spanish-speaking diaspora is also in ample supply; regional Mexican stars Fuerza Regida ’s thumping “Suzuki” is a throwdown, and “Largate,” the collaboration between singer-songwriter Helado Negro and dreampop romantic Kali Uchis, is one of the album’s true highlights, the singers ruminating on a breakup in the midst of a haze conjured by strummed guitars. Trending Stories Frankie Valli’s Cause of Death Revealed The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening Jay-Z and Beyoncé’s Daughter Rumi Carter Narrates Trailer for Super Bowl LXI Halftime Show Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries"
-      },
-      {
-        "type": "heading",
-        "content": "弗兰基·瓦利死因揭晓",
-        "content_en": "Frankie Valli’s Cause of Death Revealed"
-      },
-      {
-        "type": "heading",
-        "content": "The Womack Sisters 汲取经典之音，世界正在聆听",
-        "content_en": "The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening"
-      },
-      {
-        "type": "heading",
-        "content": "Jay-Z 与碧昂丝的女儿 Rumi Carter 为第61届超级碗中场秀预告片配音",
-        "content_en": "Jay-Z and Beyoncé’s Daughter Rumi Carter Narrates Trailer for Super Bowl LXI Halftime Show"
-      },
-      {
-        "type": "heading",
-        "content": "布兰妮·斯皮尔斯敦促人们在“贾斯汀”纪录片上映之际“放过贾斯汀”",
-        "content_en": "Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries"
       },
       {
         "type": "text",
@@ -1350,11 +1180,6 @@
     "image": "https://www.rollingstone.com/wp-content/uploads/2026/10/bigX-album-review.jpg?w=1600&h=900&crop=1",
     "content_blocks": [
       {
-        "type": "heading",
-        "content": "作者：Mosi Reeves",
-        "content_en": "Mosi Reeves"
-      },
-      {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2026/10/bigX-album-review.jpg?w=1581&h=1054&crop=1",
         "alt": "Daniel Prakopcyk*"
@@ -1370,49 +1195,9 @@
         "content_en": "Ironically, given his meteoric rise, Better Over Time often presents fame and fortune as a mirage that can’t mask lifelong pain. In an RS cover story on BigXthaPlug earlier this year, journalist Eric Diep wrote, “He’s in better spirits now, and not making sad music anymore.” Perhaps Better Over Time isn’t as persistently melancholy as I Hope You’re Happy , his Billboard Top 10-charting suite of broken-hearted collaborations with Nashville’s top country stars that helped land him a spot at the 2025 CMA Awards , where he performed “Pray Hard” with Luke Combs. Yet his frustration with seeing his friends and neighbors turn him into an object of gossip and envy after he successfully overcame poverty simmers until it nearly overwhelms what should be a glorious, Life After Death -styled victory lap. Much like on Baby Keem’s Ca$ino , another recent rap epic undone by its author’s inability to overcome lingering trauma, BigX can’t always navigate around his unnamed haters. His main instinct is to pull out a wad of bills and fling it in their faces. Editor’s picks The 250 Greatest Albums of the 21st Century So Far The 100 Best TV Episodes of All Time The 500 Greatest Albums of All Time 100 Best Movies of the 21st Century"
       },
       {
-        "type": "heading",
-        "content": "编者精选",
-        "content_en": "Editor’s picks"
-      },
-      {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2024/12/250-Greatest-Songs-of-the-21st-Century-THUMB.jpg?w=225&h=225&crop=1",
         "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "21 世纪迄今为止最伟大的 250 张专辑",
-        "content_en": "The 250 Greatest Albums of the 21st Century So Far"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2024/08/Best-Eps-of-All-Time-_-Final-1.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "有史以来最伟大的 100 集电视剧",
-        "content_en": "The 100 Best TV Episodes of All Time"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2020/09/R1344_TOC_Greatest_Albums.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "有史以来最伟大的 500 张专辑",
-        "content_en": "The 500 Greatest Albums of All Time"
-      },
-      {
-        "type": "image",
-        "url": "https://www.rollingstone.com/wp-content/uploads/2025/06/Movies-of-the-21st-Cent_Final.jpg?w=225&h=225&crop=1",
-        "alt": ""
-      },
-      {
-        "type": "heading",
-        "content": "21 世纪 100 部最佳电影",
-        "content_en": "100 Best Movies of the 21st Century"
       },
       {
         "type": "text",
@@ -1430,49 +1215,9 @@
         "content_en": "BigX frequently alludes to the importance of family. The first voice on Better Over Time belongs to his mother. “It seems like just yesterday, you was fighting and getting kicked out of school and shit. Now look at your ass,” she says on “Stand on Business.” “You’re a boss, a legend.” He talks about making money to feed his two children and support his extended family and boasts on “Da Fucc” that he’s spent so much money on guns that “my grandma strapped with a stick.” “Million-dollar n—-, shit I got, you can’t afford this/Tryna stay off the Forbes list ‘cause that’s when they gon’ want shit,” he says on “Peace of Mind.” However, a few cuts later, he contradicts himself on “Give It All” when he raps, “I want the billions, the trillions, and whatever else, ‘cause the millions, I already got.” Big numbers like that will certainly put him on the IRS’s radar. It’s also proof that BigX is working out his ideas and beliefs in real time. Related Content What Surprises Are in Store in the 2027 Grammys’ Best Rap Album Contest? How Jensen Huang Became the Rap Internet’s Patron Saint The Relentless Business of Getting Jay-Z’s ‘Dead Presidents’ on the Radio The Man Who Broke the Texas Democratic Party to Save It"
       },
       {
-        "type": "heading",
-        "content": "2027 年格莱美“最佳说唱专辑”竞争会有什么惊喜？",
-        "content_en": "What Surprises Are in Store in the 2027 Grammys’ Best Rap Album Contest?"
-      },
-      {
-        "type": "heading",
-        "content": "黄仁勋如何成为了说唱互联网的守护神",
-        "content_en": "How Jensen Huang Became the Rap Internet’s Patron Saint"
-      },
-      {
-        "type": "heading",
-        "content": "将 Jay-Z 的《Dead Presidents》推上电台是一门怎样不懈的生意",
-        "content_en": "The Relentless Business of Getting Jay-Z’s ‘Dead Presidents’ on the Radio"
-      },
-      {
-        "type": "heading",
-        "content": "那个为了拯救德克萨斯州民主党而打破它的人",
-        "content_en": "The Man Who Broke the Texas Democratic Party to Save It"
-      },
-      {
         "type": "text",
         "content": "《Better Over Time》应该为他提供一个宣泄痛苦的机会，如果说这未必能让他彻底治愈，至少能让他弄清楚为什么自己天赋异禀却带来了一半祝福一半沮丧的复杂体验。他已经收获了巨大的成功，从 Drake 和 Beyoncé 的背书，到 Wingstop 邀请其 2024 年热单《The Largest》为其在 2025 年重磅广告中做配乐——该广告还由 NBA 神射手 Jalen Green 主演。那么，他为什么还会觉得自己像个“戴着所有这些镣铐的奴隶”一样不堪重负呢？热门报道 Frankie Valli 的死因揭晓 The Womack Sisters 挖掘经典之声——世界正在倾听 Jay-Z 与 Beyoncé 的女儿 Rumi Carter 为超级碗 LXI 中场秀预告片配音 Britney Spears 呼吁人们在《Timberlake》纪录片事件中“放过 Justin”",
         "content_en": "Better Over Time should give him an opportunity to expunge his anguish and, if not necessarily heal, then find clarity on why his preternatural talent has brought a mixture of blessings and frustration. He’s had plenty of success, from Drake and Beyoncé cosigns to Wingstop licensing his 2024 hit “The Largest” for a widely aired 2025 commercial starring NBA sharpshooter Jalen Green. So why does he feel overwhelmed like “a slave with all these chains”? Trending Stories Frankie Valli’s Cause of Death Revealed The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening Jay-Z and Beyoncé’s Daughter Rumi Carter Narrates Trailer for Super Bowl LXI Halftime Show Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries"
-      },
-      {
-        "type": "heading",
-        "content": "Frankie Valli 的死因揭晓",
-        "content_en": "Frankie Valli’s Cause of Death Revealed"
-      },
-      {
-        "type": "heading",
-        "content": "The Womack Sisters 挖掘经典之声——世界正在倾听",
-        "content_en": "The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening"
-      },
-      {
-        "type": "heading",
-        "content": "Jay-Z 与 Beyoncé 的女儿 Rumi Carter 为超级碗 LXI 中场秀预告片配音",
-        "content_en": "Jay-Z and Beyoncé’s Daughter Rumi Carter Narrates Trailer for Super Bowl LXI Halftime Show"
-      },
-      {
-        "type": "heading",
-        "content": "相关新闻：Britney Spears 呼吁公众在关于“Timberlake”纪录片的问题上“放过 Justin”",
-        "content_en": "Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries"
       },
       {
         "type": "text",
@@ -1504,11 +1249,6 @@
     "image": "https://www.rollingstone.com/wp-content/uploads/2026/10/Queens-of-the-Stone-Age-review.jpg?crop=0px%2C141px%2C1800px%2C1014px&resize=1600%2C900",
     "content_blocks": [
       {
-        "type": "heading",
-        "content": "作者：Jon Dolan",
-        "content_en": "Jon Dolan"
-      },
-      {
         "type": "image",
         "url": "https://www.rollingstone.com/wp-content/uploads/2026/10/Queens-of-the-Stone-Age-review.jpg?w=1581&h=1054&crop=1",
         "alt": "Andreas Neumann*"
@@ -1517,26 +1257,6 @@
         "type": "text",
         "content": "“我把自己扔向了铁轨，”Josh Homme 在 Queens of the Stone Age 第九张专辑那尖锐而凄凉的开场中唱道。画面中只有他自己和一把原声吉他，为了强化这种歌词意境，我们可以听到一辆高架列车呼啸而过的声音，仿佛我们正和他一起坐在城里最糟糕地段的孤独公寓里，一个时运不济的家伙正在真正地从头开始。事实上，Homme 经历了不少坎坷，包括一场乱七八糟的公开离婚、一场儿童抚养权之争以及最近与癌症相关的外科手术。在《Perfecth》中，他试图在自己的残垣断壁中构筑一些新东西。这是他的乐队迄今为止最克制、最内省的作品；如果说 Queens 2023 年的上一张专辑《In Times New Roman …》展现了他在对抗世界的同时，对塑造 QOTSA 声誉的光鲜硬摇滚进行了成熟而微妙的诠释，那么这张专辑听起来更像是为苦闷的卧室而非喧闹的体育场量身打造的。热门报道 Frankie Valli 的死因揭晓 The Womack Sisters 挖掘经典之声——世界正在倾听 Jay-Z 与 Beyoncé 的女儿 Rumi Carter 为超级碗 LXI 中场秀预告片配音 Britney Spears 呼吁人们在《Timberlake》纪录片事件中“放过 Justin”",
         "content_en": "“I throw myself upon the tracks,” Josh Homme sings at the jagged, forlorn beginning of the ninth Queens of the Stone Age album. It’s just him and his acoustic guitar, and to drive home those lyrics, we hear the sound of an elevated train rushing by, as if we’re sitting with him in his lonely apartment on the worst part of town, a down-on-his-luck dude truly starting over. Indeed, Homme has had his struggles, including a messy public divorce, a child custody battle, and a recent cancer-related surgery. On Perfecth , he tries to build something new inside his wreckage. It’s his band’s most subdued and introspective work; where Queens’ last album, 2023’s In Times New Roman … , saw him strike out against the world while offering a nuanced, grown-up take on the kind of sleek hard rock that made QOTSA’s rep, this album sounds like it’s designed for brooding bedrooms not loud arenas. Trending Stories Frankie Valli’s Cause of Death Revealed The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening Jay-Z and Beyoncé’s Daughter Rumi Carter Narrates Trailer for Super Bowl LXI Halftime Show Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries"
-      },
-      {
-        "type": "heading",
-        "content": "Frankie Valli 的死因揭晓",
-        "content_en": "Frankie Valli’s Cause of Death Revealed"
-      },
-      {
-        "type": "heading",
-        "content": "The Womack Sisters 挖掘经典之声——世界正在倾听",
-        "content_en": "The Womack Sisters Tapped Into a Classic Sound — and the World Is Listening"
-      },
-      {
-        "type": "heading",
-        "content": "Jay-Z 与 Beyoncé 的女儿 Rumi Carter 为超级碗 LXI 中场秀预告片配音",
-        "content_en": "Jay-Z and Beyoncé’s Daughter Rumi Carter Narrates Trailer for Super Bowl LXI Halftime Show"
-      },
-      {
-        "type": "heading",
-        "content": "Britney Spears 呼吁人们在《Timberlake》纪录片事件中“放过 Justin”",
-        "content_en": "Britney Spears Urges People to ‘Leave Justin Alone’ Over ‘Timberlake’ Docuseries"
       },
       {
         "type": "text",
@@ -1636,211 +1356,6 @@
         "type": "text",
         "content": "《Iceman》将成为 Drizzy 与 PARTYNEXTDOOR 合作专辑《$ome $exy $ongs 4 U》的续作，后者去年2月以首周近 25,000 张的销量空降 Billboard 200 专辑榜冠军。",
         "content_en": "Iceman will serve as the follow-up to Drizzy’s collaborative album with PARTYNEXTDOOR , $ome $exy $ongs 4 U , which debuted at number one on the Billboard 200 last February with almost 250,000 first-week sales."
-      },
-      {
-        "type": "heading",
-        "content": "关于“Drake 经由史诗级冰雕特技揭晓《Iceman》发行日期”的 423 条评论",
-        "content_en": "423 thoughts on “ Drake Reveals ‘Iceman’ Release Date After Epic Ice Structure Stunt ”"
-      },
-      {
-        "type": "text",
-        "content": "Rory 和 Mal 总是错的失败者。Drake 和他们没有任何关系。他需要删掉那些已经发布的早期歌曲，它们太垃圾了，尤其是 Yeat 和 Central Cee。说实话，他早就该回到他的 YMCMB 时代了。回复 所有这些人都是失败者，Rory、Mal、Joe Budden、Complex Mag、NFR、Fantano、Scru Face，这是一群由老风投家资助的笨蛋。回复 播客都是些根本不知道自己在说什么的老古董。Budden和他那一伙人当初说 Carti 再也不会发新专辑了，结果《Music》一出来他们就假装从没说过这话。现在更糟的是，那个政治混混 Marc Lamont 在上面 24/7 地撒谎，还试图装作很街头。回复 老一辈现在都 60 岁以上了，闭嘴吧 回复 在这个平台上每小时能赚 90 多美元。太棒了！你可以选择何时工作、工作多久，以及你想做哪个项目。工作全天候 24/7/365 可用。如果你符合我们的长期项目资格并且能展示高质量的工作，你将有几乎无限的工作机会……看看我的名字，我在这条评论上放了个屁。回复 哈哈，大奶子。😂 Complex 怎么还在营业？白痴会看这玩意儿吗？都是失败者在运营。回复 你妈闻起来像肝脏和洋葱……回复 哟哟肝脏和洋葱肝脏和商店，非常感谢，我是来放屁的。回复 Drake 太垃圾了，兄弟……回复 在这里准备再放一个屁……回复 Budden 被曝光是由 TDE 和 RocNation 付费的，而一个众所周知的怪胎 Elliot Wilson 则在运营这个网站。回复 *放屁*回复 我要把这个屁种在这里。回复 他和 Wayne 需要老制作人，而不是那些新垃圾。40 唯一的好歌是《Headlines》。Boi 1Da 倒是不错。Cool&Dre 需要被请回来，还有 Mike Will, Southside, Lex Luger, Young Chop, Travis Scott, Sonny Digital，唯一的现代制作人是 Chef。Ye 需要监督这里的制作。回复 Soulja Boy 应该来制作。Drake 真的偷了他的全部风格和 Flow 但做得很烂。回复 Soulja Boy 应该从 13 层楼跳下去……回复 Wayne 和 Twist 扔出了 🔥🔥🔥🔥 忘了 Drake 吧，Twist 现在正处于他的巅峰状态，而且一点也不土气。回复 这个网站太烂了！！！回复 我放屁了，碧池。回复 我拉在你妈嘴里了，碧池。回复 *放屁* 胀气。回复 所有这些秃鹫都在诋毁 Wayne 甚至 Ross，但那些唱片公司是成功的。MMG 推出了很多人并复活了 Omarion，同时 YMCMB 推出了 Drake、Nicki、Tyga、Young Thug 等人。OVO 太垃圾了，这群人还为 Gucci 和 1017 撑腰，那家公司一直都很垃圾，Waka 和其他人被假 Gucci 骗了，Pooh 被骗也毫不奇怪。Travis 和 Carti 是仅有的两家由好说唱歌手运营的唱片公司。回复 Drake 需要关掉那个厂牌，它对他或他那些糟糕的艺人一点帮助都没有。说实话，几年前我以为他会签下所有他曾合作过 Feat 和 Remix 的艺人，比如 Rich Homie, Migos, The Weeknd，结果他一个都没签下。回复 *放屁*回复 *放屁*回复 *放屁* Wayne 活该被喷……回复 太棒了 回复 他们和 Fantano 都只是一群追名逐利的人。NFR 的那帮家伙也是，他们都为这张专辑发了假消息，说它会在 11 月及其他日期发布。回复 Fantano 被政治种族投机者 Shawn Cee 和 FD Signifier 辩护。和 Fantano 一样，他们身上也有黑历史，比如娘娘腔、pdf 案，而 Fantano 的则是虐待和种族歧视用语，尽管他管别人叫大老粗。回复 所有这些人都是互相串联的，网站宣扬左翼主义，机构为其买单，员工推波助澜，还有政治行动委员会（PACs）。回复 抵制我对这条评论放屁……回复 闭嘴吧，兄弟。没那么严重。回复 你在派对上一定是个开心果……😂回复 哈哈，大奶子。😂回复 Central Cee 是垃圾，整个英国都是。Drake 需要停止跪舔他们。回复 愚蠢的脸庞，小屁孩……回复 我放屁了！回复 Fantano 也是，我们终于能取消这个长得像白秃鹫鼢鼠的怪胎了吗？他现在声称这是个“社会实验”，他还跟那个同性恋混血儿 Toure 之类的政客混混厮混。回复 *放屁*回复 Drake 时代早在很久很久以前就结束了。就音乐家或说唱歌手而言，他已经无足轻重了。依我之见，他要为嘻哈史上最糟糕的时代负责。那就是“软男（Soy Boy）时代”。录音室黑帮时代。回复 顺便说一句，他依然是播放量最高的说唱歌手……很久很久以前 😂 逗比。回复 顺便说一句，他还是垃圾……😂回复 @Anonymous 说的对.. 女性和同性恋喜欢他的音乐，你是哪一种？回复 胸部。回复 ❤️ 全球最好的女孩在等你加入，免费……> d­a­.­g­d/datehere1 回复 不错的帖子！作为过去 3 年买过 50 多双鞋的人，零售版和优质复刻版之间的质量差距现在已经微乎其微了。找到一个把 Jordan 4 做得完美的绝佳去处——说实话，这是我见过最好的复刻运动鞋。shopprimereplicas.com 如果有人好奇的话。继续保持内容！回复 Boo-Boo Faced Assassin 下个月发布！回复 在这个平台上每小时能赚 90 多美元。太棒了！你可以选择何时工作、工作多久，以及你想做哪个项目。工作全天候 24/7/365 可用。如果你符合我们的长期项目资格并且能展示高质量的工作，你将有几乎无限的工作机会……看看我的名字。回复 Drake 的专辑太烂了，以至于把这个网站都给搞瘫痪了 lol 回复 哈哈，屁。回复 Drake 是个吃屁精。回复 紫水 🔥🔥 大热狗 🔥🔥 止痛药和大麻现货供应，低价获取蓝车（blue buses）,Xans，点我 🎯 联系方式 +173-78-43-50-84 或电报（TELE）…@Ghostplug01 回复 紫水 🔥🔥 大热狗 🔥🔥 止痛药和大麻现货供应，低价获取蓝车（blue buses）,Xans，点我 🎯 联系方式 +173-78-43-50-84 或电报（TELE）…@Ghostplug01 回复 💊⛽️冰镇止痛水..💊⛽️ 手头有止痛水（Lean[DRANK]）、大麻 💊⛽️和止痛药💊⛽️。联系我 (+1737*843*5084) 电报（TELE）…@Ghostplug01 回复 太棒了 回复 重质不重量..止痛药⛽️⛽️，止痛水⛽️⛽️，大麻和⛽️⛽️蓝车现货低价供应，电报 .. Ghostplug01",
-        "content_en": "Rory and Mal are losers always wrong. Drake has no ties to them. He needs to cut these early songs released they are trash Yeat and especially Central Cee. Honestly he been needed to go back to his YMCMB era. Reply All those guys are losers Rory, Mal, Joe Budden, Complex Mag, NFR, Fantano, Scru Face, it’s a bunch of goofs funded by old venture capitalists Reply Podcasts are all boomers that don’t know what they’re talking about. Budden and his dusty crew originally said Carti would never drop another album then Music came out they pretend they never said anything. Now it’s worse with that political hack Marc Lamont on there lying 24/7 and trying to be hood. Reply Boomers are 60+ by now hush Reply Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work. available to you… check My Name I farted on this comment. Reply Lol, big titties.😂 How is Complex still around? Do dorks watch it? It’s run by losers. Reply Your mom smells like liver and onions… Reply Yo yo liver and onions liver and shop and thanks so much I’m here to fart. Reply Drake trash, bro… Reply In this bitch to fart again… Reply Budden exposed paid by TDE and RocNation while Elliot Wilson a known weirdo runs this site Reply *Farts* Reply I’m gonna plant this fart right here. Reply He and Wayne need the old producers not the new crap. 40 only good song was Headlines. Boi 1Da can deliver though. Cool&Dre need to be brought back in, Mike Will, Southside, Lex Luger, Young Chop, Travis Scott, Sonny Digital, the only modern producer is Chef. Ye needs to oversee production on this. Reply Soulja Boy should produce. Drake really did steal his whole style and flow but did it worse. Reply Soulja Boy should jump out a 13th story window… Reply Wayne and Twist dropped 🔥🔥🔥🔥 Forget Drake Twist now at his full potential and not corny Reply This site is ass!!! Reply I farted, bitch. Reply I shit in your mothers mouth, bitch Reply *Farts* Flatulence. Reply All these vultures shit on Wayne and even Ross but those labels were successful. MMG pushed a ton of people and revived Omarion meamwhile YMCMB launched Drake, Nicki, Tyga, Young Thug, and others. OVO is trash and these same people cap for Gucci and 1017 that label was always trash Waka and others got conned by fake gucci no surprise Pooh was conned. Travis and Carti the only 2 good rapper run labels. Reply Drake needs to shut that label down it does not help him or his bad artists. Honestly years ago I thought he’d sign all the artists he was doing features and remix’s with Rich Homie, Migos, Weeknd, and he got none of them. Reply *Farts* Reply *Farts* Reply *Farts* Wayne deserves to be shitted on… Reply great Reply Them and Fantano all just clout chasers. The NFR guys too they all posted fake stuff for the album saying it’s coming out November and other dates. Reply Fantano gets defended by political race grifters Shawn Cee and FD Signifier. Like Fantano they have skeletons too like being zesty, pdf case, and Fantanos is abuse and hard r despite calling others bigots. Reply All these people are connected the sites promote leftism, the agencies pay for some, the employees push it, and political PACs Reply Defend yourself from me farting on this comment… Reply Shut the fuck up, bro. It’s not that serious. Reply You must be a delight at parties…😂 Reply Lol, big titties.😂 Reply Central Cee is trash all the UK is. Drake need to stop glazing them. Reply Stupid face ahh lil’ boy… Reply I FARTED! Reply Fantano too can we finally cancel him the white vulture mole rat looking weirdo now claiming it was a “social experiment” he hangs with politician hacks like that gay mixed guy toure Reply *Farts* Reply The Drake era ended long, long ago. He’s as irrelevant as they get as far as musicians or rappers . He’s responsible for the worst era in hip hop history imo. The Soy Boy era . The studio gangsta era Reply Most streamed rapper still btw… long long ago 😂 goofy ahhh Reply He still trash btw…😂 Reply @Anonymous Correct.. Females and gay men enjoy his music Which one are you ? Reply Tetas. Reply ❤️ World best girls are waiting for you join here free …> d­a­.­g­d/datehere1 Reply Solid post! As someone who’s copped over 50 pairs in the last 3 years, the quality difference between retail and good reps is barely noticeable these days. Found a great spot that does the Jordan 4s perfectly – best replica sneakers I’ve seen honestly. shopprimereplicas.com if anyone’s curious. Keep up the content! Reply Boo-Boo Faced Assassin dropping next month! Reply Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work available to you… check My Name Reply Drake’s album was so awful that it ended this website lol Reply Lol, fart. Reply Drake is a buttmunch. Reply PURPLE DRANK 🔥🔥 GLIZZYS 🔥🔥 PAIN PILLS AND MARY-JANE IN STOCK GET BLUE BUSES,XANS, at the LOW hit 🎯 me at +173-78-43-50-84 or TELE …@Ghostplug01 Reply PURPLE DRANK 🔥🔥 GLIZZYS 🔥🔥 PAIN PILLS AND MARY-JANE IN STOCK GET BLUE BUSES,XANS, at the LOW hit 🎯 me at +173-78-43-50-84 or TELE …@Ghostplug01 Reply 💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01 Reply great Reply Quality over Quantity ..Pain Meds⛽️⛽️ ,Drank⛽️⛽️ ,Mary-Jane and ⛽️⛽️blue busses Available at the low Tele .. Ghostplug01 Reply"
-      },
-      {
-        "type": "text",
-        "content": "Rory 和 Mal 总是错的失败者。Drake 和他们没有任何关系。他需要删掉那些已经发布的早期歌曲，它们太垃圾了，尤其是 Yeat 和 Central Cee。说实话，他早就该回到他的 YMCMB 时代了。",
-        "content_en": "Rory and Mal are losers always wrong. Drake has no ties to them. He needs to cut these early songs released they are trash Yeat and especially Central Cee. Honestly he been needed to go back to his YMCMB era."
-      },
-      {
-        "type": "text",
-        "content": "所有这些人都是失败者，Rory、Mal、Joe Budden、Complex Mag、NFR、Fantano、Scru Face，这是一群由老风投家资助的笨蛋。回复 播客都是些根本不知道自己在说什么的老古董。Budden和他那一伙人当初说 Carti 再也不会发新专辑了，结果《Music》一出来他们就假装从没说过这话。现在更糟的是，那个政治混混 Marc Lamont 在上面 24/7 地撒谎，还试图装作很街头。回复 老一辈现在都 60 岁以上了，闭嘴吧 回复 在这个平台上每小时能赚 90 多美元。太棒了！你可以选择何时工作、工作多久，以及你想做哪个项目。工作全天候 24/7/365 可用。如果你符合我们的长期项目资格并且能展示高质量的工作，你将有几乎无限的工作机会……看看我的名字，我在这条评论上放了个屁。回复 哈哈，大奶子。😂 Complex 怎么还在营业？白痴会看这玩意儿吗？都是失败者在运营。回复 你妈闻起来像肝脏和洋葱……回复 哟哟肝脏和洋葱肝脏和商店，非常感谢，我是来放屁的。回复 Drake 太垃圾了，兄弟……回复 在这里准备再放一个屁……回复 Budden 被曝光是由 TDE 和 RocNation 付费的，而一个众所周知的怪胎 Elliot Wilson 则在运营这个网站。回复 *放屁*回复 我要把这个屁种在这里。",
-        "content_en": "All those guys are losers Rory, Mal, Joe Budden, Complex Mag, NFR, Fantano, Scru Face, it’s a bunch of goofs funded by old venture capitalists Reply Podcasts are all boomers that don’t know what they’re talking about. Budden and his dusty crew originally said Carti would never drop another album then Music came out they pretend they never said anything. Now it’s worse with that political hack Marc Lamont on there lying 24/7 and trying to be hood. Reply Boomers are 60+ by now hush Reply Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work. available to you… check My Name I farted on this comment. Reply Lol, big titties.😂 How is Complex still around? Do dorks watch it? It’s run by losers. Reply Your mom smells like liver and onions… Reply Yo yo liver and onions liver and shop and thanks so much I’m here to fart. Reply Drake trash, bro… Reply In this bitch to fart again… Reply Budden exposed paid by TDE and RocNation while Elliot Wilson a known weirdo runs this site Reply *Farts* Reply I’m gonna plant this fart right here. Reply"
-      },
-      {
-        "type": "text",
-        "content": "所有这些人都是失败者，Rory、Mal、Joe Budden、Complex Mag、NFR、Fantano、Scru Face，这是一群由老风投家资助的笨蛋。",
-        "content_en": "All those guys are losers Rory, Mal, Joe Budden, Complex Mag, NFR, Fantano, Scru Face, it’s a bunch of goofs funded by old venture capitalists"
-      },
-      {
-        "type": "text",
-        "content": "播客全都是些根本不知道自己在说什么的老古董。Budden 和他那帮过时的团队起初说 Playboi Carti 再也不会发新专辑了，结果《Music》一出来他们就装作什么都没说过。现在更糟糕的是，那个搞政治的骗子 Marc Lamont 天天在上面满嘴谎话还想装成街头硬汉。回复：老古董现在都60多岁了，闭嘴吧。回复：人们在这个平台上每小时能赚90多美元。太棒了！你可以自由选择工作时间、工作量以及你想接的项目。平台提供全天候7x24小时的工作机会。如果你符合我们长期项目的标准，并且能在凌晨1点前展现出高质量的工作，你将拥有几乎无限的工作机会……看看我的名字。我在这条评论上放了个屁。回复：哈哈，大胸部。😂",
-        "content_en": "Podcasts are all boomers that don’t know what they’re talking about. Budden and his dusty crew originally said Carti would never drop another album then Music came out they pretend they never said anything. Now it’s worse with that political hack Marc Lamont on there lying 24/7 and trying to be hood. Reply Boomers are 60+ by now hush Reply Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work. available to you… check My Name I farted on this comment. Reply Lol, big titties.😂"
-      },
-      {
-        "type": "text",
-        "content": "播客全都是些根本不知道自己在说什么的老古董。Budden 和他那帮过时的团队起初说 Playboi Carti 再也不会发新专辑了，结果《Music》一出来他们就装作什么都没说过。现在更糟糕的是，那个搞政治的骗子 Marc Lamont 天天在上面满嘴谎话还想装成街头硬汉。",
-        "content_en": "Podcasts are all boomers that don’t know what they’re talking about. Budden and his dusty crew originally said Carti would never drop another album then Music came out they pretend they never said anything. Now it’s worse with that political hack Marc Lamont on there lying 24/7 and trying to be hood."
-      },
-      {
-        "type": "text",
-        "content": "老古董现在都60多岁了，闭嘴吧。回复：人们在这个平台上每小时能赚90多美元。太棒了！你可以自由选择工作时间、工作量以及你想接的项目。平台提供全天候7x24小时的工作机会。如果你符合我们长期项目的标准，并且能在凌晨1点前展现出高质量的工作，你将拥有几乎无限的工作机会……看看我的名字。",
-        "content_en": "Boomers are 60+ by now hush Reply Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work. available to you… check My Name"
-      },
-      {
-        "type": "text",
-        "content": "老古董现在都60多岁了，闭嘴吧。",
-        "content_en": "Boomers are 60+ by now hush"
-      },
-      {
-        "type": "text",
-        "content": "人们在这个平台上每小时能赚90多美元。太棒了！你可以自由选择工作时间、工作量以及你想接的项目。平台提供全天候7x24小时的工作机会。如果你符合我们长期项目的标准，并且能在凌晨1点前展现出高质量的工作，你将拥有几乎无限的工作机会……看看我的名字。",
-        "content_en": "Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work. available to you… check My Name"
-      },
-      {
-        "type": "text",
-        "content": "人们在这个平台上每小时能赚90多美元。太棒了！你可以自由选择工作时间、工作量以及你想接的项目。平台提供全天候7x24小时的工作机会。如果你符合我们长期项目的标准，并且能在凌晨1点前展现出高质量的工作，你将拥有几乎无限的工作机会。",
-        "content_en": "Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work."
-      },
-      {
-        "type": "text",
-        "content": "你可以选择的工作……看看我的名字。",
-        "content_en": "available to you… check My Name"
-      },
-      {
-        "type": "text",
-        "content": "我在这条评论上放了个屁。回复：哈哈，大胸部。😂",
-        "content_en": "I farted on this comment. Reply Lol, big titties.😂"
-      },
-      {
-        "type": "text",
-        "content": "我在这条评论上放了个屁。",
-        "content_en": "I farted on this comment."
-      },
-      {
-        "type": "text",
-        "content": "哈哈，大胸部。😂",
-        "content_en": "Lol, big titties.😂"
-      },
-      {
-        "type": "text",
-        "content": "Complex 怎么还没倒闭？会有书呆子看这玩意儿吗？这都是些失败者在运营。回复：你妈闻起来像猪肝炒洋葱……回复：哟哟猪肝洋葱肝脏商店，非常感谢我来这儿放个屁。回复：Drake 真是个垃圾，兄弟……回复：在这破地方再放个屁……回复",
-        "content_en": "How is Complex still around? Do dorks watch it? It’s run by losers. Reply Your mom smells like liver and onions… Reply Yo yo liver and onions liver and shop and thanks so much I’m here to fart. Reply Drake trash, bro… Reply In this bitch to fart again… Reply"
-      },
-      {
-        "type": "text",
-        "content": "Complex 怎么还没倒闭？会有书呆子看这玩意儿吗？这都是些失败者在运营。",
-        "content_en": "How is Complex still around? Do dorks watch it? It’s run by losers."
-      },
-      {
-        "type": "text",
-        "content": "你妈妈闻起来像猪肝炒洋葱…… 回复 哟哟猪肝炒洋葱，猪肝和商店，非常感谢",
-        "content_en": "Your mom smells like liver and onions… Reply Yo yo liver and onions liver and shop and thanks so much"
-      },
-      {
-        "type": "text",
-        "content": "你妈妈闻起来像猪肝炒洋葱……",
-        "content_en": "Your mom smells like liver and onions…"
-      },
-      {
-        "type": "text",
-        "content": "哟哟猪肝炒洋葱，猪肝和商店，非常感谢",
-        "content_en": "Yo yo liver and onions liver and shop and thanks so much"
-      },
-      {
-        "type": "text",
-        "content": "我来这里放个屁。回复",
-        "content_en": "I’m here to fart. Reply"
-      },
-      {
-        "type": "text",
-        "content": "Drake 真是垃圾，兄弟…… 回复",
-        "content_en": "Drake trash, bro… Reply"
-      },
-      {
-        "type": "text",
-        "content": "在这个逼地方又来放个屁…… 回复",
-        "content_en": "In this bitch to fart again… Reply"
-      },
-      {
-        "type": "text",
-        "content": "在这个逼地方又来放个屁……",
-        "content_en": "In this bitch to fart again…"
-      },
-      {
-        "type": "text",
-        "content": "Budden 被揭发收了 TDE 和 RocNation 的钱，而众所周知的怪胎 Elliot Wilson 经营着这个网站 回复 *放屁* 回复 我要把这个屁种在这里。回复",
-        "content_en": "Budden exposed paid by TDE and RocNation while Elliot Wilson a known weirdo runs this site Reply *Farts* Reply I’m gonna plant this fart right here. Reply"
-      },
-      {
-        "type": "text",
-        "content": "Budden 被揭发收了 TDE 和 RocNation 的钱，而众所周知的怪胎 Elliot Wilson 经营着这个网站",
-        "content_en": "Budden exposed paid by TDE and RocNation while Elliot Wilson a known weirdo runs this site"
-      },
-      {
-        "type": "text",
-        "content": "我要把这个屁种在这里。回复",
-        "content_en": "I’m gonna plant this fart right here. Reply"
-      },
-      {
-        "type": "text",
-        "content": "我要把这个屁种在这里。",
-        "content_en": "I’m gonna plant this fart right here."
-      },
-      {
-        "type": "text",
-        "content": "他和 Wayne 需要老制作人而不是这些新垃圾。40 制作的唯一好歌是 Headlines。不过 Boi 1Da 确实很顶。得把 Cool&Dre、Mike Will、Southside、Lex Luger、Young Chop、Travis Scott、Sonny Digital 请回来，现在唯一能看的现代制作人是 Chef。Ye 需要来监督这张专辑的制作。回复 Soulja Boy 应该来制作。Drake 确实偷了人家的全部风格和 Flow，但做得更烂。回复 Soulja Boy 应该从 13 层楼跳下去…… 回复 Wayne 和 Twist 释放了 🔥🔥🔥🔥 忘掉 Drake 吧，Twist 现在已经完全发挥潜力而且不再土了 回复 这个网站太烂了！！！回复 我放了个屁，婊子。回复 我拉在你妈嘴里了，婊子 回复 *放屁* 肠胃气胀。回复",
-        "content_en": "He and Wayne need the old producers not the new crap. 40 only good song was Headlines. Boi 1Da can deliver though. Cool&Dre need to be brought back in, Mike Will, Southside, Lex Luger, Young Chop, Travis Scott, Sonny Digital, the only modern producer is Chef. Ye needs to oversee production on this. Reply Soulja Boy should produce. Drake really did steal his whole style and flow but did it worse. Reply Soulja Boy should jump out a 13th story window… Reply Wayne and Twist dropped 🔥🔥🔥🔥 Forget Drake Twist now at his full potential and not corny Reply This site is ass!!! Reply I farted, bitch. Reply I shit in your mothers mouth, bitch Reply *Farts* Flatulence. Reply"
-      },
-      {
-        "type": "text",
-        "content": "他和 Wayne 需要老一派制作人，而不是那些新出的垃圾。40 制作的好歌只有《Headlines》。不过 Boi 1Da 确实很能打。Cool&Dre 需要被请回来，还有 Mike Will、Southside、Lex Luger、Young Chop、Travis Scott、Sonny Digital，唯一能打的现代制作人只有 Chef。Ye 应该来监督这张专辑的制作。",
-        "content_en": "He and Wayne need the old producers not the new crap. 40 only good song was Headlines. Boi 1Da can deliver though. Cool&Dre need to be brought back in, Mike Will, Southside, Lex Luger, Young Chop, Travis Scott, Sonny Digital, the only modern producer is Chef. Ye needs to oversee production on this."
-      },
-      {
-        "type": "text",
-        "content": "Soulja Boy 应该来制作。Drake 确实偷了人家的全部风格和 Flow，但做出来的效果更差。回复：Soulja Boy 应该从 13 层楼跳下去… 回复",
-        "content_en": "Soulja Boy should produce. Drake really did steal his whole style and flow but did it worse. Reply Soulja Boy should jump out a 13th story window… Reply"
-      },
-      {
-        "type": "text",
-        "content": "Soulja Boy 应该来制作。Drake 确实偷了人家的全部风格和 Flow，但做出来的效果更差。",
-        "content_en": "Soulja Boy should produce. Drake really did steal his whole style and flow but did it worse."
-      },
-      {
-        "type": "text",
-        "content": "Soulja Boy 应该从 13 层楼跳下去… 回复",
-        "content_en": "Soulja Boy should jump out a 13th story window… Reply"
-      },
-      {
-        "type": "text",
-        "content": "Soulja Boy 应该从 13 层楼跳下去…",
-        "content_en": "Soulja Boy should jump out a 13th story window…"
-      },
-      {
-        "type": "text",
-        "content": "Wayne 和 Twist 发大招了 🔥🔥🔥🔥 忘掉 Drake 吧，Twist 现在已经完全发挥出潜力了，一点也不土。回复",
-        "content_en": "Wayne and Twist dropped 🔥🔥🔥🔥 Forget Drake Twist now at his full potential and not corny Reply"
-      },
-      {
-        "type": "text",
-        "content": "Wayne 和 Twist 发大招了 🔥🔥🔥🔥 忘了 Drake 吧，Twist 现在已经完全发挥出实力了，一点也不土气。",
-        "content_en": "Wayne and Twist dropped 🔥🔥🔥🔥 Forget Drake Twist now at his full potential and not corny"
-      },
-      {
-        "type": "text",
-        "content": "这个网站太烂了！！！回复",
-        "content_en": "This site is ass!!! Reply"
-      },
-      {
-        "type": "text",
-        "content": "这个网站太烂了！！！",
-        "content_en": "This site is ass!!!"
-      },
-      {
-        "type": "text",
-        "content": "我放了个屁，碧池。回复 我拉在你妈嘴里了，碧池 回复 *放屁*",
-        "content_en": "I farted, bitch. Reply I shit in your mothers mouth, bitch Reply *Farts*"
-      },
-      {
-        "type": "text",
-        "content": "我拉在你妈嘴里，婊子 回复 *放屁*",
-        "content_en": "I shit in your mothers mouth, bitch Reply *Farts*"
-      },
-      {
-        "type": "text",
-        "content": "我拉在你妈嘴里，婊子",
-        "content_en": "I shit in your mothers mouth, bitch"
       }
     ],
     "category": "review",
@@ -1920,221 +1435,6 @@
         "type": "text",
         "content": "Mal 还声称，这张专辑将使“谁才是顶级大佬变得一清二楚”，这暗示了 Drake 与 Kendrick Lamar 之间激烈的竞争。",
         "content_en": "Mal also claimed that the album will make it “crystal clear who the top dog is,” alluding to Drake’s fierce rivalry with Kendrick Lamar ."
-      },
-      {
-        "type": "heading",
-        "content": "关于“Drake 在多伦多巨型冰雕中藏《Iceman》发行日期”的 95 条评论",
-        "content_en": "95 thoughts on “ Drake Hides ‘Iceman’ Release Date In Huge Toronto Ice Structure ”"
-      },
-      {
-        "type": "text",
-        "content": "太逊了。回复 那你来这干嘛？回复 这种揭晓方式太装腔作势了，像其他人一样发条推特宣布发行日期不就行了吗。😂回复 在这个平台上每小时能赚 90 多美元。太棒了！你可以选择何时工作、工作多久，以及你想做哪个项目。工作全天候 24/7/365 可用。如果你符合我们的长期项目资格并且能展示高质量的工作，你将有几乎无限的工作机会……看看我的名字。回复 @Drox 所以在你的脑海里，只有支持 Drake 的人才能在这里评论？不准有负面评论？Drake 是个天后，他的粉丝都是基佬。回复 挺有趣的专辑日期揭晓方式。回复 那就别听、也别作任何反应。回复 他们需要这个，否则他们就毫无存在意义了。那些 YouTuber 也一样，他们需要点击量，2024 年是他们最火的一年，所以要把这种尴尬延续到 2026 年 🙄 像 ScruFace 这样的人尤其如此，他还在为 Gucci 辩护。回复 Gucci 是个骗子，肯德基（Kendrick）也是，只是方式不同罢了，那个山寨匪帮说唱歌手和那个自命不凡的伪黑帮，亚特兰大和加利福尼亚都这德行。回复 Free Pooh！如果 Gucci 倒台，那是他应得的，他扮演假黑帮，然后还在合同期内抢劫别人。回复 💊⛽️冰镇止痛水..💊⛽️ 手头有止痛水（Lean[DRANK]）、大麻 💊⛽️和止痛药💊⛽️。联系我 (+1737*843*5084) 电报（TELE）…@Ghostplug01 回复 这条评论闻起来像屁……回复 💊⛽️冰镇止痛水..💊⛽️ 手头有止痛水（Lean[DRANK]）、大麻 💊⛽️和止痛药💊⛽️。联系我 (+1737*843*5084) 电报（TELE）…@Ghostplug01 回复 给我的购物清单加上大奶奶薯片……回复 购买 Oxy,Roxy,Percs,Xans,Blues 💙,Purple 🟣Drank ,Glizzy 低价供应 电报…………Ghostplug01 电话号码 …73-78-43-5O-84 回复 购买 Oxy,Roxy,Percs,Xans,Blues 💙,Purple 🟣Drank ,Glizzy 低价供应 电报……………….Ghostplug01 电话号码 ……..73-78-43-5O-84 回复 给我的购物清单加上大奶奶薯片！！！",
-        "content_en": "Wack. Reply Then why you here? Reply The reveal is pretentious, just announce the release date by tweeting it like everyone else.😂 Reply Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work. available to you… check My Name Reply @Drox So in your mind, only people who support Drake are allowed to comment here? No negative comments allowed? Drake is a Diva and his fans are gay Reply Interesting way to reveal the album date. Reply Ok then don’t listen to it or react to it. Reply They need it otherwise they have no purpose. The youtubers are the same they need clicks 2024 was their biggest year so drag the cringe into 2026 🙄 People like ScruFace especially who defends Gucci. Reply Gucci a fraud and so is Kendrick just in different ways the wannabe trapper and the wannabe intelligent fake gangster both Atlanta and California have it Reply Free Pooh! If Gucci goes he deserved it playing fake gangster then robbing people under contract. Reply 💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01 Reply This post smells like fart… Reply 💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01 Reply Add titty chips to my shopping list… Reply Grab Oxy,Roxy,Percs,Xans,Blues 💙,Purple 🟣Drank ,Glizzy Available at the low Tele…………Ghostplug01 FONE # …73-78-43-5O-84 Reply Grab Oxy,Roxy,Percs,Xans,Blues 💙,Purple 🟣Drank ,Glizzy Available at the low Tele……………….Ghostplug01 FONE # ……..73-78-43-5O-84 Reply Add titty chips to my shopping list!!! Reply"
-      },
-      {
-        "type": "text",
-        "content": "那你为什么还要来这里？回复：这种揭晓方式太装腔作势了，学其他人一样发条推特公布发行日期不就行了吗😂 回复：人们在这个平台上每小时能赚90多美元。非常棒！你可以自主选择工作时间、工作量以及你想参与的项目。工作机会全天候365天全天开放。如果你符合我们长期项目的标准并能证明能产出高质量的工作，你将拥有几乎用之不竭的工作机会……看看我的名字 回复：@Drox 所以在你的认知里，只有支持 Drake 的人才能在这里评论？不允许有任何负面评论？Drake 就是个巨婴，他的粉丝也是 Gay 回复：以这种方式公布专辑日期挺有意思的。回复",
-        "content_en": "Then why you here? Reply The reveal is pretentious, just announce the release date by tweeting it like everyone else.😂 Reply Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work. available to you… check My Name Reply @Drox So in your mind, only people who support Drake are allowed to comment here? No negative comments allowed? Drake is a Diva and his fans are gay Reply Interesting way to reveal the album date. Reply"
-      },
-      {
-        "type": "text",
-        "content": "那你为什么还要来这里？",
-        "content_en": "Then why you here?"
-      },
-      {
-        "type": "text",
-        "content": "这种揭晓方式太装腔作势了，学其他人一样发条推特公布发行日期不就行了吗😂 回复：人们在这个平台上每小时能赚90多美元。非常棒！你可以自主选择工作时间、工作量以及你想参与的项目。工作机会全天候365天全天开放。如果你符合我们长期项目的标准并能证明能产出高质量的工作，你将拥有几乎用之不竭的工作机会……看看我的名字 回复",
-        "content_en": "The reveal is pretentious, just announce the release date by tweeting it like everyone else.😂 Reply Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work. available to you… check My Name Reply"
-      },
-      {
-        "type": "text",
-        "content": "这种揭晓方式太装腔作势了，学其他人一样发条推特公布发行日期不就行了吗😂",
-        "content_en": "The reveal is pretentious, just announce the release date by tweeting it like everyone else.😂"
-      },
-      {
-        "type": "text",
-        "content": "人们在这个平台上每小时能赚90多美元。非常棒！你可以自主选择工作时间、工作量以及你想参与的项目。工作机会全天候365天全天开放。如果你符合我们长期项目的标准并能证明能产出高质量的工作，你将拥有几乎用之不竭的工作机会……看看我的名字 回复",
-        "content_en": "Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work. available to you… check My Name Reply"
-      },
-      {
-        "type": "text",
-        "content": "人们在这个平台上每小时能赚90多美元。非常棒！你可以自主选择工作时间、工作量以及你想参与的项目。工作机会全天候365天全天开放。如果你符合我们长期项目的标准并能证明能产出高质量的工作，你将拥有几乎用之不竭的工作机会。",
-        "content_en": "Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work."
-      },
-      {
-        "type": "text",
-        "content": "供你选择……看看我的名字",
-        "content_en": "available to you… check My Name"
-      },
-      {
-        "type": "text",
-        "content": "@Drox 所以在你的认知里，只有支持 Drake 的人才能在这里评论？不允许有任何负面评论？Drake 就是个巨婴，他的粉丝也是 Gay 回复",
-        "content_en": "@Drox So in your mind, only people who support Drake are allowed to comment here? No negative comments allowed? Drake is a Diva and his fans are gay Reply"
-      },
-      {
-        "type": "text",
-        "content": "@Drox 所以在你的认知里，只有支持 Drake 的人才能在这里评论？不允许有任何负面评论？Drake 就是个巨婴，他的粉丝也是 Gay",
-        "content_en": "@Drox So in your mind, only people who support Drake are allowed to comment here? No negative comments allowed? Drake is a Diva and his fans are gay"
-      },
-      {
-        "type": "text",
-        "content": "以这种方式公布专辑日期挺有意思的。回复",
-        "content_en": "Interesting way to reveal the album date. Reply"
-      },
-      {
-        "type": "text",
-        "content": "以这种方式公布专辑日期挺有意思的。",
-        "content_en": "Interesting way to reveal the album date."
-      },
-      {
-        "type": "text",
-        "content": "那好吧，不听就是了，也别做任何反应。回复：他们需要这个，否则就失去人生意义了。那些 YouTuber 也一样，需要点击量，2024年是他们最火的一年，所以他们要把这种尴尬带到2026年🙄 像 ScruFace 这种人，尤其是还在为 Gucci 辩护。回复：Gucci 是个骗子，Kendrick 也是，只是方式不同罢了，一个装作 Trap 歌手，另一个装作高智商的假黑帮，亚特兰大和加州都这德行 回复：放 Pooh 出来！如果 Gucci 倒霉那他也是罪有应得，装什么假黑帮还靠合同去抢劫别人。",
-        "content_en": "Ok then don’t listen to it or react to it. Reply They need it otherwise they have no purpose. The youtubers are the same they need clicks 2024 was their biggest year so drag the cringe into 2026 🙄 People like ScruFace especially who defends Gucci. Reply Gucci a fraud and so is Kendrick just in different ways the wannabe trapper and the wannabe intelligent fake gangster both Atlanta and California have it Reply Free Pooh! If Gucci goes he deserved it playing fake gangster then robbing people under contract. Reply"
-      },
-      {
-        "type": "text",
-        "content": "好吧，那就别听也别作任何反应。",
-        "content_en": "Ok then don’t listen to it or react to it."
-      },
-      {
-        "type": "text",
-        "content": "他们需要这个，否则就毫无存在价值。那些 YouTuber 也一样，他们需要点击量，2024 年是他们流量最大的一年，所以他们要把这种尴尬延续到 2026 年 🙄 尤其是像 ScruFace 这样专门为 Gucci 辩护的人。回复：Gucci 是个骗子，Kendrick 也是，只是方式不同罢了，一个装作 Trap 歌手，另一个装作高智商的假黑帮，亚特兰大和加州都这德行。回复：释放 Pooh！如果 Gucci 倒台了那也是他活该，装什么假黑帮还通过合同敲诈别人。回复",
-        "content_en": "They need it otherwise they have no purpose. The youtubers are the same they need clicks 2024 was their biggest year so drag the cringe into 2026 🙄 People like ScruFace especially who defends Gucci. Reply Gucci a fraud and so is Kendrick just in different ways the wannabe trapper and the wannabe intelligent fake gangster both Atlanta and California have it Reply Free Pooh! If Gucci goes he deserved it playing fake gangster then robbing people under contract. Reply"
-      },
-      {
-        "type": "text",
-        "content": "他们需要这个，否则就毫无存在价值。那些 YouTuber 也一样，他们需要点击量，2024 年是他们流量最大的一年，所以他们要把这种尴尬延续到 2026 年 🙄 尤其是像 ScruFace 这样专门为 Gucci 辩护的人。",
-        "content_en": "They need it otherwise they have no purpose. The youtubers are the same they need clicks 2024 was their biggest year so drag the cringe into 2026 🙄 People like ScruFace especially who defends Gucci."
-      },
-      {
-        "type": "text",
-        "content": "Gucci 是个骗子，Kendrick 也是，只是方式不同罢了，一个装作 Trap 歌手，另一个装作高智商的假黑帮，亚特兰大和加州都这德行。回复",
-        "content_en": "Gucci a fraud and so is Kendrick just in different ways the wannabe trapper and the wannabe intelligent fake gangster both Atlanta and California have it Reply"
-      },
-      {
-        "type": "text",
-        "content": "Gucci 是个骗子，Kendrick 也是，只是方式不同罢了，一个装作 Trap 歌手，另一个装作高智商的假黑帮，亚特兰大和加州都这德行。",
-        "content_en": "Gucci a fraud and so is Kendrick just in different ways the wannabe trapper and the wannabe intelligent fake gangster both Atlanta and California have it"
-      },
-      {
-        "type": "text",
-        "content": "释放 Pooh！如果 Gucci 倒台了那也是他活该，装什么假黑帮还通过合同敲诈别人。回复",
-        "content_en": "Free Pooh! If Gucci goes he deserved it playing fake gangster then robbing people under contract. Reply"
-      },
-      {
-        "type": "text",
-        "content": "释放 Pooh！如果 Gucci 倒台了那也是他活该，装什么假黑帮还通过合同敲诈别人。",
-        "content_en": "Free Pooh! If Gucci goes he deserved it playing fake gangster then robbing people under contract."
-      },
-      {
-        "type": "text",
-        "content": "💊⛽️冰镇 Lean 糖浆..💊⛽️ 手头有 Lean[DRANK]、大麻 Mary-Jane 💊⛽️和止痛药💊⛽️，随时联系我 (+1737*843*5084) 电报 Telegram…@Ghostplug01 回复：这帖子闻起来像个屁… 回复",
-        "content_en": "💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01 Reply This post smells like fart… Reply"
-      },
-      {
-        "type": "text",
-        "content": "💊⛽️冰镇 Lean 糖浆..💊⛽️ 手头有 Lean[DRANK]、大麻 Mary-Jane 💊⛽️和止痛药💊⛽️，随时联系我 (+1737*843*5084) 电报 Telegram…@Ghostplug01",
-        "content_en": "💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01"
-      },
-      {
-        "type": "text",
-        "content": "这帖子闻起来像个屁… 回复",
-        "content_en": "This post smells like fart… Reply"
-      },
-      {
-        "type": "text",
-        "content": "这帖子闻起来像个屁…",
-        "content_en": "This post smells like fart…"
-      },
-      {
-        "type": "text",
-        "content": "💊⛽️冰镇 Lean 糖浆..💊⛽️ 手头有 Lean[DRANK]、大麻 Mary-Jane 💊⛽️和止痛药💊⛽️，随时联系我 (+1737*843*5084) 电报 Telegram…@Ghostplug01 回复：把胸部薯片加到我的购物清单里… 回复",
-        "content_en": "💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01 Reply Add titty chips to my shopping list… Reply"
-      },
-      {
-        "type": "text",
-        "content": "把胸部薯片加到我的购物清单里……回复",
-        "content_en": "Add titty chips to my shopping list… Reply"
-      },
-      {
-        "type": "text",
-        "content": "把胸部薯片加到我的购物清单里……",
-        "content_en": "Add titty chips to my shopping list…"
-      },
-      {
-        "type": "text",
-        "content": "获取 Oxy、Roxy、Percs、Xans、Blues 💙、Purple 🟣Drank、Glizzy，低价电报获取……Ghostplug01 电话号码……73-78-43-5O-84 回复",
-        "content_en": "Grab Oxy,Roxy,Percs,Xans,Blues 💙,Purple 🟣Drank ,Glizzy Available at the low Tele…………Ghostplug01 FONE # …73-78-43-5O-84 Reply"
-      },
-      {
-        "type": "text",
-        "content": "获取 Oxy、Roxy、Percs、Xans、Blues 💙、Purple 🟣Drank、Glizzy，低价电报获取……Ghostplug01 电话号码……73-78-43-5O-84",
-        "content_en": "Grab Oxy,Roxy,Percs,Xans,Blues 💙,Purple 🟣Drank ,Glizzy Available at the low Tele…………Ghostplug01 FONE # …73-78-43-5O-84"
-      },
-      {
-        "type": "text",
-        "content": "获取 Oxy、Roxy、Percs、Xans、Blues 💙、Purple 🟣Drank、Glizzy，低价电报获取……………….Ghostplug01 电话号码……..73-78-43-5O-84 回复 把胸部薯片加到我的购物清单里！！！回复",
-        "content_en": "Grab Oxy,Roxy,Percs,Xans,Blues 💙,Purple 🟣Drank ,Glizzy Available at the low Tele……………….Ghostplug01 FONE # ……..73-78-43-5O-84 Reply Add titty chips to my shopping list!!! Reply"
-      },
-      {
-        "type": "text",
-        "content": "获取 Oxy、Roxy,Percs、Xans、Blues 💙、Purple 🟣Drank、Glizzy，低价电报获取……………….Ghostplug01 电话号码……..73-78-43-5O-84",
-        "content_en": "Grab Oxy,Roxy,Percs,Xans,Blues 💙,Purple 🟣Drank ,Glizzy Available at the low Tele……………….Ghostplug01 FONE # ……..73-78-43-5O-84"
-      },
-      {
-        "type": "text",
-        "content": "把胸部薯片加到我的购物清单里！！！回复",
-        "content_en": "Add titty chips to my shopping list!!! Reply"
-      },
-      {
-        "type": "text",
-        "content": "把胸部薯片加到我的购物清单里！！！",
-        "content_en": "Add titty chips to my shopping list!!!"
-      },
-      {
-        "type": "text",
-        "content": "很期待，那些追随 Kendrick Lamar 的人最好去看看 Drake，他可不是业余选手，他才不是那种随波逐流的人，他是在震撼全场！热爱文化，热爱对决，热爱 Kendrick，热爱 Drake！回复 Kendrick 就是个垃圾，他是个失败者，永远支持 Iceman！让那个 Malibu Most Wanted 滚蛋吧，怎么有人自称来自加州却住在纽约？怎么有人说话挺硬气，却又躲着 Joey Badass 这种派人找麻烦的人？你们就是在挑肥拣瘦。Kendrick 根本不够真实，老是玩那种受害者把戏，真恶心，回复 纽约才是真怂，把 Kendrick 赶出去，别选什么共产主义嬉皮士市长了，回复 婴儿潮一代才是问题所在，像 Papoose、Jay、Nas、Fat Joe、Jadakiss、Yayo 这样的骗子，还有糟糕的播客，以及像 Cardi B 这样的恶心碧池，他们毁了纽约。Drill 说唱会拯救它的，释放 Kay Flock！回复 循环往复，愚蠢的女性、靠福利为生的单亲妈妈和她们的女儿继续愚蠢，这就是民主党获胜的原因。沙里亚法是唯一的答案。看着 Mamdani 在尼克斯队再次输球时又一次被抓到撒谎，他就像纽约那些糟糕的播客一样虚伪，尤其是 Carmelo。回复 闭上你的蠢嘴……😂回复 Kendrick 指控他和他的父亲做出可怕的事情，回看一下 Meet The Grahams 以及歌曲封面。那是无法洗白的。Drake 需要在法庭上彻底摧毁他，这也是对隐私的侵犯，这意味着 Kendrick 或他认识的人拥有 Drake 父亲的私人物品，比如药物。回复 就在这里放个屁……回复 对决？他骂他是恋童癖还诽谤他，这根本算不上文化。别再扯什么黑人没有文化了，他们盗用别人的东西然后据为己有，还掺杂着消费主义，这比被奴役还要糟，因为你现在把它当成了身份认同。回复 你会因诽谤而被起诉，而目前零起诽谤诉讼。😂回复 就在这里留个屁……回复 不，这是同性恋战队还是 Drake 战队！没有两边倒这种事！Drake 是个真正的狠角色，他支持 Tory，不像 Dre 那个 Roc Nation 的傀儡 Kendrick。回复 那为什么 Kendrick 不敢和 Joey Badass 以及 Lupe Fiasco 正面交锋？为什么不质问 Cole 为什么逃避 Beef？你个假货，兄弟。根本没有什么文化，只有虚伪的模仿者。回复 你听起来像个基佬 🤣回复 Drake 真是个字面意义上的演员……😂😂😂回复",
-        "content_en": "Looking forward to it, people running with this Kendrick Lamar shit y’all better peep Drake, he ain’t no amateur, he ain’t trying to stand with no crowd, he’s moving the mf crowd! Love the culture, love the battle, love Kendrick, love Drake! Reply Kendrick trash he a loser its Iceman all d way! Tell Malibu Most Wanted to f himself how mans claim Cali but live in NY? How man talking wit he chest but run from people sicking others on them like Joey Badass? Ya picking and choosing. Kendrick cah even be real boi b playing dat victim shit cruzty Reply NY the one being pussy take out Kendrick instead of electing communist yuppie mayor Reply The boomers are the issue frauds like Papoose, Jay, Nas, Fat Joe, Jadakiss, Yayo, the bad podcasters, then the stink hos like Cardi B they ruined NYC. Drill will save it Free Kay Flock! Reply The cycle continues dumb women welfare moms continue and their daugjters carry on stupidity its why democrats won. Sharia Law is the only answer. Watch Mamdani get caught in another lie when Knicks lose again just a fake like the bad NY podcasts especially Carmelo Reply Shut your dumb ass up…😂 Reply Kendrick accused him and his dad of horrible things look back at Meet The Grahams and the song artwork. You can’t walk back from that. Drake needs to end him in court over that it’s also a violation of privacy that artwork meaning Kendrick or someone he knew had Drake’s dad’s personal items like meds. Reply Just gonna fart right here… Reply Battle? He called him a pedo and slandered him thst not culture. Stop with that black people have no culture the appropriate other people then claim it as their own mixed in with consumerism that’s a worse than being enslaved because you now see it as identity. Reply You get sued for slander and there are currently zero slander suits filed.😂 Reply Just gonna leave this fart right here… Reply Nah its team homo or Team Drake! No both sides shit! Drake a real 1 he stand with Tory unlike Dre Roc Nation stooge Kendrick Reply Then why Kendrick ducking fades with Joey Badass and Lupe Fiasco? Why no call out on Cole running from the beef? You fake bro. There is no culture just fake wannabes Reply You sound like a F@9 🤣 Reply Drake is a literal actor…😂😂😂 Reply"
-      },
-      {
-        "type": "text",
-        "content": "很期待，那些追随 Kendrick Lamar 的人最好去看看 Drake，他可不是业余选手，他才不是那种随波逐流的人，他是在震撼全场！热爱文化，热爱对决，热爱 Kendrick，热爱 Drake！",
-        "content_en": "Looking forward to it, people running with this Kendrick Lamar shit y’all better peep Drake, he ain’t no amateur, he ain’t trying to stand with no crowd, he’s moving the mf crowd! Love the culture, love the battle, love Kendrick, love Drake!"
-      },
-      {
-        "type": "text",
-        "content": "Kendrick 就是个垃圾，他是个失败者，永远支持 Iceman！让那个 Malibu Most Wanted 滚蛋吧，怎么有人自称来自加州却住在纽约？怎么有人说话挺硬气，却又躲着 Joey Badass 这种派人找麻烦的人？你们就是在挑肥拣瘦。Kendrick 根本不够真实，老是玩那种受害者把戏，真恶心，回复 纽约才是真怂，把 Kendrick 赶出去，别选什么共产主义嬉皮士市长了，回复 婴儿潮一代才是问题所在，像 Papoose、Jay、Nas、Fat Joe、Jadakiss、Yayo 这样的骗子，还有糟糕的播客，以及像 Cardi B 这样的恶心碧池，他们毁了纽约。Drill 说唱会拯救它的，释放 Kay Flock！回复 循环往复，愚蠢的女性、靠福利为生的单亲妈妈和她们的女儿继续愚蠢，这就是民主党获胜的原因。沙里亚法是唯一的答案。看着 Mamdani 在尼克斯队再次输球时又一次被抓到撒谎，他就像纽约那些糟糕的播客一样虚伪，尤其是 Carmelo。回复 闭上你的蠢嘴……😂",
-        "content_en": "Kendrick trash he a loser its Iceman all d way! Tell Malibu Most Wanted to f himself how mans claim Cali but live in NY? How man talking wit he chest but run from people sicking others on them like Joey Badass? Ya picking and choosing. Kendrick cah even be real boi b playing dat victim shit cruzty Reply NY the one being pussy take out Kendrick instead of electing communist yuppie mayor Reply The boomers are the issue frauds like Papoose, Jay, Nas, Fat Joe, Jadakiss, Yayo, the bad podcasters, then the stink hos like Cardi B they ruined NYC. Drill will save it Free Kay Flock! Reply The cycle continues dumb women welfare moms continue and their daugjters carry on stupidity its why democrats won. Sharia Law is the only answer. Watch Mamdani get caught in another lie when Knicks lose again just a fake like the bad NY podcasts especially Carmelo Reply Shut your dumb ass up…😂 Reply"
-      },
-      {
-        "type": "text",
-        "content": "Kendrick 就是个垃圾，他是个失败者，永远支持 Iceman！让那个 Malibu Most Wanted 滚蛋吧，怎么有人自称来自加州却住在纽约？怎么有人说话挺硬气，却又躲着 Joey Badass 这种派人找麻烦的人？你们就是在挑肥拣瘦。Kendrick 根本不够真实，老是玩那种受害者把戏，真恶心",
-        "content_en": "Kendrick trash he a loser its Iceman all d way! Tell Malibu Most Wanted to f himself how mans claim Cali but live in NY? How man talking wit he chest but run from people sicking others on them like Joey Badass? Ya picking and choosing. Kendrick cah even be real boi b playing dat victim shit cruzty"
-      },
-      {
-        "type": "text",
-        "content": "纽约才是那个没用的懦夫，去干掉 Kendrick，而不是选一个共产主义的精英市长。回复：老一辈才是问题所在，像 Papoose、Jay、Nas、Fat Joe、Jadakiss、Yayo 这样的骗子，还有那些糟糕的播客主持人，以及像 Cardi B 这样的恶心货色，他们毁了纽约。Drill 说唱会拯救这座城市，释放 Kay Flock！回复：这种循环仍在继续，愚蠢的女性和吃福利的单亲妈妈们不断繁衍，她们的女儿也继承了这种愚蠢，这就是民主党获胜的原因。沙里亚法典是唯一的答案。看着 Mamdani 在尼克斯队再次输球时又一次被抓包谎言，这就像那些糟糕的纽约播客一样虚假，尤其是 Carmelo。回复：闭上你的蠢嘴……😂 回复",
-        "content_en": "NY the one being pussy take out Kendrick instead of electing communist yuppie mayor Reply The boomers are the issue frauds like Papoose, Jay, Nas, Fat Joe, Jadakiss, Yayo, the bad podcasters, then the stink hos like Cardi B they ruined NYC. Drill will save it Free Kay Flock! Reply The cycle continues dumb women welfare moms continue and their daugjters carry on stupidity its why democrats won. Sharia Law is the only answer. Watch Mamdani get caught in another lie when Knicks lose again just a fake like the bad NY podcasts especially Carmelo Reply Shut your dumb ass up…😂 Reply"
-      },
-      {
-        "type": "text",
-        "content": "纽约才是那个没用的懦夫，去干掉 Kendrick，而不是选一个共产主义的精英市长",
-        "content_en": "NY the one being pussy take out Kendrick instead of electing communist yuppie mayor"
-      },
-      {
-        "type": "text",
-        "content": "老一辈才是问题所在，像 Papoose、Jay、Nas、Fat Joe、Jadakiss、Yayo 这样的骗子，还有那些糟糕的播客主持人，以及像 Cardi B 这样的恶心货色，他们毁了纽约。Drill 说唱会拯救这座城市，释放 Kay Flock！回复：这种循环仍在继续，愚蠢的女性和吃福利的单亲妈妈们不断繁衍，她们的女儿也继承了这种愚蠢，这就是民主党获胜的原因。沙里亚法典是唯一的答案。",
-        "content_en": "The boomers are the issue frauds like Papoose, Jay, Nas, Fat Joe, Jadakiss, Yayo, the bad podcasters, then the stink hos like Cardi B they ruined NYC. Drill will save it Free Kay Flock! Reply The cycle continues dumb women welfare moms continue and their daugjters carry on stupidity its why democrats won. Sharia Law is the only answer."
-      },
-      {
-        "type": "text",
-        "content": "老一辈才是问题所在，像 Papoose、Jay、Nas、Fat Joe、Jadakiss、Yayo 这样的骗子，还有那些糟糕的播客主持人，以及像 Cardi B 这样的恶心货色，他们毁了纽约。Drill 说唱会拯救这座城市，释放 Kay Flock！",
-        "content_en": "The boomers are the issue frauds like Papoose, Jay, Nas, Fat Joe, Jadakiss, Yayo, the bad podcasters, then the stink hos like Cardi B they ruined NYC. Drill will save it Free Kay Flock!"
-      },
-      {
-        "type": "text",
-        "content": "这种循环仍在继续，愚蠢的女性和吃福利的单亲妈妈们不断繁衍，她们的女儿也继承了这种愚蠢，这就是民主党获胜的原因。沙里亚法典是唯一的答案。",
-        "content_en": "The cycle continues dumb women welfare moms continue and their daugjters carry on stupidity its why democrats won. Sharia Law is the only answer."
       }
     ],
     "category": "review",
@@ -2184,11 +1484,6 @@
         "type": "text",
         "content": "在专辑方面，Sexyy Red 在《Yo Favorite Trappa Favorite Rappa》中奉献了更多带有 trap 风格、适合电臀舞的圣歌，Tony Yayo 为你的吸烟节庆提供原声带《The 4:20 Tape》，而亚特兰大新星说唱歌手 Tezzus 和 diamond* 则获得了 Young Thug 的祝福，合作推出了联手企划《UY SCUTI BØYZ》——这是对 Thugger 2025 年专辑的致敬。",
         "content_en": "On the projects front, Sexyy Red serves up more trap-flavored, twerk-friendly anthems on Your Favorite Trappa Favorite Rappa , Tony Yayo supplies your smokers’ holiday soundtrack with The 4:20 Tape , and rising Atlanta rappers Tezzus and diamond* get Young Thug ‘s blessing on their collab effort UY SCUTI BØYZ — a nod to Thugger’s own 2025 album."
-      },
-      {
-        "type": "text",
-        "content": "查看下方所有最佳新说唱专辑和歌曲。",
-        "content_en": "Check out all the best new rap albums and songs below."
       },
       {
         "type": "heading",
@@ -2483,161 +1778,6 @@
         "type": "text",
         "content": "据该媒体报道，这位来自田纳西州的音乐人还将专辑的音色形容为“一种充满感官刺激的南方混音，夹杂着深沉的亲密感。从叮咚作响的摇滚、迷幻乐到温柔的亲密感，再到那种只有在南方才能听到的震撼车底低音。”",
         "content_en": "The Tennessee native also described the album’s sound as a “sultry southern mix mixed with a deep sense of intimacy. Everything from twangy rock and psychedelia to tender intimacy to the kind of trunk-rattling you’d only hear down south,” according to the publication."
-      },
-      {
-        "type": "heading",
-        "content": "关于“ Isaiah Rashad Reveals ‘It’s Been Awful’ Tracklist Feat. SZA & More ”的 14 条评论",
-        "content_en": "14 thoughts on “ Isaiah Rashad Reveals ‘It’s Been Awful’ Tracklist Feat. SZA & More ”"
-      },
-      {
-        "type": "text",
-        "content": "一堆关于吞香肠的歌。我想我得跳过这张了。开玩笑的，我爱吃肉。回复：人们在这个平台上每小时可以赚 90 多美元。太棒了！你可以自由选择工作时间、工作量以及你想参与的项目。全天候 24/7/365 都有工作。如果你符合我们长期项目的资格并能证明高质量的工作，你将拥有几乎无限的工作机会……查看我的名字回复：紫水 🔥🔥 热狗 🔥🔥 止痛药和大麻现货供应，低价获取蓝色药丸、安定，请联系我 🎯 号码 +173-78-43-50-84 或电报 …@Ghostplug01 回复",
-        "content_en": "A bunch of songs about swallowing sausages. Think I’ll pass on this one. JK I love man meat. Reply Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work. available to you… check My Name Reply PURPLE DRANK 🔥🔥 GLIZZYS 🔥🔥 PAIN PILLS AND MARY-JANE IN STOCK GET BLUE BUSES,XANS, at the LOW hit 🎯 me at +173-78-43-50-84 or TELE …@Ghostplug01 Reply"
-      },
-      {
-        "type": "text",
-        "content": "一堆关于吞香肠的歌。我想我得跳过这张了。开玩笑的，我爱吃肉。",
-        "content_en": "A bunch of songs about swallowing sausages. Think I’ll pass on this one. JK I love man meat."
-      },
-      {
-        "type": "text",
-        "content": "人们在这个平台上每小时可以赚 90 多美元。太棒了！你可以自由选择工作时间、工作量以及你想参与的项目。全天候 24/7/365 都有工作。如果你符合我们长期项目的资格并能证明高质量的工作，你将拥有几乎无限的工作机会……查看我的名字回复",
-        "content_en": "Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work. available to you… check My Name Reply"
-      },
-      {
-        "type": "text",
-        "content": "人们在这个平台上每小时可以赚 90 多美元。太棒了！你可以自由选择工作时间、工作量以及你想参与的项目。全天候 24/7/365 都有工作。如果你符合我们长期项目的资格并能证明高质量的工作，你将拥有几乎无限的工作机会。",
-        "content_en": "Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work."
-      },
-      {
-        "type": "text",
-        "content": "供你选择……查看我的名字",
-        "content_en": "available to you… check My Name"
-      },
-      {
-        "type": "text",
-        "content": "紫水 🔥🔥 热狗 🔥🔥 止痛药和大麻现货供应，低价获取蓝色药丸、安定，请联系我 🎯 号码 +173-78-43-50-84 或电报 …@Ghostplug01 回复",
-        "content_en": "PURPLE DRANK 🔥🔥 GLIZZYS 🔥🔥 PAIN PILLS AND MARY-JANE IN STOCK GET BLUE BUSES,XANS, at the LOW hit 🎯 me at +173-78-43-50-84 or TELE …@Ghostplug01 Reply"
-      },
-      {
-        "type": "text",
-        "content": "紫水 🔥🔥 热狗 🔥🔥 止痛药和大麻现货供应，低价获取蓝色药丸、安定，请联系我 🎯 号码 +173-78-43-50-84 或电报 …@Ghostplug01",
-        "content_en": "PURPLE DRANK 🔥🔥 GLIZZYS 🔥🔥 PAIN PILLS AND MARY-JANE IN STOCK GET BLUE BUSES,XANS, at the LOW hit 🎯 me at +173-78-43-50-84 or TELE …@Ghostplug01"
-      },
-      {
-        "type": "text",
-        "content": "这老兄得先出柜才行。我才不听什么地下说唱。回复：他其实已经承认了。",
-        "content_en": "This ninja need to come out the closet first. I ain’t listening to no DL raps. Reply He already admitted it tho. Reply"
-      },
-      {
-        "type": "text",
-        "content": "这老兄得先出柜才行。我才不听什么地下说唱。",
-        "content_en": "This ninja need to come out the closet first. I ain’t listening to no DL raps."
-      },
-      {
-        "type": "text",
-        "content": "他其实已经承认了。回复",
-        "content_en": "He already admitted it tho. Reply"
-      },
-      {
-        "type": "text",
-        "content": "他其实已经承认了。",
-        "content_en": "He already admitted it tho."
-      },
-      {
-        "type": "text",
-        "content": "白人世界里的黑人，我为你感到可怜。回复",
-        "content_en": "a black man in the white mans world i pity you Reply"
-      },
-      {
-        "type": "text",
-        "content": "白人世界里的黑人，我为你感到可怜。",
-        "content_en": "a black man in the white mans world i pity you"
-      },
-      {
-        "type": "text",
-        "content": "一根热狗，挨着另一根热狗（热狗，热狗热狗，热狗热狗）两根热狗紧挨着又一根热狗（热狗，热狗热狗，热狗热狗）软热狗，又好又软，未勃起的热狗（派对，热狗派对，热狗派对，派对派对，热狗派对，热狗热狗）五根热狗在我脸上（让它们晃荡，晃荡的热狗，软趴趴，摇晃的热狗，摇晃摇晃）⏸️ 绝对不会去听这个。回复",
-        "content_en": "One wiener, next to another wiener (wiener, wiener wiener, wiener wiener) Two wieners alongside yet another wiener (wiener, wiener wiener, wiener wiener) Soft wieners, nice and soft, non-erect wieners (party, wiener party, wiener party, party party, wiener party, wiener wiener) Five wieners in my face (keep them flopping, flopping wieners, floppy floppy, dangle wieners, dangle dangle)⏸️ Definitely not checking this one out. Reply"
-      },
-      {
-        "type": "text",
-        "content": "一根热狗，挨着另一根热狗（热狗，热狗热狗，热狗热狗）两根热狗紧挨着又一根热狗（热狗，热狗热狗，热狗热狗）软热狗，又好又软，未勃起的热狗（派对，热狗派对，热狗派对，派对派对，热狗派对，热狗热狗）五根热狗在我脸上（让它们晃荡，晃荡的热狗，软趴趴，摇晃的热狗，摇晃摇晃）⏸️ 绝对不会去听这个。",
-        "content_en": "One wiener, next to another wiener (wiener, wiener wiener, wiener wiener) Two wieners alongside yet another wiener (wiener, wiener wiener, wiener wiener) Soft wieners, nice and soft, non-erect wieners (party, wiener party, wiener party, party party, wiener party, wiener wiener) Five wieners in my face (keep them flopping, flopping wieners, floppy floppy, dangle wieners, dangle dangle)⏸️ Definitely not checking this one out."
-      },
-      {
-        "type": "text",
-        "content": "谁？还有整容脸 BBL，为什么她总是被行业力推？回复",
-        "content_en": "Who? Also plastic face bbl why is she so pushed by the industry? Reply"
-      },
-      {
-        "type": "text",
-        "content": "谁？还有整容脸 BBL，为什么她总是被行业力推？",
-        "content_en": "Who? Also plastic face bbl why is she so pushed by the industry?"
-      },
-      {
-        "type": "text",
-        "content": "这把 TDE 的老底都揭穿了！他们就是一个心理战阴谋，加州的这些“亲黑人”左翼分子全在搞这一套。Kendrick 穿着女式裤子，还有 Doechii，醒醒吧，这都摆在眼前了。别上当。你们连 Obama 都信了。黑人和同性恋根本合不来，别纵容这种事。回复 还有跟 SZA 有关的 d4vd 的事情回复",
-        "content_en": "This exposes TDE! They are a psyop all these “pro black” leftists especially in Cali are doing it. Kendrick wearing womens pants and Doechii like wake up its in your face. Don’t fall for it. You fell for Obama. Black and gay do not mix don’t allow it. Reply The d4vd stuff too with sza Reply"
-      },
-      {
-        "type": "text",
-        "content": "这把 TDE 的老底都揭穿了！他们就是一个心理战阴谋，加州的这些“亲黑人”左翼分子全在搞这一套。Kendrick 穿着女式裤子，还有 Doechii，醒醒吧，这都摆在眼前了。别上当。你们连 Obama 都信了。黑人和同性恋根本合不来，别纵容这种事。",
-        "content_en": "This exposes TDE! They are a psyop all these “pro black” leftists especially in Cali are doing it. Kendrick wearing womens pants and Doechii like wake up its in your face. Don’t fall for it. You fell for Obama. Black and gay do not mix don’t allow it."
-      },
-      {
-        "type": "text",
-        "content": "还有跟 SZA 有关的 d4vd 的事情回复",
-        "content_en": "The d4vd stuff too with sza Reply"
-      },
-      {
-        "type": "text",
-        "content": "还有跟 SZA 有关的 d4vd 的事情",
-        "content_en": "The d4vd stuff too with sza"
-      },
-      {
-        "type": "text",
-        "content": "SZA 也是个怪胎，她跟那个叫 d4vd 的家伙有联系，她还在为他辩护、甚至对他进行过培植，这些所谓的“黑色卓越”群体就是这么行事的。回复 SZA 早就知道 d4vd 和他 12 岁受害者的事，为什么所有人都在帮她掩盖？还有她那整容过度的脸和身材，简直假得不行。回复",
-        "content_en": "SZA a weirdo too she has connections to that d4vd guy she defending him and groomed him This is how those “black excellence” people act Reply SZA knew about d4vd and his 12 yr old victim why is everyone covering that up? Also her whole redone face and body how fake she is. Reply"
-      },
-      {
-        "type": "text",
-        "content": "SZA 也是个怪胎，她跟那个叫 d4vd 的家伙有联系，她还在为他辩护、甚至对他进行过培植，这些所谓的“黑色卓越”群体就是这么行事的。",
-        "content_en": "SZA a weirdo too she has connections to that d4vd guy she defending him and groomed him This is how those “black excellence” people act"
-      },
-      {
-        "type": "text",
-        "content": "SZA 早就知道 d4vd 和他 12 岁受害者的事，为什么所有人都在掩盖？还有她那整容过的脸和身材，真是太假了。回复",
-        "content_en": "SZA knew about d4vd and his 12 yr old victim why is everyone covering that up? Also her whole redone face and body how fake she is. Reply"
-      },
-      {
-        "type": "text",
-        "content": "SZA 早就知道 d4vd 和他 12 岁受害者的事，为什么所有人都在掩盖？还有她那整容过的脸和身材，真是太假了。",
-        "content_en": "SZA knew about d4vd and his 12 yr old victim why is everyone covering that up? Also her whole redone face and body how fake she is."
-      },
-      {
-        "type": "text",
-        "content": "“Feat. SZA & More” 这句话说明了一切，告诉我们根本不用去费心看都有哪些客串歌手了。回复",
-        "content_en": "“Feat. SZA & More” is a rather telling phrase and tells us not to bother checking the features at all. Reply"
-      },
-      {
-        "type": "text",
-        "content": "“Feat. SZA & More” 这句话说明了一切，告诉我们根本不用去费心看都有哪些客串歌手了。",
-        "content_en": "“Feat. SZA & More” is a rather telling phrase and tells us not to bother checking the features at all."
-      },
-      {
-        "type": "text",
-        "content": "不出意外又是老样子，一堆电音自动修音的喃喃说唱，唱着他那些同性恋的破事……制作这张专辑的预算估计就是八号球冰毒加上价值 100 美元的 Chipotle 礼品卡。回复",
-        "content_en": "expect a bunch of autotune mumble rap about him doin gay shit as usual….budget for the cd was a 8 ball of meth and $100 in chipotle gift cards Reply"
-      },
-      {
-        "type": "text",
-        "content": "不出意外又是老样子，一堆电音自动修音的喃喃说唱，唱着他那些同性恋的破事……制作这张专辑的预算估计就是八号球冰毒加上价值 100 美元的 Chipotle 礼品卡。",
-        "content_en": "expect a bunch of autotune mumble rap about him doin gay shit as usual….budget for the cd was a 8 ball of meth and $100 in chipotle gift cards"
-      },
-      {
-        "type": "heading",
-        "content": "发表评论 取消回复",
-        "content_en": "Leave a Reply Cancel reply"
       }
     ],
     "category": "review",
@@ -2712,226 +1852,6 @@
         "type": "text",
         "content": "JAY-Z、Eminem、2Pac、Biggie、OutKast、Missy Elliott 和 A Tribe Called Quest 也是入选者，而 LL Cool J、Salt-N-Pepa 和 DJ Kool Herc 则被授予早期影响力奖或音乐卓越奖。",
         "content_en": "JAY-Z , Eminem , 2Pac , Biggie , OutKast , Missy Elliott and A Tribe Called Quest are also inductees, while LL Cool J , Salt-N-Pepa and DJ Kool Herc have been recognized as either an Early Influence or a Musical Excellence Award honoree."
-      },
-      {
-        "type": "heading",
-        "content": "关于“ Wu-Tang Clan To Be Inducted Into Rock & Roll Hall of Fame ”的 42 条评论",
-        "content_en": "42 thoughts on “ Wu-Tang Clan To Be Inducted Into Rock & Roll Hall of Fame ”"
-      },
-      {
-        "type": "text",
-        "content": "向这个说唱组合致敬，尽管他们在那里并不怎么受欢迎，但他们作为史上最伟大的说唱组合之一，完全当之无愧地获得这一认可！回复：说唱就该是说唱，而不是摇滚乐。说实话这毫无逻辑，应该单独设立一个名人堂，不属于该流派的说唱艺人就不该进摇滚名人堂，除非他们创作过该流派的歌曲。回复：去吃一袋染了爱滋病的迪克吧。接下来呢……你觉得他们是不是还该把种族隔离和奴隶制也带回来？回复：什么？！冷静点，你这个死同性恋，滚去吃你自己的去。没人这么说过。Earth Wind And Fire 是摇滚，他们配得上；Jimmy Hendrix 也是摇滚，但说唱是另一个流派，去补充点常识吧！智障。回复：Prince 也是，而且我认为 Andre 3000 比 Wu-Tang 更够资格。你是有多蠢？想那样表现的话就去拿根绳子上吊吧。摇滚和说唱是两个独立的流派，Wu-Tang 既不是摇滚也不是两者的结合体。如果一个说唱组合没搞过摇滚，就不该入选。更糟的是，很多老牌摇滚乐队反而没被选进去。回复：你是有多蠢。这叫“摇滚乐”名人堂，说唱可不是摇滚乐。按你这蠢逻辑，棒球运动员也该进篮球名人堂了。看你说话的腔调，估计你觉得男人就是女人，而且还挺喜欢男人的吧。回复：那 Bee Gees、Michael Jackson、Ray Charles、Louis Armstrong 为什么就能进？因为他们也不是摇滚乐啊。他们会把各种音乐风格的艺人都选进去，大笨蛋。Andy 闭嘴吧。James Brown 是摇滚，Wu-Tang 可不是。回复：真该在伊斯兰教法下恢复奴隶制，这样你就不会这么嚣张了。回复：嘿，我对此倒没意见，说唱艺人和粉丝应该联合起来，搞一个专门致敬说唱艺人的东西。回复：这一切是从 Run DMC 开始的，他们做出了带有摇滚色彩的唱片，还有 Beastie Boys，甚至 Ice T。但见鬼，如果他们不欢迎说唱，那我也不稀罕呆在那儿……回复：Aerosmith 和 Run DMC 的合作。老实说，我也在想 Eminem 该不该进，就像很多人讨论他在说唱界的地位一样，因为他的粉丝群体以及他更多是在摇滚电台而不是流行电台播放。带有摇滚跨界元素的说唱歌手还可以接受，但问题在于有那么多前辈乐队没能获得荣誉。Lil Wayne 受摇滚影响，他也为后来的艺人打开了大门，XXX 受摇滚影响极深，Trippie Redd 也是如此，Don Toliver 也有这方面的倾向。回复：Lil Uzi 和 Playboi Carti 也是。再次强调，他们和 Wu-Tang、NWA、Eminem 等名字不同，他们身上确实有摇滚乐的影响，完全符合条件。Iron Maiden 花了这么长时间才入选。他们自己流派的人被跳过了，反倒是说唱这种跨界的东西入选了，这根本说不通。回复：不过从另一个角度来看，为什么 Sade、Luther Vandross 之流也在里面？也应该搞一个 R&B 名人堂才对！回复：确实如此。而且显然金属乐队没能入选，主事的人对金属乐队似乎有一种莫名其妙的嫌弃，明明它们也是摇滚乐队。回复：Sade 沾点摇滚边。回复：确实！回复：但这里可不是。Run DMC 还有点道理，Public Enemy 也是，但像 Dre、Eminem、NWA 这样的名字，就完全说不通了。这个流派里其他乐队甚至都没进去，说唱组合却进去了，这毫无道理。反过来在说唱界，摇滚艺人也是不会被接受的，这只是常识，名人堂本来就该致敬该流派的人。回复：质量胜过数量，我的 Emcee 们都在哪？有饮料 ⛽️🍁 止痛药 ⛽️🍁 手枪现货，联系我加电报…@Ghostplug01 回复：💊⛽️冰毒压精力..💊⛽️ 有精力饮品[DRANK] 玛丽简 💊⛽️和止痛药💊⛽️现货，联系我 (+1737*843*5084) 电报…@Ghostplug01 回复：质量胜过数量，我的 Emcee 们都在哪？有饮料 ⛽️🍁 止痛药 ⛽️🍁 手枪现货，联系我加电报…@Ghostplug01 回复",
-        "content_en": "Congrats to the Clan, even though they aren’t very welcomed there, they deserve the recognition of being one of the best hip hop groups ever! Reply Hip hop not rock n roll. It makes no sense honestly there should be a separate hall of fame there should not be hip hop artists in the rock hall of fame unless they made songs for the genre Reply Eat a bag of AIDs infected dicks. What’s next…you think they should bring back segregation and slavery too? Reply What?! Calm your homo ass down go eat your own bag. No one said that. Earth Wind And Fire is rock they fit, Jimmy Hendrix fits he is rock but hip hop is another genre go get educated! Retard. Reply Prince as well and I’d argue Andre 3000 was more qualified than Wu Tang Are you stupid? Go get a rope and hang if you want to behave like that. Rock and hip hop are seperate genres Wu Tang was not rock or a crossover of the 2 genres. If a hip hop group did not do rock they should not be inducted. Even worse older bands are not inducted who are rock artists. Reply Are you stupid. It’s called the “rock and roll” hall of fame, hip hop is not rock and roll. By yojr stupid logic baseball players should be inducted into a basketball hall of fame. Bet you probably think men are women with the way you talk you seem to like dicks Reply So the Bee Gees, Michael Jackson, Ray Charles, Louis Armstrong shouldn’t be in then? Cause they weren’t rock and roll either. They induct all musical acts dumbass. Andy shut up. James Brown is rock, Wu Tang is not. Reply Slavery should be brought back under Sharia Law then you wouldn’t be acting like this. Reply Hey I don’t have a problem with that hip hop artists and fans should get together and create something for honoring hip hop artists. Reply It started with Run DMC, they made records that had rock inspired sounds as well as beastie boyz, even Ice T. But hell if they don’t want hiphop there, I want to be there either… Reply The Aerosmith collab with Run DMC. Honestly I debate if Eminem should be there too and same way many debate his place in rap given his fanbase and being played more on rock stations now pop stations. Rappers that have rock crossover are fine but there are many bands before them not honored which is the issue. Lil Wayne rock influenced and he opened doors again for artists, XXX huge rock influence, Trippie Redd another, and Don Toliver borders on it too. Reply Lil Uzi and Playboi Carti too. Once again they fit they have a rock influence unlike Wu Tang, NWA, Eminem, and other names in this. They weirdly sccept hip hop artists but have issues with other rock bands. Iron Maiden took this long to be inducted. People in their genre they skip but hip hop id being inducted something from another genre it makes no sense. Reply I’m on a flip side though, why are Sade, Luther Vandross, etc in there also? There should be an R&B HOF as well! Reply Exactly. Also apparently metal bands are not inducted theres a weird dislike towards them from the people in charge despite being rock bands. Reply Sade borders on rock. Reply Indeed! Reply But not here. Run DMC made sone sense even Public Enemy but things like this, Dre, Eminem, NWA, it doesn’t make any sense. Other bands in the genre aren’t even in there but hip hop groups are it doesn’t make sense. Vice versa for hip hop the rock artists wouldn’t be accepted it’s just common sense it’s to honor people in said genre. Reply QUALITY OVER QUANTITY WHERE MY EMCEE’S AT ? GOT DRANK ⛽️🍁 PAIN PILLS⛽️🍁 GLOCKS ON DECK HMU AT +17378435084 TELE …@Ghostplug01 Reply 💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01 Reply QUALITY OVER QUANTITY WHERE MY EMCEE’S AT ? GOT DRANK ⛽️🍁 PAIN PILLS⛽️🍁 GLOCKS ON DECK HMU AT +17378435084 TELE …@Ghostplug01 Reply"
-      },
-      {
-        "type": "text",
-        "content": "向这个说唱组合致敬，尽管他们在那里并不怎么受欢迎，但他们作为史上最伟大的说唱组合之一，完全当之无愧地获得这一认可！",
-        "content_en": "Congrats to the Clan, even though they aren’t very welcomed there, they deserve the recognition of being one of the best hip hop groups ever!"
-      },
-      {
-        "type": "text",
-        "content": "说唱就该是说唱，而不是摇滚乐。说实话这毫无逻辑，应该单独设立一个名人堂，不属于该流派的说唱艺人就不该进摇滚名人堂，除非他们创作过该流派的歌曲。回复：去吃一袋染了爱滋病的迪克吧。接下来呢……你觉得他们是不是还该把种族隔离和奴隶制也带回来？回复：什么？！冷静点，你这个死同性恋，滚去吃你自己的去。没人这么说过。Earth Wind And Fire 是摇滚，他们配得上；Jimmy Hendrix 也是摇滚，但说唱是另一个流派，去补充点常识吧！智障。回复：Prince 也是，而且我认为 Andre 3000 比 Wu-Tang 更够资格。你是有多蠢？想那样表现的话就去拿根绳子上吊吧。摇滚和说唱是两个独立的流派，Wu-Tang 既不是摇滚也不是两者的结合体。如果一个说唱组合没搞过摇滚，就不该入选。更糟的是，很多老牌摇滚乐队反而没被选进去。回复：你是有多蠢。这叫“摇滚乐”名人堂，说唱可不是摇滚乐。按你这蠢逻辑，棒球运动员也该进篮球名人堂了。看你说话的腔调，估计你觉得男人就是女人，而且还挺喜欢男人的吧。回复：那 Bee Gees、Michael Jackson、Ray Charles、Louis Armstrong 为什么就能进？因为他们也不是摇滚乐啊。他们会把各种音乐风格的艺人都选进去，大笨蛋。Andy 闭嘴吧。James Brown 是摇滚，Wu-Tang 可不是。回复：真该在伊斯兰教法下恢复奴隶制，这样你就不会这么嚣张了。回复：嘿，我对此倒没意见，说唱艺人和粉丝应该联合起来，搞一个专门致敬说唱艺人的东西。回复：这一切是从 Run DMC 开始的，他们做出了带有摇滚色彩的唱片，还有 Beastie Boys，甚至 Ice T。但见鬼，如果他们不欢迎说唱，那我也不稀罕呆在那儿……回复：Aerosmith 和 Run DMC 的合作。老实说，我也在想 Eminem 该不该进，就像很多人讨论他在说唱界的地位一样，因为他的粉丝群体以及他更多是在摇滚电台而不是流行电台播放。带有摇滚跨界元素的说唱歌手还可以接受，但问题在于有那么多前辈乐队没能获得荣誉。Lil Wayne 受摇滚影响，他也为后来的艺人打开了大门，XXX 受摇滚影响极深，Trippie Redd 也是如此，Don Toliver 也有这方面的倾向。回复：Lil Uzi 和 Playboi Carti 也是。再次强调，他们和 Wu-Tang、NWA、Eminem 等名字不同，他们身上确实有摇滚乐的影响，完全符合条件。Iron Maiden 花了这么长时间才入选。他们自己流派的人被跳过了，反倒是说唱这种跨界的东西入选了，这根本说不通。回复：不过从另一个角度来看，为什么 Sade、Luther Vandross 之流也在里面？也应该搞一个 R&B 名人堂才对！回复：确实如此。而且显然金属乐队没能入选，主事的人对金属乐队似乎有一种莫名其妙的嫌弃，明明它们也是摇滚乐队。回复：Sade 沾点摇滚边。回复：确实！",
-        "content_en": "Hip hop not rock n roll. It makes no sense honestly there should be a separate hall of fame there should not be hip hop artists in the rock hall of fame unless they made songs for the genre Reply Eat a bag of AIDs infected dicks. What’s next…you think they should bring back segregation and slavery too? Reply What?! Calm your homo ass down go eat your own bag. No one said that. Earth Wind And Fire is rock they fit, Jimmy Hendrix fits he is rock but hip hop is another genre go get educated! Retard. Reply Prince as well and I’d argue Andre 3000 was more qualified than Wu Tang Are you stupid? Go get a rope and hang if you want to behave like that. Rock and hip hop are seperate genres Wu Tang was not rock or a crossover of the 2 genres. If a hip hop group did not do rock they should not be inducted. Even worse older bands are not inducted who are rock artists. Reply Are you stupid. It’s called the “rock and roll” hall of fame, hip hop is not rock and roll. By yojr stupid logic baseball players should be inducted into a basketball hall of fame. Bet you probably think men are women with the way you talk you seem to like dicks Reply So the Bee Gees, Michael Jackson, Ray Charles, Louis Armstrong shouldn’t be in then? Cause they weren’t rock and roll either. They induct all musical acts dumbass. Andy shut up. James Brown is rock, Wu Tang is not. Reply Slavery should be brought back under Sharia Law then you wouldn’t be acting like this. Reply Hey I don’t have a problem with that hip hop artists and fans should get together and create something for honoring hip hop artists. Reply It started with Run DMC, they made records that had rock inspired sounds as well as beastie boyz, even Ice T. But hell if they don’t want hiphop there, I want to be there either… Reply The Aerosmith collab with Run DMC. Honestly I debate if Eminem should be there too and same way many debate his place in rap given his fanbase and being played more on rock stations now pop stations. Rappers that have rock crossover are fine but there are many bands before them not honored which is the issue. Lil Wayne rock influenced and he opened doors again for artists, XXX huge rock influence, Trippie Redd another, and Don Toliver borders on it too. Reply Lil Uzi and Playboi Carti too. Once again they fit they have a rock influence unlike Wu Tang, NWA, Eminem, and other names in this. They weirdly sccept hip hop artists but have issues with other rock bands. Iron Maiden took this long to be inducted. People in their genre they skip but hip hop id being inducted something from another genre it makes no sense. Reply I’m on a flip side though, why are Sade, Luther Vandross, etc in there also? There should be an R&B HOF as well! Reply Exactly. Also apparently metal bands are not inducted theres a weird dislike towards them from the people in charge despite being rock bands. Reply Sade borders on rock. Reply Indeed! Reply"
-      },
-      {
-        "type": "text",
-        "content": "说唱就该是说唱，而不是摇滚乐。说实话这毫无逻辑，应该单独设立一个名人堂，不属于该流派的说唱艺人就不该进摇滚名人堂，除非他们创作过该流派的歌曲",
-        "content_en": "Hip hop not rock n roll. It makes no sense honestly there should be a separate hall of fame there should not be hip hop artists in the rock hall of fame unless they made songs for the genre"
-      },
-      {
-        "type": "text",
-        "content": "去吃一袋染了爱滋病的迪克吧。接下来呢……你觉得他们是不是还该把种族隔离和奴隶制也带回来？回复：什么？！冷静点，你这个死同性恋，滚去吃你自己的去。没人这么说过。Earth Wind And Fire 是摇滚，他们配得上；Jimmy Hendrix 也是摇滚，但说唱是另一个流派，去补充点常识吧！智障。回复：Prince 也是，而且我认为 Andre 3000 比 Wu-Tang 更够资格",
-        "content_en": "Eat a bag of AIDs infected dicks. What’s next…you think they should bring back segregation and slavery too? Reply What?! Calm your homo ass down go eat your own bag. No one said that. Earth Wind And Fire is rock they fit, Jimmy Hendrix fits he is rock but hip hop is another genre go get educated! Retard. Reply Prince as well and I’d argue Andre 3000 was more qualified than Wu Tang Are you stupid? Go get a rope and hang if you want to behave like that. Rock and hip hop are seperate genres Wu Tang was not rock or a crossover of the 2 genres. If a hip hop group did not do rock they should not be inducted. Even worse older bands are not inducted who are rock artists. Reply Are you stupid. It’s called the “rock and roll” hall of fame, hip hop is not rock and roll. By yojr stupid logic baseball players should be inducted into a basketball hall of fame. Bet you probably think men are women with the way you talk you seem to like dicks Reply So the Bee Gees, Michael Jackson, Ray Charles, Louis Armstrong shouldn’t be in then? Cause they weren’t rock and roll either. They induct all musical acts dumbass. Andy shut up. James Brown is rock, Wu Tang is not. Reply Slavery should be brought back under Sharia Law then you wouldn’t be acting like this. Reply"
-      },
-      {
-        "type": "text",
-        "content": "去吃一袋染了爱滋病的迪克吧。接下来呢……你觉得他们是不是还该把种族隔离和奴隶制也带回来？",
-        "content_en": "Eat a bag of AIDs infected dicks. What’s next…you think they should bring back segregation and slavery too?"
-      },
-      {
-        "type": "text",
-        "content": "什么？！冷静点，你这个死同性恋，滚去吃你自己的去。没人这么说过。Earth Wind And Fire 是摇滚，他们配得上；Jimmy Hendrix 也是摇滚，但说唱是另一个流派，去补充点常识吧！智障。",
-        "content_en": "What?! Calm your homo ass down go eat your own bag. No one said that. Earth Wind And Fire is rock they fit, Jimmy Hendrix fits he is rock but hip hop is another genre go get educated! Retard. Reply Prince as well and I’d argue Andre 3000 was more qualified than Wu Tang"
-      },
-      {
-        "type": "text",
-        "content": "什么？！冷静点，你这个死同性恋，滚去吃你自己的去。没人这么说过。Earth Wind And Fire 是摇滚，他们配得上；Jimmy Hendrix 也是摇滚，但说唱是另一个流派，去补充点常识吧！智障。",
-        "content_en": "What?! Calm your homo ass down go eat your own bag. No one said that. Earth Wind And Fire is rock they fit, Jimmy Hendrix fits he is rock but hip hop is another genre go get educated! Retard."
-      },
-      {
-        "type": "text",
-        "content": "Prince 也是，而且我认为 Andre 3000 比 Wu-Tang 更够资格",
-        "content_en": "Prince as well and I’d argue Andre 3000 was more qualified than Wu Tang"
-      },
-      {
-        "type": "text",
-        "content": "你是有多蠢？想那样表现的话就去拿根绳子上吊吧。摇滚和说唱是两个独立的流派，Wu-Tang 既不是摇滚也不是两者的结合体。如果一个说唱组合没搞过摇滚，就不该入选。更糟的是，很多老牌摇滚乐队反而没被选进去。回复",
-        "content_en": "Are you stupid? Go get a rope and hang if you want to behave like that. Rock and hip hop are seperate genres Wu Tang was not rock or a crossover of the 2 genres. If a hip hop group did not do rock they should not be inducted. Even worse older bands are not inducted who are rock artists. Reply"
-      },
-      {
-        "type": "text",
-        "content": "你是有多蠢？想那样表现的话就去拿根绳子上吊吧。摇滚和说唱是两个独立的流派，Wu-Tang 既不是摇滚也不是两者的结合体。如果一个说唱组合没搞过摇滚，就不该入选。更糟的是，很多老牌摇滚乐队反而没被选进去。",
-        "content_en": "Are you stupid? Go get a rope and hang if you want to behave like that. Rock and hip hop are seperate genres Wu Tang was not rock or a crossover of the 2 genres. If a hip hop group did not do rock they should not be inducted. Even worse older bands are not inducted who are rock artists."
-      },
-      {
-        "type": "text",
-        "content": "你是有多蠢。这叫“摇滚乐”名人堂，说唱可不是摇滚乐。按你这蠢逻辑，棒球运动员也该进篮球名人堂了。看你说话的腔调，估计你觉得男人就是女人，而且还挺喜欢男人的吧。回复：那 Bee Gees、Michael Jackson、Ray Charles、Louis Armstrong 为什么就能进？因为他们也不是摇滚乐啊。他们会把各种音乐风格的艺人都选进去，大笨蛋。",
-        "content_en": "Are you stupid. It’s called the “rock and roll” hall of fame, hip hop is not rock and roll. By yojr stupid logic baseball players should be inducted into a basketball hall of fame. Bet you probably think men are women with the way you talk you seem to like dicks Reply So the Bee Gees, Michael Jackson, Ray Charles, Louis Armstrong shouldn’t be in then? Cause they weren’t rock and roll either. They induct all musical acts dumbass."
-      },
-      {
-        "type": "text",
-        "content": "你们是不是脑子有病。这叫“摇滚”名人堂，说唱根本不是摇滚。按照你们这群蠢货的逻辑，棒球运动员也该进篮球名人堂了。看你说话这德行，怕不是连男女都分不清，看你挺喜欢男根的。",
-        "content_en": "Are you stupid. It’s called the “rock and roll” hall of fame, hip hop is not rock and roll. By yojr stupid logic baseball players should be inducted into a basketball hall of fame. Bet you probably think men are women with the way you talk you seem to like dicks"
-      },
-      {
-        "type": "text",
-        "content": "那 Bee Gees、Michael Jackson、Ray Charles、Louis Armstrong 就不该进咯？因为他们也不是摇滚啊。这地方本来就会把各种音乐流派的艺人都选进去，你这个白痴。",
-        "content_en": "So the Bee Gees, Michael Jackson, Ray Charles, Louis Armstrong shouldn’t be in then? Cause they weren’t rock and roll either. They induct all musical acts dumbass."
-      },
-      {
-        "type": "text",
-        "content": "Andy 闭嘴吧。James Brown 是摇滚，Wu-Tang 可不是。回复",
-        "content_en": "Andy shut up. James Brown is rock, Wu Tang is not. Reply"
-      },
-      {
-        "type": "text",
-        "content": "Andy 闭嘴吧。James Brown 是摇滚，Wu-Tang 可不是。",
-        "content_en": "Andy shut up. James Brown is rock, Wu Tang is not."
-      },
-      {
-        "type": "text",
-        "content": "真该在沙里亚法案下恢复奴隶制，这样你就不会在这儿上蹿下跳了。回复",
-        "content_en": "Slavery should be brought back under Sharia Law then you wouldn’t be acting like this. Reply"
-      },
-      {
-        "type": "text",
-        "content": "真该在沙里亚法案下恢复奴隶制，这样你就不会在这儿上蹿下跳了。",
-        "content_en": "Slavery should be brought back under Sharia Law then you wouldn’t be acting like this."
-      },
-      {
-        "type": "text",
-        "content": "嘿，我对这个倒没意见，说唱艺人和粉丝完全可以自己搞个组织来致敬说唱歌手。回复",
-        "content_en": "Hey I don’t have a problem with that hip hop artists and fans should get together and create something for honoring hip hop artists. Reply"
-      },
-      {
-        "type": "text",
-        "content": "嘿，我对这个倒没意见，说唱艺人和粉丝完全可以自己搞个组织来致敬说唱歌手。",
-        "content_en": "Hey I don’t have a problem with that hip hop artists and fans should get together and create something for honoring hip hop artists."
-      },
-      {
-        "type": "text",
-        "content": "这一切是从 Run DMC 开始的，他们做过融入摇滚元素的唱片，Beastie Boys 也是，还有 Ice T。但说实话，如果他们不欢迎说唱，那我也不稀罕去…… 回复 Run DMC 和 Aerosmith 的合作。说实话，我也在想 Eminem 该不该进，就像很多人讨论他在说唱界地位时提到的那样，他的粉丝群体庞大，而且比起流行电台，现在 rock 电台放他的歌更多。有摇滚跨界风格的说唱歌手倒还说得过去，但问题是前面还有那么多乐队没被致敬呢。Lil Wayne 受过摇滚影响，他也为后来的艺人打开了大门，XXX 受摇滚影响极深，Trippie Redd 也是一个，Don Toliver 也沾点边。回复 Lil Uzi 和 Playboi Carti 也是。话说回来，他们确实符合条件，因为他们身上有摇滚影响，不像 Wu-Tang、N.W.A、Eminem 和这名单里的其他名字。奇怪的是他们挺乐意接纳说唱歌手，反倒对其他真正的摇滚乐队百般挑剔。Iron Maiden 混到这么久才入选。他们自己流派的人被跳过，反倒是把其他流派的说唱歌手选进去，这根本说不通。",
-        "content_en": "It started with Run DMC, they made records that had rock inspired sounds as well as beastie boyz, even Ice T. But hell if they don’t want hiphop there, I want to be there either… Reply The Aerosmith collab with Run DMC. Honestly I debate if Eminem should be there too and same way many debate his place in rap given his fanbase and being played more on rock stations now pop stations. Rappers that have rock crossover are fine but there are many bands before them not honored which is the issue. Lil Wayne rock influenced and he opened doors again for artists, XXX huge rock influence, Trippie Redd another, and Don Toliver borders on it too. Reply Lil Uzi and Playboi Carti too. Once again they fit they have a rock influence unlike Wu Tang, NWA, Eminem, and other names in this. They weirdly sccept hip hop artists but have issues with other rock bands. Iron Maiden took this long to be inducted. People in their genre they skip but hip hop id being inducted something from another genre it makes no sense. Reply"
-      },
-      {
-        "type": "text",
-        "content": "这一切是从 Run DMC 开始的，他们做过融入摇滚元素的唱片，Beastie Boys 也是，还有 Ice T。但说实话，如果他们不欢迎说唱，那我也不稀罕去……",
-        "content_en": "It started with Run DMC, they made records that had rock inspired sounds as well as beastie boyz, even Ice T. But hell if they don’t want hiphop there, I want to be there either…"
-      },
-      {
-        "type": "text",
-        "content": "Run DMC 和 Aerosmith 的合作。说实话，我也在想 Eminem 该不该进，就像很多人讨论他在说唱界地位时提到的那样，他的粉丝群体庞大，而且比起流行电台，现在 rock 电台放他的歌更多。有摇滚跨界风格的说唱歌手倒还说得过去，但问题是前面还有那么多乐队没被致敬呢。Lil Wayne 受过摇滚影响，他也为后来的艺人打开了大门，XXX 受摇滚影响极深，Trippie Redd 也是一个，Don Toliver 也沾点边。回复 Lil Uzi 和 Playboi Carti 也是。话说回来，他们确实符合条件，因为他们身上有摇滚影响，不像 Wu-Tang、N.W.A、Eminem 和这名单里的其他名字。",
-        "content_en": "The Aerosmith collab with Run DMC. Honestly I debate if Eminem should be there too and same way many debate his place in rap given his fanbase and being played more on rock stations now pop stations. Rappers that have rock crossover are fine but there are many bands before them not honored which is the issue. Lil Wayne rock influenced and he opened doors again for artists, XXX huge rock influence, Trippie Redd another, and Don Toliver borders on it too. Reply Lil Uzi and Playboi Carti too. Once again they fit they have a rock influence unlike Wu Tang, NWA, Eminem, and other names in this."
-      },
-      {
-        "type": "text",
-        "content": "Run DMC 和 Aerosmith 的合作。说实话，我也在想 Eminem 该不该进，就像很多人讨论他在说唱界地位时提到的那样，他的粉丝群体庞大，而且比起流行电台，现在 rock 电台放他的歌更多。有摇滚跨界风格的说唱歌手倒还说得过去，但问题是前面还有那么多乐队没被致敬呢。Lil Wayne 受过摇滚影响，他也为后来的艺人打开了大门，XXX 受摇滚影响极深，Trippie Redd 也是一个，Don Toliver 也沾点边。",
-        "content_en": "The Aerosmith collab with Run DMC. Honestly I debate if Eminem should be there too and same way many debate his place in rap given his fanbase and being played more on rock stations now pop stations. Rappers that have rock crossover are fine but there are many bands before them not honored which is the issue. Lil Wayne rock influenced and he opened doors again for artists, XXX huge rock influence, Trippie Redd another, and Don Toliver borders on it too."
-      },
-      {
-        "type": "text",
-        "content": "Lil Uzi 和 Playboi Carti 也是如此。他们再次展现出了摇滚影响力，这与 Wu-Tang、N.W.A、Eminem 以及名单中的其他名字不同。",
-        "content_en": "Lil Uzi and Playboi Carti too. Once again they fit they have a rock influence unlike Wu Tang, NWA, Eminem, and other names in this."
-      },
-      {
-        "type": "text",
-        "content": "他们奇怪地接受了说唱歌手，却对其他摇滚乐队百般挑剔。Iron Maiden 花了这么长时间才入选。他们自己领域的代表人物被跳过，而说唱却被纳入进来，这属于跨界，根本说不通。回复",
-        "content_en": "They weirdly sccept hip hop artists but have issues with other rock bands. Iron Maiden took this long to be inducted. People in their genre they skip but hip hop id being inducted something from another genre it makes no sense. Reply"
-      },
-      {
-        "type": "text",
-        "content": "他们奇怪地接受了说唱歌手，却对其他摇滚乐队百般挑剔。Iron Maiden 花了这么长时间才入选。他们自己领域的代表人物被跳过，而说唱却被纳入进来，这属于跨界，根本说不通。",
-        "content_en": "They weirdly sccept hip hop artists but have issues with other rock bands. Iron Maiden took this long to be inducted. People in their genre they skip but hip hop id being inducted something from another genre it makes no sense."
-      },
-      {
-        "type": "text",
-        "content": "不过从另一方面来看，为什么 Sade、Luther Vandross 等人也在里面？这里本该也设立一个 R&B 名人堂才对！回复 确实如此。而且显然金属乐队一直没能入选，尽管它们是摇滚乐队，但负责评选的人对它们似乎有一种莫名的反感。回复 Sade 沾点摇滚边。回复",
-        "content_en": "I’m on a flip side though, why are Sade, Luther Vandross, etc in there also? There should be an R&B HOF as well! Reply Exactly. Also apparently metal bands are not inducted theres a weird dislike towards them from the people in charge despite being rock bands. Reply Sade borders on rock. Reply"
-      },
-      {
-        "type": "text",
-        "content": "不过从另一方面来看，为什么 Sade、Luther Vandross 等人也在里面？这里本该也设立一个 R&B 名人堂才对！",
-        "content_en": "I’m on a flip side though, why are Sade, Luther Vandross, etc in there also? There should be an R&B HOF as well!"
-      },
-      {
-        "type": "text",
-        "content": "确实如此。而且显然金属乐队一直没能入选，尽管它们是摇滚乐队，但负责评选的人对它们似乎有一种莫名的反感。回复",
-        "content_en": "Exactly. Also apparently metal bands are not inducted theres a weird dislike towards them from the people in charge despite being rock bands. Reply"
-      },
-      {
-        "type": "text",
-        "content": "确实如此。而且显然金属乐队一直没能入选，尽管它们是摇滚乐队，但负责评选的人对它们似乎有一种莫名的反感。",
-        "content_en": "Exactly. Also apparently metal bands are not inducted theres a weird dislike towards them from the people in charge despite being rock bands."
-      },
-      {
-        "type": "text",
-        "content": "Sade 沾点摇滚边。回复",
-        "content_en": "Sade borders on rock. Reply"
-      },
-      {
-        "type": "text",
-        "content": "Sade 沾点摇滚边。",
-        "content_en": "Sade borders on rock."
-      },
-      {
-        "type": "text",
-        "content": "但在这里可说不通。Run-D.M.C. 还有 Public Enemy 稍微还能理解，但像 Dr. Dre、Eminem、N.W.A 这种就完全说不通了。同类型里其他真正的乐队都还没进名人堂，反倒是说唱组合先进去了，这根本没道理。反过来在说唱界，摇滚艺人也不会被接纳，这本该是常识，名人堂应该用来致敬该流派内部的人。回复",
-        "content_en": "But not here. Run DMC made sone sense even Public Enemy but things like this, Dre, Eminem, NWA, it doesn’t make any sense. Other bands in the genre aren’t even in there but hip hop groups are it doesn’t make sense. Vice versa for hip hop the rock artists wouldn’t be accepted it’s just common sense it’s to honor people in said genre. Reply"
-      },
-      {
-        "type": "text",
-        "content": "但在这里可说不通。Run-D.M.C. 还有 Public Enemy 稍微还能理解，但像 Dr. Dre、Eminem、N.W.A 这种就完全说不通了。同类型里其他真正的乐队都还没进名人堂，反倒是说唱组合先进去了，这根本没道理。反过来在说唱界，摇滚艺人也不会被接纳，这本该是常识，名人堂应该用来致敬该流派内部的人。",
-        "content_en": "But not here. Run DMC made sone sense even Public Enemy but things like this, Dre, Eminem, NWA, it doesn’t make any sense. Other bands in the genre aren’t even in there but hip hop groups are it doesn’t make sense. Vice versa for hip hop the rock artists wouldn’t be accepted it’s just common sense it’s to honor people in said genre."
-      },
-      {
-        "type": "text",
-        "content": "质量重于数量，我的 MC 们都在哪？有美酒 ⛽️🍁 止痛药 ⛽️🍁 Glock 手枪随时待命，联系我电报 @Ghostplug01 回复",
-        "content_en": "QUALITY OVER QUANTITY WHERE MY EMCEE’S AT ? GOT DRANK ⛽️🍁 PAIN PILLS⛽️🍁 GLOCKS ON DECK HMU AT +17378435084 TELE …@Ghostplug01 Reply"
-      },
-      {
-        "type": "text",
-        "content": "重质不重量，我的说唱歌手都在哪？这里有酒、大麻、止痛药和格洛克手枪，随时待命，通过 Telegram 联系我：+17378435084，@Ghostplug01",
-        "content_en": "QUALITY OVER QUANTITY WHERE MY EMCEE’S AT ? GOT DRANK ⛽️🍁 PAIN PILLS⛽️🍁 GLOCKS ON DECK HMU AT +17378435084 TELE …@Ghostplug01"
-      },
-      {
-        "type": "text",
-        "content": "冰镇糖浆，这里有止咳水、大麻和止痛药随时供应，联系方式：(+1737*843*5084)，电报同号……@Ghostplug01 回复",
-        "content_en": "💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01 Reply"
-      },
-      {
-        "type": "text",
-        "content": "冰镇糖浆，这里有止咳水、大麻和止痛药随时供应，联系方式：(+1737*843*5084)，电报同号……@Ghostplug01",
-        "content_en": "💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01"
-      },
-      {
-        "type": "text",
-        "content": "早就该进去了。回复：他们是个说唱组合，又不是摇滚乐队。这叫摇滚名人堂。回复：兄弟你说得对，这是摇滚名人堂，不是嘻哈名人堂。",
-        "content_en": "About time Reply They are a hip hop group not a rock group. Its called rock and roll hall of fame. Reply Your right brother .rock and roll not hip-hop hall of fame Reply"
-      },
-      {
-        "type": "text",
-        "content": "他们是个说唱组合，又不是摇滚乐队。这叫摇滚名人堂。回复：兄弟你说得对，这是摇滚名人堂，不是嘻哈名人堂。",
-        "content_en": "They are a hip hop group not a rock group. Its called rock and roll hall of fame. Reply Your right brother .rock and roll not hip-hop hall of fame Reply"
-      },
-      {
-        "type": "text",
-        "content": "他们是个说唱组合，又不是摇滚乐队。这叫摇滚名人堂。",
-        "content_en": "They are a hip hop group not a rock group. Its called rock and roll hall of fame."
-      },
-      {
-        "type": "text",
-        "content": "兄弟你说得对，这是摇滚名人堂，不是嘻哈名人堂。回复",
-        "content_en": "Your right brother .rock and roll not hip-hop hall of fame Reply"
       }
     ],
     "category": "review",
@@ -3021,211 +1941,6 @@
         "type": "text",
         "content": "这位“Planet Rock”的热门单曲制作人从未对该诉讼做出回应，并在 2025 年因未能出庭而输掉了这起民事诉讼。原告获得了缺席判决。",
         "content_en": "The “Planet Rock” hitmaker never responded to the lawsuit and lost the civil case in 2025 after failing to show up in court. The alleged victim was awarded a default judgement."
-      },
-      {
-        "type": "heading",
-        "content": "关于“ Afrika Bambaataa Dies At 68 ”的 20 条评论",
-        "content_en": "20 thoughts on “ Afrika Bambaataa Dies At 68 ”"
-      },
-      {
-        "type": "text",
-        "content": "除了 Drake 之外，他也是我成长过程中的偶像。向这位伟人致敬，愿他安息。",
-        "content_en": "That was my idol growing up besides Drake. RIP to a great man. Reply Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work. ONLY FOR AGE( 30+ )PEOPLE available to you… Teb My Name Reply Crazy how people completely sold him out and the dude who accused him even said he was lying. Thats why the hip hop scene and people in it are completely broken, it can’t even look at themselves for wrong and supports injustices in their communities and their own people dying. Reply 💥Got that LEAN🔌, PEPTIDES 🔥 ABORTION PILLS, OXY 💊, PERKS 💊, XANS 💊, HYDROS 💊, DRANK 🔥💦CLONE CARDS ♠️GLOCKS…📱TEXT..(737)843-5084 Email 📧 dr.steve999@.com Reply 💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck. Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01 Reply 💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01 Reply"
-      },
-      {
-        "type": "text",
-        "content": "除了 Drake 之外，他也是我成长过程中的偶像。向这位伟人致敬，愿他安息。",
-        "content_en": "That was my idol growing up besides Drake. RIP to a great man."
-      },
-      {
-        "type": "text",
-        "content": "人们在该平台上每小时可赚取 90 多美元。非常棒！你可以自主选择工作时间、工作量以及想要参与的项目。工作全天候 24/7/365 全年无休。如果你符合我们长期项目的资格并能展示高质量的工作成果，将会有几乎无限的工作机会。仅限 30 岁以上人群……输入我的名字回复。",
-        "content_en": "Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work. ONLY FOR AGE( 30+ )PEOPLE available to you… Teb My Name Reply"
-      },
-      {
-        "type": "text",
-        "content": "人们在该平台上每小时可赚取 90 多美元。非常棒！你可以自主选择工作时间、工作量以及想要参与的项目。工作全天候 24/7/365 全年无休。如果你符合我们长期项目的资格并能展示高质量的工作成果，将会有几乎无限的工作机会。",
-        "content_en": "Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work."
-      },
-      {
-        "type": "text",
-        "content": "仅限 30 岁以上人群",
-        "content_en": "ONLY FOR AGE( 30+ )PEOPLE"
-      },
-      {
-        "type": "text",
-        "content": "为你提供……输入我的名字",
-        "content_en": "available to you… Teb My Name"
-      },
-      {
-        "type": "text",
-        "content": "太疯狂了，人们竟然彻底背叛了他，而那个指控他的人甚至承认自己说了谎。这就是为什么说唱圈及身处其中的人已经彻底烂透了，他们甚至无法正视自身的错误，反而纵容社区内的不公以及自己同胞的死亡。",
-        "content_en": "Crazy how people completely sold him out and the dude who accused him even said he was lying. Thats why the hip hop scene and people in it are completely broken, it can’t even look at themselves for wrong and supports injustices in their communities and their own people dying. Reply"
-      },
-      {
-        "type": "text",
-        "content": "太疯狂了，人们竟然彻底背叛了他，而那个指控他的人甚至承认自己说了谎。这就是为什么说唱圈及身处其中的人已经彻底烂透了，他们甚至无法正视自身的错误，反而纵容社区内的不公以及自己同胞的死亡。",
-        "content_en": "Crazy how people completely sold him out and the dude who accused him even said he was lying. Thats why the hip hop scene and people in it are completely broken, it can’t even look at themselves for wrong and supports injustices in their communities and their own people dying."
-      },
-      {
-        "type": "text",
-        "content": "💥有货 LEAN🔌、多肽 🔥 堕胎药、氧可酮 💊、Percocet 💊、阿普唑仑 💊、氢可酮 💊、糖浆 🔥💦 克隆卡 ♠️ 格洛克手枪……📱短信联系..(737)843-5084 邮箱 📧 dr.steve999@.com",
-        "content_en": "💥Got that LEAN🔌, PEPTIDES 🔥 ABORTION PILLS, OXY 💊, PERKS 💊, XANS 💊, HYDROS 💊, DRANK 🔥💦CLONE CARDS ♠️GLOCKS…📱TEXT..(737)843-5084 Email 📧 dr.steve999@.com Reply"
-      },
-      {
-        "type": "text",
-        "content": "💥有货 LEAN🔌、多肽 🔥 堕胎药、氧可酮 💊、Percocet 💊、阿普唑仑 💊、氢可酮 💊、糖浆 🔥💦 克隆卡 ♠️ 格洛克手枪……📱短信联系..(737)843-5084 邮箱 📧 dr.steve999@.com",
-        "content_en": "💥Got that LEAN🔌, PEPTIDES 🔥 ABORTION PILLS, OXY 💊, PERKS 💊, XANS 💊, HYDROS 💊, DRANK 🔥💦CLONE CARDS ♠️GLOCKS…📱TEXT..(737)843-5084 Email 📧 dr.steve999@.com"
-      },
-      {
-        "type": "text",
-        "content": "💊⛽️冰毒和 Lean..💊⛽️ 手头有 Lean[糖浆]、大麻 💊⛽️ 和止痛药 💊⛽️。请通过 (+1737*843*5084) 电报联系我……@Ghostplug01",
-        "content_en": "💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck. Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01 Reply"
-      },
-      {
-        "type": "text",
-        "content": "💊⛽️冰毒和 Lean..💊⛽️ 手头有 Lean[糖浆]、大麻 💊⛽️ 和止痛药 💊⛽️。请通过 (+1737*843*5084) 电报联系我……@Ghostplug01",
-        "content_en": "💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck. Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01"
-      },
-      {
-        "type": "text",
-        "content": "💊⛽️冰毒盖过止咳水..💊⛽️ 手头有止咳水[DRANK]、大麻💊⛽️和止痛药💊⛽️ 随时联系我 (+1737*843*5084) 电报……@Ghostplug01 回复",
-        "content_en": "💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01 Reply"
-      },
-      {
-        "type": "text",
-        "content": "💊⛽️冰毒盖过止咳水..💊⛽️ 手头有止咳水[DRANK]、大麻💊⛽️和止痛药💊⛽️ 随时联系我 (+1737*843*5084) 电报……@Ghostplug01",
-        "content_en": "💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01"
-      },
-      {
-        "type": "text",
-        "content": "是的，没人会为这个恋童癖哭泣！希望他在地狱里腐烂 回复",
-        "content_en": "Yeah nobody is going to cry over this child molester! Hope he’ll rot in hell Reply"
-      },
-      {
-        "type": "text",
-        "content": "是的，没人会为这个恋童癖哭泣！希望他在地狱里腐烂",
-        "content_en": "Yeah nobody is going to cry over this child molester! Hope he’ll rot in hell"
-      },
-      {
-        "type": "text",
-        "content": "他不是对小孩下手了吗。哈哈，这些就是你们的偶像。你们以为这些人是超级英雄，因为他们踩着节拍朗诵呐喊诗。再见吧，恋童癖。回复",
-        "content_en": "Didn’t he touch children. LOL these are your idols. You think these people are superheroes because they do slam poetry to a beat. Bye bye pedo. Reply"
-      },
-      {
-        "type": "text",
-        "content": "他不是对小孩下手了吗。哈哈，这些就是你们的偶像。你们以为这些人是超级英雄，因为他们踩着节拍朗诵呐喊诗。再见吧，恋童癖。",
-        "content_en": "Didn’t he touch children. LOL these are your idols. You think these people are superheroes because they do slam poetry to a beat. Bye bye pedo."
-      },
-      {
-        "type": "text",
-        "content": "黑人和同性恋直到今天依然如此 回复 是的，我们就是，而且为此感到骄傲。回复",
-        "content_en": "The blacks and the homos still true to this day Reply Yes we are and proud of it too. Reply"
-      },
-      {
-        "type": "text",
-        "content": "黑人和同性恋直到今天依然如此",
-        "content_en": "The blacks and the homos still true to this day"
-      },
-      {
-        "type": "text",
-        "content": "是的，我们就是，而且为此感到骄傲。回复",
-        "content_en": "Yes we are and proud of it too. Reply"
-      },
-      {
-        "type": "text",
-        "content": "是的，我们就是，而且为此感到骄傲。",
-        "content_en": "Yes we are and proud of it too."
-      },
-      {
-        "type": "text",
-        "content": "Diddy 也对小孩子下手了，而你们整天都在大喊释放 Diddy。我猜你们只是讨厌穷白人恋童癖，而不是黑人恋童癖。无语 回复 只是好奇……谁在喊“释放 Diddy”？除了几个怪胎或水军，我没看到任何有分量的人在喊“释放 Diddy”，除了 Kanye 这个疯子 回复 主要是匿民和他的多重人格。别理他。他只是一个痴迷的屁股海盗、Diddy 和 Drake 的粉丝男孩。回复 没错。我把他给忘了。他绝对是个同性恋 回复",
-        "content_en": "Diddy touched kids too and y’all keep screaming Free Diddy all day long. Guess y’all only hate the poor white chomos than the black ones. SMH Reply Just curious.. who was screaming “Free Diddy” ? Other than a few weirdos or people trolling, I haven’t seen anyone of relevance screaming “Free Diddy” other than Kanye’s crazy ass Reply Anonymous and his multiple personalities mainly. Ignore him. He’s just an obsessed butt pirate Diddy and Drake fanboy. Reply True. I forgot about him. He’s definitely gay Reply"
-      },
-      {
-        "type": "text",
-        "content": "Diddy 也对小孩子下手了，而你们整天都在大喊释放 Diddy。我猜你们只是讨厌穷白人恋童癖，而不是黑人恋童癖。无语",
-        "content_en": "Diddy touched kids too and y’all keep screaming Free Diddy all day long. Guess y’all only hate the poor white chomos than the black ones. SMH"
-      },
-      {
-        "type": "text",
-        "content": "只是好奇……到底是谁在喊“释放 Diddy”？除了几个怪咖或者喷子，我没看到任何有分量的人在喊“释放 Diddy”，除了 Kanye 这个疯子。回复：匿名者和他分裂的多重人格，主要就是他。别理他。他只是个痴迷的 Diddy 和 Drake 粉丝小男孩。回复：真的。我都把他忘了。他绝对是个同性恋。回复",
-        "content_en": "Just curious.. who was screaming “Free Diddy” ? Other than a few weirdos or people trolling, I haven’t seen anyone of relevance screaming “Free Diddy” other than Kanye’s crazy ass Reply Anonymous and his multiple personalities mainly. Ignore him. He’s just an obsessed butt pirate Diddy and Drake fanboy. Reply True. I forgot about him. He’s definitely gay Reply"
-      },
-      {
-        "type": "text",
-        "content": "只是好奇……到底是谁在喊“释放 Diddy”？",
-        "content_en": "Just curious.. who was screaming “Free Diddy” ?"
-      },
-      {
-        "type": "text",
-        "content": "除了几个怪咖或者喷子，我没看到任何有分量的人在喊“释放 Diddy”，除了 Kanye 这个疯子。",
-        "content_en": "Other than a few weirdos or people trolling, I haven’t seen anyone of relevance screaming “Free Diddy” other than Kanye’s crazy ass"
-      },
-      {
-        "type": "text",
-        "content": "匿名者和他分裂的多重人格，主要就是他。别理他。他只是个痴迷的 Diddy 和 Drake 粉丝小男孩。回复：真的。我都把他忘了。他绝对是个同性恋。回复",
-        "content_en": "Anonymous and his multiple personalities mainly. Ignore him. He’s just an obsessed butt pirate Diddy and Drake fanboy. Reply True. I forgot about him. He’s definitely gay Reply"
-      },
-      {
-        "type": "text",
-        "content": "匿名者和他分裂的多重人格，主要就是他。别理他。他只是个痴迷的 Diddy 和 Drake 粉丝小男孩。",
-        "content_en": "Anonymous and his multiple personalities mainly. Ignore him. He’s just an obsessed butt pirate Diddy and Drake fanboy."
-      },
-      {
-        "type": "text",
-        "content": "真的。我都把他忘了。他绝对是个同性恋。回复",
-        "content_en": "True. I forgot about him. He’s definitely gay Reply"
-      },
-      {
-        "type": "text",
-        "content": "真的。我都把他忘了。他绝对是个同性恋。",
-        "content_en": "True. I forgot about him. He’s definitely gay"
-      },
-      {
-        "type": "text",
-        "content": "所以他显然跟那个小孩鬼混过………要不然他就是在物色并诱导他们……而且是同性恋，不要女孩………他看起来就像那种会杀了你和你家人的人………回复：是的，用戳死他们的方式。他终于可以烂在地狱里了，那里的恶魔可以轮流对他做同样的事，直到永远。回复",
-        "content_en": "so he was fucking around with that one kid apparently……….. Otherwise he was grooming them……. And gay no girls………. He looks like someone who would kill you and your family…….. Reply Yeah by poking them to death. He can finally rot in hell where the demons can take turns doing the same to him for eternity. Reply"
-      },
-      {
-        "type": "text",
-        "content": "所以他显然跟那个小孩鬼混过………要不然他就是在物色并诱导他们……而且是同性恋，不要女孩………他看起来就像那种会杀了你和你家人的人………",
-        "content_en": "so he was fucking around with that one kid apparently……….. Otherwise he was grooming them……. And gay no girls………. He looks like someone who would kill you and your family…….."
-      },
-      {
-        "type": "text",
-        "content": "是的，用戳死他们的方式。他终于可以烂在地狱里了，那里的恶魔可以轮流对他做同样的事，直到永远。回复",
-        "content_en": "Yeah by poking them to death. He can finally rot in hell where the demons can take turns doing the same to him for eternity. Reply"
-      },
-      {
-        "type": "text",
-        "content": "是的，用戳死他们的方式。他终于可以烂在地狱里了，那里的恶魔可以轮流对他做同样的事，直到永远。",
-        "content_en": "Yeah by poking them to death. He can finally rot in hell where the demons can take turns doing the same to him for eternity."
-      },
-      {
-        "type": "text",
-        "content": "这个“男人”是个恋童癖 💯 回复",
-        "content_en": "This “man” was a diddler 💯 Reply"
-      },
-      {
-        "type": "text",
-        "content": "这个“男人”是个恋童癖 💯",
-        "content_en": "This “man” was a diddler 💯"
-      },
-      {
-        "type": "text",
-        "content": "他是个对儿童图谋不轨的人。回复 像我一样回复",
-        "content_en": "He was a chomo. Reply Like myself Reply"
-      },
-      {
-        "type": "text",
-        "content": "把那层白色的奶油抹满我的脸！回复",
-        "content_en": "Spread that white cream all over my face! Reply"
-      },
-      {
-        "type": "text",
-        "content": "把那层白色的奶油抹满我的脸！",
-        "content_en": "Spread that white cream all over my face!"
       }
     ],
     "category": "review",
@@ -3280,11 +1995,6 @@
         "type": "text",
         "content": "此外，Yasiin Bey（曾用名 Mos Def）在 Substack 频道上发布了一首罕见的 Freestyle，改编自 Future、Metro Boomin 和 Kendrick Lamar 的“Like That”（下方可听片段）；BossMan Dlow 和 Joyner Lucas 都推出了众星云集的全新作品；Doechii 与 Lady Gaga、Kehlani 与 Missy Elliott 也带来了惊喜联动。",
         "content_en": "Elsewhere, Yasiin Bey (fka Mos Def) delivers a rare freestyle over Future, Metro Boomin and Kendrick Lamar’s “Like That” (via his Substack channel, but a snippet can be heard below), BossMan Dlow and Joyner Lucas both drop star-studded projects, and there are surprise link-ups between Doechii and Lady Gaga, and Kehlani and Missy Elliott ."
-      },
-      {
-        "type": "text",
-        "content": "以下是本周最佳说唱专辑和歌曲推荐。",
-        "content_en": "Check out the best new rap albums and songs below."
       },
       {
         "type": "heading",
@@ -3617,191 +2327,6 @@
         "type": "text",
         "content": "在 Shiesty 的听证会上，FBI 特工 Pamela Hanson 透露，调查人员依赖了案发当晚在说唱歌手安全人员报警后，Gucci 及其他受害者向警察所作的陈述。",
         "content_en": "During Shiesty’s court hearing, FBI Special Agent Pamela Hanson revealed that investigators relied on statements that Gucci and the other alleged victims told cops after being called to the studio by a member of the rapper’s security on the night of the incident."
-      },
-      {
-        "type": "heading",
-        "content": "关于“ Gucci Mane Disses Pooh Shiesty & Big30 On “Crash Dummy”: Listen ”的 66 条评论",
-        "content_en": "66 thoughts on “ Gucci Mane Disses Pooh Shiesty & Big30 On “Crash Dummy”: Listen ”"
-      },
-      {
-        "type": "text",
-        "content": "所以这兄弟自己暴露了……他向警方告发了 Pooh，在 Pooh 被羁押期间还搞这一出，却假装自己很街头？这简直是小丑行为。回复 人们在这个平台上每小时可以赚 90 多美元。太棒了！你可以自由选择工作时间、工作量以及你想参与的项目。全天候 24/7/365 随时有活干。如果你符合我们长期项目的资格并能展示出高质量的工作，几乎会有无限的工作机会。仅限 30 岁以上人群……说出我的名字 回复 那 5 个人可不是 Pooh 的全部手下，他还有更多人，Gucci 最好小心点，他表面装硬气其实心里虚得很，他表现得像个女人，这在黑人男性中很常见，真可悲。唱片公司可能会抛弃 Gucci，否则他就暴露自己是联邦线人了，你绝对逃不掉这一劫，他向联邦调查局告发了 Pooh，在遭到网络猛烈抨击后又退缩了，现在他居然发了这首歌，等于变相把 Pooh 供了出来。没人能干出这种事。如果他没被关进去，他就是个联邦线人。回复 换作你会怎么做？回复 我知道你是个碧池……回复 那根本不是什么 Diss 曲，那是 Gucci 老婆送上的实锤录音告密！回复 *放屁* 回复 闭嘴吧，碧池！😂😂😂 回复 哈哈，Pooh Shiesty是个智障……回复 💊⛽️这是 Lean 加冰……💊⛽️ 手头有 Lean [药水] 大麻 💊⛽️和止痛药💊⛽️ 随时供应，联系我 (+1737*843*5084) 电报……@Ghostplug01 回复",
-        "content_en": "So bro exposed himself…. He ratted on Pooh then does this while Pooh in holding but pretends to be hood? This is clown shit Reply Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work. ONLY FOR AGE( 30+ )PROPLE available to you… Teb My Name Reply Those 5 are not Pooh’s only people he has more Gucci better be scared he’s playing tough but really scared he acts like a female this is female behavior very common in black men sadly. The label might drop Gucci if not he gets exposed as a fed no way you get away with this he told on Pooh to the feds then after the online backlash backs out now he puts this out basically telling on Pooh. No one could do this. If he is not jailed he is a fed. Reply What would you have done? Reply I know you a bitch… Reply That wasn’t a diss that was a snitch on record courtesy of Gucci’s wife! Reply *Farts* Reply Shaddup, bitch!😂😂😂 Reply Lol, Pooh Shiesty is an idiot… Reply 💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01 Reply"
-      },
-      {
-        "type": "text",
-        "content": "所以这兄弟自己暴露了……他向警方告发了 Pooh，在 Pooh 被羁押期间还搞这一出，却假装自己很街头？这简直是小丑行为",
-        "content_en": "So bro exposed himself…. He ratted on Pooh then does this while Pooh in holding but pretends to be hood? This is clown shit"
-      },
-      {
-        "type": "text",
-        "content": "人们在这个平台上每小时可以赚 90 多美元。太棒了！你可以自由选择工作时间、工作量以及你想参与的项目。全天候 24/7/365 随时有活干。如果你符合我们长期项目的资格并能展示出高质量的工作，几乎会有无限的工作机会。仅限 30 岁以上人群……说出我的名字 回复",
-        "content_en": "Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work. ONLY FOR AGE( 30+ )PROPLE available to you… Teb My Name Reply"
-      },
-      {
-        "type": "text",
-        "content": "人们在这个平台上每小时可以赚 90 多美元。太棒了！你可以自由选择工作时间、工作量以及你想参与的项目。全天候 24/7/365 随时有活干。如果你符合我们长期项目的资格并能展示出高质量的工作，几乎会有无限的工作机会。",
-        "content_en": "Peoples make $90+ per hour on the platform. Very! You choose when to work, how much to work, and which projects you’d like to work on. Work is available 24/7/365. If you qualify for our long-running projects and 1am demonstrate high-quality work, there will be virtually unlimited work."
-      },
-      {
-        "type": "text",
-        "content": "仅限 30 岁以上人群",
-        "content_en": "ONLY FOR AGE( 30+ )PROPLE"
-      },
-      {
-        "type": "text",
-        "content": "随时为您服务……说出我的名字",
-        "content_en": "available to you… Teb My Name"
-      },
-      {
-        "type": "text",
-        "content": "那 5 个人可不是 Pooh 的全部手下，他还有更多人，Gucci 最好小心点，他表面装硬气其实心里虚得很，他表现得像个女人，这在黑人男性中很常见，真可悲。唱片公司可能会抛弃 Gucci，否则他就暴露自己是联邦线人了，你绝对逃不掉这一劫，他向联邦调查局告发了 Pooh，在遭到网络猛烈抨击后又退缩了，现在他居然发了这首歌，等于变相把 Pooh 供了出来。没人能干出这种事。如果他没被关进去，他就是个联邦线人。回复 换作你会怎么做？回复 我知道你是个碧池……回复",
-        "content_en": "Those 5 are not Pooh’s only people he has more Gucci better be scared he’s playing tough but really scared he acts like a female this is female behavior very common in black men sadly. The label might drop Gucci if not he gets exposed as a fed no way you get away with this he told on Pooh to the feds then after the online backlash backs out now he puts this out basically telling on Pooh. No one could do this. If he is not jailed he is a fed. Reply What would you have done? Reply I know you a bitch… Reply"
-      },
-      {
-        "type": "text",
-        "content": "那 5 个人可不是 Pooh 的全部手下，他还有更多人，Gucci 最好小心点，他表面装硬气其实心里虚得很，他表现得像个女人，这在黑人男性中很常见，真可悲。唱片公司可能会抛弃 Gucci，否则他就暴露自己是联邦线人了，你绝对逃不掉这一劫，他向联邦调查局告发了 Pooh，在遭到网络猛烈抨击后又退缩了，现在他居然发了这首歌，等于变相把 Pooh 供了出来。没人能干出这种事。如果他没被关进去，他就是个联邦线人。",
-        "content_en": "Those 5 are not Pooh’s only people he has more Gucci better be scared he’s playing tough but really scared he acts like a female this is female behavior very common in black men sadly. The label might drop Gucci if not he gets exposed as a fed no way you get away with this he told on Pooh to the feds then after the online backlash backs out now he puts this out basically telling on Pooh. No one could do this. If he is not jailed he is a fed."
-      },
-      {
-        "type": "text",
-        "content": "换作你会怎么做？回复",
-        "content_en": "What would you have done? Reply"
-      },
-      {
-        "type": "text",
-        "content": "换作你会怎么做？",
-        "content_en": "What would you have done?"
-      },
-      {
-        "type": "text",
-        "content": "我知道你是个碧池……回复",
-        "content_en": "I know you a bitch… Reply"
-      },
-      {
-        "type": "text",
-        "content": "我知道你是个碧池……",
-        "content_en": "I know you a bitch…"
-      },
-      {
-        "type": "text",
-        "content": "那根本不是什么 Diss 曲，那是 Gucci 的老婆在录音里当告密者呢！回复 *Farts* 回复",
-        "content_en": "That wasn’t a diss that was a snitch on record courtesy of Gucci’s wife! Reply *Farts* Reply"
-      },
-      {
-        "type": "text",
-        "content": "那根本不是什么 Diss 曲，那是 Gucci 的老婆在录音里当告密者呢！",
-        "content_en": "That wasn’t a diss that was a snitch on record courtesy of Gucci’s wife!"
-      },
-      {
-        "type": "text",
-        "content": "闭嘴吧，婊子！😂😂😂 回复",
-        "content_en": "Shaddup, bitch!😂😂😂 Reply"
-      },
-      {
-        "type": "text",
-        "content": "闭嘴吧，婊子！😂😂😂",
-        "content_en": "Shaddup, bitch!😂😂😂"
-      },
-      {
-        "type": "text",
-        "content": "笑死，Pooh Shiesty 就是个白痴…… 回复",
-        "content_en": "Lol, Pooh Shiesty is an idiot… Reply"
-      },
-      {
-        "type": "text",
-        "content": "笑死，Pooh Shiesty 就是个白痴……",
-        "content_en": "Lol, Pooh Shiesty is an idiot…"
-      },
-      {
-        "type": "text",
-        "content": "💊⛽️Its Ice Over Lean..💊⛽️ 手头有 Lean[DRANK]、大麻 💊⛽️和止痛药💊⛽️，随时有货，通过 (+1737*843*5084) 联系统我 TELEGRAM…@Ghostplug01 回复",
-        "content_en": "💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01 Reply"
-      },
-      {
-        "type": "text",
-        "content": "💊⛽️Its Ice Over Lean..💊⛽️ 手头有 Lean[DRANK]、大麻 💊⛽️和止痛药💊⛽️，随时有货，通过 (+1737*843*5084) 联系统我 TELEGRAM…@Ghostplug01",
-        "content_en": "💊⛽️Its Ice Over Lean..💊⛽️ Got Lean[DRANK] Mary-Jane 💊⛽️and Pain Pills💊⛽️ on deck Hit me at (+1737*843*5084) TELEGRAM…@Ghostplug01"
-      },
-      {
-        "type": "text",
-        "content": "Gucci 早就过气了，这就是 Hopsin，他是个叛徒！他要是没坐牢，那他就是个联邦线人！回复 还有你妈长得真丑，你想表达什么？ 回复",
-        "content_en": "Gucci been gone this is Hopsin and he a rat! If he ain’t jailed then he a fed too! Reply And your mom is ugly, what’s your point? Reply"
-      },
-      {
-        "type": "text",
-        "content": "Gucci 早就过气了，这就是 Hopsin，他是个叛徒！他要是没坐牢，那他就是个联邦线人！",
-        "content_en": "Gucci been gone this is Hopsin and he a rat! If he ain’t jailed then he a fed too!"
-      },
-      {
-        "type": "text",
-        "content": "还有你妈长得真丑，你想表达什么？ 回复",
-        "content_en": "And your mom is ugly, what’s your point? Reply"
-      },
-      {
-        "type": "text",
-        "content": "还有你妈长得真丑，你想表达什么？",
-        "content_en": "And your mom is ugly, what’s your point?"
-      },
-      {
-        "type": "text",
-        "content": "兄弟，这简直是告密狗，我们就是那群从来没见过一万美元的笨蛋。你们这群人根本没见过钱。你们从来没进过监狱，当你们的小平民英雄表现得像个文明人时，你们就气急败坏。这就是为什么你们彻底是白痴。四十七条染色体。回复 James K. Polk —— 一个白人男子，因为他的丈夫/父亲不让他和家里的狗发生关系而感到愤怒。回复",
-        "content_en": "bRo DuN sNitChEd DoG We Dem dUmB NiGNoGs wHo DuN nEvEr HaD MoRe ThaN $10k aT OnCe. You people have never had money. You’ve never been to prison and you get mad when your little superheroes act civilized. This is why you are complete NIGNOGS. FORTY SEVEN CHROMOSOMES. Reply James K. Polk – Caucasian man angry because his husband/dad won’t let him fuck the family dog. Reply"
-      },
-      {
-        "type": "text",
-        "content": "兄弟，这简直是告密狗，我们就是那群从来没见过一万美元的笨蛋。你们这群人根本没见过钱。你们从来没进过监狱，当你们的小平民英雄表现得像个文明人时，你们就气急败坏。这就是为什么你们彻底是白痴。四十七条染色体。",
-        "content_en": "bRo DuN sNitChEd DoG We Dem dUmB NiGNoGs wHo DuN nEvEr HaD MoRe ThaN $10k aT OnCe. You people have never had money. You’ve never been to prison and you get mad when your little superheroes act civilized. This is why you are complete NIGNOGS. FORTY SEVEN CHROMOSOMES."
-      },
-      {
-        "type": "text",
-        "content": "James K. Polk —— 一个白人男子，因为他的丈夫/父亲不让他和家里的狗发生关系而感到愤怒。回复",
-        "content_en": "James K. Polk – Caucasian man angry because his husband/dad won’t let him fuck the family dog. Reply"
-      },
-      {
-        "type": "text",
-        "content": "James K. Polk —— 一个白人男子，因为他的丈夫/父亲不让他和家里的狗发生关系而感到愤怒。",
-        "content_en": "James K. Polk – Caucasian man angry because his husband/dad won’t let him fuck the family dog."
-      },
-      {
-        "type": "text",
-        "content": "婊子加叛徒。他等到 Pooh 被拘留了才发这首歌。回复 我在这个评论上放了个屁。回复",
-        "content_en": "Bitch and a rat. He waited for Pooh to be in custody to release this. Reply I farted on this comment. Reply"
-      },
-      {
-        "type": "text",
-        "content": "婊子加叛徒。他等到 Pooh 被拘留了才发这首歌。",
-        "content_en": "Bitch and a rat. He waited for Pooh to be in custody to release this."
-      },
-      {
-        "type": "text",
-        "content": "我在这个评论上放了个屁。回复",
-        "content_en": "I farted on this comment. Reply"
-      },
-      {
-        "type": "text",
-        "content": "我在这个评论上放了个屁。",
-        "content_en": "I farted on this comment."
-      },
-      {
-        "type": "text",
-        "content": "亚特兰大太惨了，所有那些以前假装混街头的郊区人都跑来为 Gucci 辩护。就在被抢劫前一个星期他说自己不信奉告密，现在他却去告密了。你没法为他辩护，他的职业生涯是靠街头名声建立起来的，然后签下了 Pooh 这种真正混过的人却坑了人家，这本来是可以预料的，但去告密说明他就是个懦夫，更糟的是现在还干这种事。回复 你个蠢货……怎么能因为一个人的行为就说一整座城市都完蛋了呢……你妈当初真该把你吞下去……回复 你妈才真惨。她在外面为了火腿三明治给人口交呢……😂回复",
-        "content_en": "ATL down bad and all thr suburb people that used to claim street shit all defending Gucci. A week before getting robbed he said he didn’t believe in telling now he snitching. You can’t defend him he built his career on street shit, then signed someone actually about that life with Pooh and screwed him over it was to be expected but to snitch that shows he a bitch and worse now do this. Reply U dumbazz… how a whole damm city down off 1 man’s action…ya moms should’ve swallowed cha… Reply Yo mama down bad. She out here buffing helmets for ham sandwiches…😂 Reply"
-      },
-      {
-        "type": "text",
-        "content": "亚特兰大太惨了，所有那些以前假装混街头的郊区人都跑来为 Gucci 辩护。就在被抢劫前一个星期他说自己不信奉告密，现在他却去告密了。你没法为他辩护，他的职业生涯是靠街头名声建立起来的，然后签下了 Pooh 这种真正混过的人却坑了人家，这本来是可以预料的，但去告密说明他就是个懦夫，更糟的是现在还干这种事。",
-        "content_en": "ATL down bad and all thr suburb people that used to claim street shit all defending Gucci. A week before getting robbed he said he didn’t believe in telling now he snitching. You can’t defend him he built his career on street shit, then signed someone actually about that life with Pooh and screwed him over it was to be expected but to snitch that shows he a bitch and worse now do this."
-      },
-      {
-        "type": "text",
-        "content": "你个蠢货……怎么能因为一个人的行为就说一整座城市都完蛋了呢……你妈当初真该把你吞下去……回复",
-        "content_en": "U dumbazz… how a whole damm city down off 1 man’s action…ya moms should’ve swallowed cha… Reply"
-      },
-      {
-        "type": "text",
-        "content": "你个蠢货……怎么能因为一个人的行为就说一整座城市都完蛋了呢……你妈当初真该把你吞下去……",
-        "content_en": "U dumbazz… how a whole damm city down off 1 man’s action…ya moms should’ve swallowed cha…"
       }
     ],
     "category": "review",

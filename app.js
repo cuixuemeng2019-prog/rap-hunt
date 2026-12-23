@@ -156,6 +156,12 @@ async function loadJsonSafe(path, fallback = []) {
   }
 }
 
+function toTimestamp(iso) {
+  if (!iso) return 0;
+  const t = Date.parse(iso);
+  return Number.isNaN(t) ? 0 : t;
+}
+
 function dedupeByUrl(items) {
   const seen = new Set();
   const out = [];
@@ -164,7 +170,7 @@ function dedupeByUrl(items) {
     seen.add(it.url);
     out.push(it);
   }
-  out.sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')));
+  out.sort((a, b) => toTimestamp(b.published_at) - toTimestamp(a.published_at));
   return out;
 }
 
@@ -265,10 +271,10 @@ function filterList(baseList) {
       const ra = a.rating != null && Number(a.rating) > 0 ? Number(a.rating) : -1;
       const rb = b.rating != null && Number(b.rating) > 0 ? Number(b.rating) : -1;
       if (rb !== ra) return rb - ra;
-      return String(b.published_at || '').localeCompare(String(a.published_at || ''));
+      return toTimestamp(b.published_at) - toTimestamp(a.published_at);
     });
   } else {
-    list.sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')));
+    list.sort((a, b) => toTimestamp(b.published_at) - toTimestamp(a.published_at));
   }
   return list;
 }
@@ -326,10 +332,8 @@ function renderTickerStrip() {
 
 function selectHeroItems(officialNews) {
   if (officialNews.length < 3) return [];
-  const withReliableImg = officialNews.filter((it) => isReliableHeroImage(it.image));
-  const others = officialNews.filter((it) => !isReliableHeroImage(it.image));
-  const ordered = [...withReliableImg, ...others];
-  return ordered.slice(0, 5);
+  // 严格按照发布时间从最新到最旧排列，不按图片域名打乱顺序
+  return officialNews.slice(0, 5);
 }
 
 function renderHeroMosaic(officialNews) {
