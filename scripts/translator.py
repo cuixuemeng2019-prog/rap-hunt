@@ -796,6 +796,12 @@ def translate_release_details(items: list[dict], cache_path: Optional[Path] = No
         print(f"  [Translator] 已翻译 {len(pending_phrases)} 条新音乐简要与曲目分组标题")
 
     # 回填结果（Gemini 译文优先，无 API Key 或漏译时自动使用确定性短语翻译兜底）
+    def _polish_desc_zh(zh: str) -> str:
+        s = (zh or "").strip()
+        if s == "新":
+            return "新音乐"
+        return re.sub(r"^新\s*/", "新音乐 /", s)
+
     for it in items:
         if not isinstance(it, dict):
             continue
@@ -804,6 +810,7 @@ def translate_release_details(items: list[dict], cache_path: Optional[Path] = No
             src = rd["description"].strip()
             if not _has_chinese(rd.get("description_zh") or ""):
                 rd["description_zh"] = phrase_cache.get(src) or _fallback_translate_release_phrase(src)
+            rd["description_zh"] = _polish_desc_zh(rd.get("description_zh") or "")
         for trk in it.get("tracklist") or []:
             if isinstance(trk, dict) and trk.get("type") == "section" and trk.get("text"):
                 src = trk["text"].strip()

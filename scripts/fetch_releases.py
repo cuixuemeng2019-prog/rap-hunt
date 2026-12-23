@@ -347,20 +347,20 @@ def parse_release_detail_html(
                 if raw_key in ("tracklist", "track list", "tracks"):
                     in_tracklist = True
                     if val and TRACK_LINE_RE.match(val):
-                        tracklist.append({"type": "track", "text": val})
+                        tracklist.append({"type": "track", "text": re.sub(r"\.(?:mp3|flac|m4a|wav)$", "", val, flags=re.I).strip()})
                     continue
 
             # 若未显式出现 Tracklist: 标题但直接出现编号曲目（部分 HipHopa 页面）
             if TRACK_LINE_RE.match(line):
                 in_tracklist = True
-                tracklist.append({"type": "track", "text": line})
+                tracklist.append({"type": "track", "text": re.sub(r"\.(?:mp3|flac|m4a|wav)$", "", line, flags=re.I).strip()})
                 continue
         else:
             # 曲目列表内遇到网盘/音质提示立即终止
             if re.search(r"\b(?:turbobit|rapidgator|hitfile|katfile|320\s*kbps|download\s+from|mirror)\b", line, re.I):
                 break
             if TRACK_LINE_RE.match(line):
-                tracklist.append({"type": "track", "text": line})
+                tracklist.append({"type": "track", "text": re.sub(r"\.(?:mp3|flac|m4a|wav)$", "", line, flags=re.I).strip()})
                 continue
             # 识别曲目分组小标题（如 "10 Year Anniversary:"、"Bonus Tracks:"、"Disc 2:"）
             if len(line) <= 84 and (
