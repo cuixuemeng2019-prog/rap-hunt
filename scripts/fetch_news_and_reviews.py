@@ -481,7 +481,11 @@ BASE_JUNK_SELECTORS = (
 )
 
 SOURCE_EXTRA_JUNK_SELECTORS = {
-    "AllHipHop": "[class*='interaction' i], [class*='reply' i], [class*='after-entry' i]",
+    "AllHipHop": (
+        "header, .entry-header, .post-header, .article-header, .entry-meta, .post-meta, "
+        ".entry-excerpt, .post-excerpt, .subheadline, .standfirst, "
+        "[class*='interaction' i], [class*='reply' i], [class*='after-entry' i]"
+    ),
     "XXL Mag": (
         ".gallery, [class*='gallery' i], [class*='video' i], [class*='embed' i], "
         "[class*='external' i], [class*='listicle' i], [class*='promo' i], [class*='card' i]"
@@ -495,6 +499,15 @@ SOURCE_EXTRA_JUNK_SELECTORS = {
         "[class*='promo' i], [class*='more-news' i], [class*='read-more' i], [class*='card' i]"
     ),
 }
+
+# AllHipHop 正文顶部固定出现的“作者 • 发布时间”署名行（其上方为与摘要重复的副标题导语）
+ALLHIPHOP_BYLINE_RE = re.compile(
+    r"^.{2,50}\s*[•·]\s*(?:"
+    r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},\s+\d{4}"
+    r"|\d{4}年\d{1,2}月\d{1,2}日"
+    r")",
+    re.I,
+)
 
 
 def _select_article_container(soup: BeautifulSoup, source_name: str = ""):
@@ -546,6 +559,20 @@ def clean_article_blocks(blocks: list[dict], source_name: str = "") -> list[dict
     is_rs = source_name == "Rolling Stone"
     is_dx = source_name == "HipHopDX"
     is_ahh = source_name == "AllHipHop"
+
+    # 0) AllHipHop：去掉正文顶部与导读重复的副标题导语 + “作者 • 发布时间”署名行
+    if is_ahh:
+        byline_idx = -1
+        for i, b in enumerate(blocks[:4]):
+            if not isinstance(b, dict) or b.get("type") not in ("text", "heading"):
+                continue
+            probe_en = (b.get("content_en") or "").strip()
+            probe_zh = (b.get("content") or "").strip()
+            if ALLHIPHOP_BYLINE_RE.match(probe_en) or ALLHIPHOP_BYLINE_RE.match(probe_zh):
+                byline_idx = i
+                break
+        if byline_idx != -1:
+            blocks = blocks[byline_idx + 1 :]
 
     cleaned: list[dict] = []
     for idx, b in enumerate(blocks):
