@@ -162,7 +162,7 @@ function dedupeReleasesClient(list) {
       kept[dupIdx] = item;
     }
   }
-  return kept.sort((a, b) => getPublishedTimestamp(b.published_at) - getPublishedTimestamp(a.published_at));
+  return kept.sort((a, b) => toTimestamp(b.published_at) - toTimestamp(a.published_at));
 }
 
 function formatRelative(iso) {
