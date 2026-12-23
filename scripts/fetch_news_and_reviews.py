@@ -748,7 +748,7 @@ def enrich_missing_article_images(client: httpx.Client, items: list[dict]) -> No
 
 def main():
     with httpx.Client(headers=HEADERS) as client:
-        x_news = fetch_x_news(client)
+        x_news = fetch_x_news(client, hiphop_filter=is_hiphop_related)
         news_rss = fetch_feed_group(client, NEWS_FEEDS, category="news", limit_per_source=8)
         rss_sources_with_data = {item["source"] for item in news_rss}
         news_html = fetch_html_news(

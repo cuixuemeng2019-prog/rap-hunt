@@ -1,22 +1,22 @@
-"""抓取 X (Twitter) 关注的说唱音乐博主动态。
+"""抓取 X (Twitter) 关注的说唱音乐博主动态（零 API 费用 FxTwitter RSS 为主，兼容 RSSHub 与官方 API）。
 
-支持三种工作模式（按优先级自动检测）：
-1. 用户账号授权模式（Following 时间线）：
-   配置环境变量 X_USER_ACCESS_TOKEN（OAuth 2.0 User Context，含 tweet.read + users.read + follows.read）
-   与 X_USER_ID，自动读取你 X 账号关注列表的最新推文与真实配图。
-2. 指定博主列表模式（App Bearer Token）：
-   配置环境变量 X_BEARER_TOKEN，按 config/x_accounts.json 中的 handles 抓取推文与真实配图。
-3. 零成本 RSS 桥接模式（RSSHub / 自定义 RSS）：
-   配置环境变量 RSSHUB_BASE_URL（如自建 RSSHub 实例）或在 config/x_accounts.json 的 rss_feeds 中填写订阅地址。
+路线 1（默认，零服务器、零 API Key、零费用）：
+1. 读取 config/x_accounts.json 中的 handles（纯说唱/音乐博主）和 mixed_handles（综合博主，自动过滤说唱内容）。
+2. 通过免费 FxTwitter RSS（https://fxtwitter.com/{handle}/feed.xml，失败回退 feed.atom.xml）拉取最新推文。
+3. 自动调用免费公开接口 https://api.fxtwitter.com/{handle}/status/{id} 补全完整正文、引用推文、长文 Article 段落以及全部高清原图（绝不虚构配图）。
+4. 统一规范来源网址为 https://x.com/{handle}/status/{id}。
+
+同时保留路线 2（自建 RSSHub：/twitter/list/{id}、/twitter/home_latest）与官方 X API v2 兼容入口。
 """
 
 import json
 import os
 import re
+import time
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from typing import Optional
+from typing import Callable, Optional
 
 import feedparser
 import httpx
@@ -24,16 +24,36 @@ from bs4 import BeautifulSoup
 
 CONFIG_PATH = Path("config/x_accounts.json")
 X_API_BASE = "https://api.x.com/2"
+FX_API_BASE = "https://api.fxtwitter.com"
+
+FilterFn = Callable[[str, str, str, Optional[list[str]], Optional[list[dict]]], bool]
 
 
 def load_x_config() -> dict:
+    defaults = {
+        "use_fxtwitter_fallback": True,
+        "enrich_via_fxtwitter_api": True,
+        "include_home_timeline": False,
+        "filter_hiphop_for_handles": False,
+        "filter_hiphop_for_lists": True,
+        "list_ids": [],
+        "handles": [],
+        "mixed_handles": [],
+        "rss_feeds": [],
+        "max_tweets_per_handle": 5,
+        "max_tweets_per_list": 25,
+        "max_following_tweets": 30,
+    }
     if not CONFIG_PATH.exists():
-        return {"handles": [], "rss_feeds": [], "max_tweets_per_handle": 4, "max_following_tweets": 30}
+        return defaults
     try:
-        return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+        loaded = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+        if isinstance(loaded, dict):
+            defaults.update(loaded)
+        return defaults
     except Exception as e:
         print(f"  [X] 读取 {CONFIG_PATH} 失败: {e}")
-        return {"handles": [], "rss_feeds": [], "max_tweets_per_handle": 4, "max_following_tweets": 30}
+        return defaults
 
 
 def _clean_tweet_text(text: str) -> str:
@@ -42,18 +62,279 @@ def _clean_tweet_text(text: str) -> str:
     return cleaned
 
 
+def _canonical_x_url(url: str) -> str:
+    """将 fxtwitter / fixupx / vxtwitter / twitter.com 链接统一规范为 https://x.com/..."""
+    u = (url or "").strip()
+    u = re.sub(
+        r"^https?://(?:www\.)?(?:fxtwitter|fixupx|vxtwitter|twitter|xcancel|nitter\.[^/]+)\.com/",
+        "https://x.com/",
+        u,
+        flags=re.I,
+    )
+    return u
+
+
+def _parse_status_parts(url: str) -> tuple[str, str]:
+    m = re.search(r"https?://x\.com/([A-Za-z0-9_]{1,20})/status/(\d+)", url, re.I)
+    if m:
+        return m.group(1), m.group(2)
+    return "", ""
+
+
+def _extract_handle_from_url(url: str, fallback: str = "X博主") -> str:
+    handle, _ = _parse_status_parts(url)
+    if handle:
+        return f"@{handle}"
+    return fallback if fallback.startswith("@") or fallback == "X博主" else f"@{fallback}"
+
+
 def _make_title_from_tweet(handle: str, text: str) -> str:
     base = _clean_tweet_text(text)
+    base = re.sub(r"^(?:RT\s+)?@[A-Za-z0-9_]+:\s*", "", base).strip()
     if len(base) <= 95:
-        return base or f"@{handle} 发布新动态"
-    # 优先在句末截断
+        return base or f"{handle} 发布新动态"
     m = re.match(r"^(.{28,95}?[.!?。！？])", base)
     if m:
         return m.group(1).strip()
     return base[:92].rstrip() + "..."
 
 
-def _parse_v2_tweets_payload(payload: dict) -> list[dict]:
+def _extract_rss_images(entry, soup: BeautifulSoup) -> list[str]:
+    images: list[str] = []
+    seen = set()
+
+    def _add(src: str):
+        u = (src or "").strip()
+        if not u.startswith("http") or u in seen:
+            return
+        if re.search(r"(emoji|twemoji|profile_images|avatar|icon|1x1|pixel)", u, re.I):
+            return
+        seen.add(u)
+        images.append(u)
+
+    for m in entry.get("media_content") or []:
+        _add(m.get("url", ""))
+    for enc in entry.get("enclosures") or []:
+        if (enc.get("type") or "").startswith("image/"):
+            _add(enc.get("href", ""))
+    for img in soup.find_all("img", src=True):
+        _add(img.get("src", ""))
+
+    return images
+
+
+def enrich_tweet_via_fxtwitter_api(client: httpx.Client, item: dict) -> dict:
+    """调用免费公开接口 api.fxtwitter.com/{user}/status/{id} 补全完整推文、引用推文、长文与高清多图。"""
+    handle, status_id = _parse_status_parts(item.get("url", ""))
+    if not handle or not status_id:
+        return item
+
+    api_url = f"{FX_API_BASE}/{handle}/status/{status_id}"
+    try:
+        resp = client.get(api_url, timeout=10.0, follow_redirects=True)
+        if resp.status_code != 200:
+            return item
+        payload = resp.json()
+        tw = payload.get("tweet")
+        if not isinstance(tw, dict):
+            return item
+    except Exception:
+        return item
+
+    blocks: list[dict] = []
+    images: list[str] = []
+    seen_imgs = set()
+
+    def _add_img(url: str, alt: str = ""):
+        u = (url or "").strip()
+        if u.startswith("http") and u not in seen_imgs:
+            seen_imgs.add(u)
+            images.append(u)
+            blocks.append({"type": "image", "url": u, "alt": alt})
+
+    # 1) 完整推文正文（或 X 长文 Article）
+    article = tw.get("article")
+    if isinstance(article, dict) and article.get("title"):
+        art_title = _clean_tweet_text(article.get("title", ""))
+        if art_title:
+            item["title"] = art_title
+        cover_url = ((article.get("cover_media") or {}).get("media_info") or {}).get("original_img_url")
+        if cover_url:
+            _add_img(cover_url, alt=art_title)
+        raw_blocks = ((article.get("content") or {}).get("blocks")) or []
+        for ab in raw_blocks:
+            txt = _clean_tweet_text(ab.get("text", ""))
+            if len(txt) >= 12:
+                btype = "heading" if str(ab.get("type", "")).startswith("header") else "text"
+                blocks.append({"type": btype, "content": txt})
+    else:
+        full_text = _clean_tweet_text(tw.get("text") or "")
+        if full_text:
+            for para in [p.strip() for p in re.split(r"\n{2,}", tw.get("text") or "") if p.strip()]:
+                clean_p = _clean_tweet_text(para)
+                if clean_p:
+                    blocks.append({"type": "text", "content": clean_p})
+            if not blocks:
+                blocks.append({"type": "text", "content": full_text})
+            item["title"] = _make_title_from_tweet(f"@{handle}", full_text)
+            item["summary"] = full_text[:220]
+
+    # 2) 原推全部高清媒体图（photos / videos 封面）
+    media = tw.get("media") or {}
+    for ph in media.get("photos") or []:
+        _add_img(ph.get("url", ""), alt=ph.get("altText") or f"@{handle} 推文配图")
+    for vid in media.get("videos") or []:
+        _add_img(vid.get("thumbnail_url", ""), alt=f"@{handle} 视频封面")
+
+    # 3) 引用推文（Quote Tweet）上下文
+    quote = tw.get("quote")
+    if isinstance(quote, dict):
+        q_author = ((quote.get("author") or {}).get("screen_name")) or ""
+        q_text = _clean_tweet_text(quote.get("text") or "")
+        if q_text:
+            prefix = f"引用 @{q_author}：" if q_author else "引用推文："
+            blocks.append({"type": "text", "content": f"{prefix}{q_text}"})
+        for ph in (quote.get("media") or {}).get("photos") or []:
+            _add_img(ph.get("url", ""), alt=f"@{q_author or handle} 引用推文配图")
+
+    if blocks:
+        item["content_blocks"] = blocks
+    if images:
+        item["image"] = images[0]
+        item["image_type"] = "article"
+
+    author_obj = tw.get("author") or {}
+    if author_obj.get("name"):
+        item["author_name"] = str(author_obj["name"]).strip()
+    if tw.get("likes") is not None or tw.get("retweets") is not None:
+        item["engagement"] = int(tw.get("likes") or 0) + int(tw.get("retweets") or 0) * 2
+
+    return item
+
+
+def _parse_rss_feed(
+    client: httpx.Client,
+    label: str,
+    feed_url: str,
+    limit: int,
+    apply_hiphop_filter: bool = False,
+    hiphop_filter: Optional[FilterFn] = None,
+    enrich_fx_api: bool = False,
+) -> list[dict]:
+    print(f"Fetching [X-rss] {label} -> {feed_url}")
+    try:
+        resp = client.get(feed_url, timeout=14.0, follow_redirects=True)
+        resp.raise_for_status()
+        parsed = feedparser.parse(resp.text)
+    except Exception as e:
+        print(f"  [SKIP] X RSS {label} failed: {e}")
+        return []
+
+    items: list[dict] = []
+    filtered_out = 0
+    seen_urls = set()
+
+    for entry in parsed.entries:
+        if len(items) >= limit:
+            break
+        raw_link = (entry.get("link") or "").strip()
+        link = _canonical_x_url(raw_link)
+        if not link or link in seen_urls:
+            continue
+
+        raw_html = (
+            (entry.get("content")[0].get("value") if entry.get("content") else "")
+            or entry.get("summary")
+            or entry.get("description")
+            or entry.get("title")
+            or ""
+        )
+        soup = BeautifulSoup(raw_html, "html.parser")
+        text = _clean_tweet_text(soup.get_text(" ", strip=True))
+        if len(text) < 16:
+            continue
+        if text.startswith("@") and len(text) < 80:
+            continue
+
+        source_label = _extract_handle_from_url(link, fallback=label)
+        title = _make_title_from_tweet(source_label, text)
+        images = _extract_rss_images(entry, soup)
+
+        blocks: list[dict] = [{"type": "text", "content": text}]
+        for img_url in images:
+            blocks.append({"type": "image", "url": img_url, "alt": f"{source_label} 推文配图"})
+
+        raw_time = entry.get("published") or entry.get("updated")
+        published = datetime.now(timezone.utc).isoformat()
+        if raw_time:
+            try:
+                dt = parsedate_to_datetime(raw_time)
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                published = dt.astimezone(timezone.utc).isoformat()
+            except Exception:
+                pass
+
+        item = {
+            "id": link,
+            "title": title,
+            "url": link,
+            "source": source_label,
+            "source_type": "x",
+            "published_at": published,
+            "summary": text[:220],
+            "image": images[0] if images else None,
+            "image_type": "article" if images else "none",
+            "content_blocks": blocks,
+            "category": "news",
+            "tags": ["X快讯"],
+        }
+
+        if enrich_fx_api:
+            item = enrich_tweet_via_fxtwitter_api(client, item)
+
+        if apply_hiphop_filter and hiphop_filter is not None:
+            if not hiphop_filter(item["title"], item.get("summary", ""), "", None, item.get("content_blocks")):
+                filtered_out += 1
+                continue
+
+        seen_urls.add(link)
+        items.append(item)
+
+    suffix = f" (filtered non-hiphop: {filtered_out})" if apply_hiphop_filter else ""
+    print(f"  [OK] X RSS {label}: {len(items)} items{suffix}")
+    return items
+
+
+def _fetch_fxtwitter_handle(
+    client: httpx.Client,
+    handle: str,
+    limit: int,
+    apply_hiphop_filter: bool,
+    hiphop_filter: Optional[FilterFn],
+    enrich_fx_api: bool,
+) -> list[dict]:
+    """优先尝试 FxTwitter RSS 2.0，若失败则自动回退 Atom 源。"""
+    for suffix in ("feed.xml", "feed.atom.xml"):
+        items = _parse_rss_feed(
+            client,
+            label=f"@{handle}",
+            feed_url=f"https://fxtwitter.com/{handle}/{suffix}",
+            limit=limit,
+            apply_hiphop_filter=apply_hiphop_filter,
+            hiphop_filter=hiphop_filter,
+            enrich_fx_api=enrich_fx_api,
+        )
+        if items:
+            return items
+    return []
+
+
+def _parse_v2_tweets_payload(
+    payload: dict,
+    apply_hiphop_filter: bool = False,
+    hiphop_filter: Optional[FilterFn] = None,
+) -> list[dict]:
     tweets = payload.get("data") or []
     includes = payload.get("includes") or {}
     users_by_id = {u["id"]: u for u in (includes.get("users") or []) if u.get("id")}
@@ -63,7 +344,6 @@ def _parse_v2_tweets_payload(payload: dict) -> list[dict]:
     for tw in tweets:
         tw_id = tw.get("id")
         raw_text = tw.get("text") or ""
-        # 跳过纯转推无评论或过短的回复噪音
         if raw_text.startswith("RT @") and len(raw_text) < 40:
             continue
         author = users_by_id.get(tw.get("author_id"), {})
@@ -89,12 +369,17 @@ def _parse_v2_tweets_payload(payload: dict) -> list[dict]:
         for img_url in images:
             content_blocks.append({"type": "image", "url": img_url, "alt": f"@{handle} 推文配图"})
 
+        title = _make_title_from_tweet(f"@{handle}", clean_body)
+        if apply_hiphop_filter and hiphop_filter is not None:
+            if not hiphop_filter(title, clean_body, "", None, content_blocks):
+                continue
+
         metrics = tw.get("public_metrics") or {}
         published = tw.get("created_at") or datetime.now(timezone.utc).isoformat()
 
         results.append({
             "id": tweet_url,
-            "title": _make_title_from_tweet(handle, clean_body),
+            "title": title,
             "url": tweet_url,
             "source": f"@{handle}",
             "source_type": "x",
@@ -112,7 +397,13 @@ def _parse_v2_tweets_payload(payload: dict) -> list[dict]:
     return results
 
 
-def _fetch_via_user_following(client: httpx.Client, token: str, user_id: str, max_results: int = 30) -> list[dict]:
+def _fetch_via_user_following(
+    client: httpx.Client,
+    token: str,
+    user_id: str,
+    max_results: int = 30,
+    hiphop_filter: Optional[FilterFn] = None,
+) -> list[dict]:
     headers = {"Authorization": f"Bearer {token}"}
     params = {
         "max_results": max(5, min(max_results, 100)),
@@ -127,7 +418,11 @@ def _fetch_via_user_following(client: httpx.Client, token: str, user_id: str, ma
     try:
         resp = client.get(url, headers=headers, params=params, timeout=15.0)
         resp.raise_for_status()
-        items = _parse_v2_tweets_payload(resp.json())
+        items = _parse_v2_tweets_payload(
+            resp.json(),
+            apply_hiphop_filter=True,
+            hiphop_filter=hiphop_filter,
+        )
         print(f"  [OK] X Following timeline: {len(items)} items")
         return items
     except Exception as e:
@@ -140,6 +435,8 @@ def _fetch_via_bearer_handles(
     token: str,
     handles: list[str],
     max_per_handle: int = 4,
+    apply_hiphop_filter: bool = False,
+    hiphop_filter: Optional[FilterFn] = None,
 ) -> list[dict]:
     if not handles:
         return []
@@ -170,7 +467,11 @@ def _fetch_via_bearer_handles(
                 timeout=12.0,
             )
             t_resp.raise_for_status()
-            parsed = _parse_v2_tweets_payload(t_resp.json())[:max_per_handle]
+            parsed = _parse_v2_tweets_payload(
+                t_resp.json(),
+                apply_hiphop_filter=apply_hiphop_filter,
+                hiphop_filter=hiphop_filter,
+            )[:max_per_handle]
             print(f"  [OK] X @{clean_h}: {len(parsed)} items")
             items.extend(parsed)
         except Exception as e:
@@ -178,120 +479,166 @@ def _fetch_via_bearer_handles(
     return items
 
 
-def _fetch_via_rss_bridges(
+def fetch_x_news(
     client: httpx.Client,
-    handles: list[str],
-    rss_feeds: list[str],
-    rsshub_base: str = "",
-    max_per_handle: int = 4,
+    hiphop_filter: Optional[FilterFn] = None,
 ) -> list[dict]:
-    feed_targets: list[tuple[str, str]] = []
-    for u in rss_feeds:
-        if u and u.startswith("http"):
-            feed_targets.append(("X博主", u))
-    if rsshub_base:
-        base = rsshub_base.rstrip("/")
-        for h in handles:
-            clean_h = h.lstrip("@").strip()
-            if clean_h:
-                feed_targets.append((f"@{clean_h}", f"{base}/twitter/user/{clean_h}"))
-
-    if not feed_targets:
-        return []
-
-    items: list[dict] = []
-    for label, feed_url in feed_targets:
-        print(f"Fetching [X-rss] {label} -> {feed_url}")
-        try:
-            resp = client.get(feed_url, timeout=12.0, follow_redirects=True)
-            resp.raise_for_status()
-            parsed = feedparser.parse(resp.text)
-        except Exception as e:
-            print(f"  [SKIP] X RSS {label} failed: {e}")
-            continue
-
-        count = 0
-        for entry in parsed.entries[:max_per_handle]:
-            link = (entry.get("link") or "").strip()
-            raw_html = entry.get("summary") or entry.get("description") or entry.get("title") or ""
-            soup = BeautifulSoup(raw_html, "html.parser")
-            text = _clean_tweet_text(soup.get_text(" ", strip=True))
-            if not link or len(text) < 16:
-                continue
-
-            images = []
-            for img in soup.find_all("img", src=True):
-                src = img["src"].strip()
-                if src.startswith("http") and "emoji" not in src.lower():
-                    images.append(src)
-
-            raw_time = entry.get("published") or entry.get("updated")
-            published = datetime.now(timezone.utc).isoformat()
-            if raw_time:
-                try:
-                    dt = parsedate_to_datetime(raw_time)
-                    if dt.tzinfo is None:
-                        dt = dt.replace(tzinfo=timezone.utc)
-                    published = dt.astimezone(timezone.utc).isoformat()
-                except Exception:
-                    pass
-
-            blocks: list[dict] = [{"type": "text", "content": text}]
-            for img_url in images:
-                blocks.append({"type": "image", "url": img_url, "alt": f"{label} 推文配图"})
-
-            items.append({
-                "id": link,
-                "title": _make_title_from_tweet(label.lstrip("@"), text),
-                "url": link,
-                "source": label,
-                "source_type": "x",
-                "published_at": published,
-                "summary": text[:220],
-                "image": images[0] if images else None,
-                "image_type": "article" if images else "none",
-                "content_blocks": blocks,
-                "category": "news",
-                "tags": ["X快讯"],
-            })
-            count += 1
-        print(f"  [OK] X RSS {label}: {count} items")
-    return items
-
-
-def fetch_x_news(client: httpx.Client) -> list[dict]:
-    """根据已配置的凭据或 RSS 桥接地址抓取 X 关注的说唱音乐博主动态。"""
+    """按配置抓取 X 音乐博主动态：路线 1 免费 FxTwitter RSS + API 补全；同时兼容 RSSHub 与官方 API。"""
     cfg = load_x_config()
+    handles = [h.lstrip("@").strip() for h in (cfg.get("handles") or []) if str(h).strip()]
+    mixed_handles = [h.lstrip("@").strip() for h in (cfg.get("mixed_handles") or []) if str(h).strip()]
+    list_ids = [str(lid).strip() for lid in (cfg.get("list_ids") or []) if str(lid).strip()]
+    rss_feeds = [str(u).strip() for u in (cfg.get("rss_feeds") or []) if str(u).strip().startswith("http")]
+
+    max_per_handle = int(cfg.get("max_tweets_per_handle", 5))
+    max_per_list = int(cfg.get("max_tweets_per_list", 25))
+    max_following = int(cfg.get("max_following_tweets", 30))
+    filter_handles = bool(cfg.get("filter_hiphop_for_handles", False))
+    filter_lists = bool(cfg.get("filter_hiphop_for_lists", True))
+    include_home = bool(cfg.get("include_home_timeline", False))
+    use_fxtwitter = bool(cfg.get("use_fxtwitter_fallback", True))
+    enrich_fx_api = bool(cfg.get("enrich_via_fxtwitter_api", True))
+
+    # 1) 若显式配置了官方 X API 凭证，优先使用官方 API
     user_token = os.getenv("X_USER_ACCESS_TOKEN", "").strip()
     user_id = os.getenv("X_USER_ID", "").strip()
     bearer_token = os.getenv("X_BEARER_TOKEN", "").strip()
-    rsshub_base = os.getenv("RSSHUB_BASE_URL", "").strip()
 
     if user_token and user_id:
         return _fetch_via_user_following(
             client,
             token=user_token,
             user_id=user_id,
-            max_results=int(cfg.get("max_following_tweets", 30)),
+            max_results=max_following,
+            hiphop_filter=hiphop_filter,
         )
 
     if bearer_token:
-        return _fetch_via_bearer_handles(
+        items = _fetch_via_bearer_handles(
             client,
             token=bearer_token,
-            handles=cfg.get("handles") or [],
-            max_per_handle=int(cfg.get("max_tweets_per_handle", 4)),
+            handles=handles,
+            max_per_handle=max_per_handle,
+            apply_hiphop_filter=filter_handles,
+            hiphop_filter=hiphop_filter,
+        )
+        items.extend(
+            _fetch_via_bearer_handles(
+                client,
+                token=bearer_token,
+                handles=mixed_handles,
+                max_per_handle=max_per_handle,
+                apply_hiphop_filter=True,
+                hiphop_filter=hiphop_filter,
+            )
+        )
+        return items
+
+    # 2) 零 API 费用方案：RSSHub（如已配） + 自定义 RSS + 免费 FxTwitter RSS（路线 1）
+    collected: list[dict] = []
+    rsshub_base = os.getenv("RSSHUB_BASE_URL", "").strip().rstrip("/")
+
+    if rsshub_base:
+        for lid in list_ids:
+            collected.extend(
+                _parse_rss_feed(
+                    client,
+                    label=f"X List #{lid[-6:]}",
+                    feed_url=f"{rsshub_base}/twitter/list/{lid}",
+                    limit=max_per_list,
+                    apply_hiphop_filter=filter_lists,
+                    hiphop_filter=hiphop_filter,
+                    enrich_fx_api=enrich_fx_api,
+                )
+            )
+        if include_home:
+            collected.extend(
+                _parse_rss_feed(
+                    client,
+                    label="X Following",
+                    feed_url=f"{rsshub_base}/twitter/home_latest",
+                    limit=max_following,
+                    apply_hiphop_filter=True,
+                    hiphop_filter=hiphop_filter,
+                    enrich_fx_api=enrich_fx_api,
+                )
+            )
+        if not list_ids and not include_home:
+            for h in handles:
+                collected.extend(
+                    _parse_rss_feed(
+                        client,
+                        label=f"@{h}",
+                        feed_url=f"{rsshub_base}/twitter/user/{h}",
+                        limit=max_per_handle,
+                        apply_hiphop_filter=filter_handles,
+                        hiphop_filter=hiphop_filter,
+                        enrich_fx_api=enrich_fx_api,
+                    )
+                )
+            for h in mixed_handles:
+                collected.extend(
+                    _parse_rss_feed(
+                        client,
+                        label=f"@{h}",
+                        feed_url=f"{rsshub_base}/twitter/user/{h}",
+                        limit=max_per_handle,
+                        apply_hiphop_filter=True,
+                        hiphop_filter=hiphop_filter,
+                        enrich_fx_api=enrich_fx_api,
+                    )
+                )
+
+    for feed_url in rss_feeds:
+        collected.extend(
+            _parse_rss_feed(
+                client,
+                label="X博主",
+                feed_url=feed_url,
+                limit=max_per_list,
+                apply_hiphop_filter=filter_lists,
+                hiphop_filter=hiphop_filter,
+                enrich_fx_api=enrich_fx_api,
+            )
         )
 
-    rss_feeds = cfg.get("rss_feeds") or []
-    if rsshub_base or rss_feeds:
-        return _fetch_via_rss_bridges(
-            client,
-            handles=cfg.get("handles") or [],
-            rss_feeds=rss_feeds,
-            rsshub_base=rsshub_base,
-            max_per_handle=int(cfg.get("max_tweets_per_handle", 4)),
-        )
+    # 路线 1 核心：免费 FxTwitter RSS + 完整推文/多图 JSON 补全
+    if not collected and use_fxtwitter and (handles or mixed_handles):
+        total = len(handles) + len(mixed_handles)
+        print(f"Fetching [X-fxtwitter] {total} handles ({len(handles)} hip-hop + {len(mixed_handles)} mixed)")
+        for h in handles:
+            collected.extend(
+                _fetch_fxtwitter_handle(
+                    client,
+                    handle=h,
+                    limit=max_per_handle,
+                    apply_hiphop_filter=filter_handles,
+                    hiphop_filter=hiphop_filter,
+                    enrich_fx_api=enrich_fx_api,
+                )
+            )
+            time.sleep(0.35)
+        for h in mixed_handles:
+            collected.extend(
+                _fetch_fxtwitter_handle(
+                    client,
+                    handle=h,
+                    limit=max_per_handle,
+                    apply_hiphop_filter=True,
+                    hiphop_filter=hiphop_filter,
+                    enrich_fx_api=enrich_fx_api,
+                )
+            )
+            time.sleep(0.35)
 
-    print("  [X] 未配置 X_USER_ACCESS_TOKEN / X_BEARER_TOKEN / RSSHUB_BASE_URL，跳过 X 博主抓取")
-    return []
+    if not collected:
+        print("  [X] 未获取到 X 博主推文（请检查 config/x_accounts.json 中的 handles）")
+
+    deduped = []
+    seen = set()
+    for it in collected:
+        if it["url"] in seen:
+            continue
+        seen.add(it["url"])
+        deduped.append(it)
+    return deduped

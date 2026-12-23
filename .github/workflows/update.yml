@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-rap-hunt-data
+  cancel-in-progress: false
+
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -21,16 +25,22 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
-        run: pip install feedparser httpx beautifulsoup4
+        run: pip install -r requirements.txt
 
       - name: Fetch news and reviews
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          X_USER_ACCESS_TOKEN: ${{ secrets.X_USER_ACCESS_TOKEN }}
+          X_USER_ID: ${{ secrets.X_USER_ID }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          RSSHUB_BASE_URL: ${{ vars.RSSHUB_BASE_URL }}
         run: python scripts/fetch_news_and_reviews.py
 
       - name: Fetch releases
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
         run: python scripts/fetch_releases.py
 
       - name: Commit updated JSON

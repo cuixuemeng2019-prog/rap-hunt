@@ -26,12 +26,22 @@
 - Secret: `GEMINI_API_KEY` — Gemini API Key（未配置时自动保留英文原文；已翻译内容会自动复用缓存，避免重复消耗配额）。
 - Variable（可选）: `GEMINI_MODEL` — 默认 `gemini-2.5-flash`。
 
-### 2. 接入你 X (Twitter) 关注的音乐博主（三选一）
-- **方式 A（授权你本人 X 账号 Following 列表）**：
-  - Secret: `X_USER_ACCESS_TOKEN`（OAuth 2.0 User Context Token，需包含 `tweet.read`、`users.read`、`follows.read` 权限）
-  - Secret: `X_USER_ID`（你的 X 数字用户 ID）
-- **方式 B（按博主清单抓取）**：
-  - Secret: `X_BEARER_TOKEN`（X Developer App Bearer Token）
-  - 编辑 `config/x_accounts.json` 中的 `handles` 列表为你关注的博主用户名。
-- **方式 C（免 X API 费用：RSSHub / 自定义 RSS 桥接）**：
-  - Variable: `RSSHUB_BASE_URL`（如自建 RSSHub 地址），或在 `config/x_accounts.json` 的 `rss_feeds` 中填入订阅链接。
+### 2. 接入你 X (Twitter) 关注的音乐博主（零 API 费用方案）
+
+> 说明：公共 Nitter / XCancel 和 RSS.app 均已停服 X 抓取，当前稳定免费的零 API 费用方案主要有下面两种（均已内置支持）：
+
+- **方案 1（零服务器、最省事，推荐先用）— FxTwitter 免费 RSS + 完整推文补全**：
+  1. 直接编辑 [config/x_accounts.json](config/x_accounts.json)：
+     - 纯说唱/音乐博主填进 `handles`（去掉 `@`），全部推文直接收录；
+     - 平时也会发非音乐内容的综合博主填进 `mixed_handles`，系统自动过滤只保留说唱/音乐相关推文。
+  2. 保持 `"use_fxtwitter_fallback": true` 和 `"enrich_via_fxtwitter_api": true`（已默认开启），无需任何 API Key 或服务器，GitHub Actions 会自动抓取 `https://fxtwitter.com/<用户名>/feed.xml`（失败回退 `feed.atom.xml`），并通过免费接口 `https://api.fxtwitter.com/<用户名>/status/<id>` 补全完整正文、引用推文、长文与高清多图，最后统一还原为 `https://x.com/...` 来源链接。
+
+- **方案 2（直接同步你的 X List 列表或整个 Following 关注流）— 自建 RSSHub**：
+  1. 在 X 上新建一个「说唱音乐」**List（列表）**，把关注的音乐博主拉进去，记下网址 `https://x.com/i/lists/<列表ID>` 里的数字 ID（或直接同步完整关注流）。
+  2. 使用 Vercel / Zeabur / Render / Docker 免费部署一个私人 [RSSHub](https://github.com/DIYgod/RSSHub)，在 RSSHub 环境变量中填入你已登录 X 账号的 `TWITTER_AUTH_TOKEN` Cookie。
+  3. 在本仓库 **Settings → Secrets and variables → Actions → Variables** 中新建 `RSSHUB_BASE_URL`（填你的 RSSHub 域名，如 `https://your-rsshub.vercel.app`）。
+  4. 在 [config/x_accounts.json](config/x_accounts.json) 中：
+     - 同步专属音乐列表：将数字 ID 填入 `"list_ids": ["你的列表ID"]`；
+     - 同步整个 Following 关注流（自动过滤非说唱推文）：将 `"include_home_timeline"` 改为 `true`。
+
+- *（如日后改用 X 官方按量计费 API，也支持配置 `X_USER_ACCESS_TOKEN` + `X_USER_ID` 或 `X_BEARER_TOKEN`。）*

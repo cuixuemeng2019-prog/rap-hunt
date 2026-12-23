@@ -1,651 +1,100 @@
 [
   {
-    "id": "https://respecta.is/albums/27331-queen-latifah-all-hail-the-queen-deluxe.html",
-    "title": "Queen Latifah - All Hail the Queen (Deluxe)",
-    "artist": "Queen Latifah",
-    "url": "https://respecta.is/albums/27331-queen-latifah-all-hail-the-queen-deluxe.html",
-    "source": "Respecta",
-    "published_at": "2026-12-23T01:07:13.578177+00:00",
-    "summary": "Deluxe · 新发行收录（Respecta）",
-    "image": "https://cdn-images.dzcdn.net/images/artist/e9f9ccf19562951e753be4a69899fc11/1000x1000-000000-80-0-0.jpg",
-    "image_type": "artist_photo",
-    "release_type": "Deluxe",
-    "tags": [
-      "Deluxe"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/albums/128183-kokane-westcoast-stone-finger-roll-music-for-the-soul.html",
-    "title": "Kokane & Westcoast Stone - Finger Roll: Music for the Soul",
-    "artist": "Kokane & Westcoast Stone",
-    "url": "https://respecta.is/albums/128183-kokane-westcoast-stone-finger-roll-music-for-the-soul.html",
-    "source": "Respecta",
-    "published_at": "2026-12-23T01:07:13.578143+00:00",
-    "summary": "Album · 新发行收录（Respecta）",
-    "image": "https://cdn-images.dzcdn.net/images/artist/937890bbf507bb820a0a3744dd575e65/1000x1000-000000-80-0-0.jpg",
-    "image_type": "artist_photo",
+    "id": "https://music.apple.com/us/album/hang-in-there-it-gets-worse/6836806428",
+    "title": "MIKE - Hang in There, It Gets Worse",
+    "url": "https://music.apple.com/us/album/hang-in-there-it-gets-worse/6836806428",
+    "source": "Drop-Watch",
+    "published_at": "2026-12-22T06:02:04.742365+00:00",
+    "summary": "Album · Apple Music 流媒体收听",
+    "image": null,
+    "image_type": "none",
+    "category": "releases",
+    "artist": "MIKE",
     "release_type": "Album",
     "tags": [
-      "Album"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/albums/124947-dj-jazzy-jeff-the-fresh-prince-hes-the-dj-im-the-rapper-expanded-edition.html",
-    "title": "DJ Jazzy Jeff & The Fresh Prince - He's the DJ, I'm the Rapper (Expanded Edition)",
-    "artist": "DJ Jazzy Jeff & The Fresh Prince",
-    "url": "https://respecta.is/albums/124947-dj-jazzy-jeff-the-fresh-prince-hes-the-dj-im-the-rapper-expanded-edition.html",
-    "source": "Respecta",
-    "published_at": "2026-12-23T01:07:13.578103+00:00",
-    "summary": "Deluxe · 新发行收录（Respecta）",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/43/3e/07/433e0757-a3ab-4bbf-1e41-73e37e9fbec2/mzi.txqhprue.jpg/600x600bb.jpg",
-    "image_type": "cover",
-    "release_type": "Deluxe",
-    "tags": [
-      "Deluxe"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/albums/142826-d12-d12-forever-vol-1-deluxe.html",
-    "title": "D12 - D12 Forever Vol. 1 (Deluxe)",
-    "artist": "D12",
-    "url": "https://respecta.is/albums/142826-d12-d12-forever-vol-1-deluxe.html",
-    "source": "Respecta",
-    "published_at": "2026-12-23T01:07:13.578062+00:00",
-    "summary": "Deluxe · 新发行收录（Respecta）",
-    "image": "https://cdn-images.dzcdn.net/images/artist/65327f3c61452fb7957963e910fe63e0/1000x1000-000000-80-0-0.jpg",
-    "image_type": "artist_photo",
-    "release_type": "Deluxe",
-    "tags": [
-      "Deluxe"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/albums/121676-j-cole-4-your-eyez-only-10th-anniversary-edition.html",
-    "title": "J. Cole - 4 Your Eyez Only (10th Anniversary Edition)",
-    "artist": "J. Cole",
-    "url": "https://respecta.is/albums/121676-j-cole-4-your-eyez-only-10th-anniversary-edition.html",
-    "source": "Respecta",
-    "published_at": "2026-12-23T01:07:13.578024+00:00",
-    "summary": "Deluxe · 新发行收录（Respecta）",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9f/93/b1/9f93b168-f7f4-5520-449c-0a4140c29052/00850498007537.rgb.jpg/600x600bb.jpg",
-    "image_type": "cover",
-    "release_type": "Deluxe",
-    "tags": [
-      "Deluxe"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/albums/118488-chance-the-rapper-coloring-book-10-year-anniversary-deluxe.html",
-    "title": "Chance the Rapper - Coloring Book 10 Year Anniversary Deluxe",
-    "artist": "Chance the Rapper",
-    "url": "https://respecta.is/albums/118488-chance-the-rapper-coloring-book-10-year-anniversary-deluxe.html",
-    "source": "Respecta",
-    "published_at": "2026-12-23T01:07:13.577981+00:00",
-    "summary": "Deluxe · 新发行收录（Respecta）",
-    "image": "https://cdn-images.dzcdn.net/images/artist/9fd66f828f13b67130b01681b4758654/1000x1000-000000-80-0-0.jpg",
-    "image_type": "artist_photo",
-    "release_type": "Deluxe",
-    "tags": [
-      "Deluxe"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/albums/144070-yung-skooley-return-of-balmain-yungin.html",
-    "title": "Yung Skooley - Return of Balmain Yungin",
-    "artist": "Yung Skooley",
-    "url": "https://respecta.is/albums/144070-yung-skooley-return-of-balmain-yungin.html",
-    "source": "Respecta",
-    "published_at": "2026-12-23T01:07:13.577262+00:00",
-    "summary": "Album · 新发行收录（Respecta）",
-    "image": "https://respecta.is/uploads/posts/2026-12/thumbs/1797521028_yung-skooley-roby.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/albums/143870-fergie-baby-god-is-from-harlem-harlem-is-heaven.html",
-    "title": "Fergie Baby - God is from Harlem, Harlem is Heaven",
-    "artist": "Fergie Baby",
-    "url": "https://respecta.is/albums/143870-fergie-baby-god-is-from-harlem-harlem-is-heaven.html",
-    "source": "Respecta",
-    "published_at": "2026-12-23T01:07:13.577172+00:00",
-    "summary": "Album · 新发行收录（Respecta）",
-    "image": "https://respecta.is/uploads/posts/2026-12/thumbs/1797521679_fergie-baby-gifhhih.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/albums/144071-2dead-boyz-meechy-darko-zombie-juice-no1livesforever.html",
-    "title": "2DEAD BOYZ (Meechy Darko & Zombie Juice) - NO1LIVESFOREVER",
-    "artist": "2DEAD BOYZ (Meechy Darko & Zombie Juice)",
-    "url": "https://respecta.is/albums/144071-2dead-boyz-meechy-darko-zombie-juice-no1livesforever.html",
-    "source": "Respecta",
-    "published_at": "2026-12-23T01:07:13.577077+00:00",
-    "summary": "Album · 新发行收录（Respecta）",
-    "image": "https://respecta.is/uploads/posts/2026-12/thumbs/1797521928_2dead-boyz-n1lf.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/albums/143648-boosie-badazz-badazz-afrobeat-deluxe.html",
-    "title": "Boosie Badazz - Badazz Afrobeat (Deluxe)",
-    "artist": "Boosie Badazz",
-    "url": "https://respecta.is/albums/143648-boosie-badazz-badazz-afrobeat-deluxe.html",
-    "source": "Respecta",
-    "published_at": "2026-12-23T01:07:13.576983+00:00",
-    "summary": "Deluxe · 新发行收录（Respecta）",
-    "image": "https://respecta.is/uploads/posts/2026-12/thumbs/1797553173_boosie-badazz-badeluxe.jpg",
-    "image_type": "cover",
-    "release_type": "Deluxe",
-    "tags": [
-      "Deluxe"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/albums/144074-bishop-lamont-the-night-before-christmas-when-that-crazy-shit-happened.html",
-    "title": "Bishop Lamont - The Night Before Christmas: When That Crazy Shit Happened",
-    "artist": "Bishop Lamont",
-    "url": "https://respecta.is/albums/144074-bishop-lamont-the-night-before-christmas-when-that-crazy-shit-happened.html",
-    "source": "Respecta",
-    "published_at": "2026-12-23T01:07:13.576890+00:00",
-    "summary": "Album · 新发行收录（Respecta）",
-    "image": "https://respecta.is/uploads/posts/2026-12/thumbs/1797553477_bishop-lamont-tnbcwtcsh.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/albums/144075-the-underachievers-the-lords-of-flatbush-4.html",
-    "title": "The Underachievers - The Lords of Flatbush 4",
-    "artist": "The Underachievers",
-    "url": "https://respecta.is/albums/144075-the-underachievers-the-lords-of-flatbush-4.html",
-    "source": "Respecta",
-    "published_at": "2026-12-23T01:07:13.576789+00:00",
-    "summary": "Album · 新发行收录（Respecta）",
-    "image": "https://respecta.is/uploads/posts/2026-12/thumbs/1797553687_the-underachievers-tlof4.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/albums/144077-don-trip-roosevelt.html",
-    "title": "Don Trip - Roosevelt",
-    "artist": "Don Trip",
-    "url": "https://respecta.is/albums/144077-don-trip-roosevelt.html",
-    "source": "Respecta",
-    "published_at": "2026-12-23T01:07:13.576680+00:00",
-    "summary": "Album · 新发行收录（Respecta）",
-    "image": "https://respecta.is/uploads/posts/2026-12/thumbs/1797663201_don-trip-r.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://respecta.is/albums/144078-ill-bill-ill-bill-is-the-future-vol-2-20th-anniversary-edition.html",
-    "title": "Ill Bill - Ill Bill is the Future Vol. 2 (20th Anniversary Edition)",
-    "artist": "Ill Bill",
-    "url": "https://respecta.is/albums/144078-ill-bill-ill-bill-is-the-future-vol-2-20th-anniversary-edition.html",
-    "source": "Respecta",
-    "published_at": "2026-12-23T01:07:13.576586+00:00",
-    "summary": "Deluxe · 新发行收录（Respecta）",
-    "image": "https://respecta.is/uploads/posts/2026-12/thumbs/1797663376_ill-bill-itfv220th.jpg",
-    "image_type": "cover",
-    "release_type": "Deluxe",
-    "tags": [
-      "Deluxe"
-    ],
-    "category": "releases"
+      "Album",
+      "Apple Music"
+    ]
   },
   {
     "id": "https://respecta.is/albums/144079-lloyd-banks-money-in-the-bank-part-6.html",
     "title": "Lloyd Banks - Money in the Bank Part 6",
-    "artist": "Lloyd Banks",
     "url": "https://respecta.is/albums/144079-lloyd-banks-money-in-the-bank-part-6.html",
     "source": "Respecta",
-    "published_at": "2026-12-23T01:07:13.576477+00:00",
+    "published_at": "2026-12-22T06:02:05.287638+00:00",
     "summary": "Album · 新发行收录（Respecta）",
-    "image": "https://respecta.is/uploads/posts/2026-12/thumbs/1797663711_lloyd-banks-mitbp6.jpg",
-    "image_type": "cover",
+    "image": null,
+    "image_type": "none",
+    "category": "releases",
+    "artist": "Lloyd Banks",
     "release_type": "Album",
     "tags": [
       "Album"
-    ],
-    "category": "releases"
+    ]
   },
   {
-    "id": "https://open.spotify.com/prerelease/2Ce4E1rJDDDmYiadReRM7X",
-    "title": "Mobtrap - TRAP SHI",
-    "artist": "Mobtrap",
-    "url": "https://open.spotify.com/prerelease/2Ce4E1rJDDDmYiadReRM7X",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-23T01:07:12.892427+00:00",
-    "summary": "Album · 可在 Spotify 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Spotify"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://music.apple.com/us/album/stuck-in-traffic/6844190370",
-    "title": "448 Brad - Stuck In Traffic",
-    "artist": "448 Brad",
-    "url": "https://music.apple.com/us/album/stuck-in-traffic/6844190370",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-23T01:07:12.892177+00:00",
-    "summary": "Album · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Apple Music"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://rillflyninja.bandcamp.com/album/heavy-marinara-2",
-    "title": "Sonnyjim - Heavy Marinara",
-    "artist": "Sonnyjim",
-    "url": "https://rillflyninja.bandcamp.com/album/heavy-marinara-2",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-23T01:07:12.891918+00:00",
-    "summary": "Album · 可在 Bandcamp 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Bandcamp"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://music.apple.com/us/album/code-noir/6832519088",
-    "title": "Gazo - CODE NOIR",
-    "artist": "Gazo",
-    "url": "https://music.apple.com/us/album/code-noir/6832519088",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-23T01:07:12.891630+00:00",
-    "summary": "Album · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Apple Music"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://music.apple.com/us/album/all-on-me-ep/6849628482",
-    "title": "Nosaint - ALL ON ME",
-    "artist": "Nosaint",
-    "url": "https://music.apple.com/us/album/all-on-me-ep/6849628482",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-23T01:07:12.891376+00:00",
-    "summary": "EP · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
-    "release_type": "EP",
-    "tags": [
-      "EP",
-      "Apple Music"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://music.apple.com/us/album/a-solo-trip-single/6846269388",
-    "title": "bunii - A Solo Trip",
-    "artist": "bunii",
-    "url": "https://music.apple.com/us/album/a-solo-trip-single/6846269388",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-23T01:07:12.891120+00:00",
-    "summary": "Single · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
-    "release_type": "Single",
-    "tags": [
-      "Single",
-      "Apple Music"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://music.apple.com/us/album/22-friends-feat-samuel-shabazz-tay-b-mello-buckzz-king/6847207230",
-    "title": "22Daboat - 22 & FRIENDS",
-    "artist": "22Daboat",
-    "url": "https://music.apple.com/us/album/22-friends-feat-samuel-shabazz-tay-b-mello-buckzz-king/6847207230",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-23T01:07:12.890871+00:00",
-    "summary": "Album · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Apple Music"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://music.apple.com/us/album/beneath-the-surface/6841086378",
-    "title": "AKTHESAVIOR - BENEATH THE SURFACE",
-    "artist": "AKTHESAVIOR",
-    "url": "https://music.apple.com/us/album/beneath-the-surface/6841086378",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-23T01:07:12.890609+00:00",
-    "summary": "Album · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Apple Music"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://open.spotify.com/album/6gttSAwQyYeDobSZbNFcPs",
-    "title": "Onemillionkisses - ETERNO INVIERNO, VOL. 2",
-    "artist": "Onemillionkisses",
-    "url": "https://open.spotify.com/album/6gttSAwQyYeDobSZbNFcPs",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-23T01:07:12.890357+00:00",
-    "summary": "Album · 可在 Spotify 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Spotify"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://music.apple.com/us/album/westside-vibe-tape-vol-74/6848629814",
-    "title": "Chris Crack - Westside Vibe Tape Vol. 74",
-    "artist": "Chris Crack",
-    "url": "https://music.apple.com/us/album/westside-vibe-tape-vol-74/6848629814",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-23T01:07:12.890100+00:00",
-    "summary": "Album · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Apple Music"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://saultglobal.bandcamp.com/album/untitled-courage",
-    "title": "SAULT - Untitled (Courage)",
-    "artist": "SAULT",
-    "url": "https://saultglobal.bandcamp.com/album/untitled-courage",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-23T01:07:12.889842+00:00",
-    "summary": "Album · 可在 Bandcamp 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Bandcamp"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://music.apple.com/us/album/psh/6844529946",
-    "title": "Pain - PSH",
-    "artist": "Pain",
-    "url": "https://music.apple.com/us/album/psh/6844529946",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-23T01:07:12.889575+00:00",
-    "summary": "Album · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Apple Music"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://music.apple.com/us/album/from-the-heart-vol-2-saint-edition/6844533513",
-    "title": "Chris Patrick - From The Heart, Vol. 2 (SAINT EDITION)",
-    "artist": "Chris Patrick",
-    "url": "https://music.apple.com/us/album/from-the-heart-vol-2-saint-edition/6844533513",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-23T01:07:12.889318+00:00",
-    "summary": "Deluxe · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
+    "id": "https://respecta.is/albums/144078-ill-bill-ill-bill-is-the-future-vol-2-20th-anniversary-edition.html",
+    "title": "Ill Bill - Ill Bill is the Future Vol. 2 (20th Anniversary Edition)",
+    "url": "https://respecta.is/albums/144078-ill-bill-ill-bill-is-the-future-vol-2-20th-anniversary-edition.html",
+    "source": "Respecta",
+    "published_at": "2026-12-22T06:02:05.287691+00:00",
+    "summary": "Deluxe · 新发行收录（Respecta）",
+    "image": null,
+    "image_type": "none",
+    "category": "releases",
+    "artist": "Ill Bill",
     "release_type": "Deluxe",
     "tags": [
-      "Deluxe",
-      "Apple Music"
-    ],
-    "category": "releases"
+      "Deluxe"
+    ]
   },
   {
-    "id": "https://music.apple.com/us/album/hang-in-there-it-gets-worse/6836806428",
-    "title": "MIKE - hang in there, it gets worse",
-    "artist": "MIKE",
-    "url": "https://music.apple.com/us/album/hang-in-there-it-gets-worse/6836806428",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-23T01:07:12.889052+00:00",
-    "summary": "Album · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
+    "id": "https://respecta.is/albums/144077-don-trip-roosevelt.html",
+    "title": "Don Trip - Roosevelt",
+    "url": "https://respecta.is/albums/144077-don-trip-roosevelt.html",
+    "source": "Respecta",
+    "published_at": "2026-12-22T06:02:05.287740+00:00",
+    "summary": "Album · 新发行收录（Respecta）",
+    "image": null,
+    "image_type": "none",
+    "category": "releases",
+    "artist": "Don Trip",
     "release_type": "Album",
     "tags": [
-      "Album",
-      "Apple Music"
-    ],
-    "category": "releases"
+      "Album"
+    ]
   },
   {
-    "id": "https://music.apple.com/us/album/jeb-system-4/6848752573",
-    "title": "Dollar Prync - JEBSYSTEM4",
-    "artist": "Dollar Prync",
-    "url": "https://music.apple.com/us/album/jeb-system-4/6848752573",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-23T01:07:12.888773+00:00",
-    "summary": "Album · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
+    "id": "https://respecta.is/albums/144075-the-underachievers-the-lords-of-flatbush-4.html",
+    "title": "The Underachievers - The Lords of Flatbush 4",
+    "url": "https://respecta.is/albums/144075-the-underachievers-the-lords-of-flatbush-4.html",
+    "source": "Respecta",
+    "published_at": "2026-12-22T06:02:05.287920+00:00",
+    "summary": "Album · 新发行收录（Respecta）",
+    "image": null,
+    "image_type": "none",
+    "category": "releases",
+    "artist": "The Underachievers",
     "release_type": "Album",
     "tags": [
-      "Album",
-      "Apple Music"
-    ],
-    "category": "releases"
+      "Album"
+    ]
   },
   {
-    "id": "https://music.apple.com/us/album/pretty-girls-hate-drama/6849223502",
-    "title": "$amaad - PRETTY GIRLS HATE DRAMA",
-    "artist": "$amaad",
-    "url": "https://music.apple.com/us/album/pretty-girls-hate-drama/6849223502",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-23T01:07:12.888443+00:00",
-    "summary": "Album · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
+    "id": "https://respecta.is/albums/144074-bishop-lamont-the-night-before-christmas-when-that-crazy-shit-happened.html",
+    "title": "Bishop Lamont - The Night Before Christmas: When That Crazy Shit Happened",
+    "url": "https://respecta.is/albums/144074-bishop-lamont-the-night-before-christmas-when-that-crazy-shit-happened.html",
+    "source": "Respecta",
+    "published_at": "2026-12-22T06:02:05.287990+00:00",
+    "summary": "Album · 新发行收录（Respecta）",
+    "image": null,
+    "image_type": "none",
+    "category": "releases",
+    "artist": "Bishop Lamont",
     "release_type": "Album",
     "tags": [
-      "Album",
-      "Apple Music"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://music.apple.com/us/album/art-of-war-ii/6842703824",
-    "title": "Talibando - Art Of War II",
-    "artist": "Talibando",
-    "url": "https://music.apple.com/us/album/art-of-war-ii/6842703824",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T13:38:44.031230+00:00",
-    "summary": "Album · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5104.jpg?v=1797003115",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Apple Music"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://music.apple.com/us/album/tanto-o-m%C3%A1s-que-ayer/6840132948",
-    "title": "Alemán - Tanto o Más Que Ayer",
-    "artist": "Alemán",
-    "url": "https://music.apple.com/us/album/tanto-o-m%C3%A1s-que-ayer/6840132948",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T13:38:44.030784+00:00",
-    "summary": "Album · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5104.jpg?v=1797003115",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Apple Music"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://music.apple.com/us/album/coke-boys-7-all-dogs-go-to-heaven/6821149557",
-    "title": "Coke Boys 7: All Dogs Go To Heaven",
-    "artist": "Coke Boys",
-    "url": "https://music.apple.com/us/album/coke-boys-7-all-dogs-go-to-heaven/6821149557",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T13:38:44.030350+00:00",
-    "summary": "Album · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5104.jpg?v=1797003115",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Apple Music"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://open.spotify.com/prerelease/1p16xxMAMj4xFoqaXD68UN",
-    "title": "THOT SQUAD - UNGOVERNABLE",
-    "artist": "THOT SQUAD",
-    "url": "https://open.spotify.com/prerelease/1p16xxMAMj4xFoqaXD68UN",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T13:38:44.029900+00:00",
-    "summary": "Album · 可在 Spotify 收听",
-    "image": "https://drop-watch.com/static/covers/5104.jpg?v=1797003115",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Spotify"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://music.apple.com/us/album/mr-cant-stop-wont-stop/6768700665",
-    "title": "Meekz - Mr. Can't Stop Won't Stop",
-    "artist": "Meekz",
-    "url": "https://music.apple.com/us/album/mr-cant-stop-wont-stop/6768700665",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T13:38:44.029303+00:00",
-    "summary": "Album · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Apple Music"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://open.spotify.com/prerelease/2Ua8VpdI1MRRenNh9mCcif",
-    "title": "Mordor Muzik - Mordor DVD",
-    "artist": "Mordor Muzik",
-    "url": "https://open.spotify.com/prerelease/2Ua8VpdI1MRRenNh9mCcif",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T13:38:44.028774+00:00",
-    "summary": "Album · 可在 Spotify 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Spotify"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://music.apple.com/us/album/59-mistakes/6848370372",
-    "title": "Mdot 59 - 59 Mistakes",
-    "artist": "Mdot 59",
-    "url": "https://music.apple.com/us/album/59-mistakes/6848370372",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T13:38:44.028270+00:00",
-    "summary": "Album · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Apple Music"
-    ],
-    "category": "releases"
-  },
-  {
-    "id": "https://music.apple.com/us/album/the-illest-n-a-in-flint/6845445212",
-    "title": "BoyBurt - The Illest Nigga In Flint",
-    "artist": "BoyBurt",
-    "url": "https://music.apple.com/us/album/the-illest-n-a-in-flint/6845445212",
-    "source": "Drop-Watch",
-    "published_at": "2026-12-22T13:38:44.027748+00:00",
-    "summary": "Album · 可在 Apple Music 收听",
-    "image": "https://drop-watch.com/static/covers/5170.jpg?v=1797261209",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album",
-      "Apple Music"
-    ],
-    "category": "releases"
+      "Album"
+    ]
   },
   {
     "id": "https://respecta.is/audio/rnb/144073-va-death-row-records-oh-christmas-trees.html",
