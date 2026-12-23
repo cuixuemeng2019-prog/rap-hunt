@@ -72,26 +72,67 @@ function formatReleaseDisplayTitle(item) {
   return `《${raw}》`;
 }
 
-function formatReleaseSubline(item) {
-  const rtype = String(item?.release_type || 'Album').trim().toLowerCase();
-  const typeMap = {
-    album: '新发行专辑',
-    deluxe: '新发行专辑',
-    ep: '新发行 EP',
-    mixtape: '新发行 Mixtape',
-    single: '新发行单曲',
-    compilation: '新发行合辑',
-  };
-  const label = typeMap[rtype] || '新发行专辑';
+function isExcludedRelease(item) {
+  if (!item || typeof item !== 'object') return true;
+  const blob = `${item.title || ''} ${item.artist || ''} ${item.url || ''}`;
+  return /hiphopa\s*net\s*presents/i.test(blob);
+}
 
-  let ym = '';
-  if (item?.published_at) {
+function cleanTrackTitle(text) {
+  return String(text || '')
+    .replace(/\.(?:mp3|flac|m4a|wav|aac|ogg)\b/gi, '')
+    .replace(/\s*[\[\(]\s*(?:explicit|clean|dirty|explicit\s+version|clean\s+version|mp3|flac|m4a|wav|320\s*kbps|hq)\s*[\]\)]/gi, '')
+    .replace(/\s*(?:[-–—|/]\s*)?\b(?:explicit|mp3|flac)\b\s*$/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function getReleaseYearInfo(item) {
+  const currentYear = new Date().getFullYear();
+  const rawYear = String(item?.release_details?.year || '').trim();
+  const matches = rawYear.match(/\b(?:19|20)\d{2}\b/g) || [];
+  let years = matches.map((y) => Number(y)).filter((y) => Number.isFinite(y));
+
+  if (!years.length && item?.published_at) {
     const d = new Date(item.published_at);
     if (!Number.isNaN(d.getTime())) {
-      ym = `${d.getFullYear()}年${d.getMonth() + 1}月`;
+      years = [d.getFullYear()];
     }
   }
-  return ym ? `${label} · ${ym}` : label;
+  if (!years.length) {
+    years = [currentYear];
+  }
+
+  const origYear = Math.min(...years);
+  const distinct = [];
+  for (const y of years) {
+    if (!distinct.includes(y)) distinct.push(y);
+  }
+  const yearText = distinct.length >= 2 ? `${distinct[0]} / ${distinct[1]}` : `${distinct[0]}年`;
+
+  return {
+    origYear,
+    isClassic: origYear < currentYear,
+    yearText,
+  };
+}
+
+function formatReleaseSubline(item) {
+  const info = getReleaseYearInfo(item);
+  let label = '经典回顾';
+  if (!info.isClassic) {
+    const rtype = String(item?.release_type || 'Album').trim().toLowerCase();
+    const typeMap = {
+      album: '新发行专辑',
+      deluxe: '新发行专辑',
+      ep: '新发行 EP',
+      mixtape: '新发行 Mixtape',
+      single: '新发行单曲',
+      compilation: '新发行合辑',
+    };
+    label = typeMap[rtype] || '新发行专辑';
+  }
+  return info.yearText ? `${label} · ${info.yearText}` : label;
 }
 
 function normalizeReleaseArtist(artist) {
@@ -153,7 +194,7 @@ function dedupeReleasesClient(list) {
   const kept = [];
   const seenUrls = new Set();
   for (const item of Array.isArray(list) ? list : []) {
-    if (!item || !item.url || seenUrls.has(item.url)) continue;
+    if (!item || !item.url || seenUrls.has(item.url) || isExcludedRelease(item)) continue;
     seenUrls.add(item.url);
     const dupIdx = kept.findIndex((existing) => isDuplicateRelease(existing, item));
     if (dupIdx === -1) {
@@ -419,13 +460,14 @@ function renderTickerStrip() {
         ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
         : mono;
       const displayTitle = formatReleaseDisplayTitle(item);
+      const yearInfo = getReleaseYearInfo(item);
       return `
         <article class="ticker-card" data-ticker-idx="${idx}" title="${escapeHtml(displayTitle)}">
           <div class="ticker-cover">${cover}</div>
           <div class="ticker-info">
             <div class="ticker-top">
-              <span class="ticker-type">${escapeHtml(item.release_type || 'NEW')}</span>
-              <span class="ticker-time">${formatRelative(item.published_at)}</span>
+              <span class="ticker-type">${yearInfo.isClassic ? '经典回顾' : '新发行'}</span>
+              <span class="ticker-time">${escapeHtml(yearInfo.yearText)}</span>
             </div>
             <div class="ticker-title">${escapeHtml(displayTitle)}</div>
           </div>
@@ -1530,7 +1572,7 @@ function renderDrawerContent() {
                   const secLabel = entry.text_zh || entry.text || '';
                   return `<li class="release-track-section">${escapeHtml(secLabel)}</li>`;
                 }
-                const rawTrack = String(entry.text || '').trim();
+                const rawTrack = cleanTrackTitle(entry.text || '');
                 if (!rawTrack) return '';
                 const m = rawTrack.match(/^(\[\d{1,2}:\d{2}(?::\d{2})?\])\s*(.*)$/);
                 if (m) {

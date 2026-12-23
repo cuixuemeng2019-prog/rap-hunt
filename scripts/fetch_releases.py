@@ -33,6 +33,15 @@ SOURCES = [
 
 REMOVED_SOURCES = {"Drop-Watch"}
 
+EXCLUDED_RELEASE_RE = re.compile(r"hiphopa\s*net\s*presents", re.I)
+
+TRACK_AUDIO_EXT_RE = re.compile(r"\.(?:mp3|flac|m4a|wav|aac|ogg)\b", re.I)
+TRACK_SUFFIX_BRACKET_RE = re.compile(
+    r"\s*[\[\(]\s*(?:explicit|clean|dirty|explicit\s+version|clean\s+version|mp3|flac|m4a|wav|320\s*kbps|hq)\s*[\]\)]",
+    re.I,
+)
+TRACK_TRAILING_NOISE_RE = re.compile(r"\s*(?:[-–—|/]\s*)?\b(?:explicit|mp3|flac)\b\s*$", re.I)
+
 RSS_RELEASE_FALLBACKS = [
     {"name": "HotNewHipHop New", "url": "https://www.hotnewhiphop.com/rss/mixtapes.xml"},
     {"name": "HotNewHipHop New", "url": "https://www.hotnewhiphop.com/rss/songs.xml"},
@@ -125,6 +134,24 @@ def clean_text(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "")).strip()
 
 
+def is_excluded_release(title: str = "", artist: str = "", url: str = "") -> bool:
+    """过滤无需抓取的合辑推广条目（如 HipHopaNet Presents）。"""
+    blob = f"{title} {artist} {url}"
+    return bool(EXCLUDED_RELEASE_RE.search(blob))
+
+
+def clean_track_title(text: str) -> str:
+    """去除曲目列表中的 Explicit / Clean / mp3 / flac 等后缀与音质标签。"""
+    s = clean_text(text)
+    if not s:
+        return ""
+    s = TRACK_AUDIO_EXT_RE.sub("", s)
+    s = TRACK_SUFFIX_BRACKET_RE.sub("", s)
+    s = TRACK_TRAILING_NOISE_RE.sub("", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
 def resolve_url(raw_url: str, base_url: str) -> str:
     src = (raw_url or "").strip()
     if not src or src.startswith("data:"):
@@ -215,25 +242,43 @@ def _clean_hiphopa_title(raw_title: str) -> str:
     return t.strip()
 
 
-def format_release_summary(release_type: str, published_at: str) -> str:
-    """生成不含信源名称的新音乐统一副标题，如：新发行专辑 · 2026年12月。"""
-    rtype_low = (release_type or "Album").strip().lower()
-    type_map = {
-        "album": "新发行专辑",
-        "deluxe": "新发行专辑",
-        "ep": "新发行 EP",
-        "mixtape": "新发行 Mixtape",
-        "single": "新发行单曲",
-        "compilation": "新发行合辑",
-    }
-    label = type_map.get(rtype_low, "新发行专辑")
-    try:
-        dt = datetime.fromisoformat((published_at or "").replace("Z", "+00:00"))
-        ym = f"{dt.year}年{dt.month}月"
-    except Exception:
-        now = datetime.now(timezone.utc)
-        ym = f"{now.year}年{now.month}月"
-    return f"{label} · {ym}"
+def format_release_summary(release_type: str, published_at: str, release_year: str = "") -> str:
+    """根据详情页发行年份生成卡片副标题：本年度为新发行专辑，本年度之前自动标为经典回顾，仅显示年份。"""
+    current_year = datetime.now(timezone.utc).year
+    years = [int(y) for y in re.findall(r"\b(?:19|20)\d{2}\b", release_year or "")]
+    if not years:
+        try:
+            dt = datetime.fromisoformat((published_at or "").replace("Z", "+00:00"))
+            years = [dt.year]
+        except Exception:
+            years = [current_year]
+
+    orig_year = min(years)
+    if orig_year < current_year:
+        label = "经典回顾"
+    else:
+        rtype_low = (release_type or "Album").strip().lower()
+        type_map = {
+            "album": "新发行专辑",
+            "deluxe": "新发行专辑",
+            "ep": "新发行 EP",
+            "mixtape": "新发行 Mixtape",
+            "single": "新发行单曲",
+            "compilation": "新发行合辑",
+        }
+        label = type_map.get(rtype_low, "新发行专辑")
+
+    distinct_years: list[int] = []
+    for y in years:
+        if y not in distinct_years:
+            distinct_years.append(y)
+
+    if len(distinct_years) >= 2:
+        year_display = " / ".join(str(y) for y in distinct_years[:2])
+    else:
+        year_display = f"{distinct_years[0]}年"
+
+    return f"{label} · {year_display}"
 
 
 def _extract_detail_lines(container) -> list[str]:
@@ -347,20 +392,26 @@ def parse_release_detail_html(
                 if raw_key in ("tracklist", "track list", "tracks"):
                     in_tracklist = True
                     if val and TRACK_LINE_RE.match(val):
-                        tracklist.append({"type": "track", "text": re.sub(r"\.(?:mp3|flac|m4a|wav)$", "", val, flags=re.I).strip()})
+                        cleaned_trk = clean_track_title(val)
+                        if cleaned_trk:
+                            tracklist.append({"type": "track", "text": cleaned_trk})
                     continue
 
             # 若未显式出现 Tracklist: 标题但直接出现编号曲目（部分 HipHopa 页面）
             if TRACK_LINE_RE.match(line):
                 in_tracklist = True
-                tracklist.append({"type": "track", "text": re.sub(r"\.(?:mp3|flac|m4a|wav)$", "", line, flags=re.I).strip()})
+                cleaned_trk = clean_track_title(line)
+                if cleaned_trk:
+                    tracklist.append({"type": "track", "text": cleaned_trk})
                 continue
         else:
             # 曲目列表内遇到网盘/音质提示立即终止
             if re.search(r"\b(?:turbobit|rapidgator|hitfile|katfile|320\s*kbps|download\s+from|mirror)\b", line, re.I):
                 break
             if TRACK_LINE_RE.match(line):
-                tracklist.append({"type": "track", "text": re.sub(r"\.(?:mp3|flac|m4a|wav)$", "", line, flags=re.I).strip()})
+                cleaned_trk = clean_track_title(line)
+                if cleaned_trk:
+                    tracklist.append({"type": "track", "text": cleaned_trk})
                 continue
             # 识别曲目分组小标题（如 "10 Year Anniversary:"、"Bonus Tracks:"、"Disc 2:"）
             if len(line) <= 84 and (
@@ -422,6 +473,8 @@ def _build_hiphopa_item(
     if not cleaned_title or len(cleaned_title) < 4 or not href:
         return None
     artist, display_title = split_artist_title(cleaned_title)
+    if is_excluded_release(raw_title + " " + display_title, artist, href):
+        return None
     rtype = infer_release_type(raw_title + " " + display_title, href)
     tags = [rtype]
     for tg in extra_tags or []:
@@ -448,6 +501,7 @@ def _build_hiphopa_item(
         parsed = parse_release_detail_html(detail_html, href, fallback_artist=artist, fallback_title=display_title)
         if parsed["release_details"]:
             item["release_details"] = parsed["release_details"]
+            item["summary"] = format_release_summary(rtype, published_at, parsed["release_details"].get("year", ""))
         if parsed["tracklist"]:
             item["tracklist"] = parsed["tracklist"]
         if parsed["release_details"] or parsed["tracklist"]:
@@ -865,6 +919,8 @@ def dedupe_releases(items: list[dict]) -> list[dict]:
             continue
         if not normalize_key(item.get("title", "")):
             continue
+        if is_excluded_release(item.get("title", ""), item.get("artist", ""), url):
+            continue
 
         if url in url_to_idx:
             idx = url_to_idx[url]
@@ -899,7 +955,7 @@ def dedupe_releases(items: list[dict]) -> list[dict]:
 
 
 def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -> None:
-    """抓取发行详情元数据/曲目列表，并优先通过 Discogs / iTunes / Deezer 补全真实专辑封面。"""
+    """抓取发行详情元数据/曲目列表，清理曲目后缀，刷新年份副标题，并优先补全真实专辑封面。"""
     detail_fetched_count = 0
     cover_upgraded_count = 0
 
@@ -926,13 +982,24 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
                         detail_cover = parsed["detail_cover"]
                     if parsed["published_at"] and source == "Respecta":
                         item["published_at"] = parsed["published_at"]
-                        item["summary"] = format_release_summary(item.get("release_type") or "Album", parsed["published_at"])
                     item["detail_fetched"] = True
                     detail_fetched_count += 1
             except Exception as e:
                 print(f"  [Detail-Skip] {source} {url}: {e}")
 
-        # 2) 优先通过 Discogs / iTunes / Deezer / CAA 匹配真实高清专辑封面
+        # 2) 清理曲目列表中的 Explicit / Clean / mp3 等后缀，并按详情页发行年份刷新卡片副标题
+        for trk in item.get("tracklist") or []:
+            if isinstance(trk, dict) and trk.get("type") == "track" and trk.get("text"):
+                trk["text"] = clean_track_title(trk["text"])
+
+        rd = item.get("release_details") if isinstance(item.get("release_details"), dict) else {}
+        item["summary"] = format_release_summary(
+            item.get("release_type") or "Album",
+            item.get("published_at") or "",
+            rd.get("year", ""),
+        )
+
+        # 3) 优先通过 Discogs / iTunes / Deezer / CAA 匹配真实高清专辑封面
         prev_img = item.get("image")
         prev_type = item.get("image_type") or "none"
         img_url, img_type = enrich_release_image(
@@ -983,14 +1050,16 @@ def main():
             print("  [WARN] 本次未抓取到新音乐条目，保留历史数据")
             return
 
-        # 合并历史有效条目（排除已下线的旧信源，保留已抓取的详情/翻译缓存）
+        # 合并历史有效条目（排除已下线的旧信源与推广合辑，保留已抓取的详情/翻译缓存）
         if out_path.exists():
             try:
                 old = json.loads(out_path.read_text(encoding="utf-8"))
                 if isinstance(old, list):
                     all_items.extend(
                         it for it in old
-                        if isinstance(it, dict) and it.get("source") not in REMOVED_SOURCES
+                        if isinstance(it, dict)
+                        and it.get("source") not in REMOVED_SOURCES
+                        and not is_excluded_release(it.get("title", ""), it.get("artist", ""), it.get("url", ""))
                     )
             except Exception:
                 pass
