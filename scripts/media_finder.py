@@ -387,11 +387,15 @@ def enrich_release_image(
     """新音乐配图逻辑：Discogs/官方高清专辑封面 > 原站详情封面 > 已有封面 > 艺人真实照片 > None。"""
     has_discogs_token = bool(os.getenv("DISCOGS_TOKEN", "").strip())
 
-    # 若已有高置信度官方封面（且无需升级为 Discogs 或非低清缩略图），直接复用
+    # 仅当已有来自全球 CDN 的官方高清封面（非原站热链/缩略图，且无需升级为 Discogs）时直接复用
+    is_origin_host = bool(
+        existing_image
+        and any(h in existing_image.lower() for h in ("hiphopa.net", "respecta.is", "/thumbs/"))
+    )
     if (
         existing_image
         and existing_image_type == "cover"
-        and "/thumbs/" not in existing_image
+        and not is_origin_host
         and (not has_discogs_token or "i.discogs.com" in existing_image)
     ):
         return existing_image, "cover"
