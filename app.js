@@ -116,7 +116,7 @@ function hasTranslation(item) {
 
 function getInitials(title = '') {
   const cleaned = title.replace(/[^A-Za-z0-9\u4e00-\u9fff\s]/g, '').trim();
-  if (!cleaned) return 'RH';
+  if (!cleaned) return 'DM';
   const parts = cleaned.split(/\s+/).filter(Boolean);
   if (parts.length >= 2) {
     return (parts[0][0] + parts[1][0]).toUpperCase();

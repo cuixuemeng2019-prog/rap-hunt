@@ -1,27 +1,29 @@
-/* RAP HUNT / 说唱日报 — WallstreetCN-Inspired Editorial Newsroom Design System */
+/* DopeMusicCN / HipHop一直在Rap — Brand-Harmonized Editorial Newsroom Design System */
 
 :root {
-  --bg: #f4f5f7;
+  color-scheme: light;
+  --bg: #f6f5f7;
   --surface: #ffffff;
-  --surface-subtle: #eff1f5;
-  --surface-hover: #f7f8fa;
-  --ink: #14161a;
-  --ink-secondary: #4a5160;
-  --ink-muted: #7d8597;
-  --border: rgba(20, 22, 26, 0.08);
-  --border-strong: rgba(20, 22, 26, 0.16);
-  --accent: #1d5ef0;
-  --accent-hover: #164cc7;
-  --accent-soft: rgba(29, 94, 240, 0.09);
-  --live-red: #d93025;
-  --live-red-soft: rgba(217, 48, 37, 0.1);
-  --gold: #b47812;
-  --gold-soft: rgba(180, 120, 18, 0.12);
-  --time-pill-bg: #242933;
-  --time-pill-ink: #f5f7fa;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 20px rgba(15, 23, 42, 0.03);
-  --shadow-drawer: -12px 0 40px rgba(15, 23, 42, 0.16);
+  --surface-subtle: #f0eef2;
+  --surface-hover: #faf8fb;
+  --ink: #16141a;
+  --ink-secondary: #4e4a57;
+  --ink-muted: #7d7788;
+  --border: rgba(22, 20, 26, 0.08);
+  --border-strong: rgba(22, 20, 26, 0.16);
+  --accent: #d9254f;
+  --accent-hover: #b81b40;
+  --accent-soft: rgba(217, 37, 79, 0.09);
+  --brand-gradient: linear-gradient(90deg, #8b228b 0%, #d9254f 55%, #f27121 100%);
+  --live-red: #e63244;
+  --live-red-soft: rgba(230, 50, 68, 0.11);
+  --gold: #df5e16;
+  --gold-soft: rgba(223, 94, 22, 0.11);
+  --time-pill-bg: #1e1b24;
+  --time-pill-ink: #f7f6f8;
+  --shadow-sm: 0 1px 2px rgba(22, 20, 26, 0.04);
+  --shadow-card: 0 1px 3px rgba(22, 20, 26, 0.05), 0 6px 20px rgba(22, 20, 26, 0.03);
+  --shadow-drawer: -12px 0 40px rgba(22, 20, 26, 0.16);
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -32,27 +34,29 @@
 }
 
 html.dark {
-  --bg: #0e1014;
-  --surface: #161920;
-  --surface-subtle: #1e232d;
-  --surface-hover: #1b2029;
-  --ink: #eef1f6;
-  --ink-secondary: #b4bccb;
-  --ink-muted: #7f889a;
-  --border: rgba(238, 241, 246, 0.08);
-  --border-strong: rgba(238, 241, 246, 0.18);
-  --accent: #4c8bf5;
-  --accent-hover: #6aa0ff;
-  --accent-soft: rgba(76, 139, 245, 0.15);
-  --live-red: #f25c54;
-  --live-red-soft: rgba(242, 92, 84, 0.15);
-  --gold: #e3b341;
-  --gold-soft: rgba(227, 179, 65, 0.15);
-  --time-pill-bg: #2b3240;
-  --time-pill-ink: #eef1f6;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.28);
-  --shadow-drawer: -16px 0 48px rgba(0, 0, 0, 0.58);
+  color-scheme: dark;
+  --bg: #0b0a0e;
+  --surface: #141319;
+  --surface-subtle: #1d1b24;
+  --surface-hover: #1a1821;
+  --ink: #f4f2f7;
+  --ink-secondary: #b5b0bf;
+  --ink-muted: #847e90;
+  --border: rgba(244, 242, 247, 0.09);
+  --border-strong: rgba(244, 242, 247, 0.18);
+  --accent: #f24c6f;
+  --accent-hover: #ff6988;
+  --accent-soft: rgba(242, 76, 111, 0.15);
+  --brand-gradient: linear-gradient(90deg, #a832a8 0%, #f24c6f 55%, #ff8a3d 100%);
+  --live-red: #ff5868;
+  --live-red-soft: rgba(255, 88, 104, 0.16);
+  --gold: #f58c38;
+  --gold-soft: rgba(245, 140, 56, 0.16);
+  --time-pill-bg: #272330;
+  --time-pill-ink: #f4f2f7;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.32);
+  --shadow-drawer: -16px 0 48px rgba(0, 0, 0, 0.62);
 }
 
 *,
@@ -135,7 +139,7 @@ a:focus-visible {
 }
 
 .header-inner {
-  height: 62px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -153,44 +157,74 @@ a:focus-visible {
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   flex-shrink: 0;
 }
 
-.brand-mark {
+.brand-logo-wrap {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 7px;
-  background: var(--accent);
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.brand-link:hover .brand-logo-wrap {
+  transform: translateY(-1px);
+}
+
+html.dark .brand-logo-wrap {
+  background: #000000;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand-logo--dark {
+  display: none;
+}
+
+html.dark .brand-logo--light {
+  display: none;
+}
+
+html.dark .brand-logo--dark {
+  display: block;
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.08;
+  line-height: 1.12;
 }
 
 .brand-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 16.5px;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .brand-sub {
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
   color: var(--ink-muted);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   margin-top: 2px;
 }
 
@@ -246,7 +280,7 @@ a:focus-visible {
   bottom: 0;
   height: 2.5px;
   border-radius: 2px 2px 0 0;
-  background: var(--accent);
+  background: var(--brand-gradient);
 }
 
 .nav-live-dot {
@@ -516,7 +550,7 @@ a:focus-visible {
   position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: #1a202c;
+  background: #19161f;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -543,7 +577,7 @@ a:focus-visible {
 }
 
 .hero-card.is-text-only {
-  background: linear-gradient(145deg, #1b2230 0%, #111621 100%);
+  background: linear-gradient(145deg, #241a29 0%, #14111a 100%);
 }
 
 .hero-scrim {
@@ -920,8 +954,8 @@ a:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #212735, #141821);
-  color: #f3f5f8;
+  background: linear-gradient(135deg, #271d2c, #14111a);
+  color: #f4f2f7;
   font-family: var(--font-mono);
 }
 
@@ -1515,7 +1549,7 @@ a:focus-visible {
 .drawer-progress-bar {
   height: 100%;
   width: 0%;
-  background: var(--accent);
+  background: var(--brand-gradient);
   transition: width 0.08s linear;
 }
 
