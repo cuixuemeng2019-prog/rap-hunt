@@ -7,8 +7,11 @@ from typing import Optional
 
 import httpx
 
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+FALLBACK_GEMINI_MODELS = ("gemini-3.8-flash", "gemini-3.6-flash")
+
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
 
 SYSTEM_PROMPT = """你是资深说唱音乐编辑。请将输入的 JSON 数组中的每条新闻/乐评/新音乐整理翻译为简洁、地道的简体中文。
 严格遵守以下规则：
@@ -130,9 +133,22 @@ def _apply_translation_result(item: dict, tr: dict) -> None:
             p_idx += 1
 
 
+def _build_model_url(model: str) -> str:
+    return f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+
+def _build_model_candidates(primary_model: str) -> list[str]:
+    candidates: list[str] = []
+    for m in (primary_model, *FALLBACK_GEMINI_MODELS):
+        name = m.strip()
+        if name and name not in candidates:
+            candidates.append(name)
+    return candidates
+
+
 def _request_batch(
     client: httpx.Client,
-    url: str,
+    model_candidates: list[str],
     api_key: str,
     batch: list[dict],
     max_retries: int = 3,
@@ -156,51 +172,75 @@ def _request_batch(
             }
         ],
         "generationConfig": {
-            "temperature": 0.2,
             "responseMimeType": "application/json",
         },
     }
 
-    for attempt in range(1, max_retries + 1):
-        try:
-            resp = client.post(
-                url,
-                params={"key": api_key},
-                headers={"Content-Type": "application/json"},
-                json=body,
-            )
-            if resp.status_code in (429, 500, 502, 503, 504) and attempt < max_retries:
-                wait = 2.0 * attempt
-                print(f"  [Translator] HTTP {resp.status_code}，{wait:.0f}s 后重试 ({attempt}/{max_retries})")
-                time.sleep(wait)
-                continue
-            resp.raise_for_status()
-            data = resp.json()
-            candidates = data.get("candidates") or []
-            if not candidates:
+    while model_candidates:
+        current_model = model_candidates[0]
+        url = _build_model_url(current_model)
+        model_not_found = False
+
+        for attempt in range(1, max_retries + 1):
+            try:
+                resp = client.post(
+                    url,
+                    params={"key": api_key},
+                    headers={"Content-Type": "application/json"},
+                    json=body,
+                )
+                if resp.status_code == 404:
+                    model_not_found = True
+                    break
+                if resp.status_code in (429, 500, 502, 503, 504) and attempt < max_retries:
+                    wait = 2.0 * attempt
+                    print(
+                        f"  [Translator] HTTP {resp.status_code} ({current_model})，{wait:.0f}s 后重试 ({attempt}/{max_retries})"
+                    )
+                    time.sleep(wait)
+                    continue
+                resp.raise_for_status()
+                data = resp.json()
+                candidates = data.get("candidates") or []
+                if not candidates:
+                    return None
+                parts = candidates[0].get("content", {}).get("parts") or []
+                if not parts:
+                    return None
+                text = parts[0].get("text", "")
+                parsed = _extract_json_array(text)
+                if isinstance(parsed, list) and len(parsed) == len(batch):
+                    return parsed
+                print(
+                    f"  [Translator] 返回条数不匹配 ({current_model}, expected={len(batch)}, got={len(parsed) if isinstance(parsed, list) else 'invalid'})"
+                )
                 return None
-            parts = candidates[0].get("content", {}).get("parts") or []
-            if not parts:
+            except httpx.TimeoutException:
+                if attempt < max_retries:
+                    wait = 2.0 * attempt
+                    print(
+                        f"  [Translator] 请求超时 ({current_model})，{wait:.0f}s 后重试 ({attempt}/{max_retries})"
+                    )
+                    time.sleep(wait)
+                    continue
+                print(f"  [Translator] 请求多次超时 ({current_model})，跳过当前批次")
                 return None
-            text = parts[0].get("text", "")
-            parsed = _extract_json_array(text)
-            if isinstance(parsed, list) and len(parsed) == len(batch):
-                return parsed
-            print(
-                f"  [Translator] 返回条数不匹配 (expected={len(batch)}, got={len(parsed) if isinstance(parsed, list) else 'invalid'})"
-            )
-            return None
-        except httpx.TimeoutException:
-            if attempt < max_retries:
-                wait = 2.0 * attempt
-                print(f"  [Translator] 请求超时，{wait:.0f}s 后重试 ({attempt}/{max_retries})")
-                time.sleep(wait)
+            except Exception as e:
+                print(f"  [Translator] 请求异常 ({current_model}): {e}")
+                return None
+
+        if model_not_found:
+            model_candidates.pop(0)
+            if model_candidates:
+                print(
+                    f"  [Translator] 模型 {current_model} 返回 HTTP 404，自动回退到 {model_candidates[0]}"
+                )
                 continue
-            print("  [Translator] 请求多次超时，跳过当前批次")
+            print(f"  [Translator] 模型 {current_model} 返回 HTTP 404，已无可用回退模型")
             return None
-        except Exception as e:
-            print(f"  [Translator] 请求异常: {e}")
-            return None
+
+        return None
+
     return None
 
 
@@ -240,27 +280,31 @@ def translate_items(
         return items
 
     api_key = os.getenv("GEMINI_API_KEY", GEMINI_API_KEY).strip()
-    model = os.getenv("GEMINI_MODEL", GEMINI_MODEL).strip() or "gemini-2.5-flash"
+    model = os.getenv("GEMINI_MODEL", GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
 
     if not api_key:
         print(f"  [Translator] 未检测到 GEMINI_API_KEY，跳过 {len(pending)} 条翻译（保留英文原文）")
         return items
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    model_candidates = _build_model_candidates(model)
 
     with httpx.Client(timeout=75.0) as client:
         for i in range(0, len(pending), batch_size):
+            if not model_candidates:
+                break
             batch = pending[i : i + batch_size]
-            translated = _request_batch(client, url, api_key, batch)
+            translated = _request_batch(client, model_candidates, api_key, batch)
             if translated is not None:
                 for it, tr in zip(batch, translated):
                     _apply_translation_result(it, tr)
                 print(f"  [Translator] 已翻译第 {i + 1}~{i + len(batch)} 条（含正文）")
-            elif len(batch) > 1:
+            elif len(batch) > 1 and model_candidates:
                 # 整批失败时降级为逐条翻译，避免单篇长文拖垮整批
                 print(f"  [Translator] 批次 {i + 1}~{i + len(batch)} 降级为逐条翻译")
                 for idx, single in enumerate(batch, start=i + 1):
-                    single_res = _request_batch(client, url, api_key, [single], max_retries=2)
+                    if not model_candidates:
+                        break
+                    single_res = _request_batch(client, model_candidates, api_key, [single], max_retries=2)
                     if single_res:
                         _apply_translation_result(single, single_res[0])
                         print(f"    [Translator] 单条 {idx} 翻译成功")

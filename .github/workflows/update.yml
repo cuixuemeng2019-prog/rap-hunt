@@ -30,7 +30,7 @@ jobs:
       - name: Fetch news and reviews
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           X_USER_ACCESS_TOKEN: ${{ secrets.X_USER_ACCESS_TOKEN }}
           X_USER_ID: ${{ secrets.X_USER_ID }}
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
@@ -40,7 +40,7 @@ jobs:
       - name: Fetch releases
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
         run: python scripts/fetch_releases.py
 
       - name: Commit updated JSON
