@@ -884,27 +884,6 @@ function renderFlashPage() {
           ${entries
             .map(({ item, idx }) => {
               const saved = state.bookmarks.includes(item.url);
-              const imgs = collectItemImages(item).slice(0, 4);
-              const textParagraphs = (item.content_blocks || [])
-                .filter((b) => b && b.type === 'text' && b.content)
-                .map((b) => b.content);
-              const bodyText =
-                textParagraphs.length > 0
-                  ? textParagraphs.join('\n')
-                  : item.summary && item.summary !== item.title
-                  ? item.summary
-                  : '';
-              const showBody = bodyText && bodyText.trim() !== (item.title || '').trim();
-              const mediaHtml = imgs.length
-                ? `<div class="live-entry-media">
-                     ${imgs
-                       .map(
-                         (u) =>
-                           `<img src="${escapeHtml(u)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()" />`
-                       )
-                       .join('')}
-                   </div>`
-                : '';
 
               return `
                 <article class="live-entry">
@@ -922,16 +901,6 @@ function renderFlashPage() {
                         ${saved ? '<span class="row-bookmark-star" title="已收藏">★ 已收藏</span>' : ''}
                       </div>
                       <h3 class="live-entry-title">${escapeHtml(item.title)}</h3>
-                      ${showBody ? `<p class="live-entry-body">${escapeHtml(bodyText).replace(/\n/g, '<br/>')}</p>` : ''}
-                      ${mediaHtml}
-                      <div class="live-entry-actions">
-                        <span>点击卡片查看双语全文与原图</span>
-                        <div class="live-action-links">
-                          <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="live-inline-link" onclick="event.stopPropagation()">
-                            X 原文
-                          </a>
-                        </div>
-                      </div>
                     </div>
                   </div>
                 </article>

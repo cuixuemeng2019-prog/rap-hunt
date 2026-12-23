@@ -1694,7 +1694,7 @@ button:active:not(:disabled),
 }
 
 .live-entry-title {
-  margin: 0 0 8px;
+  margin: 0;
   font-family: var(--font-serif);
   font-size: 16.5px;
   font-weight: 700;

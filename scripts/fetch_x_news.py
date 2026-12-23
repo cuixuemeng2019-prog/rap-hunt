@@ -342,6 +342,221 @@ def _parse_rss_feed(
     return items
 
 
+def _parse_fxtwitter_v2_status(tw: dict, handle: str) -> Optional[dict]:
+    """将 FxTwitter API v2 /2/profile/{handle}/statuses 返回的单条 status 转换为标准 X 快讯条目。"""
+    if not isinstance(tw, dict):
+        return None
+    # 跳过回复贴，保留原创推文、转发与引用推文
+    if tw.get("replying_to"):
+        return None
+
+    tw_url = _canonical_x_url(tw.get("url") or "")
+    tw_id = str(tw.get("id") or "").strip()
+    author_obj = tw.get("author") or {}
+    author_screen = str(author_obj.get("screen_name") or handle).strip()
+    if not tw_url and tw_id:
+        tw_url = f"https://x.com/{author_screen}/status/{tw_id}"
+    if not tw_url:
+        return None
+
+    blocks: list[dict] = []
+    images: list[str] = []
+    seen_imgs: set[str] = set()
+
+    def _add_img(url: str, alt: str = "", media_kind: str = "photo"):
+        u = (url or "").strip()
+        if u.startswith("http") and u not in seen_imgs:
+            seen_imgs.add(u)
+            images.append(u)
+            blocks.append({"type": "image", "url": u, "alt": alt, "media_kind": media_kind})
+
+    # 1) 推文正文（或 X 长文 Article）
+    title = ""
+    summary = ""
+    article = tw.get("article")
+    if isinstance(article, dict) and article.get("title"):
+        art_title = _clean_tweet_text(article.get("title", ""))
+        title = art_title
+        cover_url = ((article.get("cover_media") or {}).get("media_info") or {}).get("original_img_url")
+        if cover_url:
+            _add_img(cover_url, alt=art_title, media_kind="photo")
+        raw_blocks = ((article.get("content") or {}).get("blocks")) or []
+        for ab in raw_blocks:
+            txt = _clean_tweet_text(ab.get("text", ""))
+            if len(txt) >= 12:
+                btype = "heading" if str(ab.get("type", "")).startswith("header") else "text"
+                blocks.append({"type": btype, "content": txt})
+        summary = " ".join(b["content"] for b in blocks if b["type"] == "text")[:220]
+    else:
+        raw_text = tw.get("text") or ""
+        full_text = _clean_tweet_text(raw_text)
+        if full_text:
+            for para in [p.strip() for p in re.split(r"\n{2,}", raw_text) if p.strip()]:
+                clean_p = _clean_tweet_text(para)
+                if clean_p:
+                    blocks.append({"type": "text", "content": clean_p})
+            if not blocks:
+                blocks.append({"type": "text", "content": full_text})
+            title = _make_title_from_tweet(f"@{handle}", full_text)
+            summary = full_text[:220]
+
+    # 2) 原推高清图片与视频封面
+    media = tw.get("media") or {}
+    for ph in media.get("photos") or []:
+        _add_img(ph.get("url", ""), alt=ph.get("altText") or f"@{handle} 推文配图", media_kind="photo")
+    for vid in media.get("videos") or []:
+        _add_img(vid.get("thumbnail_url", ""), alt=f"@{handle} 视频封面", media_kind="video")
+    if not images:
+        for m in media.get("all") or []:
+            mtype = str(m.get("type") or "").lower()
+            if mtype == "video" or m.get("thumbnail_url"):
+                _add_img(m.get("thumbnail_url") or m.get("url") or "", alt=f"@{handle} 视频封面", media_kind="video")
+            else:
+                _add_img(m.get("url") or "", alt=m.get("altText") or f"@{handle} 推文配图", media_kind="photo")
+
+    # 3) 引用推文（Quote Tweet）
+    quote_dict = None
+    quote = tw.get("quote")
+    if isinstance(quote, dict):
+        q_author_obj = quote.get("author") or {}
+        q_author = str(q_author_obj.get("screen_name") or "").strip()
+        q_text = _clean_tweet_text(quote.get("text") or "")
+        q_images: list[str] = []
+        q_media = quote.get("media") or {}
+        for ph in q_media.get("photos") or []:
+            if ph.get("url"):
+                q_images.append(ph["url"])
+        for vid in q_media.get("videos") or []:
+            if vid.get("thumbnail_url"):
+                q_images.append(vid["thumbnail_url"])
+        if q_text or q_images:
+            quote_dict = {
+                "author_name": str(q_author_obj.get("name") or q_author).strip(),
+                "handle": f"@{q_author}" if q_author else "",
+                "avatar": str(q_author_obj.get("avatar_url") or "").strip(),
+                "text": q_text,
+                "url": _canonical_x_url(quote.get("url") or ""),
+                "images": q_images[:4],
+            }
+        if q_text:
+            prefix = f"引用 @{q_author}：" if q_author else "引用推文："
+            blocks.append({"type": "text", "content": f"{prefix}{q_text}"})
+        for img_url in q_images:
+            _add_img(img_url, alt=f"@{q_author or handle} 引用推文配图", media_kind="photo")
+        if not title and q_text:
+            title = _make_title_from_tweet(f"@{handle}", q_text)
+        if not summary and q_text:
+            summary = q_text[:220]
+
+    # 丢弃纯空/过短无实质内容条目
+    if not title or (len(title) < 12 and not images):
+        return None
+
+    # 4) 精确发布时间（优先 Unix 时间戳，其次 RFC2822 created_at）
+    published = datetime.now(timezone.utc).isoformat()
+    ts = tw.get("created_timestamp")
+    if ts is not None:
+        try:
+            published = datetime.fromtimestamp(float(ts), tz=timezone.utc).isoformat()
+        except Exception:
+            pass
+    elif tw.get("created_at"):
+        try:
+            dt = parsedate_to_datetime(str(tw["created_at"]))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            published = dt.astimezone(timezone.utc).isoformat()
+        except Exception:
+            pass
+
+    likes = int(tw.get("likes") or 0)
+    reposts = int(tw.get("reposts") if tw.get("reposts") is not None else (tw.get("retweets") or 0))
+    replies = int(tw.get("replies") or 0)
+
+    item = {
+        "id": tw_url,
+        "title": title,
+        "url": tw_url,
+        "source": f"@{handle}",
+        "source_type": "x",
+        "published_at": published,
+        "summary": summary or title,
+        "image": images[0] if images else None,
+        "image_type": "article" if images else "none",
+        "content_blocks": blocks,
+        "category": "flash",
+        "tags": ["X快讯"],
+        "author_name": str(author_obj.get("name") or handle).strip(),
+        "likes": likes,
+        "retweets": reposts,
+        "replies": replies,
+        "engagement": likes + reposts * 2,
+    }
+    if author_obj.get("avatar_url"):
+        item["author_avatar"] = str(author_obj["avatar_url"]).strip()
+    if quote_dict:
+        item["quote"] = quote_dict
+    return item
+
+
+def _fetch_fxtwitter_api_v2_handle(
+    client: httpx.Client,
+    handle: str,
+    limit: int,
+    apply_hiphop_filter: bool,
+    hiphop_filter: Optional[FilterFn],
+    endpoint: str = "statuses",
+) -> list[dict]:
+    """调用稳定公开的 FxTwitter API v2 (/2/profile/{handle}/{statuses|media}) 拉取完整推文、头像与媒体。"""
+    fetch_count = max(limit * 3, 15)
+    url = f"{FX_API_BASE}/2/profile/{handle}/{endpoint}?count={min(fetch_count, 40)}"
+    print(f"Fetching [X-v2:{endpoint}] @{handle} -> {url}")
+
+    payload = None
+    for attempt in range(1, 3):
+        try:
+            resp = client.get(
+                url,
+                headers={"Accept": "application/json"},
+                timeout=15.0,
+                follow_redirects=True,
+            )
+            if resp.status_code >= 500 and attempt < 2:
+                time.sleep(1.2)
+                continue
+            resp.raise_for_status()
+            payload = resp.json()
+            break
+        except Exception as e:
+            if attempt < 2:
+                time.sleep(1.0)
+                continue
+            print(f"  [SKIP] X-v2:{endpoint} @{handle} failed: {e}")
+            return []
+
+    results = (payload or {}).get("results") or []
+    items: list[dict] = []
+    seen_urls: set[str] = set()
+    filtered_out = 0
+
+    for tw in results:
+        if len(items) >= limit:
+            break
+        item = _parse_fxtwitter_v2_status(tw, handle)
+        if not item or item["url"] in seen_urls:
+            continue
+        if apply_hiphop_filter and hiphop_filter is not None:
+            if not hiphop_filter(item["title"], item.get("summary", ""), "", None, item.get("content_blocks")):
+                filtered_out += 1
+                continue
+        seen_urls.add(item["url"])
+        items.append(item)
+
+    suffix = f" (filtered non-hiphop: {filtered_out})" if apply_hiphop_filter else ""
+    print(f"  [OK] X-v2:{endpoint} @{handle}: {len(items)} items{suffix}")
+    return items
+
+
 def _fetch_fxtwitter_handle(
     client: httpx.Client,
     handle: str,
@@ -350,8 +565,21 @@ def _fetch_fxtwitter_handle(
     hiphop_filter: Optional[FilterFn],
     enrich_fx_api: bool,
 ) -> list[dict]:
-    """优先尝试 FxTwitter RSS 2.0，若失败则自动回退 Atom 源。"""
-    for suffix in ("feed.xml", "feed.atom.xml"):
+    """优先使用 FxTwitter API v2（statuses → media 双通道互备），若仍无数据则回退 RSS / Atom 源。"""
+    for endpoint in ("statuses", "media"):
+        items = _fetch_fxtwitter_api_v2_handle(
+            client,
+            handle=handle,
+            limit=limit,
+            apply_hiphop_filter=apply_hiphop_filter,
+            hiphop_filter=hiphop_filter,
+            endpoint=endpoint,
+        )
+        if items:
+            time.sleep(0.6)
+            return items
+
+    for suffix in ("feed.xml?count=10", "feed.atom.xml?count=10", "media.xml?count=10"):
         items = _parse_rss_feed(
             client,
             label=f"@{handle}",
@@ -362,7 +590,10 @@ def _fetch_fxtwitter_handle(
             enrich_fx_api=enrich_fx_api,
         )
         if items:
+            time.sleep(0.6)
             return items
+
+    time.sleep(0.5)
     return []
 
 
