@@ -3,13 +3,12 @@ const PAGE_MODE = document.body.dataset.page || 'home'; // 'home' | 'flash'
 
 const TAB_META = {
   home: { title: '官方媒体资讯', sub: 'OFFICIAL MEDIA · 与 X 快讯分离' },
-  news: { title: '官方媒体资讯', sub: 'OFFICIAL MEDIA · 权威说唱站点全文' },
   releases: { title: '新音乐发行', sub: 'FRESH DROPS · 专辑 / Mixtape / EP' },
   reviews: { title: '权威音乐评论', sub: 'ALBUM REVIEWS · 深度乐评与评分' },
 };
 
 const state = {
-  tab: 'home', // 'home' | 'news' | 'releases' | 'reviews' (only used on index.html)
+  tab: 'home', // 'home' | 'releases' | 'reviews' (only used on index.html)
   source: '全部',
   tag: '全部',
   sort: 'latest',
@@ -206,16 +205,6 @@ async function loadAllData() {
 }
 
 function updateNavCounts() {
-  const counts = {
-    news: state.data.news.length,
-    flash: state.data.flash.length,
-    releases: state.data.releases.length,
-    reviews: state.data.reviews.length,
-  };
-  document.querySelectorAll('[data-count]').forEach((el) => {
-    const key = el.dataset.count;
-    if (key in counts) el.textContent = counts[key];
-  });
   const bmCountEl = document.getElementById('bookmarkCount');
   if (bmCountEl) bmCountEl.textContent = state.bookmarks.length;
 
@@ -530,7 +519,7 @@ function renderSourceAndTags(baseList) {
 
   const sf = document.getElementById('sourceFilters');
   if (sf) {
-    const allLabel = PAGE_MODE === 'flash' ? '全部 X 博主' : state.tab === 'home' || state.tab === 'news' ? '全部官方媒体' : '全部来源';
+    const allLabel = PAGE_MODE === 'flash' ? '全部 X 博主' : state.tab === 'home' ? '全部官方媒体' : '全部来源';
     sf.innerHTML = sources
       .map(
         (s) => `
@@ -1181,7 +1170,7 @@ function resetFilters() {
 function syncTabFromHash() {
   if (PAGE_MODE !== 'home') return;
   const h = (window.location.hash || '').replace(/^#/, '');
-  if (h === 'news' || h === 'releases' || h === 'reviews') {
+  if (h === 'releases' || h === 'reviews') {
     state.tab = h;
   } else {
     state.tab = 'home';

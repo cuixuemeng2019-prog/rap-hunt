@@ -249,21 +249,6 @@ a:focus-visible {
   background: var(--accent);
 }
 
-.nav-count {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  padding: 1px 5px;
-  border-radius: 99px;
-  background: var(--surface-subtle);
-  color: var(--ink-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.nav-link.is-active .nav-count {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
 .nav-live-dot {
   width: 6px;
   height: 6px;
