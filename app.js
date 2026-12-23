@@ -46,6 +46,125 @@ function isXItem(item) {
   );
 }
 
+function isReleaseItem(item) {
+  return Boolean(item && typeof item === 'object' && item.category === 'releases');
+}
+
+function formatReleaseDisplayTitle(item) {
+  const raw = String(item?.title || '').trim();
+  const artistField = String(item?.artist || '').trim();
+  if (!raw) return '';
+  if (raw.includes('《') && raw.includes('》')) return raw;
+
+  for (const sep of [' - ', ' – ', ' — ']) {
+    const idx = raw.indexOf(sep);
+    if (idx > 0) {
+      const left = raw.slice(0, idx).trim();
+      const right = raw.slice(idx + sep.length).trim();
+      if (left && right) {
+        return `${left} -《${right}》`;
+      }
+    }
+  }
+  if (artistField && raw.toLowerCase() !== artistField.toLowerCase()) {
+    return `${artistField} -《${raw}》`;
+  }
+  return `《${raw}》`;
+}
+
+function formatReleaseSubline(item) {
+  const rtype = String(item?.release_type || 'Album').trim().toLowerCase();
+  const typeMap = {
+    album: '新发行专辑',
+    deluxe: '新发行专辑',
+    ep: '新发行 EP',
+    mixtape: '新发行 Mixtape',
+    single: '新发行单曲',
+    compilation: '新发行合辑',
+  };
+  const label = typeMap[rtype] || '新发行专辑';
+
+  let ym = '';
+  if (item?.published_at) {
+    const d = new Date(item.published_at);
+    if (!Number.isNaN(d.getTime())) {
+      ym = `${d.getFullYear()}年${d.getMonth() + 1}月`;
+    }
+  }
+  return ym ? `${label} · ${ym}` : label;
+}
+
+function normalizeReleaseArtist(artist) {
+  return String(artist || '')
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\b(?:feat\.?|ft\.?|featuring|with|and|presents)\b/g, ' ')
+    .replace(/\s+x\s+/g, ' ')
+    .replace(/[&,/+]/g, ' ')
+    .replace(/[^a-z0-9\u4e00-\u9fff\s]+/g, '')
+    .split(/\s+/)
+    .filter((t) => t && t !== 'the')
+    .join('');
+}
+
+function normalizeReleaseAlbum(album) {
+  return String(album || '')
+    .toLowerCase()
+    .replace(/[\(\[]\s*[^)\]]*?(?:deluxe|expanded|anniversary|remaster(?:ed)?|edition|version|bonus|ep|lp|mixtape|single|album|320\s*kbps|itunes|flac|(?:19|20)\d{2})[^)\]]*[\)\]]/gi, ' ')
+    .replace(/\b(?:deluxe|expanded|anniversary|remastered|edition|album|mixtape|ep|single)\b/gi, ' ')
+    .replace(/\bvol\.?\s*/gi, 'vol')
+    .replace(/\b(?:pt\.?|part)\s*/gi, 'part')
+    .replace(/[^a-z0-9\u4e00-\u9fff]+/g, '');
+}
+
+function splitReleaseTitleParts(item) {
+  const title = String(item?.title || '').trim();
+  const artist = String(item?.artist || '').trim();
+  for (const sep of [' - ', ' – ', ' — ']) {
+    const idx = title.indexOf(sep);
+    if (idx > 0) {
+      return [title.slice(0, idx).trim() || artist, title.slice(idx + sep.length).trim()];
+    }
+  }
+  return [artist, title];
+}
+
+function isDuplicateRelease(a, b) {
+  const normFull = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g, '');
+  const fa = normFull(a.title);
+  const fb = normFull(b.title);
+  if (fa && fa === fb) return true;
+
+  const [artA, albA] = splitReleaseTitleParts(a);
+  const [artB, albB] = splitReleaseTitleParts(b);
+  const na = normalizeReleaseArtist(artA);
+  const nb = normalizeReleaseArtist(artB);
+  const ba = normalizeReleaseAlbum(albA);
+  const bb = normalizeReleaseAlbum(albB);
+  if (!na || !nb || !ba || !bb || Math.min(ba.length, bb.length) < 3) return false;
+
+  const artistMatch = na === nb || na.includes(nb) || nb.includes(na);
+  if (!artistMatch) return false;
+  return ba === bb || (Math.min(ba.length, bb.length) >= 6 && (ba.includes(bb) || bb.includes(ba)));
+}
+
+function dedupeReleasesClient(list) {
+  const score = (it) => (it.image && it.image_type === 'cover' ? 3 : it.image ? 1 : 0);
+  const kept = [];
+  const seenUrls = new Set();
+  for (const item of Array.isArray(list) ? list : []) {
+    if (!item || !item.url || seenUrls.has(item.url)) continue;
+    seenUrls.add(item.url);
+    const dupIdx = kept.findIndex((existing) => isDuplicateRelease(existing, item));
+    if (dupIdx === -1) {
+      kept.push(item);
+    } else if (score(item) > score(kept[dupIdx])) {
+      kept[dupIdx] = item;
+    }
+  }
+  return kept.sort((a, b) => getPublishedTimestamp(b.published_at) - getPublishedTimestamp(a.published_at));
+}
+
 function formatRelative(iso) {
   if (!iso) return '';
   const d = new Date(iso);
@@ -201,7 +320,7 @@ async function loadAllData() {
     news: officialNews,
     flash: allFlash,
     reviews: dedupeByUrl(Array.isArray(reviews) ? reviews : []),
-    releases: dedupeByUrl(Array.isArray(releases) ? releases : []),
+    releases: dedupeReleasesClient(Array.isArray(releases) ? releases : []),
   };
   if (xConfig && typeof xConfig === 'object') {
     state.xConfig = xConfig;
@@ -299,15 +418,16 @@ function renderTickerStrip() {
       const cover = item.image
         ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
         : mono;
+      const displayTitle = formatReleaseDisplayTitle(item);
       return `
-        <article class="ticker-card" data-ticker-idx="${idx}" title="${escapeHtml(item.title)}">
+        <article class="ticker-card" data-ticker-idx="${idx}" title="${escapeHtml(displayTitle)}">
           <div class="ticker-cover">${cover}</div>
           <div class="ticker-info">
             <div class="ticker-top">
               <span class="ticker-type">${escapeHtml(item.release_type || 'NEW')}</span>
               <span class="ticker-time">${formatRelative(item.published_at)}</span>
             </div>
-            <div class="ticker-title">${escapeHtml(item.title)}</div>
+            <div class="ticker-title">${escapeHtml(displayTitle)}</div>
           </div>
         </article>
       `;
@@ -499,8 +619,8 @@ function renderHomeSidebar() {
                 <article class="side-review-item" data-side-release="${idx}">
                   <div class="ticker-cover">${cover}</div>
                   <div class="side-item-body">
-                    <div class="side-item-title">${escapeHtml(item.title)}</div>
-                    <div class="side-item-meta">${escapeHtml(item.release_type || 'Album')} · ${escapeHtml(item.source || '')}</div>
+                    <div class="side-item-title">${escapeHtml(formatReleaseDisplayTitle(item))}</div>
+                    <div class="side-item-meta">${escapeHtml(formatReleaseSubline(item))}</div>
                   </div>
                 </article>
               `;
@@ -518,28 +638,35 @@ function renderHomeSidebar() {
 }
 
 function renderSourceAndTags(baseList) {
-  const sources = ['全部', ...new Set(baseList.map((i) => i.source).filter(Boolean))];
-  if (!sources.includes(state.source)) state.source = '全部';
-
+  const isReleasesTab = PAGE_MODE === 'home' && state.tab === 'releases';
   const sf = document.getElementById('sourceFilters');
   if (sf) {
-    const allLabel = PAGE_MODE === 'flash' ? '全部 X 博主' : state.tab === 'home' ? '全部官方媒体' : '全部来源';
-    sf.innerHTML = sources
-      .map(
-        (s) => `
-        <button type="button" data-source="${escapeHtml(s)}" class="pill-btn ${
-          s === state.source ? 'is-active' : ''
-        }">${s === '全部' ? allLabel : escapeHtml(s)}</button>`
-      )
-      .join('');
+    if (isReleasesTab) {
+      state.source = '全部';
+      sf.innerHTML = '';
+      sf.classList.add('is-hidden');
+    } else {
+      sf.classList.remove('is-hidden');
+      const sources = ['全部', ...new Set(baseList.map((i) => i.source).filter(Boolean))];
+      if (!sources.includes(state.source)) state.source = '全部';
+      const allLabel = PAGE_MODE === 'flash' ? '全部 X 博主' : state.tab === 'home' ? '全部官方媒体' : '全部来源';
+      sf.innerHTML = sources
+        .map(
+          (s) => `
+          <button type="button" data-source="${escapeHtml(s)}" class="pill-btn ${
+            s === state.source ? 'is-active' : ''
+          }">${s === '全部' ? allLabel : escapeHtml(s)}</button>`
+        )
+        .join('');
 
-    sf.querySelectorAll('.pill-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.source = btn.dataset.source;
-        state.visibleCount = PAGE_SIZE;
-        render();
+      sf.querySelectorAll('.pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.source = btn.dataset.source;
+          state.visibleCount = PAGE_SIZE;
+          render();
+        });
       });
-    });
+    }
   }
 
   const tf = document.getElementById('tagFilters');
@@ -594,24 +721,25 @@ function renderFeedRow(item, idx, activeKey) {
   `;
 
   if (activeKey === 'releases') {
+    const displayTitle = formatReleaseDisplayTitle(item);
+    const subline = formatReleaseSubline(item);
     const fallbackHtml = `<div class="vinyl-monogram"><span class="vinyl-initials">${escapeHtml(
       getInitials(item.artist || item.title)
     )}</span><span class="vinyl-type">${escapeHtml((item.release_type || 'NEW').slice(0, 6))}</span></div>`;
     const cover = item.image
-      ? `<img src="${escapeHtml(item.image)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(item.title)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
+      ? `<img src="${escapeHtml(item.image)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(displayTitle)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
       : fallbackHtml;
 
     return `
       <article data-idx="${idx}" class="feed-row feed-row-trigger">
         <div class="release-cover">${cover}</div>
         <div class="row-body">
-          <h3 class="row-title">${escapeHtml(item.title)}</h3>
-          ${item.summary ? `<p class="row-summary">${escapeHtml(item.summary)}</p>` : ''}
-          ${metaLine}
+          <h3 class="row-title">${escapeHtml(displayTitle)}</h3>
+          <div class="row-meta">
+            <span>${escapeHtml(subline)}</span>
+            ${saved ? '<span class="row-bookmark-star" title="已收藏">★</span>' : ''}
+          </div>
         </div>
-        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="release-open-link" onclick="event.stopPropagation()">
-          前往试听
-        </a>
       </article>
     `;
   }
@@ -1252,6 +1380,8 @@ function renderDrawerContent() {
   const readMins = estimateReadMinutes(item);
   const xMode = isXItem(item);
 
+  const releaseMode = isReleaseItem(item);
+
   const drawerMetaEl = document.getElementById('drawerMeta');
   if (xMode) {
     const handleNoAt = extractXHandle(item);
@@ -1261,6 +1391,8 @@ function renderDrawerContent() {
         <span class="drawer-x-handle">@${escapeHtml(handleNoAt)}</span>
       </a>
     `;
+  } else if (releaseMode) {
+    drawerMetaEl.textContent = `新音乐 · ${formatReleaseSubline(item)}`;
   } else {
     drawerMetaEl.textContent = `官方媒体 · ${item.source || ''} · ${getDayKey(item.published_at)} ${formatClockTime(item.published_at)}`;
   }
@@ -1268,13 +1400,17 @@ function renderDrawerContent() {
   document.getElementById('drawerLink').href = item.url;
 
   const langSwitch = document.getElementById('langSwitch');
-  langSwitch.classList.toggle('is-hidden', !translated);
+  langSwitch.classList.toggle('is-hidden', !translated || releaseMode);
   langSwitch.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.lang === state.langMode);
   });
 
-  const primaryTitle = mode === 'en' && item.title_en ? item.title_en : item.title;
-  const secondaryTitle = mode === 'bi' && item.title_en && item.title_en !== item.title ? item.title_en : '';
+  const primaryTitle = releaseMode
+    ? formatReleaseDisplayTitle(item)
+    : mode === 'en' && item.title_en
+    ? item.title_en
+    : item.title;
+  const secondaryTitle = !releaseMode && mode === 'bi' && item.title_en && item.title_en !== item.title ? item.title_en : '';
 
   const drawerBody = document.getElementById('drawerBody');
 
@@ -1329,6 +1465,31 @@ function renderDrawerContent() {
     return;
   }
 
+  if (releaseMode) {
+    const heroSection = item.image
+      ? `<figure class="article-figure" style="margin:0">
+           <img src="${escapeHtml(item.image)}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" />
+           ${item.image_type === 'artist_photo' ? `<figcaption>配图说明：原条目无官方配图，已自动匹配音乐人真实照片</figcaption>` : ''}
+         </figure>`
+      : '';
+
+    drawerBody.innerHTML = `
+      <div class="drawer-article ${state.largeFont ? 'font-lg' : ''}">
+        ${heroSection}
+        <div>
+          <h2 class="drawer-title">${escapeHtml(primaryTitle)}</h2>
+          <p class="drawer-title-en">${escapeHtml(formatReleaseSubline(item))}</p>
+        </div>
+      </div>
+    `;
+    drawerBody.scrollTop = 0;
+    document.getElementById('drawerProgressBar').style.transform = 'scaleX(0)';
+    updateBookmarkBtn();
+    document.getElementById('prevArticleBtn').disabled = state.drawerIndex <= 0;
+    document.getElementById('nextArticleBtn').disabled = state.drawerIndex >= state.drawerList.length - 1;
+    return;
+  }
+
   const primarySummary = mode === 'en' && item.summary_en ? item.summary_en : item.summary;
   const secondarySummary = mode === 'bi' && item.summary_en && item.summary_en !== item.summary ? item.summary_en : '';
 
@@ -1360,7 +1521,7 @@ function renderDrawerContent() {
          ${secondarySummary ? `<div class="drawer-summary-en">${escapeHtml(secondarySummary)}</div>` : ''}
        </div>`
     : !blocksHtml
-    ? `<div class="drawer-summary-box">暂无全文摘要，可点击下方按钮前往原站阅读或试听。</div>`
+    ? `<div class="drawer-summary-box">暂无全文摘要，可点击下方按钮前往原站阅读。</div>`
     : '';
 
   const heroSection = item.image

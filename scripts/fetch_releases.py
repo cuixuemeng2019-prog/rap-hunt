@@ -135,6 +135,28 @@ def _clean_hiphopa_title(raw_title: str) -> str:
     return t.strip()
 
 
+def format_release_summary(release_type: str, published_at: str) -> str:
+    """生成不含信源名称的新音乐统一副标题，如：新发行专辑 · 2026年12月。"""
+    rtype_low = (release_type or "Album").strip().lower()
+    type_map = {
+        "album": "新发行专辑",
+        "deluxe": "新发行专辑",
+        "ep": "新发行 EP",
+        "mixtape": "新发行 Mixtape",
+        "single": "新发行单曲",
+        "compilation": "新发行合辑",
+    }
+    label = type_map.get(rtype_low, "新发行专辑")
+    ym = ""
+    try:
+        dt = datetime.fromisoformat((published_at or "").replace("Z", "+00:00"))
+        ym = f"{dt.year}年{dt.month}月"
+    except Exception:
+        now = datetime.now(timezone.utc)
+        ym = f"{now.year}年{now.month}月"
+    return f"{label} · {ym}"
+
+
 def _build_hiphopa_item(
     raw_title: str,
     href: str,
@@ -160,7 +182,7 @@ def _build_hiphopa_item(
         "url": href,
         "source": source_name,
         "published_at": published_at,
-        "summary": f"{rtype} · 新发行收录（{source_name}）",
+        "summary": format_release_summary(rtype, published_at),
         "image": img_url,
         "image_type": "cover" if img_url else "none",
         "release_type": rtype,
@@ -347,14 +369,15 @@ def parse_respecta(html: str, base_url: str, source_name: str, limit: int = 16) 
             tags.append("R&B")
 
         seen_urls.add(href)
+        now_iso = datetime.now(timezone.utc).isoformat()
         items.append({
             "id": href,
             "title": display_title,
             "artist": artist,
             "url": href,
             "source": source_name,
-            "published_at": datetime.now(timezone.utc).isoformat(),
-            "summary": f"{rtype} · 新发行收录（{source_name}）",
+            "published_at": now_iso,
+            "summary": format_release_summary(rtype, now_iso),
             "image": img_url,
             "image_type": "cover" if img_url else "none",
             "release_type": rtype,
@@ -387,14 +410,15 @@ def parse_generic_releases(html: str, base_url: str, source_name: str, limit: in
         rtype = infer_release_type(display_title, href)
 
         seen_urls.add(href)
+        now_iso = datetime.now(timezone.utc).isoformat()
         items.append({
             "id": href,
             "title": display_title,
             "artist": artist,
             "url": href,
             "source": source_name,
-            "published_at": datetime.now(timezone.utc).isoformat(),
-            "summary": f"{rtype} · 来源：{source_name}",
+            "published_at": now_iso,
+            "summary": format_release_summary(rtype, now_iso),
             "image": img_url,
             "image_type": "cover" if img_url else "none",
             "release_type": rtype,
@@ -435,14 +459,15 @@ def fetch_rss_releases(client: httpx.Client, existing_sources: set[str], limit_p
                     img_url = cand
             artist, display_title = split_artist_title(title)
             rtype = infer_release_type(display_title, link)
+            pub_iso = _parse_iso_datetime(entry.get("published") or entry.get("updated") or "")
             items.append({
                 "id": entry.get("id") or link,
                 "title": display_title,
                 "artist": artist,
                 "url": link,
                 "source": name,
-                "published_at": datetime.now(timezone.utc).isoformat(),
-                "summary": f"{rtype} · 来源：{name}",
+                "published_at": pub_iso,
+                "summary": format_release_summary(rtype, pub_iso),
                 "image": img_url,
                 "image_type": "cover" if img_url else "none",
                 "release_type": rtype,
@@ -454,10 +479,102 @@ def fetch_rss_releases(client: httpx.Client, existing_sources: set[str], limit_p
     return items
 
 
+EDITION_NOISE_RE = re.compile(
+    r"[\(\[]\s*(?:[^)\]]*?(?:deluxe|expanded|anniversary|remaster(?:ed)?|edition|version|bonus|chopped|screwed|instrumental|explicit|clean|ep|lp|mixtape|single|album|320\s*kbps|itunes|flac|(?:19|20)\d{2})[^)\]]*)\s*[\)\]]",
+    re.I,
+)
+
+
+def _split_release_parts(item: dict) -> tuple[str, str]:
+    title = clean_text(item.get("title") or "")
+    artist = clean_text(item.get("artist") or "")
+    for sep in (" - ", " – ", " — "):
+        if sep in title:
+            a, b = title.split(sep, 1)
+            return a.strip() or artist, b.strip()
+    if artist and title.lower().startswith(artist.lower()):
+        rest = title[len(artist) :].lstrip(" -–—:")
+        if rest:
+            return artist, rest
+    return artist, title
+
+
+def _norm_artist_tokens(artist: str) -> list[str]:
+    s = (artist or "").lower()
+    s = re.sub(r"\([^)]*\)", " ", s)
+    s = re.sub(r"\b(?:feat\.?|ft\.?|featuring|with|and|presents)\b", " ", s)
+    s = re.sub(r"\s+x\s+", " ", s)
+    s = re.sub(r"[&,/+]", " ", s)
+    s = re.sub(r"[^a-z0-9\u4e00-\u9fff\s]+", "", s)
+    return [tok for tok in s.split() if tok and tok != "the"]
+
+
+def _norm_album_base(album: str) -> str:
+    s = (album or "").lower()
+    s = EDITION_NOISE_RE.sub(" ", s)
+    s = re.sub(r"\b(?:deluxe|expanded|anniversary|remastered|edition|album|mixtape|ep|single)\b", " ", s)
+    s = re.sub(r"\bvol\.?\s*", "vol", s)
+    s = re.sub(r"\b(?:pt\.?|part)\s*", "part", s)
+    s = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "", s)
+    return s
+
+
+def _is_duplicate_release(item_a: dict, item_b: dict) -> bool:
+    """跨信源智能查重（适配 Respecta 与 HipHopa 常见的 &/x、版本后缀、标点差异）。"""
+    from difflib import SequenceMatcher
+
+    full_a = normalize_key(item_a.get("title", ""))
+    full_b = normalize_key(item_b.get("title", ""))
+    if full_a and full_a == full_b:
+        return True
+
+    art_a, alb_a = _split_release_parts(item_a)
+    art_b, alb_b = _split_release_parts(item_b)
+
+    base_alb_a = _norm_album_base(alb_a)
+    base_alb_b = _norm_album_base(alb_b)
+    if not base_alb_a or not base_alb_b or min(len(base_alb_a), len(base_alb_b)) < 3:
+        return False
+
+    toks_a = _norm_artist_tokens(art_a)
+    toks_b = _norm_artist_tokens(art_b)
+    art_str_a = "".join(toks_a)
+    art_str_b = "".join(toks_b)
+
+    artist_match = False
+    if art_str_a and art_str_b:
+        if art_str_a == art_str_b or art_str_a in art_str_b or art_str_b in art_str_a:
+            artist_match = True
+        elif toks_a and toks_b and (toks_a[0] == toks_b[0] or len(set(toks_a) & set(toks_b)) >= 1):
+            # 只要主艺人一致或存在明确艺人交集
+            overlap = len(set(toks_a) & set(toks_b))
+            if overlap >= min(len(set(toks_a)), len(set(toks_b))):
+                artist_match = True
+            elif SequenceMatcher(None, art_str_a, art_str_b).ratio() >= 0.78:
+                artist_match = True
+
+    if not artist_match:
+        return False
+
+    if base_alb_a == base_alb_b:
+        return True
+    if min(len(base_alb_a), len(base_alb_b)) >= 6 and (base_alb_a in base_alb_b or base_alb_b in base_alb_a):
+        return True
+    return SequenceMatcher(None, base_alb_a, base_alb_b).ratio() >= 0.88
+
+
+def _release_quality_score(item: dict) -> tuple[int, int, str]:
+    img_type = item.get("image_type") or ""
+    img_score = 3 if (item.get("image") and img_type == "cover") else 1 if item.get("image") else 0
+    has_artist = 1 if item.get("artist") else 0
+    return (img_score, has_artist, item.get("published_at") or "")
+
+
 def dedupe_releases(items: list[dict]) -> list[dict]:
-    """按 URL 与标准化标题双重去重；同一张专辑优先保留带封面的版本。"""
-    by_title: dict[str, dict] = {}
-    seen_urls = set()
+    """按 URL 与跨源艺人/专辑智能查重；同一张作品只保留一条（优先保留带官方封面的版本）。"""
+    kept: list[dict] = []
+    seen_urls: set[str] = set()
+    merged_count = 0
 
     for item in items:
         url = item.get("url", "")
@@ -465,18 +582,27 @@ def dedupe_releases(items: list[dict]) -> list[dict]:
             continue
         seen_urls.add(url)
 
-        tkey = normalize_key(item.get("title", ""))
-        if not tkey:
+        if not normalize_key(item.get("title", "")):
             continue
-        prev = by_title.get(tkey)
-        if prev is None:
-            by_title[tkey] = item
-        elif not prev.get("image") and item.get("image"):
-            by_title[tkey] = item
 
-    result = list(by_title.values())
-    result.sort(key=lambda x: x.get("published_at", ""), reverse=True)
-    return result[:MAX_SAVED_RELEASES]
+        dup_idx = None
+        for idx, existing in enumerate(kept):
+            if _is_duplicate_release(existing, item):
+                dup_idx = idx
+                break
+
+        if dup_idx is None:
+            kept.append(item)
+        else:
+            merged_count += 1
+            if _release_quality_score(item) > _release_quality_score(kept[dup_idx]):
+                kept[dup_idx] = item
+
+    if merged_count:
+        print(f"  [Dedupe] 合并 {merged_count} 条跨源重复新音乐")
+
+    kept.sort(key=lambda x: x.get("published_at", ""), reverse=True)
+    return kept[:MAX_SAVED_RELEASES]
 
 
 def main():
