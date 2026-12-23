@@ -1066,7 +1066,6 @@ function renderFlashPage() {
                       <div class="live-entry-head">
                         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                           <span class="x-handle-pill">${escapeHtml(item.source || '@X')}</span>
-                          ${item.author_name ? `<span class="panel-subtitle">${escapeHtml(item.author_name)}</span>` : ''}
                         </div>
                         ${saved ? '<span class="row-bookmark-star" title="已收藏">★ 已收藏</span>' : ''}
                       </div>
@@ -1403,7 +1402,6 @@ function renderXEmbedCard(item, handleNoAt) {
             : ''
         }
         <a href="${escapeHtml(tweetUrl)}" target="_blank" rel="noopener noreferrer" class="x-embed-action x-embed-action--reply">${X_REPLY_SVG}<span>Reply</span></a>
-        <button type="button" class="x-embed-action x-embed-copy-btn" data-copy-url="${escapeHtml(tweetUrl)}">${X_LINK_SVG}<span>Copy link</span></button>
       </div>
 
       <a href="${escapeHtml(tweetUrl)}" target="_blank" rel="noopener noreferrer" class="x-embed-cta">
@@ -1444,6 +1442,7 @@ function renderDrawerContent() {
     drawerLinkEl.href = item.url;
     drawerLinkEl.classList.toggle('is-hidden', releaseMode);
   }
+  document.getElementById('copyLinkBtn')?.classList.toggle('is-hidden', xMode);
 
   const langSwitch = document.getElementById('langSwitch');
   langSwitch.classList.toggle('is-hidden', !translated || releaseMode);
@@ -1465,7 +1464,6 @@ function renderDrawerContent() {
     const bodyHtml = buildXTranslatedBodyHtml(item, mode);
     const embedCardHtml = renderXEmbedCard(item, handleNoAt);
     const heatCount = formatCompactCount(item.engagement || item.likes || 0);
-    const shortDisplayUrl = String(item.url || '').replace(/^https?:\/\//i, '');
 
     drawerBody.innerHTML = `
       <div class="drawer-article drawer-article--x ${state.largeFont ? 'font-lg' : ''}">
@@ -1478,7 +1476,6 @@ function renderDrawerContent() {
         <div class="x-drawer-footmeta">
           <div class="x-drawer-footmeta-left">
             ${heatCount ? `<span class="x-foot-stat" title="互动热度">♥ ${escapeHtml(heatCount)}</span>` : ''}
-            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="x-foot-url">${escapeHtml(shortDisplayUrl)}</a>
           </div>
           <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="x-drawer-footmeta-right" title="跳转 X 原文">
             <span>${escapeHtml(formatRelative(item.published_at))}</span>
@@ -1488,20 +1485,6 @@ function renderDrawerContent() {
       </div>
     `;
 
-    drawerBody.querySelector('.x-embed-copy-btn')?.addEventListener('click', async (ev) => {
-      const btn = ev.currentTarget;
-      const copyUrl = btn.dataset.copyUrl || item.url;
-      const label = btn.querySelector('span');
-      try {
-        await navigator.clipboard.writeText(copyUrl);
-        if (label) label.textContent = 'Copied';
-      } catch {
-        if (label) label.textContent = 'Failed';
-      }
-      setTimeout(() => {
-        if (label) label.textContent = 'Copy link';
-      }, 1400);
-    });
 
     drawerBody.scrollTop = 0;
     document.getElementById('drawerProgressBar').style.transform = 'scaleX(0)';

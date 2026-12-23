@@ -92,7 +92,6 @@
               </p>
             </div>
             <div class="toolbar-controls">
-              <button type="button" id="onlyMediaBtn" class="icon-btn" aria-pressed="false">仅看含图</button>
               <span id="lastUpdated" class="panel-subtitle"></span>
             </div>
           </div>
@@ -116,26 +115,13 @@
         </section>
       </div>
 
-      <!-- Right Sidebar: Tracked X Accounts + Official Media Headlines -->
-      <aside class="portal-sidebar" aria-label="关注博主与官方媒体要闻">
+      <!-- Right Sidebar: Headlines -->
+      <aside class="portal-sidebar" aria-label="要闻">
 
-        <section class="panel-card" aria-label="关注 X 博主列表">
+        <section class="panel-card" aria-label="要闻">
           <div class="panel-header">
             <div class="panel-title-wrap">
-              <h2 class="panel-title">关注 X 博主</h2>
-              <span class="panel-subtitle">已监控账号</span>
-            </div>
-          </div>
-          <div id="trackedAccountsGrid" class="accounts-grid"></div>
-          <div class="accounts-note">
-            点击博主标签可快速筛选对应推文；推文来源可在仓库 <code>config/x_accounts.json</code> 自由增删。
-          </div>
-        </section>
-
-        <section class="panel-card" aria-label="官方媒体要闻">
-          <div class="panel-header">
-            <div class="panel-title-wrap">
-              <h2 class="panel-title">官方媒体要闻</h2>
+              <h2 class="panel-title">要闻</h2>
               <span class="panel-subtitle">网站头条</span>
             </div>
             <a href="./index.html" class="panel-more">返回首页</a>
@@ -175,7 +161,6 @@
         <button type="button" id="nextArticleBtn" class="icon-btn" title="下一条 (→)">下一条</button>
       </div>
       <div class="drawer-footer-right">
-        <button type="button" id="copyLinkBtn" class="icon-btn">复制链接</button>
         <button type="button" id="drawerBookmark" class="icon-btn">☆ 收藏</button>
         <a id="drawerLink" href="#" target="_blank" rel="noopener noreferrer" class="primary-link-btn">
           查看原文
