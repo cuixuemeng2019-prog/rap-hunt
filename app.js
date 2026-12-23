@@ -2,9 +2,9 @@ const PAGE_SIZE = 20;
 const PAGE_MODE = document.body.dataset.page || 'home'; // 'home' | 'flash'
 
 const TAB_META = {
-  home: { title: '官方媒体资讯', sub: 'OFFICIAL MEDIA · 与 X 快讯分离' },
-  releases: { title: '新音乐发行', sub: 'FRESH DROPS · 专辑 / Mixtape / EP' },
-  reviews: { title: '权威音乐评论', sub: 'ALBUM REVIEWS · 深度乐评与评分' },
+  home: { title: '官方媒体资讯', sub: '权威媒体全文，与 X 快讯分流' },
+  releases: { title: '新音乐发行', sub: '专辑、Mixtape 与 EP 速递' },
+  reviews: { title: '权威音乐评论', sub: '深度乐评与专业评分' },
 };
 
 const state = {
@@ -170,7 +170,7 @@ function dedupeByUrl(items) {
 
 async function loadAllData() {
   const statusEl = document.getElementById('statusText');
-  if (statusEl) statusEl.textContent = '正在同步最新说唱数据...';
+  if (statusEl) statusEl.textContent = '正在同步最新说唱数据…';
 
   const reqs = [
     loadJsonSafe('./data/news.json', []),
@@ -310,7 +310,7 @@ function renderTickerStrip() {
 
   strip.innerHTML =
     cardsHtml +
-    `<button type="button" id="tickerMoreBtn" class="ticker-more-btn"><span>新音乐</span><span>全部 ›</span></button>`;
+    `<button type="button" id="tickerMoreBtn" class="ticker-more-btn"><span>新音乐</span><span>全部</span></button>`;
 
   strip.querySelectorAll('.ticker-card').forEach((el) => {
     el.addEventListener('click', () => {
@@ -606,7 +606,7 @@ function renderFeedRow(item, idx, activeKey) {
           ${metaLine}
         </div>
         <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="release-open-link" onclick="event.stopPropagation()">
-          试听 ↗
+          前往试听
         </a>
       </article>
     `;
@@ -924,7 +924,7 @@ function renderFlashPage() {
                         <span>点击卡片查看双语全文与原图</span>
                         <div class="live-action-links">
                           <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="live-inline-link" onclick="event.stopPropagation()">
-                            X 原文 ↗
+                            X 原文
                           </a>
                         </div>
                       </div>
@@ -1099,7 +1099,7 @@ function renderDrawerContent() {
     </div>
   `;
   drawerBody.scrollTop = 0;
-  document.getElementById('drawerProgressBar').style.width = '0%';
+  document.getElementById('drawerProgressBar').style.transform = 'scaleX(0)';
 
   updateBookmarkBtn();
   document.getElementById('prevArticleBtn').disabled = state.drawerIndex <= 0;
@@ -1245,8 +1245,8 @@ document.getElementById('drawerOverlay')?.addEventListener('click', closeDrawer)
 document.getElementById('drawerBody')?.addEventListener('scroll', (e) => {
   const el = e.currentTarget;
   const max = el.scrollHeight - el.clientHeight;
-  const pct = max > 0 ? Math.min(100, Math.round((el.scrollTop / max) * 100)) : 0;
-  document.getElementById('drawerProgressBar').style.width = `${pct}%`;
+  const ratio = max > 0 ? Math.min(1, el.scrollTop / max) : 0;
+  document.getElementById('drawerProgressBar').style.transform = `scaleX(${ratio})`;
 });
 
 document.querySelectorAll('#langSwitch .lang-btn').forEach((btn) => {
@@ -1303,6 +1303,7 @@ document.getElementById('copyLinkBtn')?.addEventListener('click', async () => {
 
 document.getElementById('themeToggle')?.addEventListener('click', () => {
   const isDark = document.documentElement.classList.toggle('dark');
+  document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
   localStorage.setItem('raphunt_theme', isDark ? 'dark' : 'light');
   document.getElementById('themeToggle').textContent = isDark ? '☀' : '◐';
 });
@@ -1340,8 +1341,11 @@ document.addEventListener('keydown', (e) => {
 // Init saved theme & font preference
 if (localStorage.getItem('raphunt_theme') === 'dark') {
   document.documentElement.classList.add('dark');
+  document.documentElement.dataset.theme = 'dark';
   const tBtn = document.getElementById('themeToggle');
   if (tBtn) tBtn.textContent = '☀';
+} else {
+  document.documentElement.dataset.theme = 'light';
 }
 if (state.largeFont) {
   document.getElementById('fontSizeToggle')?.classList.add('is-active');

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DopeMusicCN — HipHop一直在Rap · 全球 Hip-Hop 官方资讯、X 实时快讯与乐评</title>
+  <title>DopeMusicCN · HipHop一直在Rap · 全球 Hip-Hop 官方资讯、X 实时快讯与乐评</title>
   <meta name="description" content="DopeMusicCN（HipHop一直在Rap）：分离官方权威媒体资讯与 7×24 X 实时快讯，一站追踪全球 Hip-Hop 新闻、新专辑发行与权威乐评。" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -101,7 +101,7 @@
           <div class="panel-header">
             <div class="panel-title-wrap">
               <h2 id="feedPanelTitle" class="panel-title">官方媒体资讯</h2>
-              <span id="feedPanelSub" class="panel-subtitle">OFFICIAL MEDIA · 不含 X 推文</span>
+              <span id="feedPanelSub" class="panel-subtitle">权威媒体全文，与 X 快讯分流</span>
             </div>
             <span id="lastUpdated" class="panel-subtitle"></span>
           </div>
@@ -121,7 +121,7 @@
           </div>
 
           <div class="status-bar">
-            <span id="statusText">正在同步最新数据...</span>
+            <span id="statusText">正在同步最新数据…</span>
             <button type="button" id="resetFiltersBtn" class="reset-filter-btn is-hidden">清除筛选</button>
           </div>
 
@@ -141,12 +141,12 @@
           <div class="panel-header">
             <div class="panel-title-wrap">
               <h2 class="panel-title">X 实时快讯</h2>
-              <span class="live-badge"><span class="live-dot"></span>7×24</span>
+              <span class="live-badge" role="status"><span class="live-dot" aria-hidden="true"></span>7×24</span>
             </div>
-            <a href="./flash.html" class="panel-more">查看更多 ›</a>
+            <a href="./flash.html" class="panel-more">查看全部</a>
           </div>
           <div id="sidebarFlashList" class="flash-rail"></div>
-          <a href="./flash.html" class="panel-footer-link">进入 X 快讯专页 →</a>
+          <a href="./flash.html" class="panel-footer-link">进入 X 快讯专页</a>
         </section>
 
         <!-- Featured Album Reviews Widget -->
@@ -154,9 +154,9 @@
           <div class="panel-header">
             <div class="panel-title-wrap">
               <h2 class="panel-title">精选乐评</h2>
-              <span class="panel-subtitle">REVIEWS</span>
+              <span class="panel-subtitle">深度点评</span>
             </div>
-            <button type="button" id="goReviewsBtn" class="panel-more">全部乐评 ›</button>
+            <button type="button" id="goReviewsBtn" class="panel-more">全部乐评</button>
           </div>
           <div id="sidebarReviewsList" class="side-list"></div>
         </section>
@@ -166,9 +166,9 @@
           <div class="panel-header">
             <div class="panel-title-wrap">
               <h2 class="panel-title">新音乐速递</h2>
-              <span class="panel-subtitle">FRESH DROPS</span>
+              <span class="panel-subtitle">近期发行</span>
             </div>
-            <button type="button" id="goReleasesBtn" class="panel-more">全部发行 ›</button>
+            <button type="button" id="goReleasesBtn" class="panel-more">全部发行</button>
           </div>
           <div id="sidebarReleasesList" class="side-list"></div>
         </section>
@@ -201,14 +201,14 @@
 
     <div class="drawer-footer">
       <div class="drawer-footer-left">
-        <button type="button" id="prevArticleBtn" class="icon-btn" title="上一篇 (←)">← 上一篇</button>
-        <button type="button" id="nextArticleBtn" class="icon-btn" title="下一篇 (→)">下一篇 →</button>
+        <button type="button" id="prevArticleBtn" class="icon-btn" title="上一篇 (←)">上一篇</button>
+        <button type="button" id="nextArticleBtn" class="icon-btn" title="下一篇 (→)">下一篇</button>
       </div>
       <div class="drawer-footer-right">
         <button type="button" id="copyLinkBtn" class="icon-btn">复制链接</button>
         <button type="button" id="drawerBookmark" class="icon-btn">☆ 收藏</button>
         <a id="drawerLink" href="#" target="_blank" rel="noopener noreferrer" class="primary-link-btn">
-          阅读原文 ↗
+          阅读原文
         </a>
       </div>
     </div>

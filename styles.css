@@ -1,26 +1,41 @@
-/* DopeMusicCN / HipHop一直在Rap — Brand-Harmonized Editorial Newsroom Design System */
+/* Hallmark · built: the project · redesign: polish · genre: editorial */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R5 V4 · weakest: S, newsroom portal shell is familiar; refined contrast, tokens, motion, states, and typography while keeping DopeMusicCN layout and brand */
 
 :root {
   color-scheme: light;
-  --bg: #f6f5f7;
-  --surface: #ffffff;
-  --surface-subtle: #f0eef2;
-  --surface-hover: #faf8fb;
+  --bg: #f6f4f7;
+  --surface: #fffefe;
+  --surface-subtle: #f0edf2;
+  --surface-hover: #faf7fb;
   --ink: #16141a;
-  --ink-secondary: #4e4a57;
-  --ink-muted: #7d7788;
-  --border: rgba(22, 20, 26, 0.08);
-  --border-strong: rgba(22, 20, 26, 0.16);
+  --ink-secondary: #4a4654;
+  --ink-muted: #6c6678;
+  --border: rgba(22, 20, 26, 0.09);
+  --border-strong: rgba(22, 20, 26, 0.18);
   --accent: #d9254f;
-  --accent-hover: #b81b40;
+  --accent-fill: #c71f46;
+  --accent-hover: #ad183b;
+  --accent-ink: #fffefe;
   --accent-soft: rgba(217, 37, 79, 0.09);
-  --brand-gradient: linear-gradient(90deg, #8b228b 0%, #d9254f 55%, #f27121 100%);
-  --live-red: #e63244;
-  --live-red-soft: rgba(230, 50, 68, 0.11);
-  --gold: #df5e16;
-  --gold-soft: rgba(223, 94, 22, 0.11);
+  --live-red: #d92638;
+  --live-red-soft: rgba(217, 38, 56, 0.11);
+  --gold: #cf5510;
+  --gold-soft: rgba(207, 85, 16, 0.11);
   --time-pill-bg: #1e1b24;
-  --time-pill-ink: #f7f6f8;
+  --time-pill-ink: #f7f5f9;
+  --logo-surface: #fffefe;
+  --logo-border: rgba(22, 20, 26, 0.1);
+  --hero-surface: #19161f;
+  --hero-surface-alt: #241a29;
+  --hero-surface-deep: #14111a;
+  --hero-ink: #fbf9fc;
+  --hero-ink-muted: rgba(251, 249, 252, 0.84);
+  --hero-scrim-mid: rgba(14, 12, 18, 0.62);
+  --hero-scrim-end: rgba(14, 12, 18, 0.92);
+  --vinyl-surface: #271d2c;
+  --vinyl-surface-end: #14111a;
+  --vinyl-ink: #f4f2f7;
+  --overlay-bg: rgba(16, 14, 20, 0.56);
   --shadow-sm: 0 1px 2px rgba(22, 20, 26, 0.04);
   --shadow-card: 0 1px 3px rgba(22, 20, 26, 0.05), 0 6px 20px rgba(22, 20, 26, 0.03);
   --shadow-drawer: -12px 0 40px rgba(22, 20, 26, 0.16);
@@ -33,27 +48,31 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-html.dark {
+:root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0b0a0e;
   --surface: #141319;
   --surface-subtle: #1d1b24;
   --surface-hover: #1a1821;
   --ink: #f4f2f7;
-  --ink-secondary: #b5b0bf;
-  --ink-muted: #847e90;
+  --ink-secondary: #bab5c4;
+  --ink-muted: #938da0;
   --border: rgba(244, 242, 247, 0.09);
   --border-strong: rgba(244, 242, 247, 0.18);
   --accent: #f24c6f;
-  --accent-hover: #ff6988;
-  --accent-soft: rgba(242, 76, 111, 0.15);
-  --brand-gradient: linear-gradient(90deg, #a832a8 0%, #f24c6f 55%, #ff8a3d 100%);
+  --accent-fill: #c92047;
+  --accent-hover: #e0335a;
+  --accent-ink: #fffefe;
+  --accent-soft: rgba(242, 76, 111, 0.16);
   --live-red: #ff5868;
   --live-red-soft: rgba(255, 88, 104, 0.16);
   --gold: #f58c38;
   --gold-soft: rgba(245, 140, 56, 0.16);
   --time-pill-bg: #272330;
   --time-pill-ink: #f4f2f7;
+  --logo-surface: #0b0a0e;
+  --logo-border: rgba(244, 242, 247, 0.14);
+  --overlay-bg: rgba(8, 7, 10, 0.68);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.32);
   --shadow-drawer: -16px 0 48px rgba(0, 0, 0, 0.62);
@@ -67,6 +86,8 @@ html.dark {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 body {
@@ -79,6 +100,13 @@ body {
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
   min-height: 100vh;
+  overflow-x: clip;
+  caret-color: var(--accent);
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
 }
 
 a {
@@ -102,6 +130,13 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+button:active:not(:disabled),
+.primary-link-btn:active,
+.release-open-link:active,
+.panel-footer-link:active {
+  transform: translateY(1px);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -113,6 +148,7 @@ a:focus-visible {
   border: 0;
 }
 
+[hidden],
 .is-hidden {
   display: none !important;
 }
@@ -131,7 +167,7 @@ a:focus-visible {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -157,7 +193,7 @@ a:focus-visible {
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   flex-shrink: 0;
 }
 
@@ -167,22 +203,18 @@ a:focus-visible {
   justify-content: center;
   width: 38px;
   height: 38px;
-  border-radius: 9px;
+  border-radius: 8px;
   overflow: hidden;
   flex-shrink: 0;
-  background: #ffffff;
-  border: 1px solid var(--border);
+  background: var(--logo-surface);
+  color: var(--ink);
+  border: 1px solid var(--logo-border);
   box-shadow: var(--shadow-sm);
   transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .brand-link:hover .brand-logo-wrap {
   transform: translateY(-1px);
-}
-
-html.dark .brand-logo-wrap {
-  background: #000000;
-  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .brand-logo {
@@ -196,18 +228,18 @@ html.dark .brand-logo-wrap {
   display: none;
 }
 
-html.dark .brand-logo--light {
+:root[data-theme="dark"] .brand-logo--light {
   display: none;
 }
 
-html.dark .brand-logo--dark {
+:root[data-theme="dark"] .brand-logo--dark {
   display: block;
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.12;
+  line-height: 1.15;
 }
 
 .brand-title {
@@ -224,7 +256,6 @@ html.dark .brand-logo--dark {
   font-size: 11px;
   font-weight: 500;
   color: var(--ink-muted);
-  letter-spacing: 0.02em;
   margin-top: 2px;
 }
 
@@ -240,7 +271,7 @@ html.dark .brand-logo--dark {
   display: none;
   height: auto;
   border-top: 1px solid var(--border);
-  padding: 6px 16px;
+  padding: 8px 16px;
   gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
@@ -254,8 +285,8 @@ html.dark .brand-logo--dark {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 0 13px;
+  gap: 8px;
+  padding: 0 12px;
   font-size: 15px;
   font-weight: 500;
   color: var(--ink-secondary);
@@ -275,12 +306,12 @@ html.dark .brand-logo--dark {
 .nav-link.is-active::after {
   content: '';
   position: absolute;
-  left: 13px;
-  right: 13px;
+  left: 12px;
+  right: 12px;
   bottom: 0;
-  height: 2.5px;
+  height: 2px;
   border-radius: 2px 2px 0 0;
-  background: var(--brand-gradient);
+  background: var(--accent);
 }
 
 .nav-live-dot {
@@ -306,14 +337,14 @@ html.dark .brand-logo--dark {
 
 .search-input {
   width: 100%;
-  height: 34px;
+  height: 36px;
   padding: 0 28px 0 32px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
   color: var(--ink);
   font-size: 13px;
-  transition: background-color 0.15s ease, border-color 0.15s ease, width 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .search-input::placeholder {
@@ -328,7 +359,7 @@ html.dark .brand-logo--dark {
 
 .search-icon {
   position: absolute;
-  left: 11px;
+  left: 12px;
   top: 50%;
   transform: translateY(-50%);
   font-size: 13px;
@@ -338,7 +369,7 @@ html.dark .brand-logo--dark {
 
 .search-clear {
   position: absolute;
-  right: 6px;
+  right: 8px;
   top: 50%;
   transform: translateY(-50%);
   width: 20px;
@@ -361,9 +392,9 @@ html.dark .brand-logo--dark {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  height: 34px;
-  min-width: 34px;
-  padding: 0 10px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -371,7 +402,7 @@ html.dark .brand-logo--dark {
   font-weight: 500;
   color: var(--ink-secondary);
   white-space: nowrap;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
 }
 
 .icon-btn:hover {
@@ -401,17 +432,18 @@ html.dark .brand-logo--dark {
 .ticker-strip {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
-  gap: 10px;
+  gap: 12px;
   align-items: stretch;
 }
 
 .ticker-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 12px;
+  padding: 12px;
   border-radius: var(--radius-md);
   background: var(--surface);
+  color: var(--ink);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
@@ -449,29 +481,29 @@ html.dark .brand-logo--dark {
 .ticker-top {
   display: flex;
   align-items: center;
-  gap: 5px;
-  margin-bottom: 2px;
+  gap: 8px;
+  margin-bottom: 4px;
 }
 
 .ticker-type {
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: 11px;
   font-weight: 600;
-  padding: 1px 5px;
-  border-radius: 3px;
+  padding: 0 4px;
+  border-radius: var(--radius-xs);
   background: var(--accent-soft);
   color: var(--accent);
-  text-transform: uppercase;
 }
 
 .ticker-time {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .ticker-title {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
@@ -484,7 +516,7 @@ html.dark .brand-logo--dark {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px 14px;
+  padding: 8px 16px;
   border-radius: var(--radius-md);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -492,7 +524,7 @@ html.dark .brand-logo--dark {
   font-weight: 600;
   color: var(--accent);
   white-space: nowrap;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
 }
 
 .ticker-more-btn:hover {
@@ -504,14 +536,14 @@ html.dark .brand-logo--dark {
    Main Two-Column Newsroom Grid
    ================================ */
 .main-shell {
-  padding-top: 18px;
+  padding-top: 20px;
   padding-bottom: 64px;
 }
 
 .portal-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 22px;
+  gap: 24px;
   align-items: start;
 }
 
@@ -526,9 +558,9 @@ html.dark .brand-logo--dark {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
   position: sticky;
-  top: 78px;
+  top: 80px;
 }
 
 /* ================================
@@ -536,7 +568,7 @@ html.dark .brand-logo--dark {
    ================================ */
 .hero-mosaic {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 12px;
 }
 
@@ -550,17 +582,23 @@ html.dark .brand-logo--dark {
   position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: #19161f;
+  background: var(--hero-surface);
+  color: var(--hero-ink);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 162px;
+  min-height: 164px;
   box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.hero-card:hover {
+  transform: translateY(-2px);
 }
 
 .hero-card--lead {
-  min-height: 336px;
+  min-height: 340px;
 }
 
 .hero-card img {
@@ -569,54 +607,52 @@ html.dark .brand-logo--dark {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.35s ease;
-}
-
-.hero-card:hover img {
-  transform: scale(1.03);
 }
 
 .hero-card.is-text-only {
-  background: linear-gradient(145deg, #241a29 0%, #14111a 100%);
+  background: linear-gradient(145deg, var(--hero-surface-alt) 0%, var(--hero-surface-deep) 100%);
 }
 
 .hero-scrim {
   position: relative;
   z-index: 2;
-  padding: 44px 16px 14px;
-  background: linear-gradient(180deg, rgba(12, 14, 18, 0) 0%, rgba(12, 14, 18, 0.62) 48%, rgba(12, 14, 18, 0.92) 100%);
-  color: #ffffff;
+  padding: 44px 16px 16px;
+  background: linear-gradient(180deg, transparent 0%, var(--hero-scrim-mid) 48%, var(--hero-scrim-end) 100%);
+  color: var(--hero-ink);
 }
 
 .hero-card--lead .hero-scrim {
-  padding: 64px 20px 18px;
+  padding: 64px 20px 20px;
 }
 
 .hero-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.85);
-  margin-bottom: 6px;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--hero-ink-muted);
+  margin-bottom: 8px;
 }
 
 .hero-source-badge {
-  padding: 1px 6px;
-  border-radius: 3px;
-  background: var(--accent);
-  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--accent-fill);
+  color: var(--accent-ink);
   font-weight: 600;
-  font-size: 10.5px;
+  font-size: 11px;
 }
 
 .hero-title {
   margin: 0;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 600;
   line-height: 1.42;
-  color: #ffffff;
+  color: var(--hero-ink);
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -634,7 +670,7 @@ html.dark .brand-logo--dark {
   margin: 8px 0 0;
   font-size: 13px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--hero-ink-muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -646,6 +682,7 @@ html.dark .brand-logo--dark {
    ================================ */
 .panel-card {
   background: var(--surface);
+  color: var(--ink);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
@@ -657,15 +694,16 @@ html.dark .brand-logo--dark {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 15px 20px;
+  padding: 16px 20px;
   border-bottom: 1px solid var(--border);
 }
 
 .panel-title-wrap {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 8px;
   min-width: 0;
+  flex-wrap: wrap;
 }
 
 .panel-title {
@@ -676,10 +714,9 @@ html.dark .brand-logo--dark {
 }
 
 .panel-subtitle {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 12px;
   color: var(--ink-muted);
-  letter-spacing: 0.04em;
 }
 
 .panel-more {
@@ -689,7 +726,7 @@ html.dark .brand-logo--dark {
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
 }
 
 .panel-more:hover {
@@ -705,7 +742,7 @@ html.dark .brand-logo--dark {
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   background: color-mix(in srgb, var(--surface-subtle) 45%, var(--surface));
 }
 
@@ -720,21 +757,21 @@ html.dark .brand-logo--dark {
 .pill-list {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
   flex: 1;
   min-width: 0;
 }
 
 .pill-btn {
-  padding: 4px 11px;
+  padding: 4px 12px;
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 500;
   color: var(--ink-secondary);
   background: var(--surface);
   border: 1px solid var(--border);
-  transition: all 0.14s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
 }
 
 .pill-btn:hover {
@@ -743,20 +780,20 @@ html.dark .brand-logo--dark {
 }
 
 .pill-btn.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--accent-ink);
 }
 
 .tag-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .tag-btn {
-  padding: 2px 9px;
+  padding: 4px 8px;
   border-radius: var(--radius-xs);
   font-size: 12px;
   color: var(--ink-muted);
@@ -783,8 +820,8 @@ html.dark .brand-logo--dark {
 }
 
 .sort-select {
-  height: 30px;
-  padding: 0 10px;
+  height: 32px;
+  padding: 0 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -823,16 +860,17 @@ html.dark .brand-logo--dark {
   background: color-mix(in srgb, var(--surface-subtle) 65%, var(--surface));
   border-bottom: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
 }
 
 .feed-row {
   display: flex;
   align-items: flex-start;
-  gap: 18px;
-  padding: 18px 20px;
+  gap: 16px;
+  padding: 16px 20px;
   border-bottom: 1px solid var(--border);
   cursor: pointer;
   transition: background-color 0.14s ease;
@@ -849,7 +887,7 @@ html.dark .brand-logo--dark {
 /* Left Thumbnail (WallstreetCN classic layout) */
 .news-thumb {
   width: 184px;
-  height: 114px;
+  height: 116px;
   border-radius: var(--radius-sm);
   overflow: hidden;
   flex-shrink: 0;
@@ -862,11 +900,6 @@ html.dark .brand-logo--dark {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.25s ease;
-}
-
-.feed-row:hover .news-thumb img {
-  transform: scale(1.03);
 }
 
 .row-body {
@@ -874,7 +907,7 @@ html.dark .brand-logo--dark {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
 }
 
 .row-title {
@@ -884,6 +917,10 @@ html.dark .brand-logo--dark {
   line-height: 1.42;
   color: var(--ink);
   letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+  transition: color 0.14s ease;
 }
 
 .feed-row:hover .row-title {
@@ -908,7 +945,7 @@ html.dark .brand-logo--dark {
   gap: 8px;
   font-size: 12px;
   color: var(--ink-muted);
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .row-source {
@@ -917,7 +954,7 @@ html.dark .brand-logo--dark {
 }
 
 .row-tag {
-  padding: 1px 6px;
+  padding: 2px 8px;
   border-radius: var(--radius-xs);
   background: var(--surface-subtle);
   color: var(--ink-secondary);
@@ -954,9 +991,9 @@ html.dark .brand-logo--dark {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #271d2c, #14111a);
-  color: #f4f2f7;
-  font-family: var(--font-mono);
+  background: linear-gradient(135deg, var(--vinyl-surface), var(--vinyl-surface-end));
+  color: var(--vinyl-ink);
+  font-family: var(--font-display);
 }
 
 .vinyl-initials {
@@ -966,35 +1003,35 @@ html.dark .brand-logo--dark {
 }
 
 .vinyl-type {
-  font-size: 9px;
-  opacity: 0.7;
-  margin-top: 3px;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  opacity: 0.8;
+  margin-top: 4px;
 }
 
 .release-open-link {
   align-self: center;
   flex-shrink: 0;
-  padding: 6px 12px;
+  padding: 8px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   font-size: 12px;
   font-weight: 600;
   color: var(--accent);
   background: var(--surface);
-  transition: all 0.14s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
 }
 
 .release-open-link:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--accent-ink);
 }
 
 /* Review Score Seal */
 .rating-seal {
-  width: 66px;
-  height: 66px;
+  width: 64px;
+  height: 64px;
   border-radius: var(--radius-md);
   flex-shrink: 0;
   display: flex;
@@ -1014,7 +1051,7 @@ html.dark .brand-logo--dark {
 
 .rating-seal--unrated {
   background: var(--surface-subtle);
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
 }
 
 .rating-value {
@@ -1024,9 +1061,9 @@ html.dark .brand-logo--dark {
 }
 
 .rating-scale {
-  font-size: 10px;
-  margin-top: 3px;
-  opacity: 0.85;
+  font-size: 11px;
+  margin-top: 4px;
+  opacity: 0.9;
 }
 
 /* ================================
@@ -1035,11 +1072,11 @@ html.dark .brand-logo--dark {
 .live-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 2px 7px;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
   border-radius: 99px;
   background: var(--live-red-soft);
   color: var(--live-red);
@@ -1059,7 +1096,7 @@ html.dark .brand-logo--dark {
 }
 
 .flash-rail {
-  padding: 14px 16px 8px;
+  padding: 16px 16px 8px;
 }
 
 .flash-rail-item {
@@ -1073,14 +1110,14 @@ html.dark .brand-logo--dark {
 
 .flash-rail-item:last-child {
   border-left-color: transparent;
-  padding-bottom: 6px;
+  padding-bottom: 8px;
 }
 
 .flash-rail-item::before {
   content: '';
   position: absolute;
   left: -4.5px;
-  top: 5px;
+  top: 6px;
   width: 7.5px;
   height: 7.5px;
   border-radius: 50%;
@@ -1092,15 +1129,15 @@ html.dark .brand-logo--dark {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  margin-bottom: 6px;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .time-pill {
   display: inline-flex;
   align-items: center;
-  padding: 1px 7px;
-  border-radius: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
   background: var(--time-pill-bg);
   color: var(--time-pill-ink);
   font-family: var(--font-mono);
@@ -1110,13 +1147,13 @@ html.dark .brand-logo--dark {
 }
 
 .x-handle-pill {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--accent);
   background: var(--accent-soft);
-  padding: 1px 7px;
-  border-radius: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
 }
 
 .flash-rail-title {
@@ -1147,7 +1184,7 @@ html.dark .brand-logo--dark {
   margin-top: 8px;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  max-height: 130px;
+  max-height: 132px;
   border: 1px solid var(--border);
 }
 
@@ -1162,14 +1199,14 @@ html.dark .brand-logo--dark {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 11px 16px;
+  gap: 8px;
+  padding: 12px 16px;
   border-top: 1px solid var(--border);
   font-size: 13px;
   font-weight: 600;
   color: var(--accent);
   background: color-mix(in srgb, var(--surface-subtle) 40%, var(--surface));
-  transition: background-color 0.14s ease;
+  transition: background-color 0.14s ease, transform 0.1s ease;
 }
 
 .panel-footer-link:hover {
@@ -1178,14 +1215,14 @@ html.dark .brand-logo--dark {
 
 /* Sidebar Ranked Reviews & Compact Releases */
 .side-list {
-  padding: 6px 0;
+  padding: 4px 0;
 }
 
 .side-review-item {
   display: flex;
   align-items: flex-start;
-  gap: 11px;
-  padding: 11px 16px;
+  gap: 12px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--border);
   cursor: pointer;
   transition: background-color 0.14s ease;
@@ -1200,7 +1237,7 @@ html.dark .brand-logo--dark {
 }
 
 .side-score {
-  min-width: 42px;
+  min-width: 44px;
   height: 36px;
   border-radius: var(--radius-sm);
   display: flex;
@@ -1222,8 +1259,10 @@ html.dark .brand-logo--dark {
 
 .side-score.is-unrated {
   background: var(--surface-subtle);
-  color: var(--ink-muted);
-  font-size: 11px;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
 }
 
 .side-item-body {
@@ -1234,12 +1273,13 @@ html.dark .brand-logo--dark {
 .side-item-title {
   font-size: 13.5px;
   font-weight: 600;
-  line-height: 1.42;
+  line-height: 1.44;
   color: var(--ink);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  transition: color 0.14s ease;
 }
 
 .side-review-item:hover .side-item-title {
@@ -1247,7 +1287,7 @@ html.dark .brand-logo--dark {
 }
 
 .side-item-meta {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink-muted);
   margin-top: 4px;
 }
@@ -1256,7 +1296,7 @@ html.dark .brand-logo--dark {
    Dedicated Flash Sub-Page (flash.html)
    ================================ */
 .flash-hero-bar {
-  padding: 18px 22px;
+  padding: 20px;
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -1271,7 +1311,7 @@ html.dark .brand-logo--dark {
   font-weight: 700;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .flash-hero-desc {
@@ -1285,12 +1325,12 @@ html.dark .brand-logo--dark {
 }
 
 .live-timeline-list {
-  padding: 18px 22px 6px;
+  padding: 20px 20px 8px;
 }
 
 .live-entry {
   display: grid;
-  grid-template-columns: 74px minmax(0, 1fr);
+  grid-template-columns: 76px minmax(0, 1fr);
   gap: 16px;
   position: relative;
   padding-bottom: 24px;
@@ -1304,7 +1344,7 @@ html.dark .brand-logo--dark {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  padding-top: 2px;
+  padding-top: 4px;
   position: relative;
 }
 
@@ -1337,7 +1377,7 @@ html.dark .brand-logo--dark {
   content: '';
   position: absolute;
   left: -5.5px;
-  top: 6px;
+  top: 8px;
   width: 9px;
   height: 9px;
   border-radius: 50%;
@@ -1346,10 +1386,11 @@ html.dark .brand-logo--dark {
 }
 
 .live-entry-card {
-  padding: 14px 16px;
+  padding: 16px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--surface);
+  color: var(--ink);
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -1368,11 +1409,12 @@ html.dark .brand-logo--dark {
 }
 
 .live-entry-title {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-size: 16px;
   font-weight: 700;
   line-height: 1.45;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .live-entry-body {
@@ -1383,7 +1425,7 @@ html.dark .brand-logo--dark {
 }
 
 .live-entry-media {
-  margin-top: 10px;
+  margin-top: 12px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 240px));
   gap: 8px;
@@ -1391,7 +1433,7 @@ html.dark .brand-logo--dark {
 
 .live-entry-media img {
   width: 100%;
-  height: 150px;
+  height: 152px;
   object-fit: cover;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
@@ -1399,7 +1441,7 @@ html.dark .brand-logo--dark {
 }
 
 .live-entry-actions {
-  margin-top: 10px;
+  margin-top: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1411,7 +1453,7 @@ html.dark .brand-logo--dark {
 .live-action-links {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .live-inline-link {
@@ -1426,24 +1468,24 @@ html.dark .brand-logo--dark {
 
 /* Tracked X Accounts Sidebar Grid */
 .accounts-grid {
-  padding: 14px 16px;
+  padding: 16px;
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
 }
 
 .account-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
+  gap: 4px;
+  padding: 4px 12px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   color: var(--ink-secondary);
-  transition: all 0.14s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
 }
 
 .account-chip:hover {
@@ -1452,18 +1494,19 @@ html.dark .brand-logo--dark {
 }
 
 .account-chip.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--accent-ink);
 }
 
 .account-chip-count {
-  font-size: 10.5px;
-  opacity: 0.78;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
 }
 
 .accounts-note {
-  padding: 0 16px 14px;
+  padding: 0 16px 16px;
   font-size: 12px;
   line-height: 1.55;
   color: var(--ink-muted);
@@ -1480,20 +1523,20 @@ html.dark .brand-logo--dark {
 }
 
 .load-more-wrap {
-  padding: 18px 20px;
+  padding: 20px;
   text-align: center;
   border-top: 1px solid var(--border);
 }
 
 .load-more-btn {
-  padding: 9px 26px;
+  padding: 8px 24px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
   background: var(--surface);
   font-size: 13px;
   font-weight: 600;
   color: var(--ink);
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
 }
 
 .load-more-btn:hover {
@@ -1508,8 +1551,7 @@ html.dark .brand-logo--dark {
 .drawer-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 18, 24, 0.5);
-  backdrop-filter: blur(3px);
+  background: var(--overlay-bg);
   z-index: 60;
   opacity: 0;
   pointer-events: none;
@@ -1526,7 +1568,7 @@ html.dark .brand-logo--dark {
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(740px, 100vw);
+  width: min(740px, 100%);
   background: var(--surface);
   z-index: 70;
   display: flex;
@@ -1544,13 +1586,16 @@ html.dark .brand-logo--dark {
   height: 3px;
   background: var(--surface-subtle);
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .drawer-progress-bar {
   height: 100%;
-  width: 0%;
-  background: var(--brand-gradient);
-  transition: width 0.08s linear;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.08s linear;
 }
 
 .drawer-header {
@@ -1570,12 +1615,13 @@ html.dark .brand-logo--dark {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .drawer-header-tools {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
@@ -1588,8 +1634,8 @@ html.dark .brand-logo--dark {
 }
 
 .lang-btn {
-  padding: 4px 9px;
-  border-radius: 4px;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
   font-size: 12px;
   font-weight: 500;
   color: var(--ink-secondary);
@@ -1611,7 +1657,7 @@ html.dark .brand-logo--dark {
 .drawer-article {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
   max-width: 660px;
   margin: 0 auto;
 }
@@ -1635,10 +1681,13 @@ html.dark .brand-logo--dark {
   font-weight: 700;
   line-height: 1.35;
   color: var(--ink);
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
 }
 
 .drawer-title-en {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-size: 14px;
   line-height: 1.5;
   color: var(--ink-muted);
@@ -1647,21 +1696,22 @@ html.dark .brand-logo--dark {
 .drawer-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .drawer-rating-pill {
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: 99px;
   background: var(--gold-soft);
   color: var(--gold);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .drawer-info-pill {
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: 99px;
   background: var(--surface-subtle);
   color: var(--ink-secondary);
@@ -1669,23 +1719,21 @@ html.dark .brand-logo--dark {
 }
 
 .drawer-summary-box {
-  padding: 14px 16px;
+  padding: 16px;
   border-radius: var(--radius-md);
   background: var(--surface-subtle);
-  border-left: 3px solid var(--accent);
+  border: 1px solid var(--border);
   font-size: 14.5px;
   line-height: 1.72;
   color: var(--ink);
 }
 
 .drawer-box-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 12px;
   font-weight: 600;
-  color: var(--ink-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-bottom: 6px;
+  color: var(--ink-secondary);
+  margin-bottom: 8px;
 }
 
 .drawer-summary-en {
@@ -1699,11 +1747,11 @@ html.dark .brand-logo--dark {
 .article-content {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .article-heading {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   font-size: 17px;
   font-weight: 700;
   color: var(--ink);
@@ -1717,7 +1765,7 @@ html.dark .brand-logo--dark {
 }
 
 .article-paragraph-en {
-  margin: 5px 0 0;
+  margin: 4px 0 0;
   font-size: 13.5px;
   line-height: 1.65;
   color: var(--ink-muted);
@@ -1734,14 +1782,14 @@ html.dark .brand-logo--dark {
 }
 
 .article-figure figcaption {
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: 12px;
   color: var(--ink-muted);
 }
 
 .drawer-source-url {
   margin-top: 8px;
-  padding-top: 14px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
 }
 
@@ -1760,10 +1808,11 @@ html.dark .brand-logo--dark {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   padding: 12px 20px;
   border-top: 1px solid var(--border);
   background: var(--surface);
+  color: var(--ink);
   flex-shrink: 0;
   flex-wrap: wrap;
 }
@@ -1779,18 +1828,35 @@ html.dark .brand-logo--dark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 34px;
-  padding: 0 14px;
+  height: 36px;
+  padding: 0 16px;
   border-radius: var(--radius-sm);
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--accent-fill);
+  color: var(--accent-ink);
   font-size: 12.5px;
   font-weight: 600;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
 .primary-link-btn:hover {
   background: var(--accent-hover);
+}
+
+/* ================================
+   Reduced Motion Fallback (Gate 27)
+   ================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ================================
@@ -1821,7 +1887,7 @@ html.dark .brand-logo--dark {
   }
 
   .nav-tabs--mobile .nav-link {
-    padding: 6px 12px;
+    padding: 8px 12px;
     font-size: 13.5px;
     border-radius: 999px;
   }
@@ -1835,7 +1901,7 @@ html.dark .brand-logo--dark {
   }
 
   .header-search {
-    width: 165px;
+    width: 168px;
   }
 
   .portal-grid {
@@ -1851,18 +1917,18 @@ html.dark .brand-logo--dark {
   }
 
   .hero-card--lead {
-    min-height: 250px;
+    min-height: 256px;
   }
 }
 
 @media (max-width: 680px) {
   .container {
-    padding: 0 14px;
+    padding: 0 16px;
   }
 
   .header-inner {
     height: 56px;
-    gap: 10px;
+    gap: 12px;
   }
 
   .brand-sub {
@@ -1889,17 +1955,17 @@ html.dark .brand-logo--dark {
   .feed-row {
     flex-direction: column;
     gap: 12px;
-    padding: 15px 16px;
+    padding: 16px;
   }
 
   .news-thumb {
     width: 100%;
-    height: 185px;
+    height: 184px;
   }
 
   .live-entry {
     grid-template-columns: 1fr;
-    gap: 6px;
+    gap: 8px;
   }
 
   .live-entry-timecol {
@@ -1909,11 +1975,11 @@ html.dark .brand-logo--dark {
   }
 
   .live-entry-main {
-    padding-left: 14px;
+    padding-left: 16px;
   }
 
   .drawer-body {
-    padding: 18px 16px 28px;
+    padding: 20px 16px 28px;
   }
 
   .drawer-title {
