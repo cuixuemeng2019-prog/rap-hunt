@@ -309,7 +309,7 @@ function collectItemImages(item) {
 
 async function loadJsonSafe(path, fallback = []) {
   try {
-    const res = await fetch(`${path}?t=${Date.now()}`);
+    const res = await fetch(`${path}?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) return fallback;
     return await res.json();
   } catch {

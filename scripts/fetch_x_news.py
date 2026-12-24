@@ -530,7 +530,7 @@ def _fetch_fxtwitter_api_v2_handle(
     print(f"Fetching [X-v2:{endpoint}] @{handle} -> {url}")
 
     payload = None
-    for attempt in range(1, 3):
+    for attempt in range(1, 4):
         try:
             resp = client.get(
                 url,
@@ -538,15 +538,16 @@ def _fetch_fxtwitter_api_v2_handle(
                 timeout=15.0,
                 follow_redirects=True,
             )
-            if resp.status_code >= 500 and attempt < 2:
-                time.sleep(1.2)
-                continue
+            if resp.status_code in (404, 429) or resp.status_code >= 500:
+                if attempt < 3:
+                    time.sleep(1.4 * attempt)
+                    continue
             resp.raise_for_status()
             payload = resp.json()
             break
         except Exception as e:
-            if attempt < 2:
-                time.sleep(1.0)
+            if attempt < 3:
+                time.sleep(1.2 * attempt)
                 continue
             print(f"  [SKIP] X-v2:{endpoint} @{handle} failed: {e}")
             return []
