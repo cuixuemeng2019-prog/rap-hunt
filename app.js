@@ -1659,58 +1659,95 @@ function renderDrawerContent() {
       `
       : '';
 
-    const spotifyArtist = String(rd.artist || item.artist || '').trim();
-    const spotifyAlbumRaw = String(item.album || rd.name || item.title || '').trim();
-    const spotifyAlbumClean = spotifyAlbumRaw
-      .replace(new RegExp(`^${spotifyArtist.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[-–—:]\\s*`, 'i'), '')
-      .trim() || spotifyAlbumRaw;
-    const spotifyQuery = [spotifyArtist, spotifyAlbumClean].filter(Boolean).join(' ').trim();
-    const spotifySearchUrl = `https://open.spotify.com/search/${encodeURIComponent(spotifyQuery)}`;
-    const spotifyDirectUrl = item.spotify_url || (item.spotify_id ? `https://open.spotify.com/album/${item.spotify_id}` : spotifySearchUrl);
-    const SPOTIFY_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 0 1-.28-1.22c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.16a.78.78 0 0 1-.45-1.49c3.64-1.1 8.16-.57 11.24 1.32.37.22.48.7.25 1.07zm.11-2.83C14.7 8.95 9.38 8.77 6.3 9.7a.94.94 0 1 1-.54-1.79c3.54-1.07 9.41-.87 13.12 1.34a.94.94 0 0 1-.96 1.62z"/></svg>`;
+    const streamArtist = String(rd.artist || item.artist || '').trim();
+    const streamAlbumRaw = String(item.album || rd.name || item.title || '').trim();
+    const streamAlbumClean =
+      streamAlbumRaw
+        .replace(new RegExp(`^${streamArtist.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[-–—:]\\s*`, 'i'), '')
+        .trim() || streamAlbumRaw;
+    const streamQuery = [streamArtist, streamAlbumClean].filter(Boolean).join(' ').trim();
+    const encodedQuery = encodeURIComponent(streamQuery);
 
-    const spotifyCardHtml = item.spotify_id
+    const spotifyDirectUrl =
+      item.spotify_url ||
+      (item.spotify_id ? `https://open.spotify.com/album/${item.spotify_id}` : `https://open.spotify.com/search/${encodedQuery}`);
+    const appleDirectUrl = item.apple_music_url || `https://music.apple.com/search?term=${encodedQuery}`;
+    const appleEmbedUrl =
+      item.apple_music_url && /^https:\/\/music\.apple\.com\//i.test(item.apple_music_url)
+        ? item.apple_music_url.replace(/^https:\/\/music\.apple\.com\//i, 'https://embed.music.apple.com/')
+        : '';
+    const neteaseDirectUrl = item.netease_url || `https://music.163.com/#/search/m/?s=${encodedQuery}&type=10`;
+
+    const SPOTIFY_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 0 1-.28-1.22c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.16a.78.78 0 0 1-.45-1.49c3.64-1.1 8.16-.57 11.24 1.32.37.22.48.7.25 1.07zm.11-2.83C14.7 8.95 9.38 8.77 6.3 9.7a.94.94 0 1 1-.54-1.79c3.54-1.07 9.41-.87 13.12 1.34a.94.94 0 0 1-.96 1.62z"/></svg>`;
+    const APPLE_MUSIC_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.5 3.2a1 1 0 0 0-.8-.2l-9 1.9a1 1 0 0 0-.8 1v9.5a3.3 3.3 0 1 0 1.8 2.9V9.8l7.2-1.5v5.6a3.3 3.3 0 1 0 1.8 2.9V4a1 1 0 0 0-.2-.8z"/></svg>`;
+    const NETEASE_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.7 13.2a4.6 4.6 0 0 1-4.6 3.7c-2.7 0-4.8-2-4.8-4.7 0-2.5 1.8-4.4 4.1-4.8l.4-1.7c.4-1.5 1.7-2.4 3.2-2.1 1.1.2 1.8 1.2 1.6 2.2-.1.5-.6.8-1.1.7-.5-.1-.8-.6-.7-1.1.1-.3-.1-.5-.3-.5-.5-.1-.9.2-1.1.8l-.3 1.4c2.4.3 4.1 2.2 4.1 4.6 0 .9-.2 1.8-.5 2.5zm-4.5-4.1c-1.5.2-2.7 1.4-2.7 3 0 1.6 1.2 2.9 2.9 2.9 1.4 0 2.5-.9 2.8-2.2.2-.9-.1-1.9-.7-2.6l-.5 2.2a1.7 1.7 0 1 1-1.6-2.1c.2 0 .4 0 .6.1l.4-1.3c-.4-.1-.8-.1-1.2 0z"/></svg>`;
+
+    const hasSpotifyEmbed = Boolean(item.spotify_id);
+    const hasAppleEmbed = Boolean(appleEmbedUrl);
+    const defaultEmbed = hasSpotifyEmbed ? 'spotify' : hasAppleEmbed ? 'apple' : '';
+
+    const buildEmbedIframe = (kind) => {
+      if (kind === 'spotify' && item.spotify_id) {
+        return `<iframe src="https://open.spotify.com/embed/album/${escapeHtml(item.spotify_id)}?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="${escapeHtml(primaryTitle)} - Spotify"></iframe>`;
+      }
+      if (kind === 'apple' && appleEmbedUrl) {
+        return `<iframe src="${escapeHtml(appleEmbedUrl)}" width="100%" height="175" frameborder="0" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" loading="lazy" title="${escapeHtml(primaryTitle)} - Apple Music"></iframe>`;
+      }
+      return '';
+    };
+
+    const embedBlockHtml = defaultEmbed
       ? `
-        <section class="release-spotify-box release-spotify-box--embed" aria-label="Spotify 收听">
-          <div class="release-spotify-embed-wrap">
-            <iframe
-              src="https://open.spotify.com/embed/album/${escapeHtml(item.spotify_id)}?utm_source=generator&theme=0"
-              width="100%"
-              height="152"
-              frameborder="0"
-              allowfullscreen=""
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-              title="${escapeHtml(primaryTitle)} - Spotify"
-            ></iframe>
+        <div class="release-streaming-embed">
+          ${
+            hasSpotifyEmbed && hasAppleEmbed
+              ? `
+                <div class="release-embed-tabs" role="tablist" aria-label="切换试听播放器">
+                  <button type="button" class="release-embed-tab is-active" data-embed-kind="spotify">Spotify 播放器</button>
+                  <button type="button" class="release-embed-tab" data-embed-kind="apple">Apple Music 播放器</button>
+                </div>
+              `
+              : ''
+          }
+          <div class="release-embed-stage" id="releaseEmbedStage">
+            ${buildEmbedIframe(defaultEmbed)}
           </div>
-          <div class="release-spotify-embed-foot">
-            <a href="${escapeHtml(spotifyDirectUrl)}" target="_blank" rel="noopener noreferrer" class="release-spotify-link-inline">
-              ${SPOTIFY_SVG}<span>在 Spotify 打开完整专辑 ↗</span>
-            </a>
-          </div>
-        </section>
+        </div>
       `
-      : `
-        <a href="${escapeHtml(spotifyDirectUrl)}" target="_blank" rel="noopener noreferrer" class="release-spotify-card" aria-label="前往 Spotify 收听 ${escapeHtml(spotifyAlbumClean)}">
-          <div class="release-spotify-card-art">
-            ${
-              item.image
-                ? `<img src="${escapeHtml(item.image)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(spotifyAlbumClean)}" onerror="this.remove()" />`
-                : `<span class="release-spotify-art-fallback">${SPOTIFY_SVG}</span>`
-            }
-          </div>
-          <div class="release-spotify-card-body">
-            <div class="release-spotify-brand">${SPOTIFY_SVG}<span>Spotify</span></div>
-            <div class="release-spotify-album">${escapeHtml(spotifyAlbumClean)}</div>
-            ${spotifyArtist ? `<div class="release-spotify-artist">${escapeHtml(spotifyArtist)}</div>` : ''}
-          </div>
-          <div class="release-spotify-cta">
-            <span>在 Spotify 收听</span>
-            <span aria-hidden="true">↗</span>
-          </div>
-        </a>
-      `;
+      : '';
+
+    const streamingHubHtml = `
+      <section class="release-streaming-section" aria-label="流媒体在线收听">
+        <div class="release-streaming-head">
+          <h3 class="release-streaming-title">在线收听</h3>
+          <span class="release-streaming-sub">Spotify · Apple Music · 网易云音乐</span>
+        </div>
+        ${embedBlockHtml}
+        <div class="release-streaming-grid">
+          <a href="${escapeHtml(spotifyDirectUrl)}" target="_blank" rel="noopener noreferrer" class="streaming-card streaming-card--spotify" aria-label="前往 Spotify 收听 ${escapeHtml(streamAlbumClean)}">
+            <span class="streaming-card-icon">${SPOTIFY_SVG}</span>
+            <span class="streaming-card-info">
+              <span class="streaming-card-name">Spotify</span>
+              <span class="streaming-card-action">${item.spotify_id || item.spotify_url ? '直达专辑 ↗' : '前往搜索 ↗'}</span>
+            </span>
+          </a>
+          <a href="${escapeHtml(appleDirectUrl)}" target="_blank" rel="noopener noreferrer" class="streaming-card streaming-card--apple" aria-label="前往 Apple Music 收听 ${escapeHtml(streamAlbumClean)}">
+            <span class="streaming-card-icon">${APPLE_MUSIC_SVG}</span>
+            <span class="streaming-card-info">
+              <span class="streaming-card-name">Apple Music</span>
+              <span class="streaming-card-action">${item.apple_music_url ? '直达专辑 ↗' : '前往搜索 ↗'}</span>
+            </span>
+          </a>
+          <a href="${escapeHtml(neteaseDirectUrl)}" target="_blank" rel="noopener noreferrer" class="streaming-card streaming-card--netease" aria-label="前往网易云音乐收听 ${escapeHtml(streamAlbumClean)}">
+            <span class="streaming-card-icon">${NETEASE_SVG}</span>
+            <span class="streaming-card-info">
+              <span class="streaming-card-name">网易云音乐</span>
+              <span class="streaming-card-action">${item.netease_url ? '直达专辑 ↗' : '搜索专辑 ↗'}</span>
+            </span>
+          </a>
+        </div>
+      </section>
+    `;
 
     drawerBody.innerHTML = `
       <div class="drawer-article drawer-article--release ${state.largeFont ? 'font-lg' : ''}">
@@ -1723,9 +1760,18 @@ function renderDrawerContent() {
         </div>
         ${metaCardHtml}
         ${tracklistHtml}
-        ${spotifyCardHtml}
+        ${streamingHubHtml}
       </div>
     `;
+    drawerBody.querySelectorAll('.release-embed-tab').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        const kind = tabBtn.dataset.embedKind;
+        const stage = drawerBody.querySelector('#releaseEmbedStage');
+        if (!stage) return;
+        drawerBody.querySelectorAll('.release-embed-tab').forEach((b) => b.classList.toggle('is-active', b === tabBtn));
+        stage.innerHTML = buildEmbedIframe(kind);
+      });
+    });
     drawerBody.scrollTop = 0;
     document.getElementById('drawerProgressBar').style.transform = 'scaleX(0)';
     updateBookmarkBtn();

@@ -533,3 +533,38 @@ def find_spotify_album(client: httpx.Client, artist: str, album: str) -> tuple[O
     _CACHE[cache_key] = (None, None)
     return None, None
 
+
+def find_apple_music_album(client: httpx.Client, artist: str, album: str) -> tuple[Optional[str], Optional[str]]:
+    """通过免费的 Apple iTunes Search API 精确检索专辑在 Apple Music 上的直达链接与 ID。"""
+    if not artist or not album:
+        return None, None
+    cache_key = ("apple_music_album", _norm(artist), _norm(album))
+    if cache_key in _CACHE:
+        return _CACHE[cache_key]
+
+    for q_artist, q_album in _query_variants(artist, album):
+        try:
+            resp = client.get(
+                "https://itunes.apple.com/search",
+                params={"term": f"{q_artist} {q_album}", "entity": "album", "limit": 8},
+                timeout=8.0,
+            )
+            if resp.status_code != 200:
+                continue
+            for row in resp.json().get("results") or []:
+                cand_artist = row.get("artistName") or ""
+                cand_album = row.get("collectionName") or ""
+                view_url = (row.get("collectionViewUrl") or "").strip()
+                col_id = str(row.get("collectionId") or "").strip()
+                if view_url and _artist_matches(artist, cand_artist) and _album_matches(album, cand_album):
+                    clean_url = re.sub(r"[?&]uo=\d+", "", view_url).rstrip("?&")
+                    res = (clean_url, col_id or None)
+                    _CACHE[cache_key] = res
+                    return res
+        except Exception:
+            continue
+
+    _CACHE[cache_key] = (None, None)
+    return None, None
+
+

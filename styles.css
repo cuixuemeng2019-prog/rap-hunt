@@ -3099,175 +3099,177 @@ button:active:not(:disabled),
 }
 
 /* ================================
-   Spotify Jump / Embed Card (Release Drawer)
+   Streaming Hub (Spotify / Apple Music / NetEase)
    ================================ */
-.release-spotify-box--embed {
-  margin-top: 20px;
+.release-streaming-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.release-streaming-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.release-streaming-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.release-streaming-sub {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.release-streaming-embed {
+  margin-bottom: 12px;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--border);
-  background: #121212;
+  background: var(--surface-subtle);
 }
 
-.release-spotify-embed-wrap iframe {
+.release-embed-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.release-embed-tab {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.release-embed-tab.is-active {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.release-embed-stage iframe {
   display: block;
   width: 100%;
   border: 0;
 }
 
-.release-spotify-embed-foot {
-  display: flex;
-  justify-content: flex-end;
-  padding: 8px 14px;
-  background: #181818;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+.release-streaming-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
 
-.release-spotify-link-inline {
+.streaming-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.streaming-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+}
+
+.streaming-card-icon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  color: #1db954;
-  text-decoration: none;
-}
-
-.release-spotify-link-inline:hover {
-  color: #1ed760;
-  text-decoration: none;
-}
-
-.release-spotify-link-inline svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-}
-
-.release-spotify-card {
-  margin-top: 20px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #181818 0%, #121212 65%, #0f1f15 100%);
-  border: 1px solid rgba(29, 185, 84, 0.28);
-  color: #ffffff;
-  text-decoration: none;
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.release-spotify-card:hover {
-  transform: translateY(-1px);
-  border-color: rgba(29, 185, 84, 0.65);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
-  text-decoration: none;
-}
-
-.release-spotify-card-art {
-  flex: 0 0 64px;
-  width: 64px;
-  height: 64px;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #242424;
-  display: flex;
-  align-items: center;
   justify-content: center;
+  color: #ffffff;
 }
 
-.release-spotify-card-art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.streaming-card-icon svg {
+  width: 20px;
+  height: 20px;
 }
 
-.release-spotify-art-fallback svg {
-  width: 28px;
-  height: 28px;
-  color: #1db954;
+.streaming-card--spotify .streaming-card-icon {
+  background: #1db954;
 }
 
-.release-spotify-card-body {
-  flex: 1 1 auto;
+.streaming-card--spotify:hover {
+  border-color: rgba(29, 185, 84, 0.55);
+}
+
+.streaming-card--apple .streaming-card-icon {
+  background: linear-gradient(135deg, #fa233b 0%, #fb5c74 100%);
+}
+
+.streaming-card--apple:hover {
+  border-color: rgba(250, 35, 59, 0.55);
+}
+
+.streaming-card--netease .streaming-card-icon {
+  background: #e60026;
+}
+
+.streaming-card--netease:hover {
+  border-color: rgba(230, 0, 38, 0.55);
+}
+
+.streaming-card-info {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
 }
 
-.release-spotify-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+.streaming-card-name {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 13.5px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #1db954;
-  margin-bottom: 4px;
-}
-
-.release-spotify-brand svg {
-  width: 14px;
-  height: 14px;
-}
-
-.release-spotify-album {
-  font-family: var(--font-serif);
-  font-size: 15px;
-  font-weight: 700;
-  color: #ffffff;
+  color: var(--ink);
+  line-height: 1.3;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.release-spotify-artist {
+.streaming-card-action {
   margin-top: 2px;
   font-family: var(--font-sans);
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.72);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.release-spotify-cta {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: #1db954;
-  color: #09130d;
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  font-weight: 700;
+  font-size: 11.5px;
+  color: var(--ink-muted);
   white-space: nowrap;
 }
 
-.release-spotify-card:hover .release-spotify-cta {
-  background: #1ed760;
-}
-
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .review-cover {
     flex: 0 0 74px;
     width: 74px;
     height: 74px;
   }
 
-  .release-spotify-card {
-    flex-wrap: wrap;
-    padding: 12px 14px;
-  }
-
-  .release-spotify-cta {
-    width: 100%;
-    justify-content: center;
+  .release-streaming-grid {
+    grid-template-columns: 1fr;
   }
 }
 
