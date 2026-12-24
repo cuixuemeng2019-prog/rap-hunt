@@ -1,13 +1,13 @@
 [
   {
-    "id": "https://respecta.is/albums/144082-448-brad-38-spesh-stuck-in-traffic.html",
-    "title": "448 Brad & 38 Spesh - Stuck in Traffic",
-    "artist": "448 Brad & 38 Spesh",
-    "url": "https://respecta.is/albums/144082-448-brad-38-spesh-stuck-in-traffic.html",
+    "id": "https://respecta.is/albums/144087-hot-boy-turk-christmas-thuggin.html",
+    "title": "Hot Boy Turk - Christmas Thuggin",
+    "artist": "Hot Boy Turk",
+    "url": "https://respecta.is/albums/144087-hot-boy-turk-christmas-thuggin.html",
     "source": "Respecta",
-    "published_at": "2026-12-24T15:03:20.972114+00:00",
+    "published_at": "2026-12-24T21:03:35.169176+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://respecta.is/uploads/posts/2026-12/1798122879_448-spesh-sit.jpg",
+    "image": "https://cdn-images.dzcdn.net/images/cover/ab2af69f129412c6b8a0f63e49d424ad/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -15,49 +15,651 @@
     ],
     "category": "releases",
     "release_details": {
-      "name": "448 Brad & 38 Spesh - Stuck in Traffic",
+      "name": "Hot Boy Turk - Christmas Thuggin",
       "genre": "Rap | Hip-Hop",
       "year": "2026",
-      "artist": "448 Brad & 38 Spesh",
-      "label": "T.C.F. Music Group",
-      "featuring": "Daniel Son, Flee Lord",
-      "producers": "38 Spesh",
-      "duration": "00:19:55",
+      "artist": "Hot Boy Turk",
+      "label": "YNT Empire",
+      "featuring": "K-Major, Emani",
+      "producers": "Yung Bala, Adam On The Track, Young Montana, Dubba AA, PressPlayy, JoeyDidThis, K-Major, DJ Hektik",
+      "duration": "00:25:31",
       "description": "New EP",
       "description_zh": "新EP"
     },
     "tracklist": [
       {
         "type": "track",
-        "text": "[01:53] 01. Burn You"
+        "text": "[03:14] 01. Christmas in the City"
       },
       {
         "type": "track",
-        "text": "[02:11] 02. Cross Border feat. Daniel Son"
+        "text": "[02:53] 02. Real One feat. K-Major"
       },
       {
         "type": "track",
-        "text": "[02:15] 03. All Me"
+        "text": "[02:50] 03. You Too Movement"
       },
       {
         "type": "track",
-        "text": "[03:07] 04. Red Eye"
+        "text": "[02:49] 04. Say"
       },
       {
         "type": "track",
-        "text": "[03:13] 05. 12 Hour Drive feat. Flee Lord"
+        "text": "[03:13] 05. Burn"
       },
       {
         "type": "track",
-        "text": "[02:49] 06. Rusty Pickup"
+        "text": "[02:49] 06. Joseph Reign"
       },
       {
         "type": "track",
-        "text": "[02:09] 07. Sunfire"
+        "text": "[04:19] 07. This Night"
       },
       {
         "type": "track",
-        "text": "[02:22] 08. Plugs I Robbed"
+        "text": "[03:28] 08. Rudolph feat. Emani"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/36KXJ9sGuywYhF97kQ7gRz",
+    "spotify_id": "36KXJ9sGuywYhF97kQ7gRz",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=616955660",
+    "netease_id": "616955660",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://respecta.is/albums/129003-onyx-snowgoons-snowmads-anniversary-edition.html",
+    "title": "ONYX & Snowgoons - Snowmads (Anniversary Edition)",
+    "artist": "ONYX & Snowgoons",
+    "url": "https://respecta.is/albums/129003-onyx-snowgoons-snowmads-anniversary-edition.html",
+    "source": "Respecta",
+    "published_at": "2026-12-24T21:03:35.168639+00:00",
+    "summary": "经典回顾 · 2019 / 2026",
+    "image": "https://cdn-images.dzcdn.net/images/cover/05baf3f72f20cfcad968d4335ef45e3b/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Deluxe",
+    "tags": [
+      "Deluxe"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "ONYX & Snowgoons - Snowmads (Anniversary Edition)",
+      "genre": "Rap | Hip-Hop",
+      "year": "2019 / 2026",
+      "artist": "ONYX & Snowgoons",
+      "label": "Goon MuSick",
+      "featuring": "Bumpy Knuckles, Nems, Dope D.O.D., Flee Lord, V Knuckles, Quadro, UFO Fev, SickFlo",
+      "producers": "Snowgoons",
+      "duration": "00:52:01",
+      "description": "New / Deluxe (Remastered + Bonus Tracks)",
+      "description_zh": "新音乐 / 豪华版（重制+附赠曲目）"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "[00:42] 01. Snowmads Intro"
+      },
+      {
+        "type": "track",
+        "text": "[02:32] 02. Who da Fuc"
+      },
+      {
+        "type": "track",
+        "text": "[04:14] 03. Robbing Hip Hop feat. Bumpy Knuckles & Nems"
+      },
+      {
+        "type": "track",
+        "text": "[03:43] 04. Monsters Gorillas feat. V Knuckles"
+      },
+      {
+        "type": "track",
+        "text": "[03:14] 05. Rat Tat Tat feat. Quadro & UFO Fev"
+      },
+      {
+        "type": "track",
+        "text": "[02:48] 06. Hoodies Down"
+      },
+      {
+        "type": "track",
+        "text": "[02:57] 07. Kill da Mic"
+      },
+      {
+        "type": "track",
+        "text": "[03:10] 08. Street Art feat. SickFlo"
+      },
+      {
+        "type": "track",
+        "text": "[02:27] 09. Trolling feat. V Knuckles"
+      },
+      {
+        "type": "track",
+        "text": "[03:06] 10. Ringolevio"
+      },
+      {
+        "type": "track",
+        "text": "[02:50] 11. Built Like That"
+      },
+      {
+        "type": "track",
+        "text": "[03:27] 12. Mad Shoot Outs feat. Flee Lord"
+      },
+      {
+        "type": "track",
+        "text": "[02:33] 13. I Got the Tec-9 feat. DJ Danetic"
+      },
+      {
+        "type": "track",
+        "text": "[03:51] 14. Ain't No Time to Rest feat. Dope D.O.D."
+      },
+      {
+        "type": "track",
+        "text": "[02:38] 15. Good Fight"
+      },
+      {
+        "type": "section",
+        "text": "Deluxe:",
+        "text_zh": "豪华版："
+      },
+      {
+        "type": "track",
+        "text": "[01:26] 16. Corona Freestyle"
+      },
+      {
+        "type": "track",
+        "text": "[03:36] 17. Kill da Mic (Remix) feat. Ali (45 Scientific)"
+      },
+      {
+        "type": "track",
+        "text": "[02:54] 18. Monsters Gorillas (Halloween Remix) feat. V Knuckles"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/3B1D2my9CPH3PTLedEbrbw",
+    "spotify_id": "3B1D2my9CPH3PTLedEbrbw",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "Dom95g",
+        "content": "Onyx true hip hop for ever, much love and respect from Chile",
+        "likes": 20,
+        "source": "YouTube",
+        "content_zh": "Onyx 永远是真正的嘻哈，来自智利的无限爱意与敬意"
+      },
+      {
+        "author": "bersoerretez2157",
+        "content": "REAL HIPHOP HARCORE UNDERGROUND THE ONYX",
+        "likes": 9,
+        "source": "YouTube",
+        "content_zh": "真正的硬核地下嘻哈，就是 ONYX"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/24/the-alchemist-museum-of-sound/",
+    "title": "The Alchemist - The Alchemist Museum Of Sound",
+    "artist": "The Alchemist",
+    "url": "https://hiphopa.net/2026/12/24/the-alchemist-museum-of-sound/",
+    "source": "HipHopa",
+    "published_at": "2026-12-24T17:28:50+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-736-e1798133291711.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "The Alchemist – The Alchemist Museum Of Sound",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "The Alchemist",
+      "featuring": "Larry June & 2 Chainz, Prodigy, Earl Sweatshirt, Boldy James",
+      "duration": "00:17:26"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. The Alchemist feat. Larry June & 2 Chainz – Big Sur"
+      },
+      {
+        "type": "track",
+        "text": "02. The Alchemist feat. Prodigy – Still Living It"
+      },
+      {
+        "type": "track",
+        "text": "03. The Alchemist feat. Earl Sweatshirt – Service Dog"
+      },
+      {
+        "type": "track",
+        "text": "04. The Alchemist feat. Boldy James – Tetris"
+      },
+      {
+        "type": "track",
+        "text": "05. The Alchemist – Big Sur (Instrumental)"
+      },
+      {
+        "type": "track",
+        "text": "06. The Alchemist – Still Living It (Instrumental)"
+      },
+      {
+        "type": "track",
+        "text": "07. The Alchemist – Service Dog (Instrumental)"
+      },
+      {
+        "type": "track",
+        "text": "08. The Alchemist – Tetris (Instrumental)"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=617236916",
+    "netease_id": "617236916",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "cratedivizion",
+        "content": "Al's new beats are next level, but these older ones are so classic",
+        "likes": 30,
+        "source": "YouTube",
+        "content_zh": "Al 的新 beat 简直是降维打击，但这些老 beat 也是绝对的经典"
+      },
+      {
+        "author": "ashconbeats8414",
+        "content": "These are his ASR-10 beats. U can tell from the swing and sound of drums. This man is a legend for basically having like 3 different sounds and best digger in the world.",
+        "likes": 12,
+        "source": "YouTube",
+        "content_zh": "这些都是他用 ASR-10 做出老 beat。从鼓点的摇摆感和音色就能听出来。这家伙绝对是个传奇，基本上拥有三种不同的风格，而且是全世界最会挖采样的人。"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/24/local-astronauts-syzygy-vol-1/",
+    "title": "Local Astronauts - SYZYGY, Vol. 1",
+    "artist": "Local Astronauts",
+    "url": "https://hiphopa.net/2026/12/24/local-astronauts-syzygy-vol-1/",
+    "source": "HipHopa",
+    "published_at": "2026-12-24T17:26:28+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/af28150212cb8b48830a561b2f39016b/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Local Astronauts – SYZYGY, Vol. 1",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Local Astronauts",
+      "featuring": "Planet Asia, Trizz & Bale, Aceyalone & DJ Kiilu Grand, Lovey Jean & Glasses Malone etc…",
+      "duration": "00:40:20"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Local Astronauts – Local Love (feat. Propaganda)"
+      },
+      {
+        "type": "track",
+        "text": "02. Local Astronauts – Bill & Sydney (feat. HydeparkFB & Traffic)"
+      },
+      {
+        "type": "track",
+        "text": "03. Local Astronauts – F.A.F.O (feat. Planet Asia)"
+      },
+      {
+        "type": "track",
+        "text": "04. Local Astronauts – Smooth Operator (feat. Trizz & Bale)"
+      },
+      {
+        "type": "track",
+        "text": "05. Local Astronauts – The Stage Is Mine (feat. Panama Redd)"
+      },
+      {
+        "type": "track",
+        "text": "06. Local Astronauts – Act Accordingly (feat. Django Craig, Bart Oatmeal, DaBixGod & Iman Burkes)"
+      },
+      {
+        "type": "track",
+        "text": "07. Local Astronauts – Shottaz (feat. Umi Boomin’)"
+      },
+      {
+        "type": "track",
+        "text": "08. Local Astronauts – SYZYGY Interlude"
+      },
+      {
+        "type": "track",
+        "text": "09. Local Astronauts – 2 Fly Individuals (feat. Aceyalone & DJ Kiilu Grand)"
+      },
+      {
+        "type": "track",
+        "text": "10. Local Astronauts – Let Me Know (feat. Dreebo)"
+      },
+      {
+        "type": "track",
+        "text": "11. Local Astronauts – Dopeboyz & Shooterz (feat. Lovey Jean & Glasses Malone)"
+      },
+      {
+        "type": "track",
+        "text": "12. Local Astronauts – Jam (feat. Medusa the Gangsta Goddess)"
+      },
+      {
+        "type": "track",
+        "text": "13. Local Astronauts – In Time (feat. Warren Wint)"
+      },
+      {
+        "type": "track",
+        "text": "14. Local Astronauts – Universal Hum 963khz (feat. Damon Turner)"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/5mTZzvVwpQmheAKeqm6mqm",
+    "spotify_id": "5mTZzvVwpQmheAKeqm6mqm",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=617371830",
+    "netease_id": "617371830",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/24/tezzus-x-dj-drama-the-resurrection-2/",
+    "title": "Tezzus x DJ Drama - THE RESURRECTIØN 2",
+    "artist": "Tezzus x DJ Drama",
+    "url": "https://hiphopa.net/2026/12/24/tezzus-x-dj-drama-the-resurrection-2/",
+    "source": "HipHopa",
+    "published_at": "2026-12-24T17:24:33+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/b7eaf183025198f230187cf4e3fbd4e1/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Tezzus x DJ Drama – THE RESURRECTIØN 2",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Tezzus x DJ Drama",
+      "featuring": "Ea Tj, Sk8star, Rylo Rodriguez & Lil Unky",
+      "duration": "00:18:58"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Tezzus & DJ Drama – PAPPY"
+      },
+      {
+        "type": "track",
+        "text": "02. Tezzus & DJ Drama – WAKA FLØCKA"
+      },
+      {
+        "type": "track",
+        "text": "03. Tezzus, DJ Drama & Ea Tj – BANKRØLL FRESH"
+      },
+      {
+        "type": "track",
+        "text": "04. Tezzus, DJ Drama & Sk8star – ALABAMA"
+      },
+      {
+        "type": "track",
+        "text": "05. Tezzus & DJ Drama – RIHANNA"
+      },
+      {
+        "type": "track",
+        "text": "06. Tezzus & DJ Drama – WAYNE"
+      },
+      {
+        "type": "track",
+        "text": "07. Tezzus & DJ Drama – TEMPTATIONS"
+      },
+      {
+        "type": "track",
+        "text": "08. Tezzus, DJ Drama, Rylo Rodriguez & Lil Unky – MYRA"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/6x4yd360rTRrvibHVoyiLX",
+    "spotify_id": "6x4yd360rTRrvibHVoyiLX",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=415909810",
+    "netease_id": "415909810",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "Ejrpsa",
+        "content": "beautiful album feels like a ode to the early 2010s hip hop scene",
+        "likes": 3,
+        "source": "YouTube",
+        "content_zh": "漂亮的专辑，感觉就像是对 2010 年代初期嘻哈圈的一首赞歌"
+      },
+      {
+        "author": "yveslie",
+        "content": "duties such a student i fw how he always asks about the prods when he listens",
+        "likes": 28,
+        "source": "YouTube",
+        "content_zh": "duties 这小子真是个好学生，我很喜欢他听歌时总爱打听制作人的态度"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/24/tana-fg5/",
+    "title": "Tana - FG5",
+    "artist": "Tana",
+    "url": "https://hiphopa.net/2026/12/24/tana-fg5/",
+    "source": "HipHopa",
+    "published_at": "2026-12-24T17:22:54+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/996179e0a50678b933168b727c8ff3f6/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Tana – FG5",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Tana",
+      "duration": "00:07:19"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Tana – FG5"
+      },
+      {
+        "type": "track",
+        "text": "02. Tana – Speakers"
+      },
+      {
+        "type": "track",
+        "text": "03. Tana – Drama Babies"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/1QWPX13My5T6YxIC0vbDSR",
+    "spotify_id": "1QWPX13My5T6YxIC0vbDSR",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "angelgabrielgrove999",
+        "content": "Bro have the original vid downloaded already this too hard and i dont care about no beef been supporting tana since the beginning dont care about nothing else 💯💯💯",
+        "likes": 49,
+        "source": "YouTube",
+        "content_zh": "兄弟我已经把原版视频下载下来了，这首太硬核了，我才不管什么beef呢，从一开始就支持tana，其他什么都不在乎 💯💯💯"
+      },
+      {
+        "author": "11chefermani",
+        "content": "left pockets on dave blunts right pockets on slayr😭🔥🔥",
+        "likes": 16,
+        "source": "YouTube",
+        "content_zh": "dave blunts 的左口袋，slayr 的右口袋😭🔥🔥"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/24/lil-flip-fan-appreciation/",
+    "title": "Lil’ Flip - Fan Appreciation",
+    "artist": "Lil’ Flip",
+    "url": "https://hiphopa.net/2026/12/24/lil-flip-fan-appreciation/",
+    "source": "HipHopa",
+    "published_at": "2026-12-24T17:21:44+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a1/5e/88/a15e88f3-7eea-a2cf-bcf5-bf7301af0ca1/199376177666_cover.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Lil’ Flip – Fan Appreciation",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Lil’ Flip",
+      "featuring": "Murkemz, Z-Ro, Cory with the Keys, Big Shasta, Bobbo Carter & CashStar",
+      "duration": "00:48:16"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Lil’ Flip – Fan Appreciation"
+      },
+      {
+        "type": "track",
+        "text": "02. Lil’ Flip & Murkemz – Dope"
+      },
+      {
+        "type": "track",
+        "text": "03. Lil’ Flip – I Ain’t 4Get"
+      },
+      {
+        "type": "track",
+        "text": "04. Lil’ Flip – Special"
+      },
+      {
+        "type": "track",
+        "text": "05. Lil’ Flip – I Waited So Long"
+      },
+      {
+        "type": "track",
+        "text": "06. Lil’ Flip & Z-Ro – Mr. Put Dat Shit On"
+      },
+      {
+        "type": "track",
+        "text": "07. Lil’ Flip – Relax Ya Mind Freestyle"
+      },
+      {
+        "type": "track",
+        "text": "08. Lil’ Flip – Do Or Die"
+      },
+      {
+        "type": "track",
+        "text": "09. Lil’ Flip – Are U Not Entertained !"
+      },
+      {
+        "type": "track",
+        "text": "10. Lil’ Flip – World Domination"
+      },
+      {
+        "type": "track",
+        "text": "11. Lil’ Flip & Cory with the Keys – Cake Up"
+      },
+      {
+        "type": "track",
+        "text": "12. Lil’ Flip – Put Some Respect On My Name"
+      },
+      {
+        "type": "track",
+        "text": "13. Lil’ Flip – A Mother’s Love"
+      },
+      {
+        "type": "track",
+        "text": "14. Lil’ Flip, Big Shasta, Bobbo Carter & CashStar – 12.13.26 Freestyle"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/5b4VA7NXK35eujSh9Sc8Yz",
+    "spotify_id": "5b4VA7NXK35eujSh9Sc8Yz",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=616312837",
+    "netease_id": "616312837",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/24/yg-hootie-x-jay-worthy-of-lndn-drgs-seance/",
+    "title": "YG Hootie x Jay Worthy (of LNDN DRGS) - SÉANCE",
+    "artist": "YG Hootie x Jay Worthy (of LNDN DRGS)",
+    "url": "https://hiphopa.net/2026/12/24/yg-hootie-x-jay-worthy-of-lndn-drgs-seance/",
+    "source": "HipHopa",
+    "published_at": "2026-12-24T17:19:27+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-731-e1798132757944.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "YG Hootie x Jay Worthy (of LNDN DRGS) – SÉANCE",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "YG Hootie x Jay Worthy (of LNDN DRGS)",
+      "duration": "00:21:09"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. YG Hootie x Jay Worthy – Séance"
+      },
+      {
+        "type": "track",
+        "text": "02. YG Hootie x Jay Worthy – Golden Bird"
+      },
+      {
+        "type": "track",
+        "text": "03. YG Hootie x Jay Worthy – Skateland"
+      },
+      {
+        "type": "track",
+        "text": "04. YG Hootie x Jay Worthy – Ca$h Money"
+      },
+      {
+        "type": "track",
+        "text": "05. YG Hootie x Jay Worthy – Mercedes"
+      },
+      {
+        "type": "track",
+        "text": "06. YG Hootie x Jay Worthy – P.O.D."
+      },
+      {
+        "type": "track",
+        "text": "07. YG Hootie x Jay Worthy – B True"
+      },
+      {
+        "type": "track",
+        "text": "08. YG Hootie x Jay Worthy – Initiation"
       }
     ],
     "detail_fetched": true,
@@ -67,14 +669,14 @@
     "overseas_reviews_checked": true
   },
   {
-    "id": "https://respecta.is/albums/144083-sonnyjim-rillflyninja-heavy-marinara.html",
-    "title": "SonnyJim & Rillflyninja - Heavy Marinara",
-    "artist": "SonnyJim & Rillflyninja",
-    "url": "https://respecta.is/albums/144083-sonnyjim-rillflyninja-heavy-marinara.html",
-    "source": "Respecta",
-    "published_at": "2026-12-24T15:03:20.971986+00:00",
+    "id": "https://hiphopa.net/2026/12/24/sada-baby-eight-brazy-nites/",
+    "title": "Sada Baby - Eight Brazy Nites",
+    "artist": "Sada Baby",
+    "url": "https://hiphopa.net/2026/12/24/sada-baby-eight-brazy-nites/",
+    "source": "HipHopa",
+    "published_at": "2026-12-24T17:17:44+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://respecta.is/uploads/posts/2026-12/1798123095_sonnyrillflyninja-hm.jpg",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-730-e1798132645705.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -82,66 +684,775 @@
     ],
     "category": "releases",
     "release_details": {
-      "name": "SonnyJim & Rillflyninja - Heavy Marinara",
-      "genre": "Rap | UK Hip-Hop",
+      "name": "Sada Baby – Eight Brazy Nites",
+      "genre": "Rap | Hip-Hop",
       "year": "2026",
-      "artist": "SonnyJim & Rillflyninja",
-      "label": "WeBuyGold / Premium Smugglers",
-      "featuring": "Brainorchestra, Jehst",
-      "producers": "Rillflyninja",
-      "duration": "00:20:59",
-      "description": "New EP",
-      "description_zh": "新EP"
+      "artist": "Sada Baby",
+      "featuring": "AllBlack, Pablo Skywalkin, BIG30",
+      "duration": "00:24:28"
     },
     "tracklist": [
       {
         "type": "track",
-        "text": "[01:24] 01. Cyprus Hill"
+        "text": "01. Sada Baby – Bhristmas Nite"
       },
       {
         "type": "track",
-        "text": "[02:19] 02. Champarganai"
+        "text": "02. Sada Baby feat. AllBlack – Red N Black"
       },
       {
         "type": "track",
-        "text": "[03:02] 03. SuperTekkerz feat. Brainorchestra"
+        "text": "03. Sada Baby – 3 Nites In A Row"
       },
       {
         "type": "track",
-        "text": "[02:46] 04. Subaru Impreza"
+        "text": "04. Sada Baby feat. Pablo Skywalkin – 4th Nite In Vegas"
       },
       {
         "type": "track",
-        "text": "[01:19] 05. Bon Vivant!"
+        "text": "05. Sada Baby – 55 Days 55 Nites"
       },
       {
         "type": "track",
-        "text": "[00:28] 06. Leave the Hookers Alone"
+        "text": "06. Sada Baby feat. BIG30 – 30 Nites"
       },
       {
         "type": "track",
-        "text": "[01:36] 07. Laou Laou"
+        "text": "07. Sada Baby – Nite On 7 Mile"
       },
       {
         "type": "track",
-        "text": "[01:37] 08. Miley Cyprus"
-      },
-      {
-        "type": "track",
-        "text": "[02:46] 09. Lebowski Boyz feat. Jehst"
-      },
-      {
-        "type": "track",
-        "text": "[02:32] 10. And Listen"
-      },
-      {
-        "type": "track",
-        "text": "[01:16] 11. A Beautiful Outro"
+        "text": "08. Sada Baby – Last Nite"
       }
     ],
     "detail_fetched": true,
     "spotify_checked": true,
     "spotify_api_checked": true,
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "jevonkurs6393",
+        "content": "I played this song for my lettuce now it's weed🤣🤣",
+        "likes": 231,
+        "source": "YouTube",
+        "content_zh": "我把这首歌放给我的生菜听，现在它变成大麻了🤣🤣"
+      },
+      {
+        "author": "fmbfinesseoler6826",
+        "content": "SADA BABY really be in his zone dropping heat after heat 💪💪💪🔥🔥🔥",
+        "likes": 226,
+        "source": "YouTube",
+        "content_zh": "SADA BABY 真的进入状态了，一首接一首地输出狠货 💪💪💪🔥🔥🔥"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/24/sha-hef-x-nicholas-craven-shark-tank-2/",
+    "title": "Sha Hef x Nicholas Craven - Shark Tank 2 (Deluxe)",
+    "artist": "Sha Hef x Nicholas Craven",
+    "url": "https://hiphopa.net/2026/12/24/sha-hef-x-nicholas-craven-shark-tank-2/",
+    "source": "HipHopa",
+    "published_at": "2026-12-24T17:15:58+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/beeed3b6a871fecd60c58776f67c6ec7/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Deluxe",
+    "tags": [
+      "Deluxe"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Sha Hef x Nicholas Craven – Shark Tank 2 (Deluxe)",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Sha Hef x Nicholas Craven",
+      "featuring": "Dark Lo, Mike Shabb, RetcH etc…",
+      "duration": "00:46:08"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Sha Hef & Nicholas Craven – Motorola Musik 4"
+      },
+      {
+        "type": "track",
+        "text": "02. Sha Hef & Nicholas Craven – First of the Month"
+      },
+      {
+        "type": "track",
+        "text": "03. Sha Hef & Nicholas Craven – Hell’s Kitchen"
+      },
+      {
+        "type": "track",
+        "text": "04. Sha Hef & Nicholas Craven – Perfect Storm"
+      },
+      {
+        "type": "track",
+        "text": "05. Sha Hef & Nicholas Craven – Chef Hef"
+      },
+      {
+        "type": "track",
+        "text": "06. Sha Hef & Nicholas Craven – The Right One"
+      },
+      {
+        "type": "track",
+        "text": "07. Sha Hef & Nicholas Craven – HeartBreak Hotel"
+      },
+      {
+        "type": "track",
+        "text": "08. Sha Hef, Nicholas Craven & Dark Lo feat. Mike Shabb – Mandatory Minimum"
+      },
+      {
+        "type": "track",
+        "text": "09. Sha Hef, Nicholas Craven & RetcH – Shark Week"
+      },
+      {
+        "type": "track",
+        "text": "10. Sha Hef & Nicholas Craven – Motion Sensor"
+      },
+      {
+        "type": "track",
+        "text": "11. Sha Hef & Nicholas Craven – Coke Wave"
+      },
+      {
+        "type": "track",
+        "text": "12. Sha Hef, Nicholas Craven & Jay Worthy – White Sand Castles"
+      },
+      {
+        "type": "track",
+        "text": "13. Sha Hef, Nicholas Craven & LIFEOFTHOM – Blind Lead the Blind"
+      },
+      {
+        "type": "track",
+        "text": "14. Sha Hef & Nicholas Craven – Deuce Ellington"
+      },
+      {
+        "type": "track",
+        "text": "15. Sha Hef & Nicholas Craven – China Town Sounds"
+      },
+      {
+        "type": "track",
+        "text": "16. Sha Hef & Nicholas Craven – Greater Later"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/1gLvHgmx1GYpOsYMLvkYVA",
+    "spotify_id": "1gLvHgmx1GYpOsYMLvkYVA",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=407394621",
+    "netease_id": "407394621",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/24/sonnyjim-x-rillflyninja-heavy-marinara/",
+    "title": "Sonnyjim x Rillflyninja - Heavy Marinara",
+    "artist": "Sonnyjim x Rillflyninja",
+    "url": "https://hiphopa.net/2026/12/24/sonnyjim-x-rillflyninja-heavy-marinara/",
+    "source": "HipHopa",
+    "published_at": "2026-12-24T17:12:30+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-728-e1798132330710.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Sonnyjim x Rillflyninja – Heavy Marinara",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Sonnyjim x Rillflyninja",
+      "featuring": "Brainorchestra, Jehst",
+      "duration": "00:20:59"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Sonnyjim x Rillflyninja – Cyprus Hill"
+      },
+      {
+        "type": "track",
+        "text": "02. Sonnyjim x Rillflyninja – Champarganai"
+      },
+      {
+        "type": "track",
+        "text": "03. Sonnyjim x Rillflyninja – SuperTekkerz (feat. Brainorchestra)"
+      },
+      {
+        "type": "track",
+        "text": "04. Sonnyjim x Rillflyninja – Subaru Impreza"
+      },
+      {
+        "type": "track",
+        "text": "05. Sonnyjim x Rillflyninja – Bon Vivant!"
+      },
+      {
+        "type": "track",
+        "text": "06. Sonnyjim x Rillflyninja – Leave The Hookers Alone"
+      },
+      {
+        "type": "track",
+        "text": "07. Sonnyjim x Rillflyninja – Laou Laou"
+      },
+      {
+        "type": "track",
+        "text": "08. Sonnyjim x Rillflyninja – Miley Cyprus"
+      },
+      {
+        "type": "track",
+        "text": "09. Sonnyjim x Rillflyninja – Lebowski Boyz (feat. Jehst)"
+      },
+      {
+        "type": "track",
+        "text": "10. Sonnyjim x Rillflyninja – And Listen"
+      },
+      {
+        "type": "track",
+        "text": "11. Sonnyjim x Rillflyninja – A Beautiful Outro"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/24/mr-green-holiday-special-extravaganza-shalom-vs-santa/",
+    "title": "Mr. Green - Holiday Special Extravaganza: Shalom vs. Santa",
+    "artist": "Mr. Green",
+    "url": "https://hiphopa.net/2026/12/24/mr-green-holiday-special-extravaganza-shalom-vs-santa/",
+    "source": "HipHopa",
+    "published_at": "2026-12-24T17:10:27+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-727-e1798132219654.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Mr. Green – Holiday Special Extravaganza: Shalom vs. Santa",
+      "genre": "Rap | Hip-Hop | Instrumentals",
+      "year": "2026",
+      "artist": "Mr. Green",
+      "featuring": "Method Man, Redman",
+      "duration": "00:09:22"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Mr. Green & Santa – B I G"
+      },
+      {
+        "type": "track",
+        "text": "02. Mr. Green & Santa – B I G (Remix)"
+      },
+      {
+        "type": "track",
+        "text": "03. Mr. Green & Shalom – dreidel song"
+      },
+      {
+        "type": "track",
+        "text": "04. Mr. Green & Santa – less than dust, Pt. 3"
+      },
+      {
+        "type": "track",
+        "text": "05. Mr. Green & Santa feat. Method Man – Ho Ho Ho"
+      },
+      {
+        "type": "track",
+        "text": "06. Mr. Green & Shalom feat. Redman – Shalom Shalom"
+      },
+      {
+        "type": "track",
+        "text": "07. Mr. Green & Santa – Ho Ho Ho (Instrumental version)"
+      },
+      {
+        "type": "track",
+        "text": "08. Mr. Green & Shalom – Shalom Shalom (Instrumental version)"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=617144165",
+    "netease_id": "617144165",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/24/448-brad-x-38-spesh-stuck-in-traffic/",
+    "title": "448 Brad x 38 Spesh - Stuck In Traffic",
+    "artist": "448 Brad x 38 Spesh",
+    "url": "https://hiphopa.net/2026/12/24/448-brad-x-38-spesh-stuck-in-traffic/",
+    "source": "HipHopa",
+    "published_at": "2026-12-24T17:08:28+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-726-e1798132088714.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "448 Brad x 38 Spesh – Stuck In Traffic",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "448 Brad x 38 Spesh",
+      "featuring": "Daniel Son, Flee Lord",
+      "duration": "00:19:55"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. 448 Brad & 38 Spesh – Burn You"
+      },
+      {
+        "type": "track",
+        "text": "02. 448 Brad, 38 Spesh & Daniel Son – Cross Border"
+      },
+      {
+        "type": "track",
+        "text": "03. 448 Brad & 38 Spesh – All Me"
+      },
+      {
+        "type": "track",
+        "text": "04. 448 Brad & 38 Spesh – Red Eye"
+      },
+      {
+        "type": "track",
+        "text": "05. 448 Brad, 38 Spesh & Flee Lord – 12 Hour Drive"
+      },
+      {
+        "type": "track",
+        "text": "06. 448 Brad & 38 Spesh – Rusty Pickup"
+      },
+      {
+        "type": "track",
+        "text": "07. 448 Brad & 38 Spesh – Sunfire"
+      },
+      {
+        "type": "track",
+        "text": "08. 448 Brad & 38 Spesh – Plugs I Robbed"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/24/slimesito-slimester/",
+    "title": "Slimesito - SLIMESTER",
+    "artist": "Slimesito",
+    "url": "https://hiphopa.net/2026/12/24/slimesito-slimester/",
+    "source": "HipHopa",
+    "published_at": "2026-12-24T17:06:39+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/3bb1bcb40ddfacb94bebedb04fc22729/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Slimesito – SLIMESTER",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Slimesito",
+      "duration": "00:22:35"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Slimesito – Last day in Bali"
+      },
+      {
+        "type": "track",
+        "text": "02. Slimesito – Pelaitos"
+      },
+      {
+        "type": "track",
+        "text": "03. Slimesito – SLIMESTER"
+      },
+      {
+        "type": "track",
+        "text": "04. Slimesito – Blood on my ice"
+      },
+      {
+        "type": "track",
+        "text": "05. Slimesito – No co-sign"
+      },
+      {
+        "type": "track",
+        "text": "06. Slimesito – Tell me que pasa"
+      },
+      {
+        "type": "track",
+        "text": "07. Slimesito – Water water"
+      },
+      {
+        "type": "track",
+        "text": "08. Slimesito – Daytime,nightime"
+      },
+      {
+        "type": "track",
+        "text": "09. Slimesito – Send a blitz"
+      },
+      {
+        "type": "track",
+        "text": "10. Slimesito – 7 deadly sins"
+      },
+      {
+        "type": "track",
+        "text": "11. Slimesito & Eyedress – Superstitious"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/5oCxQkct3aCTD5rPPX4H4v",
+    "spotify_id": "5oCxQkct3aCTD5rPPX4H4v",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "SLPERIONTV",
+        "content": "That pocket you stay in over Dolan production is the whole identity. Nobody else sounds like this.",
+        "likes": 2,
+        "source": "YouTube",
+        "content_zh": "你在 Dolan 的伴奏里展现的那个 groove 就是你独特的标志，没人能做出这味道。"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/24/drego-the-red-print-2-2/",
+    "title": "Drego - The Red Print 2",
+    "artist": "Drego",
+    "url": "https://hiphopa.net/2026/12/24/drego-the-red-print-2-2/",
+    "source": "HipHopa",
+    "published_at": "2026-12-24T17:00:10+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/64920b87ae24b815d5c7609b419126dc/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Drego – The Red Print 2",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Drego",
+      "featuring": "FMB DZ, Beno, Babyfxce E, YFN Lucci, Certified Trapper, BabyTron etc…",
+      "duration": "00:40:15"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Drego – Indicted"
+      },
+      {
+        "type": "track",
+        "text": "02. Drego – Gift & The Curse (feat. FMB DZ)"
+      },
+      {
+        "type": "track",
+        "text": "03. Drego – Kerry Kittles"
+      },
+      {
+        "type": "track",
+        "text": "04. Drego – What It’s Giving (feat. Beno)"
+      },
+      {
+        "type": "track",
+        "text": "05. Drego – Rick Owens (feat. Beno, Babyfxce E)"
+      },
+      {
+        "type": "track",
+        "text": "06. Drego – Bricks Ina Mail (feat. Beno, Lil Mello)"
+      },
+      {
+        "type": "track",
+        "text": "07. Drego – Stove Runnin"
+      },
+      {
+        "type": "track",
+        "text": "08. Drego – Ain’t The Same"
+      },
+      {
+        "type": "track",
+        "text": "09. Drego – Fuck Up A Bag (feat. Beno)"
+      },
+      {
+        "type": "track",
+        "text": "10. Drego – Trap Money Easy (12 Weeks)"
+      },
+      {
+        "type": "track",
+        "text": "11. Drego – Doe & Re"
+      },
+      {
+        "type": "track",
+        "text": "12. Drego – Make Or Miss"
+      },
+      {
+        "type": "track",
+        "text": "13. Drego – Got Dat Bag (feat. Beno)"
+      },
+      {
+        "type": "track",
+        "text": "14. Drego – Shoppin (feat. Beno, YFN Lucci)"
+      },
+      {
+        "type": "track",
+        "text": "15. Drego – What We Do"
+      },
+      {
+        "type": "track",
+        "text": "16. Drego – I Grew Up (feat. Beno, Certified Trapper, BabyTron)"
+      },
+      {
+        "type": "track",
+        "text": "17. Drego – Fake Fam"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=415224522",
+    "netease_id": "415224522",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "BarackhoeDrama",
+        "content": "That switch to the flint flow shows exact why Drego is the young goat",
+        "likes": 55,
+        "source": "YouTube",
+        "content_zh": "切换到这种密歇根快嘴，直接证明了为什么 Drego 就是年轻一代的 goat。"
+      },
+      {
+        "author": "brando8733",
+        "content": "Veeze woulda went brazy on this beat 😂",
+        "likes": 194,
+        "source": "YouTube",
+        "content_zh": "Veeze 在这首 beat 上绝对能杀疯 😂"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/24/2sdxrt3all-2s-takeover/",
+    "title": "2Sdxrt3all - 2s Takeover",
+    "artist": "2Sdxrt3all",
+    "url": "https://hiphopa.net/2026/12/24/2sdxrt3all-2s-takeover/",
+    "source": "HipHopa",
+    "published_at": "2026-12-24T16:57:50+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/f52426a86cf1f54ba1dec15b992b9cdc/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "2Sdxrt3all – 2s Takeover",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "2Sdxrt3all",
+      "featuring": "iam3hard, Bxbyj2S, 2sroccet",
+      "duration": "00:38:01"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. 2Sdxrt3all – We can"
+      },
+      {
+        "type": "track",
+        "text": "02. 2Sdxrt3all – Me or u"
+      },
+      {
+        "type": "track",
+        "text": "03. 2Sdxrt3all – Huny bun"
+      },
+      {
+        "type": "track",
+        "text": "04. 2Sdxrt3all – Got my sucks"
+      },
+      {
+        "type": "track",
+        "text": "05. 2Sdxrt3all – Fire drill roccet (feat. Bxbyj2S)"
+      },
+      {
+        "type": "track",
+        "text": "06. 2Sdxrt3all – Maybach sound (feat. iam3hard)"
+      },
+      {
+        "type": "track",
+        "text": "07. 2Sdxrt3all – Devin"
+      },
+      {
+        "type": "track",
+        "text": "08. 2Sdxrt3all – U want"
+      },
+      {
+        "type": "track",
+        "text": "09. 2Sdxrt3all – 2S2D (feat. Bxbyj2S, 2sroccet)"
+      },
+      {
+        "type": "track",
+        "text": "10. 2Sdxrt3all & iam3hard – Mad spot"
+      },
+      {
+        "type": "track",
+        "text": "11. 2Sdxrt3all – Go getter"
+      },
+      {
+        "type": "track",
+        "text": "12. 2Sdxrt3all – Trench out"
+      },
+      {
+        "type": "track",
+        "text": "13. 2Sdxrt3all – Zip Play"
+      },
+      {
+        "type": "track",
+        "text": "14. 2Sdxrt3all – 9 51"
+      },
+      {
+        "type": "track",
+        "text": "15. 2Sdxrt3all – Train near"
+      },
+      {
+        "type": "track",
+        "text": "16. 2Sdxrt3all – Yan"
+      },
+      {
+        "type": "track",
+        "text": "17. 2Sdxrt3all – My life"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/66Rn4TGQm4sKwHdUMIr2zb",
+    "spotify_id": "66Rn4TGQm4sKwHdUMIr2zb",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=617036928",
+    "netease_id": "617036928",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "Biggbellyfred",
+        "content": "like the new sound, dont forget your roots tho twin",
+        "likes": 52,
+        "source": "YouTube",
+        "content_zh": "喜欢这个新风格，但别忘了你的根基啊，兄弟。"
+      },
+      {
+        "author": "djgrxxve",
+        "content": "nih done brought the DIRTBALL flow back yea now u playn for keeps",
+        "likes": 3,
+        "source": "YouTube",
+        "content_zh": "这小子把 DIRTBALL 那种脏痞 flow 给带回来了，这回玩真的了。"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/24/flee-h4ppy-bd4y-flee/",
+    "title": "Flee - H4PPY BD4Y FLEE",
+    "artist": "Flee",
+    "url": "https://hiphopa.net/2026/12/24/flee-h4ppy-bd4y-flee/",
+    "source": "HipHopa",
+    "published_at": "2026-12-24T16:56:28+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/ae61d3278f3eaf8d9a7a01f2b6c918f7/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Flee – H4PPY BD4Y FLEE",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Flee",
+      "duration": "00:27:19"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Flee – EVISU FLEESTYLE"
+      },
+      {
+        "type": "track",
+        "text": "02. Flee – Sonic Adventures"
+      },
+      {
+        "type": "track",
+        "text": "03. Flee – B2B Asolo"
+      },
+      {
+        "type": "track",
+        "text": "04. Flee – God Gave Me The Swag"
+      },
+      {
+        "type": "track",
+        "text": "05. Flee – Shay Chey"
+      },
+      {
+        "type": "track",
+        "text": "06. Flee – Cahoots (feat. King Combs)"
+      },
+      {
+        "type": "track",
+        "text": "07. Flee – First Name Basis"
+      },
+      {
+        "type": "track",
+        "text": "08. Flee – Edamame"
+      },
+      {
+        "type": "track",
+        "text": "09. Flee – TNYDNM"
+      },
+      {
+        "type": "track",
+        "text": "10. Flee – ATL Chicken"
+      },
+      {
+        "type": "track",
+        "text": "11. Flee – Habesha Heaven"
+      },
+      {
+        "type": "track",
+        "text": "12. Flee – LAX 2 JFK"
+      },
+      {
+        "type": "track",
+        "text": "13. Flee – Dec 11"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/6f9arhky3GcnMSQQar7bxq",
+    "spotify_id": "6f9arhky3GcnMSQQar7bxq",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=617189647",
+    "netease_id": "617189647",
     "netease_checked": true,
     "overseas_reviews_checked": true
   },
@@ -203,180 +1514,6 @@
       {
         "type": "track",
         "text": "[01:53] 08. Can't Get Enough"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://respecta.is/albums/143921-sha-hef-nicholas-craven-shark-tank-2-deluxe.html",
-    "title": "Sha Hef & Nicholas Craven - Shark Tank 2 (Deluxe)",
-    "artist": "Sha Hef & Nicholas Craven",
-    "url": "https://respecta.is/albums/143921-sha-hef-nicholas-craven-shark-tank-2-deluxe.html",
-    "source": "Respecta",
-    "published_at": "2026-12-24T15:03:20.971714+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/beeed3b6a871fecd60c58776f67c6ec7/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Deluxe",
-    "tags": [
-      "Deluxe"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Sha Hef & Nicholas Craven - Shark Tank 2 (Deluxe)",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Sha Hef & Nicholas Craven",
-      "label": "Black Market Records / Nicholas Craven Productions",
-      "featuring": "Jay Worthy, Mike Shabb, Dark Lo, RetcH, LIFEOFTHOM",
-      "producers": "Nicholas Craven",
-      "duration": "00:46:08",
-      "description": "New / Deluxe (16 tracks)",
-      "description_zh": "新音乐 / 豪华版（16首曲目）"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "[03:06] 01. Motorola Musik 4"
-      },
-      {
-        "type": "track",
-        "text": "[02:45] 02. First of the Month"
-      },
-      {
-        "type": "track",
-        "text": "[02:34] 03. Hell's Kitchen"
-      },
-      {
-        "type": "track",
-        "text": "[02:54] 04. Perfect Storm"
-      },
-      {
-        "type": "track",
-        "text": "[02:49] 05. Chef Hef"
-      },
-      {
-        "type": "track",
-        "text": "[02:54] 06. The Right One"
-      },
-      {
-        "type": "track",
-        "text": "[03:07] 07. HeartBreak Hotel"
-      },
-      {
-        "type": "track",
-        "text": "[03:01] 08. Mandatory Minimum feat. Dark Lo & Mike Shabb"
-      },
-      {
-        "type": "track",
-        "text": "[03:08] 09. Shark Week feat. RetcH"
-      },
-      {
-        "type": "track",
-        "text": "[03:02] 10. Motion Sensor"
-      },
-      {
-        "type": "track",
-        "text": "[03:56] 11. Coke Wave"
-      },
-      {
-        "type": "section",
-        "text": "Deluxe:",
-        "text_zh": "豪华版："
-      },
-      {
-        "type": "track",
-        "text": "[03:10] 12. White Sand Castles feat. Jay Worthy"
-      },
-      {
-        "type": "track",
-        "text": "[02:32] 13. Blind Lead the Blind feat. LIFEOFTHOM"
-      },
-      {
-        "type": "track",
-        "text": "[02:02] 14. Deuce Ellington"
-      },
-      {
-        "type": "track",
-        "text": "[02:27] 15. China Town Sounds"
-      },
-      {
-        "type": "track",
-        "text": "[02:48] 16. Greater Later"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/1gLvHgmx1GYpOsYMLvkYVA",
-    "spotify_id": "1gLvHgmx1GYpOsYMLvkYVA",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=407394621",
-    "netease_id": "407394621",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://respecta.is/albums/144085-jay-worthy-yg-hootie-lndn-drgs-seance.html",
-    "title": "Jay Worthy, YG Hootie & LNDN DRGS - Séance",
-    "artist": "Jay Worthy, YG Hootie & LNDN DRGS",
-    "url": "https://respecta.is/albums/144085-jay-worthy-yg-hootie-lndn-drgs-seance.html",
-    "source": "Respecta",
-    "published_at": "2026-12-24T15:03:20.971520+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://respecta.is/uploads/posts/2026-12/1798123807_yg-lndn-drgs-seance.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Jay Worthy, YG Hootie & LNDN DRGS - Séance",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Jay Worthy, YG Hootie & LNDN DRGS",
-      "label": "GDF Records",
-      "producers": "Sean House",
-      "duration": "00:21:09",
-      "description": "New EP",
-      "description_zh": "新EP"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "[00:44] 01. Séance"
-      },
-      {
-        "type": "track",
-        "text": "[02:38] 02. Golden Bird"
-      },
-      {
-        "type": "track",
-        "text": "[03:16] 03. Skateland"
-      },
-      {
-        "type": "track",
-        "text": "[02:48] 04. Ca$h Money"
-      },
-      {
-        "type": "track",
-        "text": "[02:44] 05. Mercedes"
-      },
-      {
-        "type": "track",
-        "text": "[02:33] 06. P.O.D."
-      },
-      {
-        "type": "track",
-        "text": "[03:06] 07. B True"
-      },
-      {
-        "type": "track",
-        "text": "[03:24] 08. Initiation"
       }
     ],
     "detail_fetched": true,
@@ -4456,630 +5593,14 @@
     "overseas_reviews_checked": true
   },
   {
-    "id": "https://hiphopa.net/2026/12/22/the-game-x-dj-vlad-x-nu-jerzey-devil-a-devils-advocate/",
-    "title": "The Game x DJ Vlad x Nu Jerzey Devil - A Devil’s Advocate",
-    "artist": "The Game x DJ Vlad x Nu Jerzey Devil",
-    "url": "https://hiphopa.net/2026/12/22/the-game-x-dj-vlad-x-nu-jerzey-devil-a-devils-advocate/",
-    "source": "HipHopa",
-    "published_at": "2026-12-22T18:09:36+00:00",
-    "summary": "经典回顾 · 2005年",
-    "image": "https://hiphopa.net/wp-content/uploads/2026/12/12-e1797962904925.webp",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "The Game x DJ Vlad x Nu Jerzey Devil – A Devil’s Advocate",
-      "genre": "Rap | Hip-Hop",
-      "year": "2005",
-      "artist": "The Game x DJ Vlad x Nu Jerzey Devil",
-      "featuring": "2Pac & Anthony Hamilton, Kanye West, 50 Cent & Dr. Dre, Cory Gunz etc…",
-      "duration": "01:09:43"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Game – Intro"
-      },
-      {
-        "type": "track",
-        "text": "02. Game – Westside Story (Butcher blend #1)"
-      },
-      {
-        "type": "track",
-        "text": "03. Game – Westside Story (Butcher blend #2)"
-      },
-      {
-        "type": "track",
-        "text": "04. Game – Westside Story (Butcher blend #3)"
-      },
-      {
-        "type": "track",
-        "text": "05. Tego Calderon ft. Game (prod. by Red Spyder) – Love Dem Ho’s"
-      },
-      {
-        "type": "track",
-        "text": "06. DJ Vlad ft. Eazy E & Game (prod. by J.R.) – Gangstaz"
-      },
-      {
-        "type": "track",
-        "text": "07. Game – Drop It Like It’s Hot freestyle"
-      },
-      {
-        "type": "track",
-        "text": "08. DJ Vlad ft. 2Pac & Anthony Hamilton (prod. by Frank Nitty) – Dear Mama"
-      },
-      {
-        "type": "track",
-        "text": "09. 2Pac – All About You (Part 2)"
-      },
-      {
-        "type": "track",
-        "text": "10. Kanye West – Freestyle"
-      },
-      {
-        "type": "track",
-        "text": "11. Game ft. 50 Cent & Dr. Dre – How We Do (Butcher blend)"
-      },
-      {
-        "type": "track",
-        "text": "12. Game ft. Spider Loc & Glasses Malone – Westsydaz"
-      },
-      {
-        "type": "track",
-        "text": "13. Game – Interlude"
-      },
-      {
-        "type": "track",
-        "text": "14. Young Buck & Game – Stomp (Butcher blend)"
-      },
-      {
-        "type": "track",
-        "text": "15. Game – Interlude"
-      },
-      {
-        "type": "track",
-        "text": "16. Game ft. Cory Gunz & Heat (prod. by Nu Jerzey Devil) – You Ain’t A Gangsta"
-      },
-      {
-        "type": "track",
-        "text": "17. 2Pac (prod. by Scott Storch) – Uppercut"
-      },
-      {
-        "type": "track",
-        "text": "18. Game – New York"
-      },
-      {
-        "type": "track",
-        "text": "19. DJ Vlad ft. 2Pac & Akon (prod. by Hi-Tek) – Street Life"
-      },
-      {
-        "type": "track",
-        "text": "20. Game & Brooklyn – The Hit"
-      },
-      {
-        "type": "track",
-        "text": "21. Game – Where I’m From"
-      },
-      {
-        "type": "track",
-        "text": "22. Game ft. 50 Cent (prod. by Dr. Dre) – Count on Me"
-      },
-      {
-        "type": "track",
-        "text": "23. Jae Hood ft. Heat (prod. by Jerzey Devil) – Gun Specialist"
-      },
-      {
-        "type": "track",
-        "text": "24. Game – Interlude"
-      },
-      {
-        "type": "track",
-        "text": "25. Game (prod. by Nu Jerzey Devil) – Put Me Unda"
-      },
-      {
-        "type": "track",
-        "text": "26. Game ft. Yukmouth – Peace"
-      },
-      {
-        "type": "track",
-        "text": "27. Game ft. Jim Jones & Crooked I (prod. by Nu Jerzey Devil) – Get Gunned Down"
-      },
-      {
-        "type": "track",
-        "text": "28. Busta Rhymes – Interlude"
-      },
-      {
-        "type": "track",
-        "text": "29. Busta Rhymes – 10 Gun Commandments"
-      },
-      {
-        "type": "track",
-        "text": "30. DJ Vlad ft. Xzibit & Sly Boogy (prod. by DJ Khalil) – Draw Down"
-      },
-      {
-        "type": "track",
-        "text": "31. Young Life – Freestyle"
-      },
-      {
-        "type": "track",
-        "text": "34. Gangsta Granny – Outro"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
-    "netease_checked": true,
-    "spotify_api_checked": true,
-    "fan_reviews": [
-      {
-        "author": "annettemoore8049",
-        "content": "One of the best rap songs of all time 4sure💯%.. From Ireland with love 💯🤞💙🤳.. check out \"PANCH\" (IRISH RAP)🇨🇮🙎🍻🏆",
-        "likes": 4,
-        "source": "YouTube",
-        "content_zh": "绝对是有史以来最棒的说唱歌曲之一百分百.. 来自爱尔兰的爱 💯🤞💙🤳.. 顺便去听听 \"PANCH\" (爱尔兰说唱) 🇨🇮🙎🍻🏆"
-      }
-    ],
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/22/del-the-funky-homosapien-i-wish-my-brother-george-was-here/",
-    "title": "Del the Funky Homosapien - I Wish My Brother George Was Here",
-    "artist": "Del the Funky Homosapien",
-    "url": "https://hiphopa.net/2026/12/22/del-the-funky-homosapien-i-wish-my-brother-george-was-here/",
-    "source": "HipHopa",
-    "published_at": "2026-12-22T18:06:17+00:00",
-    "summary": "经典回顾 · 1991年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/65660971d9cd12df1b0992490e1f5996/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Del the Funky Homosapien – I Wish My Brother George Was Here",
-      "genre": "Rap | Hip-Hop",
-      "year": "1991",
-      "artist": "Del the Funky Homosapien",
-      "duration": "00:48:23"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Del the Funky Homosapien – What Is a Booty"
-      },
-      {
-        "type": "track",
-        "text": "02. Del the Funky Homosapien – Mistadobalina"
-      },
-      {
-        "type": "track",
-        "text": "03. Del the Funky Homosapien – The Wacky World of Rapid Transit"
-      },
-      {
-        "type": "track",
-        "text": "04. Del the Funky Homosapien – Pissin’ on Your Steps"
-      },
-      {
-        "type": "track",
-        "text": "05. Del the Funky Homosapien – Dark Skin Girls"
-      },
-      {
-        "type": "track",
-        "text": "06. Del the Funky Homosapien – Money for Sex"
-      },
-      {
-        "type": "track",
-        "text": "07. Del the Funky Homosapien – Ahonetwo, Ahonetwo"
-      },
-      {
-        "type": "track",
-        "text": "08. Del the Funky Homosapien – Prelude"
-      },
-      {
-        "type": "track",
-        "text": "09. Del the Funky Homosapien – Dr. Bombay"
-      },
-      {
-        "type": "track",
-        "text": "10. Del the Funky Homosapien – Sunny Meadowz"
-      },
-      {
-        "type": "track",
-        "text": "11. Del the Funky Homosapien – Sleepin’ on My Couch"
-      },
-      {
-        "type": "track",
-        "text": "12. Del the Funky Homosapien – Hoodz Come in Dozens"
-      },
-      {
-        "type": "track",
-        "text": "13. Del the Funky Homosapien – Same Ol’ Thing"
-      },
-      {
-        "type": "track",
-        "text": "14. Del the Funky Homosapien – Ya Lil’ Crumbsnatchers"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
-    "netease_checked": true,
-    "spotify_url": "https://open.spotify.com/album/0aftHAA8iesZ4docp0vRwa",
-    "spotify_id": "0aftHAA8iesZ4docp0vRwa",
-    "spotify_api_checked": true,
-    "fan_reviews": [
-      {
-        "author": "ihatethisstupidform",
-        "content": "This album is fire, but I've never really been into the vibe behind Dark Skin Girls. Every time I listen to that song, I'm like, this is ok, but it's some bullshit too.",
-        "likes": 27,
-        "source": "YouTube",
-        "content_zh": "这张专辑太火了，但我其实一直不太感冒 Dark Skin Girls 这首歌背后的调性。每次听这首歌，我都觉得，还行吧，但也有点扯淡。"
-      },
-      {
-        "author": "olbranch",
-        "content": "Underrated LP.. Just imagine the backlash he would have gotten if his album spread worldwide with the song, \"dark skin girls..\"",
-        "likes": 1,
-        "source": "YouTube",
-        "content_zh": "被严重低估的专辑.. 很难想象如果他的专辑带着 \"dark skin girls\" 这首歌火遍全球，他会遭到多少抨击.."
-      }
-    ],
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/22/public-enemy-yo-bum-rush-the-show/",
-    "title": "Public Enemy - Yo! Bum Rush The Show",
-    "artist": "Public Enemy",
-    "url": "https://hiphopa.net/2026/12/22/public-enemy-yo-bum-rush-the-show/",
-    "source": "HipHopa",
-    "published_at": "2026-12-22T18:04:39+00:00",
-    "summary": "经典回顾 · 1987年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/8a327d58cb708dff89a526691c9c2a6a/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Public Enemy – Yo! Bum Rush The Show",
-      "genre": "Rap | Hip-Hop",
-      "year": "1987",
-      "artist": "Public Enemy",
-      "duration": "00:46:43"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Public Enemy – You’re Gonna Get Yours"
-      },
-      {
-        "type": "track",
-        "text": "02. Public Enemy – Sophisticated Bitch"
-      },
-      {
-        "type": "track",
-        "text": "03. Public Enemy – Miuzi Weighs A Ton"
-      },
-      {
-        "type": "track",
-        "text": "04. Public Enemy – Timebomb"
-      },
-      {
-        "type": "track",
-        "text": "05. Public Enemy – Too Much Posse"
-      },
-      {
-        "type": "track",
-        "text": "06. Public Enemy – Rightstarter (Message To A Black Man)"
-      },
-      {
-        "type": "track",
-        "text": "07. Public Enemy – Public Enemy No. 1"
-      },
-      {
-        "type": "track",
-        "text": "08. Public Enemy – M.P.E."
-      },
-      {
-        "type": "track",
-        "text": "09. Public Enemy – Yo! Bum Rush The Show"
-      },
-      {
-        "type": "track",
-        "text": "10. Public Enemy – Raise The Roof"
-      },
-      {
-        "type": "track",
-        "text": "11. Public Enemy – Megablast"
-      },
-      {
-        "type": "track",
-        "text": "12. Public Enemy – Terminator X Speaks With His Hands"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
-    "netease_url": "https://music.163.com/#/album?id=326867",
-    "netease_id": "326867",
-    "netease_checked": true,
-    "spotify_url": "https://open.spotify.com/album/2T6GmdIEdFRG9enKTM9uTZ",
-    "spotify_id": "2T6GmdIEdFRG9enKTM9uTZ",
-    "spotify_api_checked": true,
-    "fan_reviews": [
-      {
-        "author": "jacquesjames1729",
-        "content": "Best album my favorite I love all of their song",
-        "likes": 2,
-        "source": "YouTube",
-        "content_zh": "最棒的专辑，我的最爱，我喜欢他们的每一首歌"
-      },
-      {
-        "author": "hiphop9585",
-        "content": "Yo....if you don't understand Chuck....you are lost and ignorant.....i mean this is hip hop at its best....beats are on 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥",
-        "likes": 2,
-        "source": "YouTube",
-        "content_zh": "哟....如果你听不懂 Chuck 的东西....那你可就太迷茫无知了.....我是说这才是最纯正的 hip hop....伴奏太炸了 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥"
-      }
-    ],
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/22/big-tuck-tha-absolute-truth/",
-    "title": "Big Tuck - Tha Absolute Truth",
-    "artist": "Big Tuck",
-    "url": "https://hiphopa.net/2026/12/22/big-tuck-tha-absolute-truth/",
-    "source": "HipHopa",
-    "published_at": "2026-12-22T18:03:05+00:00",
-    "summary": "经典回顾 · 2006年",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/ef/3c/33/ef3c3330-c865-40c0-79f0-5158ecacad18/00602517057937.rgb.jpg/600x600bb.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Big Tuck – Tha Absolute Truth",
-      "genre": "Rap | Hip-Hop",
-      "year": "2006",
-      "artist": "Big Tuck",
-      "featuring": "Bun B, Fat B., Tum Tum, Dre, Chamillionaire, Erykah Badu etc…",
-      "duration": "01:10:25"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Big Tuck – Monsta (Main)"
-      },
-      {
-        "type": "track",
-        "text": "02. Big Tuck – Welcome To Dallas (Album Version)"
-      },
-      {
-        "type": "track",
-        "text": "03. Big Tuck, Fat B., Tum Tum – In Da Hood (Album Version)"
-      },
-      {
-        "type": "track",
-        "text": "04. Big Tuck – We The Truth (Album Version)"
-      },
-      {
-        "type": "track",
-        "text": "05. Big Tuck, Tum Tum, Chamillionaire – I Know U Want That (Main)"
-      },
-      {
-        "type": "track",
-        "text": "06. Big Tuck, Dre – That What’s Up (Album Version)"
-      },
-      {
-        "type": "track",
-        "text": "07. Big Tuck, Sleepy Lee – Bottom Bitch (Album Version)"
-      },
-      {
-        "type": "track",
-        "text": "08. Big Tuck, Bun B – Texas Takeova (Album Version)"
-      },
-      {
-        "type": "track",
-        "text": "09. Big Tuck – Tussle (Album Version)"
-      },
-      {
-        "type": "track",
-        "text": "10. Big Tuck, Double T, Lil Ronnie – U Can’t See Me (Main)"
-      },
-      {
-        "type": "track",
-        "text": "11. Big Tuck, Erykah Badu – Ain’t No Mistaken (Danger Part II) (Album Version)"
-      },
-      {
-        "type": "track",
-        "text": "12. Big Tuck – Stop At The Light (Album Version)"
-      },
-      {
-        "type": "track",
-        "text": "13. Big Tuck – I’m A Ridah (Album Version)"
-      },
-      {
-        "type": "track",
-        "text": "14. Big Tuck, Paul Wall – Dippin In Da Lac (Album Version)"
-      },
-      {
-        "type": "track",
-        "text": "15. Big Tuck, Addiction, Tite – Meet Me On The Floor (Album Version)"
-      },
-      {
-        "type": "track",
-        "text": "16. Big Tuck – Rush (Album Version)"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_url": "https://music.apple.com/us/album/tha-absolute-truth/1443936575",
-    "apple_music_id": "1443936575",
-    "apple_music_checked_v2": true,
-    "netease_url": "https://music.163.com/#/album?id=1523710",
-    "netease_id": "1523710",
-    "netease_checked": true,
-    "spotify_url": "https://open.spotify.com/album/7E8uLSUEWkEv7PfnXmq34i",
-    "spotify_id": "7E8uLSUEWkEv7PfnXmq34i",
-    "spotify_api_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://respecta.is/albums/144080-mike-hang-in-there-it-gets-worse.html",
-    "title": "Mike - Hang in There, It Gets Worse",
-    "artist": "Mike",
-    "url": "https://respecta.is/albums/144080-mike-hang-in-there-it-gets-worse.html",
+    "id": "https://respecta.is/albums/124947-dj-jazzy-jeff-the-fresh-prince-hes-the-dj-im-the-rapper-expanded-edition.html",
+    "title": "DJ Jazzy Jeff & The Fresh Prince - He's the DJ, I'm the Rapper (Expanded Edition)",
+    "artist": "DJ Jazzy Jeff & The Fresh Prince",
+    "url": "https://respecta.is/albums/124947-dj-jazzy-jeff-the-fresh-prince-hes-the-dj-im-the-rapper-expanded-edition.html",
     "source": "Respecta",
-    "published_at": "2026-12-20T12:00:00+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/d18d6e6355529a17b0d422f212a86e72/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Mike - Hang in There, It Gets Worse",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Mike",
-      "label": "10k",
-      "featuring": "Baby Angel, Max B, Jespfur, Cletus Strap, Sideshow, Milehin",
-      "producers": "dj blackpower, Rbchmbrs",
-      "duration": "00:52:59",
-      "description": "New",
-      "description_zh": "新音乐"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "[02:09] 01. (Intro) It Gets Worse"
-      },
-      {
-        "type": "track",
-        "text": "[02:50] 02. Path to Nowhere (Zombie Part 3)"
-      },
-      {
-        "type": "track",
-        "text": "[03:14] 03. Sighing Star feat. Baby Angel"
-      },
-      {
-        "type": "track",
-        "text": "[01:51] 04. The Miserable"
-      },
-      {
-        "type": "track",
-        "text": "[02:40] 05. Sleazy Business"
-      },
-      {
-        "type": "track",
-        "text": "[01:23] 06. Truth or Consequences, NM"
-      },
-      {
-        "type": "track",
-        "text": "[02:03] 07. Too Much"
-      },
-      {
-        "type": "track",
-        "text": "[02:04] 08. Prince of the County"
-      },
-      {
-        "type": "track",
-        "text": "[02:18] 09. Ballpark"
-      },
-      {
-        "type": "track",
-        "text": "[03:33] 10. Hang in There"
-      },
-      {
-        "type": "track",
-        "text": "[03:38] 11. A Little More feat. Max B"
-      },
-      {
-        "type": "track",
-        "text": "[01:34] 12. Hard 2 Sleep"
-      },
-      {
-        "type": "track",
-        "text": "[03:50] 13. Brand New Day feat. Jespfur"
-      },
-      {
-        "type": "track",
-        "text": "[02:22] 14. Folklore"
-      },
-      {
-        "type": "track",
-        "text": "[02:35] 15. LochNess feat. Cletus Strap"
-      },
-      {
-        "type": "track",
-        "text": "[02:52] 16. Pop Rocks feat. Sideshow"
-      },
-      {
-        "type": "track",
-        "text": "[02:02] 17. Love Drug"
-      },
-      {
-        "type": "track",
-        "text": "[02:44] 18. Mt. Misery"
-      },
-      {
-        "type": "track",
-        "text": "[04:36] 19. World Maker!"
-      },
-      {
-        "type": "track",
-        "text": "[02:50] 20. (Outro) Storyteller feat. Milehin"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
-    "netease_url": "https://music.163.com/#/album?id=616317763",
-    "netease_id": "616317763",
-    "netease_checked": true,
-    "spotify_url": "https://open.spotify.com/album/4JIJGl7mnXQqLxf2KaZIcU",
-    "spotify_id": "4JIJGl7mnXQqLxf2KaZIcU",
-    "spotify_api_checked": true,
-    "fan_reviews": [
-      {
-        "author": "PompeiiUtilityGlazer",
-        "content": "“i’m a symbol in new york like i’m zohran” 😭 it’s the FIRST song",
-        "likes": 85,
-        "source": "YouTube",
-        "content_zh": "“我在纽约就像 Zohran 一样是个象征” 😭 这居然是第一首歌"
-      },
-      {
-        "author": "KOZYSTORM",
-        "content": "tears of joy seeing there is a new project",
-        "likes": 59,
-        "source": "YouTube",
-        "content_zh": "看到有新专辑出来，简直感动得流泪"
-      }
-    ],
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://respecta.is/albums/144078-ill-bill-ill-bill-is-the-future-vol-2-20th-anniversary-edition.html",
-    "title": "Ill Bill - Ill Bill is the Future Vol. 2 (20th Anniversary Edition)",
-    "artist": "Ill Bill",
-    "url": "https://respecta.is/albums/144078-ill-bill-ill-bill-is-the-future-vol-2-20th-anniversary-edition.html",
-    "source": "Respecta",
-    "published_at": "2026-12-19T12:00:00+00:00",
-    "summary": "经典回顾 · 2006 / 2026",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3f/3b/00/3f3b0086-d1f9-6026-a142-0d9a02cf85ed/17768.jpg/600x600bb.jpg",
+    "published_at": "2026-11-30T12:00:00+00:00",
+    "summary": "经典回顾 · 1988 / 2017",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/43/3e/07/433e0757-a3ab-4bbf-1e41-73e37e9fbec2/mzi.txqhprue.jpg/600x600bb.jpg",
     "image_type": "cover",
     "release_type": "Deluxe",
     "tags": [
@@ -5087,1089 +5608,166 @@
     ],
     "category": "releases",
     "release_details": {
-      "name": "Ill Bill - Ill Bill is the Future Vol. 2: I'm A Goon! (20th Anniversary Edition)",
+      "name": "DJ Jazzy Jeff & The Fresh Prince - He's the DJ, I'm the Rapper (Expanded Edition)",
       "genre": "Rap | Hip-Hop",
-      "year": "2006 / 2026",
-      "artist": "Ill Bill",
-      "label": "Uncle Howie Records",
-      "featuring": "Raekwon, Slaine, Big Noyd",
-      "producers": "Statik Selektah, Ill Bill, Necro, Sicknature, St. Louis, Sketchman, Damian Burnz",
-      "duration": "00:31:17",
-      "description": "New",
-      "description_zh": "新音乐"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "[01:38] 01. Focus on Bill"
-      },
-      {
-        "type": "track",
-        "text": "[02:23] 02. Billion$ on My Mind"
-      },
-      {
-        "type": "track",
-        "text": "[02:34] 03. Coka Moshiach (Statik Selektah Remix) feat. Raekwon"
-      },
-      {
-        "type": "track",
-        "text": "[01:18] 04. Beautiful Thing (Demo 2007)"
-      },
-      {
-        "type": "track",
-        "text": "[03:04] 05. 21"
-      },
-      {
-        "type": "track",
-        "text": "[03:52] 06. Violent Times feat. Slaine"
-      },
-      {
-        "type": "track",
-        "text": "[03:14] 07. Street Villains feat. Big Noyd"
-      },
-      {
-        "type": "track",
-        "text": "[02:32] 08. Push the Button"
-      },
-      {
-        "type": "track",
-        "text": "[02:50] 09. La Coka Starsky & Hutch"
-      },
-      {
-        "type": "track",
-        "text": "[01:07] 10. Fly with Me Freestyle"
-      },
-      {
-        "type": "track",
-        "text": "[03:37] 11. A Bullet Never Lies (Sabacolypse Remix)"
-      },
-      {
-        "type": "track",
-        "text": "[03:14] 12. This Is War"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_url": "https://music.apple.com/us/album/ill-bill-is-the-future-vol-2-20th-anniversary-edition/6847158453",
-    "apple_music_id": "6847158453",
-    "apple_music_checked_v2": true,
-    "netease_url": "https://music.163.com/#/album?id=415345369",
-    "netease_id": "415345369",
-    "netease_checked": true,
-    "spotify_url": "https://open.spotify.com/album/3FzZqN1baLwnp8wfQyTCkM",
-    "spotify_id": "3FzZqN1baLwnp8wfQyTCkM",
-    "spotify_api_checked": true,
-    "fan_reviews": [
-      {
-        "author": "tattooed_mighty_mouse",
-        "content": "2024 I’m still bangin this, thanks for posting🤘🏼",
-        "likes": 1,
-        "source": "YouTube",
-        "content_zh": "2024 年了，我还在狂放这首歌，感谢发布🤘🏼"
-      },
-      {
-        "author": "australianbarbarian1480",
-        "content": "Of course that's made up but hey what can ya say",
-        "likes": 1,
-        "source": "YouTube",
-        "content_zh": "当然那是编出来的，不过嗨，你能说什么呢"
-      }
-    ],
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://respecta.is/audio/rnb/144073-va-death-row-records-oh-christmas-trees.html",
-    "title": "VA - Death Row Records: Oh Christmas Trees!",
-    "url": "https://respecta.is/audio/rnb/144073-va-death-row-records-oh-christmas-trees.html",
-    "source": "Respecta",
-    "published_at": "2026-12-18T12:00:00+00:00",
-    "summary": "新发行合辑 · 2026年",
-    "image": "https://respecta.is/uploads/posts/2026-12/1797553285_va-death-row-oct.jpg",
-    "image_type": "cover",
-    "category": "releases",
-    "artist": "VA",
-    "release_type": "Compilation",
-    "tags": [
-      "Compilation",
-      "R&B"
-    ],
-    "summary_en": "Compilation · 新发行收录（Respecta）",
-    "release_details": {
-      "name": "VA - Oh Christmas Trees!",
-      "genre": "R&B",
-      "year": "2026",
-      "artist": "VA",
-      "label": "Death Row Records",
-      "featuring": "Snoop Dogg, Jane Handcock, Charlie Bereal, Jenn Em, Point 5ve, October London, Tha Engineers",
-      "duration": "00:25:07",
-      "description": "New / Christmas EP",
-      "description_zh": "新音乐 / 圣诞EP"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "[03:09] 01. Snoop Dogg - Thankful (Intro)"
-      },
-      {
-        "type": "track",
-        "text": "[03:30] 02. Jane Handcock - Twinkle Twinkle"
-      },
-      {
-        "type": "track",
-        "text": "[03:04] 03. Charlie Bereal - Santa Claus Go Straight to the Ghetto"
-      },
-      {
-        "type": "track",
-        "text": "[02:25] 04. Snoop Dogg - The Game is On (Interlude)"
-      },
-      {
-        "type": "track",
-        "text": "[02:11] 05. Jenn Em - The Anti-Carol"
-      },
-      {
-        "type": "track",
-        "text": "[02:56] 06. Point 5ve - Half Your Xmas"
-      },
-      {
-        "type": "track",
-        "text": "[03:19] 07. October London - No More Mistletoe"
-      },
-      {
-        "type": "track",
-        "text": "[01:38] 08. Snoop Dogg - To-Go Plate (Interlude)"
-      },
-      {
-        "type": "track",
-        "text": "[02:59] 09. Tha Engineers - Issa Holiday"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
-    "netease_checked": true,
-    "spotify_api_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://respecta.is/albums/143870-fergie-baby-god-is-from-harlem-harlem-is-heaven.html",
-    "title": "Fergie Baby - God is from Harlem, Harlem is Heaven",
-    "artist": "Fergie Baby",
-    "url": "https://respecta.is/albums/143870-fergie-baby-god-is-from-harlem-harlem-is-heaven.html",
-    "source": "Respecta",
-    "published_at": "2026-12-17T12:00:00+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/baba8fe273a8dc385a3b76ec4a9fab8a/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Fergie Baby - God is from Harlem, Harlem is Heaven",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Fergie Baby",
-      "label": "Groove Gods Unite the Label, LLC",
-      "featuring": "The Game, A$AP Ferg, Cam'ron, Max B, Dave East, Fatman Scoop, Juelz Santana, Vado, Freekey Zekey, Neek Bucks, Prep Banks, Ray Mula, Dub Aura, Pyrex Porter, R2R Moe, Aasher Saintt, Luca",
-      "producers": "BBEARDED, Buddy Drama, Chief Monta, Christian Murda Burke, Darrell “Digga” Branch, Dr. Jesse Blum, Frankie P, Joe Figlio, Kajun Waters, !llmind, Sean C, wavy arty & Yung Juanny",
-      "duration": "00:41:34",
-      "description": "New",
-      "description_zh": "新音乐"
+      "year": "1988 / 2017",
+      "artist": "DJ Jazzy Jeff & The Fresh Prince",
+      "label": "Jive / RCA",
+      "producers": "DJ Jazzy Jeff, The Fresh Prince, Pete \"Q\" Harris, Bryan \"Chuck\" New",
+      "duration": "02:17:09",
+      "description": "Second studio album / Expanded Double CD Edition",
+      "description_zh": "第二张录音室专辑 / 扩展双CD版"
     },
     "tracklist": [
       {
         "type": "section",
-        "text": "God is from Harlem:",
-        "text_zh": "上帝来自哈林："
+        "text": "CD1:",
+        "text_zh": "CD 1："
       },
       {
         "type": "track",
-        "text": "[01:33] 01. Reverend Jimmy Choice Service"
+        "text": "[06:12] 01. A Nightmare on My Street"
       },
       {
         "type": "track",
-        "text": "[02:40] 02. Godfidence"
+        "text": "[04:03] 02. Here We Go Again"
       },
       {
         "type": "track",
-        "text": "[03:33] 03. Uptown Shooters N' Bronx Bombers"
+        "text": "[04:06] 03. Brand New Funk"
       },
       {
         "type": "track",
-        "text": "[03:55] 04. Good Day to be in Harlem feat. A$AP Ferg"
+        "text": "[04:27] 04. Time to Chill"
       },
       {
         "type": "track",
-        "text": "[03:51] 05. Harlem River Drive feat. Cam'ron"
+        "text": "[04:48] 05. Charlie Mack - First Out the Limo"
       },
       {
         "type": "track",
-        "text": "[02:41] 06. On My Soul"
+        "text": "[06:06] 06. As We Go"
       },
       {
         "type": "track",
-        "text": "[02:27] 07. Lenox Poppin'"
+        "text": "[05:39] 07. Parents Just Don't Understand"
       },
       {
         "type": "track",
-        "text": "[02:41] 08. Blown Away feat. Max B"
+        "text": "[05:16] 08. Pump Up the Bass"
       },
       {
         "type": "track",
-        "text": "[02:21] 09. Tony, Oscar and Grammy"
+        "text": "[04:19] 09. Let's Get Busy Baby"
       },
       {
         "type": "track",
-        "text": "[03:27] 10. Devil Around the Corner feat. Dave East"
+        "text": "[02:14] 10. Another Special Announcement"
       },
       {
         "type": "track",
-        "text": "[03:17] 11. Art Dealer"
+        "text": "[04:09] 11. Live at Union Square, November 1986"
       },
       {
         "type": "track",
-        "text": "[02:46] 12. We Back On"
+        "text": "[03:28] 12. D.J. on the Wheels"
       },
       {
         "type": "track",
-        "text": "[02:51] 13. Harlem 2 Step feat. Fatman Scoop"
+        "text": "[03:47] 13. My Buddy"
       },
       {
         "type": "track",
-        "text": "[03:37] 14. Uptown Shooters N' Bronx Bombers (Remix) feat. Juelz Santana"
+        "text": "[04:42] 14. Rhythm Trax - House Party Style"
       },
       {
         "type": "section",
-        "text": "Harlem is Heaven:",
-        "text_zh": "哈林就是天堂："
+        "text": "CD2:",
+        "text_zh": "CD 2："
       },
       {
         "type": "track",
-        "text": "[01:17] 15. Deacon Pastor Freekey Zekey Sermon feat. Freekey Zekey"
+        "text": "[06:16] 01. He's the DJ, I'm the Rapper"
       },
       {
         "type": "track",
-        "text": "[03:09] 16. Heaven Gates"
+        "text": "[03:54] 02. Hip Hop Dancer's Theme"
       },
       {
         "type": "track",
-        "text": "[03:58] 17. Harlem, USA feat. Neek Bucks"
+        "text": "[04:15] 03. Jazzy's in the House"
       },
       {
         "type": "track",
-        "text": "[02:51] 18. She Wit Us"
+        "text": "[05:42] 04. Human Video Game"
       },
       {
         "type": "track",
-        "text": "[03:26] 19. Uptown Girls feat. Prep Banks"
+        "text": "[05:14] 05. Parents Just Don't Understand (Single Edit)"
       },
       {
         "type": "track",
-        "text": "[03:19] 20. 125th Street"
+        "text": "[05:37] 06. Parents Just Don't Understand (Instrumental)"
       },
       {
         "type": "track",
-        "text": "[04:04] 21. Wild Wild West feat. Ray Mula"
+        "text": "[04:57] 07. A Nightmare on My Street (Single Edit)"
       },
       {
         "type": "track",
-        "text": "[04:36] 22. Fvck It feat. Dub Aura & Pyrex Porter"
+        "text": "[06:12] 08. A Nightmare on My Street (Instrumental)"
       },
       {
         "type": "track",
-        "text": "[03:10] 23. Pick Me Up feat. R2R Moe"
+        "text": "[04:45] 09. Brand New Funk (Extended Remix)"
       },
       {
         "type": "track",
-        "text": "[02:53] 24. Shake It feat. Vado"
+        "text": "[04:39] 10. Brand New Funk (Live at Nassau Coliseum)"
       },
       {
         "type": "track",
-        "text": "[03:06] 25. 2 Bad Bvtches feat. Aasher Saintt"
+        "text": "[04:04] 11. Brand New Funk (Single Edit)"
       },
       {
         "type": "track",
-        "text": "[03:33] 26. Apples & Oranges feat. Luca"
+        "text": "[04:15] 12. Brand New Funk (Instrumental)"
       },
       {
         "type": "track",
-        "text": "[02:43] 27. Stranger Things"
+        "text": "[04:53] 13. Girls Ain't Nothing But Trouble (1988 Extended Remix)"
       },
       {
         "type": "track",
-        "text": "[02:25] 28. Face Card"
+        "text": "[04:43] 14. Girls Ain't Nothing But Trouble (Single Version)"
       },
       {
         "type": "track",
-        "text": "[02:53] 29. All Good"
-      },
-      {
-        "type": "track",
-        "text": "[04:48] 30. Uptown Shooters N' Bronx Bombers (Westside Remix) feat. The Game"
-      },
-      {
-        "type": "track",
-        "text": "[03:02] 31. Suburbans"
-      },
-      {
-        "type": "track",
-        "text": "[03:15] 32. Beneficial"
-      },
-      {
-        "type": "track",
-        "text": "[02:49] 33. Next Exit"
+        "text": "[04:41] 15. Girls Ain't Nothing But Trouble (Instrumental Version)"
       }
     ],
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/3vegD41O8gRipwd6NpDFt6",
+    "spotify_id": "3vegD41O8gRipwd6NpDFt6",
     "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
-    "netease_url": "https://music.163.com/#/album?id=414797300",
-    "netease_id": "414797300",
-    "netease_checked": true,
-    "spotify_url": "https://open.spotify.com/album/2BlTlfG6ydItPb9WDXdcHw",
-    "spotify_id": "2BlTlfG6ydItPb9WDXdcHw",
     "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=245523",
+    "netease_id": "245523",
+    "netease_checked": true,
     "fan_reviews": [
       {
-        "author": "KalEl1444",
-        "content": "I from California and this is the New York city core rap sound I've been looking for",
-        "likes": 337,
-        "source": "YouTube",
-        "content_zh": "我来自加州，但这正是我一直在寻找的纽约硬核说唱之声"
-      },
-      {
-        "author": "xafefyusha",
-        "content": "This video and song is severely underrated 🔥 🔥 🔥",
-        "likes": 148,
-        "source": "YouTube",
-        "content_zh": "这支MV和这首歌被严重低估了 🔥 🔥 🔥"
-      }
-    ],
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://respecta.is/albums/144070-yung-skooley-return-of-balmain-yungin.html",
-    "title": "Yung Skooley - Return of Balmain Yungin",
-    "artist": "Yung Skooley",
-    "url": "https://respecta.is/albums/144070-yung-skooley-return-of-balmain-yungin.html",
-    "source": "Respecta",
-    "published_at": "2026-12-17T12:00:00+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/38fc1621a6662a509f49a3f02bde97de/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Yung Skooley - Return of Balmain Yungin",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Yung Skooley",
-      "label": "Yung Skooley x TripleThreat",
-      "featuring": "Key Glock, Babyface Ray, YTB Fatt, PaperRoute Woo, Fetty P Franklin, Baby K, Rob49, Eddie Valero, Starnicole",
-      "duration": "00:42:57",
-      "description": "New",
-      "description_zh": "新音乐"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "[02:49] 01. Cautious"
-      },
-      {
-        "type": "track",
-        "text": "[02:52] 02. Bag Back"
-      },
-      {
-        "type": "track",
-        "text": "[02:14] 03. Dope Game feat. Fetty P Franklin"
-      },
-      {
-        "type": "track",
-        "text": "[03:27] 04. Humble feat. Baby K"
-      },
-      {
-        "type": "track",
-        "text": "[02:01] 05. Mud Pudge"
-      },
-      {
-        "type": "track",
-        "text": "[02:25] 06. Trenches feat. Rob49 & Eddie Valero"
-      },
-      {
-        "type": "track",
-        "text": "[02:28] 07. Nun Nice"
-      },
-      {
-        "type": "track",
-        "text": "[01:50] 08. Lit"
-      },
-      {
-        "type": "track",
-        "text": "[02:27] 09. Forbidden Fruit"
-      },
-      {
-        "type": "track",
-        "text": "[03:18] 10. Get High feat. Babyface Ray & Starnicole"
-      },
-      {
-        "type": "track",
-        "text": "[03:03] 11. Beefin"
-      },
-      {
-        "type": "track",
-        "text": "[02:20] 12. Tris Day"
-      },
-      {
-        "type": "track",
-        "text": "[02:51] 13. Hunnit Times feat. YTB Fatt"
-      },
-      {
-        "type": "track",
-        "text": "[03:04] 14. Surf & Turf"
-      },
-      {
-        "type": "track",
-        "text": "[03:14] 15. Reason feat. Key Glock"
-      },
-      {
-        "type": "track",
-        "text": "[02:41] 16. On the Floor feat. PaperRoute Woo"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
-    "netease_url": "https://music.163.com/#/album?id=412978953",
-    "netease_id": "412978953",
-    "netease_checked": true,
-    "spotify_url": "https://open.spotify.com/album/3BkKG8huUpkZ8dPoM6BtRX",
-    "spotify_id": "3BkKG8huUpkZ8dPoM6BtRX",
-    "spotify_api_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://respecta.is/albums/128183-kokane-westcoast-stone-finger-roll-music-for-the-soul.html",
-    "title": "Kokane & Westcoast Stone - Finger Roll: Music for the Soul",
-    "artist": "Kokane & Westcoast Stone",
-    "url": "https://respecta.is/albums/128183-kokane-westcoast-stone-finger-roll-music-for-the-soul.html",
-    "source": "Respecta",
-    "published_at": "2026-12-16T12:00:00+00:00",
-    "summary": "经典回顾 · 2019年",
-    "image": "https://ia801403.us.archive.org/6/items/mbid-97e49ff0-0c8e-4786-91b3-894089d6c8d5/mbid-97e49ff0-0c8e-4786-91b3-894089d6c8d5-28183840746_thumb500.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Kokane & Westcoast Stone - Finger Roll: Music for the Soul",
-      "genre": "G-Funk | Hip-Hop | Funk",
-      "year": "2019",
-      "artist": "Kokane & Westcoast Stone",
-      "label": "Bud E Boy Entertainment",
-      "featuring": "Aanisah Long (Kokane's daughter), Gipp Goodie, Bootsy Collins, Westcoast Stone",
-      "producers": "Westcoast Stone",
-      "duration": "01:07:15",
-      "description": "The album contains 18 tracks of soulful, funky, gangsta sounds with an 70s, 80s, 90s vibe!",
-      "description_zh": "这张专辑包含18首充满70、80、90年代复古风情的灵魂乐、放克与匪帮说唱！"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "[01:38] 01. Pu"
-      },
-      {
-        "type": "track",
-        "text": "[03:59] 02. Go Get That"
-      },
-      {
-        "type": "track",
-        "text": "[03:46] 03. Do It Koka feat. Brass Hogg"
-      },
-      {
-        "type": "track",
-        "text": "[03:23] 04. I'm So Hood"
-      },
-      {
-        "type": "track",
-        "text": "[03:30] 05. Like Daddy Like Daughter feat. Aanisah Long"
-      },
-      {
-        "type": "track",
-        "text": "[02:41] 06. Good Bad Ugly"
-      },
-      {
-        "type": "track",
-        "text": "[03:47] 07. Get to Know You Betta"
-      },
-      {
-        "type": "track",
-        "text": "[03:44] 08. Persian Rug"
-      },
-      {
-        "type": "track",
-        "text": "[04:06] 09. Here We Go Again"
-      },
-      {
-        "type": "track",
-        "text": "[04:34] 10. Christmas Time"
-      },
-      {
-        "type": "track",
-        "text": "[05:20] 11. They Trynna Killus"
-      },
-      {
-        "type": "track",
-        "text": "[02:50] 12. Funkin It Up"
-      },
-      {
-        "type": "track",
-        "text": "[04:40] 13. Doo Doo Headz"
-      },
-      {
-        "type": "track",
-        "text": "[04:11] 14. 40 Below feat. Gipp Goodie & Bootsy Collins"
-      },
-      {
-        "type": "track",
-        "text": "[04:44] 15. Heart Breaker"
-      },
-      {
-        "type": "track",
-        "text": "[03:12] 16. Watered Down"
-      },
-      {
-        "type": "track",
-        "text": "[03:41] 17. Fantasy Island"
-      },
-      {
-        "type": "track",
-        "text": "[03:37] 18. Funk N Berry"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
-    "netease_checked": true,
-    "spotify_api_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://respecta.is/albums/121676-j-cole-4-your-eyez-only-10th-anniversary-edition.html",
-    "title": "J. Cole - 4 Your Eyez Only (10th Anniversary Edition)",
-    "artist": "J. Cole",
-    "url": "https://respecta.is/albums/121676-j-cole-4-your-eyez-only-10th-anniversary-edition.html",
-    "source": "Respecta",
-    "published_at": "2026-12-11T12:00:00+00:00",
-    "summary": "经典回顾 · 2016 / 2026",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9f/93/b1/9f93b168-f7f4-5520-449c-0a4140c29052/00850498007537.rgb.jpg/600x600bb.jpg",
-    "image_type": "cover",
-    "release_type": "Deluxe",
-    "tags": [
-      "Deluxe"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "J. Cole - 4 Your Eyez Only (10th Anniversary Edition)",
-      "genre": "Rap | Hip-Hop",
-      "year": "2016 / 2026",
-      "artist": "J. Cole",
-      "label": "Cole World, Inc. / Dreamville / Interscope Records / Roc Nation",
-      "featuring": "Kaye Fox",
-      "producers": "BLVK., Boi-1da, Cardiak, CharGaux, Childish Major, Deputy, Elijah Scarlett, Elite, Frank Dukes, Freddie Joachim, J. Cole, Ron Gilmore, Sounwave, Steve Lacy, Velous, Vinylz & Willie B",
-      "duration": "01:06:08",
-      "description": "New / Fourth studio album / 10th Anniversary Edition (15 tracks)",
-      "description_zh": "新音乐 / 第四张录音室专辑 / 10周年纪念版（15首曲目）"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "[02:08] 01. For Whom the Bell Tolls"
-      },
-      {
-        "type": "track",
-        "text": "[03:22] 02. Immortal"
-      },
-      {
-        "type": "track",
-        "text": "[04:25] 03. Deja Vu"
-      },
-      {
-        "type": "track",
-        "text": "[03:15] 04. Ville Mentality"
-      },
-      {
-        "type": "track",
-        "text": "[03:30] 05. She's Mine Part 1"
-      },
-      {
-        "type": "track",
-        "text": "[05:32] 06. Change"
-      },
-      {
-        "type": "track",
-        "text": "[03:37] 07. Neighbors"
-      },
-      {
-        "type": "track",
-        "text": "[05:17] 08. Foldin Clothes"
-      },
-      {
-        "type": "track",
-        "text": "[04:39] 09. She's Mine Part 2"
-      },
-      {
-        "type": "track",
-        "text": "[08:51] 10. 4 Your Eyez Only"
-      },
-      {
-        "type": "section",
-        "text": "10th Anniversary Edition:",
-        "text_zh": "10周年纪念版："
-      },
-      {
-        "type": "track",
-        "text": "[02:42] 11. Everybody Dies"
-      },
-      {
-        "type": "track",
-        "text": "[03:58] 12. False Prophets"
-      },
-      {
-        "type": "track",
-        "text": "[03:26] 13. Live Long"
-      },
-      {
-        "type": "track",
-        "text": "[05:59] 14. Javari"
-      },
-      {
-        "type": "track",
-        "text": "[05:32] 15. Who Do You Love feat. Kaye Fox"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_url": "https://music.apple.com/us/album/4-your-eyez-only/1440924436",
-    "apple_music_id": "1440924436",
-    "apple_music_checked_v2": true,
-    "netease_url": "https://music.163.com/#/album?id=415037439",
-    "netease_id": "415037439",
-    "netease_checked": true,
-    "spotify_url": "https://open.spotify.com/album/2oPJrl4fP3FV5hUuNw11Gy",
-    "spotify_id": "2oPJrl4fP3FV5hUuNw11Gy",
-    "spotify_api_checked": true,
-    "fan_reviews": [
-      {
-        "author": "TechGMusic",
-        "content": "This the only hiphop song I don't rhyme along with. I just want to listen only. This album was my first musical introduction to J Cole. I was not disappointed.",
-        "likes": 10,
-        "source": "YouTube",
-        "content_zh": "这是我唯一一首不跟着哼唱的嘻哈歌。我只想静静聆听。这张专辑是我接触 J. Cole 音乐的初体验。我没有失望。"
-      },
-      {
-        "author": "ChangliSvKn",
-        "content": "One of the best songs to ever grace hiphop ever",
-        "likes": 157,
-        "source": "YouTube",
-        "content_zh": "嘻哈史上最伟大的歌曲之一"
-      }
-    ],
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://respecta.is/albums/118488-chance-the-rapper-coloring-book-10-year-anniversary-deluxe.html",
-    "title": "Chance the Rapper - Coloring Book 10 Year Anniversary Deluxe",
-    "artist": "Chance the Rapper",
-    "url": "https://respecta.is/albums/118488-chance-the-rapper-coloring-book-10-year-anniversary-deluxe.html",
-    "source": "Respecta",
-    "published_at": "2026-12-10T12:00:00+00:00",
-    "summary": "经典回顾 · 2016 / 2026",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cd/79/25/cd792582-62a3-7451-8ee5-65d84f44d5be/5064159889133_cover.jpg/600x600bb.jpg",
-    "image_type": "cover",
-    "release_type": "Deluxe",
-    "tags": [
-      "Deluxe"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Chance the Rapper - Coloring Book 10 Year Anniversary Deluxe",
-      "genre": "Rap | Hip-Hop",
-      "year": "2016 / 2026",
-      "artist": "Chance the Rapper",
-      "featuring": "Kanye West, Lil Wayne, 2 Chainz, Jeremih, Francis & The Lights, Justin Bieber, Young Thug, Lil Yachty, Saba, Jay Electronica, Knox Fortune, T-Pain, Kirk Franklin, Aryn Allen Kane, Noname",
-      "producers": "Chad L. Roberts, Brasstracks, Sam Maunsell, Scott Theft, The Social Experiment, Lido, CBMIX, Stix, Mount Kimbie, Rascal, Kaytranada, GARREN, LoopedOutLoud, Cam O'Bi",
-      "duration": "01:09:54",
-      "description": "New / 10 Year Anniversary Deluxe (17 tracks)",
-      "description_zh": "新音乐 / 10周年豪华纪念版（17首曲目）"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "[03:24] 01. All We Got feat. Kanye West & Chicago Children's Choir"
-      },
-      {
-        "type": "track",
-        "text": "[05:05] 02. No Problem feat. Lil Wayne & 2 Chainz"
-      },
-      {
-        "type": "track",
-        "text": "[04:51] 03. Summer Friends feat. Jeremih, Francis & The Lights"
-      },
-      {
-        "type": "track",
-        "text": "[01:42] 04. D.R.A.M. Sings Special"
-      },
-      {
-        "type": "track",
-        "text": "[03:43] 05. Blessings feat. Jamila Woods"
-      },
-      {
-        "type": "track",
-        "text": "[04:18] 06. Same Drugs"
-      },
-      {
-        "type": "track",
-        "text": "[04:53] 07. Mixtape feat. Young Thug & Lil Yachty"
-      },
-      {
-        "type": "track",
-        "text": "[03:27] 08. Angels feat. Saba"
-      },
-      {
-        "type": "track",
-        "text": "[03:40] 09. Juke Jam feat. Justin Bieber & Towkio"
-      },
-      {
-        "type": "track",
-        "text": "[02:22] 10. All Night feat. Knox Fortune"
-      },
-      {
-        "type": "track",
-        "text": "[05:38] 11. How Great feat. Jay Electronica & My cousin Nicole"
-      },
-      {
-        "type": "track",
-        "text": "[03:47] 12. Smoke Break feat. Future"
-      },
-      {
-        "type": "track",
-        "text": "[06:48] 13. Finish Line / Drown feat. T-Pain, Kirk Franklin, Eryn Allen Kane & Noname"
-      },
-      {
-        "type": "track",
-        "text": "[03:51] 14. Blessings feat. Ty Dolla $ign, Raury, BJ the Chicago Kid, Anderson .Paak"
-      },
-      {
-        "type": "section",
-        "text": "10 Year Anniversary:",
-        "text_zh": "10周年纪念版："
-      },
-      {
-        "type": "track",
-        "text": "[04:49] 15. Summer Friends (Acoustic Version)"
-      },
-      {
-        "type": "track",
-        "text": "[03:24] 16. Blessings (Acoustic Version)"
-      },
-      {
-        "type": "track",
-        "text": "[04:21] 17. Same Drugs (Acoustic Version)"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_url": "https://music.apple.com/us/album/coloring-book-10-year-anniversary-edition/6842658449",
-    "apple_music_id": "6842658449",
-    "apple_music_checked_v2": true,
-    "netease_url": "https://music.163.com/#/album?id=413658345",
-    "netease_id": "413658345",
-    "netease_checked": true,
-    "spotify_url": "https://open.spotify.com/album/2rZwICWJaGEUwDiI35zuoX",
-    "spotify_id": "2rZwICWJaGEUwDiI35zuoX",
-    "spotify_api_checked": true,
-    "fan_reviews": [
-      {
-        "author": "ThePROcrastinator8",
-        "content": "chance rapping like his features kinda fits the concept of a coloring book. the feature draws the lines, the rules of the flow. chance colours it in.",
-        "likes": 175,
-        "source": "YouTube",
-        "content_zh": "Chance 顺着客串歌手的风格去 rap，有点契合《Coloring Book》的概念。客串者画出线条和 flow 的规则，Chance 负责上色。"
-      },
-      {
-        "author": "JayGLiteHarlem",
-        "content": "Myke is the coolest person at telling a rapper that their project isn't for him. Doesn't speak bad, doesn't talk down to them and doesn't insult them. He puts respek on they name. That's why he has respek on his.",
-        "likes": 420,
-        "source": "YouTube",
-        "content_zh": "Myke 是告诉一个说唱歌手他们的作品不适合自己时最酷的人。他不口出恶言，不贬低他们，也不侮辱他们。他给予了他们应有的尊重。这就是为什么他也备受尊重。"
-      }
-    ],
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://respecta.is/albums/142826-d12-d12-forever-vol-1-deluxe.html",
-    "title": "D12 - D12 Forever Vol. 1 (Deluxe)",
-    "artist": "D12",
-    "url": "https://respecta.is/albums/142826-d12-d12-forever-vol-1-deluxe.html",
-    "source": "Respecta",
-    "published_at": "2026-12-04T12:00:00+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7e/c7/e3/7ec7e326-4969-b0df-6483-5930af69be26/823375339564_Cover.jpg/600x600bb.jpg",
-    "image_type": "cover",
-    "release_type": "Deluxe",
-    "tags": [
-      "Deluxe"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "D12 - D12 Forever Vol. 1 (Deluxe)",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "D12",
-      "label": "My Brothers Keeper Entertainment LLC / Compound Interest",
-      "featuring": "Method Man, Ice-T, Xzibit, B-Real, Tech N9ne, Eli Blessed, Melanie Rutherford, George Clinton, King Iso, Sly Pyper, MRK SX, Guilty Simpson, Calicoe, Hush, Twista",
-      "duration": "01:04:53",
-      "description": "New / Deluxe (22 tracks)",
-      "description_zh": "新音乐 / 豪华版（22首曲目）"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "[01:19] 01. Again, Another Public Service Announcement"
-      },
-      {
-        "type": "track",
-        "text": "[02:51] 02. My Salsa"
-      },
-      {
-        "type": "track",
-        "text": "[04:36] 03. Tear It Down feat. B-Real & Xzibit"
-      },
-      {
-        "type": "track",
-        "text": "[02:01] 04. Proof and Eli feat. Eli Ble$$ed"
-      },
-      {
-        "type": "track",
-        "text": "[03:38] 05. Better Dayz feat. Melanie Rutherford"
-      },
-      {
-        "type": "track",
-        "text": "[03:39] 06. Kill the Engineer Part 1"
-      },
-      {
-        "type": "track",
-        "text": "[02:37] 07. Tenderism feat. Method Man"
-      },
-      {
-        "type": "track",
-        "text": "[04:22] 08. Dirty Nation feat. George Clinton"
-      },
-      {
-        "type": "track",
-        "text": "[01:01] 09. Nick’s Coffee House"
-      },
-      {
-        "type": "track",
-        "text": "[03:57] 10. Still Hating feat. Tech N9ne, King Iso & Sly Pyper"
-      },
-      {
-        "type": "track",
-        "text": "[01:21] 11. Bugz ’98"
-      },
-      {
-        "type": "track",
-        "text": "[02:28] 12. Even Kings Kneel"
-      },
-      {
-        "type": "track",
-        "text": "[04:05] 13. Nightmare Walking feat. Ice-T & Xzibit"
-      },
-      {
-        "type": "track",
-        "text": "[04:17] 14. What If? feat. Melanie Rutherford"
-      },
-      {
-        "type": "track",
-        "text": "[03:30] 15. Forever"
-      },
-      {
-        "type": "section",
-        "text": "Deluxe:",
-        "text_zh": "豪华版："
-      },
-      {
-        "type": "track",
-        "text": "[01:29] 16. Kill the Engineer: Before the Kill"
-      },
-      {
-        "type": "track",
-        "text": "[02:27] 17. 10 Toes Down feat. Sly Pyper"
-      },
-      {
-        "type": "track",
-        "text": "[03:21] 18. I Am D12 feat. MRK SX"
-      },
-      {
-        "type": "track",
-        "text": "[03:20] 19. Detroit State of Mind feat. Guilty Simpson, Calicoe, Hush & Melanie Rutherford"
-      },
-      {
-        "type": "track",
-        "text": "[01:05] 20. Never Smoke with Uncle G (Skit) feat. George Clinton"
-      },
-      {
-        "type": "track",
-        "text": "[04:27] 21. Good Green feat. George Clinton"
-      },
-      {
-        "type": "track",
-        "text": "[03:16] 22. Tenderism (Remix) feat. Method Man & Twista"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_url": "https://music.apple.com/us/album/d12-forever-vol-1/6796456763",
-    "apple_music_id": "6796456763",
-    "apple_music_checked_v2": true,
-    "netease_url": "https://music.163.com/#/album?id=409787859",
-    "netease_id": "409787859",
-    "netease_checked": true,
-    "spotify_url": "https://open.spotify.com/album/2ksXJeMmPN5WtjpLiUoPoq",
-    "spotify_id": "2ksXJeMmPN5WtjpLiUoPoq",
-    "spotify_api_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://respecta.is/albums/27331-queen-latifah-all-hail-the-queen-deluxe.html",
-    "title": "Queen Latifah - All Hail the Queen (Deluxe)",
-    "artist": "Queen Latifah",
-    "url": "https://respecta.is/albums/27331-queen-latifah-all-hail-the-queen-deluxe.html",
-    "source": "Respecta",
-    "published_at": "2026-12-04T12:00:00+00:00",
-    "summary": "经典回顾 · 1989 / 2026",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b2/73/11/b2731105-b77f-ea71-5414-6f4f6db6fe64/081227867966.png/600x600bb.jpg",
-    "image_type": "cover",
-    "release_type": "Deluxe",
-    "tags": [
-      "Deluxe"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Queen Latifah - All Hail the Queen (Deluxe)",
-      "genre": "Rap | Hip-Hop",
-      "year": "1989 / 2026",
-      "artist": "Queen Latifah",
-      "label": "Tommy Boy Music, LLC / Reservoir Recordings",
-      "featuring": "De La Soul, Quasar, Daddy-O, Monie Love, DJ Mark the 45 King",
-      "producers": "DJ Mark the 45 King, Louis 'Louie Louie' Vega, KRS-One, Daddy-O, Prince Paul",
-      "duration": "01:11:38",
-      "description": "New / Debut studio album / Remastered Deluxe (17 tracks)",
-      "description_zh": "新音乐 / 首张录音室专辑 / 重制豪华版（17首曲目）"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "[03:43] 01. Dance for Me (2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[04:27] 02. Mama Gave Birth to the Soul Children (2026 Remaster) feat. De La Soul"
-      },
-      {
-        "type": "track",
-        "text": "[04:15] 03. Come Into My House (2026 Remaster) feat. Quasar"
-      },
-      {
-        "type": "track",
-        "text": "[03:56] 04. Latifah's Law (2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[04:14] 05. Wrath of My Madness (2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[05:47] 06. The Pros (2026 Remaster) feat. Daddy-O"
-      },
-      {
-        "type": "track",
-        "text": "[03:57] 07. Ladies First (2026 Remaster) feat. Monie Love"
-      },
-      {
-        "type": "track",
-        "text": "[03:38] 08. A King and Queen Creation (2026 Remaster) feat. DJ Mark the 45 King"
-      },
-      {
-        "type": "track",
-        "text": "[03:27] 09. Queen of Royal Badness (2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[04:07] 10. Evil That Men Do (2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[03:53] 11. Princess of the Posse (2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[04:14] 12. Inside Out (2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[03:52] 13. Ladies First (Radio Edit)"
-      },
-      {
-        "type": "track",
-        "text": "[04:26] 14. Come Into My House (Fast Eddie Mix)"
-      },
-      {
-        "type": "track",
-        "text": "[04:07] 15. Dance for Me (Ultimatum Remix - 2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[05:33] 16. Wrath of My Madness (Soulshock Remix - 2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[04:09] 17. Princess of the Posse (DJ Mark the 45 King Remix - 2026 Remaster)"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_url": "https://music.apple.com/us/album/all-hail-the-queen/1604634098",
-    "apple_music_id": "1604634098",
-    "apple_music_checked_v2": true,
-    "netease_url": "https://music.163.com/#/album?id=400355855",
-    "netease_id": "400355855",
-    "netease_checked": true,
-    "spotify_url": "https://open.spotify.com/album/2AMVhr6vox0KwAJeQP7Mk4",
-    "spotify_id": "2AMVhr6vox0KwAJeQP7Mk4",
-    "spotify_api_checked": true,
-    "fan_reviews": [
-      {
-        "author": "RichardYarbra",
-        "content": "I've always wondered if 🎶U.N.I.T.Y.🎶 was the sequel to this classic joint? You see, this 🌍 classic album came out circa 1989. I was in foster care running in the streets of New York then. I was familiar with Video Music Box and WBLS FM but…",
+        "author": "SlapBac",
+        "content": "Dilla, Pete Rock, Jazzy, Qtip, DITC, Large Pro, Hi Tek. Are the producers I would choose if I had to create another Golden Era in HipHop.",
         "likes": 0,
         "source": "YouTube",
-        "content_zh": "我一直好奇 🎶U.N.I.T.Y.🎶 是不是这首经典单曲的续集？你看，这张🌍经典专辑大约在 1989 年发行。那时我还在寄养家庭里，在纽约的街头奔跑。我很熟悉 Video Music Box 和 WBLS FM，但是……"
+        "content_zh": "Dilla, Pete Rock, Jazzy, Qtip, DITC, Large Pro, Hi Tek。如果让我打造另一个嘻哈黄金时代，这就是我会选的制作人阵容。"
+      },
+      {
+        "author": "nr1w0r1d",
+        "content": "Got this on vinyl. I think this is one of the best hiphop albums ever made. It captures the times it was made in very well and it still holds up in this day and age. Great stuff",
+        "likes": 4,
+        "source": "YouTube",
+        "content_zh": "我买了这个的黑胶。我觉得这是史上最棒的嘻哈专辑之一。它完美捕捉了那个时代的氛围，放到今天依然能打。太顶了。"
       }
     ],
     "overseas_reviews_checked": true
