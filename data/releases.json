@@ -99,7 +99,9 @@
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=414355617",
     "netease_id": "414355617",
-    "netease_checked": true
+    "netease_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/troy-ave-white-christmas-14/",
@@ -172,7 +174,9 @@
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617265818",
     "netease_id": "617265818",
-    "netease_checked": true
+    "netease_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/black-soprano-family-bf-cypher/",
@@ -227,7 +231,8 @@
     "spotify_id": "4Z2qNuH9t4gyY4ffJb41za",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "netease_checked": true
+    "netease_checked": true,
+    "rating_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/akthesavior-beneath-the-surface/",
@@ -300,7 +305,9 @@
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=413829191",
     "netease_id": "413829191",
-    "netease_checked": true
+    "netease_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/kurious-x-cut-beetlez-monkeyman-2/",
@@ -394,7 +401,9 @@
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=616993304",
     "netease_id": "616993304",
-    "netease_checked": true
+    "netease_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/cambatta-x-nino-bless-3rd-floor-apt1a-the-house-that-abandoned-itself/",
@@ -480,7 +489,9 @@
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=403983999",
     "netease_id": "403983999",
-    "netease_checked": true
+    "netease_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/lil-wayne-tha-block-is-hot/",
@@ -582,7 +593,24 @@
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=1940188",
     "netease_id": "1940188",
-    "netease_checked": true
+    "netease_checked": true,
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "Klay137",
+        "content": "Tha Block Is Hot is the debut album by Lil Wayne, released November 2, 1999, on Cash Money Records. The album debuted at number three on the U.S. Billboard 200 chart with 229,000 copies sold in its first week released.",
+        "likes": 54,
+        "source": "网易云音乐",
+        "content_zh": "Tha Block Is Hot 是 Lil Wayne 的首张专辑，于1999年11月2日在 Cash Money Records 发行。专辑首周在美国 Billboard 200 专辑榜上排名第三，首周销量达229,000张。"
+      },
+      {
+        "author": "CertifiedLover",
+        "content": "这个封面南部的味简直冲了",
+        "likes": 15,
+        "source": "网易云音乐"
+      }
+    ],
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/t-i-us-or-else-letter-to-the-system/",
@@ -676,7 +704,30 @@
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=35070073",
     "netease_id": "35070073",
-    "netease_checked": true
+    "netease_checked": true,
+    "community_rating": {
+      "score": 100,
+      "raw_avg": 5.0,
+      "scale": 5,
+      "count": 1,
+      "source": "MusicBrainz"
+    },
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "CD-02Boyy",
+        "content": "最爱T.I.的一张专辑！！",
+        "likes": 0,
+        "source": "网易云音乐"
+      },
+      {
+        "author": "IMUUGLY",
+        "content": "回听，确实近几年t.i.最好的专辑",
+        "likes": 2,
+        "source": "网易云音乐"
+      }
+    ],
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/juicy-j-hustle-till-i-die/",
@@ -790,7 +841,23 @@
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=1721475",
     "netease_id": "1721475",
-    "netease_checked": true
+    "netease_checked": true,
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "BrandinPodziemski",
+        "content": "喜欢这张，横跨4个年代的Juicy J还在延续着他传奇的生涯",
+        "likes": 1,
+        "source": "网易云音乐"
+      },
+      {
+        "author": "BrandinPodziemski",
+        "content": "现在又好起来了一点",
+        "likes": 0,
+        "source": "网易云音乐"
+      }
+    ],
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/chance-the-rapper-gloria-in-excelsis-deo/",
@@ -800,7 +867,7 @@
     "source": "HipHopa",
     "published_at": "2026-12-23T17:04:28+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/0b913c74d1bdd9f5c3def6583280c788/1000x1000-000000-80-0-0.jpg",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c2/4c/c1/c24cc18f-5cca-fd5b-6b40-3fa41c160559/5064195641306_cover.jpg/600x600bb.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -844,7 +911,23 @@
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617159138",
     "netease_id": "617159138",
-    "netease_checked": true
+    "netease_checked": true,
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "会享受惨",
+        "content": "钱斯有点过分性感了",
+        "likes": 0,
+        "source": "网易云音乐"
+      },
+      {
+        "author": "SleepyHallow",
+        "content": "luospart",
+        "likes": 0,
+        "source": "网易云音乐"
+      }
+    ],
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/on-the-radar-x-elcalvador-on-the-radar-christmas-cypher-2026-edition/",
@@ -950,7 +1033,9 @@
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617280378",
     "netease_id": "617280378",
-    "netease_checked": true
+    "netease_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/jim-jones-a-dipset-christmas/",
@@ -1024,7 +1109,9 @@
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=181540784",
     "netease_id": "181540784",
-    "netease_checked": true
+    "netease_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/the-lox-filthy-americaits-beautiful/",
@@ -1106,7 +1193,23 @@
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=35025156",
     "netease_id": "35025156",
-    "netease_checked": true
+    "netease_checked": true,
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "InBloomBloomBloom",
+        "content": "@云音乐曲库 呜呜呜上个e版求求了",
+        "likes": 0,
+        "source": "网易云音乐"
+      },
+      {
+        "author": "一个听歌的Stan",
+        "content": "Roc Nation",
+        "likes": 0,
+        "source": "网易云音乐"
+      }
+    ],
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/planet-asia-egyptian-merchandise/",
@@ -1188,7 +1291,9 @@
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=87281733",
     "netease_id": "87281733",
-    "netease_checked": true
+    "netease_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/the-lords-of-the-underground-when-the-smoke-clears/",
@@ -1284,7 +1389,24 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/5S89nSFe1Xf5aqVaS74WU5",
     "spotify_id": "5S89nSFe1Xf5aqVaS74WU5",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "CD-02Boyy",
+        "content": "@AKAYF_ @小小小的老宁 OG回归",
+        "likes": 2,
+        "source": "网易云音乐"
+      },
+      {
+        "author": "蜜桃青梅烏龍茶",
+        "content": "90s unreleased",
+        "likes": 3,
+        "source": "网易云音乐",
+        "content_zh": "90年代未发行"
+      }
+    ],
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/2pac-makaveli-returns-bootleg-set-vol-1/",
@@ -1384,7 +1506,8 @@
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
     "netease_checked": true,
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/coolio-the-very-best/",
@@ -1487,7 +1610,8 @@
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
     "netease_checked": true,
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/boosie-badazz-x-kt-blingz-badazz-afrobeat/",
@@ -1587,7 +1711,9 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/1HzeHaTlU5fY7YfjSPcpf8",
     "spotify_id": "1HzeHaTlU5fY7YfjSPcpf8",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/trick-daddy-back-by-thug-demand/",
@@ -1696,7 +1822,9 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/5f9VbdZXw9dJYVaLCHu00m",
     "spotify_id": "5f9VbdZXw9dJYVaLCHu00m",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/slum-village-fan-tas-tic-vol-2-2023-remastered/",
@@ -1816,7 +1944,17 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/1EykgOV8vI7Ta7ZncEHZzT",
     "spotify_id": "1EykgOV8vI7Ta7ZncEHZzT",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "lt-ltltltLt",
+        "content": "多了首fall n love，好像是说流媒体本来没有，应该是第十一首的",
+        "likes": 0,
+        "source": "网易云音乐"
+      }
+    ],
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/504-boyz-goodfellas/",
@@ -1939,7 +2077,30 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/7kwkPnQFphi5GhH4kKgV50",
     "spotify_id": "7kwkPnQFphi5GhH4kKgV50",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "community_rating": {
+      "score": 100,
+      "raw_avg": 5.0,
+      "scale": 5,
+      "count": 2,
+      "source": "MusicBrainz"
+    },
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "账号已注销",
+        "content": "洗车房这张作为杂志封面露过面",
+        "likes": 0,
+        "source": "网易云音乐"
+      },
+      {
+        "author": "Lil丶Rocc",
+        "content": "no limit南部",
+        "likes": 0,
+        "source": "网易云音乐"
+      }
+    ],
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/j-stone-freejstone/",
@@ -2038,7 +2199,9 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/5n2NhPM7xKmzj6GDrrHE0Q",
     "spotify_id": "5n2NhPM7xKmzj6GDrrHE0Q",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/the-musalini-x-suahv-majestic-moneyyyyy/",
@@ -2106,7 +2269,9 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/1hIq1zjTE7cDqwUJIac8xy",
     "spotify_id": "1hIq1zjTE7cDqwUJIac8xy",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/gucci-mane-the-return-of-east-atlanta-santa/",
@@ -2195,7 +2360,23 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/4MoVPs5mVFmZ4N6RmNTFWB",
     "spotify_id": "4MoVPs5mVFmZ4N6RmNTFWB",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "Chaintheslime",
+        "content": "生意又好，又有钱，作品又屌，商业和音乐都on top的人，一个我服gucci mane，另一个就是jay z",
+        "likes": 56,
+        "source": "网易云音乐"
+      },
+      {
+        "author": "ELEMENT__-",
+        "content": "gucci当年没有像韦恩 ti那样火还是因为牢做多了",
+        "likes": 21,
+        "source": "网易云音乐"
+      }
+    ],
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/de-la-soul-de-la-soul-is-dead/",
@@ -2340,7 +2521,30 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/5F3GEttPPR58Gg15BKUsTd",
     "spotify_id": "5F3GEttPPR58Gg15BKUsTd",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "community_rating": {
+      "score": 67,
+      "raw_avg": 3.35,
+      "scale": 5,
+      "count": 3,
+      "source": "MusicBrainz"
+    },
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "流亡大街",
+        "content": "1991年第二张录音室专辑 制作人:De La Soul/Prince Paul 专辑时长:73:30 销量:500,000[RIAA] The Source:5/5 AllMusic:4/5 Los Angeles Times:3/5 Q:4/5 Rolling Stone:4/5 Spin:7/10 The Source评选最佳100张说唱专辑之一 「2020版」滚石杂志:史上最伟大的500张专辑:228/500",
+        "likes": 84,
+        "source": "网易云音乐"
+      },
+      {
+        "author": "AK1120",
+        "content": "邓丽君巴黎家中的遗物就有这一盘",
+        "likes": 82,
+        "source": "网易云音乐"
+      }
+    ],
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/the-game-x-dj-vlad-x-nu-jerzey-devil-a-devils-advocate/",
@@ -2500,7 +2704,8 @@
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
     "netease_checked": true,
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/del-the-funky-homosapien-i-wish-my-brother-george-was-here/",
@@ -2589,7 +2794,8 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/0aftHAA8iesZ4docp0vRwa",
     "spotify_id": "0aftHAA8iesZ4docp0vRwa",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/public-enemy-yo-bum-rush-the-show/",
@@ -2672,7 +2878,30 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/2T6GmdIEdFRG9enKTM9uTZ",
     "spotify_id": "2T6GmdIEdFRG9enKTM9uTZ",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "community_rating": {
+      "score": 75,
+      "raw_avg": 3.75,
+      "scale": 5,
+      "count": 4,
+      "source": "MusicBrainz"
+    },
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "流亡大街",
+        "content": "80s堪称教科书级的Hip-Hop首秀，这张专辑无论是在制作上还是内容上都极具开创性。给后续经典的《It Takes A Nation Of Millions To Hold Us Back》开了一个好头",
+        "likes": 78,
+        "source": "网易云音乐"
+      },
+      {
+        "author": "05ERSHI",
+        "content": "首专标志着嘻哈音乐在创作主题和制作手法上的一次突破，很快成为销量最快的嘻哈唱片之一，但因主唱Chuck D的黑人民族主义politics立场而引发电台和部分评论界争议。 制作由Bomb Squad团队主导，其标志性的重采样手法在此已初具雏形。音乐上，Chuck D的低沉洪亮声线与Flavor Flav的高能反差形成独特的声场，DJ Terminator X的刮盘技术为节奏增添了动感。 与Def Jam同期艺人Beastie Boys的《…",
+        "likes": 76,
+        "source": "网易云音乐"
+      }
+    ],
+    "fan_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/big-tuck-tha-absolute-truth/",
@@ -2774,7 +3003,9 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/7E8uLSUEWkEv7PfnXmq34i",
     "spotify_id": "7E8uLSUEWkEv7PfnXmq34i",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/144080-mike-hang-in-there-it-gets-worse.html",
@@ -2894,7 +3125,23 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/4JIJGl7mnXQqLxf2KaZIcU",
     "spotify_id": "4JIJGl7mnXQqLxf2KaZIcU",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "kingwang327",
+        "content": "在我焦虑的时候MIKE总能第一时间抚慰我",
+        "likes": 16,
+        "source": "网易云音乐"
+      },
+      {
+        "author": "leviRossy",
+        "content": "RYM评分3.90/5.0（基于985条评价） 类型Abstract Hip Hop(抽象嘻哈),Experimental Hip Hop(实验嘻哈),Hypnagogic Pop(催眠流行),Drumless(无鼓),Cloud Rap(云说唱),Jazz Rap(爵士说唱),Conscious Hip Hop(意识嘻哈),Vaporwave(蒸汽波)",
+        "likes": 5,
+        "source": "网易云音乐"
+      }
+    ],
+    "fan_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/144079-lloyd-banks-money-in-the-bank-part-6.html",
@@ -3000,7 +3247,8 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/683dZDdwHnvyqri9jPeZ20",
     "spotify_id": "683dZDdwHnvyqri9jPeZ20",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true
   },
   {
     "id": "https://respecta.is/albums/144078-ill-bill-ill-bill-is-the-future-vol-2-20th-anniversary-edition.html",
@@ -3090,7 +3338,9 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/3FzZqN1baLwnp8wfQyTCkM",
     "spotify_id": "3FzZqN1baLwnp8wfQyTCkM",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/144077-don-trip-roosevelt.html",
@@ -3192,7 +3442,9 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/44LP8aNdHDFfH8bJnwUhXU",
     "spotify_id": "44LP8aNdHDFfH8bJnwUhXU",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/144075-the-underachievers-the-lords-of-flatbush-4.html",
@@ -3267,7 +3519,9 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/5CUABESslRSxDBKN3P0zGX",
     "spotify_id": "5CUABESslRSxDBKN3P0zGX",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/144074-bishop-lamont-the-night-before-christmas-when-that-crazy-shit-happened.html",
@@ -3338,7 +3592,8 @@
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
     "netease_checked": true,
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true
   },
   {
     "id": "https://respecta.is/audio/rnb/144073-va-death-row-records-oh-christmas-trees.html",
@@ -3411,7 +3666,8 @@
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
     "netease_checked": true,
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true
   },
   {
     "id": "https://respecta.is/albums/144071-2dead-boyz-meechy-darko-zombie-juice-no1livesforever.html",
@@ -3507,7 +3763,9 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/4zBTBDNCf34aFGJNYkLgOG",
     "spotify_id": "4zBTBDNCf34aFGJNYkLgOG",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/143870-fergie-baby-god-is-from-harlem-harlem-is-heaven.html",
@@ -3689,7 +3947,17 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/2BlTlfG6ydItPb9WDXdcHw",
     "spotify_id": "2BlTlfG6ydItPb9WDXdcHw",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "SleepyHallow",
+        "content": "luo spar t",
+        "likes": 0,
+        "source": "网易云音乐"
+      }
+    ],
+    "fan_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/144070-yung-skooley-return-of-balmain-yungin.html",
@@ -3792,7 +4060,17 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/3BkKG8huUpkZ8dPoM6BtRX",
     "spotify_id": "3BkKG8huUpkZ8dPoM6BtRX",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "我有14颗蛀牙",
+        "content": "很悦耳啊没人听吗",
+        "likes": 0,
+        "source": "网易云音乐"
+      }
+    ],
+    "fan_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/128183-kokane-westcoast-stone-finger-roll-music-for-the-soul.html",
@@ -3900,7 +4178,8 @@
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
     "netease_checked": true,
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true
   },
   {
     "id": "https://respecta.is/albums/121676-j-cole-4-your-eyez-only-10th-anniversary-edition.html",
@@ -4007,7 +4286,23 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/2oPJrl4fP3FV5hUuNw11Gy",
     "spotify_id": "2oPJrl4fP3FV5hUuNw11Gy",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "futuristicfever",
+        "content": "还记得小时候刚接触说唱的时候听的是Juice wrld，iann dior这群年轻的rapper，之后接触到了cole，仿佛就像打开了新世界的大门一样。之后虽然听了很多很多类似他这样，比他更好的conscious rapper，但我始终再也找不到当初 听4youreyezonly，听born sinner的震撼。只有他的词藻能真正感染我激励我",
+        "likes": 116,
+        "source": "网易云音乐"
+      },
+      {
+        "author": "leviRossy",
+        "content": "Nina是不是也到听得懂4 Your Eyez Only的年纪了[蛋仔大哭]",
+        "likes": 53,
+        "source": "网易云音乐"
+      }
+    ],
+    "fan_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/118488-chance-the-rapper-coloring-book-10-year-anniversary-deluxe.html",
@@ -4121,7 +4416,24 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/2rZwICWJaGEUwDiI35zuoX",
     "spotify_id": "2rZwICWJaGEUwDiI35zuoX",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "community_rating": {
+      "score": 73,
+      "raw_avg": 3.65,
+      "scale": 5,
+      "count": 3,
+      "source": "MusicBrainz"
+    },
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "周萁nb666",
+        "content": "都快忘了这号人了",
+        "likes": 1,
+        "source": "网易云音乐"
+      }
+    ],
+    "fan_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/142826-d12-d12-forever-vol-1-deluxe.html",
@@ -4255,7 +4567,9 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/2ksXJeMmPN5WtjpLiUoPoq",
     "spotify_id": "2ksXJeMmPN5WtjpLiUoPoq",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/27331-queen-latifah-all-hail-the-queen-deluxe.html",
@@ -4365,7 +4679,9 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/2AMVhr6vox0KwAJeQP7Mk4",
     "spotify_id": "2AMVhr6vox0KwAJeQP7Mk4",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "rating_checked": true,
+    "fan_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/124947-dj-jazzy-jeff-the-fresh-prince-hes-the-dj-im-the-rapper-expanded-edition.html",
@@ -4532,6 +4848,29 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/3vegD41O8gRipwd6NpDFt6",
     "spotify_id": "3vegD41O8gRipwd6NpDFt6",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "community_rating": {
+      "score": 60,
+      "raw_avg": 3.0,
+      "scale": 5,
+      "count": 1,
+      "source": "MusicBrainz"
+    },
+    "rating_checked": true,
+    "fan_reviews": [
+      {
+        "author": "流亡大街",
+        "content": "Hip-Hop史上首张双专辑，很成功的一张，在当时这种风趣、干净的Hip-Hop还是相当受欢迎的。这张专辑里Fresh Prince的Flow和叙述能力也是十分出色",
+        "likes": 25,
+        "source": "网易云音乐"
+      },
+      {
+        "author": "未完成的毛衣之歌",
+        "content": "Pitchfork:7.2/10",
+        "likes": 2,
+        "source": "网易云音乐"
+      }
+    ],
+    "fan_reviews_checked": true
   }
 ]
