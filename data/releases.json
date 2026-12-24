@@ -93,9 +93,10 @@
       }
     ],
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/41bM8nTtg2yLT3j8uMup4k",
+    "spotify_id": "41bM8nTtg2yLT3j8uMup4k",
     "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
+    "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=414355617",
     "netease_id": "414355617",
     "netease_checked": true
@@ -165,9 +166,10 @@
       }
     ],
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/4LzXWJd5XuWdXkuoDQAJnS",
+    "spotify_id": "4LzXWJd5XuWdXkuoDQAJnS",
     "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
+    "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617265818",
     "netease_id": "617265818",
     "netease_checked": true
@@ -221,9 +223,10 @@
       }
     ],
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/4Z2qNuH9t4gyY4ffJb41za",
+    "spotify_id": "4Z2qNuH9t4gyY4ffJb41za",
     "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
+    "spotify_api_checked": true,
     "netease_checked": true
   },
   {
@@ -291,9 +294,10 @@
       }
     ],
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/7gTO5yQSIoWcJ79BOml0lD",
+    "spotify_id": "7gTO5yQSIoWcJ79BOml0lD",
     "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
+    "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=413829191",
     "netease_id": "413829191",
     "netease_checked": true
@@ -384,9 +388,10 @@
       }
     ],
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/1q8HubCbqwuc0ugmk6ZBx6",
+    "spotify_id": "1q8HubCbqwuc0ugmk6ZBx6",
     "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
+    "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=616993304",
     "netease_id": "616993304",
     "netease_checked": true
@@ -469,9 +474,10 @@
       }
     ],
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/53zoKDKaXzGQGeCm62TIZ6",
+    "spotify_id": "53zoKDKaXzGQGeCm62TIZ6",
     "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
+    "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=403983999",
     "netease_id": "403983999",
     "netease_checked": true
@@ -570,11 +576,10 @@
       }
     ],
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/75s3OxagI6DX8OKLKymPLN",
+    "spotify_id": "75s3OxagI6DX8OKLKymPLN",
     "spotify_checked": true,
-    "apple_music_url": "https://music.apple.com/us/album/tha-block-is-hot/1443776878",
-    "apple_music_id": "1443776878",
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
+    "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=1940188",
     "netease_id": "1940188",
     "netease_checked": true
@@ -665,11 +670,10 @@
       }
     ],
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/4LE0rkWoiZV5ciq4UCzLia",
+    "spotify_id": "4LE0rkWoiZV5ciq4UCzLia",
     "spotify_checked": true,
-    "apple_music_url": "https://music.apple.com/us/album/us-or-else-letter-to-the-system/1440927720",
-    "apple_music_id": "1440927720",
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
+    "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=35070073",
     "netease_id": "35070073",
     "netease_checked": true
@@ -780,9 +784,10 @@
       }
     ],
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/0KFQN5SKkh2OLUA1T5xHMi",
+    "spotify_id": "0KFQN5SKkh2OLUA1T5xHMi",
     "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
+    "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=1721475",
     "netease_id": "1721475",
     "netease_checked": true
@@ -833,11 +838,10 @@
       }
     ],
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/10LVGiYt6c12IlSQKUejja",
+    "spotify_id": "10LVGiYt6c12IlSQKUejja",
     "spotify_checked": true,
-    "apple_music_url": "https://music.apple.com/us/album/gloria-in-excelsis-deo-single/6850707462",
-    "apple_music_id": "6850707462",
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
+    "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617159138",
     "netease_id": "617159138",
     "netease_checked": true
@@ -940,9 +944,10 @@
       }
     ],
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/6fwyo6KDy3c06uhSF8XUb5",
+    "spotify_id": "6fwyo6KDy3c06uhSF8XUb5",
     "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
+    "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617280378",
     "netease_id": "617280378",
     "netease_checked": true
@@ -1013,11 +1018,10 @@
       }
     ],
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/1AehXvggF5i5OITVscyDPO",
+    "spotify_id": "1AehXvggF5i5OITVscyDPO",
     "spotify_checked": true,
-    "apple_music_url": "https://music.apple.com/us/album/a-dipset-christmas/1772713243",
-    "apple_music_id": "1772713243",
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
+    "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=181540784",
     "netease_id": "181540784",
     "netease_checked": true
@@ -1096,11 +1100,10 @@
       }
     ],
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/3YV6ieGeb9gIp39uKJKXwd",
+    "spotify_id": "3YV6ieGeb9gIp39uKJKXwd",
     "spotify_checked": true,
-    "apple_music_url": "https://music.apple.com/us/album/filthy-america-its-beautiful/1443281217",
-    "apple_music_id": "1443281217",
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
+    "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=35025156",
     "netease_id": "35025156",
     "netease_checked": true
@@ -1179,9 +1182,10 @@
       }
     ],
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/3RKcUw5e21NYKOPf2w0JXF",
+    "spotify_id": "3RKcUw5e21NYKOPf2w0JXF",
     "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
+    "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=87281733",
     "netease_id": "87281733",
     "netease_checked": true
@@ -1277,7 +1281,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=413600054",
     "netease_id": "413600054",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/5S89nSFe1Xf5aqVaS74WU5",
+    "spotify_id": "5S89nSFe1Xf5aqVaS74WU5",
+    "spotify_api_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/2pac-makaveli-returns-bootleg-set-vol-1/",
@@ -1376,7 +1383,8 @@
     "spotify_checked": true,
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_api_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/coolio-the-very-best/",
@@ -1478,7 +1486,8 @@
     "spotify_checked": true,
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_api_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/boosie-badazz-x-kt-blingz-badazz-afrobeat/",
@@ -1575,7 +1584,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=415876917",
     "netease_id": "415876917",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/1HzeHaTlU5fY7YfjSPcpf8",
+    "spotify_id": "1HzeHaTlU5fY7YfjSPcpf8",
+    "spotify_api_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/trick-daddy-back-by-thug-demand/",
@@ -1681,7 +1693,10 @@
     "apple_music_checked": true,
     "netease_url": "https://music.163.com/#/album?id=75764083",
     "netease_id": "75764083",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/5f9VbdZXw9dJYVaLCHu00m",
+    "spotify_id": "5f9VbdZXw9dJYVaLCHu00m",
+    "spotify_api_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/slum-village-fan-tas-tic-vol-2-2023-remastered/",
@@ -1798,7 +1813,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=175004849",
     "netease_id": "175004849",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/1EykgOV8vI7Ta7ZncEHZzT",
+    "spotify_id": "1EykgOV8vI7Ta7ZncEHZzT",
+    "spotify_api_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/504-boyz-goodfellas/",
@@ -1918,7 +1936,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=391947",
     "netease_id": "391947",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/7kwkPnQFphi5GhH4kKgV50",
+    "spotify_id": "7kwkPnQFphi5GhH4kKgV50",
+    "spotify_api_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/j-stone-freejstone/",
@@ -2014,7 +2035,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=411766459",
     "netease_id": "411766459",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/5n2NhPM7xKmzj6GDrrHE0Q",
+    "spotify_id": "5n2NhPM7xKmzj6GDrrHE0Q",
+    "spotify_api_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/the-musalini-x-suahv-majestic-moneyyyyy/",
@@ -2079,7 +2103,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=413505339",
     "netease_id": "413505339",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/1hIq1zjTE7cDqwUJIac8xy",
+    "spotify_id": "1hIq1zjTE7cDqwUJIac8xy",
+    "spotify_api_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/gucci-mane-the-return-of-east-atlanta-santa/",
@@ -2165,7 +2192,10 @@
     "apple_music_checked": true,
     "netease_url": "https://music.163.com/#/album?id=35012887",
     "netease_id": "35012887",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/4MoVPs5mVFmZ4N6RmNTFWB",
+    "spotify_id": "4MoVPs5mVFmZ4N6RmNTFWB",
+    "spotify_api_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/de-la-soul-de-la-soul-is-dead/",
@@ -2307,7 +2337,10 @@
     "apple_music_checked": true,
     "netease_url": "https://music.163.com/#/album?id=127229",
     "netease_id": "127229",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/5F3GEttPPR58Gg15BKUsTd",
+    "spotify_id": "5F3GEttPPR58Gg15BKUsTd",
+    "spotify_api_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/the-game-x-dj-vlad-x-nu-jerzey-devil-a-devils-advocate/",
@@ -2466,7 +2499,8 @@
     "spotify_checked": true,
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_api_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/del-the-funky-homosapien-i-wish-my-brother-george-was-here/",
@@ -2552,7 +2586,10 @@
     "spotify_checked": true,
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/0aftHAA8iesZ4docp0vRwa",
+    "spotify_id": "0aftHAA8iesZ4docp0vRwa",
+    "spotify_api_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/public-enemy-yo-bum-rush-the-show/",
@@ -2632,7 +2669,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=326867",
     "netease_id": "326867",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/2T6GmdIEdFRG9enKTM9uTZ",
+    "spotify_id": "2T6GmdIEdFRG9enKTM9uTZ",
+    "spotify_api_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/big-tuck-tha-absolute-truth/",
@@ -2731,7 +2771,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=1523710",
     "netease_id": "1523710",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/7E8uLSUEWkEv7PfnXmq34i",
+    "spotify_id": "7E8uLSUEWkEv7PfnXmq34i",
+    "spotify_api_checked": true
   },
   {
     "id": "https://respecta.is/albums/144080-mike-hang-in-there-it-gets-worse.html",
@@ -2848,7 +2891,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=616317763",
     "netease_id": "616317763",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/4JIJGl7mnXQqLxf2KaZIcU",
+    "spotify_id": "4JIJGl7mnXQqLxf2KaZIcU",
+    "spotify_api_checked": true
   },
   {
     "id": "https://respecta.is/albums/144079-lloyd-banks-money-in-the-bank-part-6.html",
@@ -2951,7 +2997,10 @@
     "spotify_checked": true,
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/683dZDdwHnvyqri9jPeZ20",
+    "spotify_id": "683dZDdwHnvyqri9jPeZ20",
+    "spotify_api_checked": true
   },
   {
     "id": "https://respecta.is/albums/144078-ill-bill-ill-bill-is-the-future-vol-2-20th-anniversary-edition.html",
@@ -3038,7 +3087,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=415345369",
     "netease_id": "415345369",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/3FzZqN1baLwnp8wfQyTCkM",
+    "spotify_id": "3FzZqN1baLwnp8wfQyTCkM",
+    "spotify_api_checked": true
   },
   {
     "id": "https://respecta.is/albums/144077-don-trip-roosevelt.html",
@@ -3137,7 +3189,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=414955637",
     "netease_id": "414955637",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/44LP8aNdHDFfH8bJnwUhXU",
+    "spotify_id": "44LP8aNdHDFfH8bJnwUhXU",
+    "spotify_api_checked": true
   },
   {
     "id": "https://respecta.is/albums/144075-the-underachievers-the-lords-of-flatbush-4.html",
@@ -3209,7 +3264,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=415756646",
     "netease_id": "415756646",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/5CUABESslRSxDBKN3P0zGX",
+    "spotify_id": "5CUABESslRSxDBKN3P0zGX",
+    "spotify_api_checked": true
   },
   {
     "id": "https://respecta.is/albums/144074-bishop-lamont-the-night-before-christmas-when-that-crazy-shit-happened.html",
@@ -3279,7 +3337,8 @@
     "spotify_checked": true,
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_api_checked": true
   },
   {
     "id": "https://respecta.is/audio/rnb/144073-va-death-row-records-oh-christmas-trees.html",
@@ -3351,7 +3410,8 @@
     "spotify_checked": true,
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_api_checked": true
   },
   {
     "id": "https://respecta.is/albums/144071-2dead-boyz-meechy-darko-zombie-juice-no1livesforever.html",
@@ -3444,7 +3504,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=408390203",
     "netease_id": "408390203",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/4zBTBDNCf34aFGJNYkLgOG",
+    "spotify_id": "4zBTBDNCf34aFGJNYkLgOG",
+    "spotify_api_checked": true
   },
   {
     "id": "https://respecta.is/albums/143870-fergie-baby-god-is-from-harlem-harlem-is-heaven.html",
@@ -3623,7 +3686,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=414797300",
     "netease_id": "414797300",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/2BlTlfG6ydItPb9WDXdcHw",
+    "spotify_id": "2BlTlfG6ydItPb9WDXdcHw",
+    "spotify_api_checked": true
   },
   {
     "id": "https://respecta.is/albums/144070-yung-skooley-return-of-balmain-yungin.html",
@@ -3723,7 +3789,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=412978953",
     "netease_id": "412978953",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/3BkKG8huUpkZ8dPoM6BtRX",
+    "spotify_id": "3BkKG8huUpkZ8dPoM6BtRX",
+    "spotify_api_checked": true
   },
   {
     "id": "https://respecta.is/albums/128183-kokane-westcoast-stone-finger-roll-music-for-the-soul.html",
@@ -3733,7 +3802,7 @@
     "source": "Respecta",
     "published_at": "2026-12-16T12:00:00+00:00",
     "summary": "经典回顾 · 2019年",
-    "image": "https://respecta.is/uploads/posts/2019-07/1563786642_ress.jpg",
+    "image": "https://ia801403.us.archive.org/6/items/mbid-97e49ff0-0c8e-4786-91b3-894089d6c8d5/mbid-97e49ff0-0c8e-4786-91b3-894089d6c8d5-28183840746_thumb500.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -3830,7 +3899,8 @@
     "spotify_checked": true,
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_api_checked": true
   },
   {
     "id": "https://respecta.is/albums/121676-j-cole-4-your-eyez-only-10th-anniversary-edition.html",
@@ -3934,7 +4004,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=415037439",
     "netease_id": "415037439",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/2oPJrl4fP3FV5hUuNw11Gy",
+    "spotify_id": "2oPJrl4fP3FV5hUuNw11Gy",
+    "spotify_api_checked": true
   },
   {
     "id": "https://respecta.is/albums/118488-chance-the-rapper-coloring-book-10-year-anniversary-deluxe.html",
@@ -4045,7 +4118,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=413658345",
     "netease_id": "413658345",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/2rZwICWJaGEUwDiI35zuoX",
+    "spotify_id": "2rZwICWJaGEUwDiI35zuoX",
+    "spotify_api_checked": true
   },
   {
     "id": "https://respecta.is/albums/142826-d12-d12-forever-vol-1-deluxe.html",
@@ -4176,7 +4252,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=409787859",
     "netease_id": "409787859",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/2ksXJeMmPN5WtjpLiUoPoq",
+    "spotify_id": "2ksXJeMmPN5WtjpLiUoPoq",
+    "spotify_api_checked": true
   },
   {
     "id": "https://respecta.is/albums/27331-queen-latifah-all-hail-the-queen-deluxe.html",
@@ -4283,7 +4362,10 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=400355855",
     "netease_id": "400355855",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/2AMVhr6vox0KwAJeQP7Mk4",
+    "spotify_id": "2AMVhr6vox0KwAJeQP7Mk4",
+    "spotify_api_checked": true
   },
   {
     "id": "https://respecta.is/albums/124947-dj-jazzy-jeff-the-fresh-prince-hes-the-dj-im-the-rapper-expanded-edition.html",
@@ -4447,6 +4529,9 @@
     "apple_music_checked_v2": true,
     "netease_url": "https://music.163.com/#/album?id=245523",
     "netease_id": "245523",
-    "netease_checked": true
+    "netease_checked": true,
+    "spotify_url": "https://open.spotify.com/album/3vegD41O8gRipwd6NpDFt6",
+    "spotify_id": "3vegD41O8gRipwd6NpDFt6",
+    "spotify_api_checked": true
   }
 ]
