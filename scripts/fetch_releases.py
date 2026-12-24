@@ -11,9 +11,8 @@ from bs4 import BeautifulSoup
 
 from media_finder import (
     enrich_release_image,
-    find_album_community_rating,
     find_netease_album,
-    find_netease_album_comments,
+    find_overseas_album_comments,
     find_spotify_album,
 )
 from translator import translate_items
@@ -901,7 +900,7 @@ def _release_quality_score(item: dict) -> tuple[int, int, int, str]:
 
 
 def _merge_release_fields(winner: dict, loser: dict) -> dict:
-    """跨源合并去重时，若败选条目已有详情/曲目列表或更佳封面，自动补齐到胜出条目。"""
+    """跨源合并去重时，若败选条目已有详情/曲目列表、封面、流媒体链接或海外短评，自动补齐到胜出条目。"""
     if not winner.get("release_details") and loser.get("release_details"):
         winner["release_details"] = loser["release_details"]
     if not winner.get("tracklist") and loser.get("tracklist"):
@@ -911,6 +910,28 @@ def _merge_release_fields(winner: dict, loser: dict) -> dict:
     if (not winner.get("image") or winner.get("image_type") != "cover") and loser.get("image") and loser.get("image_type") == "cover":
         winner["image"] = loser["image"]
         winner["image_type"] = "cover"
+    for key in (
+        "spotify_url",
+        "spotify_id",
+        "spotify_checked",
+        "spotify_api_checked",
+        "netease_url",
+        "netease_id",
+        "netease_checked",
+        "overseas_reviews_checked",
+    ):
+        if not winner.get(key) and loser.get(key):
+            winner[key] = loser[key]
+    winner_overseas = [
+        r for r in (winner.get("fan_reviews") or [])
+        if isinstance(r, dict) and r.get("source") != "网易云音乐"
+    ]
+    loser_overseas = [
+        r for r in (loser.get("fan_reviews") or [])
+        if isinstance(r, dict) and r.get("source") != "网易云音乐"
+    ]
+    if not winner_overseas and loser_overseas:
+        winner["fan_reviews"] = loser_overseas
     return winner
 
 
@@ -962,9 +983,12 @@ def dedupe_releases(items: list[dict]) -> list[dict]:
 
 
 def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -> None:
-    """抓取发行详情元数据/曲目列表，清理曲目后缀，刷新年份副标题，并优先补全真实专辑封面。"""
+    """抓取发行详情元数据/曲目列表，清理曲目后缀，刷新年份副标题，优先补全真实专辑封面与国外乐迷短评。"""
     detail_fetched_count = 0
     cover_upgraded_count = 0
+    overseas_reviews_count = 0
+    overseas_lookups = 0
+    max_overseas_lookups = 50
 
     for item in items:
         detail_cover = None
@@ -1041,23 +1065,44 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
                 item["netease_id"] = ne_id
             item["netease_checked"] = True
 
-        # 5) 抓取真实社区均分（Discogs / MusicBrainz）与乐迷短评（网易云音乐最多 2 条）
-        if not item.get("community_rating") and not item.get("rating_checked"):
-            rating_info = find_album_community_rating(client, artist, album)
-            if rating_info:
-                item["community_rating"] = rating_info
-            item["rating_checked"] = True
+        # 5) 清理旧评分字段与网易云音乐评论，改抓国外乐迷高质量短评（YouTube + CritiqueBrainz 兜底）
+        item.pop("community_rating", None)
+        item.pop("rating_checked", None)
 
-        if item.get("netease_id") and not item.get("fan_reviews") and not item.get("fan_reviews_checked"):
-            comments = find_netease_album_comments(client, item["netease_id"], limit=2)
+        raw_reviews = item.get("fan_reviews") or []
+        has_netease_rev = any(
+            isinstance(r, dict) and r.get("source") == "网易云音乐" for r in raw_reviews
+        )
+        if not item.get("overseas_reviews_checked") or has_netease_rev:
+            filtered_overseas = [
+                r for r in raw_reviews
+                if isinstance(r, dict) and r.get("source") != "网易云音乐"
+            ]
+            if filtered_overseas:
+                item["fan_reviews"] = filtered_overseas
+            else:
+                item.pop("fan_reviews", None)
+            item.pop("fan_reviews_checked", None)
+
+        if (
+            not item.get("fan_reviews")
+            and not item.get("overseas_reviews_checked")
+            and overseas_lookups < max_overseas_lookups
+        ):
+            overseas_lookups += 1
+            comments, checked_ok = find_overseas_album_comments(client, artist, album, limit=4)
             if comments:
                 item["fan_reviews"] = comments
-            item["fan_reviews_checked"] = True
+                overseas_reviews_count += 1
+            if checked_ok:
+                item["overseas_reviews_checked"] = True
 
     if detail_fetched_count:
         print(f"  [Details] 已抓取 {detail_fetched_count} 条音乐分享的发行信息与曲目列表")
     if cover_upgraded_count:
         print(f"  [Media] 已为 {cover_upgraded_count} 条音乐分享补全/升级真实专辑封面")
+    if overseas_lookups:
+        print(f"  [Reviews] 已检索 {overseas_lookups} 张专辑，成功匹配 {overseas_reviews_count} 张专辑的国外乐迷短评")
 
 
 def main():

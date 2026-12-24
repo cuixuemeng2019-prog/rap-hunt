@@ -2,7 +2,7 @@ const PAGE_SIZE = 20;
 const PAGE_MODE = document.body.dataset.page || 'home'; // 'home' | 'flash'
 
 const TAB_META = {
-  home: { title: '官方媒体资讯', sub: '权威媒体全文，与 X 快讯分流' },
+  home: { title: '官方媒体资讯', sub: '权威媒体全文，与实时X推分流' },
   releases: { title: '音乐分享', sub: '新发行音乐与经典回顾' },
   reviews: { title: '音乐评论', sub: '深度音乐评论与专业评分' },
 };
@@ -43,7 +43,7 @@ function isXItem(item) {
   return (
     src.startsWith('@') ||
     /^https?:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(url) ||
-    tags.includes('X快讯')
+    tags.includes('X快讯') || tags.includes('实时X推')
   );
 }
 
@@ -572,7 +572,7 @@ function renderHomeSidebar() {
   if (flashEl) {
     const flashes = state.data.flash.slice(0, 8);
     if (!flashes.length) {
-      flashEl.innerHTML = `<div class="empty-state" style="padding:28px 14px">暂无 X 博主快讯，待定时任务同步。</div>`;
+      flashEl.innerHTML = `<div class="empty-state" style="padding:28px 14px">暂无实时X推，待定时任务同步。</div>`;
     } else {
       flashEl.innerHTML = flashes
         .map((item, idx) => {
@@ -747,7 +747,7 @@ function renderSourceAndTags(baseList) {
   const tf = document.getElementById('tagFilters');
   if (tf) {
     const allTags = [
-      ...new Set(baseList.flatMap((i) => (Array.isArray(i.tags) ? i.tags : [])).filter((t) => t && t !== 'X快讯')),
+      ...new Set(baseList.flatMap((i) => (Array.isArray(i.tags) ? i.tags : [])).filter((t) => t && t !== 'X快讯' && t !== '实时X推')),
     ];
     if (!allTags.length) {
       tf.classList.add('is-hidden');
@@ -917,7 +917,7 @@ function renderHomePage() {
 
   document.getElementById('statusText').textContent = `当前频道 ${filtered.length} 条${
     state.onlyBookmarked ? '收藏' : ''
-  } · 官方资讯 ${state.data.news.length} / X 快讯 ${state.data.flash.length} / 音乐分享 ${state.data.releases.length} / 音乐评论 ${state.data.reviews.length}`;
+  } · 官方资讯 ${state.data.news.length} / 实时X推 ${state.data.flash.length} / 音乐分享 ${state.data.releases.length} / 音乐评论 ${state.data.reviews.length}`;
 
   const latestIso = filtered[0]?.published_at;
   document.getElementById('lastUpdated').textContent = latestIso ? `最新同步 ${formatRelative(latestIso)}` : '';
@@ -1104,14 +1104,14 @@ function renderFlashPage() {
 
   document.getElementById('resetFiltersBtn').classList.toggle('is-hidden', !isFilterActive());
   document.getElementById('searchClear').classList.toggle('is-hidden', !state.search);
-  document.getElementById('statusText').textContent = `显示 ${filtered.length} 条 X 快讯（总计 ${baseList.length} 条，已与官方媒体资讯分离）`;
+  document.getElementById('statusText').textContent = `显示 ${filtered.length} 条实时X推（总计 ${baseList.length} 条，已与官方媒体资讯分离）`;
 
   const latestIso = filtered[0]?.published_at;
   document.getElementById('lastUpdated').textContent = latestIso ? `最新推文 ${formatRelative(latestIso)}` : '';
 
   const container = document.getElementById('flashTimelineContainer');
   if (!visibleItems.length) {
-    container.innerHTML = `<div class="empty-state">当前筛选条件下暂无 X 快讯，试试点击「清除筛选」或查看全部博主。</div>`;
+    container.innerHTML = `<div class="empty-state">当前筛选条件下暂无实时X推，试试点击「清除筛选」或查看全部博主。</div>`;
     document.getElementById('loadMoreWrap').classList.add('is-hidden');
     return;
   }
@@ -1129,7 +1129,7 @@ function renderFlashPage() {
       <section class="live-timeline-group">
         <div class="day-divider">
           <span>${formatDayLabel(dayKey)}</span>
-          <span>${entries.length} 条快讯</span>
+          <span>${entries.length} 条</span>
         </div>
         <div class="live-timeline-list">
           ${entries
@@ -1173,7 +1173,7 @@ function renderFlashPage() {
   const remaining = filtered.length - visibleItems.length;
   if (remaining > 0) {
     loadMoreWrap.classList.remove('is-hidden');
-    document.getElementById('loadMoreBtn').textContent = `加载更多快讯（剩余 ${remaining} 条）`;
+    document.getElementById('loadMoreBtn').textContent = `加载更多实时X推（剩余 ${remaining} 条）`;
   } else {
     loadMoreWrap.classList.add('is-hidden');
   }
@@ -1748,38 +1748,11 @@ function renderDrawerContent() {
       `
       : '';
 
-    const cr = item.community_rating && typeof item.community_rating === 'object' ? item.community_rating : null;
     const fanReviews = Array.isArray(item.fan_reviews)
-      ? item.fan_reviews.filter((r) => r && r.author && (r.content_zh || r.content)).slice(0, 2)
+      ? item.fan_reviews
+          .filter((r) => r && r.author && r.source !== '网易云音乐' && (r.content_zh || r.content))
+          .slice(0, 2)
       : [];
-
-    let ratingBlockHtml = '';
-    if (cr && Number(cr.score) > 0) {
-      const scoreVal = Math.max(1, Math.min(100, Math.round(Number(cr.score))));
-      const tier = scoreVal >= 75 ? 'high' : scoreVal >= 50 ? 'mid' : 'low';
-      const voteCount = Number(cr.count) || 0;
-      const rawAvg = cr.raw_avg ? `${cr.raw_avg} / ${cr.scale || 5}` : '';
-      ratingBlockHtml = `
-        <div class="aoty-score-card">
-          <div class="aoty-score-box aoty-score-box--${tier}" aria-label="乐迷综合评分 ${scoreVal} 分">
-            <span class="aoty-score-num">${scoreVal}</span>
-            <span class="aoty-score-denom">/ 100</span>
-          </div>
-          <div class="aoty-score-detail">
-            <div class="aoty-score-label-row">
-              <span class="aoty-score-label">乐迷综合评分</span>
-              ${rawAvg ? `<span class="aoty-score-raw">${escapeHtml(rawAvg)}</span>` : ''}
-            </div>
-            <div class="aoty-score-bar-track" aria-hidden="true">
-              <div class="aoty-score-bar-fill aoty-score-bar-fill--${tier}" style="width:${scoreVal}%"></div>
-            </div>
-            <div class="aoty-score-meta">
-              ${voteCount ? `基于 ${voteCount.toLocaleString()} 位乐迷打分` : '社区综合打分'}${cr.source ? ` · ${escapeHtml(cr.source)}` : ''}
-            </div>
-          </div>
-        </div>
-      `;
-    }
 
     const fanReviewsHtml = fanReviews.length
       ? `
@@ -1789,12 +1762,13 @@ function renderDrawerContent() {
               const handle = String(rev.author || '').trim().replace(/^@+/, '');
               const bodyText = String(rev.content_zh || rev.content || '').trim();
               const likes = Number(rev.likes) || 0;
+              const likeLabel = formatCompactCount(likes);
               return `
                 <article class="aoty-review-item">
                   <p class="aoty-review-body">
                     <span class="aoty-review-author">@${escapeHtml(handle)}：</span>${escapeHtml(bodyText)}
                   </p>
-                  ${likes > 0 ? `<div class="aoty-review-foot">♥ ${likes}</div>` : ''}
+                  ${likeLabel ? `<div class="aoty-review-foot">♥ ${escapeHtml(likeLabel)}</div>` : ''}
                 </article>
               `;
             })
@@ -1803,18 +1777,16 @@ function renderDrawerContent() {
       `
       : '';
 
-    const communitySectionHtml =
-      ratingBlockHtml || fanReviewsHtml
-        ? `
-          <section class="release-community-section" aria-label="网友打分与短评">
-            <div class="release-streaming-head">
-              <h3 class="release-streaming-title">网友打分与短评</h3>
-            </div>
-            ${ratingBlockHtml}
-            ${fanReviewsHtml}
-          </section>
-        `
-        : '';
+    const communitySectionHtml = fanReviewsHtml
+      ? `
+        <section class="release-community-section" aria-label="网友短评">
+          <div class="release-streaming-head">
+            <h3 class="release-streaming-title">网友短评</h3>
+          </div>
+          ${fanReviewsHtml}
+        </section>
+      `
+      : '';
 
     drawerBody.innerHTML = `
       <div class="drawer-article drawer-article--release ${state.largeFont ? 'font-lg' : ''}">

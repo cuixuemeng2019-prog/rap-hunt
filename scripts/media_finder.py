@@ -10,6 +10,8 @@
 若均未精确匹配，则返回 (None, "none")，前端保持优雅黑胶占位，绝不虚构图片。
 """
 
+import json
+import math
 import os
 import re
 import time
@@ -630,187 +632,443 @@ def find_netease_album(client: httpx.Client, artist: str, album: str) -> tuple[O
     return None, None
 
 
-def find_album_community_rating(client: httpx.Client, artist: str, album: str) -> Optional[dict]:
-    """
-    检索专辑真实社区评分并换算为 AOTY 风格百分制，返回：
-    {"score": 86, "raw_avg": 4.3, "scale": 5, "count": 342, "source": "Discogs"}
-    优先级：1. Discogs 官方 API（需 DISCOGS_TOKEN）；2. MusicBrainz release-group 评分（免 Key）。
-    """
-    if not artist or not album:
-        return None
-    cache_key = ("community_rating", _norm(artist), _norm(album))
-    if cache_key in _CACHE:
-        return _CACHE[cache_key]
+_YT_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Cookie": "SOCS=CAESEwgDEgk0ODE3Nzk3MjQaAmVuIAEaBgiA_LyaBg; CONSENT=YES+cb",
+}
 
-    # 1) Discogs Official API
-    token = os.getenv("DISCOGS_TOKEN", "").strip()
-    if token:
-        headers = {
-            "Authorization": f"Discogs token={token}",
-            "User-Agent": "DopeMusicCN/1.0 (+https://github.com/cuixuemeng2019-prog/rap-hunt)",
-        }
-        for q_artist, q_album in _query_variants(artist, album):
-            try:
-                time.sleep(0.35)
-                resp = client.get(
-                    "https://api.discogs.com/database/search",
-                    params={
-                        "type": "release",
-                        "artist": q_artist,
-                        "release_title": q_album,
-                        "per_page": 5,
-                    },
-                    headers=headers,
-                    timeout=8.0,
-                )
-                if resp.status_code != 200:
-                    continue
-                for res in resp.json().get("results") or []:
-                    title = res.get("title") or ""
-                    rel_id = res.get("id")
-                    if not rel_id:
-                        continue
-                    if not (_artist_matches(artist, title) and _album_matches(album, title)):
-                        continue
-                    r2 = client.get(
-                        f"https://api.discogs.com/releases/{rel_id}",
-                        headers=headers,
-                        timeout=8.0,
-                    )
-                    if r2.status_code != 200:
-                        continue
-                    rating_obj = ((r2.json().get("community") or {}).get("rating")) or {}
-                    avg = float(rating_obj.get("average") or 0)
-                    cnt = int(rating_obj.get("count") or 0)
-                    if avg > 0 and cnt >= 1:
-                        out = {
-                            "score": max(1, min(100, round(avg * 20))),
-                            "raw_avg": round(avg, 2),
-                            "scale": 5,
-                            "count": cnt,
-                            "source": "Discogs",
-                        }
-                        _CACHE[cache_key] = out
-                        return out
-                    break
-            except Exception:
+_URL_RE = re.compile(r"(?:https?://|www\.|t\.me/)", re.I)
+_SPAM_PROMO_RE = re.compile(
+    r"(?:subscribe|notification\s+bell|thanks\s+for\s+watching|check\s+out\s+my|"
+    r"link\s+in\s+(?:bio|description)|like\s+and\s+subscribe|sub4sub|buy\s+beats|"
+    r"free\s+beat|type\s+beat|click\s+my\s+profile|whatsapp|telegram|dm\s+me|"
+    r"\bpromote\b|follow\s+my)",
+    re.I,
+)
+_YT_META_SPAM_RE = re.compile(
+    r"(?:(?:who(?:'s|’s|\s+is)?|anyone)\s+(?:still\s+)?(?:here|listening|watching)\s+(?:in|after)\s+\d{4}|"
+    r"(?:still\s+)?(?:listening|here|watching)\s+in\s+20\d{2}|"
+    r"\bno\s+ads\b|allowing\s+ads|\bad[- ]?free\b|youtube\s+heaven|youtube\s+algorithm|"
+    r"algorithm\s+brought|before.{0,20}blows\s+up|thanks\s+for\s+reacting|"
+    r"love\s+(?:seeing\s+)?your\s+reactions|\breact\s+to\b|great\s+video|"
+    r"your\s+videos|your\s+channel|shoutout\s+to\s+the\s+uploader)",
+    re.I,
+)
+_MUSIC_KEYWORD_RE = re.compile(
+    r"\b(album|mixtape|ep|lp|project|record|track|song|beat|beats|prod|production|"
+    r"producer|verse|bars|flow|lyric|lyrics|sample|hook|feature|classic|masterpiece|"
+    r"underrated|vibe|sound|instrumental|delivery|rhyme|era|west\s*coast|east\s*coast|"
+    r"boom[- ]?bap|underground|hip[- ]?hop|rap|nostalgia|favorite|favourite|listen|"
+    r"listening|banger|slaps|heat)\b",
+    re.I,
+)
+_TIMESTAMP_RE = re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?\b")
+_TRACKLIST_HEAD_RE = re.compile(r"^(?:0?1\.|tracklist\b)", re.I)
+_LEADING_MENTION_RE = re.compile(r"^(?:@[A-Za-z0-9_.\-]+\s+)+")
+_MENTION_RE = re.compile(r"@[A-Za-z0-9_.\-]+")
+_ALLOWED_NON_ASCII = set("’‘“”—–…éèêàáíóúñç")
+
+
+def _parse_compact_likes(raw: str) -> int:
+    s = str(raw or "").strip().upper().replace(",", "")
+    if not s:
+        return 0
+    m = re.match(r"^(\d+(?:\.\d+)?)\s*([KMB])?$", s)
+    if not m:
+        return 0
+    val = float(m.group(1))
+    suffix = m.group(2)
+    if suffix == "K":
+        val *= 1_000
+    elif suffix == "M":
+        val *= 1_000_000
+    elif suffix == "B":
+        val *= 1_000_000_000
+    return int(round(val))
+
+
+def _clean_and_validate_overseas_comment(raw_text: str) -> Optional[str]:
+    """严格筛选高质量国外乐迷短评，过滤纯 @艾特、纯表情、广告导流、时间戳歌单和 YouTube 套话。"""
+    text = re.sub(r"\s+", " ", str(raw_text or "")).strip()
+    if not text:
+        return None
+    if _URL_RE.search(text):
+        return None
+    if _SPAM_PROMO_RE.search(text):
+        return None
+    if _YT_META_SPAM_RE.search(text):
+        return None
+    if len(_TIMESTAMP_RE.findall(text)) >= 2 or _TRACKLIST_HEAD_RE.match(text):
+        return None
+
+    text = _LEADING_MENTION_RE.sub("", text).strip()
+    if not text:
+        return None
+
+    no_mentions = _MENTION_RE.sub(" ", text)
+    if len(re.findall(r"[\u4e00-\u9fff]", no_mentions)) > 3:
+        return None
+
+    words = re.findall(r"[A-Za-z][A-Za-z'’-]*", no_mentions)
+    alnum = re.findall(r"[A-Za-z0-9]", no_mentions)
+    if len(words) < 6 or len({w.lower() for w in words}) < 5 or len(alnum) < 28:
+        return None
+
+    emoji_count = sum(
+        1 for ch in no_mentions if ord(ch) > 0x7F and ch not in _ALLOWED_NON_ASCII
+    )
+    if emoji_count > max(6, len(alnum) * 0.25):
+        return None
+
+    if len(text) > 240:
+        cut = text[:240].rfind(" ")
+        if cut > 80:
+            text = text[:cut].rstrip(" ,;:-") + "…"
+        else:
+            text = text[:240].rstrip() + "…"
+
+    return text
+
+
+def _score_overseas_comment(text: str, likes: int) -> float:
+    like_score = min(math.log1p(max(0, likes)), 8.0) * 1.5
+    distinct_kw = {m.group(0).lower() for m in _MUSIC_KEYWORD_RE.finditer(text)}
+    kw_bonus = min(len(distinct_kw) * 2.5, 10.0)
+    len_bonus = 3.0 if 45 <= len(text) <= 240 else 1.0
+    return like_score + kw_bonus + len_bonus
+
+
+def _extract_yt_initial_data(html: str) -> Optional[dict]:
+    m = re.search(r"var ytInitialData = (\{.*?\});</script>", html, re.S)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(1))
+    except Exception:
+        return None
+
+
+def _tokens_for_match(text: str) -> list[str]:
+    cleaned = re.sub(r"[^a-z0-9\s]+", " ", (text or "").lower())
+    toks = [t for t in cleaned.split() if len(t) >= 3]
+    if toks:
+        return toks
+    norm = _norm(text)
+    return [norm] if norm else []
+
+
+def _fetch_youtube_album_comments(
+    client: httpx.Client,
+    artist: str,
+    album: str,
+    limit: int = 4,
+) -> tuple[list[dict], bool]:
+    """从 YouTube 专辑相关视频中抓取并筛选高质量国外乐迷评论。返回 (comments, checked_ok)。"""
+    p_artist = _primary_artist(artist)
+    p_album = _strip_edition(album) or album
+    query = f"{p_artist} {p_album} album".strip()
+    if not query:
+        return [], False
+
+    try:
+        time.sleep(0.25)
+        resp = client.get(
+            f"https://www.youtube.com/results?search_query={quote(query)}",
+            headers=_YT_HEADERS,
+            timeout=10.0,
+        )
+        if resp.status_code != 200:
+            return [], False
+        data = _extract_yt_initial_data(resp.text)
+        if not data:
+            return [], False
+    except Exception:
+        return [], False
+
+    candidates: list[tuple[int, str, str, str]] = []
+
+    def _find_vids(obj):
+        if len(candidates) >= 12:
+            return
+        if isinstance(obj, dict):
+            vr = obj.get("videoRenderer")
+            if isinstance(vr, dict) and vr.get("videoId"):
+                title = "".join(r.get("text", "") for r in ((vr.get("title") or {}).get("runs") or []))
+                channel = "".join(r.get("text", "") for r in ((vr.get("ownerText") or {}).get("runs") or []))
+                candidates.append((len(candidates), vr["videoId"], title, channel))
+                return
+            for v in obj.values():
+                _find_vids(v)
+        elif isinstance(obj, list):
+            for x in obj:
+                _find_vids(x)
+
+    _find_vids(data)
+
+    art_tokens = _tokens_for_match(p_artist)
+    alb_tokens = _tokens_for_match(p_album)
+    matched: list[tuple[int, int, str]] = []
+    for pos, vid, title, ch in candidates:
+        hay = f"{title} {ch}".lower()
+        hay_norm = _norm(hay)
+        art_ok = any((t in hay or t in hay_norm) for t in art_tokens)
+        alb_ok = any((t in hay or t in hay_norm) for t in alb_tokens)
+        if not (art_ok and alb_ok):
+            continue
+        rank = 0
+        if re.search(r"\b(full album|mixtape|\blp\b|official|album)\b", hay):
+            rank += 3
+        if re.search(r"\breview\b", hay):
+            rank += 1
+        if re.search(r"\b(type beat|karaoke|instrumental only|reaction)\b", hay):
+            rank -= 5
+        matched.append((rank, -pos, vid))
+
+    matched.sort(reverse=True)
+    if not matched:
+        return [], True
+
+    best_collected: list[tuple[float, dict]] = []
+    seen_authors: set[str] = set()
+    seen_texts: set[str] = set()
+
+    for _, _, vid in matched[:2]:
+        try:
+            time.sleep(0.25)
+            vresp = client.get(
+                f"https://www.youtube.com/watch?v={vid}",
+                headers=_YT_HEADERS,
+                timeout=10.0,
+            )
+            if vresp.status_code != 200:
+                continue
+            vhtml = vresp.text
+            key_m = re.search(r'"INNERTUBE_API_KEY":"([^"]+)"', vhtml)
+            ver_m = re.search(r'"INNERTUBE_CLIENT_VERSION":"([^"]+)"', vhtml)
+            vdata = _extract_yt_initial_data(vhtml)
+            if not (key_m and vdata):
                 continue
 
-    # 2) MusicBrainz release-group ratings (free, no key)
+            tokens: list[str] = []
+
+            def _find_tok(obj):
+                if isinstance(obj, dict):
+                    if (
+                        obj.get("targetId") == "engagement-panel-comments-section"
+                        or obj.get("sectionIdentifier") == "comment-item-section"
+                    ):
+                        s = json.dumps(obj)
+                        for tk in re.findall(r'"continuationCommand":\s*\{"token":\s*"([^"]+)"', s):
+                            if tk not in tokens:
+                                tokens.append(tk)
+                    for v in obj.values():
+                        _find_tok(v)
+                elif isinstance(obj, list):
+                    for x in obj:
+                        _find_tok(x)
+
+            _find_tok(vdata)
+            if not tokens:
+                continue
+
+            api_key = key_m.group(1)
+            client_ver = ver_m.group(1) if ver_m else "2.20260101.00.00"
+            payload = {
+                "context": {
+                    "client": {
+                        "clientName": "WEB",
+                        "clientVersion": client_ver,
+                        "hl": "en",
+                        "gl": "US",
+                    }
+                },
+                "continuation": tokens[0],
+            }
+            nresp = client.post(
+                f"https://www.youtube.com/youtubei/v1/next?key={api_key}",
+                json=payload,
+                headers=_YT_HEADERS,
+                timeout=10.0,
+            )
+            if nresp.status_code != 200:
+                continue
+            jdata = nresp.json()
+
+            raw_items: list[tuple[str, str, int]] = []
+
+            def _walk_comments(obj):
+                if isinstance(obj, dict):
+                    if "commentEntityPayload" in obj:
+                        p = obj["commentEntityPayload"]
+                        author_obj = p.get("author") or {}
+                        if author_obj.get("isCreator") or p.get("pinnedCommentBadge"):
+                            return
+                        author = str(author_obj.get("displayName") or "").strip().lstrip("@")
+                        txt = ((p.get("properties") or {}).get("content") or {}).get("content") or ""
+                        likes_raw = ((p.get("toolbar") or {}).get("likeCountNotliked") or "").strip()
+                        if author and txt:
+                            raw_items.append((author, txt, _parse_compact_likes(likes_raw)))
+                    elif "commentRenderer" in obj:
+                        p = obj["commentRenderer"]
+                        if p.get("authorIsChannelOwner") or p.get("pinnedCommentBadge"):
+                            return
+                        author = str((p.get("authorText") or {}).get("simpleText") or "").strip().lstrip("@")
+                        runs = ((p.get("contentText") or {}).get("runs")) or []
+                        txt = "".join(r.get("text", "") for r in runs)
+                        likes_raw = str((p.get("voteCount") or {}).get("simpleText") or "").strip()
+                        if author and txt:
+                            raw_items.append((author, txt, _parse_compact_likes(likes_raw)))
+                    for v in obj.values():
+                        _walk_comments(v)
+                elif isinstance(obj, list):
+                    for x in obj:
+                        _walk_comments(x)
+
+            _walk_comments(jdata)
+            for author, raw_txt, likes in raw_items:
+                cleaned = _clean_and_validate_overseas_comment(raw_txt)
+                if not cleaned:
+                    continue
+                akey = author.lower()
+                tkey = cleaned[:50].lower()
+                if akey in seen_authors or tkey in seen_texts:
+                    continue
+                seen_authors.add(akey)
+                seen_texts.add(tkey)
+                score = _score_overseas_comment(cleaned, likes)
+                best_collected.append(
+                    (
+                        score,
+                        {
+                            "author": author,
+                            "content": cleaned,
+                            "likes": likes,
+                            "source": "YouTube",
+                        },
+                    )
+                )
+        except Exception:
+            continue
+
+        if len(best_collected) >= min(2, limit):
+            break
+
+    best_collected.sort(key=lambda pair: pair[0], reverse=True)
+    return [item for _, item in best_collected[:limit]], True
+
+
+def _strip_basic_markdown(text: str) -> str:
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", str(text or ""))
+    s = re.sub(r"[*_#>`~]+", "", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _fetch_critiquebrainz_reviews(
+    client: httpx.Client,
+    artist: str,
+    album: str,
+    limit: int = 2,
+) -> list[dict]:
+    """轻量兜底：从 MusicBrainz/CritiqueBrainz 拉取英文乐迷短评。"""
+    p_artist = _primary_artist(artist)
+    p_album = _strip_edition(album) or album
+    if not p_artist or not p_album:
+        return []
     try:
-        p_artist = _primary_artist(artist)
-        p_album = _strip_edition(album) or album
-        resp = client.get(
+        mb = client.get(
             "https://musicbrainz.org/ws/2/release-group/",
             params={
                 "query": f'releasegroup:"{p_album}" AND artist:"{p_artist}"',
-                "limit": 3,
+                "limit": 2,
                 "fmt": "json",
+            },
+            headers={"User-Agent": "DopeMusicCN/1.0 (https://github.com/cuixuemeng2019-prog/rap-hunt)"},
+            timeout=5.0,
+        )
+        if mb.status_code != 200:
+            return []
+        rgs = mb.json().get("release-groups") or []
+        if not rgs:
+            return []
+        rg_id = rgs[0].get("id")
+        if not rg_id:
+            return []
+
+        cb = client.get(
+            "https://critiquebrainz.org/ws/1/review/",
+            params={
+                "entity_id": rg_id,
+                "entity_type": "release_group",
+                "language": "en",
+                "limit": 5,
             },
             headers={"User-Agent": "DopeMusicCN/1.0 (https://github.com/cuixuemeng2019-prog/rap-hunt)"},
             timeout=6.0,
         )
-        if resp.status_code == 200:
-            for rg in (resp.json().get("release-groups") or [])[:2]:
-                rg_id = rg.get("id")
-                if not rg_id:
-                    continue
-                r2 = client.get(
-                    f"https://musicbrainz.org/ws/2/release-group/{rg_id}",
-                    params={"inc": "ratings", "fmt": "json"},
-                    headers={"User-Agent": "DopeMusicCN/1.0 (https://github.com/cuixuemeng2019-prog/rap-hunt)"},
-                    timeout=6.0,
-                )
-                if r2.status_code != 200:
-                    continue
-                rating_obj = r2.json().get("rating") or {}
-                val = float(rating_obj.get("value") or 0)
-                cnt = int(rating_obj.get("votes-count") or 0)
-                if val > 0 and cnt >= 1:
-                    out = {
-                        "score": max(1, min(100, round(val * 20))),
-                        "raw_avg": round(val, 2),
-                        "scale": 5,
-                        "count": cnt,
-                        "source": "MusicBrainz",
-                    }
-                    _CACHE[cache_key] = out
-                    return out
-    except Exception:
-        pass
-
-    _CACHE[cache_key] = None
-    return None
-
-
-_NETEASE_EMOJI_RE = re.compile(r"\[[^\]]{1,12}\]")
-_NETEASE_SPAM_RE = re.compile(r"^(?:沙发|前排|第一|第二|打卡|来了|抢沙发|mark|nice|good|fire|goat|w|l|ok|first)[!！.。~～\s]*$", re.IGNORECASE)
-
-
-def find_netease_album_comments(
-    client: httpx.Client,
-    netease_id: str,
-    limit: int = 2,
-) -> list[dict]:
-    """抓取网易云音乐专辑下的真实乐迷热评/短评（最多 limit 条，自动过滤无意义水评）。"""
-    nid = str(netease_id or "").strip()
-    if not nid:
-        return []
-    cache_key = ("netease_comments", nid)
-    if cache_key in _CACHE:
-        return _CACHE[cache_key]
-
-    try:
-        time.sleep(0.2)
-        resp = client.get(
-            f"https://music.163.com/api/v1/resource/comments/R_AL_3_{nid}",
-            params={"limit": 15, "offset": 0},
-            headers={"Referer": "https://music.163.com/"},
-            timeout=8.0,
-        )
-        if resp.status_code != 200:
-            _CACHE[cache_key] = []
+        if cb.status_code != 200:
             return []
-        data = resp.json()
-        raw_list = list(data.get("hotComments") or []) + list(data.get("comments") or [])
-        seen_ids: set[str] = set()
+        revs = cb.json().get("reviews") or []
         picked: list[dict] = []
-
-        for c in raw_list:
-            cid = str(c.get("commentId") or "")
-            if cid and cid in seen_ids:
+        for r in revs:
+            user = r.get("user") or {}
+            author = str(user.get("display_name") or user.get("musicbrainz_username") or "").strip().lstrip("@")
+            raw = _strip_basic_markdown(r.get("text") or "")
+            if not author or not raw:
                 continue
-            if cid:
-                seen_ids.add(cid)
-
-            author = ((c.get("user") or {}).get("nickname") or "").strip()
-            raw_content = re.sub(r"\s+", " ", (c.get("content") or "")).strip()
-            if not author or not raw_content:
+            # 取前 1~2 句作为短评
+            sentences = re.split(r"(?<=[.!?])\s+", raw)
+            snippet = " ".join(sentences[:2]).strip()
+            cleaned = _clean_and_validate_overseas_comment(snippet)
+            if not cleaned:
                 continue
-
-            # 过滤纯表情、过短水评
-            cleaned = _NETEASE_EMOJI_RE.sub("", raw_content).strip()
-            alnum_or_cjk = re.findall(r"[A-Za-z0-9\u4e00-\u9fff]", cleaned)
-            if len(alnum_or_cjk) < 8 or _NETEASE_SPAM_RE.match(cleaned):
-                continue
-
-            content = raw_content[:220] + ("…" if len(raw_content) > 220 else "")
             picked.append(
                 {
                     "author": author,
-                    "content": content,
-                    "likes": int(c.get("likedCount") or 0),
-                    "source": "网易云音乐",
+                    "content": cleaned,
+                    "likes": int(r.get("votes_positive_count") or 0),
+                    "source": "CritiqueBrainz",
                 }
             )
             if len(picked) >= limit:
                 break
-
-        _CACHE[cache_key] = picked
         return picked
     except Exception:
-        _CACHE[cache_key] = []
         return []
+
+
+def find_overseas_album_comments(
+    client: httpx.Client,
+    artist: str,
+    album: str,
+    limit: int = 4,
+) -> tuple[list[dict], bool]:
+    """
+    检索国外乐迷对该专辑的高质量英文短评（优先 YouTube，不足 2 条时补充 CritiqueBrainz）。
+    返回 (comments, checked_ok)。
+    """
+    if not artist or not album:
+        return [], False
+    cache_key = ("overseas_comments", _norm(artist), _norm(album))
+    if cache_key in _CACHE:
+        return _CACHE[cache_key]
+
+    results, yt_ok = _fetch_youtube_album_comments(client, artist, album, limit=limit)
+    if len(results) < 2:
+        seen_authors = {str(r.get("author") or "").lower() for r in results}
+        cb_items = _fetch_critiquebrainz_reviews(client, artist, album, limit=2)
+        for item in cb_items:
+            if len(results) >= limit:
+                break
+            akey = str(item.get("author") or "").lower()
+            if akey and akey not in seen_authors:
+                seen_authors.add(akey)
+                results.append(item)
+
+    out = (results[:limit], bool(yt_ok or results))
+    _CACHE[cache_key] = out
+    return out
+
 
 
 

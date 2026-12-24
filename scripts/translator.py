@@ -717,6 +717,14 @@ def _fallback_translate_release_phrase(text: str) -> str:
     return out
 
 
+FAN_REVIEW_SYSTEM_PROMPT = """你是资深说唱音乐编辑与专业英译中译者。输入是一个国外乐迷针对嘻哈/说唱专辑发表的英文短评数组。
+请逐条处理：
+1. 将高质量、与专辑/音乐/艺人相关的真实评论翻译为自然、地道、口语化的简体中文；保留艺人名、专辑名、曲目名和常用说唱术语（如 boom-bap、flow、beat 等），不要添加“@用户名：”前缀。
+2. 如果某条评论属于低质量灌水或无关内容（例如：仅艾特某人 @xxx、仅表情符号/无意义感叹、纯聊 YouTube 广告/订阅/算法/反应视频博主、与专辑和艺人本身无关），请直接输出精确标记 "SKIP"。
+3. 仅返回合法的 JSON 字符串数组，长度与顺序必须与输入完全一致。
+"""
+
+
 def _load_release_phrase_cache(cache_path: Optional[Path]) -> dict[str, str]:
     phrase_map: dict[str, str] = {}
     if not cache_path or not cache_path.exists():
@@ -734,19 +742,31 @@ def _load_release_phrase_cache(cache_path: Optional[Path]) -> dict[str, str]:
             for trk in it.get("tracklist") or []:
                 if isinstance(trk, dict) and trk.get("type") == "section" and trk.get("text") and trk.get("text_zh") and _has_chinese(trk["text_zh"]):
                     phrase_map[trk["text"]] = trk["text_zh"]
+            for rev in it.get("fan_reviews") or []:
+                if (
+                    isinstance(rev, dict)
+                    and rev.get("source") != "网易云音乐"
+                    and rev.get("content")
+                    and rev.get("content_zh")
+                    and _has_chinese(rev["content_zh"])
+                ):
+                    phrase_map[rev["content"].strip()] = rev["content_zh"].strip()
     except Exception:
         pass
     return phrase_map
 
 
 def translate_release_details(items: list[dict], cache_path: Optional[Path] = None) -> None:
-    """仅翻译新音乐详情的 description（简要）与曲目表分组小标题（如 10 Year Anniversary:），保持艺人/专辑/曲目名为英文。"""
+    """翻译新音乐详情的 description（简要）、曲目表分组小标题，以及国外乐迷英文短评（含二次质量过滤）。"""
     if not items:
         return
 
     phrase_cache = _load_release_phrase_cache(cache_path)
     pending_phrases: list[str] = []
     seen_pending: set[str] = set()
+    pending_fan_reviews: list[str] = []
+    seen_pending_reviews: set[str] = set()
+    rejected_fan_texts: set[str] = set()
 
     def _collect(text: str, existing_zh: str) -> None:
         raw = (text or "").strip()
@@ -758,6 +778,16 @@ def translate_release_details(items: list[dict], cache_path: Optional[Path] = No
             seen_pending.add(raw)
             pending_phrases.append(raw)
 
+    def _collect_review(text: str, existing_zh: str) -> None:
+        raw = (text or "").strip()
+        if not raw or _has_chinese(raw) or _has_chinese(existing_zh):
+            return
+        if raw in phrase_cache:
+            return
+        if raw not in seen_pending_reviews:
+            seen_pending_reviews.add(raw)
+            pending_fan_reviews.append(raw)
+
     for it in items:
         if not isinstance(it, dict):
             continue
@@ -768,35 +798,68 @@ def translate_release_details(items: list[dict], cache_path: Optional[Path] = No
             if isinstance(trk, dict) and trk.get("type") == "section" and trk.get("text"):
                 _collect(trk["text"], trk.get("text_zh") or "")
         for rev in it.get("fan_reviews") or []:
-            if isinstance(rev, dict) and rev.get("content"):
-                _collect(rev["content"], rev.get("content_zh") or "")
+            if isinstance(rev, dict) and rev.get("source") != "网易云音乐" and rev.get("content"):
+                _collect_review(rev["content"], rev.get("content_zh") or "")
 
     api_key = os.getenv("GEMINI_API_KEY", GEMINI_API_KEY).strip()
     model = os.getenv("GEMINI_MODEL", GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
 
-    if pending_phrases and api_key:
+    if (pending_phrases or pending_fan_reviews) and api_key:
         model_candidates = _build_model_candidates(model)
         with httpx.Client(timeout=60.0) as client:
-            for start in range(0, len(pending_phrases), 25):
-                if not model_candidates:
-                    break
-                chunk = pending_phrases[start : start + 25]
-                raw = _post_gemini_json(
-                    client=client,
-                    model_candidates=model_candidates,
-                    api_key=api_key,
-                    system_prompt=RELEASE_DETAIL_SYSTEM_PROMPT,
-                    user_payload=chunk,
-                    response_schema=RELEASE_DETAIL_SCHEMA,
-                    max_retries=2,
+            if pending_phrases:
+                for start in range(0, len(pending_phrases), 25):
+                    if not model_candidates:
+                        break
+                    chunk = pending_phrases[start : start + 25]
+                    raw = _post_gemini_json(
+                        client=client,
+                        model_candidates=model_candidates,
+                        api_key=api_key,
+                        system_prompt=RELEASE_DETAIL_SYSTEM_PROMPT,
+                        user_payload=chunk,
+                        response_schema=RELEASE_DETAIL_SCHEMA,
+                        max_retries=2,
+                    )
+                    parsed = _extract_json_array(raw) if raw else None
+                    if isinstance(parsed, list) and len(parsed) == len(chunk):
+                        for src_txt, zh_txt in zip(chunk, parsed):
+                            zh_clean = str(zh_txt or "").strip()
+                            if zh_clean and _has_chinese(zh_clean):
+                                phrase_cache[src_txt] = zh_clean
+                print(f"  [Translator] 已翻译 {len(pending_phrases)} 条专辑简要与曲目分组标题")
+
+            if pending_fan_reviews:
+                translated_revs = 0
+                skipped_revs = 0
+                for start in range(0, len(pending_fan_reviews), 20):
+                    if not model_candidates:
+                        break
+                    chunk = pending_fan_reviews[start : start + 20]
+                    raw = _post_gemini_json(
+                        client=client,
+                        model_candidates=model_candidates,
+                        api_key=api_key,
+                        system_prompt=FAN_REVIEW_SYSTEM_PROMPT,
+                        user_payload=chunk,
+                        response_schema=RELEASE_DETAIL_SCHEMA,
+                        max_retries=2,
+                    )
+                    parsed = _extract_json_array(raw) if raw else None
+                    if isinstance(parsed, list) and len(parsed) == len(chunk):
+                        for src_txt, zh_txt in zip(chunk, parsed):
+                            zh_clean = str(zh_txt or "").strip()
+                            if zh_clean.upper() == "SKIP" or (
+                                zh_clean.upper().startswith("SKIP") and not _has_chinese(zh_clean)
+                            ):
+                                rejected_fan_texts.add(src_txt)
+                                skipped_revs += 1
+                            elif zh_clean and _has_chinese(zh_clean):
+                                phrase_cache[src_txt] = zh_clean
+                                translated_revs += 1
+                print(
+                    f"  [Translator] 国外乐迷短评处理完成：翻译 {translated_revs} 条，质量过滤剔除 {skipped_revs} 条"
                 )
-                parsed = _extract_json_array(raw) if raw else None
-                if isinstance(parsed, list) and len(parsed) == len(chunk):
-                    for src_txt, zh_txt in zip(chunk, parsed):
-                        zh_clean = str(zh_txt or "").strip()
-                        if zh_clean and _has_chinese(zh_clean):
-                            phrase_cache[src_txt] = zh_clean
-        print(f"  [Translator] 已翻译 {len(pending_phrases)} 条专辑简要/分组/乐迷短评")
 
     # 回填结果（Gemini 译文优先，无 API Key 或漏译时自动使用确定性短语翻译兜底）
     def _polish_desc_zh(zh: str) -> str:
@@ -819,10 +882,24 @@ def translate_release_details(items: list[dict], cache_path: Optional[Path] = No
                 src = trk["text"].strip()
                 if not _has_chinese(trk.get("text_zh") or ""):
                     trk["text_zh"] = phrase_cache.get(src) or _fallback_translate_release_phrase(src)
-        for rev in it.get("fan_reviews") or []:
-            if isinstance(rev, dict) and rev.get("content"):
-                src = rev["content"].strip()
-                if not _has_chinese(src) and not _has_chinese(rev.get("content_zh") or ""):
-                    if src in phrase_cache:
-                        rev["content_zh"] = phrase_cache[src]
+        if it.get("fan_reviews"):
+            cleaned_reviews: list[dict] = []
+            for rev in it.get("fan_reviews") or []:
+                if not isinstance(rev, dict) or rev.get("source") == "网易云音乐":
+                    continue
+                src = str(rev.get("content") or "").strip()
+                if not src or src in rejected_fan_texts:
+                    continue
+                if not _has_chinese(rev.get("content_zh") or "") and src in phrase_cache:
+                    rev["content_zh"] = phrase_cache[src]
+                if api_key and not _has_chinese(rev.get("content_zh") or ""):
+                    continue
+                cleaned_reviews.append(rev)
+                if len(cleaned_reviews) >= 2:
+                    break
+            if cleaned_reviews:
+                it["fan_reviews"] = cleaned_reviews
+            else:
+                it.pop("fan_reviews", None)
+
 
