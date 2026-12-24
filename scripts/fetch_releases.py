@@ -8,7 +8,7 @@ import feedparser
 import httpx
 from bs4 import BeautifulSoup
 
-from media_finder import enrich_release_image, find_apple_music_album, find_spotify_album
+from media_finder import enrich_release_image, find_apple_music_album, find_netease_album, find_spotify_album
 from translator import translate_items
 
 DATA_DIR = Path("data")
