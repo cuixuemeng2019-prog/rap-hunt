@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -1016,12 +1017,16 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
             cover_upgraded_count += 1
 
         # 4) 尝试补全 Spotify / 网易云音乐精确专辑链接与 ID（未匹配则不展示）
-        if not item.get("spotify_id") and not item.get("spotify_checked"):
+        has_spotify_creds = bool(os.getenv("SPOTIFY_CLIENT_ID", "").strip() and os.getenv("SPOTIFY_CLIENT_SECRET", "").strip())
+        sp_flag = "spotify_api_checked" if has_spotify_creds else "spotify_checked"
+        if not item.get("spotify_id") and not item.get(sp_flag):
             sp_url, sp_id = find_spotify_album(client, artist, album)
             if sp_url and sp_id:
                 item["spotify_url"] = sp_url
                 item["spotify_id"] = sp_id
             item["spotify_checked"] = True
+            if has_spotify_creds:
+                item["spotify_api_checked"] = True
 
         if not item.get("netease_url") and not item.get("netease_checked"):
             ne_url, ne_id = find_netease_album(client, artist, album)

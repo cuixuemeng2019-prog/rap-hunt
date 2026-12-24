@@ -468,15 +468,25 @@ def find_spotify_album(client: httpx.Client, artist: str, album: str) -> tuple[O
     # 1) Spotify Web API (when credentials provided)
     token = _get_spotify_access_token(client)
     if token:
+        queries: list[str] = []
         for q_artist, q_album in _query_variants(artist, album):
+            queries.append(f'album:"{q_album}" artist:"{q_artist}"')
+            queries.append(f"{q_artist} {q_album}")
+        seen_q: set[str] = set()
+        for q in queries:
+            if q in seen_q:
+                continue
+            seen_q.add(q)
             try:
-                q = f'album:"{q_album}" artist:"{q_artist}"'
                 resp = client.get(
                     "https://api.spotify.com/v1/search",
-                    params={"q": q, "type": "album", "limit": 5},
+                    params={"q": q, "type": "album", "limit": 8},
                     headers={"Authorization": f"Bearer {token}"},
                     timeout=8.0,
                 )
+                if resp.status_code == 429:
+                    time.sleep(1.5)
+                    continue
                 if resp.status_code != 200:
                     continue
                 items = ((resp.json().get("albums") or {}).get("items")) or []
