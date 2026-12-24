@@ -594,6 +594,13 @@
     "netease_url": "https://music.163.com/#/album?id=1940188",
     "netease_id": "1940188",
     "netease_checked": true,
+    "community_rating": {
+      "score": 100,
+      "raw_avg": 5.0,
+      "scale": 5,
+      "count": 2,
+      "source": "MusicBrainz"
+    },
     "rating_checked": true,
     "fan_reviews": [
       {
@@ -601,7 +608,7 @@
         "content": "Tha Block Is Hot is the debut album by Lil Wayne, released November 2, 1999, on Cash Money Records. The album debuted at number three on the U.S. Billboard 200 chart with 229,000 copies sold in its first week released.",
         "likes": 54,
         "source": "网易云音乐",
-        "content_zh": "Tha Block Is Hot 是 Lil Wayne 的首张专辑，于1999年11月2日在 Cash Money Records 发行。专辑首周在美国 Billboard 200 专辑榜上排名第三，首周销量达229,000张。"
+        "content_zh": "Tha Block Is Hot 是 Lil Wayne 的首张专辑，于 1999 年 11 月 2 日通过 Cash Money Records 发行。专辑首周在美国公告牌 Billboard 200 专辑榜上空降第三位，首周销量达到 22,900 张。"
       },
       {
         "author": "CertifiedLover",
@@ -705,13 +712,6 @@
     "netease_url": "https://music.163.com/#/album?id=35070073",
     "netease_id": "35070073",
     "netease_checked": true,
-    "community_rating": {
-      "score": 100,
-      "raw_avg": 5.0,
-      "scale": 5,
-      "count": 1,
-      "source": "MusicBrainz"
-    },
     "rating_checked": true,
     "fan_reviews": [
       {
@@ -867,7 +867,7 @@
     "source": "HipHopa",
     "published_at": "2026-12-23T17:04:28+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c2/4c/c1/c24cc18f-5cca-fd5b-6b40-3fa41c160559/5064195641306_cover.jpg/600x600bb.jpg",
+    "image": "https://cdn-images.dzcdn.net/images/cover/0b913c74d1bdd9f5c3def6583280c788/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
