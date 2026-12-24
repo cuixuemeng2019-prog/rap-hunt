@@ -34,6 +34,7 @@ NEWS_FEEDS = [
     {"name": "HipHopDX", "url": "https://hiphopdx.com/rss/news.xml", "hiphop_only": True},
     {"name": "XXL Mag", "url": "https://www.xxlmag.com/feed/", "hiphop_only": True},
     {"name": "AllHipHop", "url": "https://allhiphop.com/feed/", "hiphop_only": True},
+    {"name": "Black America Web", "url": "https://blackamericaweb.com/category/entertainment/music/feed/", "hiphop_only": True},
     {"name": "Rap-Up", "url": "https://www.rap-up.com/feed/", "hiphop_only": True},
     {"name": "Uproxx Hip-Hop", "url": "https://uproxx.com/music/hip-hop/feed/", "hiphop_only": True},
     {"name": "Rolling Stone", "url": "https://www.rollingstone.com/music/music-news/feed/", "hiphop_only": False},
