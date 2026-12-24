@@ -285,14 +285,21 @@ def _parse_rss_feed(
             or entry.get("title")
             or ""
         )
+        raw_title = (entry.get("title") or "").strip()
+        if raw_title.startswith("RT @") or raw_title.startswith("RT by @"):
+            continue
         soup = BeautifulSoup(raw_html, "html.parser")
         text = _clean_tweet_text(soup.get_text(" ", strip=True))
+        if text.startswith("RT @"):
+            continue
         if len(text) < 16:
             continue
         if text.startswith("@") and len(text) < 80:
             continue
 
         source_label = _extract_handle_from_url(link, fallback=label)
+        if label.startswith("@") and source_label.lstrip("@").lower() != label.lstrip("@").lower():
+            continue
         title = _make_title_from_tweet(source_label, text)
         images = _extract_rss_images(entry, soup)
 
@@ -346,17 +353,27 @@ def _parse_fxtwitter_v2_status(tw: dict, handle: str) -> Optional[dict]:
     """将 FxTwitter API v2 /2/profile/{handle}/statuses 返回的单条 status 转换为标准 X 快讯条目。"""
     if not isinstance(tw, dict):
         return None
-    # 跳过回复贴，保留原创推文、转发与引用推文
+    # 跳过回复贴与纯转发（Retweet），仅保留账号本人发布的原创推文与引用推文
     if tw.get("replying_to"):
+        return None
+    if tw.get("retweet") or tw.get("is_retweet") or tw.get("retweeted_by"):
+        return None
+    if str(tw.get("text") or "").lstrip().startswith("RT @"):
         return None
 
     tw_url = _canonical_x_url(tw.get("url") or "")
     tw_id = str(tw.get("id") or "").strip()
     author_obj = tw.get("author") or {}
     author_screen = str(author_obj.get("screen_name") or handle).strip()
+    target_handle = handle.lstrip("@").strip().lower()
+    if author_screen.lstrip("@").strip().lower() != target_handle:
+        return None
     if not tw_url and tw_id:
         tw_url = f"https://x.com/{author_screen}/status/{tw_id}"
     if not tw_url:
+        return None
+    url_handle = _extract_handle_from_url(tw_url, fallback="").lstrip("@").strip().lower()
+    if url_handle and url_handle != target_handle:
         return None
 
     blocks: list[dict] = []
@@ -611,7 +628,9 @@ def _parse_v2_tweets_payload(
     for tw in tweets:
         tw_id = tw.get("id")
         raw_text = tw.get("text") or ""
-        if raw_text.startswith("RT @") and len(raw_text) < 40:
+        if raw_text.lstrip().startswith("RT @"):
+            continue
+        if any((ref.get("type") == "retweeted") for ref in (tw.get("referenced_tweets") or [])):
             continue
         author = users_by_id.get(tw.get("author_id"), {})
         handle = author.get("username") or "x_music"
