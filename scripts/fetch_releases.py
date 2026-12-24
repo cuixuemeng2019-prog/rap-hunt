@@ -1015,7 +1015,7 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
             item["image_type"] = img_type
             cover_upgraded_count += 1
 
-        # 4) 尝试补全 Spotify & Apple Music 专辑精确链接与 ID（供详情页曲目列表后的流媒体嵌入/跳转卡片使用）
+        # 4) 尝试补全 Spotify / Apple Music / 网易云音乐精确专辑链接与 ID（未匹配则不展示）
         if not item.get("spotify_id") and not item.get("spotify_checked"):
             sp_url, sp_id = find_spotify_album(client, artist, album)
             if sp_url and sp_id:
@@ -1023,13 +1023,21 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
                 item["spotify_id"] = sp_id
             item["spotify_checked"] = True
 
-        if not item.get("apple_music_url") and not item.get("apple_music_checked"):
+        if not item.get("apple_music_url") and not item.get("apple_music_checked_v2"):
             am_url, am_id = find_apple_music_album(client, artist, album)
             if am_url:
                 item["apple_music_url"] = am_url
                 if am_id:
                     item["apple_music_id"] = am_id
             item["apple_music_checked"] = True
+            item["apple_music_checked_v2"] = True
+
+        if not item.get("netease_url") and not item.get("netease_checked"):
+            ne_url, ne_id = find_netease_album(client, artist, album)
+            if ne_url and ne_id:
+                item["netease_url"] = ne_url
+                item["netease_id"] = ne_id
+            item["netease_checked"] = True
 
     if detail_fetched_count:
         print(f"  [Details] 已抓取 {detail_fetched_count} 条音乐分享的发行信息与曲目列表")

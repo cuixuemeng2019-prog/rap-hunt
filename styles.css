@@ -3099,7 +3099,7 @@ button:active:not(:disabled),
 }
 
 /* ================================
-   Streaming Hub (Spotify / Apple Music / NetEase)
+   Streaming Stack (Spotify / Apple Music / NetEase)
    ================================ */
 .release-streaming-section {
   margin-top: 22px;
@@ -3123,153 +3123,235 @@ button:active:not(:disabled),
   color: var(--ink);
 }
 
-.release-streaming-sub {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  color: var(--ink-muted);
+.release-streaming-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.release-streaming-embed {
-  margin-bottom: 12px;
+.streaming-embed-box {
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--border);
+  background: #121212;
+}
+
+.streaming-embed-box--apple {
   background: var(--surface-subtle);
 }
 
-.release-embed-tabs {
-  display: flex;
-  gap: 6px;
-  padding: 8px 10px;
-  background: var(--surface-subtle);
-  border-bottom: 1px solid var(--border);
-}
-
-.release-embed-tab {
-  appearance: none;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink-muted);
-  border-radius: 999px;
-  padding: 4px 12px;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.release-embed-tab.is-active {
-  background: var(--ink);
-  color: var(--surface);
-  border-color: var(--ink);
-}
-
-.release-embed-stage iframe {
+.streaming-embed-box iframe {
   display: block;
   width: 100%;
   border: 0;
 }
 
-.release-streaming-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.streaming-card {
+.streaming-embed-foot {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 13px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
+  justify-content: flex-end;
+  padding: 8px 14px;
+  background: #181818;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.streaming-embed-box--apple .streaming-embed-foot {
   background: var(--surface);
-  color: var(--ink);
-  text-decoration: none;
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  border-top: 1px solid var(--border);
 }
 
-.streaming-card:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-card);
-  text-decoration: none;
-}
-
-.streaming-card-icon {
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+.streaming-embed-link {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  color: #ffffff;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.streaming-card-icon svg {
-  width: 20px;
-  height: 20px;
+.streaming-embed-link:hover {
+  text-decoration: none;
 }
 
-.streaming-card--spotify .streaming-card-icon {
-  background: #1db954;
+.streaming-embed-link svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
 }
 
-.streaming-card--spotify:hover {
-  border-color: rgba(29, 185, 84, 0.55);
+.streaming-embed-link--spotify {
+  color: #1db954;
 }
 
-.streaming-card--apple .streaming-card-icon {
-  background: linear-gradient(135deg, #fa233b 0%, #fb5c74 100%);
+.streaming-embed-link--apple {
+  color: #fa243c;
 }
 
-.streaming-card--apple:hover {
-  border-color: rgba(250, 35, 59, 0.55);
-}
-
-.streaming-card--netease .streaming-card-icon {
-  background: #e60026;
-}
-
-.streaming-card--netease:hover {
-  border-color: rgba(230, 0, 38, 0.55);
-}
-
-.streaming-card-info {
+.streaming-banner-card {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.streaming-banner-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  text-decoration: none;
+}
+
+.streaming-banner-card--spotify {
+  background: linear-gradient(135deg, #181818 0%, #121212 65%, #0f1f15 100%);
+  border: 1px solid rgba(29, 185, 84, 0.32);
+}
+
+.streaming-banner-card--spotify:hover {
+  border-color: rgba(29, 185, 84, 0.72);
+}
+
+.streaming-banner-card--apple {
+  background: linear-gradient(135deg, #1d1417 0%, #161214 65%, #2a1017 100%);
+  border: 1px solid rgba(250, 36, 60, 0.34);
+}
+
+.streaming-banner-card--apple:hover {
+  border-color: rgba(250, 36, 60, 0.72);
+}
+
+.streaming-banner-card--netease {
+  background: linear-gradient(135deg, #1c1315 0%, #151213 65%, #2b0f13 100%);
+  border: 1px solid rgba(230, 0, 38, 0.34);
+}
+
+.streaming-banner-card--netease:hover {
+  border-color: rgba(230, 0, 38, 0.72);
+}
+
+.streaming-banner-art {
+  flex: 0 0 60px;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #242424;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.streaming-banner-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.streaming-banner-art svg {
+  width: 26px;
+  height: 26px;
+}
+
+.streaming-banner-body {
+  flex: 1 1 auto;
   min-width: 0;
 }
 
-.streaming-card-name {
+.streaming-banner-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: 11px;
   font-weight: 700;
-  color: var(--ink);
-  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.streaming-banner-brand svg {
+  width: 14px;
+  height: 14px;
+}
+
+.streaming-banner-card--spotify .streaming-banner-brand {
+  color: #1db954;
+}
+
+.streaming-banner-card--apple .streaming-banner-brand {
+  color: #fb5c74;
+}
+
+.streaming-banner-card--netease .streaming-banner-brand {
+  color: #ff4d5a;
+}
+
+.streaming-banner-album {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.streaming-card-action {
+.streaming-banner-artist {
   margin-top: 2px;
   font-family: var(--font-sans);
-  font-size: 11.5px;
-  color: var(--ink-muted);
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.streaming-banner-cta {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
   white-space: nowrap;
 }
 
-@media (max-width: 640px) {
+.streaming-banner-card--spotify .streaming-banner-cta {
+  background: #1db954;
+  color: #09130d;
+}
+
+.streaming-banner-card--apple .streaming-banner-cta {
+  background: #fa243c;
+  color: #ffffff;
+}
+
+.streaming-banner-card--netease .streaming-banner-cta {
+  background: #e60026;
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
   .review-cover {
     flex: 0 0 74px;
     width: 74px;
     height: 74px;
   }
 
-  .release-streaming-grid {
-    grid-template-columns: 1fr;
+  .streaming-banner-card {
+    flex-wrap: wrap;
+    padding: 12px 14px;
+  }
+
+  .streaming-banner-cta {
+    width: 100%;
+    justify-content: center;
   }
 }
 

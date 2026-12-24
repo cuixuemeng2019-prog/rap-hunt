@@ -544,11 +544,19 @@ def find_apple_music_album(client: httpx.Client, artist: str, album: str) -> tup
 
     for q_artist, q_album in _query_variants(artist, album):
         try:
+            time.sleep(0.35)
             resp = client.get(
                 "https://itunes.apple.com/search",
                 params={"term": f"{q_artist} {q_album}", "entity": "album", "limit": 8},
                 timeout=8.0,
             )
+            if resp.status_code in (403, 429):
+                time.sleep(1.5)
+                resp = client.get(
+                    "https://itunes.apple.com/search",
+                    params={"term": f"{q_artist} {q_album}", "entity": "album", "limit": 8},
+                    timeout=8.0,
+                )
             if resp.status_code != 200:
                 continue
             for row in resp.json().get("results") or []:
@@ -566,5 +574,50 @@ def find_apple_music_album(client: httpx.Client, artist: str, album: str) -> tup
 
     _CACHE[cache_key] = (None, None)
     return None, None
+
+
+def find_netease_album(client: httpx.Client, artist: str, album: str) -> tuple[Optional[str], Optional[str]]:
+    """通过网易云音乐公开专辑检索接口精确匹配专辑，返回 (netease_url, netease_id)；未搜到则返回 (None, None)。"""
+    if not artist or not album:
+        return None, None
+    cache_key = ("netease_album", _norm(artist), _norm(album))
+    if cache_key in _CACHE:
+        return _CACHE[cache_key]
+
+    for q_artist, q_album in _query_variants(artist, album):
+        try:
+            time.sleep(0.25)
+            resp = client.post(
+                "https://music.163.com/api/cloudsearch/pc",
+                data={"s": f"{q_artist} {q_album}", "type": "10", "limit": "8", "offset": "0"},
+                headers={"Referer": "https://music.163.com/"},
+                timeout=8.0,
+            )
+            if resp.status_code != 200:
+                continue
+            data = resp.json()
+            albums = ((data.get("result") or {}).get("albums")) or []
+            for row in albums:
+                cand_album = (row.get("name") or "").strip()
+                cand_artists_list = [
+                    (a.get("name") or "").strip()
+                    for a in (row.get("artists") or [])
+                    if isinstance(a, dict) and a.get("name")
+                ]
+                main_artist = ((row.get("artist") or {}).get("name") or "").strip()
+                if main_artist and main_artist not in cand_artists_list:
+                    cand_artists_list.insert(0, main_artist)
+                cand_artist_str = ", ".join(cand_artists_list)
+                alb_id = str(row.get("id") or "").strip()
+                if alb_id and _artist_matches(artist, cand_artist_str) and _album_matches(album, cand_album):
+                    res = (f"https://music.163.com/#/album?id={alb_id}", alb_id)
+                    _CACHE[cache_key] = res
+                    return res
+        except Exception:
+            continue
+
+    _CACHE[cache_key] = (None, None)
+    return None, None
+
 
 
