@@ -94,7 +94,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=414355617",
+    "netease_id": "414355617",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/troy-ave-white-christmas-14/",
@@ -162,7 +166,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=617265818",
+    "netease_id": "617265818",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/black-soprano-family-bf-cypher/",
@@ -214,7 +222,9 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/akthesavior-beneath-the-surface/",
@@ -282,7 +292,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=413829191",
+    "netease_id": "413829191",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/kurious-x-cut-beetlez-monkeyman-2/",
@@ -371,7 +385,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=616993304",
+    "netease_id": "616993304",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/cambatta-x-nino-bless-3rd-floor-apt1a-the-house-that-abandoned-itself/",
@@ -452,7 +470,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=403983999",
+    "netease_id": "403983999",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/lil-wayne-tha-block-is-hot/",
@@ -551,7 +573,11 @@
     "spotify_checked": true,
     "apple_music_url": "https://music.apple.com/us/album/tha-block-is-hot/1443776878",
     "apple_music_id": "1443776878",
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=1940188",
+    "netease_id": "1940188",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/t-i-us-or-else-letter-to-the-system/",
@@ -642,7 +668,11 @@
     "spotify_checked": true,
     "apple_music_url": "https://music.apple.com/us/album/us-or-else-letter-to-the-system/1440927720",
     "apple_music_id": "1440927720",
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=35070073",
+    "netease_id": "35070073",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/juicy-j-hustle-till-i-die/",
@@ -750,10 +780,12 @@
       }
     ],
     "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/0KFQN5SKkh2OLUA1T5xHMi",
-    "spotify_id": "0KFQN5SKkh2OLUA1T5xHMi",
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=1721475",
+    "netease_id": "1721475",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/chance-the-rapper-gloria-in-excelsis-deo/",
@@ -804,7 +836,11 @@
     "spotify_checked": true,
     "apple_music_url": "https://music.apple.com/us/album/gloria-in-excelsis-deo-single/6850707462",
     "apple_music_id": "6850707462",
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=617159138",
+    "netease_id": "617159138",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/on-the-radar-x-elcalvador-on-the-radar-christmas-cypher-2026-edition/",
@@ -905,7 +941,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=617280378",
+    "netease_id": "617280378",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/jim-jones-a-dipset-christmas/",
@@ -976,7 +1016,11 @@
     "spotify_checked": true,
     "apple_music_url": "https://music.apple.com/us/album/a-dipset-christmas/1772713243",
     "apple_music_id": "1772713243",
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=181540784",
+    "netease_id": "181540784",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/the-lox-filthy-americaits-beautiful/",
@@ -1055,7 +1099,11 @@
     "spotify_checked": true,
     "apple_music_url": "https://music.apple.com/us/album/filthy-america-its-beautiful/1443281217",
     "apple_music_id": "1443281217",
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=35025156",
+    "netease_id": "35025156",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/planet-asia-egyptian-merchandise/",
@@ -1132,7 +1180,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=87281733",
+    "netease_id": "87281733",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/the-lords-of-the-underground-when-the-smoke-clears/",
@@ -1221,7 +1273,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=413600054",
+    "netease_id": "413600054",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/2pac-makaveli-returns-bootleg-set-vol-1/",
@@ -1318,7 +1374,9 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/coolio-the-very-best/",
@@ -1418,7 +1476,9 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/boosie-badazz-x-kt-blingz-badazz-afrobeat/",
@@ -1511,7 +1571,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=415876917",
+    "netease_id": "415876917",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/trick-daddy-back-by-thug-demand/",
@@ -1614,7 +1678,10 @@
     "spotify_checked": true,
     "apple_music_url": "https://music.apple.com/us/album/back-by-thug-demand/209764359",
     "apple_music_id": "209764359",
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=75764083",
+    "netease_id": "75764083",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/slum-village-fan-tas-tic-vol-2-2023-remastered/",
@@ -1727,7 +1794,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=175004849",
+    "netease_id": "175004849",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/504-boyz-goodfellas/",
@@ -1843,7 +1914,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=391947",
+    "netease_id": "391947",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/j-stone-freejstone/",
@@ -1935,7 +2010,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=411766459",
+    "netease_id": "411766459",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/the-musalini-x-suahv-majestic-moneyyyyy/",
@@ -1996,7 +2075,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=413505339",
+    "netease_id": "413505339",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/gucci-mane-the-return-of-east-atlanta-santa/",
@@ -2079,7 +2162,10 @@
     "spotify_checked": true,
     "apple_music_url": "https://music.apple.com/us/album/the-return-of-east-atlanta-santa/1187370964",
     "apple_music_id": "1187370964",
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=35012887",
+    "netease_id": "35012887",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/de-la-soul-de-la-soul-is-dead/",
@@ -2218,7 +2304,10 @@
     "spotify_checked": true,
     "apple_music_url": "https://music.apple.com/us/album/de-la-soul-is-dead/1673848395",
     "apple_music_id": "1673848395",
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=127229",
+    "netease_id": "127229",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/the-game-x-dj-vlad-x-nu-jerzey-devil-a-devils-advocate/",
@@ -2375,7 +2464,9 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/del-the-funky-homosapien-i-wish-my-brother-george-was-here/",
@@ -2459,7 +2550,9 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/public-enemy-yo-bum-rush-the-show/",
@@ -2535,7 +2628,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=326867",
+    "netease_id": "326867",
+    "netease_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/22/big-tuck-tha-absolute-truth/",
@@ -2628,7 +2725,13 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_url": "https://music.apple.com/us/album/tha-absolute-truth/1443936575",
+    "apple_music_id": "1443936575",
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=1523710",
+    "netease_id": "1523710",
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/144080-mike-hang-in-there-it-gets-worse.html",
@@ -2741,7 +2844,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=616317763",
+    "netease_id": "616317763",
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/144079-lloyd-banks-money-in-the-bank-part-6.html",
@@ -2842,7 +2949,9 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/144078-ill-bill-ill-bill-is-the-future-vol-2-20th-anniversary-edition.html",
@@ -2923,7 +3032,13 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_url": "https://music.apple.com/us/album/ill-bill-is-the-future-vol-2-20th-anniversary-edition/6847158453",
+    "apple_music_id": "6847158453",
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=415345369",
+    "netease_id": "415345369",
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/144077-don-trip-roosevelt.html",
@@ -3016,7 +3131,13 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_url": "https://music.apple.com/us/album/roosevelt/6845611468",
+    "apple_music_id": "6845611468",
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=414955637",
+    "netease_id": "414955637",
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/144075-the-underachievers-the-lords-of-flatbush-4.html",
@@ -3084,7 +3205,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=415756646",
+    "netease_id": "415756646",
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/144074-bishop-lamont-the-night-before-christmas-when-that-crazy-shit-happened.html",
@@ -3152,7 +3277,9 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/audio/rnb/144073-va-death-row-records-oh-christmas-trees.html",
@@ -3222,7 +3349,9 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/144071-2dead-boyz-meechy-darko-zombie-juice-no1livesforever.html",
@@ -3311,7 +3440,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=408390203",
+    "netease_id": "408390203",
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/143870-fergie-baby-god-is-from-harlem-harlem-is-heaven.html",
@@ -3486,7 +3619,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=414797300",
+    "netease_id": "414797300",
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/144070-yung-skooley-return-of-balmain-yungin.html",
@@ -3582,7 +3719,11 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=412978953",
+    "netease_id": "412978953",
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/128183-kokane-westcoast-stone-finger-roll-music-for-the-soul.html",
@@ -3687,7 +3828,9 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_checked_v2": true,
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/121676-j-cole-4-your-eyez-only-10th-anniversary-edition.html",
@@ -3785,7 +3928,13 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_url": "https://music.apple.com/us/album/4-your-eyez-only/1440924436",
+    "apple_music_id": "1440924436",
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=415037439",
+    "netease_id": "415037439",
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/118488-chance-the-rapper-coloring-book-10-year-anniversary-deluxe.html",
@@ -3890,7 +4039,13 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_url": "https://music.apple.com/us/album/coloring-book-10-year-anniversary-edition/6842658449",
+    "apple_music_id": "6842658449",
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=413658345",
+    "netease_id": "413658345",
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/142826-d12-d12-forever-vol-1-deluxe.html",
@@ -4015,7 +4170,13 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_url": "https://music.apple.com/us/album/d12-forever-vol-1/6796456763",
+    "apple_music_id": "6796456763",
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=409787859",
+    "netease_id": "409787859",
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/27331-queen-latifah-all-hail-the-queen-deluxe.html",
@@ -4116,7 +4277,13 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_url": "https://music.apple.com/us/album/all-hail-the-queen/1604634098",
+    "apple_music_id": "1604634098",
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=400355855",
+    "netease_id": "400355855",
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/124947-dj-jazzy-jeff-the-fresh-prince-hes-the-dj-im-the-rapper-expanded-edition.html",
@@ -4274,6 +4441,12 @@
     ],
     "detail_fetched": true,
     "spotify_checked": true,
-    "apple_music_checked": true
+    "apple_music_checked": true,
+    "apple_music_url": "https://music.apple.com/us/album/hes-the-dj-im-the-rapper/306676844",
+    "apple_music_id": "306676844",
+    "apple_music_checked_v2": true,
+    "netease_url": "https://music.163.com/#/album?id=245523",
+    "netease_id": "245523",
+    "netease_checked": true
   }
 ]
