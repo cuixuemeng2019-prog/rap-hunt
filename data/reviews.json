@@ -6,7 +6,7 @@
     "source": "Shatter The Standards",
     "published_at": "2026-12-23T05:00:00+00:00",
     "summary": "在 SAULT 的 Untitled 系列第四张作品中，Cleo Sol 指导恋人、陌生人和说谎者度过低谷，用真挚的忠告赋予作品坚定而动人的力量。",
-    "image": "https://substack-post-media.s3.amazonaws.com/public/images/1f8107a9-2fbf-4033-bddb-2e65c2a86d5c_6250x3125.jpeg",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8c/d5/b8/8cd5b811-b2c8-f4e0-37b6-06f703e712ef/859760149937_cover.jpg/600x600bb.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -80,7 +80,7 @@
     ],
     "artist": "SAULT",
     "rating": null,
-    "image_type": "article",
+    "image_type": "cover",
     "title_en": "Album Review: Untitled (Courage) by SAULT",
     "summary_en": "On the fourth entry in SAULT’s Untitled series, Cleo Sol coaches lovers, strangers, and liars through their bad days, handing out homely advice with enough conviction to make it worth taking."
   },
@@ -91,7 +91,7 @@
     "source": "Rolling Stone",
     "published_at": "2026-12-22T20:07:37+00:00",
     "summary": "来自布鲁克林的布鲁克林说唱歌手 MIKE 发布了其迄今为止制作最精良的新专辑《Hang in There, It Gets Worse》。该项目融合了深沉内省与现场乐队的魔力，通过 20 首曲目展现了他对自我认知的深刻探索。",
-    "image": "https://www.rollingstone.com/wp-content/uploads/2026/12/MIKE-album-review-hitigw.jpg?w=1600&h=900&crop=1",
+    "image": "https://cdn-images.dzcdn.net/images/cover/d18d6e6355529a17b0d422f212a86e72/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -140,7 +140,8 @@
       "现场"
     ],
     "rating": null,
-    "image_type": "article",
+    "artist": "MIKE",
+    "image_type": "cover",
     "title_en": "MIKE Makes a Group Effort Out of Soul-Searching on ‘Hang in There, It Gets Worse’",
     "summary_en": "The Brooklyn rapper captures the loose magic of his live shows on his most finely crafted album yet"
   },
@@ -351,7 +352,7 @@
     "source": "Shatter The Standards",
     "published_at": "2026-12-21T13:02:49+00:00",
     "summary": "作为来自诺维帕扎尔的自学成才的波斯尼亚克词曲创作者，DZANA 将她的巴尔干传承作为其另类 R&B 的创作方法，其细腻的笔触完美支撑了这一风格。",
-    "image": "https://substack-post-media.s3.amazonaws.com/public/images/3d50e6bd-ea63-4ee6-b2ba-b762399535bf_6250x3125.jpeg",
+    "image": "https://cdn-images.dzcdn.net/images/cover/c2ee8e8bb0444b96094df518b1876673/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -421,7 +422,7 @@
     ],
     "artist": "DZANA",
     "rating": null,
-    "image_type": "article",
+    "image_type": "cover",
     "title_en": "Album Review: AGAINST THE STREAM by DZANA",
     "summary_en": "As a self-taught Bosniak songwriter from Novi Pazar, DZANA makes her Balkan inheritance the working method of her alternative R&B, and her writing has the eye for detail to carry it."
   },
@@ -432,7 +433,7 @@
     "source": "Shatter The Standards",
     "published_at": "2026-12-21T13:02:47+00:00",
     "summary": "Qui 亲自掌控成熟风格的 R&B，亲自创作并制作慢燃曲目（slow jams），这些歌曲不仅关注床榻之事，同样关心两个恋人之间的契约。",
-    "image": "https://substack-post-media.s3.amazonaws.com/public/images/dff654a6-77db-423c-ba57-84f4a4b0cddd_6250x3125.jpeg",
+    "image": "https://cdn-images.dzcdn.net/images/cover/9fa37c2815e1ec908e0179e23a699e01/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -497,7 +498,7 @@
     ],
     "artist": "Qui",
     "rating": null,
-    "image_type": "article",
+    "image_type": "cover",
     "title_en": "Album Review: Pretty Strokes by Qui",
     "summary_en": "Qui takes grown-folks R&B into her own hands, writing and producing slow jams that care as much about the deal between two lovers as about the bed."
   },
@@ -508,7 +509,7 @@
     "source": "Shatter The Standards",
     "published_at": "2026-12-21T13:02:45+00:00",
     "summary": "时隔二十年再度携手 DJ Whoo Kid，Lloyd Banks 将他老牌的 Mixtape 系列变成了一场逝者点名册，并为自己的长盛不衰做出了有力证明。",
-    "image": "https://substack-post-media.s3.amazonaws.com/public/images/30ad3cb1-93e4-4d4d-8dcc-eb3605540747_6250x3125.jpeg",
+    "image": "https://cdn-images.dzcdn.net/images/cover/88c8c303622eb833286f927f17ea7679/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -577,7 +578,7 @@
     ],
     "artist": "Lloyd Banks",
     "rating": null,
-    "image_type": "article",
+    "image_type": "cover",
     "title_en": "Mixtape Review: Money in the Bank, Pt. 6 by Lloyd Banks",
     "summary_en": "Back with DJ Whoo Kid after two decades, Lloyd Banks turns his old mixtape franchise into a roll call of the dead and a case for his own staying power."
   },
@@ -588,7 +589,7 @@
     "source": "Shatter The Standards",
     "published_at": "2026-12-21T05:00:33+00:00",
     "summary": "Mos Def（现名 Yasiin Bey）的第三张个人专辑《True Magic》曾在发行时遭遇泄露和厂牌冷遇，但它用极具现实关怀的笔触记录了遭受洪水重创的 New Orleans 以及街头巷尾的 Brooklyn。这张被低估的作品凭借对政治体制、底层生存与个人情感的深刻剖析，超越了商业契约的束缚，成为了说唱史上一部不可忽视的经典。",
-    "image": "https://substack-post-media.s3.amazonaws.com/public/images/ddd301c6-306a-48a5-b15a-238cba51dc97_6250x3125.jpeg",
+    "image": "https://cdn-images.dzcdn.net/images/artist/6b8fb44a3ce0bc18e2dd2c5ab57517d5/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -671,7 +672,8 @@
       "Album"
     ],
     "rating": null,
-    "image_type": "article",
+    "artist": "Mos Def",
+    "image_type": "artist_photo",
     "title_en": "Why Mos Def’s Most Ignored Album Still Matters",
     "summary_en": "Mos Def’s third album puts its full weight behind a flooded New Orleans and a Brooklyn he can name block by block, and the songs with an address on them outlasted the contract that buried them."
   },
@@ -717,7 +719,7 @@
     "source": "Shatter The Standards",
     "published_at": "2026-12-20T17:02:14+00:00",
     "summary": "这位来自 New York 的说唱歌手将母亲置于其创作的核心，并在金钱、大麻、祈祷和自尊中权衡失去母亲所付出的代价。他在与乐团的合作中将悲伤与现实生活交织，奉献了一张充满艺术深度与个人情感沉淀的佳作。",
-    "image": "https://substack-post-media.s3.amazonaws.com/public/images/90ec4a1e-7e55-456d-8fb2-5eed4d29e037_6250x3125.jpeg",
+    "image": "https://cdn-images.dzcdn.net/images/cover/d18d6e6355529a17b0d422f212a86e72/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -791,7 +793,7 @@
     ],
     "artist": "MIKE",
     "rating": null,
-    "image_type": "article",
+    "image_type": "cover",
     "title_en": "Album Review: Hang in There, It Gets Worse by MIKE",
     "summary_en": "The New York rapper keeps his mother at the center of his writing and measures what losing her costs him in money, weed, prayer, and pride."
   },
@@ -802,7 +804,7 @@
     "source": "Pitchfork",
     "published_at": "2026-12-18T05:01:00+00:00",
     "summary": "这个神秘的加拿大双人组合在他们雄心勃勃、精心制作的首张同名专辑中惊艳亮相，致敬了两十年来独立摇滚的经典。他们将几近死亡的经历与细腻的情感编织进丰富的音乐质感中，展现出媲美 21 世纪殿堂级乐队的艺术野心。",
-    "image": "https://media.pitchfork.com/photos/6b240fe644efb73147d834c8/master/pass/nowhere%20else%20to%20be%20nowhere%20else%20to%20be.jpg",
+    "image": "https://cdn-images.dzcdn.net/images/cover/5c978848ea5b6807dafc8e671cd8fd07/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "image",
@@ -841,7 +843,9 @@
       "乐评"
     ],
     "summary_en": "The enigmatic Canadian duo makes a splash on its ambitious and meticulously crafted debut, calling back to two decades of indie rock classics.",
-    "title_en": "nowhere else to be"
+    "title_en": "nowhere else to be",
+    "artist": "Nowhere Else To Be",
+    "image_type": "cover"
   },
   {
     "id": "6b24043c68e9dd4e6e39a1f5",
@@ -850,7 +854,7 @@
     "source": "Pitchfork",
     "published_at": "2026-12-18T05:00:00+00:00",
     "summary": "这位来自 California 的歌手的第二张专辑通过现代感十足却又不失古典优雅的丰满 R&B 制作，传达出一种新获得的自我理解的奢华感。她在从容不迫的声乐表现中融入了对成长、情感与女性力量的深刻反思。",
-    "image": "https://media.pitchfork.com/photos/6b2403c585429d4708d2e8ca/master/pass/Joyce%20Wrice%20-%20MACHIKO%20album%20art.jpg",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7a/5d/fa/7a5dfa50-e168-35a3-ae9d-1faeedd55b87/4099964306286.jpg/600x600bb.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -875,7 +879,8 @@
       "R&B"
     ],
     "rating": 0.0,
-    "image_type": "article",
+    "artist": "Joyce Wrice",
+    "image_type": "cover",
     "summary_en": "The California singer’s second album communicates the newfound luxury of self-understanding with plush R&B productions that feel modern yet classically sophisticated."
   },
   {
@@ -885,7 +890,7 @@
     "source": "Shatter The Standards",
     "published_at": "2026-12-17T17:02:00+00:00",
     "summary": "芝加哥说唱歌手 Vic Spencer 与制作人 August Fanon 合作推出新专辑 Psychological Cheat Sheet 7。Vic Spencer 在作品中深入剖析了自己早年在芝加哥州立收容所的成长经历与创伤，通过细腻而残酷的叙事展现了独特的人生轨迹。",
-    "image": "https://substack-post-media.s3.amazonaws.com/public/images/442825bc-1523-4d6f-840d-82bf259828c4_6250x3125.jpeg",
+    "image": "https://cdn-images.dzcdn.net/images/cover/3f19bc4955b916b5eef59923f0346545/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -964,7 +969,7 @@
     ],
     "artist": "Vic Spencer & August Fanon",
     "rating": null,
-    "image_type": "article",
+    "image_type": "cover",
     "title_en": "Album Review: Psychological Cheat Sheet 7 by Vic Spencer & August Fanon",
     "summary_en": "The Chicago rapper claims a state group home as his hometown, thanking the place that raised him while telling what it did to the kids inside."
   },
@@ -975,7 +980,7 @@
     "source": "Shatter The Standards",
     "published_at": "2026-12-17T17:01:59+00:00",
     "summary": "Meechy Darko 与 Zombie Juice 推出作为 2DEAD BOYZ 的首张专辑 NO1LIVESFOREVER。两人将自 Flatbush 青少年时期便开始玩弄的“僵尸/死亡”恐怖说唱梗，巧妙转化为对现实中至亲离世的悲痛与长久友谊的深刻探讨。",
-    "image": "https://substack-post-media.s3.amazonaws.com/public/images/5ce09f31-83ef-4945-93e0-3e415329aab1_6250x3125.jpeg",
+    "image": "https://ia903100.us.archive.org/8/items/mbid-bc23aa16-ca85-4953-a882-414600cec51b/mbid-bc23aa16-ca85-4953-a882-414600cec51b-47004119636_thumb500.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -1049,7 +1054,7 @@
     ],
     "artist": "2DEAD BOYZ",
     "rating": null,
-    "image_type": "article",
+    "image_type": "cover",
     "summary_en": "Meechy Darko and Zombie Juice have played dead since they were kids in Flatbush, and their first album as 2DEAD BOYZ turns that old horror-rap gag on their own grief and their oldest friendships.",
     "title_en": "Album Review: NO1LIVESFOREVER by 2DEAD BOYZ"
   },
@@ -1060,7 +1065,7 @@
     "source": "Pitchfork",
     "published_at": "2026-12-16T05:02:00+00:00",
     "summary": "作为当代最具代表性的主流说唱巨星之一，Don Toliver 凭借全新专辑 NITROUS 再次展现了其精良宏大的制作水准。然而尽管众星云集且听感丝滑，整张专辑在 R&B 与 trap 美学的交织下却显得冷冰冰的，缺乏真正的个人情感印记。",
-    "image": "https://media.pitchfork.com/photos/6b217a1c1af296e5a17a7faf/master/pass/Don%20Toliver%20-%20NITROUS%20cover%20art.jpeg",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6a/72/ff/6a72ffb8-10dc-4bea-5c33-31364776a3e2/075679547286.jpg/600x600bb.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -1083,7 +1088,8 @@
       "高分推荐"
     ],
     "rating": 0.0,
-    "image_type": "article",
+    "artist": "Don Toliver",
+    "image_type": "cover",
     "summary_en": "The monocultural rap star knows how to make his albums feel like an event, but the music itself barely leaves an impression."
   },
   {
@@ -1128,7 +1134,8 @@
     "rating": null,
     "image_type": "article",
     "summary_en": "The breakout star shows a more vulnerable side on an album full of happy-sad music that takes no prisoners",
-    "title_en": "Slayyyyter Drops the Bravado on ‘Wor$t Man in America’"
+    "title_en": "Slayyyyter Drops the Bravado on ‘Wor$t Man in America’",
+    "artist": "Slayyyyter"
   },
   {
     "id": "https://www.rollingstone.com/?p=1235662012",
@@ -1137,7 +1144,7 @@
     "source": "Rolling Stone",
     "published_at": "2026-11-21T14:41:00+00:00",
     "summary": "从 Travis Scott 到 Fuerza Regida 再到 Michael McDonald，历时13年打造的现象级游戏《GTA VI》原声大碟宛如高速旋转的收音机旋钮，以其包罗万象的多元音乐风格带来了一场精彩纷呈的听觉盛宴。",
-    "image": "https://www.rollingstone.com/wp-content/uploads/2026/11/gta-6-review-soundtrack.jpg?crop=0px%2C83px%2C1800px%2C1014px&resize=1600%2C900",
+    "image": "https://cdn-images.dzcdn.net/images/artist/8d8316146026d7e6ce377e314536df62/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -1175,7 +1182,8 @@
       "Album"
     ],
     "rating": null,
-    "image_type": "article",
+    "artist": "Travis Scott",
+    "image_type": "artist_photo",
     "title_en": "‘Grand Theft Auto VI: The Album’ Is All Over the Place (in a Good Way)",
     "summary_en": "Featuring everyone from Travis Scott to Fuerza Regida to Michael McDonald, the soundtrack to the blockbuster video game is like a radio dial spinning on hyperspeed"
   },
@@ -1186,7 +1194,7 @@
     "source": "Rolling Stone",
     "published_at": "2026-11-01T16:00:00+00:00",
     "summary": "德州说唱歌手 BigXthaPlug 在新专辑《Better Over Time》中展现了功成名就背后的痛苦与反思。尽管他在业内风头正劲并频频致敬前辈，但名利却无法抚平他内心的童年创伤与对周遭嫉妒者的防备。整张专辑兼具强大的个人磁场与深刻的现实矛盾，堪称他音乐生涯的一次重要心理剖析。",
-    "image": "https://www.rollingstone.com/wp-content/uploads/2026/10/bigX-album-review.jpg?w=1600&h=900&crop=1",
+    "image": "https://upload.wikimedia.org/wikipedia/en/8/8c/Biggie_Smalls_1997.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "content_blocks": [
       {
         "type": "text",
@@ -1234,7 +1242,8 @@
       "Album"
     ],
     "rating": null,
-    "image_type": "article",
+    "artist": "BigXthaPlug",
+    "image_type": "artist_photo",
     "title_en": "BigXthaPlug Wrestles With Success on ‘Better Over Time’",
     "summary_en": "The Texas rapper is living large and making hits, but that doesn’t always mean life is easy"
   },
@@ -1284,7 +1293,7 @@
     "source": "HipHopDX",
     "published_at": "2026-04-22T07:58:51+00:00",
     "summary": "经过多轮充满创意的造势活动，Drake 终于揭晓了其备受期待的第九张个人专辑《Iceman》的发售日期。粉丝们通过砸碎多伦多街头巨大的冰雕装置，成功获取了藏有发布日期的神秘杂志。这张作为自与 Kendrick Lamar 世纪说唱对决后首张个人大碟，将于 5 月 15 日正式面世。",
-    "image": "https://hiphopdx.com/wp-content/uploads/2026/04/drake-iceman-release-date.jpg",
+    "image": "https://cdn-images.dzcdn.net/images/artist/eb0ed5b21d1ea5af021fc074ded0e91f/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -1357,7 +1366,8 @@
       "Album"
     ],
     "rating": null,
-    "image_type": "article",
+    "artist": "Drake",
+    "image_type": "artist_photo",
     "title_en": "Drake Reveals ‘Iceman’ Release Date After Epic Ice Structure Stunt",
     "summary_en": "The long wait for Drake‘s Iceman album will soon be over. The OVO Sound superstar has announced that his eagerly anticipated ninth LP — and first solo project since his high-profile rap battle with Kendrick Lamar — will be released on May 1..."
   },
@@ -1368,7 +1378,7 @@
     "source": "HipHopDX",
     "published_at": "2026-04-21T09:20:15+00:00",
     "summary": "Drake 通过在多伦多市中心建立一座巨大的冰雕装置，以极其宏大的方式为新专辑《Iceman》展开宣传。歌迷们纷纷赶往现场，甚至不惜使用各种工具试图凿开冰块，只为一探藏在其中的专辑发行日期。",
-    "image": "https://hiphopdx.com/wp-content/uploads/2026/04/drake-iceman-release-date-ice-sculpture-toronto.jpg",
+    "image": "https://cdn-images.dzcdn.net/images/artist/eb0ed5b21d1ea5af021fc074ded0e91f/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -1431,7 +1441,8 @@
       "Album"
     ],
     "rating": null,
-    "image_type": "article",
+    "artist": "Drake",
+    "image_type": "artist_photo",
     "title_en": "Drake Hides ‘Iceman’ Release Date In Huge Toronto Ice Structure",
     "summary_en": "Drake has ramped up his Iceman rollout in spectacular fashion by hiding the album’s release date in a huge ice structure in Toronto. On Monday (April 20), the Canadian hitmaker announced on Instagram that he had erected an enormous ice inst..."
   },
@@ -1442,7 +1453,7 @@
     "source": "HipHopDX",
     "published_at": "2026-04-17T12:48:14+00:00",
     "summary": "本周的新音乐星期五（New Music Friday）迎来了多位重磅音乐人的回归与合作。许久未发片的 Ludacris 携手 DJ Toomp 推出全新单曲，6LACK 与 2 Chainz 联手带来丝滑新作，同时多组说唱中坚力量也奉献了各自的最新专辑与企划。",
-    "image": "https://hiphopdx.com/wp-content/uploads/2026/04/new-music-friday-ludacris-6lack-2-chainz-sexyy-red-yasiin-bey.jpg",
+    "image": "https://cdn-images.dzcdn.net/images/artist/fb86decc775f4140fdc5c9433ac1170d/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -1696,7 +1707,8 @@
       "Album"
     ],
     "rating": null,
-    "image_type": "article",
+    "artist": "Yasiin Bey",
+    "image_type": "artist_photo",
     "title_en": "New Music Friday: Ludacris, 6LACK & 2 Chainz, Sexyy Red, Yasiin Bey & More",
     "summary_en": "There may be no major rap album this week, but there’s still plenty of great music worth checking out in this week’s New Music Friday. Ludacris, who hasn’t released an album in over a decade, returns with a playful new single called “Pull O..."
   },
@@ -1707,7 +1719,7 @@
     "source": "HipHopDX",
     "published_at": "2026-04-15T09:21:03+00:00",
     "summary": "Isaiah Rashad 即将发行新专辑《It’s Been Awful》，并正式公开了专辑的封面与包含 16 首歌曲的完整曲目列表。这张备受期待的作品汇聚了 SZA、Dominic Fike 以及 Julian Sintonia 等强大客串阵容，并将于 5 月 1 日通过 TDE 和 Warner Records 正式推出。",
-    "image": "https://hiphopdx.com/wp-content/uploads/2026/04/isaiah-rashad-its-been-awful-tracklist-features.jpg",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a51fe56bcc6ffd85ac0ffd8585b966d4/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -1769,7 +1781,8 @@
       "Album"
     ],
     "rating": null,
-    "image_type": "article",
+    "artist": "Isaiah Rashad",
+    "image_type": "artist_photo",
     "title_en": "Isaiah Rashad Reveals ‘It’s Been Awful’ Tracklist Feat. SZA & More",
     "summary_en": "Isaiah Rashad has revealed the tracklist and artwork for his new album It’s Been Awful ahead of its release next month. The project, which serves as the long-awaited follow-up to 2021’s The House is Burning, clocks in at 16 songs and includ..."
   },
@@ -1780,7 +1793,7 @@
     "source": "HipHopDX",
     "published_at": "2026-04-14T12:48:47+00:00",
     "summary": "传奇说唱组合 Wu-Tang Clan 官方确认入选 2026 年摇滚名人堂。同届入选的还包括 Sade、Oasis 以及获得“早期影响力奖”的说唱巨星 Queen Latifah 和 MC Lyte，正式入驻仪式将于 11 月在洛杉矶举行。",
-    "image": "https://hiphopdx.com/wp-content/uploads/2026/04/wu-tang-clan-rock-roll-hall-fame.jpg",
+    "image": "https://cdn-images.dzcdn.net/images/artist/58f69cdbf99ebd42f2a8d438478a92b1/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -1838,7 +1851,8 @@
       "乐评"
     ],
     "rating": null,
-    "image_type": "article",
+    "artist": "Wu",
+    "image_type": "artist_photo",
     "title_en": "Wu-Tang Clan To Be Inducted Into Rock & Roll Hall of Fame",
     "summary_en": "Wu-Tang Clan have officially been voted into the Rock & Roll Hall of Fame. The Class of 2026 inductees were unveiled on Monday (April 13), with Sade, Luther Vandross, Oasis, Iron Maiden, Phil Collins, Billy Idol and Joy Division/New Order a..."
   },
@@ -1933,7 +1947,7 @@
     "source": "HipHopDX",
     "published_at": "2026-04-10T12:36:03+00:00",
     "summary": "本周的新音乐星期五迎来了多位艺人的全新篇章。Isaiah Rashad 结束五年空白期带来新专辑先行曲“Same Sh!t”，DJ Khaled 携手 Future 与 Lil Baby 回归，而 Gucci Mane 则发布了针对 Pooh Shiesty 与 Big30 的强硬 Diss 曲“Crash Dummy”。",
-    "image": "https://hiphopdx.com/wp-content/uploads/2026/04/new-music-friday-isaiah-rashad-gucci-mane-snoop-dogg.jpg",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a51fe56bcc6ffd85ac0ffd8585b966d4/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -2202,7 +2216,8 @@
       "Album"
     ],
     "rating": null,
-    "image_type": "article",
+    "artist": "Isaiah Rashad",
+    "image_type": "artist_photo",
     "title_en": "New Music Friday: Isaiah Rashad, Gucci Mane, Doechii, Snoop Dogg, DJ Khaled & More",
     "summary_en": "This week’s New Music Friday marks the beginning of a new chapter for multiple artists. After a five-year hiatus, Isaiah Rashad returns to kickstart the rollout for his new album with “Same Sh!t,” a southern-fried trunk-rattler that capture..."
   },
@@ -2213,7 +2228,7 @@
     "source": "HipHopDX",
     "published_at": "2026-04-10T09:02:10+00:00",
     "summary": "Gucci Mane 在遭遇 Pooh Shiesty 与 Big30 的绑架和抢劫事件几天后，通过硬核新单曲“Crash Dummy”展开音乐上的反击。在这首歌中，他不仅怒斥孟菲斯说唱歌手的背叛行径，还揭露了今年 1 月在达拉斯录音室被枪口逼迫签署合同的惊险内幕。",
-    "image": "https://hiphopdx.com/wp-content/uploads/2026/04/gucci-mane-crash-dummy-pooh-shiesty-diss.jpg",
+    "image": "https://cdn-images.dzcdn.net/images/artist/887fe074ecf8b10e4a16f897a5eaf761/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -2306,7 +2321,8 @@
       "Single"
     ],
     "rating": null,
-    "image_type": "article",
+    "artist": "Gucci Mane",
+    "image_type": "artist_photo",
     "title_en": "Gucci Mane Disses Pooh Shiesty & Big30 On “Crash Dummy”: Listen",
     "summary_en": "Gucci Mane has taken aim at Pooh Shiesty and Big30 on wax, just days after they were arrested for allegedly kidnapping and robbing him. The 1017 boss released a hard-hitting new song on Friday (April 10) called “Crash Dummy,” which finds hi..."
   }
