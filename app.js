@@ -1671,7 +1671,6 @@ function renderDrawerContent() {
       : '';
 
     const SPOTIFY_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 0 1-.28-1.22c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.16a.78.78 0 0 1-.45-1.49c3.64-1.1 8.16-.57 11.24 1.32.37.22.48.7.25 1.07zm.11-2.83C14.7 8.95 9.38 8.77 6.3 9.7a.94.94 0 1 1-.54-1.79c3.54-1.07 9.41-.87 13.12 1.34a.94.94 0 0 1-.96 1.62z"/></svg>`;
-    const APPLE_MUSIC_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.5 3.2a1 1 0 0 0-.8-.2l-9 1.9a1 1 0 0 0-.8 1v9.5a3.3 3.3 0 1 0 1.8 2.9V9.8l7.2-1.5v5.6a3.3 3.3 0 1 0 1.8 2.9V4a1 1 0 0 0-.2-.8z"/></svg>`;
     const NETEASE_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.7 13.2a4.6 4.6 0 0 1-4.6 3.7c-2.7 0-4.8-2-4.8-4.7 0-2.5 1.8-4.4 4.1-4.8l.4-1.7c.4-1.5 1.7-2.4 3.2-2.1 1.1.2 1.8 1.2 1.6 2.2-.1.5-.6.8-1.1.7-.5-.1-.8-.6-.7-1.1.1-.3-.1-.5-.3-.5-.5-.1-.9.2-1.1.8l-.3 1.4c2.4.3 4.1 2.2 4.1 4.6 0 .9-.2 1.8-.5 2.5zm-4.5-4.1c-1.5.2-2.7 1.4-2.7 3 0 1.6 1.2 2.9 2.9 2.9 1.4 0 2.5-.9 2.8-2.2.2-.9-.1-1.9-.7-2.6l-.5 2.2a1.7 1.7 0 1 1-1.6-2.1c.2 0 .4 0 .6.1l.4-1.3c-.4-.1-.8-.1-1.2 0z"/></svg>`;
 
     const buildBannerCard = ({ cls, href, iconSvg, brand, ctaText }) => `
@@ -1722,36 +1721,7 @@ function renderDrawerContent() {
       );
     }
 
-    // 2) Apple Music（仅实际匹配到专辑时展示）
-    if (item.apple_music_url) {
-      const appleEmbedUrl = /^https:\/\/music\.apple\.com\//i.test(item.apple_music_url)
-        ? item.apple_music_url.replace(/^https:\/\/music\.apple\.com\//i, 'https://embed.music.apple.com/')
-        : '';
-      if (appleEmbedUrl) {
-        platformBlocks.push(`
-          <div class="streaming-embed-box streaming-embed-box--apple">
-            <iframe src="${escapeHtml(appleEmbedUrl)}" width="100%" height="175" frameborder="0" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" loading="lazy" title="${escapeHtml(albumOnlyName)} - Apple Music"></iframe>
-            <div class="streaming-embed-foot">
-              <a href="${escapeHtml(item.apple_music_url)}" target="_blank" rel="noopener noreferrer" class="streaming-embed-link streaming-embed-link--apple">
-                ${APPLE_MUSIC_SVG}<span>在 Apple Music 打开完整专辑 ↗</span>
-              </a>
-            </div>
-          </div>
-        `);
-      } else {
-        platformBlocks.push(
-          buildBannerCard({
-            cls: 'apple',
-            href: item.apple_music_url,
-            iconSvg: APPLE_MUSIC_SVG,
-            brand: 'Apple Music',
-            ctaText: '在 Apple Music 收听',
-          })
-        );
-      }
-    }
-
-    // 3) 网易云音乐（仅实际匹配到专辑时展示）
+    // 2) 网易云音乐（仅实际匹配到专辑时展示）
     const neteaseDirectUrl = item.netease_url || (item.netease_id ? `https://music.163.com/#/album?id=${item.netease_id}` : '');
     if (neteaseDirectUrl) {
       platformBlocks.push(

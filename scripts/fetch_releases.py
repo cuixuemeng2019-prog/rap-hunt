@@ -8,7 +8,7 @@ import feedparser
 import httpx
 from bs4 import BeautifulSoup
 
-from media_finder import enrich_release_image, find_apple_music_album, find_netease_album, find_spotify_album
+from media_finder import enrich_release_image, find_netease_album, find_spotify_album
 from translator import translate_items
 
 DATA_DIR = Path("data")
@@ -1015,22 +1015,13 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
             item["image_type"] = img_type
             cover_upgraded_count += 1
 
-        # 4) 尝试补全 Spotify / Apple Music / 网易云音乐精确专辑链接与 ID（未匹配则不展示）
+        # 4) 尝试补全 Spotify / 网易云音乐精确专辑链接与 ID（未匹配则不展示）
         if not item.get("spotify_id") and not item.get("spotify_checked"):
             sp_url, sp_id = find_spotify_album(client, artist, album)
             if sp_url and sp_id:
                 item["spotify_url"] = sp_url
                 item["spotify_id"] = sp_id
             item["spotify_checked"] = True
-
-        if not item.get("apple_music_url") and not item.get("apple_music_checked_v2"):
-            am_url, am_id = find_apple_music_album(client, artist, album)
-            if am_url:
-                item["apple_music_url"] = am_url
-                if am_id:
-                    item["apple_music_id"] = am_id
-            item["apple_music_checked"] = True
-            item["apple_music_checked_v2"] = True
 
         if not item.get("netease_url") and not item.get("netease_checked"):
             ne_url, ne_id = find_netease_album(client, artist, album)
