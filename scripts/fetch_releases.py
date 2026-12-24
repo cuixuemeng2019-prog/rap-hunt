@@ -9,7 +9,13 @@ import feedparser
 import httpx
 from bs4 import BeautifulSoup
 
-from media_finder import enrich_release_image, find_netease_album, find_spotify_album
+from media_finder import (
+    enrich_release_image,
+    find_album_community_rating,
+    find_netease_album,
+    find_netease_album_comments,
+    find_spotify_album,
+)
 from translator import translate_items
 
 DATA_DIR = Path("data")
@@ -1034,6 +1040,19 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
                 item["netease_url"] = ne_url
                 item["netease_id"] = ne_id
             item["netease_checked"] = True
+
+        # 5) 抓取真实社区均分（Discogs / MusicBrainz）与乐迷短评（网易云音乐最多 2 条）
+        if not item.get("community_rating") and not item.get("rating_checked"):
+            rating_info = find_album_community_rating(client, artist, album)
+            if rating_info:
+                item["community_rating"] = rating_info
+            item["rating_checked"] = True
+
+        if item.get("netease_id") and not item.get("fan_reviews") and not item.get("fan_reviews_checked"):
+            comments = find_netease_album_comments(client, item["netease_id"], limit=2)
+            if comments:
+                item["fan_reviews"] = comments
+            item["fan_reviews_checked"] = True
 
     if detail_fetched_count:
         print(f"  [Details] 已抓取 {detail_fetched_count} 条音乐分享的发行信息与曲目列表")

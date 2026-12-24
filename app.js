@@ -1748,6 +1748,74 @@ function renderDrawerContent() {
       `
       : '';
 
+    const cr = item.community_rating && typeof item.community_rating === 'object' ? item.community_rating : null;
+    const fanReviews = Array.isArray(item.fan_reviews)
+      ? item.fan_reviews.filter((r) => r && r.author && (r.content_zh || r.content)).slice(0, 2)
+      : [];
+
+    let ratingBlockHtml = '';
+    if (cr && Number(cr.score) > 0) {
+      const scoreVal = Math.max(1, Math.min(100, Math.round(Number(cr.score))));
+      const tier = scoreVal >= 75 ? 'high' : scoreVal >= 50 ? 'mid' : 'low';
+      const voteCount = Number(cr.count) || 0;
+      const rawAvg = cr.raw_avg ? `${cr.raw_avg} / ${cr.scale || 5}` : '';
+      ratingBlockHtml = `
+        <div class="aoty-score-card">
+          <div class="aoty-score-box aoty-score-box--${tier}" aria-label="乐迷综合评分 ${scoreVal} 分">
+            <span class="aoty-score-num">${scoreVal}</span>
+            <span class="aoty-score-denom">/ 100</span>
+          </div>
+          <div class="aoty-score-detail">
+            <div class="aoty-score-label-row">
+              <span class="aoty-score-label">乐迷综合评分</span>
+              ${rawAvg ? `<span class="aoty-score-raw">${escapeHtml(rawAvg)}</span>` : ''}
+            </div>
+            <div class="aoty-score-bar-track" aria-hidden="true">
+              <div class="aoty-score-bar-fill aoty-score-bar-fill--${tier}" style="width:${scoreVal}%"></div>
+            </div>
+            <div class="aoty-score-meta">
+              ${voteCount ? `基于 ${voteCount.toLocaleString()} 位乐迷打分` : '社区综合打分'}${cr.source ? ` · ${escapeHtml(cr.source)}` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const fanReviewsHtml = fanReviews.length
+      ? `
+        <div class="aoty-review-list">
+          ${fanReviews
+            .map((rev) => {
+              const handle = String(rev.author || '').trim().replace(/^@+/, '');
+              const bodyText = String(rev.content_zh || rev.content || '').trim();
+              const likes = Number(rev.likes) || 0;
+              return `
+                <article class="aoty-review-item">
+                  <p class="aoty-review-body">
+                    <span class="aoty-review-author">@${escapeHtml(handle)}：</span>${escapeHtml(bodyText)}
+                  </p>
+                  ${likes > 0 ? `<div class="aoty-review-foot">♥ ${likes}</div>` : ''}
+                </article>
+              `;
+            })
+            .join('')}
+        </div>
+      `
+      : '';
+
+    const communitySectionHtml =
+      ratingBlockHtml || fanReviewsHtml
+        ? `
+          <section class="release-community-section" aria-label="网友打分与短评">
+            <div class="release-streaming-head">
+              <h3 class="release-streaming-title">网友打分与短评</h3>
+            </div>
+            ${ratingBlockHtml}
+            ${fanReviewsHtml}
+          </section>
+        `
+        : '';
+
     drawerBody.innerHTML = `
       <div class="drawer-article drawer-article--release ${state.largeFont ? 'font-lg' : ''}">
         <div class="release-detail-hero">
@@ -1760,6 +1828,7 @@ function renderDrawerContent() {
         ${metaCardHtml}
         ${tracklistHtml}
         ${streamingHubHtml}
+        ${communitySectionHtml}
       </div>
     `;
     drawerBody.scrollTop = 0;

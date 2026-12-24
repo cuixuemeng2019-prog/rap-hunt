@@ -767,6 +767,9 @@ def translate_release_details(items: list[dict], cache_path: Optional[Path] = No
         for trk in it.get("tracklist") or []:
             if isinstance(trk, dict) and trk.get("type") == "section" and trk.get("text"):
                 _collect(trk["text"], trk.get("text_zh") or "")
+        for rev in it.get("fan_reviews") or []:
+            if isinstance(rev, dict) and rev.get("content"):
+                _collect(rev["content"], rev.get("content_zh") or "")
 
     api_key = os.getenv("GEMINI_API_KEY", GEMINI_API_KEY).strip()
     model = os.getenv("GEMINI_MODEL", GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
@@ -793,7 +796,7 @@ def translate_release_details(items: list[dict], cache_path: Optional[Path] = No
                         zh_clean = str(zh_txt or "").strip()
                         if zh_clean and _has_chinese(zh_clean):
                             phrase_cache[src_txt] = zh_clean
-        print(f"  [Translator] 已翻译 {len(pending_phrases)} 条新音乐简要与曲目分组标题")
+        print(f"  [Translator] 已翻译 {len(pending_phrases)} 条专辑简要/分组/乐迷短评")
 
     # 回填结果（Gemini 译文优先，无 API Key 或漏译时自动使用确定性短语翻译兜底）
     def _polish_desc_zh(zh: str) -> str:
@@ -816,4 +819,10 @@ def translate_release_details(items: list[dict], cache_path: Optional[Path] = No
                 src = trk["text"].strip()
                 if not _has_chinese(trk.get("text_zh") or ""):
                     trk["text_zh"] = phrase_cache.get(src) or _fallback_translate_release_phrase(src)
+        for rev in it.get("fan_reviews") or []:
+            if isinstance(rev, dict) and rev.get("content"):
+                src = rev["content"].strip()
+                if not _has_chinese(src) and not _has_chinese(rev.get("content_zh") or ""):
+                    if src in phrase_cache:
+                        rev["content_zh"] = phrase_cache[src]
 

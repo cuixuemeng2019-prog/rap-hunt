@@ -3355,4 +3355,162 @@ button:active:not(:disabled),
   }
 }
 
+/* ================================
+   Community Rating & Fan Short Reviews (AOTY Style)
+   ================================ */
+.release-community-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.aoty-score-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  margin-bottom: 12px;
+}
+
+.aoty-score-box {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-family: var(--font-mono);
+}
+
+.aoty-score-box--high {
+  background: #2f9e66;
+}
+
+.aoty-score-box--mid {
+  background: #c98a1c;
+}
+
+.aoty-score-box--low {
+  background: #c93b3b;
+}
+
+.aoty-score-num {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.aoty-score-denom {
+  margin-top: 3px;
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+.aoty-score-detail {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.aoty-score-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.aoty-score-label {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.aoty-score-raw {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.aoty-score-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.aoty-score-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.aoty-score-bar-fill--high {
+  background: #2f9e66;
+}
+
+.aoty-score-bar-fill--mid {
+  background: #c98a1c;
+}
+
+.aoty-score-bar-fill--low {
+  background: #c93b3b;
+}
+
+.aoty-score-meta {
+  margin-top: 7px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.aoty-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aoty-review-item {
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.aoty-review-body {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.drawer-article.font-lg .aoty-review-body {
+  font-size: 16.5px;
+  line-height: 1.72;
+}
+
+.aoty-review-author {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.aoty-review-foot {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+
 

@@ -630,4 +630,188 @@ def find_netease_album(client: httpx.Client, artist: str, album: str) -> tuple[O
     return None, None
 
 
+def find_album_community_rating(client: httpx.Client, artist: str, album: str) -> Optional[dict]:
+    """
+    检索专辑真实社区评分并换算为 AOTY 风格百分制，返回：
+    {"score": 86, "raw_avg": 4.3, "scale": 5, "count": 342, "source": "Discogs"}
+    优先级：1. Discogs 官方 API（需 DISCOGS_TOKEN）；2. MusicBrainz release-group 评分（免 Key）。
+    """
+    if not artist or not album:
+        return None
+    cache_key = ("community_rating", _norm(artist), _norm(album))
+    if cache_key in _CACHE:
+        return _CACHE[cache_key]
+
+    # 1) Discogs Official API
+    token = os.getenv("DISCOGS_TOKEN", "").strip()
+    if token:
+        headers = {
+            "Authorization": f"Discogs token={token}",
+            "User-Agent": "DopeMusicCN/1.0 (+https://github.com/cuixuemeng2019-prog/rap-hunt)",
+        }
+        for q_artist, q_album in _query_variants(artist, album):
+            try:
+                time.sleep(0.35)
+                resp = client.get(
+                    "https://api.discogs.com/database/search",
+                    params={
+                        "type": "release",
+                        "artist": q_artist,
+                        "release_title": q_album,
+                        "per_page": 5,
+                    },
+                    headers=headers,
+                    timeout=8.0,
+                )
+                if resp.status_code != 200:
+                    continue
+                for res in resp.json().get("results") or []:
+                    title = res.get("title") or ""
+                    rel_id = res.get("id")
+                    if not rel_id:
+                        continue
+                    if not (_artist_matches(artist, title) and _album_matches(album, title)):
+                        continue
+                    r2 = client.get(
+                        f"https://api.discogs.com/releases/{rel_id}",
+                        headers=headers,
+                        timeout=8.0,
+                    )
+                    if r2.status_code != 200:
+                        continue
+                    rating_obj = ((r2.json().get("community") or {}).get("rating")) or {}
+                    avg = float(rating_obj.get("average") or 0)
+                    cnt = int(rating_obj.get("count") or 0)
+                    if avg > 0 and cnt >= 1:
+                        out = {
+                            "score": max(1, min(100, round(avg * 20))),
+                            "raw_avg": round(avg, 2),
+                            "scale": 5,
+                            "count": cnt,
+                            "source": "Discogs",
+                        }
+                        _CACHE[cache_key] = out
+                        return out
+                    break
+            except Exception:
+                continue
+
+    # 2) MusicBrainz release-group ratings (free, no key)
+    try:
+        p_artist = _primary_artist(artist)
+        p_album = _strip_edition(album) or album
+        resp = client.get(
+            "https://musicbrainz.org/ws/2/release-group/",
+            params={
+                "query": f'releasegroup:"{p_album}" AND artist:"{p_artist}"',
+                "limit": 3,
+                "fmt": "json",
+            },
+            headers={"User-Agent": "DopeMusicCN/1.0 (https://github.com/cuixuemeng2019-prog/rap-hunt)"},
+            timeout=6.0,
+        )
+        if resp.status_code == 200:
+            for rg in (resp.json().get("release-groups") or [])[:2]:
+                rg_id = rg.get("id")
+                if not rg_id:
+                    continue
+                r2 = client.get(
+                    f"https://musicbrainz.org/ws/2/release-group/{rg_id}",
+                    params={"inc": "ratings", "fmt": "json"},
+                    headers={"User-Agent": "DopeMusicCN/1.0 (https://github.com/cuixuemeng2019-prog/rap-hunt)"},
+                    timeout=6.0,
+                )
+                if r2.status_code != 200:
+                    continue
+                rating_obj = r2.json().get("rating") or {}
+                val = float(rating_obj.get("value") or 0)
+                cnt = int(rating_obj.get("votes-count") or 0)
+                if val > 0 and cnt >= 1:
+                    out = {
+                        "score": max(1, min(100, round(val * 20))),
+                        "raw_avg": round(val, 2),
+                        "scale": 5,
+                        "count": cnt,
+                        "source": "MusicBrainz",
+                    }
+                    _CACHE[cache_key] = out
+                    return out
+    except Exception:
+        pass
+
+    _CACHE[cache_key] = None
+    return None
+
+
+_NETEASE_EMOJI_RE = re.compile(r"\[[^\]]{1,12}\]")
+_NETEASE_SPAM_RE = re.compile(r"^(?:沙发|前排|第一|第二|打卡|来了|抢沙发|mark|nice|good|fire|goat|w|l|ok|first)[!！.。~～\s]*$", re.IGNORECASE)
+
+
+def find_netease_album_comments(
+    client: httpx.Client,
+    netease_id: str,
+    limit: int = 2,
+) -> list[dict]:
+    """抓取网易云音乐专辑下的真实乐迷热评/短评（最多 limit 条，自动过滤无意义水评）。"""
+    nid = str(netease_id or "").strip()
+    if not nid:
+        return []
+    cache_key = ("netease_comments", nid)
+    if cache_key in _CACHE:
+        return _CACHE[cache_key]
+
+    try:
+        time.sleep(0.2)
+        resp = client.get(
+            f"https://music.163.com/api/v1/resource/comments/R_AL_3_{nid}",
+            params={"limit": 15, "offset": 0},
+            headers={"Referer": "https://music.163.com/"},
+            timeout=8.0,
+        )
+        if resp.status_code != 200:
+            _CACHE[cache_key] = []
+            return []
+        data = resp.json()
+        raw_list = list(data.get("hotComments") or []) + list(data.get("comments") or [])
+        seen_ids: set[str] = set()
+        picked: list[dict] = []
+
+        for c in raw_list:
+            cid = str(c.get("commentId") or "")
+            if cid and cid in seen_ids:
+                continue
+            if cid:
+                seen_ids.add(cid)
+
+            author = ((c.get("user") or {}).get("nickname") or "").strip()
+            raw_content = re.sub(r"\s+", " ", (c.get("content") or "")).strip()
+            if not author or not raw_content:
+                continue
+
+            # 过滤纯表情、过短水评
+            cleaned = _NETEASE_EMOJI_RE.sub("", raw_content).strip()
+            alnum_or_cjk = re.findall(r"[A-Za-z0-9\u4e00-\u9fff]", cleaned)
+            if len(alnum_or_cjk) < 8 or _NETEASE_SPAM_RE.match(cleaned):
+                continue
+
+            content = raw_content[:220] + ("…" if len(raw_content) > 220 else "")
+            picked.append(
+                {
+                    "author": author,
+                    "content": content,
+                    "likes": int(c.get("likedCount") or 0),
+                    "source": "网易云音乐",
+                }
+            )
+            if len(picked) >= limit:
+                break
+
+        _CACHE[cache_key] = picked
+        return picked
+    except Exception:
+        _CACHE[cache_key] = []
+        return []
+
+
+
 
