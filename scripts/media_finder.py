@@ -12,6 +12,7 @@
 
 import os
 import re
+import time
 from typing import Optional
 from urllib.parse import quote
 
@@ -418,3 +419,117 @@ def enrich_release_image(
         return existing_image, existing_image_type or "artist_photo"
 
     return None, "none"
+
+
+_SPOTIFY_TOKEN_CACHE: dict[str, object] = {"token": None, "expires_at": 0.0}
+
+
+def _get_spotify_access_token(client: httpx.Client) -> Optional[str]:
+    """若配置了 SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET，获取 Client Credentials 令牌。"""
+    cid = os.getenv("SPOTIFY_CLIENT_ID", "").strip()
+    csec = os.getenv("SPOTIFY_CLIENT_SECRET", "").strip()
+    if not cid or not csec:
+        return None
+    now = time.time()
+    if _SPOTIFY_TOKEN_CACHE["token"] and float(_SPOTIFY_TOKEN_CACHE["expires_at"]) > now + 30:
+        return str(_SPOTIFY_TOKEN_CACHE["token"])
+    try:
+        resp = client.post(
+            "https://accounts.spotify.com/api/token",
+            data={"grant_type": "client_credentials"},
+            auth=(cid, csec),
+            timeout=8.0,
+        )
+        if resp.status_code == 200:
+            data = resp.json()
+            tok = data.get("access_token")
+            exp = int(data.get("expires_in") or 3600)
+            if tok:
+                _SPOTIFY_TOKEN_CACHE["token"] = tok
+                _SPOTIFY_TOKEN_CACHE["expires_at"] = now + exp
+                return tok
+    except Exception:
+        pass
+    return None
+
+
+def find_spotify_album(client: httpx.Client, artist: str, album: str) -> tuple[Optional[str], Optional[str]]:
+    """
+    检索专辑在 Spotify 上的精确链接与 ID，返回 (spotify_url, spotify_id)。
+    1. 若配置了 SPOTIFY_CLIENT_ID/SECRET，使用 Spotify Web API 精确匹配；
+    2. 否则尝试 MusicBrainz release-group / release 的 url-rels 免费公开关联。
+    """
+    if not artist or not album:
+        return None, None
+    cache_key = ("spotify_album", _norm(artist), _norm(album))
+    if cache_key in _CACHE:
+        return _CACHE[cache_key]
+
+    # 1) Spotify Web API (when credentials provided)
+    token = _get_spotify_access_token(client)
+    if token:
+        for q_artist, q_album in _query_variants(artist, album):
+            try:
+                q = f'album:"{q_album}" artist:"{q_artist}"'
+                resp = client.get(
+                    "https://api.spotify.com/v1/search",
+                    params={"q": q, "type": "album", "limit": 5},
+                    headers={"Authorization": f"Bearer {token}"},
+                    timeout=8.0,
+                )
+                if resp.status_code != 200:
+                    continue
+                items = ((resp.json().get("albums") or {}).get("items")) or []
+                for it in items:
+                    cand_album = it.get("name") or ""
+                    cand_artists = ", ".join(a.get("name") or "" for a in (it.get("artists") or []))
+                    sp_id = (it.get("id") or "").strip()
+                    sp_url = ((it.get("external_urls") or {}).get("spotify") or "").strip()
+                    if sp_id and _artist_matches(artist, cand_artists) and _album_matches(album, cand_album):
+                        res = (sp_url or f"https://open.spotify.com/album/{sp_id}", sp_id)
+                        _CACHE[cache_key] = res
+                        return res
+            except Exception:
+                continue
+
+    # 2) MusicBrainz url-rels fallback (free, no key)
+    try:
+        p_artist = _primary_artist(artist)
+        p_album = _strip_edition(album) or album
+        resp = client.get(
+            "https://musicbrainz.org/ws/2/release/",
+            params={
+                "query": f'release:"{p_album}" AND artist:"{p_artist}"',
+                "limit": 3,
+                "fmt": "json",
+            },
+            headers={"User-Agent": "DopeMusicCN/1.0 (https://github.com/cuixuemeng2019-prog/rap-hunt)"},
+            timeout=6.0,
+        )
+        if resp.status_code == 200:
+            for rel in (resp.json().get("releases") or [])[:2]:
+                mbid = rel.get("id")
+                if not mbid:
+                    continue
+                r2 = client.get(
+                    f"https://musicbrainz.org/ws/2/release/{mbid}",
+                    params={"inc": "url-rels", "fmt": "json"},
+                    headers={"User-Agent": "DopeMusicCN/1.0 (https://github.com/cuixuemeng2019-prog/rap-hunt)"},
+                    timeout=6.0,
+                )
+                if r2.status_code != 200:
+                    continue
+                for rlink in r2.json().get("relations") or []:
+                    u = ((rlink.get("url") or {}).get("resource") or "").strip()
+                    m = re.search(r"open\.spotify\.com/album/([A-Za-z0-9]{22})", u)
+                    if m:
+                        sp_id = m.group(1)
+                        res = (f"https://open.spotify.com/album/{sp_id}", sp_id)
+                        _CACHE[cache_key] = res
+                        return res
+    except Exception:
+        pass
+
+    _CACHE[cache_key] = (None, None)
+    return None, None
+

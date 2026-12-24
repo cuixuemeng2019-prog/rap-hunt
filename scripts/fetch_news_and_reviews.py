@@ -10,7 +10,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from fetch_x_news import fetch_x_news
-from media_finder import find_artist_photo
+from media_finder import find_album_cover, find_artist_photo
 from translator import translate_items
 
 DATA_DIR = Path("data")
@@ -1068,6 +1068,105 @@ def enrich_missing_article_images(client: httpx.Client, items: list[dict]) -> No
         item.setdefault("image_type", "none")
 
 
+_REVIEW_BY_RE = re.compile(
+    r"(?:album|mixtape|ep|single|track|lp)\s+review\s*:\s*(.+?)\s+by\s+(.+)$",
+    re.IGNORECASE,
+)
+_REVIEW_ON_QUOTED_RE = re.compile(
+    r"^([A-Z0-9][A-Za-z0-9$.&'’\-\s]{1,35}?)\s+(?:makes|finds|delivers|brings|turns|keeps|gets|drops|returns|explores|faces|stays|shows|stands|goes|takes|proves|reclaims|unleashes|channels|crafts)\b.*?\bon\s+[‘'\"“]([^’'\"”]{2,70})[’'\"”]",
+    re.IGNORECASE,
+)
+_REVIEW_DASH_RE = re.compile(r"^([^:–—\-]{2,42}?)\s*[-–—]\s*[‘'\"“]?([^’'\"”|]{2,75})[’'\"”]?(?:\s*(?:album|mixtape|ep)?\s*review)?$", re.IGNORECASE)
+_PITCHFORK_SLUG_RE = re.compile(r"/reviews/albums/([^/]+)/?", re.IGNORECASE)
+
+
+def extract_review_artist_album(item: dict) -> tuple[str, str]:
+    """从音乐评论标题/摘要/URL 中提取 (artist, album)，用于精准检索专辑封面或艺人照片。"""
+    title_raw = (item.get("title_en") or item.get("title") or "").strip()
+    artist = (item.get("artist") or "").strip()
+    album = ""
+
+    # 1) "Album Review: <Album> by <Artist>" / "Mixtape Review: <Album> by <Artist>"
+    m = _REVIEW_BY_RE.search(title_raw)
+    if m:
+        album = m.group(1).strip(" '‘’\"“”")
+        artist = m.group(2).strip(" '‘’\"“”.")
+        return artist, album
+
+    # 2) "<Artist> Makes ... on ‘<Album>’" (Rolling Stone style)
+    m = _REVIEW_ON_QUOTED_RE.search(title_raw)
+    if m:
+        artist = m.group(1).strip(" '‘’\"“”")
+        album = m.group(2).strip(" '‘’\"“”")
+        return artist, album
+
+    # 3) Pitchfork URL slug: /reviews/albums/<artist-album>/
+    url = str(item.get("url") or "")
+    pm = _PITCHFORK_SLUG_RE.search(url)
+    if pm and title_raw:
+        slug = pm.group(1).lower()
+        album_clean = re.sub(r"\s+(?:ep|lp|album|mixtape)$", "", title_raw, flags=re.IGNORECASE).strip()
+        album_slug = re.sub(r"[^a-z0-9]+", "-", album_clean.lower()).strip("-")
+        if album_slug and slug.endswith(album_slug) and len(slug) > len(album_slug) + 1:
+            artist_slug = slug[: -(len(album_slug))].strip("-")
+            if artist_slug:
+                artist = artist_slug.replace("-", " ").title()
+                album = title_raw
+                return artist, album
+        return artist, title_raw
+
+    # 4) "<Artist> - <Album>"
+    m = _REVIEW_DASH_RE.match(title_raw)
+    if m and "review" not in m.group(1).lower():
+        artist = m.group(1).strip()
+        album = re.sub(r"\s*(?:album|mixtape|ep)?\s*review$", "", m.group(2), flags=re.IGNORECASE).strip(" '‘’\"“”")
+        return artist, album
+
+    # 5) 兜底：从标题/摘要中提取已知 Hip-Hop 艺人名
+    if not artist:
+        for text in (title_raw, item.get("summary_en") or "", item.get("summary") or ""):
+            km = HIPHOP_KEYWORDS_RE.search(text)
+            if km:
+                cand = km.group(1).strip()
+                if cand.lower() not in (
+                    "hip hop", "hip-hop", "rap", "rapper", "rappers",
+                    "mixtape", "freestyle", "grime", "boom-bap", "trap",
+                ):
+                    artist = cand
+                    break
+
+    return artist, album
+
+
+def enrich_review_images(client: httpx.Client, items: list[dict]) -> None:
+    """音乐评论配图策略：优先展示音乐封面（Discogs/iTunes/Deezer/CAA），无封面则展示歌手近期照片。"""
+    for item in items:
+        if item.get("image") and item.get("image_type") in ("cover", "artist_photo"):
+            continue
+        artist, album = extract_review_artist_album(item)
+        if artist and not item.get("artist"):
+            item["artist"] = artist
+
+        if artist and album:
+            cover_url, _ = find_album_cover(client, artist, album)
+            if cover_url:
+                item["image"] = cover_url
+                item["image_type"] = "cover"
+                continue
+
+        if artist:
+            photo_url, img_type = find_artist_photo(client, artist)
+            if photo_url:
+                item["image"] = photo_url
+                item["image_type"] = img_type
+                continue
+
+        if item.get("image"):
+            item.setdefault("image_type", "article")
+        else:
+            item.setdefault("image_type", "none")
+
+
 def main():
     with httpx.Client(headers=HEADERS) as client:
         # 1) X 博主推文单独归入快讯 data/flash.json，与官方媒体资讯区分
@@ -1098,10 +1197,21 @@ def main():
         enrich_missing_article_images(client, official_news)
         dedupe_sort_translate("news.json", official_news, exclude_x=True)
 
-        # 3) 权威乐评写入 data/reviews.json
+        # 3) 音乐评论写入 data/reviews.json（优先音乐封面，无封面则歌手近期照片）
         review_items = fetch_feed_group(client, REVIEW_FEEDS, category="review", limit_per_source=8)
-        enrich_missing_article_images(client, review_items)
+        enrich_review_images(client, review_items)
         dedupe_sort_translate("reviews.json", review_items)
+        reviews_path = DATA_DIR / "reviews.json"
+        if reviews_path.exists():
+            try:
+                saved_reviews = json.loads(reviews_path.read_text(encoding="utf-8"))
+                before_imgs = [r.get("image") for r in saved_reviews]
+                enrich_review_images(client, saved_reviews)
+                if [r.get("image") for r in saved_reviews] != before_imgs:
+                    reviews_path.write_text(json.dumps(saved_reviews, ensure_ascii=False, indent=2), encoding="utf-8")
+                    print(f"=> Enriched review cover/artist images in {reviews_path}")
+            except Exception as e:
+                print(f"  [WARN] review cover enrich skipped: {e}")
 
 
 if __name__ == "__main__":

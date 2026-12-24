@@ -8,7 +8,7 @@ import feedparser
 import httpx
 from bs4 import BeautifulSoup
 
-from media_finder import enrich_release_image
+from media_finder import enrich_release_image, find_spotify_album
 from translator import translate_items
 
 DATA_DIR = Path("data")
@@ -1015,10 +1015,18 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
             item["image_type"] = img_type
             cover_upgraded_count += 1
 
+        # 4) 尝试补全 Spotify 专辑链接与 ID（供详情页曲目列表后的 Spotify 跳转/嵌入卡片使用）
+        if not item.get("spotify_id") and not item.get("spotify_checked"):
+            sp_url, sp_id = find_spotify_album(client, artist, album)
+            if sp_url and sp_id:
+                item["spotify_url"] = sp_url
+                item["spotify_id"] = sp_id
+            item["spotify_checked"] = True
+
     if detail_fetched_count:
-        print(f"  [Details] 已抓取 {detail_fetched_count} 条新音乐的发行信息与曲目列表")
+        print(f"  [Details] 已抓取 {detail_fetched_count} 条音乐分享的发行信息与曲目列表")
     if cover_upgraded_count:
-        print(f"  [Media] 已为 {cover_upgraded_count} 条新音乐补全/升级真实专辑封面")
+        print(f"  [Media] 已为 {cover_upgraded_count} 条音乐分享补全/升级真实专辑封面")
 
 
 def main():

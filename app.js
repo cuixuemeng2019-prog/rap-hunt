@@ -3,14 +3,15 @@ const PAGE_MODE = document.body.dataset.page || 'home'; // 'home' | 'flash'
 
 const TAB_META = {
   home: { title: '官方媒体资讯', sub: '权威媒体全文，与 X 快讯分流' },
-  releases: { title: '新音乐发行', sub: '专辑、Mixtape 与 EP 速递' },
-  reviews: { title: '权威音乐评论', sub: '深度乐评与专业评分' },
+  releases: { title: '音乐分享', sub: '新发行音乐与经典回顾' },
+  reviews: { title: '音乐评论', sub: '深度音乐评论与专业评分' },
 };
 
 const state = {
   tab: 'home', // 'home' | 'releases' | 'reviews' (only used on index.html)
   source: '全部',
   tag: '全部',
+  releaseGroup: 'all', // 'all' | 'new' | 'classic'
   sort: 'latest',
   search: '',
   onlyBookmarked: false,
@@ -393,6 +394,7 @@ function isFilterActive() {
   return (
     state.source !== '全部' ||
     state.tag !== '全部' ||
+    (PAGE_MODE === 'home' && state.tab === 'releases' && state.releaseGroup !== 'all') ||
     state.onlyBookmarked ||
     state.onlyWithMedia ||
     state.search.trim() !== ''
@@ -406,6 +408,12 @@ function filterList(baseList) {
   }
   if (state.onlyWithMedia) {
     list = list.filter((i) => collectItemImages(i).length > 0);
+  }
+  if (PAGE_MODE === 'home' && state.tab === 'releases' && state.releaseGroup !== 'all') {
+    list = list.filter((i) => {
+      const { isClassic } = getReleaseYearInfo(i);
+      return state.releaseGroup === 'classic' ? isClassic : !isClassic;
+    });
   }
   if (state.source !== '全部') {
     list = list.filter((i) => i.source === state.source);
@@ -478,7 +486,7 @@ function renderTickerStrip() {
 
   strip.innerHTML =
     cardsHtml +
-    `<button type="button" id="tickerMoreBtn" class="ticker-more-btn"><span>新音乐</span><span>全部</span></button>`;
+    `<button type="button" id="tickerMoreBtn" class="ticker-more-btn"><span>音乐分享</span><span>全部</span></button>`;
 
   strip.querySelectorAll('.ticker-card').forEach((el) => {
     el.addEventListener('click', () => {
@@ -619,7 +627,7 @@ function renderHomeSidebar() {
               return `
                 <article class="side-review-item" data-side-review="${idx}">
                   <div class="side-score ${high ? 'is-high' : hasScore ? '' : 'is-unrated'}">
-                    ${hasScore ? escapeHtml(item.rating) : '乐评'}
+                    ${hasScore ? escapeHtml(item.rating) : '评论'}
                   </div>
                   <div class="side-item-body">
                     <div class="side-item-title">${escapeHtml(item.title)}</div>
@@ -629,7 +637,7 @@ function renderHomeSidebar() {
               `;
             })
             .join('')
-        : `<div class="empty-state" style="padding:24px 14px">暂无乐评</div>`;
+        : `<div class="empty-state" style="padding:24px 14px">暂无音乐评论</div>`;
 
       revEl.querySelectorAll('.side-review-item').forEach((el) => {
         el.addEventListener('click', () => {
@@ -668,7 +676,7 @@ function renderHomeSidebar() {
               `;
             })
             .join('')
-        : `<div class="empty-state" style="padding:24px 14px">暂无新音乐</div>`;
+        : `<div class="empty-state" style="padding:24px 14px">暂无音乐分享</div>`;
 
       relEl.querySelectorAll('.side-review-item').forEach((el) => {
         el.addEventListener('click', () => {
@@ -685,8 +693,33 @@ function renderSourceAndTags(baseList) {
   if (sf) {
     if (isReleasesTab) {
       state.source = '全部';
-      sf.innerHTML = '';
-      sf.classList.add('is-hidden');
+      sf.classList.remove('is-hidden');
+      let newCount = 0;
+      let classicCount = 0;
+      for (const it of baseList) {
+        if (getReleaseYearInfo(it).isClassic) classicCount += 1;
+        else newCount += 1;
+      }
+      const groupOpts = [
+        { key: 'all', label: `全部音乐 (${baseList.length})` },
+        { key: 'new', label: `新发行音乐 (${newCount})` },
+        { key: 'classic', label: `经典回顾 (${classicCount})` },
+      ];
+      sf.innerHTML = groupOpts
+        .map(
+          (g) => `
+          <button type="button" data-release-group="${g.key}" class="pill-btn ${
+            state.releaseGroup === g.key ? 'is-active' : ''
+          }">${escapeHtml(g.label)}</button>`
+        )
+        .join('');
+      sf.querySelectorAll('.pill-btn[data-release-group]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.releaseGroup = btn.dataset.releaseGroup || 'all';
+          state.visibleCount = PAGE_SIZE;
+          render();
+        });
+      });
     } else {
       sf.classList.remove('is-hidden');
       const sources = ['全部', ...new Set(baseList.map((i) => i.source).filter(Boolean))];
@@ -789,18 +822,22 @@ function renderFeedRow(item, idx, activeKey) {
   if (activeKey === 'reviews') {
     const hasRating = item.rating !== null && item.rating !== undefined && item.rating !== '' && Number(item.rating) > 0;
     const isHigh = hasRating && Number(item.rating) >= 8.0;
-    const ratingBlock = hasRating
-      ? `<div class="rating-seal ${isHigh ? 'is-high' : ''}">
-           <span class="rating-value">${escapeHtml(item.rating)}</span>
-           <span class="rating-scale">/ 10</span>
-         </div>`
-      : `<div class="rating-seal rating-seal--unrated">
-           <span class="rating-scale" style="margin-top:0">乐评</span>
-         </div>`;
+    const fallbackHtml = `<div class="vinyl-monogram"><span class="vinyl-initials">${escapeHtml(
+      getInitials(item.artist || item.title)
+    )}</span><span class="vinyl-type">REVIEW</span></div>`;
+    const coverImg = item.image
+      ? `<img src="${escapeHtml(item.image)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(item.title)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
+      : fallbackHtml;
+    const ratingCorner = hasRating
+      ? `<span class="review-cover-score ${isHigh ? 'is-high' : ''}" title="专业评分 ${escapeHtml(item.rating)} / 10">${escapeHtml(item.rating)}</span>`
+      : '';
 
     return `
       <article data-idx="${idx}" class="feed-row feed-row-trigger">
-        ${ratingBlock}
+        <div class="review-cover">
+          ${coverImg}
+          ${ratingCorner}
+        </div>
         <div class="row-body">
           <h3 class="row-title">${escapeHtml(item.title)}</h3>
           ${item.summary ? `<p class="row-summary">${escapeHtml(item.summary)}</p>` : ''}
@@ -880,7 +917,7 @@ function renderHomePage() {
 
   document.getElementById('statusText').textContent = `当前频道 ${filtered.length} 条${
     state.onlyBookmarked ? '收藏' : ''
-  } · 官方资讯 ${state.data.news.length} / X 快讯 ${state.data.flash.length} / 新音乐 ${state.data.releases.length} / 乐评 ${state.data.reviews.length}`;
+  } · 官方资讯 ${state.data.news.length} / X 快讯 ${state.data.flash.length} / 音乐分享 ${state.data.releases.length} / 音乐评论 ${state.data.reviews.length}`;
 
   const latestIso = filtered[0]?.published_at;
   document.getElementById('lastUpdated').textContent = latestIso ? `最新同步 ${formatRelative(latestIso)}` : '';
@@ -888,6 +925,51 @@ function renderHomePage() {
   const container = document.getElementById('feedContainer');
   if (!visibleItems.length) {
     container.innerHTML = `<div class="empty-state">没有匹配的说唱内容，试试切换媒体来源或清空筛选条件。</div>`;
+    document.getElementById('loadMoreWrap').classList.add('is-hidden');
+    return;
+  }
+
+  let html = '';
+  if (activeKey === 'releases') {
+    const newEntries = [];
+    const classicEntries = [];
+    for (const item of streamItems) {
+      const drawerIdx = fullForDrawer.findIndex((x) => x.url === item.url);
+      if (getReleaseYearInfo(item).isClassic) {
+        classicEntries.push({ item, drawerIdx });
+      } else {
+        newEntries.push({ item, drawerIdx });
+      }
+    }
+
+    const renderReleaseSection = (title, sub, entries, modifier) => {
+      if (!entries.length) return '';
+      return `
+        <section class="release-group-section release-group-section--${modifier}">
+          <div class="release-group-header">
+            <div class="release-group-title-wrap">
+              <span class="release-group-badge">${escapeHtml(title)}</span>
+              <span class="release-group-sub">${escapeHtml(sub)}</span>
+            </div>
+            <span class="release-group-count">${entries.length} 张</span>
+          </div>
+          <div class="release-group-grid">
+            ${entries.map((e) => renderFeedRow(e.item, e.drawerIdx, 'releases')).join('')}
+          </div>
+        </section>
+      `;
+    };
+
+    html =
+      renderReleaseSection('新发行音乐', `${new Date().getFullYear()} 年度最新发行专辑、Mixtape 与 EP`, newEntries, 'new') +
+      renderReleaseSection('经典回顾', '历年经典专辑与周年纪念重发', classicEntries, 'classic');
+
+    container.innerHTML = html;
+    container.querySelectorAll('.feed-row-trigger').forEach((el) => {
+      el.addEventListener('click', () => {
+        openDrawerWithList(fullForDrawer, Number(el.dataset.idx));
+      });
+    });
     document.getElementById('loadMoreWrap').classList.add('is-hidden');
     return;
   }
@@ -900,7 +982,6 @@ function renderHomePage() {
     groups.get(key).push({ item, drawerIdx });
   }
 
-  let html = '';
   for (const [dayKey, entries] of groups.entries()) {
     html += `
       <div class="day-divider">
@@ -1432,7 +1513,7 @@ function renderDrawerContent() {
       </a>
     `;
   } else if (releaseMode) {
-    drawerMetaEl.textContent = `新音乐 · ${formatReleaseSubline(item)}`;
+    drawerMetaEl.textContent = `音乐分享 · ${formatReleaseSubline(item)}`;
   } else {
     drawerMetaEl.textContent = `官方媒体 · ${item.source || ''} · ${getDayKey(item.published_at)} ${formatClockTime(item.published_at)}`;
   }
@@ -1578,6 +1659,59 @@ function renderDrawerContent() {
       `
       : '';
 
+    const spotifyArtist = String(rd.artist || item.artist || '').trim();
+    const spotifyAlbumRaw = String(item.album || rd.name || item.title || '').trim();
+    const spotifyAlbumClean = spotifyAlbumRaw
+      .replace(new RegExp(`^${spotifyArtist.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[-–—:]\\s*`, 'i'), '')
+      .trim() || spotifyAlbumRaw;
+    const spotifyQuery = [spotifyArtist, spotifyAlbumClean].filter(Boolean).join(' ').trim();
+    const spotifySearchUrl = `https://open.spotify.com/search/${encodeURIComponent(spotifyQuery)}`;
+    const spotifyDirectUrl = item.spotify_url || (item.spotify_id ? `https://open.spotify.com/album/${item.spotify_id}` : spotifySearchUrl);
+    const SPOTIFY_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 0 1-.28-1.22c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.16a.78.78 0 0 1-.45-1.49c3.64-1.1 8.16-.57 11.24 1.32.37.22.48.7.25 1.07zm.11-2.83C14.7 8.95 9.38 8.77 6.3 9.7a.94.94 0 1 1-.54-1.79c3.54-1.07 9.41-.87 13.12 1.34a.94.94 0 0 1-.96 1.62z"/></svg>`;
+
+    const spotifyCardHtml = item.spotify_id
+      ? `
+        <section class="release-spotify-box release-spotify-box--embed" aria-label="Spotify 收听">
+          <div class="release-spotify-embed-wrap">
+            <iframe
+              src="https://open.spotify.com/embed/album/${escapeHtml(item.spotify_id)}?utm_source=generator&theme=0"
+              width="100%"
+              height="152"
+              frameborder="0"
+              allowfullscreen=""
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+              title="${escapeHtml(primaryTitle)} - Spotify"
+            ></iframe>
+          </div>
+          <div class="release-spotify-embed-foot">
+            <a href="${escapeHtml(spotifyDirectUrl)}" target="_blank" rel="noopener noreferrer" class="release-spotify-link-inline">
+              ${SPOTIFY_SVG}<span>在 Spotify 打开完整专辑 ↗</span>
+            </a>
+          </div>
+        </section>
+      `
+      : `
+        <a href="${escapeHtml(spotifyDirectUrl)}" target="_blank" rel="noopener noreferrer" class="release-spotify-card" aria-label="前往 Spotify 收听 ${escapeHtml(spotifyAlbumClean)}">
+          <div class="release-spotify-card-art">
+            ${
+              item.image
+                ? `<img src="${escapeHtml(item.image)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(spotifyAlbumClean)}" onerror="this.remove()" />`
+                : `<span class="release-spotify-art-fallback">${SPOTIFY_SVG}</span>`
+            }
+          </div>
+          <div class="release-spotify-card-body">
+            <div class="release-spotify-brand">${SPOTIFY_SVG}<span>Spotify</span></div>
+            <div class="release-spotify-album">${escapeHtml(spotifyAlbumClean)}</div>
+            ${spotifyArtist ? `<div class="release-spotify-artist">${escapeHtml(spotifyArtist)}</div>` : ''}
+          </div>
+          <div class="release-spotify-cta">
+            <span>在 Spotify 收听</span>
+            <span aria-hidden="true">↗</span>
+          </div>
+        </a>
+      `;
+
     drawerBody.innerHTML = `
       <div class="drawer-article drawer-article--release ${state.largeFont ? 'font-lg' : ''}">
         <div class="release-detail-hero">
@@ -1589,6 +1723,7 @@ function renderDrawerContent() {
         </div>
         ${metaCardHtml}
         ${tracklistHtml}
+        ${spotifyCardHtml}
       </div>
     `;
     drawerBody.scrollTop = 0;
@@ -1704,6 +1839,7 @@ function switchTab(nextTab) {
   state.tab = nextTab;
   state.source = '全部';
   state.tag = '全部';
+  state.releaseGroup = 'all';
   state.visibleCount = PAGE_SIZE;
   const newHash = nextTab === 'home' ? '' : `#${nextTab}`;
   if (window.location.hash !== newHash) {
@@ -1716,6 +1852,7 @@ function switchTab(nextTab) {
 function resetFilters() {
   state.source = '全部';
   state.tag = '全部';
+  state.releaseGroup = 'all';
   state.onlyBookmarked = false;
   state.onlyWithMedia = false;
   state.search = '';
