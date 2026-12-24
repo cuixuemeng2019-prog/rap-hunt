@@ -1322,6 +1322,7 @@
     "netease_url": "https://music.163.com/#/album?id=416262280",
     "netease_id": "416262280",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "shynebayarea510",
@@ -1337,8 +1338,7 @@
         "source": "YouTube",
         "content_zh": "总算有人说出了我多年来的心里话！Recession 绝对是他无可争议的最佳专辑"
       }
-    ],
-    "overseas_reviews_checked": true
+    ]
   },
   {
     "id": "https://hiphopa.net/2026/12/24/death-row-records-oh-christmas-trees/",
@@ -1404,7 +1404,24 @@
     "detail_fetched": true,
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "netease_checked": true
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "salihalimi2177",
+        "content": "Snoop taking back Danny Boy is masterclass Rip Nate Rip 2pac Rip Jewell",
+        "likes": 688,
+        "source": "YouTube",
+        "content_zh": "Snoop 把 Danny Boy 签回来简直是神级操作，安息吧 Nate，安息吧 2pac，安息吧 Jewell"
+      },
+      {
+        "author": "caddyshack0019",
+        "content": "Got me questioning? Why Missionary didn’t sound like this .. Damn !!! This here is DeathRow !!",
+        "likes": 128,
+        "source": "YouTube",
+        "content_zh": "这让我不禁纳问？为什么《Missionary》听起来不这样……该死！！！这特么才是真正的 Death Row 风格！！"
+      }
+    ],
+    "overseas_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/jeremih-jeremih-the-5-senses-of-rhythm/",
@@ -1479,6 +1496,7 @@
     "netease_url": "https://music.163.com/#/album?id=416288765",
     "netease_id": "416288765",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "popeyes995",
@@ -1494,8 +1512,7 @@
         "source": "YouTube",
         "content_zh": "为什么这首歌火不起来？这绝对他所有专辑里最炸的狠货！！！"
       }
-    ],
-    "overseas_reviews_checked": true
+    ]
   },
   {
     "id": "https://hiphopa.net/2026/12/24/vybz-kartel-the-sun/",
@@ -1592,6 +1609,7 @@
     "spotify_checked": true,
     "spotify_api_checked": true,
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "Yaadman876NYC",
@@ -1600,8 +1618,7 @@
         "source": "YouTube",
         "content_zh": "作为一个加沙人，我本来对这张专辑期待不高，但制作水准确实惊艳到我了。比《god and time》还要好听"
       }
-    ],
-    "overseas_reviews_checked": true
+    ]
   },
   {
     "id": "https://hiphopa.net/2026/12/24/big30-for-entertainment-purposes-only/",
@@ -1755,6 +1772,7 @@
     "netease_url": "https://music.163.com/#/album?id=408390203",
     "netease_id": "408390203",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "jbillionscars",
@@ -1770,8 +1788,7 @@
         "source": "YouTube",
         "content_zh": "操操操！这个 beat 搭配 Meech，简直绝了。太炸了"
       }
-    ],
-    "overseas_reviews_checked": true
+    ]
   },
   {
     "id": "https://hiphopa.net/2026/12/24/the-underachievers-issa-gold-x-akthesavior-the-lords-of-flatbush-4/",
@@ -1842,6 +1859,7 @@
     "netease_url": "https://music.163.com/#/album?id=415756646",
     "netease_id": "415756646",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "sperg0101",
@@ -1857,8 +1875,7 @@
         "source": "YouTube",
         "content_zh": "“elevated but you know that i be flexin”这句话完美概括了整张EP。这真是一张炸裂的作品，比《Indigoism》强多了。"
       }
-    ],
-    "overseas_reviews_checked": true
+    ]
   },
   {
     "id": "https://hiphopa.net/2026/12/23/kurupt-x-hus-kingpin-kingpins-theory/",
@@ -5035,7 +5052,24 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/4JIJGl7mnXQqLxf2KaZIcU",
     "spotify_id": "4JIJGl7mnXQqLxf2KaZIcU",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "fan_reviews": [
+      {
+        "author": "PompeiiUtilityGlazer",
+        "content": "“i’m a symbol in new york like i’m zohran” 😭 it’s the FIRST song",
+        "likes": 85,
+        "source": "YouTube",
+        "content_zh": "“我在纽约就像 Zohran 一样是个象征” 😭 这居然是第一首歌"
+      },
+      {
+        "author": "KOZYSTORM",
+        "content": "tears of joy seeing there is a new project",
+        "likes": 59,
+        "source": "YouTube",
+        "content_zh": "看到有新专辑出来，简直感动得流泪"
+      }
+    ],
+    "overseas_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/144078-ill-bill-ill-bill-is-the-future-vol-2-20th-anniversary-edition.html",
@@ -5125,7 +5159,24 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/3FzZqN1baLwnp8wfQyTCkM",
     "spotify_id": "3FzZqN1baLwnp8wfQyTCkM",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "fan_reviews": [
+      {
+        "author": "tattooed_mighty_mouse",
+        "content": "2024 I’m still bangin this, thanks for posting🤘🏼",
+        "likes": 1,
+        "source": "YouTube",
+        "content_zh": "2024 年了，我还在狂放这首歌，感谢发布🤘🏼"
+      },
+      {
+        "author": "australianbarbarian1480",
+        "content": "Of course that's made up but hey what can ya say",
+        "likes": 1,
+        "source": "YouTube",
+        "content_zh": "当然那是编出来的，不过嗨，你能说什么呢"
+      }
+    ],
+    "overseas_reviews_checked": true
   },
   {
     "id": "https://respecta.is/audio/rnb/144073-va-death-row-records-oh-christmas-trees.html",
@@ -5198,7 +5249,8 @@
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
     "netease_checked": true,
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "overseas_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/143870-fergie-baby-god-is-from-harlem-harlem-is-heaven.html",
@@ -5380,7 +5432,24 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/2BlTlfG6ydItPb9WDXdcHw",
     "spotify_id": "2BlTlfG6ydItPb9WDXdcHw",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "fan_reviews": [
+      {
+        "author": "KalEl1444",
+        "content": "I from California and this is the New York city core rap sound I've been looking for",
+        "likes": 337,
+        "source": "YouTube",
+        "content_zh": "我来自加州，但这正是我一直在寻找的纽约硬核说唱之声"
+      },
+      {
+        "author": "xafefyusha",
+        "content": "This video and song is severely underrated 🔥 🔥 🔥",
+        "likes": 148,
+        "source": "YouTube",
+        "content_zh": "这支MV和这首歌被严重低估了 🔥 🔥 🔥"
+      }
+    ],
+    "overseas_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/144070-yung-skooley-return-of-balmain-yungin.html",
@@ -5483,7 +5552,8 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/3BkKG8huUpkZ8dPoM6BtRX",
     "spotify_id": "3BkKG8huUpkZ8dPoM6BtRX",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "overseas_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/128183-kokane-westcoast-stone-finger-roll-music-for-the-soul.html",
@@ -5591,7 +5661,8 @@
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
     "netease_checked": true,
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "overseas_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/121676-j-cole-4-your-eyez-only-10th-anniversary-edition.html",
@@ -5698,7 +5769,24 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/2oPJrl4fP3FV5hUuNw11Gy",
     "spotify_id": "2oPJrl4fP3FV5hUuNw11Gy",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "fan_reviews": [
+      {
+        "author": "TechGMusic",
+        "content": "This the only hiphop song I don't rhyme along with. I just want to listen only. This album was my first musical introduction to J Cole. I was not disappointed.",
+        "likes": 10,
+        "source": "YouTube",
+        "content_zh": "这是我唯一一首不跟着哼唱的嘻哈歌。我只想静静聆听。这张专辑是我接触 J. Cole 音乐的初体验。我没有失望。"
+      },
+      {
+        "author": "ChangliSvKn",
+        "content": "One of the best songs to ever grace hiphop ever",
+        "likes": 157,
+        "source": "YouTube",
+        "content_zh": "嘻哈史上最伟大的歌曲之一"
+      }
+    ],
+    "overseas_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/118488-chance-the-rapper-coloring-book-10-year-anniversary-deluxe.html",
@@ -5812,7 +5900,24 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/2rZwICWJaGEUwDiI35zuoX",
     "spotify_id": "2rZwICWJaGEUwDiI35zuoX",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "fan_reviews": [
+      {
+        "author": "ThePROcrastinator8",
+        "content": "chance rapping like his features kinda fits the concept of a coloring book. the feature draws the lines, the rules of the flow. chance colours it in.",
+        "likes": 175,
+        "source": "YouTube",
+        "content_zh": "Chance 顺着客串歌手的风格去 rap，有点契合《Coloring Book》的概念。客串者画出线条和 flow 的规则，Chance 负责上色。"
+      },
+      {
+        "author": "JayGLiteHarlem",
+        "content": "Myke is the coolest person at telling a rapper that their project isn't for him. Doesn't speak bad, doesn't talk down to them and doesn't insult them. He puts respek on they name. That's why he has respek on his.",
+        "likes": 420,
+        "source": "YouTube",
+        "content_zh": "Myke 是告诉一个说唱歌手他们的作品不适合自己时最酷的人。他不口出恶言，不贬低他们，也不侮辱他们。他给予了他们应有的尊重。这就是为什么他也备受尊重。"
+      }
+    ],
+    "overseas_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/142826-d12-d12-forever-vol-1-deluxe.html",
@@ -5946,7 +6051,8 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/2ksXJeMmPN5WtjpLiUoPoq",
     "spotify_id": "2ksXJeMmPN5WtjpLiUoPoq",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "overseas_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/27331-queen-latifah-all-hail-the-queen-deluxe.html",
@@ -6056,6 +6162,16 @@
     "netease_checked": true,
     "spotify_url": "https://open.spotify.com/album/2AMVhr6vox0KwAJeQP7Mk4",
     "spotify_id": "2AMVhr6vox0KwAJeQP7Mk4",
-    "spotify_api_checked": true
+    "spotify_api_checked": true,
+    "fan_reviews": [
+      {
+        "author": "RichardYarbra",
+        "content": "I've always wondered if 🎶U.N.I.T.Y.🎶 was the sequel to this classic joint? You see, this 🌍 classic album came out circa 1989. I was in foster care running in the streets of New York then. I was familiar with Video Music Box and WBLS FM but…",
+        "likes": 0,
+        "source": "YouTube",
+        "content_zh": "我一直好奇 🎶U.N.I.T.Y.🎶 是不是这首经典单曲的续集？你看，这张🌍经典专辑大约在 1989 年发行。那时我还在寄养家庭里，在纽约的街头奔跑。我很熟悉 Video Music Box 和 WBLS FM，但是……"
+      }
+    ],
+    "overseas_reviews_checked": true
   }
 ]
