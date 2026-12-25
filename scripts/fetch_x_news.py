@@ -1004,6 +1004,135 @@ def _parse_justoneapi_tweet_result(
     return item
 
 
+def _extract_graphql_instructions_tweets(instructions: list) -> list[object]:
+    """从 X GraphQL timeline instructions 数组中提取所有 tweet_results.result 节点。"""
+    raw_tweet_results: list[object] = []
+    for ins in instructions or []:
+        if not isinstance(ins, dict):
+            continue
+        # 置顶或单条添加指令
+        entry_single = ins.get("entry")
+        entries = list(ins.get("entries") or [])
+        if isinstance(entry_single, dict):
+            entries.insert(0, entry_single)
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            content = entry.get("content") or {}
+            item_content = content.get("itemContent") or {}
+            if isinstance(item_content, dict) and item_content.get("tweet_results"):
+                raw_tweet_results.append((item_content.get("tweet_results") or {}).get("result"))
+            for mod_item in content.get("items") or []:
+                mc = ((mod_item or {}).get("item") or {}).get("itemContent") or {}
+                if isinstance(mc, dict) and mc.get("tweet_results"):
+                    raw_tweet_results.append((mc.get("tweet_results") or {}).get("result"))
+    return raw_tweet_results
+
+
+def _resolve_x_rest_id(
+    client: httpx.Client,
+    handle: str,
+    configured_ids: Optional[dict[str, str]] = None,
+) -> str:
+    """获取 X 账号数字 Rest ID（优先读配置表，其次调用免费 api.fxtwitter.com/{handle}）。"""
+    clean_h = handle.lstrip("@").strip()
+    if configured_ids:
+        cached = configured_ids.get(clean_h.lower())
+        if cached:
+            return str(cached).strip()
+    try:
+        resp = client.get(f"{FX_API_BASE}/{clean_h}", timeout=10.0, follow_redirects=True)
+        if resp.status_code == 200:
+            uid = ((resp.json() or {}).get("user") or {}).get("id")
+            if uid:
+                return str(uid).strip()
+    except Exception:
+        pass
+    return ""
+
+
+def _fetch_justoneapi_user_posts(
+    client: httpx.Client,
+    token: str,
+    handle: str,
+    rest_id: str,
+    limit: int = 8,
+    apply_hiphop_filter: bool = False,
+    canonical_handles: Optional[dict[str, str]] = None,
+    hiphop_filter: Optional[FilterFn] = None,
+    exclude_filter: Optional[Callable[[dict], bool]] = None,
+) -> tuple[list[dict], bool]:
+    """调用 JustOneAPI 高健康度接口 /api/twitter/get-user-posts-and-replies/v1 补抓单个失败账号。
+
+    返回 (items, fatal_stop)：当遇到 100/600/601/602 等鉴权/余额错误时 fatal_stop=True，停止后续付费请求。
+    """
+    url = f"{JUSTONEAPI_BASE}/api/twitter/get-user-posts-and-replies/v1"
+    params = {"token": token, "restId": rest_id}
+    print(f"Fetching [X-justoneapi:user] @{handle} (restId={rest_id})")
+
+    payload = None
+    for attempt in range(1, 3):
+        try:
+            resp = client.get(url, params=params, timeout=75.0, follow_redirects=True)
+            resp.raise_for_status()
+            data = resp.json()
+            code = data.get("code")
+            if code == 0:
+                payload = data
+                break
+            msg = data.get("message") or ""
+            if code in (100, 600, 601, 602):
+                print(f"  [STOP] JustOneAPI @{handle} code={code} ({msg}), stopping paid backfill")
+                return [], True
+            if code == 301 and attempt < 2:
+                print(f"  [RETRY] JustOneAPI @{handle} code=301 ({msg}), retrying...")
+                time.sleep(2.5)
+                continue
+            print(f"  [SKIP] JustOneAPI @{handle} code={code} ({msg})")
+            return [], False
+        except Exception as e:
+            if attempt < 2:
+                time.sleep(2.5)
+                continue
+            print(f"  [SKIP] JustOneAPI @{handle} failed: {e}")
+            return [], False
+
+    user_res = ((((payload or {}).get("data") or {}).get("data") or {}).get("user") or {}).get("result") or {}
+    timeline_box = user_res.get("timeline_v2") or user_res.get("timeline") or {}
+    instructions = (timeline_box.get("timeline") or {}).get("instructions") or []
+    raw_tweet_results = _extract_graphql_instructions_tweets(instructions)
+
+    items: list[dict] = []
+    seen_urls: set[str] = set()
+    target_lower = handle.lstrip("@").strip().lower()
+    filtered_non_hiphop = 0
+    filtered_excluded = 0
+
+    for raw_res in raw_tweet_results:
+        if len(items) >= limit:
+            break
+        item = _parse_justoneapi_tweet_result(raw_res, canonical_handles=canonical_handles)
+        if not item or item["url"] in seen_urls:
+            continue
+        if item["source"].lstrip("@").lower() != target_lower:
+            continue
+        if exclude_filter is not None and exclude_filter(item):
+            filtered_excluded += 1
+            continue
+        if apply_hiphop_filter and hiphop_filter is not None:
+            if not hiphop_filter(item["title"], item.get("summary", ""), "", None, item.get("content_blocks")):
+                filtered_non_hiphop += 1
+                continue
+        seen_urls.add(item["url"])
+        items.append(item)
+
+    print(
+        f"  [OK] JustOneAPI @{handle}: {len(items)} items "
+        f"(raw={len(raw_tweet_results)}, non-hiphop={filtered_non_hiphop}, excluded={filtered_excluded})"
+    )
+    return items, False
+
+
 def _fetch_justoneapi_list_posts(
     client: httpx.Client,
     token: str,
@@ -1015,7 +1144,7 @@ def _fetch_justoneapi_list_posts(
     canonical_handles: Optional[dict[str, str]] = None,
     hiphop_filter: Optional[FilterFn] = None,
     exclude_filter: Optional[Callable[[dict], bool]] = None,
-) -> list[dict]:
+) -> tuple[list[dict], bool]:
     """调用 JustOneAPI /api/twitter/get-list-posts/v1 一次拉取公开 X List 的最新推文。"""
     url = f"{JUSTONEAPI_BASE}/api/twitter/get-list-posts/v1"
     params = {
@@ -1025,9 +1154,9 @@ def _fetch_justoneapi_list_posts(
     print(f"Fetching [X-justoneapi] listId={list_id}")
 
     payload = None
-    for attempt in range(1, 4):
+    for attempt in range(1, 3):
         try:
-            resp = client.get(url, params=params, timeout=95.0, follow_redirects=True)
+            resp = client.get(url, params=params, timeout=75.0, follow_redirects=True)
             resp.raise_for_status()
             data = resp.json()
             code = data.get("code")
@@ -1035,20 +1164,22 @@ def _fetch_justoneapi_list_posts(
                 payload = data
                 break
             msg = data.get("message") or ""
-            # 301 = 临时采集失败（不扣费）可重试；100/600/601/602 等鉴权或余额问题不重试
-            if code == 301 and attempt < 3:
-                print(f"  [RETRY] JustOneAPI listId={list_id} code=301 ({msg}), attempt {attempt}/3...")
-                time.sleep(3.0 * attempt)
+            if code in (100, 600, 601, 602):
+                print(f"  [STOP] JustOneAPI listId={list_id} code={code} ({msg})")
+                return [], True
+            if code == 301 and attempt < 2:
+                print(f"  [RETRY] JustOneAPI listId={list_id} code=301 ({msg}), attempt {attempt}/2...")
+                time.sleep(2.5)
                 continue
             print(f"  [SKIP] JustOneAPI listId={list_id} code={code} ({msg})")
-            return []
+            return [], False
         except Exception as e:
-            if attempt < 3:
+            if attempt < 2:
                 print(f"  [RETRY] JustOneAPI listId={list_id} error: {e}")
-                time.sleep(3.0 * attempt)
+                time.sleep(2.5)
                 continue
             print(f"  [SKIP] JustOneAPI listId={list_id} failed: {e}")
-            return []
+            return [], False
 
     instructions = (
         ((((payload or {}).get("data") or {}).get("data") or {}).get("list") or {})
@@ -1057,24 +1188,7 @@ def _fetch_justoneapi_list_posts(
         .get("instructions")
         or []
     )
-
-    raw_tweet_results: list[object] = []
-    for ins in instructions:
-        if not isinstance(ins, dict):
-            continue
-        for entry in ins.get("entries") or []:
-            if not isinstance(entry, dict):
-                continue
-            content = entry.get("content") or {}
-            # 单条推文条目
-            item_content = content.get("itemContent") or {}
-            if isinstance(item_content, dict) and item_content.get("tweet_results"):
-                raw_tweet_results.append((item_content.get("tweet_results") or {}).get("result"))
-            # 模块条目（线程/对话）
-            for mod_item in content.get("items") or []:
-                mc = ((mod_item or {}).get("item") or {}).get("itemContent") or {}
-                if isinstance(mc, dict) and mc.get("tweet_results"):
-                    raw_tweet_results.append((mc.get("tweet_results") or {}).get("result"))
+    raw_tweet_results = _extract_graphql_instructions_tweets(instructions)
 
     items: list[dict] = []
     seen_urls: set[str] = set()
@@ -1109,7 +1223,7 @@ def _fetch_justoneapi_list_posts(
         f"  [OK] JustOneAPI listId={list_id}: {len(items)} items "
         f"(raw={len(raw_tweet_results)}, non-hiphop={filtered_non_hiphop}, excluded={filtered_excluded})"
     )
-    return items
+    return items, False
 
 
 def fetch_x_news(
@@ -1117,12 +1231,17 @@ def fetch_x_news(
     hiphop_filter: Optional[FilterFn] = None,
     exclude_filter: Optional[Callable[[dict], bool]] = None,
 ) -> list[dict]:
-    """按配置抓取 X 音乐博主动态：优先 JustOneAPI 列表接口（单次调用拉全），自动兜底免费 FxTwitter。"""
+    """按配置抓取 X 音乐博主动态：JustOneAPI 列表优先；若列表 301 则免费 FxTwitter + JustOneAPI 定点补抓失败号。"""
     cfg = load_x_config()
     handles = [h.lstrip("@").strip() for h in (cfg.get("handles") or []) if str(h).strip()]
     mixed_handles = [h.lstrip("@").strip() for h in (cfg.get("mixed_handles") or []) if str(h).strip()]
     list_ids = [str(lid).strip() for lid in (cfg.get("list_ids") or []) if str(lid).strip()]
     rss_feeds = [str(u).strip() for u in (cfg.get("rss_feeds") or []) if str(u).strip().startswith("http")]
+    configured_rest_ids = {
+        str(k).lstrip("@").strip().lower(): str(v).strip()
+        for k, v in (cfg.get("handle_rest_ids") or {}).items()
+        if str(k).strip() and str(v).strip()
+    }
 
     canonical_handles = {h.lower(): h for h in (handles + mixed_handles)}
     pure_handle_set = {h.lower() for h in handles}
@@ -1177,28 +1296,31 @@ def fetch_x_news(
 
     collected: list[dict] = []
 
-    # 2) JustOneAPI 公开 X List 通道（每小时仅 1 次请求拉全全部列表博主，最省钱稳定）
+    # 2) JustOneAPI 公开 X List 通道（成功时 1 次请求拉全，最省钱）
     justoneapi_token = os.getenv("JUSTONEAPI_TOKEN", "").strip()
+    justoneapi_fatal = False
     if justoneapi_token and list_ids:
         for lid in list_ids:
-            collected.extend(
-                _fetch_justoneapi_list_posts(
-                    client,
-                    token=justoneapi_token,
-                    list_id=lid,
-                    limit=max_per_list,
-                    hiphop_handles=pure_handle_set,
-                    mixed_handles=mixed_handle_set,
-                    filter_unknown_handles=False,
-                    canonical_handles=canonical_handles,
-                    hiphop_filter=hiphop_filter,
-                    exclude_filter=exclude_filter,
-                )
+            list_items, fatal = _fetch_justoneapi_list_posts(
+                client,
+                token=justoneapi_token,
+                list_id=lid,
+                limit=max_per_list,
+                hiphop_handles=pure_handle_set,
+                mixed_handles=mixed_handle_set,
+                filter_unknown_handles=False,
+                canonical_handles=canonical_handles,
+                hiphop_filter=hiphop_filter,
+                exclude_filter=exclude_filter,
             )
+            collected.extend(list_items)
+            if fatal:
+                justoneapi_fatal = True
+                break
         if not collected:
-            print("  [X] JustOneAPI 本次未返回有效推文，自动回退至免费 FxTwitter 通道")
+            print("  [X] JustOneAPI 列表接口暂未返回数据，切换至「免费 FxTwitter + JustOneAPI 失败号补抓」混合模式")
 
-    # 3) 零 API 费用方案：RSSHub（如已配） + 自定义 RSS + 免费 FxTwitter（自动兜底）
+    # 3) 零 API 费用方案：RSSHub（如已配） + 自定义 RSS
     rsshub_base = os.getenv("RSSHUB_BASE_URL", "").strip().rstrip("/")
 
     if not collected and rsshub_base:
@@ -1270,36 +1392,66 @@ def fetch_x_news(
             )
         )
 
-    # 路线 1 兜底：免费 FxTwitter API v2 + RSS
+    # 4) 混合模式：免费 FxTwitter 全量抓取 + 仅对失败账号用 JustOneAPI (100/100 健康度) 定点补抓
+    failed_handles: list[tuple[str, bool]] = []
     if not collected and use_fxtwitter and (handles or mixed_handles):
         total = len(handles) + len(mixed_handles)
         print(f"Fetching [X-fxtwitter] {total} handles ({len(handles)} hip-hop + {len(mixed_handles)} mixed)")
         for h in handles:
-            collected.extend(
-                _fetch_fxtwitter_handle(
-                    client,
-                    handle=h,
-                    limit=max_per_handle,
-                    apply_hiphop_filter=filter_handles,
-                    hiphop_filter=hiphop_filter,
-                    enrich_fx_api=enrich_fx_api,
-                    exclude_filter=exclude_filter,
-                )
+            got = _fetch_fxtwitter_handle(
+                client,
+                handle=h,
+                limit=max_per_handle,
+                apply_hiphop_filter=filter_handles,
+                hiphop_filter=hiphop_filter,
+                enrich_fx_api=enrich_fx_api,
+                exclude_filter=exclude_filter,
             )
+            if got:
+                collected.extend(got)
+            else:
+                failed_handles.append((h, filter_handles))
             time.sleep(0.35)
         for h in mixed_handles:
-            collected.extend(
-                _fetch_fxtwitter_handle(
-                    client,
-                    handle=h,
-                    limit=max_per_handle,
-                    apply_hiphop_filter=True,
-                    hiphop_filter=hiphop_filter,
-                    enrich_fx_api=enrich_fx_api,
-                    exclude_filter=exclude_filter,
-                )
+            got = _fetch_fxtwitter_handle(
+                client,
+                handle=h,
+                limit=max_per_handle,
+                apply_hiphop_filter=True,
+                hiphop_filter=hiphop_filter,
+                enrich_fx_api=enrich_fx_api,
+                exclude_filter=exclude_filter,
             )
+            if got:
+                collected.extend(got)
+            else:
+                failed_handles.append((h, True))
             time.sleep(0.35)
+
+    # 仅针对 FxTwitter 抓失败的账号（单次最多补抓 6 个，严格控费）调用 JustOneAPI 高健康度用户接口
+    if failed_handles and justoneapi_token and not justoneapi_fatal:
+        max_backfill = int(cfg.get("max_justoneapi_backfill_per_run", 6))
+        targets = failed_handles[:max_backfill]
+        print(f"Backfilling {len(targets)} failed handle(s) via JustOneAPI: {[f'@{h}' for h, _ in targets]}")
+        for h, apply_hh in targets:
+            rest_id = _resolve_x_rest_id(client, h, configured_rest_ids)
+            if not rest_id:
+                print(f"  [SKIP] JustOneAPI @{h}: 无法解析数字 Rest ID")
+                continue
+            got, fatal = _fetch_justoneapi_user_posts(
+                client,
+                token=justoneapi_token,
+                handle=h,
+                rest_id=rest_id,
+                limit=max_per_handle,
+                apply_hiphop_filter=apply_hh,
+                canonical_handles=canonical_handles,
+                hiphop_filter=hiphop_filter,
+                exclude_filter=exclude_filter,
+            )
+            collected.extend(got)
+            if fatal:
+                break
 
     if not collected:
         print("  [X] 未获取到 X 博主推文（请检查 config/x_accounts.json 与 JUSTONEAPI_TOKEN）")
