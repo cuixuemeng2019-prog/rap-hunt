@@ -1,6 +1,8 @@
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -12,6 +14,8 @@ const LIVE_DATA_FILES = new Set(['news.json', 'flash.json', 'releases.json', 're
 const RAW_DATA_BASE = 'https://raw.githubusercontent.com/cuixuemeng2019-prog/rap-hunt/main/data/';
 const DATA_CACHE_TTL_MS = 5 * 60 * 1000;
 const dataCache = new Map();
+const refreshingData = new Set();
+const staticCache = new Map();
 
 const BLOCKED_FILES = new Set([
   'server.mjs',
@@ -44,12 +48,56 @@ const MIME_TYPES = {
   '.ttf': 'font/ttf',
 };
 
-async function fetchLiveData(filename) {
-  const now = Date.now();
-  const cached = dataCache.get(filename);
-  if (cached && now - cached.fetchedAt < DATA_CACHE_TTL_MS) {
-    return cached.body;
+const COMPRESSIBLE_EXTS = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg']);
+
+function buildCompressedEntry(rawBuf, compressible) {
+  const etag = `"${crypto.createHash('sha1').update(rawBuf).digest('hex').slice(0, 16)}"`;
+  if (!compressible || rawBuf.length < 512) {
+    return { raw: rawBuf, br: null, gz: null, etag };
   }
+  const br = zlib.brotliCompressSync(rawBuf, {
+    params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 },
+  });
+  const gz = zlib.gzipSync(rawBuf, { level: 6 });
+  return { raw: rawBuf, br, gz, etag };
+}
+
+function sendEntry(req, res, entry, { contentType, cacheControl }) {
+  const baseHeaders = {
+    'Content-Type': contentType,
+    'Cache-Control': cacheControl,
+    ETag: entry.etag,
+    'X-Content-Type-Options': 'nosniff',
+  };
+  if (entry.br || entry.gz) {
+    baseHeaders.Vary = 'Accept-Encoding';
+  }
+
+  const ifNoneMatch = req.headers['if-none-match'];
+  if (ifNoneMatch && ifNoneMatch.includes(entry.etag)) {
+    res.writeHead(304, baseHeaders);
+    res.end();
+    return;
+  }
+
+  const acceptEnc = String(req.headers['accept-encoding'] || '');
+  let body = entry.raw;
+  if (entry.br && /\bbr\b/i.test(acceptEnc)) {
+    body = entry.br;
+    baseHeaders['Content-Encoding'] = 'br';
+  } else if (entry.gz && /\bgzip\b/i.test(acceptEnc)) {
+    body = entry.gz;
+    baseHeaders['Content-Encoding'] = 'gzip';
+  }
+
+  baseHeaders['Content-Length'] = String(body.length);
+  res.writeHead(200, baseHeaders);
+  res.end(req.method === 'HEAD' ? undefined : body);
+}
+
+async function refreshLiveDataInBackground(filename) {
+  if (refreshingData.has(filename)) return;
+  refreshingData.add(filename);
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
@@ -61,14 +109,59 @@ async function fetchLiveData(filename) {
     if (resp.ok) {
       const buf = Buffer.from(await resp.arrayBuffer());
       JSON.parse(buf.toString('utf8'));
-      dataCache.set(filename, { body: buf, fetchedAt: now });
-      return buf;
+      const entry = buildCompressedEntry(buf, true);
+      dataCache.set(filename, { entry, fetchedAt: Date.now() });
     }
   } catch {
-    // Fall back to cached or local JSON
+    // Keep existing cached/local entry on transient upstream failure
+  } finally {
+    refreshingData.delete(filename);
   }
-  if (cached) return cached.body;
-  return fs.readFile(path.join(ROOT, 'data', filename));
+}
+
+async function getLiveDataEntry(filename) {
+  const now = Date.now();
+  const cached = dataCache.get(filename);
+  if (cached) {
+    // Stale-While-Revalidate: return memory cache immediately, refresh upstream asynchronously
+    if (now - cached.fetchedAt >= DATA_CACHE_TTL_MS) {
+      refreshLiveDataInBackground(filename);
+    }
+    return cached.entry;
+  }
+
+  // Fallback: load local bundled JSON immediately and trigger background refresh
+  const localBuf = await fs.readFile(path.join(ROOT, 'data', filename));
+  const entry = buildCompressedEntry(localBuf, true);
+  dataCache.set(filename, { entry, fetchedAt: 0 });
+  refreshLiveDataInBackground(filename);
+  return entry;
+}
+
+async function prewarmDataCache() {
+  await Promise.all(
+    [...LIVE_DATA_FILES].map(async (filename) => {
+      try {
+        const localBuf = await fs.readFile(path.join(ROOT, 'data', filename));
+        const entry = buildCompressedEntry(localBuf, true);
+        dataCache.set(filename, { entry, fetchedAt: 0 });
+        refreshLiveDataInBackground(filename);
+      } catch {
+        // Ignore missing local file
+      }
+    })
+  );
+}
+
+async function getStaticEntry(absPath, ext, stat) {
+  const cached = staticCache.get(absPath);
+  if (cached && cached.mtimeMs === stat.mtimeMs && cached.size === stat.size) {
+    return cached.entry;
+  }
+  const rawBuf = await fs.readFile(absPath);
+  const entry = buildCompressedEntry(rawBuf, COMPRESSIBLE_EXTS.has(ext));
+  staticCache.set(absPath, { mtimeMs: stat.mtimeMs, size: stat.size, entry });
+  return entry;
 }
 
 function send404(res) {
@@ -107,14 +200,13 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // Serve hourly-updated data JSONs from GitHub raw with 5-min cache and local fallback
+    // Serve hourly-updated data JSONs with pre-compressed br/gzip, ETag 304, and non-blocking SWR
     if (segments.length === 2 && segments[0] === 'data' && LIVE_DATA_FILES.has(segments[1])) {
-      const body = await fetchLiveData(segments[1]);
-      res.writeHead(200, {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'public, max-age=120',
+      const entry = await getLiveDataEntry(segments[1]);
+      sendEntry(req, res, entry, {
+        contentType: 'application/json; charset=utf-8',
+        cacheControl: 'public, max-age=60, stale-while-revalidate=300',
       });
-      res.end(method === 'HEAD' ? undefined : body);
       return;
     }
 
@@ -136,21 +228,18 @@ const server = http.createServer(async (req, res) => {
       ext === '.html' || segments[0] === 'firebase-applet-config.json'
         ? 'no-cache'
         : ext === '.woff2' || ext === '.png' || ext === '.jpg' || ext === '.webp'
-        ? 'public, max-age=86400'
-        : 'public, max-age=300';
+        ? 'public, max-age=604800, immutable'
+        : 'public, max-age=300, stale-while-revalidate=86400';
 
-    const body = await fs.readFile(absPath);
-    res.writeHead(200, {
-      'Content-Type': contentType,
-      'Cache-Control': cacheControl,
-      'X-Content-Type-Options': 'nosniff',
-    });
-    res.end(method === 'HEAD' ? undefined : body);
+    const entry = await getStaticEntry(absPath, ext, stat);
+    sendEntry(req, res, entry, { contentType, cacheControl });
   } catch {
     send404(res);
   }
 });
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`DopeMusicCN listening on http://0.0.0.0:${PORT}`);
+prewarmDataCache().finally(() => {
+  server.listen(PORT, '0.0.0.0', () => {
+    console.log(`DopeMusicCN listening on http://0.0.0.0:${PORT}`);
+  });
 });

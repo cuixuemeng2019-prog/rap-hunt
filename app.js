@@ -363,9 +363,11 @@ function collectItemImages(item) {
   return imgs;
 }
 
-async function loadJsonSafe(path, fallback = []) {
+async function loadJsonSafe(path, fallback = [], { force = false } = {}) {
   try {
-    const res = await fetch(`${path}?t=${Date.now()}`, { cache: 'no-store' });
+    const url = force ? `${path}?t=${Date.now()}` : path;
+    const opts = force ? { cache: 'no-store' } : {};
+    const res = await fetch(url, opts);
     if (!res.ok) return fallback;
     return await res.json();
   } catch {
@@ -493,54 +495,168 @@ function applyCmsOverlay() {
   };
 }
 
-async function loadAllData() {
+const FEED_CACHE_KEY = 'raphunt_feed_cache_v1';
+const FEED_CACHE_MAX_AGE_MS = 30 * 60 * 1000;
+
+function readFeedSessionCache() {
+  try {
+    const raw = sessionStorage.getItem(FEED_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    if (Date.now() - Number(parsed.savedAt || 0) > FEED_CACHE_MAX_AGE_MS) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writeFeedSessionCache() {
+  try {
+    sessionStorage.setItem(
+      FEED_CACHE_KEY,
+      JSON.stringify({
+        savedAt: Date.now(),
+        news: state.rawData.news,
+        flash: state.rawData.flash,
+        releases: state.rawData.releases,
+        reviews: state.rawData.reviews,
+      })
+    );
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function applyNewsAndFlashPair(rawNews, rawFlash) {
+  const newsArr = Array.isArray(rawNews) ? rawNews : null;
+  const flashArr = Array.isArray(rawFlash) ? rawFlash : null;
+  const legacyXFromNews = newsArr ? newsArr.filter(isXItem) : [];
+  if (newsArr) {
+    state.rawData.news = dedupeByUrl(newsArr.filter((it) => !isXItem(it)));
+  }
+  if (flashArr) {
+    state.rawData.flash = dedupeByUrl([...flashArr, ...legacyXFromNews]);
+  } else if (legacyXFromNews.length) {
+    state.rawData.flash = dedupeByUrl([...state.rawData.flash, ...legacyXFromNews]);
+  }
+}
+
+async function loadAllData({ force = false } = {}) {
   const statusEl = document.getElementById('statusText');
   if (statusEl) statusEl.textContent = '正在同步最新说唱数据…';
 
-  const reqs = [
-    loadJsonSafe('./data/news.json', []),
-    loadJsonSafe('./data/flash.json', []),
-    loadJsonSafe('./data/reviews.json', []),
-    loadJsonSafe('./data/releases.json', []),
-  ];
+  // Sync any already-loaded CMS items immediately; never block first paint on Firestore
+  if (window.DopeAuth && typeof window.DopeAuth.getCachedCmsItems === 'function') {
+    const cachedCms = window.DopeAuth.getCachedCmsItems();
+    if (Array.isArray(cachedCms) && cachedCms.length) {
+      state.cmsItems = cachedCms;
+    }
+  }
+  if (force && window.DopeAuth && typeof window.DopeAuth.loadPublishedCmsItems === 'function') {
+    window.DopeAuth.loadPublishedCmsItems({ force: true }).catch(() => {});
+  }
+
+  // 1) Instant 0ms paint from sessionStorage cache on regular refresh
+  if (!force) {
+    const cached = readFeedSessionCache();
+    if (cached && (cached.news?.length || cached.flash?.length || cached.releases?.length || cached.reviews?.length)) {
+      state.rawData = {
+        news: Array.isArray(cached.news) ? cached.news : [],
+        flash: Array.isArray(cached.flash) ? cached.flash : [],
+        releases: Array.isArray(cached.releases) ? cached.releases : [],
+        reviews: Array.isArray(cached.reviews) ? cached.reviews : [],
+      };
+      applyCmsOverlay();
+      render();
+    }
+  }
+
+  const fetchOpts = { force };
+
+  // 2) Priority-tiered parallel fetching so above-the-fold content renders immediately
   if (PAGE_MODE === 'flash') {
-    reqs.push(loadJsonSafe('./config/x_accounts.json', null));
+    const flashP = loadJsonSafe('./data/flash.json', [], fetchOpts);
+    const newsP = loadJsonSafe('./data/news.json', [], fetchOpts);
+
+    const rawFlash = await flashP;
+    applyNewsAndFlashPair(null, rawFlash);
+    applyCmsOverlay();
+    render();
+
+    const rawNews = await newsP;
+    applyNewsAndFlashPair(rawNews, rawFlash);
+    applyCmsOverlay();
+    render();
+    writeFeedSessionCache();
+    return;
   }
 
-  const cmsPromise =
-    window.DopeAuth && typeof window.DopeAuth.loadPublishedCmsItems === 'function'
-      ? window.DopeAuth.loadPublishedCmsItems({ force: true }).catch(() => [])
-      : Promise.resolve(
-          window.DopeAuth && typeof window.DopeAuth.getCachedCmsItems === 'function'
-            ? window.DopeAuth.getCachedCmsItems()
-            : []
-        );
+  if (state.tab === 'releases') {
+    const releasesP = loadJsonSafe('./data/releases.json', [], fetchOpts);
+    const bgP = Promise.all([
+      loadJsonSafe('./data/news.json', [], fetchOpts),
+      loadJsonSafe('./data/flash.json', [], fetchOpts),
+      loadJsonSafe('./data/reviews.json', [], fetchOpts),
+    ]);
 
-  const [results, cmsItems] = await Promise.all([Promise.all(reqs), cmsPromise]);
-  const [rawNews, rawFlash, reviews, releases, xConfig] = results;
-  const newsArr = Array.isArray(rawNews) ? rawNews : [];
-  const flashArr = Array.isArray(rawFlash) ? rawFlash : [];
+    const releases = await releasesP;
+    state.rawData.releases = dedupeReleasesClient(Array.isArray(releases) ? releases : []);
+    applyCmsOverlay();
+    render();
 
-  // 严格分离：任何 X 推文一律归入 flash，官方媒体网站文章归入 news
-  const legacyXFromNews = newsArr.filter(isXItem);
-  const officialNews = dedupeByUrl(newsArr.filter((it) => !isXItem(it)));
-  const allFlash = dedupeByUrl([...flashArr, ...legacyXFromNews]);
-
-  state.rawData = {
-    news: officialNews,
-    flash: allFlash,
-    reviews: dedupeByUrl(Array.isArray(reviews) ? reviews : []),
-    releases: dedupeReleasesClient(Array.isArray(releases) ? releases : []),
-  };
-  if (Array.isArray(cmsItems) && cmsItems.length) {
-    state.cmsItems = cmsItems;
-  }
-  if (xConfig && typeof xConfig === 'object') {
-    state.xConfig = xConfig;
+    const [rawNews, rawFlash, reviews] = await bgP;
+    applyNewsAndFlashPair(rawNews, rawFlash);
+    state.rawData.reviews = dedupeByUrl(Array.isArray(reviews) ? reviews : []);
+    applyCmsOverlay();
+    render();
+    writeFeedSessionCache();
+    return;
   }
 
+  if (state.tab === 'reviews') {
+    const reviewsP = loadJsonSafe('./data/reviews.json', [], fetchOpts);
+    const bgP = Promise.all([
+      loadJsonSafe('./data/news.json', [], fetchOpts),
+      loadJsonSafe('./data/flash.json', [], fetchOpts),
+      loadJsonSafe('./data/releases.json', [], fetchOpts),
+    ]);
+
+    const reviews = await reviewsP;
+    state.rawData.reviews = dedupeByUrl(Array.isArray(reviews) ? reviews : []);
+    applyCmsOverlay();
+    render();
+
+    const [rawNews, rawFlash, releases] = await bgP;
+    applyNewsAndFlashPair(rawNews, rawFlash);
+    state.rawData.releases = dedupeReleasesClient(Array.isArray(releases) ? releases : []);
+    applyCmsOverlay();
+    render();
+    writeFeedSessionCache();
+    return;
+  }
+
+  // Default home tab: prioritize news + flash first, then load releases + reviews in parallel
+  const primaryP = Promise.all([
+    loadJsonSafe('./data/news.json', [], fetchOpts),
+    loadJsonSafe('./data/flash.json', [], fetchOpts),
+  ]);
+  const secondaryP = Promise.all([
+    loadJsonSafe('./data/releases.json', [], fetchOpts),
+    loadJsonSafe('./data/reviews.json', [], fetchOpts),
+  ]);
+
+  const [rawNews, rawFlash] = await primaryP;
+  applyNewsAndFlashPair(rawNews, rawFlash);
   applyCmsOverlay();
   render();
+
+  const [releases, reviews] = await secondaryP;
+  state.rawData.releases = dedupeReleasesClient(Array.isArray(releases) ? releases : []);
+  state.rawData.reviews = dedupeByUrl(Array.isArray(reviews) ? reviews : []);
+  applyCmsOverlay();
+  render();
+  writeFeedSessionCache();
 }
 
 function updateNavCounts() {
@@ -2385,7 +2501,7 @@ document.getElementById('bookmarkFilterBtn')?.addEventListener('click', () => {
   render();
 });
 
-document.getElementById('reloadBtn')?.addEventListener('click', loadAllData);
+document.getElementById('reloadBtn')?.addEventListener('click', () => loadAllData({ force: true }));
 document.getElementById('closeDrawer')?.addEventListener('click', () => closeDrawer());
 document.getElementById('drawerOverlay')?.addEventListener('click', () => closeDrawer());
 
