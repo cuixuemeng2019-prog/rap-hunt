@@ -61,6 +61,7 @@ jobs:
           X_USER_ACCESS_TOKEN: ${{ secrets.X_USER_ACCESS_TOKEN }}
           X_USER_ID: ${{ secrets.X_USER_ID }}
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          JUSTONEAPI_TOKEN: ${{ secrets.JUSTONEAPI_TOKEN }}
           RSSHUB_BASE_URL: ${{ vars.RSSHUB_BASE_URL }}
         run: python scripts/fetch_news_and_reviews.py
 

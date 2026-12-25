@@ -5,7 +5,9 @@
   "include_home_timeline": false,
   "filter_hiphop_for_handles": false,
   "filter_hiphop_for_lists": true,
-  "list_ids": [],
+  "list_ids": [
+    "2136476390593835219"
+  ],
   "handles": [
     "HipHopDX",
     "XXL",
@@ -28,7 +30,7 @@
     "RollingStone"
   ],
   "rss_feeds": [],
-  "max_tweets_per_handle": 5,
-  "max_tweets_per_list": 25,
+  "max_tweets_per_handle": 8,
+  "max_tweets_per_list": 45,
   "max_following_tweets": 30
 }

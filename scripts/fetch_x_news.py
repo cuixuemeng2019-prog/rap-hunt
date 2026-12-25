@@ -25,6 +25,7 @@ from bs4 import BeautifulSoup
 CONFIG_PATH = Path("config/x_accounts.json")
 X_API_BASE = "https://api.x.com/2"
 FX_API_BASE = "https://api.fxtwitter.com"
+JUSTONEAPI_BASE = "https://api.justoneapi.com"
 
 FilterFn = Callable[[str, str, str, Optional[list[str]], Optional[list[dict]]], bool]
 
@@ -798,20 +799,338 @@ def _fetch_via_bearer_handles(
     return items
 
 
+def _unwrap_graphql_tweet(node: object) -> Optional[dict]:
+    """解包 X GraphQL 中的 Tweet / TweetWithVisibilityResults 节点。"""
+    if not isinstance(node, dict):
+        return None
+    if node.get("__typename") == "TweetWithVisibilityResults" and isinstance(node.get("tweet"), dict):
+        node = node["tweet"]
+    if node.get("__typename") == "TweetTombstone":
+        return None
+    if not isinstance(node.get("legacy"), dict) and not node.get("rest_id"):
+        return None
+    return node
+
+
+def _extract_graphql_user(tw: dict) -> tuple[str, str, str]:
+    """从 X GraphQL Tweet 节点提取 (screen_name, display_name, avatar_url)。"""
+    user_res = ((tw.get("core") or {}).get("user_results") or {}).get("result") or {}
+    if not isinstance(user_res, dict):
+        return "", "", ""
+    u_legacy = user_res.get("legacy") or {}
+    u_core = user_res.get("core") or {}
+    u_avatar = user_res.get("avatar") or {}
+    screen_name = str(u_core.get("screen_name") or u_legacy.get("screen_name") or "").strip()
+    display_name = str(u_core.get("name") or u_legacy.get("name") or screen_name).strip()
+    avatar_url = str(
+        u_avatar.get("image_url")
+        or u_legacy.get("profile_image_url_https")
+        or ""
+    ).strip()
+    if avatar_url.endswith("_normal.jpg"):
+        avatar_url = avatar_url[:-11] + "_400x400.jpg"
+    return screen_name, display_name, avatar_url
+
+
+def _extract_graphql_media(legacy: dict) -> list[tuple[str, str, str]]:
+    """提取 X GraphQL 推文中的媒体列表 [(url, media_kind, alt_text)]。"""
+    media_list = (
+        ((legacy.get("extended_entities") or {}).get("media"))
+        or ((legacy.get("entities") or {}).get("media"))
+        or []
+    )
+    out: list[tuple[str, str, str]] = []
+    seen: set[str] = set()
+    for m in media_list:
+        if not isinstance(m, dict):
+            continue
+        mtype = str(m.get("type") or "photo").lower()
+        url = str(m.get("media_url_https") or m.get("media_url") or "").strip()
+        if not url.startswith("http") or url in seen:
+            continue
+        seen.add(url)
+        kind = "video" if mtype in ("video", "animated_gif") else "photo"
+        alt = str(m.get("ext_alt_text") or "").strip()
+        out.append((url, kind, alt))
+    return out
+
+
+def _extract_graphql_text(tw: dict) -> str:
+    """提取 X GraphQL 推文的完整正文（兼容长推文 note_tweet 与普通 full_text）。"""
+    note_res = ((tw.get("note_tweet") or {}).get("note_tweet_results") or {}).get("result") or {}
+    if isinstance(note_res, dict) and note_res.get("text"):
+        return str(note_res["text"])
+    legacy = tw.get("legacy") or {}
+    return str(legacy.get("full_text") or legacy.get("text") or "")
+
+
+def _parse_justoneapi_tweet_result(
+    raw_result: object,
+    canonical_handles: Optional[dict[str, str]] = None,
+) -> Optional[dict]:
+    """将 JustOneAPI /api/twitter/get-list-posts/v1 返回的单条 tweet_results.result 转为标准 X 快讯。"""
+    tw = _unwrap_graphql_tweet(raw_result)
+    if not tw:
+        return None
+    legacy = tw.get("legacy") or {}
+    if not isinstance(legacy, dict):
+        return None
+
+    # 跳过纯转发（Retweet）和回复贴，仅保留原创与引用推文
+    if legacy.get("retweeted_status_result"):
+        return None
+    if legacy.get("in_reply_to_status_id_str") or legacy.get("in_reply_to_user_id_str"):
+        return None
+
+    raw_text = _extract_graphql_text(tw)
+    if raw_text.lstrip().startswith("RT @"):
+        return None
+
+    screen_name, display_name, avatar_url = _extract_graphql_user(tw)
+    if not screen_name:
+        return None
+    if canonical_handles:
+        screen_name = canonical_handles.get(screen_name.lower(), screen_name)
+
+    tw_id = str(tw.get("rest_id") or legacy.get("id_str") or "").strip()
+    if not tw_id:
+        return None
+    tw_url = f"https://x.com/{screen_name}/status/{tw_id}"
+
+    blocks: list[dict] = []
+    images: list[str] = []
+    seen_imgs: set[str] = set()
+
+    def _add_img(url: str, alt: str = "", media_kind: str = "photo"):
+        u = (url or "").strip()
+        if u.startswith("http") and u not in seen_imgs:
+            seen_imgs.add(u)
+            images.append(u)
+            blocks.append({"type": "image", "url": u, "alt": alt, "media_kind": media_kind})
+
+    # 1) 正文
+    title = ""
+    summary = ""
+    full_text = _clean_tweet_text(raw_text)
+    if full_text:
+        for para in [p.strip() for p in re.split(r"\n{2,}", raw_text) if p.strip()]:
+            clean_p = _clean_tweet_text(para)
+            if clean_p:
+                blocks.append({"type": "text", "content": clean_p})
+        if not blocks:
+            blocks.append({"type": "text", "content": full_text})
+        title = _make_title_from_tweet(f"@{screen_name}", full_text)
+        summary = full_text[:220]
+
+    # 2) 原推高清图片与视频封面
+    for m_url, m_kind, m_alt in _extract_graphql_media(legacy):
+        default_alt = f"@{screen_name} 视频封面" if m_kind == "video" else f"@{screen_name} 推文配图"
+        _add_img(m_url, alt=m_alt or default_alt, media_kind=m_kind)
+
+    # 3) 引用推文（Quote Tweet）
+    quote_dict = None
+    quoted_tw = _unwrap_graphql_tweet((tw.get("quoted_status_result") or {}).get("result"))
+    if quoted_tw:
+        q_legacy = quoted_tw.get("legacy") or {}
+        q_screen, q_name, q_avatar = _extract_graphql_user(quoted_tw)
+        if canonical_handles and q_screen:
+            q_screen = canonical_handles.get(q_screen.lower(), q_screen)
+        q_text = _clean_tweet_text(_extract_graphql_text(quoted_tw))
+        q_id = str(quoted_tw.get("rest_id") or q_legacy.get("id_str") or "").strip()
+        q_url = f"https://x.com/{q_screen}/status/{q_id}" if (q_screen and q_id) else ""
+        q_media = _extract_graphql_media(q_legacy)
+        q_images = [u for u, _, _ in q_media]
+        if q_text or q_images:
+            quote_dict = {
+                "author_name": q_name or q_screen,
+                "handle": f"@{q_screen}" if q_screen else "",
+                "avatar": q_avatar,
+                "text": q_text,
+                "url": q_url,
+                "images": q_images[:4],
+            }
+        if q_text:
+            prefix = f"引用 @{q_screen}：" if q_screen else "引用推文："
+            blocks.append({"type": "text", "content": f"{prefix}{q_text}"})
+        for m_url, m_kind, m_alt in q_media:
+            _add_img(m_url, alt=m_alt or f"@{q_screen or screen_name} 引用推文配图", media_kind=m_kind)
+        if not title and q_text:
+            title = _make_title_from_tweet(f"@{screen_name}", q_text)
+        if not summary and q_text:
+            summary = q_text[:220]
+
+    if not title or (len(title) < 12 and not images):
+        return None
+
+    # 4) 发布时间
+    published = datetime.now(timezone.utc).isoformat()
+    created_at = legacy.get("created_at")
+    if created_at:
+        try:
+            dt = parsedate_to_datetime(str(created_at))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            published = dt.astimezone(timezone.utc).isoformat()
+        except Exception:
+            pass
+
+    likes = int(legacy.get("favorite_count") or 0)
+    reposts = int(legacy.get("retweet_count") or 0)
+    replies = int(legacy.get("reply_count") or 0)
+
+    item = {
+        "id": tw_url,
+        "title": title,
+        "url": tw_url,
+        "source": f"@{screen_name}",
+        "source_type": "x",
+        "published_at": published,
+        "summary": summary or title,
+        "image": images[0] if images else None,
+        "image_type": "article" if images else "none",
+        "content_blocks": blocks,
+        "category": "flash",
+        "tags": ["X快讯"],
+        "author_name": display_name or screen_name,
+        "likes": likes,
+        "retweets": reposts,
+        "replies": replies,
+        "engagement": likes + reposts * 2,
+    }
+    if avatar_url:
+        item["author_avatar"] = avatar_url
+    if quote_dict:
+        item["quote"] = quote_dict
+    return item
+
+
+def _fetch_justoneapi_list_posts(
+    client: httpx.Client,
+    token: str,
+    list_id: str,
+    limit: int = 40,
+    hiphop_handles: Optional[set[str]] = None,
+    mixed_handles: Optional[set[str]] = None,
+    filter_unknown_handles: bool = False,
+    canonical_handles: Optional[dict[str, str]] = None,
+    hiphop_filter: Optional[FilterFn] = None,
+    exclude_filter: Optional[Callable[[dict], bool]] = None,
+) -> list[dict]:
+    """调用 JustOneAPI /api/twitter/get-list-posts/v1 一次拉取公开 X List 的最新推文。"""
+    url = f"{JUSTONEAPI_BASE}/api/twitter/get-list-posts/v1"
+    params = {
+        "token": token,
+        "listId": list_id,
+        "limit": str(max(20, min(limit * 2, 100))),
+    }
+    print(f"Fetching [X-justoneapi] listId={list_id}")
+
+    payload = None
+    for attempt in range(1, 3):
+        try:
+            resp = client.get(url, params=params, timeout=95.0, follow_redirects=True)
+            resp.raise_for_status()
+            data = resp.json()
+            code = data.get("code")
+            if code == 0:
+                payload = data
+                break
+            msg = data.get("message") or ""
+            # 301 = 临时采集失败可重试一次；100/600/601/602 等鉴权或余额问题不重试
+            if code == 301 and attempt < 2:
+                print(f"  [RETRY] JustOneAPI listId={list_id} code=301 ({msg}), retrying...")
+                time.sleep(3.0)
+                continue
+            print(f"  [SKIP] JustOneAPI listId={list_id} code={code} ({msg})")
+            return []
+        except Exception as e:
+            if attempt < 2:
+                print(f"  [RETRY] JustOneAPI listId={list_id} error: {e}")
+                time.sleep(3.0)
+                continue
+            print(f"  [SKIP] JustOneAPI listId={list_id} failed: {e}")
+            return []
+
+    instructions = (
+        ((((payload or {}).get("data") or {}).get("data") or {}).get("list") or {})
+        .get("tweets_timeline", {})
+        .get("timeline", {})
+        .get("instructions")
+        or []
+    )
+
+    raw_tweet_results: list[object] = []
+    for ins in instructions:
+        if not isinstance(ins, dict):
+            continue
+        for entry in ins.get("entries") or []:
+            if not isinstance(entry, dict):
+                continue
+            content = entry.get("content") or {}
+            # 单条推文条目
+            item_content = content.get("itemContent") or {}
+            if isinstance(item_content, dict) and item_content.get("tweet_results"):
+                raw_tweet_results.append((item_content.get("tweet_results") or {}).get("result"))
+            # 模块条目（线程/对话）
+            for mod_item in content.get("items") or []:
+                mc = ((mod_item or {}).get("item") or {}).get("itemContent") or {}
+                if isinstance(mc, dict) and mc.get("tweet_results"):
+                    raw_tweet_results.append((mc.get("tweet_results") or {}).get("result"))
+
+    items: list[dict] = []
+    seen_urls: set[str] = set()
+    filtered_non_hiphop = 0
+    filtered_excluded = 0
+    pure_set = hiphop_handles or set()
+    mixed_set = mixed_handles or set()
+
+    for raw_res in raw_tweet_results:
+        if len(items) >= limit:
+            break
+        item = _parse_justoneapi_tweet_result(raw_res, canonical_handles=canonical_handles)
+        if not item or item["url"] in seen_urls:
+            continue
+        if exclude_filter is not None and exclude_filter(item):
+            filtered_excluded += 1
+            continue
+
+        author_key = item["source"].lstrip("@").lower()
+        need_hiphop_filter = (author_key in mixed_set) or (
+            filter_unknown_handles and author_key not in pure_set
+        )
+        if need_hiphop_filter and hiphop_filter is not None:
+            if not hiphop_filter(item["title"], item.get("summary", ""), "", None, item.get("content_blocks")):
+                filtered_non_hiphop += 1
+                continue
+
+        seen_urls.add(item["url"])
+        items.append(item)
+
+    print(
+        f"  [OK] JustOneAPI listId={list_id}: {len(items)} items "
+        f"(raw={len(raw_tweet_results)}, non-hiphop={filtered_non_hiphop}, excluded={filtered_excluded})"
+    )
+    return items
+
+
 def fetch_x_news(
     client: httpx.Client,
     hiphop_filter: Optional[FilterFn] = None,
     exclude_filter: Optional[Callable[[dict], bool]] = None,
 ) -> list[dict]:
-    """按配置抓取 X 音乐博主动态：路线 1 免费 FxTwitter RSS + API 补全；同时兼容 RSSHub 与官方 API。"""
+    """按配置抓取 X 音乐博主动态：优先 JustOneAPI 列表接口（单次调用拉全），自动兜底免费 FxTwitter。"""
     cfg = load_x_config()
     handles = [h.lstrip("@").strip() for h in (cfg.get("handles") or []) if str(h).strip()]
     mixed_handles = [h.lstrip("@").strip() for h in (cfg.get("mixed_handles") or []) if str(h).strip()]
     list_ids = [str(lid).strip() for lid in (cfg.get("list_ids") or []) if str(lid).strip()]
     rss_feeds = [str(u).strip() for u in (cfg.get("rss_feeds") or []) if str(u).strip().startswith("http")]
 
-    max_per_handle = int(cfg.get("max_tweets_per_handle", 5))
-    max_per_list = int(cfg.get("max_tweets_per_list", 25))
+    canonical_handles = {h.lower(): h for h in (handles + mixed_handles)}
+    pure_handle_set = {h.lower() for h in handles}
+    mixed_handle_set = {h.lower() for h in mixed_handles}
+
+    max_per_handle = int(cfg.get("max_tweets_per_handle", 8))
+    max_per_list = int(cfg.get("max_tweets_per_list", 40))
     max_following = int(cfg.get("max_following_tweets", 30))
     filter_handles = bool(cfg.get("filter_hiphop_for_handles", False))
     filter_lists = bool(cfg.get("filter_hiphop_for_lists", True))
@@ -857,11 +1176,33 @@ def fetch_x_news(
         )
         return items
 
-    # 2) 零 API 费用方案：RSSHub（如已配） + 自定义 RSS + 免费 FxTwitter RSS（路线 1）
     collected: list[dict] = []
+
+    # 2) JustOneAPI 公开 X List 通道（每小时仅 1 次请求拉全全部列表博主，最省钱稳定）
+    justoneapi_token = os.getenv("JUSTONEAPI_TOKEN", "").strip()
+    if justoneapi_token and list_ids:
+        for lid in list_ids:
+            collected.extend(
+                _fetch_justoneapi_list_posts(
+                    client,
+                    token=justoneapi_token,
+                    list_id=lid,
+                    limit=max_per_list,
+                    hiphop_handles=pure_handle_set,
+                    mixed_handles=mixed_handle_set,
+                    filter_unknown_handles=False,
+                    canonical_handles=canonical_handles,
+                    hiphop_filter=hiphop_filter,
+                    exclude_filter=exclude_filter,
+                )
+            )
+        if not collected:
+            print("  [X] JustOneAPI 本次未返回有效推文，自动回退至免费 FxTwitter 通道")
+
+    # 3) 零 API 费用方案：RSSHub（如已配） + 自定义 RSS + 免费 FxTwitter（自动兜底）
     rsshub_base = os.getenv("RSSHUB_BASE_URL", "").strip().rstrip("/")
 
-    if rsshub_base:
+    if not collected and rsshub_base:
         for lid in list_ids:
             collected.extend(
                 _parse_rss_feed(
@@ -930,7 +1271,7 @@ def fetch_x_news(
             )
         )
 
-    # 路线 1 核心：免费 FxTwitter RSS + 完整推文/多图 JSON 补全
+    # 路线 1 兜底：免费 FxTwitter API v2 + RSS
     if not collected and use_fxtwitter and (handles or mixed_handles):
         total = len(handles) + len(mixed_handles)
         print(f"Fetching [X-fxtwitter] {total} handles ({len(handles)} hip-hop + {len(mixed_handles)} mixed)")
@@ -962,11 +1303,16 @@ def fetch_x_news(
             time.sleep(0.35)
 
     if not collected:
-        print("  [X] 未获取到 X 博主推文（请检查 config/x_accounts.json 中的 handles）")
+        print("  [X] 未获取到 X 博主推文（请检查 config/x_accounts.json 与 JUSTONEAPI_TOKEN）")
 
     deduped = []
     seen = set()
     for it in collected:
+        src = str(it.get("source") or "")
+        if src.startswith("@"):
+            canon = canonical_handles.get(src[1:].lower())
+            if canon:
+                it["source"] = f"@{canon}"
         if it["url"] in seen:
             continue
         seen.add(it["url"])

@@ -1410,6 +1410,7 @@ def main():
         dedupe_sort_translate(
             "flash.json",
             x_news,
+            max_items=120,
             keep_x_only=True,
             legacy_fallback_path=DATA_DIR / "news.json",
         )
