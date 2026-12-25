@@ -1238,6 +1238,7 @@ def dedupe_sort_translate(
     filename: str,
     items: list[dict],
     *,
+    max_items: int = MAX_SAVED_ITEMS,
     keep_x_only: bool = False,
     exclude_x: bool = False,
     legacy_fallback_path: Optional[Path] = None,
@@ -1254,7 +1255,7 @@ def dedupe_sort_translate(
     unique_items = merge_with_existing(
         out_path,
         unique_items,
-        max_items=MAX_SAVED_ITEMS,
+        max_items=max_items,
         keep_x_only=keep_x_only,
         exclude_x=exclude_x,
         legacy_fallback_path=legacy_fallback_path,

@@ -1021,12 +1021,11 @@ def _fetch_justoneapi_list_posts(
     params = {
         "token": token,
         "listId": list_id,
-        "limit": str(max(20, min(limit * 2, 100))),
     }
     print(f"Fetching [X-justoneapi] listId={list_id}")
 
     payload = None
-    for attempt in range(1, 3):
+    for attempt in range(1, 4):
         try:
             resp = client.get(url, params=params, timeout=95.0, follow_redirects=True)
             resp.raise_for_status()
@@ -1036,17 +1035,17 @@ def _fetch_justoneapi_list_posts(
                 payload = data
                 break
             msg = data.get("message") or ""
-            # 301 = 临时采集失败可重试一次；100/600/601/602 等鉴权或余额问题不重试
-            if code == 301 and attempt < 2:
-                print(f"  [RETRY] JustOneAPI listId={list_id} code=301 ({msg}), retrying...")
-                time.sleep(3.0)
+            # 301 = 临时采集失败（不扣费）可重试；100/600/601/602 等鉴权或余额问题不重试
+            if code == 301 and attempt < 3:
+                print(f"  [RETRY] JustOneAPI listId={list_id} code=301 ({msg}), attempt {attempt}/3...")
+                time.sleep(3.0 * attempt)
                 continue
             print(f"  [SKIP] JustOneAPI listId={list_id} code={code} ({msg})")
             return []
         except Exception as e:
-            if attempt < 2:
+            if attempt < 3:
                 print(f"  [RETRY] JustOneAPI listId={list_id} error: {e}")
-                time.sleep(3.0)
+                time.sleep(3.0 * attempt)
                 continue
             print(f"  [SKIP] JustOneAPI listId={list_id} failed: {e}")
             return []
