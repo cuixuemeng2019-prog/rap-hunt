@@ -752,7 +752,7 @@ function renderHomeSidebar() {
   if (flashEl) {
     const flashes = state.data.flash.slice(0, 8);
     if (!flashes.length) {
-      flashEl.innerHTML = `<div class="empty-state" style="padding:28px 14px">暂无实时X推，待定时任务同步。</div>`;
+      flashEl.innerHTML = `<div class="empty-state" style="padding:28px 14px">暂无实时X，待定时任务同步。</div>`;
     } else {
       flashEl.innerHTML = flashes
         .map((item, idx) => {
@@ -983,24 +983,36 @@ function renderFeedRow(item, idx, activeKey) {
 
   if (activeKey === 'releases') {
     const displayTitle = formatReleaseDisplayTitle(item);
-    const subline = formatReleaseSubline(item);
+    const yearInfo = getReleaseYearInfo(item);
+    const yearLabel = yearInfo.yearText.replace(/年$/, '');
+    const rawGenre = String(item?.release_details?.genre || '').trim();
+    let genreLabel = 'HIP-HOP';
+    if (rawGenre) {
+      const parts = rawGenre.split(/[|/,]/).map((s) => s.trim()).filter(Boolean);
+      const preferred = parts.find((p) => /hip-?hop|r&b|trap|drill|soul|boom/i.test(p)) || parts[0];
+      if (preferred) genreLabel = preferred.toUpperCase();
+    }
+    const artistLabel = String(item?.release_details?.artist || item?.artist || splitReleaseTitleParts(item)[0] || '').trim();
     const fallbackHtml = `<div class="vinyl-monogram"><span class="vinyl-initials">${escapeHtml(
-      getInitials(item.artist || item.title)
-    )}</span><span class="vinyl-type">${escapeHtml((item.release_type || 'NEW').slice(0, 6))}</span></div>`;
+      getInitials(artistLabel || item.title)
+    )}</span><span class="vinyl-type">${escapeHtml((item.release_type || 'ALBUM').slice(0, 8))}</span></div>`;
     const cover = item.image
       ? `<img src="${escapeHtml(item.image)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(displayTitle)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
       : fallbackHtml;
 
     return `
-      <article data-idx="${idx}" class="feed-row feed-row-trigger">
-        <div class="release-cover">${cover}</div>
-        <div class="row-body">
-          <h3 class="row-title">${pinBadge}${escapeHtml(displayTitle)}</h3>
-          <div class="row-meta">
-            <span>${escapeHtml(subline)}</span>
-            ${saved ? '<span class="row-bookmark-star" title="已收藏">★</span>' : ''}
-          </div>
+      <article data-idx="${idx}" class="release-card feed-row-trigger">
+        <div class="release-card-cover">
+          ${cover}
+          ${item._pinned ? '<span class="pin-badge release-card-pin">置顶</span>' : ''}
+          ${saved ? '<span class="release-card-star" title="已收藏">★</span>' : ''}
         </div>
+        <div class="release-card-meta">
+          <span class="release-card-year">${escapeHtml(yearLabel)}</span>
+          <span class="release-card-genre">${escapeHtml(genreLabel)}</span>
+        </div>
+        <h3 class="release-card-title">${escapeHtml(displayTitle)}</h3>
+        ${artistLabel ? `<p class="release-card-artist">${escapeHtml(artistLabel)}</p>` : ''}
       </article>
     `;
   }
@@ -1089,7 +1101,13 @@ function renderHomePage() {
   renderTickerStrip();
   const heroUrls = renderHeroMosaic(state.data.news);
   renderSourceAndTags(baseList);
-  renderHomeSidebar();
+
+  const hideSidebar = state.tab === 'releases' || state.tab === 'reviews';
+  document.querySelector('.portal-grid')?.classList.toggle('is-single-col', hideSidebar);
+  document.querySelector('.portal-sidebar')?.classList.toggle('is-hidden', hideSidebar);
+  if (!hideSidebar) {
+    renderHomeSidebar();
+  }
 
   let filtered = filterList(baseList);
   const fullForDrawer = filtered;
@@ -1109,7 +1127,7 @@ function renderHomePage() {
   if (statusTextEl) {
     statusTextEl.textContent = `当前频道 ${filtered.length} 条${
       state.onlyBookmarked ? '收藏' : ''
-    } · 官方资讯 ${state.data.news.length} / 实时X推 ${state.data.flash.length} / 音乐分享 ${state.data.releases.length} / 音乐评论 ${state.data.reviews.length}`;
+    } · 官方资讯 ${state.data.news.length} / 实时X ${state.data.flash.length} / 音乐分享 ${state.data.releases.length} / 音乐评论 ${state.data.reviews.length}`;
   }
 
   const latestIso = filtered[0]?.published_at;
@@ -1302,7 +1320,7 @@ function renderFlashPage() {
   document.getElementById('searchClear')?.classList.toggle('is-hidden', !state.search);
   const statusTextEl = document.getElementById('statusText');
   if (statusTextEl) {
-    statusTextEl.textContent = `显示 ${filtered.length} 条实时X推（总计 ${baseList.length} 条，已与官方媒体资讯分离）`;
+    statusTextEl.textContent = `显示 ${filtered.length} 条实时X（总计 ${baseList.length} 条，已与官方媒体资讯分离）`;
   }
 
   const latestIso = filtered[0]?.published_at;
@@ -1313,7 +1331,7 @@ function renderFlashPage() {
 
   const container = document.getElementById('flashTimelineContainer');
   if (!visibleItems.length) {
-    container.innerHTML = `<div class="empty-state">当前筛选条件下暂无实时X推，试试点击「清除筛选」或查看全部博主。</div>`;
+    container.innerHTML = `<div class="empty-state">当前筛选条件下暂无实时X，试试点击「清除筛选」或查看全部博主。</div>`;
     document.getElementById('loadMoreWrap').classList.add('is-hidden');
     return;
   }
@@ -1376,7 +1394,7 @@ function renderFlashPage() {
   const remaining = filtered.length - visibleItems.length;
   if (remaining > 0) {
     loadMoreWrap.classList.remove('is-hidden');
-    document.getElementById('loadMoreBtn').textContent = `加载更多实时X推（剩余 ${remaining} 条）`;
+    document.getElementById('loadMoreBtn').textContent = `加载更多实时X（剩余 ${remaining} 条）`;
   } else {
     loadMoreWrap.classList.add('is-hidden');
   }

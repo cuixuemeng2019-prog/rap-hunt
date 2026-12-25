@@ -27,7 +27,7 @@ import {
 const ADMIN_EMAIL = 'cuixuemeng2019@gmail.com';
 const CHANNEL_LABELS = {
   news: '新闻',
-  flash: '实时X推',
+  flash: '实时X',
   release: '音乐分享',
   review: '音乐评论',
 };
@@ -485,7 +485,7 @@ async function handleRegistrationSubmit(e) {
         updatedAt: serverTimestamp(),
       });
       await batch.commit();
-      authState.authMessage = '注册完成！现在可以在新闻、实时X推与音乐页面发表评论了。';
+      authState.authMessage = '注册完成！现在可以在新闻、实时X与音乐页面发表评论了。';
     } else if (authState.profile.status === 'muted') {
       authState.authError = '你的账号已被禁言，暂时无法修改个人资料。';
       renderAuthModalBody();
@@ -584,7 +584,7 @@ function renderAuthModalBody() {
     body.innerHTML = `
       ${alertHtml}
       <div class="auth-welcome">
-        <p class="auth-welcome-lead">使用 Google 账号一键登录并创建你的乐迷昵称，即可在新闻、实时X推、音乐分享与音乐评论下参与讨论。</p>
+        <p class="auth-welcome-lead">使用 Google 账号一键登录并创建你的乐迷昵称，即可在新闻、实时X、音乐分享与音乐评论下参与讨论。</p>
         <button type="button" id="googleSignInBtn" class="auth-google-btn">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
             <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
@@ -1058,7 +1058,7 @@ function renderAdminModalBody() {
         <select id="adminChannelFilter" class="sort-select">
           <option value="all" ${adminFilters.channel === 'all' ? 'selected' : ''}>全部频道</option>
           <option value="news" ${adminFilters.channel === 'news' ? 'selected' : ''}>新闻</option>
-          <option value="flash" ${adminFilters.channel === 'flash' ? 'selected' : ''}>实时X推</option>
+          <option value="flash" ${adminFilters.channel === 'flash' ? 'selected' : ''}>实时X</option>
           <option value="release" ${adminFilters.channel === 'release' ? 'selected' : ''}>音乐分享</option>
           <option value="review" ${adminFilters.channel === 'review' ? 'selected' : ''}>音乐评论</option>
         </select>

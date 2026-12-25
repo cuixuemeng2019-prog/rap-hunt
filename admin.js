@@ -22,13 +22,13 @@ import {
 const ADMIN_EMAIL = 'cuixuemeng2019@gmail.com';
 const CHANNELS = {
   news: { label: '官方资讯', commentType: 'news' },
-  flash: { label: '实时X推', commentType: 'flash' },
+  flash: { label: '实时X', commentType: 'flash' },
   releases: { label: '音乐分享', commentType: 'release' },
   reviews: { label: '音乐评论', commentType: 'review' },
 };
 const COMMENT_CHANNEL_LABELS = {
   news: '官方资讯',
-  flash: '实时X推',
+  flash: '实时X',
   release: '音乐分享',
   review: '音乐评论',
 };
@@ -687,7 +687,7 @@ function renderContentView(root) {
 
   const channelTabs = [
     { key: 'news', label: `官方资讯 (${state.scraped.news.length})` },
-    { key: 'flash', label: `实时X推 (${state.scraped.flash.length})` },
+    { key: 'flash', label: `实时X (${state.scraped.flash.length})` },
     { key: 'releases', label: `音乐分享 (${state.scraped.releases.length})` },
     { key: 'reviews', label: `音乐评论 (${state.scraped.reviews.length})` },
     { key: 'cms_only', label: `仅看后台编辑 / 原创 (${state.cmsItems.length})` },
@@ -697,7 +697,7 @@ function renderContentView(root) {
     <div class="view-header">
       <div>
         <h1 class="view-title">内容与新闻管理</h1>
-        <p class="view-subtitle">支持发布原创文章，以及对抓取的资讯、实时X推与音乐条目进行修订、置顶、下线隐藏或一键还原</p>
+        <p class="view-subtitle">支持发布原创文章，以及对抓取的资讯、实时X与音乐条目进行修订、置顶、下线隐藏或一键还原</p>
       </div>
       <div class="view-actions">
         <button type="button" id="contentNewPostBtn" class="admin-primary-btn">＋ 发布原创内容</button>
@@ -1563,7 +1563,7 @@ function renderCommentsView(root) {
     <div class="view-header">
       <div>
         <h1 class="view-title">评论审核管理</h1>
-        <p class="view-subtitle">审核新闻、实时X推、音乐分享与音乐评论下的全部用户留言，支持隐藏恢复与永久删除</p>
+        <p class="view-subtitle">审核新闻、实时X、音乐分享与音乐评论下的全部用户留言，支持隐藏恢复与永久删除</p>
       </div>
     </div>
 
@@ -1572,7 +1572,7 @@ function renderCommentsView(root) {
         <select id="commentChannelFilter" class="filter-select" aria-label="频道筛选">
           <option value="all" ${f.channel === 'all' ? 'selected' : ''}>全部频道</option>
           <option value="news" ${f.channel === 'news' ? 'selected' : ''}>官方资讯</option>
-          <option value="flash" ${f.channel === 'flash' ? 'selected' : ''}>实时X推</option>
+          <option value="flash" ${f.channel === 'flash' ? 'selected' : ''}>实时X</option>
           <option value="release" ${f.channel === 'release' ? 'selected' : ''}>音乐分享</option>
           <option value="review" ${f.channel === 'review' ? 'selected' : ''}>音乐评论</option>
         </select>
