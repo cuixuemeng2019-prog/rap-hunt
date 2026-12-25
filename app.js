@@ -719,7 +719,6 @@ function renderHeroMosaic(officialNews) {
         <div class="hero-scrim">
           <div class="hero-kicker">
             ${item._pinned ? '<span class="pin-badge">置顶</span>' : ''}
-            <span class="hero-source-badge">${escapeHtml(item.source || '官方媒体')}</span>
             <span>${formatRelative(item.published_at)}</span>
           </div>
           <h2 class="hero-title">${escapeHtml(item.title)}</h2>
@@ -757,17 +756,21 @@ function renderHomeSidebar() {
     } else {
       flashEl.innerHTML = flashes
         .map((item, idx) => {
+          const handle = item.source || '@X';
           const thumb = item.image
             ? `<div class="flash-rail-thumb">
-                 <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.remove()" />
+                 <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.classList.add('is-img-failed'); this.remove();" />
+                 <span class="x-handle-badge-overlay">${escapeHtml(handle)}</span>
                </div>`
-            : '';
+            : `<div class="flash-rail-foot">
+                 <span class="x-handle-pill x-handle-pill--subtle">${escapeHtml(handle)}</span>
+               </div>`;
           const showSummary = item.summary && item.summary !== item.title;
           return `
             <article class="flash-rail-item" data-side-flash="${idx}">
               <div class="flash-rail-head">
                 <span class="time-pill">${formatShortTimestamp(item.published_at)}</span>
-                <span class="x-handle-pill">${escapeHtml(item.source || '@X')}</span>
+                ${item._pinned ? '<span class="pin-badge">置顶</span>' : ''}
               </div>
               <h3 class="flash-rail-title">${escapeHtml(item.title)}</h3>
               ${showSummary ? `<p class="flash-rail-summary">${escapeHtml(item.summary)}</p>` : ''}
@@ -1327,14 +1330,14 @@ function renderFlashPage() {
                   </div>
                   <div class="live-entry-main" data-flash-idx="${idx}">
                     <div class="live-entry-card">
-                      <div class="live-entry-head">
-                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                      <div class="live-entry-inline">
+                        <h3 class="live-entry-title">
                           ${item._pinned ? '<span class="pin-badge">置顶</span>' : ''}
-                          <span class="x-handle-pill">${escapeHtml(item.source || '@X')}</span>
-                        </div>
-                        ${saved ? '<span class="row-bookmark-star" title="已收藏">★ 已收藏</span>' : ''}
+                          <span class="x-handle-pill x-handle-pill--inline">${escapeHtml(item.source || '@X')}</span>
+                          <span class="live-entry-title-text">${escapeHtml(item.title)}</span>
+                        </h3>
+                        ${saved ? '<span class="row-bookmark-star live-entry-star" title="已收藏">★</span>' : ''}
                       </div>
-                      <h3 class="live-entry-title">${escapeHtml(item.title)}</h3>
                     </div>
                   </div>
                 </article>
