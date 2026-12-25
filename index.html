@@ -105,28 +105,14 @@
           <div class="panel-header">
             <div class="panel-title-wrap">
               <h2 id="feedPanelTitle" class="panel-title">官方媒体资讯</h2>
-              <span id="feedPanelSub" class="panel-subtitle">权威媒体全文，与实时X推分流</span>
+              <span id="feedPanelSub" class="panel-subtitle is-hidden"></span>
             </div>
-            <span id="lastUpdated" class="panel-subtitle"></span>
           </div>
 
           <div class="filter-toolbar">
             <div class="filter-row">
               <div class="pill-list" id="sourceFilters" aria-label="来源筛选"></div>
-              <div class="toolbar-controls">
-                <label for="sortSelect" class="sr-only">排序方式</label>
-                <select id="sortSelect" class="sort-select" aria-label="排序方式">
-                  <option value="latest">最新时间</option>
-                  <option value="rating" hidden>评分最高</option>
-                </select>
-              </div>
             </div>
-            <div id="tagFilters" class="tag-row is-hidden" aria-label="标签筛选"></div>
-          </div>
-
-          <div class="status-bar">
-            <span id="statusText">正在同步最新数据…</span>
-            <button type="button" id="resetFiltersBtn" class="reset-filter-btn is-hidden">清除筛选</button>
           </div>
 
           <div id="feedContainer"></div>

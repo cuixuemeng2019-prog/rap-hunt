@@ -2,7 +2,7 @@ const PAGE_SIZE = 20;
 const PAGE_MODE = document.body.dataset.page || 'home'; // 'home' | 'flash'
 
 const TAB_META = {
-  home: { title: '官方媒体资讯', sub: '权威媒体全文，与实时X推分流' },
+  home: { title: '官方媒体资讯', sub: '' },
   releases: { title: '音乐分享', sub: '新发行音乐与经典回顾' },
   reviews: { title: '音乐评论', sub: '深度音乐评论与专业评分' },
 };
@@ -1066,7 +1066,11 @@ function renderHomePage() {
   });
 
   document.getElementById('feedPanelTitle').textContent = meta.title;
-  document.getElementById('feedPanelSub').textContent = meta.sub;
+  const subEl = document.getElementById('feedPanelSub');
+  if (subEl) {
+    subEl.textContent = meta.sub || '';
+    subEl.classList.toggle('is-hidden', !meta.sub);
+  }
 
   const sortSelect = document.getElementById('sortSelect');
   const ratingOpt = sortSelect?.querySelector('option[value="rating"]');
@@ -1098,15 +1102,21 @@ function renderHomePage() {
 
   const visibleItems = streamItems.slice(0, state.visibleCount);
 
-  document.getElementById('resetFiltersBtn').classList.toggle('is-hidden', !isFilterActive());
-  document.getElementById('searchClear').classList.toggle('is-hidden', !state.search);
+  document.getElementById('resetFiltersBtn')?.classList.toggle('is-hidden', !isFilterActive());
+  document.getElementById('searchClear')?.classList.toggle('is-hidden', !state.search);
 
-  document.getElementById('statusText').textContent = `当前频道 ${filtered.length} 条${
-    state.onlyBookmarked ? '收藏' : ''
-  } · 官方资讯 ${state.data.news.length} / 实时X推 ${state.data.flash.length} / 音乐分享 ${state.data.releases.length} / 音乐评论 ${state.data.reviews.length}`;
+  const statusTextEl = document.getElementById('statusText');
+  if (statusTextEl) {
+    statusTextEl.textContent = `当前频道 ${filtered.length} 条${
+      state.onlyBookmarked ? '收藏' : ''
+    } · 官方资讯 ${state.data.news.length} / 实时X推 ${state.data.flash.length} / 音乐分享 ${state.data.releases.length} / 音乐评论 ${state.data.reviews.length}`;
+  }
 
   const latestIso = filtered[0]?.published_at;
-  document.getElementById('lastUpdated').textContent = latestIso ? `最新同步 ${formatRelative(latestIso)}` : '';
+  const lastUpdatedEl = document.getElementById('lastUpdated');
+  if (lastUpdatedEl) {
+    lastUpdatedEl.textContent = latestIso ? `最新同步 ${formatRelative(latestIso)}` : '';
+  }
 
   const container = document.getElementById('feedContainer');
   if (!visibleItems.length) {
@@ -1147,7 +1157,7 @@ function renderHomePage() {
     };
 
     html =
-      renderReleaseSection('新发行音乐', `${new Date().getFullYear()} 年度最新发行专辑、Mixtape 与 EP`, newEntries, 'new') +
+      renderReleaseSection('新发行音乐', '最新发行专辑、Mixtape 与 EP', newEntries, 'new') +
       renderReleaseSection('经典回顾', '历年经典专辑与周年纪念重发', classicEntries, 'classic');
 
     container.innerHTML = html;
@@ -1288,12 +1298,18 @@ function renderFlashPage() {
     mediaBtn.setAttribute('aria-pressed', state.onlyWithMedia ? 'true' : 'false');
   }
 
-  document.getElementById('resetFiltersBtn').classList.toggle('is-hidden', !isFilterActive());
-  document.getElementById('searchClear').classList.toggle('is-hidden', !state.search);
-  document.getElementById('statusText').textContent = `显示 ${filtered.length} 条实时X推（总计 ${baseList.length} 条，已与官方媒体资讯分离）`;
+  document.getElementById('resetFiltersBtn')?.classList.toggle('is-hidden', !isFilterActive());
+  document.getElementById('searchClear')?.classList.toggle('is-hidden', !state.search);
+  const statusTextEl = document.getElementById('statusText');
+  if (statusTextEl) {
+    statusTextEl.textContent = `显示 ${filtered.length} 条实时X推（总计 ${baseList.length} 条，已与官方媒体资讯分离）`;
+  }
 
   const latestIso = filtered[0]?.published_at;
-  document.getElementById('lastUpdated').textContent = latestIso ? `最新推文 ${formatRelative(latestIso)}` : '';
+  const lastUpdatedEl = document.getElementById('lastUpdated');
+  if (lastUpdatedEl) {
+    lastUpdatedEl.textContent = latestIso ? `最新推文 ${formatRelative(latestIso)}` : '';
+  }
 
   const container = document.getElementById('flashTimelineContainer');
   if (!visibleItems.length) {
