@@ -4143,3 +4143,25 @@ button:active:not(:disabled),
   font-size: 13px;
   color: var(--ink-muted);
 }
+
+.pin-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.hero-kicker .pin-badge {
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+  margin-right: 0;
+}
+

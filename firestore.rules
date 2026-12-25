@@ -5,7 +5,7 @@ rules_version = '2';
 //     uid: string (1..128, required, immutable, equals userId and auth.uid)
 //     displayName: string (1..50, trimmed >= 1, required)
 //     bio: string (0..160, required)
-//     photoURL: string (0..2048, https:// URL with host matching token picture or empty, required)
+//     photoURL: string (0..2048, https:// URL with valid host matching token picture or empty, required)
 //     role: string ('user', required, immutable)
 //     status: string ('active' | 'muted', required; owner cannot change)
 //     createdAt: timestamp (required, immutable, == request.time on create)
@@ -15,39 +15,58 @@ rules_version = '2';
 //     email: string (valid email, <= 320, required, immutable, matches verified token email)
 //     createdAt: timestamp (required, immutable, == request.time on create)
 //     updatedAt: timestamp (required, immutable, == request.time on create)
-//   Collection comments (ID: auto-generated) -> Unified comments across static-JSON content channels:
+//   Collection comments (ID: auto-generated) -> Unified comments across static-JSON/CMS channels:
 //     itemId: string (1..200, matches '^(news|flash|release|review)_[0-9a-f]{16}$' with matching itemType prefix, required, immutable)
 //     itemType: string ('news' | 'flash' | 'release' | 'review', required, immutable)
 //     itemTitle: string (1..220, trimmed >= 1, required, immutable)
 //     authorId: string (1..128, required, immutable, equals auth.uid)
 //     authorName: string (1..50, trimmed >= 1, required, immutable, matches /users/{uid}.displayName for non-admin)
-//     authorPhoto: string (0..2048, https:// URL with host or empty, required, immutable, matches /users/{uid}.photoURL for non-admin)
+//     authorPhoto: string (0..2048, https:// URL with valid host or empty, required, immutable, matches /users/{uid}.photoURL for non-admin)
 //     content: string (1..500, trimmed >= 1, required)
 //     status: string ('visible' | 'hidden', required; only admin can change)
 //     createdAt: timestamp (required, immutable, == request.time on create)
 //     updatedAt: timestamp (required, == request.time on create/update)
-//
-// Architectural Note:
-//   News/flash/release/review entries are hosted as static JSON rather than Firestore documents, so itemId/itemTitle are format-validated rather than FK-checked.
+//   Collection cms_items (ID: 'ovr_*' for mode=='override', 'pub_*' for mode=='custom') -> Public website editorial overrides & custom news (zero PII):
+//     channel: string ('news' | 'flash' | 'releases' | 'reviews', required, immutable)
+//     mode: string ('override' | 'custom', required, immutable)
+//     sourceUrl: string (0..1024, '' or http/https URL; required non-empty for override, immutable)
+//     title: string (0..220, trimmed >= 1 when hidden == false, required)
+//     summary: string (0..600, required)
+//     source: string (0..80, required)
+//     image: string (0..2048, '' or https:// URL with valid host, required)
+//     tags: list<string> (0..10 items, each trimmed 1..32 chars, required)
+//     bodyText: string (0..30000, required)
+//     hidden: bool (required)
+//     pinned: bool (required)
+//     published: bool (required; true readable by all public visitors, false admin-only draft)
+//     publishedAt: string (0..40, required)
+//     updatedBy: string (1..128, == auth.uid, required)
+//     createdAt: timestamp (required, immutable, == request.time on create)
+//     updatedAt: timestamp (required, == request.time on create/update)
 //
 // Access Matrix:
 //   users/{userId}:
 //     get: owner or admin
 //     list: admin only
 //     create: owner (verified email, uid == userId == auth.uid, role == 'user', status == 'active', atomic users_private existsAfter, server timestamps)
-//     update: owner (when status == 'active') -> ['displayName', 'bio', 'photoURL', 'updatedAt']; admin (cannot self-mute) -> ['status', 'updatedAt']
-//     delete: admin only (prevents muted users recreating accounts to evade mute)
+//     update: owner (when status == 'active') -> ['displayName', 'bio', 'photoURL', 'updatedAt']; admin (cannot self-mute) -> ['displayName', 'bio', 'status', 'updatedAt']
+//     delete: admin only (cannot self-delete)
 //   users_private/{userId}:
 //     get: owner or admin
 //     list: admin only
 //     create: owner (verified email matches auth token, atomic users existsAfter, server timestamps)
 //     update: denied (immutable record)
-//     delete: admin only
+//     delete: admin only (cannot self-delete)
 //   comments/{commentId}:
-//     get, list: authenticated users when status == 'visible', or authorId == auth.uid, or admin
+//     get: authenticated admin, or authenticated user when resource exists and (status == 'visible' or authorId == auth.uid)
+//     list: authenticated admin, or authenticated query constrained to status == 'visible' or authorId == auth.uid
 //     create: authenticated active registered user (with authorName/authorPhoto matching /users/{uid}) or admin (authorId == auth.uid, status == 'visible', server timestamps)
 //     update: author (if active and status == 'visible', or admin) -> ['content', 'updatedAt']; admin -> ['status', 'updatedAt']
-//     delete: author or admin
+//     delete: admin, or author when resource exists
+//   cms_items/{docId}:
+//     get: admin, or public website readers when resource exists and published == true (no PII, explicitly requested public news CMS)
+//     list: admin, or public website query constrained to published == true
+//     create, update, delete: admin only (strict schema, bounded tag elements, docId/mode consistency, immutable mode/channel/sourceUrl/createdAt, server timestamps)
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -90,7 +109,32 @@ service cloud.firestore {
 
     function isValidOptionalUrl(url) {
       return url is string
-        && (url == '' || (url.size() <= 2048 && url.matches('^https://[^\\s/]+(/.*)?$')));
+        && (url == '' || (url.size() <= 2048 && url.matches('^https://[A-Za-z0-9_-]+([.][A-Za-z0-9_-]+)*(:[0-9]{1,5})?([/?#][^\\s"\'<>]*)?$')));
+    }
+
+    function isValidOptionalSourceUrl(url) {
+      return url is string
+        && (url == '' || (url.size() <= 1024 && url.matches('^https?://[A-Za-z0-9_-]+([.][A-Za-z0-9_-]+)*(:[0-9]{1,5})?([/?#][^\\s"\'<>]*)?$')));
+    }
+
+    function isValidTagAt(tags, idx) {
+      return tags.size() <= idx
+        || (tags[idx] is string && tags[idx].trim().size() >= 1 && tags[idx].size() <= 32);
+    }
+
+    function isValidTagsList(tags) {
+      return tags is list
+        && tags.size() <= 10
+        && isValidTagAt(tags, 0)
+        && isValidTagAt(tags, 1)
+        && isValidTagAt(tags, 2)
+        && isValidTagAt(tags, 3)
+        && isValidTagAt(tags, 4)
+        && isValidTagAt(tags, 5)
+        && isValidTagAt(tags, 6)
+        && isValidTagAt(tags, 7)
+        && isValidTagAt(tags, 8)
+        && isValidTagAt(tags, 9);
     }
 
     function isValidProfilePhotoForCaller(photoURL) {
@@ -147,6 +191,29 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidCmsItem(data) {
+      return hasRequiredFields(data, ['channel', 'mode', 'sourceUrl', 'title', 'summary', 'source', 'image', 'tags', 'bodyText', 'hidden', 'pinned', 'published', 'publishedAt', 'updatedBy', 'createdAt', 'updatedAt'])
+        && hasOnlyAllowedFields(data, ['channel', 'mode', 'sourceUrl', 'title', 'summary', 'source', 'image', 'tags', 'bodyText', 'hidden', 'pinned', 'published', 'publishedAt', 'updatedBy', 'createdAt', 'updatedAt'])
+        && data.channel is string && data.channel in ['news', 'flash', 'releases', 'reviews']
+        && data.mode is string && data.mode in ['override', 'custom']
+        && isValidOptionalSourceUrl(data.sourceUrl)
+        && (data.mode == 'custom' || data.sourceUrl.size() >= 8)
+        && data.title is string && data.title.size() <= 220
+        && (data.hidden == true || data.title.trim().size() >= 1)
+        && data.summary is string && data.summary.size() <= 600
+        && data.source is string && data.source.size() <= 80
+        && isValidOptionalUrl(data.image)
+        && isValidTagsList(data.tags)
+        && data.bodyText is string && data.bodyText.size() <= 30000
+        && data.hidden is bool
+        && data.pinned is bool
+        && data.published is bool
+        && data.publishedAt is string && data.publishedAt.size() <= 40
+        && data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     match /users/{userId} {
       allow get: if isOwner(userId) || isAdmin();
       allow list: if isAdmin();
@@ -174,9 +241,9 @@ service cloud.firestore {
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'bio', 'photoURL', 'updatedAt']))
           || (isAdmin()
             && request.auth.uid != userId
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']))
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'bio', 'status', 'updatedAt']))
         );
-      allow delete: if isAdmin();
+      allow delete: if isAdmin() && request.auth.uid != userId;
     }
 
     match /users_private/{userId} {
@@ -192,14 +259,19 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time
         && existsAfter(/databases/$(database)/documents/users/$(userId));
       allow update: if false;
-      allow delete: if isAdmin();
+      allow delete: if isAdmin() && request.auth.uid != userId;
     }
 
     match /comments/{commentId} {
-      allow get, list: if isAuthenticated()
-        && (resource.data.get('status', '') == 'visible'
-          || resource.data.get('authorId', '') == request.auth.uid
-          || isAdmin());
+      allow get: if isAuthenticated()
+        && (isAdmin()
+          || (resource != null
+            && (resource.data.get('status', '') == 'visible'
+              || resource.data.get('authorId', '') == request.auth.uid)));
+      allow list: if isAuthenticated()
+        && (isAdmin()
+          || resource.data.status == 'visible'
+          || resource.data.authorId == request.auth.uid);
       allow create: if isAuthenticated()
         && isValidComment(request.resource.data)
         && request.resource.data.authorId == request.auth.uid
@@ -223,7 +295,28 @@ service cloud.firestore {
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']))
         );
       allow delete: if isAuthenticated()
-        && (resource.data.get('authorId', '') == request.auth.uid || isAdmin());
+        && (isAdmin() || (resource != null && resource.data.get('authorId', '') == request.auth.uid));
+    }
+
+    match /cms_items/{docId} {
+      allow get: if isAdmin()
+        || (resource != null && resource.data.get('published', false) == true);
+      allow list: if isAdmin() || resource.data.published == true;
+      allow create: if isAdmin()
+        && isValidCmsItem(request.resource.data)
+        && (
+          (request.resource.data.mode == 'override' && docId.matches('^ovr_[a-z0-9_]{6,64}$'))
+          || (request.resource.data.mode == 'custom' && docId.matches('^pub_[a-z0-9_]{6,64}$'))
+        )
+        && request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidCmsItem(request.resource.data)
+        && areImmutableFieldsUnchanged(['mode', 'channel', 'sourceUrl', 'createdAt'])
+        && request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
     }
 
     match /{document=**} {

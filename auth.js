@@ -44,12 +44,13 @@ function safeNextUrl() {
   return './index.html';
 }
 
+const SAFE_HTTPS_URL_RE = /^https:\/\/[A-Za-z0-9_-]+([.][A-Za-z0-9_-]+)*(:[0-9]{1,5})?([/?#][^\s"'<>]*)?$/;
+
 function sanitizeOptionalUrl(raw) {
   const s = String(raw || '').trim();
-  if (!s) return '';
-  if (s.length <= 2048 && /^https:\/\//.test(s)) return s;
-  if (s.length <= 2048 && /^https:\/\//i.test(s)) return `https://${s.slice(8)}`;
-  return '';
+  if (!s || s.length > 2048) return '';
+  const normalized = /^https:\/\//i.test(s) ? `https://${s.slice(8)}` : s;
+  return SAFE_HTTPS_URL_RE.test(normalized) ? normalized : '';
 }
 
 function handleFirestoreError(error, operationType, path) {

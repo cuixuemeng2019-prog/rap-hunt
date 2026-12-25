@@ -2,7 +2,7 @@
   "entities": {
     "UserProfile": {
       "title": "User Profile",
-      "description": "PII-free public community profile for registered users.",
+      "description": "PII-free community profile for registered users.",
       "type": "object",
       "properties": {
         "uid": {
@@ -13,18 +13,18 @@
         },
         "displayName": {
           "type": "string",
-          "description": "User chosen community nickname.",
+          "description": "User chosen community nickname (editable by owner or admin).",
           "minLength": 1,
           "maxLength": 50
         },
         "bio": {
           "type": "string",
-          "description": "Short optional bio shown in profile.",
+          "description": "Short optional bio shown in profile (editable by owner or admin).",
           "maxLength": 160
         },
         "photoURL": {
           "type": "string",
-          "description": "Optional avatar URL (https:// URL with host or empty string).",
+          "description": "Optional avatar URL (https:// URL with valid host or empty string).",
           "maxLength": 2048
         },
         "role": {
@@ -153,6 +153,110 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "CmsItem": {
+      "title": "CMS Editorial Item / Override",
+      "description": "Admin-managed editorial content override or custom article published to the website feeds.",
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "description": "Target website feed channel (immutable).",
+          "enum": ["news", "flash", "releases", "reviews"]
+        },
+        "mode": {
+          "type": "string",
+          "description": "Whether overriding a scraped article or publishing an original admin post (immutable).",
+          "enum": ["override", "custom"]
+        },
+        "sourceUrl": {
+          "type": "string",
+          "description": "Original scraped article URL for overrides, or optional external reference URL for custom posts (immutable).",
+          "maxLength": 1024
+        },
+        "title": {
+          "type": "string",
+          "description": "Article headline displayed on site.",
+          "maxLength": 220
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short summary for list cards.",
+          "maxLength": 600
+        },
+        "source": {
+          "type": "string",
+          "description": "Source attribution label (e.g., DopeMusicCN 编辑部 or media outlet).",
+          "maxLength": 80
+        },
+        "image": {
+          "type": "string",
+          "description": "Optional cover/article image URL (https:// URL with valid host or empty string).",
+          "maxLength": 2048
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 10 short topic tags.",
+          "items": { "type": "string", "maxLength": 32 },
+          "maxItems": 10
+        },
+        "bodyText": {
+          "type": "string",
+          "description": "Editorial body text (supports '## Heading' lines and blank-line paragraphs).",
+          "maxLength": 30000
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "When true on an override, hides the scraped item from public feeds."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "When true, pins the item to the top of its channel."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "When true, active and readable by all site visitors; false means admin-only draft."
+        },
+        "publishedAt": {
+          "type": "string",
+          "description": "ISO timestamp string used for feed chronological ordering.",
+          "maxLength": 40
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Admin UID who created or last edited the item.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp of creation (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp of last update."
+        }
+      },
+      "required": [
+        "channel",
+        "mode",
+        "sourceUrl",
+        "title",
+        "summary",
+        "source",
+        "image",
+        "tags",
+        "bodyText",
+        "hidden",
+        "pinned",
+        "published",
+        "publishedAt",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -167,6 +271,10 @@
     "/comments/{commentId}": {
       "schema": "Comment",
       "description": "User comments across news, 实时X推, music releases, and music reviews."
+    },
+    "/cms_items/{docId}": {
+      "schema": "CmsItem",
+      "description": "Admin-managed public news/content edits, pins, hide overrides, and original editorial posts (drafts admin-only)."
     }
   }
 }

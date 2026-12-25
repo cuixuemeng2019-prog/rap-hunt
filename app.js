@@ -17,6 +17,8 @@ const state = {
   onlyBookmarked: false,
   onlyWithMedia: false,
   visibleCount: PAGE_SIZE,
+  rawData: { news: [], flash: [], releases: [], reviews: [] },
+  cmsItems: [],
   data: { news: [], flash: [], releases: [], reviews: [] },
   xConfig: null,
   bookmarks: JSON.parse(localStorage.getItem('raphunt_bookmarks') || '[]'),
@@ -382,6 +384,108 @@ function dedupeByUrl(items) {
   return out;
 }
 
+function parseCmsBodyToBlocks(bodyText) {
+  const raw = String(bodyText || '').trim();
+  if (!raw) return [];
+  return raw
+    .split(/\n\s*\n/)
+    .map((chunk) => chunk.trim())
+    .filter(Boolean)
+    .map((chunk) => {
+      if (chunk.startsWith('## ')) {
+        return { type: 'heading', content: chunk.slice(3).trim() };
+      }
+      return { type: 'text', content: chunk };
+    });
+}
+
+function cmsTimestampToIso(val, fallback = '') {
+  if (!val) return fallback || new Date().toISOString();
+  if (typeof val.toDate === 'function') return val.toDate().toISOString();
+  if (typeof val.seconds === 'number') return new Date(val.seconds * 1000).toISOString();
+  const s = String(val).trim();
+  const parsed = Date.parse(s);
+  if (!Number.isNaN(parsed)) return new Date(parsed).toISOString();
+  return fallback || new Date().toISOString();
+}
+
+function sortWithPinned(items) {
+  return [...items].sort((a, b) => {
+    const pa = a && a._pinned ? 1 : 0;
+    const pb = b && b._pinned ? 1 : 0;
+    if (pb !== pa) return pb - pa;
+    return toTimestamp(b?.published_at) - toTimestamp(a?.published_at);
+  });
+}
+
+function applyCmsOverlay() {
+  const cmsList = Array.isArray(state.cmsItems) ? state.cmsItems : [];
+  const overrideMap = new Map();
+  const customByChannel = { news: [], flash: [], releases: [], reviews: [] };
+
+  for (const docItem of cmsList) {
+    if (!docItem || docItem.published !== true) continue;
+    const ch = docItem.channel;
+    if (!customByChannel[ch]) continue;
+    if (docItem.mode === 'override' && docItem.sourceUrl) {
+      overrideMap.set(`${ch}::${docItem.sourceUrl}`, docItem);
+    } else if (docItem.mode === 'custom' && !docItem.hidden) {
+      const blocks = parseCmsBodyToBlocks(docItem.bodyText);
+      const itemObj = {
+        id: docItem.id,
+        url: docItem.sourceUrl || `#cms-${docItem.id}`,
+        title: docItem.title || '无标题',
+        summary: docItem.summary || '',
+        source: docItem.source || 'DopeMusicCN 编辑部',
+        source_type: ch === 'flash' ? 'x' : 'editorial',
+        category: ch === 'reviews' ? 'reviews' : ch,
+        image: docItem.image || '',
+        tags: Array.isArray(docItem.tags) ? docItem.tags : [],
+        content_blocks: blocks,
+        editorial_mode: 'cms_v1',
+        published_at: cmsTimestampToIso(docItem.publishedAt || docItem.createdAt),
+        _pinned: Boolean(docItem.pinned),
+        _cmsCustom: true,
+      };
+      customByChannel[ch].push(itemObj);
+    }
+  }
+
+  const mergeChannel = (ch, rawList) => {
+    const out = [];
+    for (const orig of Array.isArray(rawList) ? rawList : []) {
+      const ov = orig?.url ? overrideMap.get(`${ch}::${orig.url}`) : null;
+      if (!ov) {
+        out.push(orig);
+        continue;
+      }
+      if (ov.hidden === true) continue;
+      const merged = { ...orig, _pinned: Boolean(ov.pinned), _cmsEdited: true };
+      if (ov.title && String(ov.title).trim()) merged.title = String(ov.title).trim();
+      if (ov.summary && String(ov.summary).trim()) merged.summary = String(ov.summary).trim();
+      if (ov.source && String(ov.source).trim()) merged.source = String(ov.source).trim();
+      if (ov.image && String(ov.image).trim()) merged.image = String(ov.image).trim();
+      if (Array.isArray(ov.tags) && ov.tags.length) merged.tags = ov.tags;
+      if (ov.publishedAt && String(ov.publishedAt).trim()) {
+        merged.published_at = cmsTimestampToIso(ov.publishedAt, orig.published_at);
+      }
+      if (ov.bodyText && String(ov.bodyText).trim()) {
+        merged.content_blocks = parseCmsBodyToBlocks(ov.bodyText);
+        merged.editorial_mode = 'cms_v1';
+      }
+      out.push(merged);
+    }
+    return sortWithPinned([...customByChannel[ch], ...out]);
+  };
+
+  state.data = {
+    news: mergeChannel('news', state.rawData.news),
+    flash: mergeChannel('flash', state.rawData.flash),
+    releases: mergeChannel('releases', state.rawData.releases),
+    reviews: mergeChannel('reviews', state.rawData.reviews),
+  };
+}
+
 async function loadAllData() {
   const statusEl = document.getElementById('statusText');
   if (statusEl) statusEl.textContent = '正在同步最新说唱数据…';
@@ -396,7 +500,17 @@ async function loadAllData() {
     reqs.push(loadJsonSafe('./config/x_accounts.json', null));
   }
 
-  const [rawNews, rawFlash, reviews, releases, xConfig] = await Promise.all(reqs);
+  const cmsPromise =
+    window.DopeAuth && typeof window.DopeAuth.loadPublishedCmsItems === 'function'
+      ? window.DopeAuth.loadPublishedCmsItems({ force: true }).catch(() => [])
+      : Promise.resolve(
+          window.DopeAuth && typeof window.DopeAuth.getCachedCmsItems === 'function'
+            ? window.DopeAuth.getCachedCmsItems()
+            : []
+        );
+
+  const [results, cmsItems] = await Promise.all([Promise.all(reqs), cmsPromise]);
+  const [rawNews, rawFlash, reviews, releases, xConfig] = results;
   const newsArr = Array.isArray(rawNews) ? rawNews : [];
   const flashArr = Array.isArray(rawFlash) ? rawFlash : [];
 
@@ -405,16 +519,20 @@ async function loadAllData() {
   const officialNews = dedupeByUrl(newsArr.filter((it) => !isXItem(it)));
   const allFlash = dedupeByUrl([...flashArr, ...legacyXFromNews]);
 
-  state.data = {
+  state.rawData = {
     news: officialNews,
     flash: allFlash,
     reviews: dedupeByUrl(Array.isArray(reviews) ? reviews : []),
     releases: dedupeReleasesClient(Array.isArray(releases) ? releases : []),
   };
+  if (Array.isArray(cmsItems) && cmsItems.length) {
+    state.cmsItems = cmsItems;
+  }
   if (xConfig && typeof xConfig === 'object') {
     state.xConfig = xConfig;
   }
 
+  applyCmsOverlay();
   render();
 }
 
@@ -483,13 +601,21 @@ function filterList(baseList) {
 
   if (state.sort === 'rating') {
     list.sort((a, b) => {
+      const pa = a && a._pinned ? 1 : 0;
+      const pb = b && b._pinned ? 1 : 0;
+      if (pb !== pa) return pb - pa;
       const ra = a.rating != null && Number(a.rating) > 0 ? Number(a.rating) : -1;
       const rb = b.rating != null && Number(b.rating) > 0 ? Number(b.rating) : -1;
       if (rb !== ra) return rb - ra;
       return toTimestamp(b.published_at) - toTimestamp(a.published_at);
     });
   } else {
-    list.sort((a, b) => toTimestamp(b.published_at) - toTimestamp(a.published_at));
+    list.sort((a, b) => {
+      const pa = a && a._pinned ? 1 : 0;
+      const pb = b && b._pinned ? 1 : 0;
+      if (pb !== pa) return pb - pa;
+      return toTimestamp(b.published_at) - toTimestamp(a.published_at);
+    });
   }
   return list;
 }
@@ -585,6 +711,7 @@ function renderHeroMosaic(officialNews) {
         }
         <div class="hero-scrim">
           <div class="hero-kicker">
+            ${item._pinned ? '<span class="pin-badge">置顶</span>' : ''}
             <span class="hero-source-badge">${escapeHtml(item.source || '官方媒体')}</span>
             <span>${formatRelative(item.published_at)}</span>
           </div>
@@ -842,6 +969,8 @@ function renderFeedRow(item, idx, activeKey) {
     </div>
   `;
 
+  const pinBadge = item._pinned ? '<span class="pin-badge">置顶</span>' : '';
+
   if (activeKey === 'releases') {
     const displayTitle = formatReleaseDisplayTitle(item);
     const subline = formatReleaseSubline(item);
@@ -856,7 +985,7 @@ function renderFeedRow(item, idx, activeKey) {
       <article data-idx="${idx}" class="feed-row feed-row-trigger">
         <div class="release-cover">${cover}</div>
         <div class="row-body">
-          <h3 class="row-title">${escapeHtml(displayTitle)}</h3>
+          <h3 class="row-title">${pinBadge}${escapeHtml(displayTitle)}</h3>
           <div class="row-meta">
             <span>${escapeHtml(subline)}</span>
             ${saved ? '<span class="row-bookmark-star" title="已收藏">★</span>' : ''}
@@ -886,7 +1015,7 @@ function renderFeedRow(item, idx, activeKey) {
           ${ratingCorner}
         </div>
         <div class="row-body">
-          <h3 class="row-title">${escapeHtml(item.title)}</h3>
+          <h3 class="row-title">${pinBadge}${escapeHtml(item.title)}</h3>
           ${item.summary ? `<p class="row-summary">${escapeHtml(item.summary)}</p>` : ''}
           ${metaLine}
         </div>
@@ -905,7 +1034,7 @@ function renderFeedRow(item, idx, activeKey) {
     <article data-idx="${idx}" class="feed-row feed-row-trigger">
       ${thumb}
       <div class="row-body">
-        <h3 class="row-title">${escapeHtml(item.title)}</h3>
+        <h3 class="row-title">${pinBadge}${escapeHtml(item.title)}</h3>
         ${item.summary ? `<p class="row-summary">${escapeHtml(item.summary)}</p>` : ''}
         ${metaLine}
       </div>
@@ -1193,6 +1322,7 @@ function renderFlashPage() {
                     <div class="live-entry-card">
                       <div class="live-entry-head">
                         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                          ${item._pinned ? '<span class="pin-badge">置顶</span>' : ''}
                           <span class="x-handle-pill">${escapeHtml(item.source || '@X')}</span>
                         </div>
                         ${saved ? '<span class="row-bookmark-star" title="已收藏">★ 已收藏</span>' : ''}
@@ -1239,7 +1369,7 @@ function render() {
    SHARED FULL-TEXT READING DRAWER
    ================================================== */
 function renderContentBlocks(item) {
-  const mode = hasTranslation(item) ? state.langMode : 'en';
+  const mode = hasTranslation(item) ? state.langMode : item?.editorial_mode === 'cms_v1' ? 'zh' : 'en';
   if (mode === 'en' && Array.isArray(item.raw_en_blocks) && item.raw_en_blocks.length) {
     const rawParts = item.raw_en_blocks
       .map((b) => {
@@ -1559,8 +1689,9 @@ function renderDrawerContent() {
 
   const translated = hasTranslation(item);
   const distilled = isDistilledNews(item);
-  let mode = translated ? state.langMode : 'en';
-  if (distilled && mode === 'bi') mode = 'zh';
+  const isCmsItem = item.editorial_mode === 'cms_v1';
+  let mode = translated ? state.langMode : isCmsItem ? 'zh' : 'en';
+  if ((distilled || isCmsItem) && mode === 'bi') mode = 'zh';
   const readMins = estimateReadMinutes(item);
   const xMode = isXItem(item);
   const releaseMode = isReleaseItem(item);
@@ -1568,7 +1699,9 @@ function renderDrawerContent() {
   const drawerMetaEl = document.getElementById('drawerMeta');
   if (xMode) {
     const handleNoAt = extractXHandle(item);
-    drawerMetaEl.innerHTML = `
+    drawerMetaEl.innerHTML = item._cmsCustom
+      ? `<span class="drawer-x-brand"><span class="drawer-x-handle">${escapeHtml(item.source || 'DopeMusicCN 编辑部')}</span></span>`
+      : `
       <a href="https://x.com/${escapeHtml(handleNoAt)}" target="_blank" rel="noopener noreferrer" class="drawer-x-brand">
         ${X_LOGO_SVG}
         <span class="drawer-x-handle">@${escapeHtml(handleNoAt)}</span>
@@ -1577,13 +1710,15 @@ function renderDrawerContent() {
   } else if (releaseMode) {
     drawerMetaEl.textContent = `音乐分享 · ${formatReleaseSubline(item)}`;
   } else {
-    drawerMetaEl.textContent = `官方媒体 · ${item.source || ''} · ${getDayKey(item.published_at)} ${formatClockTime(item.published_at)}`;
+    const prefix = item._cmsCustom ? '编辑部发布' : '官方媒体';
+    drawerMetaEl.textContent = `${prefix} · ${item.source || ''} · ${getDayKey(item.published_at)} ${formatClockTime(item.published_at)}`;
   }
 
+  const hasExternalUrl = Boolean(item.url && /^https?:\/\//i.test(item.url) && !item.url.includes('#cms-'));
   const drawerLinkEl = document.getElementById('drawerLink');
   if (drawerLinkEl) {
-    drawerLinkEl.href = item.url;
-    drawerLinkEl.classList.toggle('is-hidden', releaseMode);
+    drawerLinkEl.href = hasExternalUrl ? item.url : '#';
+    drawerLinkEl.classList.toggle('is-hidden', releaseMode || !hasExternalUrl);
   }
 
   const langSwitch = document.getElementById('langSwitch');
@@ -1608,11 +1743,17 @@ function renderDrawerContent() {
   if (xMode) {
     const handleNoAt = extractXHandle(item);
     const bodyHtml = buildXTranslatedBodyHtml(item, mode);
-    const embedCardHtml = renderXEmbedCard(item, handleNoAt);
+    const hasTweetUrl = Boolean(item.url && /^https?:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(item.url));
+    const embedCardHtml = hasTweetUrl ? renderXEmbedCard(item, handleNoAt) : '';
+    const customHeroImg =
+      !hasTweetUrl && item.image
+        ? `<figure class="article-figure" style="margin:0"><img src="${escapeHtml(item.image)}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" /></figure>`
+        : '';
     const heatCount = formatCompactCount(item.engagement || item.likes || 0);
 
     drawerBody.innerHTML = `
       <div class="drawer-article drawer-article--x ${state.largeFont ? 'font-lg' : ''}">
+        ${customHeroImg}
         <div>
           <h2 class="drawer-title">${escapeHtml(primaryTitle)}</h2>
           ${secondaryTitle ? `<p class="drawer-title-en">${escapeHtml(secondaryTitle)}</p>` : ''}
@@ -1623,10 +1764,14 @@ function renderDrawerContent() {
           <div class="x-drawer-footmeta-left">
             ${heatCount ? `<span class="x-foot-stat" title="互动热度">♥ ${escapeHtml(heatCount)}</span>` : ''}
           </div>
-          <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="x-drawer-footmeta-right" title="跳转 X 原文">
-            <span>${escapeHtml(formatRelative(item.published_at))}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+          ${
+            hasExternalUrl
+              ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="x-drawer-footmeta-right" title="跳转 X 原文">
+                   <span>${escapeHtml(formatRelative(item.published_at))}</span>
+                   <span aria-hidden="true">↗</span>
+                 </a>`
+              : `<span class="x-drawer-footmeta-right">${escapeHtml(formatRelative(item.published_at))}</span>`
+          }
         </div>
         ${commentsMountHtml}
       </div>
@@ -1894,7 +2039,9 @@ function renderDrawerContent() {
   if (readMins) {
     badges.push(`<span class="drawer-info-pill">约 ${readMins} 分钟阅读</span>`);
   }
-  if (distilled && mode !== 'en') {
+  if (item.editorial_mode === 'cms_v1' && mode !== 'en') {
+    badges.push(`<span class="drawer-info-pill">${item._cmsCustom ? '本站原创' : '编辑修订'}</span>`);
+  } else if (distilled && mode !== 'en') {
     badges.push(`<span class="drawer-info-pill">精选整理</span>`);
   } else if (!translated) {
     badges.push(`<span class="drawer-info-pill">英文原文</span>`);
@@ -2275,6 +2422,14 @@ const refreshOpenDrawerComments = () => {
 };
 window.addEventListener('dopeauth:ready', refreshOpenDrawerComments);
 window.addEventListener('dopeauth:change', refreshOpenDrawerComments);
+window.addEventListener('dopecms:ready', (e) => {
+  const items = e?.detail?.items;
+  if (Array.isArray(items)) {
+    state.cmsItems = items;
+    applyCmsOverlay();
+    render();
+  }
+});
 
 document.addEventListener('keydown', (e) => {
   const modalOpen =

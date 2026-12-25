@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理后台 · DopeMusicCN · HipHop一直在Rap</title>
+  <meta name="description" content="DopeMusicCN 网站管理后台：管理注册用户、审核乐迷评论、编辑与发布全站新闻及音乐内容。" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin-700-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+  <!-- Sticky Admin Topbar -->
+  <header class="admin-topbar">
+    <div class="topbar-left">
+      <button type="button" id="sidebarToggleBtn" class="topbar-icon-btn mobile-only" aria-label="打开菜单" aria-expanded="false">
+        ☰
+      </button>
+      <a href="./admin.html" class="topbar-brand" aria-label="DopeMusicCN 管理后台">
+        <span class="topbar-logo-wrap" aria-hidden="true">
+          <img src="./assets/logo-light.png" alt="" class="topbar-logo topbar-logo--light" width="30" height="30" />
+          <img src="./assets/logo-dark.png" alt="" class="topbar-logo topbar-logo--dark" width="30" height="30" />
+        </span>
+        <span class="topbar-brand-text">
+          <span class="topbar-title">DopeMusicCN</span>
+          <span class="topbar-badge">管理后台</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="topbar-right">
+      <a href="./index.html" class="topbar-btn" title="访问前台网站">
+        <span>返回前台</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <button type="button" id="adminSyncBtn" class="topbar-btn is-hidden" title="重新同步云端数据与抓取源">
+        ↻ 同步
+      </button>
+      <button type="button" id="adminThemeToggle" class="topbar-icon-btn" title="切换深浅色" aria-label="切换深浅色">
+        ◐
+      </button>
+      <div id="topbarAdminUser" class="topbar-user is-hidden">
+        <span id="topbarAdminEmail" class="topbar-email"></span>
+        <button type="button" id="topbarSignOutBtn" class="topbar-btn topbar-btn--ghost">退出</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Auth / Permission Gate -->
+  <main id="adminGate" class="admin-gate" aria-live="polite">
+    <div class="gate-card">
+      <div class="gate-kicker">DOPEMUSICCN ADMIN CONSOLE</div>
+      <h1 id="gateTitle" class="gate-title">正在验证管理员权限…</h1>
+      <p id="gateDesc" class="gate-desc">正在安全连接 Firebase 认证与云端数据库，请稍候。</p>
+      <div id="gateActions" class="gate-actions is-hidden"></div>
+    </div>
+  </main>
+
+  <!-- Main Admin Workspace (shown only for verified admin) -->
+  <div id="adminShell" class="admin-shell is-hidden">
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <aside id="adminSidebar" class="admin-sidebar" aria-label="后台导航">
+      <div class="sidebar-section-label">工作台</div>
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-nav-btn is-active" data-nav="overview">
+          <span class="nav-btn-main">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" rx="1"/>
+              <rect x="14" y="3" width="7" height="5" rx="1"/>
+              <rect x="14" y="12" width="7" height="9" rx="1"/>
+              <rect x="3" y="16" width="7" height="5" rx="1"/>
+            </svg>
+            <span>数据概览</span>
+          </span>
+        </button>
+
+        <button type="button" class="sidebar-nav-btn" data-nav="content">
+          <span class="nav-btn-main">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              <path d="M8 7h8M8 11h6"/>
+            </svg>
+            <span>内容与新闻</span>
+          </span>
+          <span id="navBadgeContent" class="sidebar-count">0</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-btn" data-nav="users">
+          <span class="nav-btn-main">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span>用户管理</span>
+          </span>
+          <span id="navBadgeUsers" class="sidebar-count">0</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-btn" data-nav="comments">
+          <span class="nav-btn-main">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span>评论审核</span>
+          </span>
+          <span id="navBadgeComments" class="sidebar-count">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="sidebarNewPostBtn" class="admin-primary-btn sidebar-cta">
+          ＋ 发布原创内容
+        </button>
+        <p class="sidebar-note">所有已发布编辑与原创内容将实时同步至前台站点，不受每小时抓取覆盖。</p>
+      </div>
+    </aside>
+
+    <main id="adminMain" class="admin-main">
+      <div id="adminBanner" class="admin-banner is-hidden" role="status"></div>
+      <div id="adminViewRoot" class="admin-view-root"></div>
+    </main>
+  </div>
+
+  <!-- Slide-over Content / News Editor Drawer -->
+  <div id="cmsEditorOverlay" class="editor-overlay" aria-hidden="true"></div>
+  <aside id="cmsEditorDrawer" class="editor-drawer" role="dialog" aria-modal="true" aria-hidden="true" inert aria-labelledby="cmsEditorTitle">
+    <div class="editor-header">
+      <div>
+        <div id="cmsEditorModeTag" class="editor-mode-tag">内容编辑</div>
+        <h2 id="cmsEditorTitle" class="editor-title">编辑文章</h2>
+      </div>
+      <button type="button" id="closeCmsEditorBtn" class="topbar-icon-btn" aria-label="关闭编辑器">×</button>
+    </div>
+
+    <form id="cmsEditorForm" class="editor-form" novalidate>
+      <div id="cmsEditorAlert" class="admin-banner admin-banner--error is-hidden" role="alert"></div>
+
+      <div class="editor-row-2">
+        <label class="editor-field">
+          <span>所属频道</span>
+          <select id="cmsChannel" name="channel" class="editor-input">
+            <option value="news">官方资讯 (首页)</option>
+            <option value="flash">实时X推</option>
+            <option value="releases">音乐分享</option>
+            <option value="reviews">音乐评论</option>
+          </select>
+        </label>
+
+        <label class="editor-field">
+          <span>来源标注（最多 80 字）</span>
+          <input id="cmsSource" name="source" type="text" maxlength="80" class="editor-input" placeholder="例如：DopeMusicCN 编辑部" />
+        </label>
+      </div>
+
+      <label class="editor-field">
+        <span>文章标题（必填，最多 220 字）</span>
+        <input id="cmsTitle" name="title" type="text" maxlength="220" class="editor-input" placeholder="输入清晰简洁的新闻或音乐标题" required />
+      </label>
+
+      <label class="editor-field">
+        <span>列表摘要（选填，最多 600 字）</span>
+        <textarea id="cmsSummary" name="summary" rows="3" maxlength="600" class="editor-input editor-textarea" placeholder="展示在信息流卡片上的简要导语"></textarea>
+      </label>
+
+      <div class="editor-image-block">
+        <label class="editor-field">
+          <span>封面 / 配图地址（选填，仅支持 https:// 链接；留空保持原图或无图）</span>
+          <input id="cmsImage" name="image" type="url" maxlength="2048" class="editor-input" placeholder="https://..." />
+        </label>
+        <div id="cmsImagePreviewWrap" class="editor-img-preview is-hidden">
+          <img id="cmsImagePreview" src="" alt="封面预览" referrerpolicy="no-referrer" />
+        </div>
+      </div>
+
+      <div class="editor-row-2">
+        <label class="editor-field">
+          <span>标签（用逗号分隔，最多 10 个）</span>
+          <input id="cmsTags" name="tags" type="text" maxlength="300" class="editor-input" placeholder="例如：新专辑, 专访, 巡演" />
+        </label>
+
+        <label class="editor-field">
+          <span>发布时间（本地时间）</span>
+          <input id="cmsPublishedAt" name="publishedAt" type="datetime-local" class="editor-input" />
+        </label>
+      </div>
+
+      <label class="editor-field">
+        <span>原文 / 参考链接（编辑抓取文章时不可修改；原创内容可选填）</span>
+        <input id="cmsSourceUrl" name="sourceUrl" type="url" maxlength="1024" class="editor-input" placeholder="https://..." />
+      </label>
+
+      <label class="editor-field">
+        <span class="editor-label-row">
+          <span>正文内容（支持用 <code>## 小标题</code> 分段，空行隔开段落）</span>
+          <span id="cmsBodyCounter" class="meta-mono">0 / 30000</span>
+        </span>
+        <textarea id="cmsBodyText" name="bodyText" rows="11" maxlength="30000" class="editor-input editor-textarea editor-textarea--body" placeholder="输入或修订正文内容…"></textarea>
+      </label>
+
+      <div class="editor-switches">
+        <label class="switch-card">
+          <input id="cmsPublished" name="published" type="checkbox" checked />
+          <span>
+            <strong>公开发布</strong>
+            <small>取消勾选则保存为仅管理员可见的草稿</small>
+          </span>
+        </label>
+
+        <label class="switch-card">
+          <input id="cmsPinned" name="pinned" type="checkbox" />
+          <span>
+            <strong>置顶展示</strong>
+            <small>优先固定显示在对应频道最顶部</small>
+          </span>
+        </label>
+
+        <label class="switch-card switch-card--danger">
+          <input id="cmsHidden" name="hidden" type="checkbox" />
+          <span>
+            <strong>前台隐藏</strong>
+            <small>勾选后该条目将从前台信息流下线</small>
+          </span>
+        </label>
+      </div>
+
+      <div class="editor-footer">
+        <div class="editor-footer-left">
+          <button type="button" id="cmsDeleteOrRevertBtn" class="admin-btn admin-btn--danger is-hidden">还原原稿</button>
+        </div>
+        <div class="editor-footer-right">
+          <button type="button" id="cmsCancelBtn" class="admin-btn">取消</button>
+          <button type="submit" id="cmsSaveBtn" class="admin-primary-btn">保存并同步</button>
+        </div>
+      </div>
+    </form>
+  </aside>
+
+  <!-- User Profile Edit Modal -->
+  <div id="userEditOverlay" class="modal-overlay" aria-hidden="true"></div>
+  <div id="userEditModal" class="admin-modal" role="dialog" aria-modal="true" aria-hidden="true" inert aria-labelledby="userEditTitle">
+    <div class="editor-header">
+      <div>
+        <div class="editor-mode-tag">用户信息管理</div>
+        <h2 id="userEditTitle" class="editor-title">编辑用户资料</h2>
+      </div>
+      <button type="button" id="closeUserEditBtn" class="topbar-icon-btn" aria-label="关闭窗口">×</button>
+    </div>
+
+    <form id="userEditForm" class="modal-form" novalidate>
+      <div id="userEditAlert" class="admin-banner admin-banner--error is-hidden" role="alert"></div>
+
+      <div class="user-edit-meta">
+        <div><span class="meta-label">验证邮箱：</span><span id="userEditEmail" class="meta-mono">—</span></div>
+        <div><span class="meta-label">用户 UID：</span><span id="userEditUid" class="meta-mono">—</span></div>
+      </div>
+
+      <label class="editor-field">
+        <span>社区昵称（必填，1–50 字）</span>
+        <input id="userEditName" name="displayName" type="text" maxlength="50" required class="editor-input" />
+      </label>
+
+      <label class="editor-field">
+        <span>个人简介（选填，最多 160 字）</span>
+        <textarea id="userEditBio" name="bio" rows="3" maxlength="160" class="editor-input editor-textarea"></textarea>
+      </label>
+
+      <label class="editor-field">
+        <span>账号状态</span>
+        <select id="userEditStatus" name="status" class="editor-input">
+          <option value="active">正常（允许评论与编辑资料）</option>
+          <option value="muted">已禁言（禁止评论与修改资料）</option>
+        </select>
+        <span id="userEditSelfHint" class="field-hint is-hidden">管理员不能对自己执行禁言操作。</span>
+      </label>
+
+      <div class="modal-footer">
+        <button type="button" id="userEditCancelBtn" class="admin-btn">取消</button>
+        <button type="submit" id="userEditSaveBtn" class="admin-primary-btn">保存修改</button>
+      </div>
+    </form>
+  </div>
+
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>

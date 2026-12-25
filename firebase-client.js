@@ -46,6 +46,9 @@ let auth = null;
 let db = null;
 let initPromise = null;
 let initError = null;
+let cmsCache = [];
+let cmsLoaded = false;
+let cmsFetchPromise = null;
 
 const authState = {
   ready: false,
@@ -76,16 +79,13 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+const SAFE_HTTPS_URL_RE = /^https:\/\/[A-Za-z0-9_-]+([.][A-Za-z0-9_-]+)*(:[0-9]{1,5})?([/?#][^\s"'<>]*)?$/;
+
 function sanitizeOptionalUrl(raw) {
   const s = String(raw || '').trim();
-  if (!s) return '';
-  if (s.length <= 2048 && /^https:\/\//.test(s)) {
-    return s;
-  }
-  if (s.length <= 2048 && /^https:\/\//i.test(s)) {
-    return `https://${s.slice(8)}`;
-  }
-  return '';
+  if (!s || s.length > 2048) return '';
+  const normalized = /^https:\/\//i.test(s) ? `https://${s.slice(8)}` : s;
+  return SAFE_HTTPS_URL_RE.test(normalized) ? normalized : '';
 }
 
 function getInitial(name) {
@@ -244,6 +244,7 @@ async function ensureInitialized() {
       authState.ready = true;
       updateHeaderAuthUI();
       dispatchAuthEvent('dopeauth:ready');
+      loadPublishedCmsItems({ force: true });
     } catch (err) {
       initError = err;
       authState.ready = true;
@@ -253,6 +254,30 @@ async function ensureInitialized() {
     }
   })();
   return initPromise;
+}
+
+async function loadPublishedCmsItems({ force = false } = {}) {
+  await ensureInitialized();
+  if (!db) return [];
+  if (!force && cmsLoaded) return cmsCache;
+  if (cmsFetchPromise && !force) return cmsFetchPromise;
+
+  cmsFetchPromise = (async () => {
+    try {
+      const q = query(collection(db, 'cms_items'), where('published', '==', true), limit(200));
+      const snap = await getDocs(q);
+      cmsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      cmsLoaded = true;
+      window.dispatchEvent(new CustomEvent('dopecms:ready', { detail: { items: cmsCache } }));
+      return cmsCache;
+    } catch (err) {
+      console.warn('CMS overlay load skipped:', err instanceof Error ? err.message : String(err));
+      return cmsCache;
+    } finally {
+      cmsFetchPromise = null;
+    }
+  })();
+  return cmsFetchPromise;
 }
 
 async function loadCurrentProfile(user) {
@@ -664,7 +689,7 @@ function renderAuthModalBody() {
   body.querySelector('#signOutBtn')?.addEventListener('click', handleSignOut);
   body.querySelector('#openAdminFromAuth')?.addEventListener('click', () => {
     closeAuthModal();
-    openAdminModal();
+    window.location.href = './admin.html';
   });
   body.querySelectorAll('[data-del-my-comment]').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -1218,7 +1243,9 @@ function bindStaticDomEvents() {
     }
     openAuthModal({ tab: 'profile' });
   });
-  document.getElementById('adminPanelBtn')?.addEventListener('click', openAdminModal);
+  document.getElementById('adminPanelBtn')?.addEventListener('click', () => {
+    window.location.href = './admin.html';
+  });
   document.getElementById('closeAuthModal')?.addEventListener('click', closeAuthModal);
   document.getElementById('authModalOverlay')?.addEventListener('click', closeAuthModal);
   document.getElementById('closeAdminModal')?.addEventListener('click', closeAdminModal);
@@ -1238,7 +1265,11 @@ function bindStaticDomEvents() {
 window.DopeAuth = {
   mountDrawerComments,
   openAuthModal,
-  openAdminModal,
+  openAdminModal: () => {
+    window.location.href = './admin.html';
+  },
+  loadPublishedCmsItems,
+  getCachedCmsItems: () => cmsCache,
   getState: () => ({
     ready: authState.ready,
     signedIn: Boolean(authState.user),
