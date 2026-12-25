@@ -15,6 +15,7 @@ import math
 import os
 import re
 import time
+import unicodedata
 from typing import Optional
 from urllib.parse import quote
 
@@ -34,17 +35,39 @@ EDITION_TAIL_RE = re.compile(
 )
 
 
+ARTIST_SPLIT_RE = re.compile(
+    r"(?:\s+(?:x|&|and|feat\.?|ft\.?|with|vs\.?|×)\s+|\s*[,/&+]\s*)",
+    re.I,
+)
+
+
+def _ascii_fold(text: str) -> str:
+    return unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode("ascii")
+
+
 def _norm(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "", (text or "").lower())
+    return re.sub(r"[^a-z0-9]+", "", _ascii_fold(text).lower())
+
+
+def _all_artists(artist: str) -> list[str]:
+    s = (artist or "").strip()
+    if not s:
+        return []
+    s = re.sub(r"\([^)]*\)", " ", s).strip()
+    parts = [p.strip() for p in ARTIST_SPLIT_RE.split(s) if p and p.strip()]
+    out: list[str] = []
+    seen: set[str] = set()
+    for p in parts:
+        k = _norm(p)
+        if k and k not in seen:
+            seen.add(k)
+            out.append(p)
+    return out or ([s] if s else [])
 
 
 def _primary_artist(artist: str) -> str:
-    s = (artist or "").strip()
-    if not s:
-        return ""
-    s = re.sub(r"\([^)]*\)", " ", s).strip()
-    primary = re.split(r"\s*(?:&|,|feat\.|ft\.|x|with)\s*", s, maxsplit=1, flags=re.I)[0].strip()
-    return primary or s
+    parts = _all_artists(artist)
+    return parts[0] if parts else (artist or "").strip()
 
 
 def _strip_edition(album: str) -> str:
@@ -58,9 +81,17 @@ def _strip_edition(album: str) -> str:
     return s
 
 
+def _strip_subtitle(album: str) -> str:
+    s = _strip_edition(album)
+    if ":" in s:
+        head = s.split(":", 1)[0].strip()
+        if len(_norm(head)) >= 4:
+            return head
+    return s
+
+
 def _artist_matches(target_artist: str, candidate_artist: str) -> bool:
     t_full = _norm(target_artist)
-    t_prim = _norm(_primary_artist(target_artist))
     c_norm = _norm(candidate_artist)
     if not t_full:
         return True
@@ -68,43 +99,72 @@ def _artist_matches(target_artist: str, candidate_artist: str) -> bool:
         return False
     if t_full in c_norm or c_norm in t_full:
         return True
-    if t_prim and len(t_prim) >= 2 and (t_prim in c_norm or c_norm in t_prim):
-        return True
+    for part in _all_artists(target_artist):
+        p_norm = _norm(part)
+        if p_norm and len(p_norm) >= 2 and (p_norm in c_norm or c_norm in p_norm):
+            return True
     return False
 
 
 def _album_matches(target_album: str, candidate_album: str) -> bool:
     t_full = _norm(target_album)
     t_base = _norm(_strip_edition(target_album))
+    t_sub = _norm(_strip_subtitle(target_album))
     c_full = _norm(candidate_album)
     c_base = _norm(_strip_edition(candidate_album))
+    c_sub = _norm(_strip_subtitle(candidate_album))
     if not t_full:
         return True
     if not c_full:
         return False
-    if t_full in c_full or c_full in t_full:
-        return True
-    if t_base and len(t_base) >= 3:
-        if t_base in c_full or (c_base and (t_base in c_base or c_base in t_base)):
-            return True
+    for tv in (t_full, t_base, t_sub):
+        if not tv or len(tv) < 3:
+            continue
+        for cv in (c_full, c_base, c_sub):
+            if not cv or len(cv) < 3:
+                continue
+            if tv in cv or cv in tv:
+                return True
     return False
 
 
 def _query_variants(artist: str, album: str) -> list[tuple[str, str]]:
-    """构造（完整标题 -> 去除版本后缀 -> 主艺人+基础专辑名）去重查询序列。"""
-    a_clean = (artist or "").strip()
+    """构造（完整标题 -> 去除版本/副标题 -> 各合作艺人+基础专辑名 -> 去重艺名前缀）去重查询序列。"""
+    a_clean = re.sub(r"\([^)]*\)", " ", (artist or "")).strip()
+    a_clean = re.sub(r"\s+", " ", a_clean)
     b_clean = (album or "").strip()
     b_base = _strip_edition(b_clean)
-    a_prim = _primary_artist(a_clean)
+    b_sub = _strip_subtitle(b_clean)
+    b_ascii = re.sub(r"[^\w\s]", " ", _ascii_fold(b_base)).strip()
+    b_ascii = re.sub(r"\s+", " ", b_ascii)
+    artists = _all_artists(artist)
+    a_prim = artists[0] if artists else a_clean
 
-    candidates = [
+    # 去除专辑名开头的重复艺名前缀（如 "The Alchemist Museum Of Sound" -> "Museum Of Sound"）
+    b_no_artist = b_base
+    if a_prim and b_base.lower().startswith(a_prim.lower() + " "):
+        trimmed = b_base[len(a_prim):].strip(" -–—:")
+        if len(_norm(trimmed)) >= 4:
+            b_no_artist = trimmed
+
+    candidates: list[tuple[str, str]] = [
         (a_clean, b_clean),
         (a_clean, b_base),
         (a_prim, b_base),
+        (a_prim, b_sub),
+        (a_prim, b_ascii),
+        (a_prim, b_no_artist),
     ]
+    for extra_a in artists[1:3]:
+        candidates.append((extra_a, b_base))
+        if b_sub != b_base:
+            candidates.append((extra_a, b_sub))
+
     out: list[tuple[str, str]] = []
     seen: set[str] = set()
     for a, b in candidates:
+        a = (a or "").strip()
+        b = (b or "").strip()
         q = f"{a} {b}".strip()
         key = _norm(q)
         if q and key and key not in seen:
@@ -474,6 +534,9 @@ def find_spotify_album(client: httpx.Client, artist: str, album: str) -> tuple[O
         for q_artist, q_album in _query_variants(artist, album):
             queries.append(f'album:"{q_album}" artist:"{q_artist}"')
             queries.append(f"{q_artist} {q_album}")
+        b_base = _strip_subtitle(album)
+        if len(_norm(b_base)) >= 6:
+            queries.append(b_base)
         seen_q: set[str] = set()
         for q in queries:
             if q in seen_q:
@@ -482,7 +545,7 @@ def find_spotify_album(client: httpx.Client, artist: str, album: str) -> tuple[O
             try:
                 resp = client.get(
                     "https://api.spotify.com/v1/search",
-                    params={"q": q, "type": "album", "limit": 8},
+                    params={"q": q, "type": "album", "limit": 10},
                     headers={"Authorization": f"Bearer {token}"},
                     timeout=8.0,
                 )
@@ -596,12 +659,21 @@ def find_netease_album(client: httpx.Client, artist: str, album: str) -> tuple[O
     if cache_key in _CACHE:
         return _CACHE[cache_key]
 
-    for q_artist, q_album in _query_variants(artist, album):
+    ne_queries: list[str] = [f"{q_artist} {q_album}".strip() for q_artist, q_album in _query_variants(artist, album)]
+    b_base = _strip_subtitle(album)
+    if len(_norm(b_base)) >= 6:
+        ne_queries.append(b_base)
+
+    seen_ne: set[str] = set()
+    for q_str in ne_queries:
+        if not q_str or q_str in seen_ne:
+            continue
+        seen_ne.add(q_str)
         try:
             time.sleep(0.25)
             resp = client.post(
                 "https://music.163.com/api/cloudsearch/pc",
-                data={"s": f"{q_artist} {q_album}", "type": "10", "limit": "8", "offset": "0"},
+                data={"s": q_str, "type": "10", "limit": "10", "offset": "0"},
                 headers={"Referer": "https://music.163.com/"},
                 timeout=8.0,
             )

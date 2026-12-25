@@ -371,7 +371,6 @@
     "spotify_id": "3B1D2my9CPH3PTLedEbrbw",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "netease_checked": true,
     "fan_reviews": [
       {
         "author": "Dom95g",
@@ -448,8 +447,6 @@
       }
     ],
     "detail_fetched": true,
-    "spotify_checked": true,
-    "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617236916",
     "netease_id": "617236916",
     "netease_checked": true,
@@ -686,7 +683,6 @@
     "spotify_id": "1QWPX13My5T6YxIC0vbDSR",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "netease_checked": true,
     "overseas_reviews_checked": true,
     "fan_reviews": [
       {
@@ -853,9 +849,6 @@
       }
     ],
     "detail_fetched": true,
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_checked": true,
     "overseas_reviews_checked": true
   },
   {
@@ -916,9 +909,6 @@
       }
     ],
     "detail_fetched": true,
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_checked": true,
     "overseas_reviews_checked": true,
     "fan_reviews": [
       {
@@ -1106,9 +1096,6 @@
       }
     ],
     "detail_fetched": true,
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_checked": true,
     "overseas_reviews_checked": true
   },
   {
@@ -1169,8 +1156,6 @@
       }
     ],
     "detail_fetched": true,
-    "spotify_checked": true,
-    "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617144165",
     "netease_id": "617144165",
     "netease_checked": true,
@@ -1234,9 +1219,6 @@
       }
     ],
     "detail_fetched": true,
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_checked": true,
     "overseas_reviews_checked": true
   },
   {
@@ -1312,7 +1294,6 @@
     "spotify_id": "5oCxQkct3aCTD5rPPX4H4v",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "netease_checked": true,
     "overseas_reviews_checked": true,
     "fan_reviews": [
       {
@@ -1418,8 +1399,6 @@
       }
     ],
     "detail_fetched": true,
-    "spotify_checked": true,
-    "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=415224522",
     "netease_id": "415224522",
     "netease_checked": true,
@@ -1707,9 +1686,6 @@
       }
     ],
     "detail_fetched": true,
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_checked": true,
     "overseas_reviews_checked": true
   },
   {
@@ -1809,7 +1785,6 @@
     "spotify_id": "683dZDdwHnvyqri9jPeZ20",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "netease_checked": true,
     "overseas_reviews_checked": true
   },
   {
@@ -2369,9 +2344,6 @@
       }
     ],
     "detail_fetched": true,
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_checked": true,
     "overseas_reviews_checked": true
   },
   {
@@ -2729,9 +2701,6 @@
       }
     ],
     "detail_fetched": true,
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_checked": true,
     "fan_reviews": [
       {
         "author": "salihalimi2177",
@@ -2935,7 +2904,6 @@
     "spotify_id": "2cBNHFQqBjSUYB9pwQ2taU",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "netease_checked": true,
     "overseas_reviews_checked": true,
     "fan_reviews": [
       {
@@ -3459,7 +3427,6 @@
     "spotify_id": "4Z2qNuH9t4gyY4ffJb41za",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "netease_checked": true,
     "overseas_reviews_checked": true
   },
   {
@@ -4794,11 +4761,8 @@
       }
     ],
     "detail_fetched": true,
-    "spotify_checked": true,
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
-    "netease_checked": true,
-    "spotify_api_checked": true,
     "overseas_reviews_checked": true
   },
   {
@@ -4898,11 +4862,8 @@
       }
     ],
     "detail_fetched": true,
-    "spotify_checked": true,
     "apple_music_checked": true,
     "apple_music_checked_v2": true,
-    "netease_checked": true,
-    "spotify_api_checked": true,
     "fan_reviews": [
       {
         "author": "pablofmc",
