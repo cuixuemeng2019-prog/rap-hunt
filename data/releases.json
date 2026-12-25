@@ -263,6 +263,7 @@
     "netease_url": "https://music.163.com/#/album?id=617236916",
     "netease_id": "617236916",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "cratedivizion",
@@ -278,8 +279,7 @@
         "source": "YouTube",
         "content_zh": "这些都是他用 ASR-10 做出老 beat。从鼓点的摇摆感和音色就能听出来。这家伙绝对是个传奇，基本上拥有三种不同的风格，而且是全世界最会挖采样的人。"
       }
-    ],
-    "overseas_reviews_checked": true
+    ]
   },
   {
     "id": "https://hiphopa.net/2026/12/24/local-astronauts-syzygy-vol-1/",
@@ -437,6 +437,7 @@
     "netease_url": "https://music.163.com/#/album?id=415909810",
     "netease_id": "415909810",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "Ejrpsa",
@@ -452,8 +453,7 @@
         "source": "YouTube",
         "content_zh": "duties 这小子真是个好学生，我很喜欢他听歌时总爱打听制作人的态度"
       }
-    ],
-    "overseas_reviews_checked": true
+    ]
   },
   {
     "id": "https://hiphopa.net/2026/12/24/tana-fg5/",
@@ -497,6 +497,7 @@
     "spotify_checked": true,
     "spotify_api_checked": true,
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "angelgabrielgrove999",
@@ -512,8 +513,7 @@
         "source": "YouTube",
         "content_zh": "dave blunts 的左口袋，slayr 的右口袋😭🔥🔥"
       }
-    ],
-    "overseas_reviews_checked": true
+    ]
   },
   {
     "id": "https://hiphopa.net/2026/12/24/lil-flip-fan-appreciation/",
@@ -729,6 +729,7 @@
     "spotify_checked": true,
     "spotify_api_checked": true,
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "jevonkurs6393",
@@ -744,8 +745,7 @@
         "source": "YouTube",
         "content_zh": "SADA BABY 真的进入状态了，一首接一首地输出狠货 💪💪💪🔥🔥🔥"
       }
-    ],
-    "overseas_reviews_checked": true
+    ]
   },
   {
     "id": "https://hiphopa.net/2026/12/24/sha-hef-x-nicholas-craven-shark-tank-2/",
@@ -1123,6 +1123,7 @@
     "spotify_checked": true,
     "spotify_api_checked": true,
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "SLPERIONTV",
@@ -1131,8 +1132,7 @@
         "source": "YouTube",
         "content_zh": "你在 Dolan 的伴奏里展现的那个 groove 就是你独特的标志，没人能做出这味道。"
       }
-    ],
-    "overseas_reviews_checked": true
+    ]
   },
   {
     "id": "https://hiphopa.net/2026/12/24/drego-the-red-print-2-2/",
@@ -1233,6 +1233,7 @@
     "netease_url": "https://music.163.com/#/album?id=415224522",
     "netease_id": "415224522",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "BarackhoeDrama",
@@ -1248,8 +1249,7 @@
         "source": "YouTube",
         "content_zh": "Veeze 在这首 beat 上绝对能杀疯 😂"
       }
-    ],
-    "overseas_reviews_checked": true
+    ]
   },
   {
     "id": "https://hiphopa.net/2026/12/24/2sdxrt3all-2s-takeover/",
@@ -1352,6 +1352,7 @@
     "netease_url": "https://music.163.com/#/album?id=617036928",
     "netease_id": "617036928",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "Biggbellyfred",
@@ -1367,8 +1368,7 @@
         "source": "YouTube",
         "content_zh": "这小子把 DIRTBALL 那种脏痞 flow 给带回来了，这回玩真的了。"
       }
-    ],
-    "overseas_reviews_checked": true
+    ]
   },
   {
     "id": "https://hiphopa.net/2026/12/24/flee-h4ppy-bd4y-flee/",
@@ -5188,419 +5188,137 @@
     "overseas_reviews_checked": true
   },
   {
-    "id": "https://hiphopa.net/2026/12/22/j-stone-freejstone/",
-    "title": "J. Stone - #FreeJStone",
-    "artist": "J. Stone",
-    "url": "https://hiphopa.net/2026/12/22/j-stone-freejstone/",
-    "source": "HipHopa",
-    "published_at": "2026-12-22T18:15:18+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/4bab65e609045d9d2e4ca28173e5b359/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "J. Stone – #FreeJStone",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "J. Stone",
-      "duration": "00:46:48"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. J. Stone – BOYZ N DA HOOD"
-      },
-      {
-        "type": "track",
-        "text": "02. J. Stone – I WONDER"
-      },
-      {
-        "type": "track",
-        "text": "03. J. Stone feat. Dave East – AMEN"
-      },
-      {
-        "type": "track",
-        "text": "04. J. Stone – #FreeJStone"
-      },
-      {
-        "type": "track",
-        "text": "05. J. Stone – 4 MY CITY"
-      },
-      {
-        "type": "track",
-        "text": "06. J. Stone – HOOD TROPHY"
-      },
-      {
-        "type": "track",
-        "text": "07. J. Stone – THE LONG WAY"
-      },
-      {
-        "type": "track",
-        "text": "08. J. Stone – MVP"
-      },
-      {
-        "type": "track",
-        "text": "09. J. Stone – CAN’T TAKE U BAC"
-      },
-      {
-        "type": "track",
-        "text": "10. J. Stone – I’M HIM"
-      },
-      {
-        "type": "track",
-        "text": "11. J. Stone – FOR CERTAIN"
-      },
-      {
-        "type": "track",
-        "text": "12. J. Stone – ENEMY"
-      },
-      {
-        "type": "track",
-        "text": "13. J. Stone – SPORTS ILLUSTRATED"
-      },
-      {
-        "type": "track",
-        "text": "14. J. Stone – EZ CALL"
-      },
-      {
-        "type": "track",
-        "text": "15. J. Stone – 1ST PLACE"
-      },
-      {
-        "type": "track",
-        "text": "16. J. Stone – NO ORDINARY RAPPER"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
-    "netease_url": "https://music.163.com/#/album?id=411766459",
-    "netease_id": "411766459",
-    "netease_checked": true,
-    "spotify_url": "https://open.spotify.com/album/5n2NhPM7xKmzj6GDrrHE0Q",
-    "spotify_id": "5n2NhPM7xKmzj6GDrrHE0Q",
-    "spotify_api_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/22/the-musalini-x-suahv-majestic-moneyyyyy/",
-    "title": "The Musalini x Suahv - Majestic Moneyyyyy",
-    "artist": "The Musalini x Suahv",
-    "url": "https://hiphopa.net/2026/12/22/the-musalini-x-suahv-majestic-moneyyyyy/",
-    "source": "HipHopa",
-    "published_at": "2026-12-22T18:14:34+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/1642a699514d4bf2f5d7651a6d40c67a/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "The Musalini x Suahv – Majestic Moneyyyyy",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "The Musalini x Suahv",
-      "featuring": "Seattle’s Key, Silent Snipers, John Dutch",
-      "duration": "00:21:34"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. The Musalini x Suahv – Mo Chicken"
-      },
-      {
-        "type": "track",
-        "text": "02. The Musalini x Suahv – Majistic"
-      },
-      {
-        "type": "track",
-        "text": "03. The Musalini x Suahv – Hustlers (feat. Seattle’s Key)"
-      },
-      {
-        "type": "track",
-        "text": "04. The Musalini x Suahv – Rewards (feat. Silent Snipers)"
-      },
-      {
-        "type": "track",
-        "text": "05. The Musalini x Suahv – Taste Buds (feat. John Dutch)"
-      },
-      {
-        "type": "track",
-        "text": "06. The Musalini x Suahv – Breeze"
-      },
-      {
-        "type": "track",
-        "text": "07. The Musalini x Suahv – Want You (feat. Silent Snipers)"
-      },
-      {
-        "type": "track",
-        "text": "08. The Musalini x Suahv – Moon"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
-    "netease_url": "https://music.163.com/#/album?id=413505339",
-    "netease_id": "413505339",
-    "netease_checked": true,
-    "spotify_url": "https://open.spotify.com/album/1hIq1zjTE7cDqwUJIac8xy",
-    "spotify_id": "1hIq1zjTE7cDqwUJIac8xy",
-    "spotify_api_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/22/gucci-mane-the-return-of-east-atlanta-santa/",
-    "title": "Gucci Mane - The Return of East Atlanta Santa",
-    "artist": "Gucci Mane",
-    "url": "https://hiphopa.net/2026/12/22/gucci-mane-the-return-of-east-atlanta-santa/",
-    "source": "HipHopa",
-    "published_at": "2026-12-22T18:12:57+00:00",
-    "summary": "经典回顾 · 2016年",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music91/v4/41/cc/fc/41ccfc6c-7bbd-301a-2945-c47d0402932b/075679903051.jpg/600x600bb.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Gucci Mane – The Return of East Atlanta Santa",
-      "genre": "Rap | Hip-Hop",
-      "year": "2016",
-      "artist": "Gucci Mane",
-      "featuring": "Drake, Bryson Tiller, Travis Scott",
-      "duration": "00:43:01"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Gucci Mane – St. Brick Intro"
-      },
-      {
-        "type": "track",
-        "text": "02. Gucci Mane – I Can’t"
-      },
-      {
-        "type": "track",
-        "text": "03. Gucci Mane – Walk on Water"
-      },
-      {
-        "type": "track",
-        "text": "04. Gucci Mane – Both (feat. Drake)"
-      },
-      {
-        "type": "track",
-        "text": "05. Gucci Mane – Stutter"
-      },
-      {
-        "type": "track",
-        "text": "06. Gucci Mane – Drove U Crazy (feat. Bryson Tiller)"
-      },
-      {
-        "type": "track",
-        "text": "07. Gucci Mane – Crash"
-      },
-      {
-        "type": "track",
-        "text": "08. Gucci Mane – Yet"
-      },
-      {
-        "type": "track",
-        "text": "09. Gucci Mane – Nonchalant"
-      },
-      {
-        "type": "track",
-        "text": "10. Gucci Mane – Last Time (feat. Travis Scott)"
-      },
-      {
-        "type": "track",
-        "text": "11. Gucci Mane – Bales"
-      },
-      {
-        "type": "track",
-        "text": "12. Gucci Mane – No Smoke"
-      },
-      {
-        "type": "track",
-        "text": "13. Gucci Mane – Greatest Show on Earth"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_url": "https://music.apple.com/us/album/the-return-of-east-atlanta-santa/1187370964",
-    "apple_music_id": "1187370964",
-    "apple_music_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=35012887",
-    "netease_id": "35012887",
-    "netease_checked": true,
-    "spotify_url": "https://open.spotify.com/album/4MoVPs5mVFmZ4N6RmNTFWB",
-    "spotify_id": "4MoVPs5mVFmZ4N6RmNTFWB",
-    "spotify_api_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/22/de-la-soul-de-la-soul-is-dead/",
-    "title": "De La Soul - De La Soul is Dead",
-    "artist": "De La Soul",
-    "url": "https://hiphopa.net/2026/12/22/de-la-soul-de-la-soul-is-dead/",
-    "source": "HipHopa",
-    "published_at": "2026-12-22T18:11:18+00:00",
-    "summary": "经典回顾 · 1991年",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/93/2e/8e/932e8ed1-a720-df29-cfb0-d35a728b556f/810098505970.png/600x600bb.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "De La Soul – De La Soul is Dead",
-      "genre": "Rap | Hip-Hop",
-      "year": "1991",
-      "artist": "De La Soul",
-      "featuring": "Q-Tip & Vinia Mojica etc…",
-      "duration": "01:13:58"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. De La Soul – Intro"
-      },
-      {
-        "type": "track",
-        "text": "02. De La Soul – Oodles of O’s"
-      },
-      {
-        "type": "track",
-        "text": "03. De La Soul – Talkin’ Bout Hey Love"
-      },
-      {
-        "type": "track",
-        "text": "04. De La Soul – Pease Porridge"
-      },
-      {
-        "type": "track",
-        "text": "05. De La Soul – Skit 1"
-      },
-      {
-        "type": "track",
-        "text": "06. De La Soul – Johnny’s Dead AKA Vincent Mason (Live from the BK Lounge)"
-      },
-      {
-        "type": "track",
-        "text": "07. De La Soul – A Roller Skating Jam Named ‘Saturdays’ (feat. Q-Tip & Vinia Mojica)"
-      },
-      {
-        "type": "track",
-        "text": "08. De La Soul – WRMS’ Dedication to the Bitty"
-      },
-      {
-        "type": "track",
-        "text": "09. De La Soul – Bitties in the BK Lounge"
-      },
-      {
-        "type": "track",
-        "text": "10. De La Soul – Skit 2"
-      },
-      {
-        "type": "track",
-        "text": "11. De La Soul – My Brother’s a Basehead"
-      },
-      {
-        "type": "track",
-        "text": "12. De La Soul – Let, Let Me In"
-      },
-      {
-        "type": "track",
-        "text": "13. De La Soul – Afro Connections at a Hi 5 (In the Eyes of the Hoodlum)"
-      },
-      {
-        "type": "track",
-        "text": "14. De La Soul – Rap De Rap Show"
-      },
-      {
-        "type": "track",
-        "text": "15. De La Soul – Millie Pulled a Pistol on Santa"
-      },
-      {
-        "type": "track",
-        "text": "16. De La Soul – Who Do U Worship!"
-      },
-      {
-        "type": "track",
-        "text": "17. De La Soul – Skit 3"
-      },
-      {
-        "type": "track",
-        "text": "18. De La Soul – Kicked Out the House"
-      },
-      {
-        "type": "track",
-        "text": "19. De La Soul – Pass the Plugs"
-      },
-      {
-        "type": "track",
-        "text": "20. De La Soul – Not Over Till the Fat Lady Plays the Demo"
-      },
-      {
-        "type": "track",
-        "text": "21. De La Soul – Ring Ring Ring (Ha Ha Hey)"
-      },
-      {
-        "type": "track",
-        "text": "22. De La Soul – WRMS- Cat’s in Control"
-      },
-      {
-        "type": "track",
-        "text": "23. De La Soul – Skit 4"
-      },
-      {
-        "type": "track",
-        "text": "24. De La Soul – Shwingalokate"
-      },
-      {
-        "type": "track",
-        "text": "25. De La Soul – Fanatic of the B Word (feat. dRes)"
-      },
-      {
-        "type": "track",
-        "text": "26. De La Soul – Keepin’ the Faith"
-      },
-      {
-        "type": "track",
-        "text": "27. De La Soul – Skit 5"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "apple_music_url": "https://music.apple.com/us/album/de-la-soul-is-dead/1673848395",
-    "apple_music_id": "1673848395",
-    "apple_music_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=127229",
-    "netease_id": "127229",
-    "netease_checked": true,
-    "spotify_url": "https://open.spotify.com/album/5F3GEttPPR58Gg15BKUsTd",
-    "spotify_id": "5F3GEttPPR58Gg15BKUsTd",
-    "spotify_api_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://respecta.is/albums/124947-dj-jazzy-jeff-the-fresh-prince-hes-the-dj-im-the-rapper-expanded-edition.html",
-    "title": "DJ Jazzy Jeff & The Fresh Prince - He's the DJ, I'm the Rapper (Expanded Edition)",
-    "artist": "DJ Jazzy Jeff & The Fresh Prince",
-    "url": "https://respecta.is/albums/124947-dj-jazzy-jeff-the-fresh-prince-hes-the-dj-im-the-rapper-expanded-edition.html",
+    "id": "https://respecta.is/albums/128183-kokane-westcoast-stone-finger-roll-music-for-the-soul.html",
+    "title": "Kokane & Westcoast Stone - Finger Roll: Music for the Soul",
+    "artist": "Kokane & Westcoast Stone",
+    "url": "https://respecta.is/albums/128183-kokane-westcoast-stone-finger-roll-music-for-the-soul.html",
     "source": "Respecta",
-    "published_at": "2026-11-30T12:00:00+00:00",
-    "summary": "经典回顾 · 1988 / 2017",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/43/3e/07/433e0757-a3ab-4bbf-1e41-73e37e9fbec2/mzi.txqhprue.jpg/600x600bb.jpg",
+    "published_at": "2026-12-16T12:00:00+00:00",
+    "summary": "经典回顾 · 2019年",
+    "image": "https://respecta.is/uploads/posts/2019-07/1563786642_ress.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Kokane & Westcoast Stone - Finger Roll: Music for the Soul",
+      "genre": "G-Funk | Hip-Hop | Funk",
+      "year": "2019",
+      "artist": "Kokane & Westcoast Stone",
+      "label": "Bud E Boy Entertainment",
+      "featuring": "Aanisah Long (Kokane's daughter), Gipp Goodie, Bootsy Collins, Westcoast Stone",
+      "producers": "Westcoast Stone",
+      "duration": "01:07:15",
+      "description": "The album contains 18 tracks of soulful, funky, gangsta sounds with an 70s, 80s, 90s vibe!",
+      "description_zh": "专辑包含18首充满70、80、90年代复古风情的灵魂乐、放克和匪帮说唱！"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "[01:38] 01. Pu"
+      },
+      {
+        "type": "track",
+        "text": "[03:59] 02. Go Get That"
+      },
+      {
+        "type": "track",
+        "text": "[03:46] 03. Do It Koka feat. Brass Hogg"
+      },
+      {
+        "type": "track",
+        "text": "[03:23] 04. I'm So Hood"
+      },
+      {
+        "type": "track",
+        "text": "[03:30] 05. Like Daddy Like Daughter feat. Aanisah Long"
+      },
+      {
+        "type": "track",
+        "text": "[02:41] 06. Good Bad Ugly"
+      },
+      {
+        "type": "track",
+        "text": "[03:47] 07. Get to Know You Betta"
+      },
+      {
+        "type": "track",
+        "text": "[03:44] 08. Persian Rug"
+      },
+      {
+        "type": "track",
+        "text": "[04:06] 09. Here We Go Again"
+      },
+      {
+        "type": "track",
+        "text": "[04:34] 10. Christmas Time"
+      },
+      {
+        "type": "track",
+        "text": "[05:20] 11. They Trynna Killus"
+      },
+      {
+        "type": "track",
+        "text": "[02:50] 12. Funkin It Up"
+      },
+      {
+        "type": "track",
+        "text": "[04:40] 13. Doo Doo Headz"
+      },
+      {
+        "type": "track",
+        "text": "[04:11] 14. 40 Below feat. Gipp Goodie & Bootsy Collins"
+      },
+      {
+        "type": "track",
+        "text": "[04:44] 15. Heart Breaker"
+      },
+      {
+        "type": "track",
+        "text": "[03:12] 16. Watered Down"
+      },
+      {
+        "type": "track",
+        "text": "[03:41] 17. Fantasy Island"
+      },
+      {
+        "type": "track",
+        "text": "[03:37] 18. Funk N Berry"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "satanwest2923",
+        "content": "Just ordered a CD!!! Been liking the videos that have been coming out from the new album!",
+        "likes": 0,
+        "source": "YouTube",
+        "content_zh": "刚订了一张 CD！！！新专辑发出来的几支 MV 我都超喜欢！"
+      },
+      {
+        "author": "Digitalized_Archives",
+        "content": "Much Love from across the globe!! O.G Kokane, slanging new thangs, still bangin in my brain!",
+        "likes": 1,
+        "source": "YouTube",
+        "content_zh": "来自全球另一端的爱！！O.G Kokane，玩着新鲜玩意儿，脑子里依然放着最硬核的伴奏！"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://respecta.is/albums/121676-j-cole-4-your-eyez-only-10th-anniversary-edition.html",
+    "title": "J. Cole - 4 Your Eyez Only (10th Anniversary Edition)",
+    "artist": "J. Cole",
+    "url": "https://respecta.is/albums/121676-j-cole-4-your-eyez-only-10th-anniversary-edition.html",
+    "source": "Respecta",
+    "published_at": "2026-12-11T12:00:00+00:00",
+    "summary": "经典回顾 · 2016 / 2026",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9f/93/b1/9f93b168-f7f4-5520-449c-0a4140c29052/00850498007537.rgb.jpg/600x600bb.jpg",
     "image_type": "cover",
     "release_type": "Deluxe",
     "tags": [
@@ -5608,168 +5326,489 @@
     ],
     "category": "releases",
     "release_details": {
-      "name": "DJ Jazzy Jeff & The Fresh Prince - He's the DJ, I'm the Rapper (Expanded Edition)",
+      "name": "J. Cole - 4 Your Eyez Only (10th Anniversary Edition)",
       "genre": "Rap | Hip-Hop",
-      "year": "1988 / 2017",
-      "artist": "DJ Jazzy Jeff & The Fresh Prince",
-      "label": "Jive / RCA",
-      "producers": "DJ Jazzy Jeff, The Fresh Prince, Pete \"Q\" Harris, Bryan \"Chuck\" New",
-      "duration": "02:17:09",
-      "description": "Second studio album / Expanded Double CD Edition",
-      "description_zh": "第二张录音室专辑 / 扩展双CD版"
+      "year": "2016 / 2026",
+      "artist": "J. Cole",
+      "label": "Cole World, Inc. / Dreamville / Interscope Records / Roc Nation",
+      "featuring": "Kaye Fox",
+      "producers": "BLVK., Boi-1da, Cardiak, CharGaux, Childish Major, Deputy, Elijah Scarlett, Elite, Frank Dukes, Freddie Joachim, J. Cole, Ron Gilmore, Sounwave, Steve Lacy, Velous, Vinylz & Willie B",
+      "duration": "01:06:08",
+      "description": "New / Fourth studio album / 10th Anniversary Edition (15 tracks)",
+      "description_zh": "新音乐 / 第四张录音室专辑 / 10周年纪念版（15首曲目）"
     },
     "tracklist": [
       {
-        "type": "section",
-        "text": "CD1:",
-        "text_zh": "CD 1："
+        "type": "track",
+        "text": "[02:08] 01. For Whom the Bell Tolls"
       },
       {
         "type": "track",
-        "text": "[06:12] 01. A Nightmare on My Street"
+        "text": "[03:22] 02. Immortal"
       },
       {
         "type": "track",
-        "text": "[04:03] 02. Here We Go Again"
+        "text": "[04:25] 03. Deja Vu"
       },
       {
         "type": "track",
-        "text": "[04:06] 03. Brand New Funk"
+        "text": "[03:15] 04. Ville Mentality"
       },
       {
         "type": "track",
-        "text": "[04:27] 04. Time to Chill"
+        "text": "[03:30] 05. She's Mine Part 1"
       },
       {
         "type": "track",
-        "text": "[04:48] 05. Charlie Mack - First Out the Limo"
+        "text": "[05:32] 06. Change"
       },
       {
         "type": "track",
-        "text": "[06:06] 06. As We Go"
+        "text": "[03:37] 07. Neighbors"
       },
       {
         "type": "track",
-        "text": "[05:39] 07. Parents Just Don't Understand"
+        "text": "[05:17] 08. Foldin Clothes"
       },
       {
         "type": "track",
-        "text": "[05:16] 08. Pump Up the Bass"
+        "text": "[04:39] 09. She's Mine Part 2"
       },
       {
         "type": "track",
-        "text": "[04:19] 09. Let's Get Busy Baby"
-      },
-      {
-        "type": "track",
-        "text": "[02:14] 10. Another Special Announcement"
-      },
-      {
-        "type": "track",
-        "text": "[04:09] 11. Live at Union Square, November 1986"
-      },
-      {
-        "type": "track",
-        "text": "[03:28] 12. D.J. on the Wheels"
-      },
-      {
-        "type": "track",
-        "text": "[03:47] 13. My Buddy"
-      },
-      {
-        "type": "track",
-        "text": "[04:42] 14. Rhythm Trax - House Party Style"
+        "text": "[08:51] 10. 4 Your Eyez Only"
       },
       {
         "type": "section",
-        "text": "CD2:",
-        "text_zh": "CD 2："
+        "text": "10th Anniversary Edition:",
+        "text_zh": "10周年纪念版："
       },
       {
         "type": "track",
-        "text": "[06:16] 01. He's the DJ, I'm the Rapper"
+        "text": "[02:42] 11. Everybody Dies"
       },
       {
         "type": "track",
-        "text": "[03:54] 02. Hip Hop Dancer's Theme"
+        "text": "[03:58] 12. False Prophets"
       },
       {
         "type": "track",
-        "text": "[04:15] 03. Jazzy's in the House"
+        "text": "[03:26] 13. Live Long"
       },
       {
         "type": "track",
-        "text": "[05:42] 04. Human Video Game"
+        "text": "[05:59] 14. Javari"
       },
       {
         "type": "track",
-        "text": "[05:14] 05. Parents Just Don't Understand (Single Edit)"
-      },
-      {
-        "type": "track",
-        "text": "[05:37] 06. Parents Just Don't Understand (Instrumental)"
-      },
-      {
-        "type": "track",
-        "text": "[04:57] 07. A Nightmare on My Street (Single Edit)"
-      },
-      {
-        "type": "track",
-        "text": "[06:12] 08. A Nightmare on My Street (Instrumental)"
-      },
-      {
-        "type": "track",
-        "text": "[04:45] 09. Brand New Funk (Extended Remix)"
-      },
-      {
-        "type": "track",
-        "text": "[04:39] 10. Brand New Funk (Live at Nassau Coliseum)"
-      },
-      {
-        "type": "track",
-        "text": "[04:04] 11. Brand New Funk (Single Edit)"
-      },
-      {
-        "type": "track",
-        "text": "[04:15] 12. Brand New Funk (Instrumental)"
-      },
-      {
-        "type": "track",
-        "text": "[04:53] 13. Girls Ain't Nothing But Trouble (1988 Extended Remix)"
-      },
-      {
-        "type": "track",
-        "text": "[04:43] 14. Girls Ain't Nothing But Trouble (Single Version)"
-      },
-      {
-        "type": "track",
-        "text": "[04:41] 15. Girls Ain't Nothing But Trouble (Instrumental Version)"
+        "text": "[05:32] 15. Who Do You Love feat. Kaye Fox"
       }
     ],
     "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/3vegD41O8gRipwd6NpDFt6",
-    "spotify_id": "3vegD41O8gRipwd6NpDFt6",
+    "spotify_url": "https://open.spotify.com/album/2oPJrl4fP3FV5hUuNw11Gy",
+    "spotify_id": "2oPJrl4fP3FV5hUuNw11Gy",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=245523",
-    "netease_id": "245523",
+    "netease_url": "https://music.163.com/#/album?id=415037439",
+    "netease_id": "415037439",
     "netease_checked": true,
     "fan_reviews": [
       {
-        "author": "SlapBac",
-        "content": "Dilla, Pete Rock, Jazzy, Qtip, DITC, Large Pro, Hi Tek. Are the producers I would choose if I had to create another Golden Era in HipHop.",
-        "likes": 0,
+        "author": "TechGMusic",
+        "content": "This the only hiphop song I don't rhyme along with. I just want to listen only. This album was my first musical introduction to J Cole. I was not disappointed.",
+        "likes": 10,
         "source": "YouTube",
-        "content_zh": "Dilla, Pete Rock, Jazzy, Qtip, DITC, Large Pro, Hi Tek。如果让我打造另一个嘻哈黄金时代，这就是我会选的制作人阵容。"
+        "content_zh": "这是我唯一一首不跟着哼唱的嘻哈歌。我只想静静地听。这张专辑是我接触 J. Cole 的音乐初体验，完全没让我失望。"
       },
       {
-        "author": "nr1w0r1d",
-        "content": "Got this on vinyl. I think this is one of the best hiphop albums ever made. It captures the times it was made in very well and it still holds up in this day and age. Great stuff",
-        "likes": 4,
+        "author": "ChangliSvKn",
+        "content": "One of the best songs to ever grace hiphop ever",
+        "likes": 159,
         "source": "YouTube",
-        "content_zh": "我买了这个的黑胶。我觉得这是史上最棒的嘻哈专辑之一。它完美捕捉了那个时代的氛围，放到今天依然能打。太顶了。"
+        "content_zh": "嘻哈历史上最伟大的神作之一"
       }
     ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://respecta.is/albums/118488-chance-the-rapper-coloring-book-10-year-anniversary-deluxe.html",
+    "title": "Chance the Rapper - Coloring Book 10 Year Anniversary Deluxe",
+    "artist": "Chance the Rapper",
+    "url": "https://respecta.is/albums/118488-chance-the-rapper-coloring-book-10-year-anniversary-deluxe.html",
+    "source": "Respecta",
+    "published_at": "2026-12-10T12:00:00+00:00",
+    "summary": "经典回顾 · 2016 / 2026",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cd/79/25/cd792582-62a3-7451-8ee5-65d84f44d5be/5064159889133_cover.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "release_type": "Deluxe",
+    "tags": [
+      "Deluxe"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Chance the Rapper - Coloring Book 10 Year Anniversary Deluxe",
+      "genre": "Rap | Hip-Hop",
+      "year": "2016 / 2026",
+      "artist": "Chance the Rapper",
+      "featuring": "Kanye West, Lil Wayne, 2 Chainz, Jeremih, Francis & The Lights, Justin Bieber, Young Thug, Lil Yachty, Saba, Jay Electronica, Knox Fortune, T-Pain, Kirk Franklin, Aryn Allen Kane, Noname",
+      "producers": "Chad L. Roberts, Brasstracks, Sam Maunsell, Scott Theft, The Social Experiment, Lido, CBMIX, Stix, Mount Kimbie, Rascal, Kaytranada, GARREN, LoopedOutLoud, Cam O'Bi",
+      "duration": "01:09:54",
+      "description": "New / 10 Year Anniversary Deluxe (17 tracks)",
+      "description_zh": "新音乐 / 10周年豪华纪念版（17首曲目）"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "[03:24] 01. All We Got feat. Kanye West & Chicago Children's Choir"
+      },
+      {
+        "type": "track",
+        "text": "[05:05] 02. No Problem feat. Lil Wayne & 2 Chainz"
+      },
+      {
+        "type": "track",
+        "text": "[04:51] 03. Summer Friends feat. Jeremih, Francis & The Lights"
+      },
+      {
+        "type": "track",
+        "text": "[01:42] 04. D.R.A.M. Sings Special"
+      },
+      {
+        "type": "track",
+        "text": "[03:43] 05. Blessings feat. Jamila Woods"
+      },
+      {
+        "type": "track",
+        "text": "[04:18] 06. Same Drugs"
+      },
+      {
+        "type": "track",
+        "text": "[04:53] 07. Mixtape feat. Young Thug & Lil Yachty"
+      },
+      {
+        "type": "track",
+        "text": "[03:27] 08. Angels feat. Saba"
+      },
+      {
+        "type": "track",
+        "text": "[03:40] 09. Juke Jam feat. Justin Bieber & Towkio"
+      },
+      {
+        "type": "track",
+        "text": "[02:22] 10. All Night feat. Knox Fortune"
+      },
+      {
+        "type": "track",
+        "text": "[05:38] 11. How Great feat. Jay Electronica & My cousin Nicole"
+      },
+      {
+        "type": "track",
+        "text": "[03:47] 12. Smoke Break feat. Future"
+      },
+      {
+        "type": "track",
+        "text": "[06:48] 13. Finish Line / Drown feat. T-Pain, Kirk Franklin, Eryn Allen Kane & Noname"
+      },
+      {
+        "type": "track",
+        "text": "[03:51] 14. Blessings feat. Ty Dolla $ign, Raury, BJ the Chicago Kid, Anderson .Paak"
+      },
+      {
+        "type": "section",
+        "text": "10 Year Anniversary:",
+        "text_zh": "10周年纪念版："
+      },
+      {
+        "type": "track",
+        "text": "[04:49] 15. Summer Friends (Acoustic Version)"
+      },
+      {
+        "type": "track",
+        "text": "[03:24] 16. Blessings (Acoustic Version)"
+      },
+      {
+        "type": "track",
+        "text": "[04:21] 17. Same Drugs (Acoustic Version)"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/2rZwICWJaGEUwDiI35zuoX",
+    "spotify_id": "2rZwICWJaGEUwDiI35zuoX",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=413658345",
+    "netease_id": "413658345",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "nochilllwill",
+        "content": "Lowkey Kanye wanted his album to sound like this. 😂",
+        "likes": 833,
+        "source": "YouTube",
+        "content_zh": "低调来讲，Kanye 当时是想让自己的专辑听起来像这样的。😂"
+      },
+      {
+        "author": "rodrickmarstaller541",
+        "content": "The fist mixtape to make me wanna smoke and go to church at the same time",
+        "likes": 3100,
+        "source": "YouTube",
+        "content_zh": "第一张让我既想抽叶子又想去教堂的 mixtapes"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://respecta.is/albums/27331-queen-latifah-all-hail-the-queen-deluxe.html",
+    "title": "Queen Latifah - All Hail the Queen (Deluxe)",
+    "artist": "Queen Latifah",
+    "url": "https://respecta.is/albums/27331-queen-latifah-all-hail-the-queen-deluxe.html",
+    "source": "Respecta",
+    "published_at": "2026-12-04T12:00:00+00:00",
+    "summary": "经典回顾 · 1989 / 2026",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b2/73/11/b2731105-b77f-ea71-5414-6f4f6db6fe64/081227867966.png/600x600bb.jpg",
+    "image_type": "cover",
+    "release_type": "Deluxe",
+    "tags": [
+      "Deluxe"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Queen Latifah - All Hail the Queen (Deluxe)",
+      "genre": "Rap | Hip-Hop",
+      "year": "1989 / 2026",
+      "artist": "Queen Latifah",
+      "label": "Tommy Boy Music, LLC / Reservoir Recordings",
+      "featuring": "De La Soul, Quasar, Daddy-O, Monie Love, DJ Mark the 45 King",
+      "producers": "DJ Mark the 45 King, Louis 'Louie Louie' Vega, KRS-One, Daddy-O, Prince Paul",
+      "duration": "01:11:38",
+      "description": "New / Debut studio album / Remastered Deluxe (17 tracks)",
+      "description_zh": "新音乐 / 首张录音室专辑 / 重制豪华版（17首曲目）"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "[03:43] 01. Dance for Me (2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[04:27] 02. Mama Gave Birth to the Soul Children (2026 Remaster) feat. De La Soul"
+      },
+      {
+        "type": "track",
+        "text": "[04:15] 03. Come Into My House (2026 Remaster) feat. Quasar"
+      },
+      {
+        "type": "track",
+        "text": "[03:56] 04. Latifah's Law (2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[04:14] 05. Wrath of My Madness (2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[05:47] 06. The Pros (2026 Remaster) feat. Daddy-O"
+      },
+      {
+        "type": "track",
+        "text": "[03:57] 07. Ladies First (2026 Remaster) feat. Monie Love"
+      },
+      {
+        "type": "track",
+        "text": "[03:38] 08. A King and Queen Creation (2026 Remaster) feat. DJ Mark the 45 King"
+      },
+      {
+        "type": "track",
+        "text": "[03:27] 09. Queen of Royal Badness (2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[04:07] 10. Evil That Men Do (2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[03:53] 11. Princess of the Posse (2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[04:14] 12. Inside Out (2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[03:52] 13. Ladies First (Radio Edit)"
+      },
+      {
+        "type": "track",
+        "text": "[04:26] 14. Come Into My House (Fast Eddie Mix)"
+      },
+      {
+        "type": "track",
+        "text": "[04:07] 15. Dance for Me (Ultimatum Remix - 2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[05:33] 16. Wrath of My Madness (Soulshock Remix - 2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[04:09] 17. Princess of the Posse (DJ Mark the 45 King Remix - 2026 Remaster)"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/2AMVhr6vox0KwAJeQP7Mk4",
+    "spotify_id": "2AMVhr6vox0KwAJeQP7Mk4",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=400355855",
+    "netease_id": "400355855",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "farodyne",
+        "content": "The 45 King was making crazy beats already back then! What a magical era this was in the history of Hip Hop!",
+        "likes": 56,
+        "source": "YouTube",
+        "content_zh": "The 45 King 那会儿就已经在做出疯狂的 beat 了！嘻哈历史上的这个时期简直太魔幻了！"
+      },
+      {
+        "author": "sunji2882",
+        "content": "I miss this era of hip-hop so much 😩 the peace & unity was so beautiful. Much love to the Queen! 👑",
+        "likes": 121,
+        "source": "YouTube",
+        "content_zh": "我太怀念这个时期的嘻哈了 😩 那时候的和平与团结太美好了。向女王致以无限的爱！ 👑"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://respecta.is/albums/142826-d12-d12-forever-vol-1-deluxe.html",
+    "title": "D12 - D12 Forever Vol. 1 (Deluxe)",
+    "artist": "D12",
+    "url": "https://respecta.is/albums/142826-d12-d12-forever-vol-1-deluxe.html",
+    "source": "Respecta",
+    "published_at": "2026-12-04T12:00:00+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7e/c7/e3/7ec7e326-4969-b0df-6483-5930af69be26/823375339564_Cover.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "release_type": "Deluxe",
+    "tags": [
+      "Deluxe"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "D12 - D12 Forever Vol. 1 (Deluxe)",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "D12",
+      "label": "My Brothers Keeper Entertainment LLC / Compound Interest",
+      "featuring": "Method Man, Ice-T, Xzibit, B-Real, Tech N9ne, Eli Blessed, Melanie Rutherford, George Clinton, King Iso, Sly Pyper, MRK SX, Guilty Simpson, Calicoe, Hush, Twista",
+      "duration": "01:04:53",
+      "description": "New / Deluxe (22 tracks)",
+      "description_zh": "新音乐 / 豪华版（22首曲目）"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "[01:19] 01. Again, Another Public Service Announcement"
+      },
+      {
+        "type": "track",
+        "text": "[02:51] 02. My Salsa"
+      },
+      {
+        "type": "track",
+        "text": "[04:36] 03. Tear It Down feat. B-Real & Xzibit"
+      },
+      {
+        "type": "track",
+        "text": "[02:01] 04. Proof and Eli feat. Eli Ble$$ed"
+      },
+      {
+        "type": "track",
+        "text": "[03:38] 05. Better Dayz feat. Melanie Rutherford"
+      },
+      {
+        "type": "track",
+        "text": "[03:39] 06. Kill the Engineer Part 1"
+      },
+      {
+        "type": "track",
+        "text": "[02:37] 07. Tenderism feat. Method Man"
+      },
+      {
+        "type": "track",
+        "text": "[04:22] 08. Dirty Nation feat. George Clinton"
+      },
+      {
+        "type": "track",
+        "text": "[01:01] 09. Nick’s Coffee House"
+      },
+      {
+        "type": "track",
+        "text": "[03:57] 10. Still Hating feat. Tech N9ne, King Iso & Sly Pyper"
+      },
+      {
+        "type": "track",
+        "text": "[01:21] 11. Bugz ’98"
+      },
+      {
+        "type": "track",
+        "text": "[02:28] 12. Even Kings Kneel"
+      },
+      {
+        "type": "track",
+        "text": "[04:05] 13. Nightmare Walking feat. Ice-T & Xzibit"
+      },
+      {
+        "type": "track",
+        "text": "[04:17] 14. What If? feat. Melanie Rutherford"
+      },
+      {
+        "type": "track",
+        "text": "[03:30] 15. Forever"
+      },
+      {
+        "type": "section",
+        "text": "Deluxe:",
+        "text_zh": "豪华版："
+      },
+      {
+        "type": "track",
+        "text": "[01:29] 16. Kill the Engineer: Before the Kill"
+      },
+      {
+        "type": "track",
+        "text": "[02:27] 17. 10 Toes Down feat. Sly Pyper"
+      },
+      {
+        "type": "track",
+        "text": "[03:21] 18. I Am D12 feat. MRK SX"
+      },
+      {
+        "type": "track",
+        "text": "[03:20] 19. Detroit State of Mind feat. Guilty Simpson, Calicoe, Hush & Melanie Rutherford"
+      },
+      {
+        "type": "track",
+        "text": "[01:05] 20. Never Smoke with Uncle G (Skit) feat. George Clinton"
+      },
+      {
+        "type": "track",
+        "text": "[04:27] 21. Good Green feat. George Clinton"
+      },
+      {
+        "type": "track",
+        "text": "[03:16] 22. Tenderism (Remix) feat. Method Man & Twista"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/2ksXJeMmPN5WtjpLiUoPoq",
+    "spotify_id": "2ksXJeMmPN5WtjpLiUoPoq",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=409787859",
+    "netease_id": "409787859",
+    "netease_checked": true,
     "overseas_reviews_checked": true
   }
 ]
