@@ -1,5 +1,83 @@
 [
   {
+    "id": "https://x.com/OnThinlce/status/2136277415211188462",
+    "title": "Drake 在 Instagram 上开始关注 underscores 👀",
+    "url": "https://x.com/OnThinlce/status/2136277415211188462",
+    "source": "@OnThinlce",
+    "source_type": "x",
+    "published_at": "2026-12-25T01:46:40+00:00",
+    "summary": "Drake 在 Instagram 上关注了 underscores 👀",
+    "image": "https://pbs.twimg.com/media/HaWU_IEakAAdKmO.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Drake 在 Instagram 上开始关注 underscores 👀",
+        "content_en": "Drake has started following underscores on Instagram 👀"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaWU_IEakAAdKmO.jpg?name=orig",
+        "alt": "@OnThinlce 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "OnThinIce",
+    "likes": 22,
+    "retweets": 4,
+    "replies": 1,
+    "engagement": 30,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
+    "title_en": "Drake has started following underscores on Instagram 👀",
+    "summary_en": "Drake has started following underscores on Instagram 👀"
+  },
+  {
+    "id": "https://x.com/Kurrco/status/2136271103387386331",
+    "title": "Pz' 在 Spotify 上的月听众人数已突破 300 万 📈",
+    "url": "https://x.com/Kurrco/status/2136271103387386331",
+    "source": "@Kurrco",
+    "source_type": "x",
+    "published_at": "2026-12-25T01:21:35+00:00",
+    "summary": "Pz' 在 Spotify 上的月听众突破 300 万 📈",
+    "image": "https://pbs.twimg.com/media/HaWPKwpWYAAmqik.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Pz' 在 Spotify 上的月听众人数已突破 300 万 📈",
+        "content_en": "Pz' has now surpassed 3 MILLION monthly listeners on Spotify 📈"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaWPKwpWYAAmqik.jpg?name=orig",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136270849497878528/img/7Tq6iD0nX21lULaY.jpg",
+        "alt": "@Kurrco 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Kurrco",
+    "likes": 114,
+    "retweets": 6,
+    "replies": 11,
+    "engagement": 126,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
+    "title_en": "Pz' has now surpassed 3 MILLION monthly listeners on Spotify 📈",
+    "summary_en": "Pz' has now surpassed 3 MILLION monthly listeners on Spotify 📈"
+  },
+  {
     "id": "https://x.com/hiphopcnation/status/2136266653671231511",
     "title": "Floyd Mayweather押注Jake Paul输掉比赛狂揽300万美元",
     "url": "https://x.com/hiphopcnation/status/2136266653671231511",
@@ -33,13 +111,54 @@
       "X快讯"
     ],
     "author_name": "HIPHOP CROWN NATION",
-    "likes": 18,
-    "retweets": 16,
+    "likes": 24,
+    "retweets": 18,
     "replies": 1,
-    "engagement": 50,
+    "engagement": 60,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
     "title_en": "Floyd Mayweather just won $3 million tonight after betting on Jake Paul to lose to Cedric Do...",
     "summary_en": "Floyd Mayweather just won $3 million tonight after betting on Jake Paul to lose to Cedric Doumbe💰"
+  },
+  {
+    "id": "https://x.com/Kurrco/status/2136266597610496116",
+    "title": "Nine Vicious 在 X 上预热新项目 ‘DECARNIN’ 👀",
+    "url": "https://x.com/Kurrco/status/2136266597610496116",
+    "source": "@Kurrco",
+    "source_type": "x",
+    "published_at": "2026-12-25T01:03:41+00:00",
+    "summary": "Nine Vicious 在 X 上预热新项目 ‘DECARNIN’ 并发文表达期待。",
+    "image": "https://pbs.twimg.com/media/HaWK-lZXEAAtrTw.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Nine Vicious 通过 X 预热 ‘DECARNIN’ 👀",
+        "content_en": "Nine Vicious teasing ‘DECARNIN’ via X 👀"
+      },
+      {
+        "type": "text",
+        "content": "“快到了，我爱你们，这是属于我们的时代”",
+        "content_en": "“OTW I LOVE YALL ITS OUR TIME”"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaWK-lZXEAAtrTw.jpg?name=orig",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Kurrco",
+    "likes": 610,
+    "retweets": 29,
+    "replies": 28,
+    "engagement": 668,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
+    "title_en": "Nine Vicious teasing ‘DECARNIN’ via X 👀 “OTW I LOVE YALL ITS OUR TIME”",
+    "summary_en": "Nine Vicious teasing ‘DECARNIN’ via X 👀 “OTW I LOVE YALL ITS OUR TIME”"
   },
   {
     "id": "https://x.com/mymixtapez/status/2136261282621984932",
@@ -69,13 +188,96 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 126,
-    "retweets": 10,
+    "likes": 243,
+    "retweets": 25,
     "replies": 5,
-    "engagement": 146,
+    "engagement": 293,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "LeBron and Bronny James are set to make history as the first father-son duo to play against...",
     "summary_en": "LeBron and Bronny James are set to make history as the first father-son duo to play against each other in an NBA game on Christmas Day! 🏀🎄"
+  },
+  {
+    "id": "https://x.com/Kurrco/status/2136256708314021987",
+    "title": "A$AP Rocky 在 IG 上公开力挺 Fergie Baby 👀🔥",
+    "url": "https://x.com/Kurrco/status/2136256708314021987",
+    "source": "@Kurrco",
+    "source_type": "x",
+    "published_at": "2026-12-25T00:24:23+00:00",
+    "summary": "A$AP Rocky 在 Instagram 上转发并赞赏 Fergie Baby 为哈林区最火热的说唱歌手。",
+    "image": "https://pbs.twimg.com/media/HaWBiCmXEAA2q6p.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "A$AP Rocky 在 IG 上公开力挺 Fergie Baby 👀🔥",
+        "content_en": "A$AP Rocky co-signs Fergie Baby via IG 👀🔥"
+      },
+      {
+        "type": "text",
+        "content": "“哈林区最火的狠角色 🔥（暂且不说）”",
+        "content_en": "\"Hottest n**** in Harlem 🔥 pause\""
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaWBiCmXEAA2q6p.jpg?name=orig",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136256028396163072/img/fU6Pq3p5rj8i_2I5.jpg",
+        "alt": "@Kurrco 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Kurrco",
+    "likes": 421,
+    "retweets": 30,
+    "replies": 21,
+    "engagement": 481,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
+    "title_en": "A$AP Rocky co-signs Fergie Baby via IG 👀🔥 \"Hottest n**** in Harlem 🔥 pause\"",
+    "summary_en": "A$AP Rocky co-signs Fergie Baby via IG 👀🔥 \"Hottest n**** in Harlem 🔥 pause\""
+  },
+  {
+    "id": "https://x.com/Rap/status/2136255579962183810",
+    "title": "Lil Uzi Vert 发布全新未发布片段‼️🚨",
+    "url": "https://x.com/Rap/status/2136255579962183810",
+    "source": "@Rap",
+    "source_type": "x",
+    "published_at": "2026-12-25T00:19:54+00:00",
+    "summary": "Lil Uzi Vert 释出全新音乐片段 ‼️🚨",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136255522894462977/img/Tk3cFl--8a3ZZreE.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "LIL UZI VERT 发布全新音乐片段‼️🚨",
+        "content_en": "NEW SNIPPET FROM LIL UZI VERT‼️🚨"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136255522894462977/img/Tk3cFl--8a3ZZreE.jpg",
+        "alt": "@Rap 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "RapTV",
+    "likes": 353,
+    "retweets": 27,
+    "replies": 8,
+    "engagement": 407,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
+    "title_en": "NEW SNIPPET FROM LIL UZI VERT‼️🚨",
+    "summary_en": "NEW SNIPPET FROM LIL UZI VERT‼️🚨"
   },
   {
     "id": "https://x.com/mymixtapez/status/2136254330701541780",
@@ -105,13 +307,54 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 27,
+    "likes": 37,
     "retweets": 8,
-    "replies": 4,
-    "engagement": 43,
+    "replies": 7,
+    "engagement": 53,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Future’s baby mother, Brittni Mealy, is suing him for alleged sexual assault and domestic vi...",
     "summary_en": "Future’s baby mother, Brittni Mealy, is suing him for alleged sexual assault and domestic violence during their relationship in 2016, 2018, and 2021. 😳"
+  },
+  {
+    "id": "https://x.com/Kurrco/status/2136253684921114786",
+    "title": "Ye与Bianca Censori婚礼影像将于12月26日发布",
+    "url": "https://x.com/Kurrco/status/2136253684921114786",
+    "source": "@Kurrco",
+    "source_type": "x",
+    "published_at": "2026-12-25T00:12:22+00:00",
+    "summary": "Ye与Bianca Censori的婚礼影像定于12月26日发布。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136253537457717248/img/ZoftrAKzqTZdfO0N.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "YE与BIANCA CENSORI婚礼影像",
+        "content_en": "YE x BIANCA CENSORI WEDDING FILM"
+      },
+      {
+        "type": "text",
+        "content": "12月26日 🚨",
+        "content_en": "DECEMBER 26TH 🚨"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136253537457717248/img/ZoftrAKzqTZdfO0N.jpg",
+        "alt": "@Kurrco 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Kurrco",
+    "likes": 863,
+    "retweets": 62,
+    "replies": 13,
+    "engagement": 987,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
+    "title_en": "YE x BIANCA CENSORI WEDDING FILM DECEMBER 26TH 🚨",
+    "summary_en": "YE x BIANCA CENSORI WEDDING FILM DECEMBER 26TH 🚨"
   },
   {
     "id": "https://x.com/RedMedia_us/status/2136249714613903371",
@@ -218,13 +461,49 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 80,
-    "retweets": 5,
-    "replies": 4,
-    "engagement": 90,
+    "likes": 149,
+    "retweets": 7,
+    "replies": 6,
+    "engagement": 163,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "King Yella tells his son this is his “Last chance” after being shot: “I could’ve left you in...",
     "summary_en": "King Yella tells his son this is his “Last chance” after being shot: “I could’ve left you in Chicago with your momma… in the trenches.”"
+  },
+  {
+    "id": "https://x.com/Kurrco/status/2136243519438147821",
+    "title": "Lil Uzi Vert全新未发布片段曝光",
+    "url": "https://x.com/Kurrco/status/2136243519438147821",
+    "source": "@Kurrco",
+    "source_type": "x",
+    "published_at": "2026-12-24T23:31:59+00:00",
+    "summary": "曝光了一段Lil Uzi Vert的全新音乐片段。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136243467063812096/img/wpnLT0NBw9TD40Rj.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "LIL UZI VERT全新片段 🚨",
+        "content_en": "NEW LIL UZI VERT SNIPPET 🚨"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136243467063812096/img/wpnLT0NBw9TD40Rj.jpg",
+        "alt": "@Kurrco 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Kurrco",
+    "likes": 8196,
+    "retweets": 878,
+    "replies": 216,
+    "engagement": 9952,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
+    "title_en": "NEW LIL UZI VERT SNIPPET 🚨",
+    "summary_en": "NEW LIL UZI VERT SNIPPET 🚨"
   },
   {
     "id": "https://x.com/DailyLoud/status/2136242538017075486",
@@ -331,13 +610,49 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 141,
+    "likes": 143,
     "retweets": 8,
     "replies": 7,
-    "engagement": 157,
+    "engagement": 159,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Jake Paul gets knocked out by Cedric Doumbé in Round 6, leaving fans stunned by the shocking...",
     "summary_en": "Jake Paul gets knocked out by Cedric Doumbé in Round 6, leaving fans stunned by the shocking finish. 😳"
+  },
+  {
+    "id": "https://x.com/XXL/status/2136235488856219718",
+    "title": "Travis Scott在2013年Freshman Cypher中的说唱段落",
+    "url": "https://x.com/XXL/status/2136235488856219718",
+    "source": "@XXL",
+    "source_type": "x",
+    "published_at": "2026-12-24T23:00:04+00:00",
+    "summary": "回顾Travis Scott在2013年Freshman Cypher中的经典说唱表现。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2134678290082238464/img/C7Lz1qGsnqWLTs8W.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Travis Scott的2013年Freshman Cypher说唱段落 🌵🔥",
+        "content_en": "Travis Scott's 2013 Freshman Cypher verse 🌵🔥"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2134678290082238464/img/C7Lz1qGsnqWLTs8W.jpg",
+        "alt": "@XXL 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "XXL Magazine",
+    "likes": 223,
+    "retweets": 28,
+    "replies": 9,
+    "engagement": 279,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
+    "title_en": "Travis Scott's 2013 Freshman Cypher verse 🌵🔥",
+    "summary_en": "Travis Scott's 2013 Freshman Cypher verse 🌵🔥"
   },
   {
     "id": "https://x.com/DailyLoud/status/2136234212634120616",
@@ -379,6 +694,85 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "BenDaDonnn surprises his mom with an emotional drone show announcing that she’s officially r...",
     "summary_en": "BenDaDonnn surprises his mom with an emotional drone show announcing that she’s officially retired and will never have to work again. Just minutes later, Drake takes the Christmas surprise even further by announcing he’s"
+  },
+  {
+    "id": "https://x.com/XXL/status/2136232029339480105",
+    "title": "Ye分享婚礼影像，包含Bianca Censori向苏美尔女神致敬的表演",
+    "url": "https://x.com/XXL/status/2136232029339480105",
+    "source": "@XXL",
+    "source_type": "x",
+    "published_at": "2026-12-24T22:46:19+00:00",
+    "summary": "Ye分享了其婚礼的现场影像，其中包括Bianca Censori向苏美尔爱与战争女神致敬的表演片段。这场星光熠熠的婚礼吸引了Big Sean、2 Chainz、Ty Dolla $ign等人出席。",
+    "image": "https://pbs.twimg.com/media/HaVrnDGXEAAOcEA.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Ye分享了他婚礼的影像，其中包括Bianca Censori向苏美尔女神致敬的表演。",
+        "content_en": "Ye shares footage from his wedding, including Bianca Censori’s tribute to a Sumerian goddess."
+      },
+      {
+        "type": "text",
+        "content": "在度过周末为期两天的婚礼活动后，Ye和Bianca于周四（12月24日）在社交媒体上分享了婚礼仪式的影像。其中一段视频中，七层白色面纱从天花板依次落下，露出了身穿白裙站在舞台上的Bianca。",
+        "content_en": "Following his two-day wedding event over the weekend, Ye and Bianca shared footage from the ceremony on social media on Thursday (Dec. 24). In one video, seven white veils fall from the ceiling to the floor in succession, revealing Bianca standing on a stage in a white dress."
+      },
+      {
+        "type": "text",
+        "content": "“她脱下了七层面纱，以此向苏美尔爱与战争女神Inanna致敬，”Ye在短片配文中写道。“这是我们婚礼上的一个表演。”",
+        "content_en": "“She shed seven veils in homage to Inanna the Sumerian goddess of love and war,” Ye captioned the clip. “A performance from our wedding.”"
+      },
+      {
+        "type": "text",
+        "content": "第二段视频显示Ye正站在舞台上，舒缓的音乐声中，Bianca被护送着走向他。随后，玫瑰花瓣从天花板洒落，两人紧紧相拥。",
+        "content_en": "A second video shows Ye standing on stage, while Bianca is being escorted to him as soft music plays. They then embrace while rose petals fall from the ceiling."
+      },
+      {
+        "type": "text",
+        "content": "“一切皆是爱，”Bianca在短片配文中写道。",
+        "content_en": "“All is love,” Bianca captioned the clip."
+      },
+      {
+        "type": "text",
+        "content": "Ye和Bianca最初于2022年12月结婚，但直到现在才举办婚礼。这场众星云集的活动吸引了Big Sean、2 Chainz、Ty Dolla $ign和Consequence等人的出席。",
+        "content_en": "Ye and Bianca originally wed in December of 2022 but never had a wedding until now. The star-studded event was attended by Big Sean, 2 Chainz, Ty Dolla $ign, Consequence and others."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVrnDGXEAAOcEA.jpg?name=orig",
+        "alt": "@XXL 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVrsURWQAAl1rt.jpg?name=orig",
+        "alt": "@XXL 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136231946422280192/img/znx8zhOKXbAb7UUM.jpg",
+        "alt": "@XXL 视频封面",
+        "media_kind": "video"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136231975253921792/img/wMWwph2UD1becJ42.jpg",
+        "alt": "@XXL 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "XXL Magazine",
+    "likes": 218,
+    "retweets": 22,
+    "replies": 9,
+    "engagement": 262,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
+    "title_en": "Ye shares footage from his wedding, including Bianca Censori’s tribute to a Sumerian goddess.",
+    "summary_en": "Ye shares footage from his wedding, including Bianca Censori’s tribute to a Sumerian goddess. Following his two-day wedding event over the weekend, Ye and Bianca shared footage from the ceremony on social media on Thursd"
   },
   {
     "id": "https://x.com/DailyLoud/status/2136231697624514581",
@@ -459,6 +853,89 @@
     "summary_en": "First look at Frank Ocean’s HOMER x PRADA Cup collab dropping soon 🚨"
   },
   {
+    "id": "https://x.com/Rap/status/2136224751265964402",
+    "title": "明天就是圣诞节了",
+    "url": "https://x.com/Rap/status/2136224751265964402",
+    "source": "@Rap",
+    "source_type": "x",
+    "published_at": "2026-12-24T22:17:24+00:00",
+    "summary": "提醒大家明天就是圣诞节。",
+    "image": "https://pbs.twimg.com/media/HaVlFmCWQAAUi5Q.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "明天就是圣诞节了‼️🎄",
+        "content_en": "Tomorrow is Christmas Day‼️🎄"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVlFmCWQAAUi5Q.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVlFmGXAAEobdr.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "RapTV",
+    "likes": 423,
+    "retweets": 31,
+    "replies": 8,
+    "engagement": 485,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
+    "title_en": "Tomorrow is Christmas Day‼️🎄",
+    "summary_en": "Tomorrow is Christmas Day‼️🎄"
+  },
+  {
+    "id": "https://x.com/OnThinlce/status/2136221902482096244",
+    "title": "Frank Ocean 导演处女作暂定名为 'Philly Wards'",
+    "url": "https://x.com/OnThinlce/status/2136221902482096244",
+    "source": "@OnThinlce",
+    "source_type": "x",
+    "published_at": "2026-12-24T22:06:05+00:00",
+    "summary": "Frank Ocean 的导演处女作暂定名为 'Philly Wards'，该长片电影由 Portal Pictures US 与 Frank 旗下的 Remoh LLC 共同制作。",
+    "image": "https://pbs.twimg.com/media/HaVif4vbsAAelMQ.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Frank Ocean 的导演处女作暂定名为 'Philly Wards' 🚨",
+        "content_en": "Frank Ocean's directorial debut is tentatively titled 'Philly Wards' 🚨"
+      },
+      {
+        "type": "text",
+        "content": "该长片电影由 Portal Pictures US 与 Frank 自己的公司 Remoh LLC 联合制作 🎬",
+        "content_en": "The feature film is attached to Portal Pictures US and Frank's own company, Remoh LLC 🎬"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVif4vbsAAelMQ.jpg?name=orig",
+        "alt": "@OnThinlce 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "OnThinIce",
+    "likes": 871,
+    "retweets": 20,
+    "replies": 11,
+    "engagement": 911,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
+    "title_en": "Frank Ocean's directorial debut is tentatively titled 'Philly Wards' 🚨 The feature film is a...",
+    "summary_en": "Frank Ocean's directorial debut is tentatively titled 'Philly Wards' 🚨 The feature film is attached to Portal Pictures US and Frank's own company, Remoh LLC 🎬"
+  },
+  {
     "id": "https://x.com/hiphopcnation/status/2136221207418847238",
     "title": "女子公开表达想为 Nick Cannon 生孩子并列出要求",
     "url": "https://x.com/hiphopcnation/status/2136221207418847238",
@@ -533,10 +1010,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 97,
+    "likes": 111,
     "retweets": 6,
     "replies": 3,
-    "engagement": 109,
+    "engagement": 123,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "76ers’ Jaylen Brown says “F$%k Nike” as he signs a multiyear partnership with Chinese shoe c...",
     "summary_en": "76ers’ Jaylen Brown says “F$%k Nike” as he signs a multiyear partnership with Chinese shoe company ANTA to power his 100% independently owned brand, 741, globall. 🏀🔥"
@@ -655,6 +1132,146 @@
     "summary_en": "Westside Gunn responds to Freddie Gibbs’ response to Westside Gunn: “I really just wanted to tell u Merry Xmas Freddie I knew u would find me it’s been a while, I miss u being a HEEL 🤣🤣🤣🤲🏽❤️”"
   },
   {
+    "id": "https://x.com/Rap/status/2136210459804201061",
+    "title": "GTA 6 上市 24 小时吸金超越蜘蛛侠",
+    "url": "https://x.com/Rap/status/2136210459804201061",
+    "source": "@Rap",
+    "source_type": "x",
+    "published_at": "2026-12-24T21:20:37+00:00",
+    "summary": "GTA 6 在 24 小时内的吸金能力超越了《Spider-Man: Brand New Day》全年全球总票房，创造了惊人的商业纪录。",
+    "image": "https://pbs.twimg.com/media/HaVYDiLXIAAvIvN.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "GTA 6 在 24 小时内吸金超越了《Spider-Man: Brand New Day》全年全球总票房 🤯",
+        "content_en": "GTA 6 made more money in 24 hours than ‘Spider-Man: Brand New Day’ made at the worldwide box office all year 🤯"
+      },
+      {
+        "type": "text",
+        "content": "▪️GTA 6 — 37.9 亿美元 ▪️蜘蛛侠 — 25 亿美元",
+        "content_en": "▪️GTA 6 — $3.79 billion ▪️Spider-Man — $2.5 billion"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVYDiLXIAAvIvN.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVYDiIW4AA4g2R.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "RapTV",
+    "likes": 784,
+    "retweets": 42,
+    "replies": 13,
+    "engagement": 868,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
+    "title_en": "GTA 6 made more money in 24 hours than ‘Spider-Man: Brand New Day’ made at the worldwide box...",
+    "summary_en": "GTA 6 made more money in 24 hours than ‘Spider-Man: Brand New Day’ made at the worldwide box office all year 🤯 ▪️GTA 6 — $3.79 billion ▪️Spider-Man — $2.5 billion"
+  },
+  {
+    "id": "https://x.com/XXL/status/2136207735435771966",
+    "title": "Westside Gunn 称除 Freddie Gibbs 外爱所有人并热议地下影响力",
+    "url": "https://x.com/XXL/status/2136207735435771966",
+    "source": "@XXL",
+    "source_type": "x",
+    "published_at": "2026-12-24T21:09:47+00:00",
+    "summary": "Westside Gunn 在社交媒体上表示除了 Freddie Gibbs 之外他对所有人都充满爱意，同时坚称自己对地下说唱的影响力超过了 Roc Marciano，随后引发了双方的隔空交火。",
+    "image": "https://pbs.twimg.com/media/HaVVnPEWAAAnKTJ.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Westside Gunn 表示除了 Freddie Gibbs 之外他对所有人都充满爱意，并坚称自己对地下说唱的影响力比 Roc Marciano 更大。",
+        "content_en": "Westside Gunn says he has love for everyone except Freddie Gibbs while arguing that he’s had a bigger impact on underground hip-hop than Roc Marciano."
+      },
+      {
+        "type": "text",
+        "content": "“我爱除了 Freddie Gibbs 之外的所有人 🤣🤣，”Gunn 在一条 Instagram 评论中写道。",
+        "content_en": "“I love EVERYBODY except Freddie Gibbs 🤣🤣,” Gunn wrote in an Instagram comment."
+      },
+      {
+        "type": "text",
+        "content": "Gibbs 随后似乎在 X 上进行了回击，写道：“我的客串合作是你整个曲库里排名第一的歌曲。”",
+        "content_en": "Gibbs seemingly fired back on X, writing, “My feature is the top song in your entire catalog.”"
+      },
+      {
+        "type": "text",
+        "content": "Gibbs 指的可能正是 Gunn 在 2020 年发行的单曲“$500 Ounces”，该曲同样有 Roc Marciano 的客串出演。",
+        "content_en": "Gibbs could be referring to Gunn’s 2020 track “$500 Ounces,” which also features Roc Marciano."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVVnPEWAAAnKTJ.jpg?name=orig",
+        "alt": "@XXL 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVVnO8WQAEXe_S.jpg?name=orig",
+        "alt": "@XXL 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVVnO-WoAEFqY8.jpg?name=orig",
+        "alt": "@XXL 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "XXL Magazine",
+    "likes": 91,
+    "retweets": 16,
+    "replies": 5,
+    "engagement": 123,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
+    "title_en": "Westside Gunn says he has love for everyone except Freddie Gibbs while arguing that he’s had...",
+    "summary_en": "Westside Gunn says he has love for everyone except Freddie Gibbs while arguing that he’s had a bigger impact on underground hip-hop than Roc Marciano. “I love EVERYBODY except Freddie Gibbs 🤣🤣,” Gunn wrote in an Instagra"
+  },
+  {
+    "id": "https://x.com/XXL/status/2136205286486737384",
+    "title": "定义 2026 年的说唱金曲会是哪一首",
+    "url": "https://x.com/XXL/status/2136205286486737384",
+    "source": "@XXL",
+    "source_type": "x",
+    "published_at": "2026-12-24T21:00:03+00:00",
+    "summary": "全网热议：哪一首歌曲将会成为人们对 2026 年最深刻的音乐记忆？",
+    "image": null,
+    "image_type": "none",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "人们将因这首歌而铭记 2026 年：___________",
+        "content_en": "The song 2026 will be remembered for is ___________"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "XXL Magazine",
+    "likes": 54,
+    "retweets": 4,
+    "replies": 28,
+    "engagement": 62,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
+    "title_en": "The song 2026 will be remembered for is ___________",
+    "summary_en": "The song 2026 will be remembered for is ___________"
+  },
+  {
     "id": "https://x.com/mymixtapez/status/2136200869922091183",
     "title": "Bad Bunny 发行首张专辑 X 100PRE 已经过去 8 年",
     "url": "https://x.com/mymixtapez/status/2136200869922091183",
@@ -732,10 +1349,10 @@
       "X快讯"
     ],
     "author_name": "OnThinIce",
-    "likes": 117,
-    "retweets": 6,
-    "replies": 7,
-    "engagement": 129,
+    "likes": 2996,
+    "retweets": 89,
+    "replies": 46,
+    "engagement": 3174,
     "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
     "title_en": "According to radpeople, a production agency based out of Austin, Texas & New York, Frank Oce...",
     "summary_en": "According to radpeople, a production agency based out of Austin, Texas & New York, Frank Ocean’s next album is titled ‘Fiona’ 🤔 They report that the album will arrive TOMORROW as an Apple Music exclusive."
@@ -1149,10 +1766,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 112,
-    "retweets": 15,
-    "replies": 7,
-    "engagement": 142,
+    "likes": 371,
+    "retweets": 33,
+    "replies": 8,
+    "engagement": 437,
     "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
     "title_en": "A$AP Rocky earned his first Billboard 200 #1 album in over a decade in 2026‼️ ‘DON’T BE DUMB...",
     "summary_en": "A$AP Rocky earned his first Billboard 200 #1 album in over a decade in 2026‼️ ‘DON’T BE DUMB’ became his third chart-topping album."
@@ -1471,10 +2088,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 293,
-    "retweets": 12,
-    "replies": 13,
-    "engagement": 317,
+    "likes": 920,
+    "retweets": 31,
+    "replies": 30,
+    "engagement": 982,
     "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
     "title_en": "Artists Dropping New Music Tonight‼️🎁 💿 Frank Ocean (hopefully🤞) 💿 The Alchemist 💿 Tezzus 💿...",
     "summary_en": "Artists Dropping New Music Tonight‼️🎁 💿 Frank Ocean (hopefully🤞) 💿 The Alchemist 💿 Tezzus 💿 Sada Baby 🎵 Meek Mill 🎵 BLP Kosher ➕ More"
@@ -1586,6 +2203,62 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "MEEK MILL AK-47 (AKADEMIKS DISS) TONIGHT 🚨 “You rich off rapper beef, catch you, I’ma crack...",
     "summary_en": "MEEK MILL AK-47 (AKADEMIKS DISS) TONIGHT 🚨 “You rich off rapper beef, catch you, I’ma crack your teeth\" “You be groomin’ lil’ mmm, that’s a weird kink” “Never paid to get on your corny page, that sh*t was actually free\""
+  },
+  {
+    "id": "https://x.com/XXL/status/2136175618215551231",
+    "title": "Lizzo 记录治疗牵引性脱发的植发手术过程",
+    "url": "https://x.com/XXL/status/2136175618215551231",
+    "source": "@XXL",
+    "source_type": "x",
+    "published_at": "2026-12-24T19:02:10+00:00",
+    "summary": "Lizzo 在社交媒体上公开了自己接受植发手术的过程，坦言多年来不当的头发护理导致了牵引性脱发。她希望在新的一年中彻底治愈这一最大的容貌焦虑。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136174529672015872/img/lJIvV5hUZMS9n-gb.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Lizzo 记录了她为治疗牵引性脱发而进行的发际线手术过程。",
+        "content_en": "Lizzo documents her hair surgery procedure to fix traction alopecia."
+      },
+      {
+        "type": "text",
+        "content": "周三（12月23日），Lizzo 在 Instagram 上分享了一段视频，透露多年来不当的头发护理导致她不得不接受植发手术。",
+        "content_en": "On Wednesday (Dec. 23), Lizzo shared a video on Instagram revealing that years of improper hair care led her to get a hair transplant."
+      },
+      {
+        "type": "text",
+        "content": "“当我刚进入这个行业时，我的头发一直由一个不负责任的发型师打理，”Lizzo 说，“紧绷的高马尾、过度加热、过多的产品以及对头发护理的普遍缺乏了解，导致我患上了牵引性脱发。”",
+        "content_en": "\"When I first started in the industry, I was getting my hair done consistently by an irresponsible hair stylist,\" Lizzo said. \"Tight ponytails, overexposure to heat, too much products and just a general lack of understanding for hair care gave me traction alopecia.\""
+      },
+      {
+        "type": "text",
+        "content": "随后，她分享了纠正性植发手术的影像资料，并展示了早期的恢复效果。",
+        "content_en": "She went on to share footage from her corrective hair surgery and showed off the early results."
+      },
+      {
+        "type": "text",
+        "content": "“我的头发是我最大的容貌焦虑，现在依然如此，”Lizzo 表示，“而在今年 2027 年，我将致力于治愈这种不安全感。”",
+        "content_en": "\"My hair was my biggest insecurity and still is,\" Lizzo said. \"And this year, 2027, I'm going to be dedicated to healing that insecurity.\""
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136174529672015872/img/lJIvV5hUZMS9n-gb.jpg",
+        "alt": "@XXL 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "XXL Magazine",
+    "likes": 37,
+    "retweets": 4,
+    "replies": 2,
+    "engagement": 45,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
+    "title_en": "Lizzo documents her hair surgery procedure to fix traction alopecia.",
+    "summary_en": "Lizzo documents her hair surgery procedure to fix traction alopecia. On Wednesday (Dec. 23), Lizzo shared a video on Instagram revealing that years of improper hair care led her to get a hair transplant. \"When I first st"
   },
   {
     "id": "https://x.com/mymixtapez/status/2136173286941929926",
@@ -2024,586 +2697,5 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Westside Gunn says he’s had bigger impact than Roc Marciano and he doesn’t “love” Freddie Gi...",
     "summary_en": "Westside Gunn says he’s had bigger impact than Roc Marciano and he doesn’t “love” Freddie Gibbs 👀 “I love EVERYBODY except Freddie Gibbs 🤣🤣 … but seriously just bc someone does it first doesn’t mean they have bigger impa"
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2136153950671765531",
-    "title": "Meek Mill 回应“毁掉 Quentin Miller 事业”的恶报说",
-    "url": "https://x.com/ComplexMusic/status/2136153950671765531",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-24T17:36:04+00:00",
-    "summary": "Meek Mill 近期对外界关于其“毁掉 Quentin Miller 事业”会带来恶报的说法表现得十分淡然。他通过社交媒体对此类言论进行了回应，摆出一副毫不在乎的姿态。",
-    "image": "https://pbs.twimg.com/media/HaUksjgXUAAI-yE.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Meek Mill 回应“毁掉 Quentin Miller 事业”的恶报说",
-        "content_en": "Meek Mill Shrugs off Notion He’s Having Bad ‘Karma’ for ‘Ruining Quentin Miller’s Career'"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaUksjgXUAAI-yE.jpg?name=orig",
-        "alt": "Meek Mill Shrugs off Notion He’s Having Bad ‘Karma’ for ‘Ruining Quentin Miller’s Career'",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 1,
-    "retweets": 1,
-    "replies": 1,
-    "engagement": 3,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "Meek Mill Shrugs off Notion He’s Having Bad ‘Karma’ for ‘Ruining Quentin Miller’s Career'",
-    "summary_en": "Meek Mill Shrugs off Notion He’s Having Bad ‘Karma’ for ‘Ruining Quentin Miller’s Career'"
-  },
-  {
-    "id": "https://x.com/Rap/status/2136149587303776761",
-    "title": "盘点 Ye 在 2026 年的惊人数据表现",
-    "url": "https://x.com/Rap/status/2136149587303776761",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-24T17:18:44+00:00",
-    "summary": "Ye 在 2026 年展现出强大的号召力与商业价值，不仅在芝加哥和阿灵顿的演出中狂揽数千万美元票房，高居 Billboard 年度巡演榜说唱歌手第二位，其 RIAA 认证唱片销量也在七月突破 2.71 亿大关。",
-    "image": "https://pbs.twimg.com/media/HaUgukPXYAAb_6g.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "盘点 Ye 在 2026 年的惊人数据表现：👀",
-        "content_en": "Ye’s 2026 in numbers: 👀"
-      },
-      {
-        "type": "text",
-        "content": "▪️ 芝加哥两场演出总票房达 2980 万美元 ▪️ 阿灵顿单场演出票房达 1640 万美元 ▪️ 跻身 Billboard 年度巡演榜收入第二高的说唱歌手 ▪️ 7 月份 RIAA 认证唱片总销量达到 2.71 亿张",
-        "content_en": "▪️$29.8M grossed across two Chicago shows ▪️$16.4M grossed from one Arlington show ▪️Second highest-grossing rapper on Billboard’s year-end touring chart ▪️Reached 271M RIAA-certified units in July"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaUgukPXYAAb_6g.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "likes": 239,
-    "retweets": 29,
-    "replies": 8,
-    "engagement": 297,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
-    "title_en": "Ye’s 2026 in numbers: 👀 ▪️$29.",
-    "summary_en": "Ye’s 2026 in numbers: 👀 ▪️$29.8M grossed across two Chicago shows ▪️$16.4M grossed from one Arlington show ▪️Second highest-grossing rapper on Billboard’s year-end touring chart ▪️Reached 271M RIAA-certified units in Jul"
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2136136066096586803",
-    "title": "Drake 盛赞 Morgan Wallen 新歌预告片：太丝滑了",
-    "url": "https://x.com/ComplexMusic/status/2136136066096586803",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-24T16:25:00+00:00",
-    "summary": "Drake 在听到 Morgan Wallen 的新歌“Don’t Let Me”预告后对其大加赞赏，直言对方的表现简直太出色、太惊艳了。",
-    "image": "https://pbs.twimg.com/media/HaUUbqOW8AAjig_.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Drake 盛赞 Morgan Wallen 新歌“Don’t Let Me”预告片：‘你这简直滑得飞起’",
-        "content_en": "Drake Gasses up Morgan Wallen After “Don’t Let Me” Teaser: ‘Nah You Are Skating'"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaUUbqOW8AAjig_.jpg?name=orig",
-        "alt": "Drake Gasses up Morgan Wallen After “Don’t Let Me” Teaser: ‘Nah You Are Skating'",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 69,
-    "retweets": 6,
-    "replies": 3,
-    "engagement": 81,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "Drake Gasses up Morgan Wallen After “Don’t Let Me” Teaser: ‘Nah You Are Skating'",
-    "summary_en": "Drake Gasses up Morgan Wallen After “Don’t Let Me” Teaser: ‘Nah You Are Skating'"
-  },
-  {
-    "id": "https://x.com/Rap/status/2136131201727369648",
-    "title": "GTA 6 在 2026 年打破吉尼斯世界纪录，创下史上预购量最高电子游戏纪录",
-    "url": "https://x.com/Rap/status/2136131201727369648",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-24T16:05:40+00:00",
-    "summary": "《GTA 6》在 2026 年打破吉尼斯世界纪录，成为史上预购量最高的电子游戏。在游戏正式发售之前，其预售量就已经高达 3250 万份。",
-    "image": "https://pbs.twimg.com/media/HaUQAVpXcAAD4XP.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "《GTA 6》在 2026 年打破吉尼斯世界纪录，创下史上预购量最高电子游戏的纪录‼️🏅",
-        "content_en": "GTA 6 broke the Guinness World Record for the most pre-ordered video game ever in 2026‼️🏅"
-      },
-      {
-        "type": "text",
-        "content": "在游戏正式发售之前，其预售量就已经达到了 3250 万份。",
-        "content_en": "32.5 million copies were sold before the game officially released."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaUQAVpXcAAD4XP.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaUQAVyXwAAeYBT.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "likes": 1105,
-    "retweets": 85,
-    "replies": 8,
-    "engagement": 1275,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
-    "title_en": "GTA 6 broke the Guinness World Record for the most pre-ordered video game ever in 2026‼️🏅 32.",
-    "summary_en": "GTA 6 broke the Guinness World Record for the most pre-ordered video game ever in 2026‼️🏅 32.5 million copies were sold before the game officially released."
-  },
-  {
-    "id": "https://x.com/rapalert6/status/2136130200454967699",
-    "title": "祝大家圣诞快乐",
-    "url": "https://x.com/rapalert6/status/2136130200454967699",
-    "source": "@rapalert6",
-    "source_type": "x",
-    "published_at": "2026-12-24T16:01:41+00:00",
-    "summary": "在这个充满节日氛围的日子里，向大家送上最诚挚的圣诞祝福。",
-    "image": "https://pbs.twimg.com/media/HaUPGM0aAAAgvRY.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "圣诞快乐",
-        "content_en": "Merry Christmas"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaUPGM0aAAAgvRY.jpg?name=orig",
-        "alt": "@rapalert6 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Rap Alert",
-    "likes": 202,
-    "retweets": 53,
-    "replies": 7,
-    "engagement": 308,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
-    "title_en": "Merry Christmas",
-    "summary_en": "Merry Christmas"
-  },
-  {
-    "id": "https://x.com/DailyLoud/status/2136123734474047631",
-    "title": "孕期歌手 Leigh-Anne Pinnock 在时装周秀场喷射母乳引发热议",
-    "url": "https://x.com/DailyLoud/status/2136123734474047631",
-    "source": "@DailyLoud",
-    "source_type": "x",
-    "published_at": "2026-12-24T15:36:00+00:00",
-    "summary": "在伦敦时装周设计师 Di Petsa 的 “Holy Milk” 秀场上，怀孕的歌手 Leigh-Anne Pinnock 在T台及其他模特身上喷射母乳，引发全网病毒式传播。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2136103338064146432/img/R6MIfDDSUlnFMXzN.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "在伦敦时装周设计师 Di Petsa 的 “Holy Milk” 秀场上，怀孕的歌手 Leigh-Anne Pinnock 在T台及其他模特身上喷射母乳，引发全网病毒式传播。",
-        "content_en": "Pregnant singer Leigh-Anne Pinnock goes VIRAL after spraying breast milk across the runway and on other models during London Fashion Week at designer Di Petsa’s “Holy Milk” show."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2136103338064146432/img/R6MIfDDSUlnFMXzN.jpg",
-        "alt": "@DailyLoud 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Daily Loud",
-    "likes": 1948,
-    "retweets": 223,
-    "replies": 298,
-    "engagement": 2394,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
-    "title_en": "Pregnant singer Leigh-Anne Pinnock goes VIRAL after spraying breast milk across the runway a...",
-    "summary_en": "Pregnant singer Leigh-Anne Pinnock goes VIRAL after spraying breast milk across the runway and on other models during London Fashion Week at designer Di Petsa’s “Holy Milk” show."
-  },
-  {
-    "id": "https://x.com/DailyLoud/status/2136121234861502924",
-    "title": "LeBron James 放弃竞争对手联赛投资以保住价值十亿美元的 Nike 终身合同",
-    "url": "https://x.com/DailyLoud/status/2136121234861502924",
-    "source": "@DailyLoud",
-    "source_type": "x",
-    "published_at": "2026-12-24T15:26:04+00:00",
-    "summary": "LeBron James 在 Nike 表达担忧后同意出售其在一家竞争对手青少年篮球联赛中的股份，从而保住了他价值约 10 亿美元的 Nike 终身合同。",
-    "image": "https://pbs.twimg.com/media/HaUG8U3X0AAjB0y.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "LeBron James 在 Nike 表达担忧后同意出售其在一家竞争对手青少年篮球联赛中的股份，从而保住了他价值约 10 亿美元的 Nike 终身合同。",
-        "content_en": "LeBron James chooses his reported $1 BILLION lifetime Nike deal over his investment in a rival youth basketball league, agreeing to sell his stake after Nike raised concerns."
-      },
-      {
-        "type": "text",
-        "content": "据路透社报道，就在几天前，Nike 刚刚因为 Kevin Durant 参与同一联赛而终止了与其签订的终身合同。",
-        "content_en": "The move comes just days after Nike terminated Kevin Durant’s lifetime deal over his involvement in the same league, according to Reuters."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaUG8U3X0AAjB0y.jpg?name=orig",
-        "alt": "@DailyLoud 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Daily Loud",
-    "likes": 1372,
-    "retweets": 76,
-    "replies": 73,
-    "engagement": 1524,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
-    "title_en": "LeBron James chooses his reported $1 BILLION lifetime Nike deal over his investment in a riv...",
-    "summary_en": "LeBron James chooses his reported $1 BILLION lifetime Nike deal over his investment in a rival youth basketball league, agreeing to sell his stake after Nike raised concerns. The move comes just days after Nike terminate"
-  },
-  {
-    "id": "https://x.com/2Cool2Blog/status/2136118075657490774",
-    "title": "Beyond the Jam: The Complete Series - Space Jam 纪录片发布",
-    "url": "https://x.com/2Cool2Blog/status/2136118075657490774",
-    "source": "@2Cool2Blog",
-    "source_type": "x",
-    "published_at": "2026-12-24T15:13:31+00:00",
-    "summary": "为您带来 Space Jam 纪录片《Beyond the Jam: The Complete Series》，点击链接观看完整视频。",
-    "image": null,
-    "image_type": "none",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "超越大灌篮：完整系列 - Space Jam 纪录片 https://youtu.be/JxHc0t0EDiA?si=CpvjDQI3sjfrQj_y",
-        "content_en": "Beyond the Jam: The Complete Series - Space Jam documentary https://youtu.be/JxHc0t0EDiA?si=CpvjDQI3sjfrQj_y"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "2Cool2Blog",
-    "likes": 3,
-    "retweets": 3,
-    "replies": 0,
-    "engagement": 9,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
-    "title_en": "Beyond the Jam: The Complete Series - Space Jam documentary https://youtu.",
-    "summary_en": "Beyond the Jam: The Complete Series - Space Jam documentary https://youtu.be/JxHc0t0EDiA?si=CpvjDQI3sjfrQj_y"
-  },
-  {
-    "id": "https://x.com/2Cool2Blog/status/2136117516825186531",
-    "title": "Bam Adebayo 认为 Mixtape 时期的 Lil Wayne 就像他这一代的 Tupac",
-    "url": "https://x.com/2Cool2Blog/status/2136117516825186531",
-    "source": "@2Cool2Blog",
-    "source_type": "x",
-    "published_at": "2026-12-24T15:11:17+00:00",
-    "summary": "Bam Adebayo 在访谈中表示，Mixtape 时期的 Lil Wayne 对他们这一代人来说就像 Tupac 一样伟大。",
-    "image": "https://pbs.twimg.com/media/HaUDhs6XgAAWIrJ.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Bam Adebayo 认为 Mixtape 时期的 Lil Wayne 就像他这一代的 Tupac 👀",
-        "content_en": "Bam Adebayo feels like mixtape Lil Wayne is like his generations Tupac 👀"
-      },
-      {
-        "type": "text",
-        "content": "(Via @Rjeff24)"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaUDhs6XgAAWIrJ.jpg",
-        "alt": "@2Cool2Blog 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "2Cool2Blog",
-    "likes": 171,
-    "retweets": 27,
-    "replies": 2,
-    "engagement": 225,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
-    "title_en": "Bam Adebayo feels like mixtape Lil Wayne is like his generations Tupac 👀 (Via @Rjeff24)",
-    "summary_en": "Bam Adebayo feels like mixtape Lil Wayne is like his generations Tupac 👀 (Via @Rjeff24)"
-  },
-  {
-    "id": "https://x.com/Rap/status/2136115977066631667",
-    "title": "Drake 首次荣登 Billboard Hot 100 最佳词曲作者榜首",
-    "url": "https://x.com/Rap/status/2136115977066631667",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-24T15:05:10+00:00",
-    "summary": "Drake 在 2026 年职业生涯中首次夺得 Billboard Hot 100 最佳词曲作者第一名，凭借 45 首上榜歌曲获得词曲创作署名。",
-    "image": "https://pbs.twimg.com/media/HaUCKHeXsAA0akh.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Drake 在 2026 年职业生涯中首次荣登 Billboard Hot 100 最佳词曲作者榜首‼️🏆",
-        "content_en": "Drake became Billboard’s #1 Hot 100 songwriter for the first time in his career in 2026‼️🏆"
-      },
-      {
-        "type": "text",
-        "content": "他凭借 45 首上榜歌曲获得了词曲创作署名。",
-        "content_en": "He earned songwriting credits on 45 charting songs."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaUCKHeXsAA0akh.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaUCKHbXcAAbDzT.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "likes": 1111,
-    "retweets": 108,
-    "replies": 16,
-    "engagement": 1327,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
-    "title_en": "Drake became Billboard’s #1 Hot 100 songwriter for the first time in his career in 2026‼️🏆 H...",
-    "summary_en": "Drake became Billboard’s #1 Hot 100 songwriter for the first time in his career in 2026‼️🏆 He earned songwriting credits on 45 charting songs."
-  },
-  {
-    "id": "https://x.com/XXL/status/2136114693487902929",
-    "title": "七年前的今天，Drake 发布了单曲 “War” 🦉",
-    "url": "https://x.com/XXL/status/2136114693487902929",
-    "source": "@XXL",
-    "source_type": "x",
-    "published_at": "2026-12-24T15:00:04+00:00",
-    "summary": "七年前的今天，Drake 发布了单曲 “War” 🦉。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2008227670539059202/img/7WM8LRc0d-kq0cAu.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "七年前的今天，Drake 发布了单曲 “War” 🦉",
-        "content_en": "Seven years ago today, Drake dropped “War” 🦉"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2008227670539059202/img/7WM8LRc0d-kq0cAu.jpg",
-        "alt": "@XXL 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "XXL Magazine",
-    "likes": 1,
-    "retweets": 0,
-    "replies": 0,
-    "engagement": 1,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
-    "title_en": "Seven years ago today, Drake dropped “War” 🦉",
-    "summary_en": "Seven years ago today, Drake dropped “War” 🦉"
-  },
-  {
-    "id": "https://x.com/mymixtapez/status/2136111151142330428",
-    "title": "七年前的今天…… Drake 带来单曲 “War” (2019) ❄️",
-    "url": "https://x.com/mymixtapez/status/2136111151142330428",
-    "source": "@mymixtapez",
-    "source_type": "x",
-    "published_at": "2026-12-24T14:46:00+00:00",
-    "summary": "七年前的今天，Drake 推出了 “War” (2019) ❄️。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2008227670539059202/img/7WM8LRc0d-kq0cAu.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "七年前的今天……",
-        "content_en": "7 years ago today…"
-      },
-      {
-        "type": "text",
-        "content": "Drake — 《War》(2019年) ❄️",
-        "content_en": "Drake — War (2019) ❄️"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2008227670539059202/img/7WM8LRc0d-kq0cAu.jpg",
-        "alt": "@mymixtapez 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "My Mixtapez",
-    "likes": 8,
-    "retweets": 2,
-    "replies": 2,
-    "engagement": 12,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
-    "title_en": "7 years ago today… Drake — War (2019) ❄️",
-    "summary_en": "7 years ago today… Drake — War (2019) ❄️"
-  },
-  {
-    "id": "https://x.com/DailyLoud/status/2136101083030462758",
-    "title": "Mike Majlak 因 Logan Paul 缺乏积极性与其激烈争吵并愤然离场",
-    "url": "https://x.com/DailyLoud/status/2136101083030462758",
-    "source": "@DailyLoud",
-    "source_type": "x",
-    "published_at": "2026-12-24T14:05:59+00:00",
-    "summary": "Mike Majlak 在 Impaulsive 播客录制过程中，因 Logan Paul 缺乏投入而与其发生激烈争执并最终愤然离场。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2135830844938076160/img/Q5Jn4z-PSi4AAGu8.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Mike Majlak 在 Impaulsive 播客录制过程中，因 Logan Paul 缺乏投入而与其发生激烈争执并最终愤然离场",
-        "content_en": "Mike Majlak got into a heated argument with Logan Paul over his lack of effort before walking off the Impaulsive podcast"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2135830844938076160/img/Q5Jn4z-PSi4AAGu8.jpg",
-        "alt": "@DailyLoud 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Daily Loud",
-    "likes": 285,
-    "retweets": 10,
-    "replies": 21,
-    "engagement": 305,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
-    "title_en": "Mike Majlak got into a heated argument with Logan Paul over his lack of effort before walkin...",
-    "summary_en": "Mike Majlak got into a heated argument with Logan Paul over his lack of effort before walking off the Impaulsive podcast"
-  },
-  {
-    "id": "https://x.com/Rap/status/2136099624205361263",
-    "title": "据报道，超 1100 万 GTA 6 玩家在发售首月内游戏时长已超 100 小时",
-    "url": "https://x.com/Rap/status/2136099624205361263",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-24T14:00:11+00:00",
-    "summary": "据报道，在 GTA 6 发售后的第一个月内，已有超过 1100 万名玩家在该游戏上投入了超过 100 小时的时间‼️🤯。",
-    "image": "https://pbs.twimg.com/media/HaTykNIWUAApIWA.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "据报道，在 GTA 6 发售后的第一个月内，已有超过 1100 万名玩家在该游戏上投入了超过 100 小时的时间‼️🤯",
-        "content_en": "Over 11 MILLION GTA 6 players had reportedly spent more than 100 hours playing the game within its first month of release‼️🤯"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaTykNIWUAApIWA.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaTykMcXsAAiHcU.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
-    "likes": 335,
-    "retweets": 18,
-    "replies": 7,
-    "engagement": 371,
-    "title_en": "Over 11 MILLION GTA 6 players had reportedly spent more than 100 hours playing the game with...",
-    "summary_en": "Over 11 MILLION GTA 6 players had reportedly spent more than 100 hours playing the game within its first month of release‼️🤯"
-  },
-  {
-    "id": "https://x.com/DailyLoud/status/2136095218403578238",
-    "title": "Logan Paul 圣诞节向遭遇火灾的年轻母亲赠送 25,000 美元",
-    "url": "https://x.com/DailyLoud/status/2136095218403578238",
-    "source": "@DailyLoud",
-    "source_type": "x",
-    "published_at": "2026-12-24T13:42:41+00:00",
-    "summary": "在遭遇一场火灾导致这位 26 岁的两名儿童母亲和她的孩子们只能住在收容所后，Logan Paul 在圣诞节给她送上了 25,000 美元的惊喜资助。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2135876445633380352/img/6VAsjiCzxGGJwOQZ.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "在遭遇一场火灾导致这位 26 岁的两名儿童母亲和她的孩子们只能住在收容所后，Logan Paul 在圣诞节给她送上了 25,000 美元的惊喜资助",
-        "content_en": "Logan Paul surprises a 26 year old mother of two with $25,000 for Christmas after a house fire left her and her children living in a shelter"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2135876445633380352/img/6VAsjiCzxGGJwOQZ.jpg",
-        "alt": "@DailyLoud 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Daily Loud",
-    "likes": 609,
-    "retweets": 54,
-    "replies": 27,
-    "engagement": 717,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
-    "title_en": "Logan Paul surprises a 26 year old mother of two with $25,000 for Christmas after a house fi...",
-    "summary_en": "Logan Paul surprises a 26 year old mother of two with $25,000 for Christmas after a house fire left her and her children living in a shelter"
   }
 ]
