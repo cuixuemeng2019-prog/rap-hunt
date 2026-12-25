@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 / 注册 · DopeMusicCN · HipHop一直在Rap</title>
+  <meta name="description" content="登录或注册 DopeMusicCN 社区账号，参与全球 Hip-Hop 官方资讯、实时X推、音乐分享与音乐评论讨论。" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin-700-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="./auth.css" />
+</head>
+<body>
+  <div class="auth-shell">
+    <!-- Left Editorial Visual Panel (inspired by clean split-screen design) -->
+    <aside class="auth-visual-panel" aria-label="DopeMusicCN 品牌展示">
+      <div class="visual-stage" aria-hidden="true">
+        <svg class="visual-lines" viewBox="0 0 560 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M126 118 C178 130, 198 175, 224 198" stroke="currentColor" stroke-width="1.4" stroke-dasharray="1 0" />
+          <path d="M430 108 C382 128, 360 162, 336 186" stroke="currentColor" stroke-width="1.4" />
+          <path d="M118 332 C175 316, 200 286, 232 256" stroke="currentColor" stroke-width="1.4" />
+          <path d="M434 328 C386 306, 362 278, 326 248" stroke="currentColor" stroke-width="1.4" />
+          <path d="M116 218 C156 218, 178 214, 202 214" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.55" />
+          <path d="M358 214 C382 214, 404 218, 444 218" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.55" />
+        </svg>
+
+        <div class="visual-cube visual-cube--left"></div>
+        <div class="visual-cube visual-cube--right"></div>
+
+        <!-- Floating feature tiles -->
+        <div class="visual-tile visual-tile--tl" title="官方资讯">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            <path d="M8 7h8M8 11h6"/>
+          </svg>
+        </div>
+
+        <div class="visual-tile visual-tile--tr" title="实时X推">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </div>
+
+        <div class="visual-tile visual-tile--bl" title="音乐分享">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="2.5"/>
+            <path d="M12 3a9 9 0 0 1 6.36 2.64"/>
+          </svg>
+        </div>
+
+        <div class="visual-tile visual-tile--br" title="乐迷社区">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </div>
+
+        <div class="visual-tile visual-tile--ml" title="音乐评论">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+        </div>
+
+        <!-- Secondary ghost glass card -->
+        <div class="visual-ghost-card">
+          <span class="ghost-line ghost-line--lg"></span>
+          <span class="ghost-line ghost-line--md"></span>
+          <span class="ghost-line ghost-line--sm"></span>
+          <span class="ghost-line ghost-line--xs"></span>
+        </div>
+
+        <!-- Hero tilted brand card -->
+        <div class="visual-brand-card">
+          <div class="visual-brand-logo-wrap">
+            <img src="./assets/logo-light.png" alt="DopeMusicCN" class="visual-logo visual-logo--light" width="38" height="38" />
+            <img src="./assets/logo-dark.png" alt="DopeMusicCN" class="visual-logo visual-logo--dark" width="38" height="38" />
+          </div>
+          <span class="visual-brand-wordmark">DopeMusicCN</span>
+        </div>
+      </div>
+
+      <div class="visual-copy">
+        <h2 class="visual-headline">全球 Hip-Hop 资讯与乐迷社区</h2>
+        <p class="visual-desc">
+          汇聚官方媒体精选整理、7×24 实时X推、音乐分享与乐迷评论，登录即刻参与全站讨论。
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right Form Panel -->
+    <main class="auth-form-panel">
+      <a href="./index.html" id="authCloseBtn" class="auth-close-btn" aria-label="返回站点" title="返回">×</a>
+
+      <div class="auth-container">
+        <a href="./index.html" class="auth-mobile-brand" aria-label="DopeMusicCN 首页">
+          <img src="./assets/logo-light.png" alt="" class="visual-logo visual-logo--light" width="30" height="30" />
+          <img src="./assets/logo-dark.png" alt="" class="visual-logo visual-logo--dark" width="30" height="30" />
+          <span>DopeMusicCN</span>
+        </a>
+
+        <div id="authNotice" class="auth-alert is-hidden" role="alert"></div>
+        <a id="authFallbackLink" href="#" target="_blank" rel="noopener noreferrer" class="auth-fallback-link is-hidden">
+          Open in Browser to Sign In（在新标签页打开以完成登录）
+        </a>
+
+        <!-- VIEW 1: LOGIN -->
+        <section id="view-login" class="auth-view" aria-labelledby="loginTitle">
+          <h1 id="loginTitle" class="auth-title">你好，欢迎加入我们</h1>
+
+          <form id="loginForm" class="auth-form" novalidate>
+            <div class="auth-field">
+              <label for="loginIdentifier">用户名或邮箱</label>
+              <input
+                id="loginIdentifier"
+                name="identifier"
+                type="text"
+                class="auth-input"
+                placeholder="请输入您的用户名或邮箱地址"
+                autocomplete="username"
+                required
+              />
+            </div>
+
+            <div class="auth-field">
+              <label for="loginPassword">密码</label>
+              <div class="password-input-wrap">
+                <input
+                  id="loginPassword"
+                  name="password"
+                  type="password"
+                  class="auth-input auth-input--pw"
+                  placeholder="请输入您的密码"
+                  autocomplete="current-password"
+                  required
+                />
+                <button type="button" class="pw-toggle-btn" data-toggle-pw="loginPassword" aria-label="显示或隐藏密码">
+                  <svg class="eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                    <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                  </svg>
+                  <svg class="eye-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="auth-forgot-row">
+                <button type="button" id="goForgotBtn" class="auth-text-link auth-text-link--accent">忘记密码？</button>
+              </div>
+            </div>
+
+            <button type="submit" id="loginSubmitBtn" class="auth-primary-btn">登录</button>
+          </form>
+
+          <div class="auth-divider"><span>或</span></div>
+
+          <div class="auth-social-stack">
+            <button type="button" id="googleLoginBtn" class="auth-social-btn">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29A7.12 7.12 0 0 1 4.9 12c0-.79.14-1.57.37-2.29V6.62H1.29A11.96 11.96 0 0 0 0 12c0 1.92.46 3.74 1.29 5.38l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+              <span>Google</span>
+            </button>
+
+            <button type="button" id="wechatLoginBtn" class="auth-social-btn">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+                <path fill="#07C160" d="M8.69 4C4.99 4 2 6.53 2 9.64c0 1.8 1 3.4 2.57 4.44l-.65 1.94 2.25-1.13c.8.23 1.65.36 2.52.36.26 0 .52-.01.77-.04a5.25 5.25 0 0 1-.27-1.66c0-3.04 2.91-5.5 6.5-5.5.2 0 .4.01.6.03C15.65 5.71 12.48 4 8.69 4zm-2.3 3.7a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.6 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8z"/>
+                <path fill="#07C160" d="M22 13.73c0-2.61-2.55-4.73-5.7-4.73s-5.7 2.12-5.7 4.73c0 2.61 2.55 4.73 5.7 4.73.68 0 1.33-.1 1.93-.28l1.85.92-.52-1.57C21.02 16.65 22 15.29 22 13.73zm-7.65-.92a.73.73 0 1 1 0-1.46.73.73 0 0 1 0 1.46zm3.9 0a.73.73 0 1 1 0-1.46.73.73 0 0 1 0 1.46z"/>
+              </svg>
+              <span>微信扫码登录</span>
+            </button>
+          </div>
+
+          <p class="auth-switch-row">
+            还没有账号？
+            <button type="button" id="goRegisterBtn" class="auth-text-link auth-text-link--accent">立即注册</button>
+          </p>
+        </section>
+
+        <!-- VIEW 2: REGISTER -->
+        <section id="view-register" class="auth-view is-hidden" aria-labelledby="registerTitle">
+          <h1 id="registerTitle" class="auth-title">注册新账号</h1>
+
+          <form id="registerForm" class="auth-form" novalidate>
+            <div class="auth-field">
+              <label for="regUsername">用户名</label>
+              <input
+                id="regUsername"
+                name="username"
+                type="text"
+                class="auth-input"
+                minlength="2"
+                maxlength="20"
+                placeholder="请输入用户名（2–20位）"
+                autocomplete="nickname"
+                required
+              />
+            </div>
+
+            <div class="auth-field">
+              <label for="regPassword">密码</label>
+              <div class="password-input-wrap">
+                <input
+                  id="regPassword"
+                  name="password"
+                  type="password"
+                  class="auth-input auth-input--pw"
+                  minlength="8"
+                  maxlength="20"
+                  placeholder="8–20位，必须同时包含大小写字母"
+                  autocomplete="new-password"
+                  required
+                />
+                <button type="button" class="pw-toggle-btn" data-toggle-pw="regPassword" aria-label="显示或隐藏密码">
+                  <svg class="eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                    <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                  </svg>
+                  <svg class="eye-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+              <ul class="pw-rules" aria-live="polite">
+                <li id="ruleLen" class="pw-rule">长度 8–20 位</li>
+                <li id="ruleUpper" class="pw-rule">包含大写字母 (A-Z)</li>
+                <li id="ruleLower" class="pw-rule">包含小写字母 (a-z)</li>
+              </ul>
+            </div>
+
+            <div class="auth-field">
+              <label for="regConfirmPassword">确认密码</label>
+              <div class="password-input-wrap">
+                <input
+                  id="regConfirmPassword"
+                  name="confirmPassword"
+                  type="password"
+                  class="auth-input auth-input--pw"
+                  minlength="8"
+                  maxlength="20"
+                  placeholder="请再次输入密码"
+                  autocomplete="new-password"
+                  required
+                />
+                <button type="button" class="pw-toggle-btn" data-toggle-pw="regConfirmPassword" aria-label="显示或隐藏确认密码">
+                  <svg class="eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                    <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                  </svg>
+                  <svg class="eye-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="auth-field">
+              <label for="regEmail">邮箱地址</label>
+              <input
+                id="regEmail"
+                name="email"
+                type="email"
+                class="auth-input"
+                placeholder="请输入您的邮箱地址"
+                autocomplete="email"
+                required
+              />
+              <span class="auth-field-hint">注册后系统将向该邮箱发送官方验证链接，点击激活即可发表评论</span>
+            </div>
+
+            <button type="submit" id="registerSubmitBtn" class="auth-primary-btn">注册并发送验证邮件</button>
+          </form>
+
+          <p class="auth-switch-row">
+            已有账号？
+            <button type="button" id="goLoginFromRegBtn" class="auth-text-link auth-text-link--accent">返回登录</button>
+          </p>
+        </section>
+
+        <!-- VIEW 3: EMAIL VERIFICATION WAITING -->
+        <section id="view-verify" class="auth-view is-hidden" aria-labelledby="verifyTitle">
+          <div class="verify-icon" aria-hidden="true">✉</div>
+          <h1 id="verifyTitle" class="auth-title">验证您的邮箱</h1>
+          <p class="auth-subtitle">
+            官方验证链接已发送至 <strong id="verifyEmailDisplay">—</strong>，请点击邮件中的链接完成验证（如未收到请检查垃圾邮件箱）。
+          </p>
+
+          <div class="auth-form">
+            <button type="button" id="checkVerifiedBtn" class="auth-primary-btn">我已完成验证，立即进入</button>
+            <button type="button" id="resendVerifyBtn" class="auth-social-btn">重新发送验证邮件</button>
+          </div>
+
+          <p class="auth-switch-row">
+            <button type="button" id="verifySignOutBtn" class="auth-text-link">退出当前账号 / 返回登录</button>
+          </p>
+        </section>
+
+        <!-- VIEW 4: FORGOT PASSWORD -->
+        <section id="view-forgot" class="auth-view is-hidden" aria-labelledby="forgotTitle">
+          <h1 id="forgotTitle" class="auth-title">忘记密码</h1>
+          <p class="auth-subtitle">请输入您注册时使用的邮箱地址，我们将发送密码重置链接到您的收件箱。</p>
+
+          <form id="forgotForm" class="auth-form" novalidate>
+            <div class="auth-field">
+              <label for="forgotEmail">邮箱地址</label>
+              <input
+                id="forgotEmail"
+                name="email"
+                type="email"
+                class="auth-input"
+                placeholder="请输入注册邮箱地址"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <button type="submit" id="forgotSubmitBtn" class="auth-primary-btn">发送重置邮件</button>
+          </form>
+
+          <p class="auth-switch-row">
+            想起密码了？
+            <button type="button" id="goLoginFromForgotBtn" class="auth-text-link auth-text-link--accent">返回登录</button>
+          </p>
+        </section>
+
+        <!-- VIEW 5: GOOGLE FIRST-TIME PROFILE COMPLETION -->
+        <section id="view-complete" class="auth-view is-hidden" aria-labelledby="completeTitle">
+          <h1 id="completeTitle" class="auth-title">完善社区昵称</h1>
+          <p class="auth-subtitle">首次使用 Google 登录，设置你在 DopeMusicCN 社区展示的用户名即可开启评论互动。</p>
+
+          <form id="completeForm" class="auth-form" novalidate>
+            <div class="auth-field">
+              <label for="completeUsername">用户名</label>
+              <input
+                id="completeUsername"
+                name="username"
+                type="text"
+                class="auth-input"
+                minlength="2"
+                maxlength="20"
+                placeholder="请输入用户名（2–20位）"
+                required
+              />
+            </div>
+
+            <div class="auth-field">
+              <label for="completeBio">个人简介（选填）</label>
+              <textarea
+                id="completeBio"
+                name="bio"
+                class="auth-input auth-textarea"
+                maxlength="160"
+                rows="3"
+                placeholder="聊聊你喜欢的艺人、专辑或说唱厂牌"
+              ></textarea>
+            </div>
+
+            <button type="submit" id="completeSubmitBtn" class="auth-primary-btn">完成注册并进入</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- WeChat QR Code Modal -->
+  <div id="wechatModalOverlay" class="wechat-modal-overlay" aria-hidden="true"></div>
+  <div id="wechatQrModal" class="wechat-modal" role="dialog" aria-modal="true" aria-hidden="true" inert aria-labelledby="wechatModalTitle">
+    <button type="button" id="closeWechatModal" class="wechat-modal-close" aria-label="关闭窗口">×</button>
+    <div class="wechat-badge">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path fill="#07C160" d="M8.69 4C4.99 4 2 6.53 2 9.64c0 1.8 1 3.4 2.57 4.44l-.65 1.94 2.25-1.13c.8.23 1.65.36 2.52.36.26 0 .52-.01.77-.04a5.25 5.25 0 0 1-.27-1.66c0-3.04 2.91-5.5 6.5-5.5.2 0 .4.01.6.03C15.65 5.71 12.48 4 8.69 4zm-2.3 3.7a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.6 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8z"/>
+        <path fill="#07C160" d="M22 13.73c0-2.61-2.55-4.73-5.7-4.73s-5.7 2.12-5.7 4.73c0 2.61 2.55 4.73 5.7 4.73.68 0 1.33-.1 1.93-.28l1.85.92-.52-1.57C21.02 16.65 22 15.29 22 13.73zm-7.65-.92a.73.73 0 1 1 0-1.46.73.73 0 0 1 0 1.46zm3.9 0a.73.73 0 1 1 0-1.46.73.73 0 0 1 0 1.46z"/>
+      </svg>
+      <span>微信扫码登录</span>
+    </div>
+    <h2 id="wechatModalTitle" class="wechat-modal-title">微信开放平台接入中</h2>
+    <div class="wechat-qr-frame" aria-hidden="true">
+      <div class="wechat-qr-grid">
+        <span></span><span></span><span></span>
+        <span></span><span class="qr-center">微信</span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <p class="wechat-modal-desc">
+      微信开放平台接入中，敬请期待（需企业主体网站应用凭证）。当前请暂使用 <strong>Google 账号</strong> 或 <strong>邮箱密码</strong> 登录。
+    </p>
+    <div class="wechat-modal-actions">
+      <button type="button" id="wechatSwitchGoogleBtn" class="auth-primary-btn">改用 Google 登录</button>
+      <button type="button" id="wechatCancelBtn" class="auth-social-btn">关闭</button>
+    </div>
+  </div>
+
+  <script type="module" src="./auth.js"></script>
+</body>
+</html>

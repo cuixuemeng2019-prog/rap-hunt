@@ -186,6 +186,21 @@ function normalizeLocalhostForAuth() {
   return true;
 }
 
+function buildAuthPageUrl(mode = '') {
+  const params = new URLSearchParams();
+  if (mode) params.set('mode', mode);
+  const next = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (next && !next.includes('auth.html')) {
+    params.set('next', next);
+  }
+  const qs = params.toString();
+  return qs ? `./auth.html?${qs}` : './auth.html';
+}
+
+function goToAuthPage(mode = '') {
+  window.location.href = buildAuthPageUrl(mode);
+}
+
 async function ensureInitialized() {
   if (initPromise) return initPromise;
   initPromise = (async () => {
@@ -213,7 +228,7 @@ async function ensureInitialized() {
         authState.authError = '';
         authState.popupFallbackUrl = '';
 
-        if (user) {
+        if (user && user.emailVerified) {
           await loadCurrentProfile(user);
         }
 
@@ -256,11 +271,40 @@ async function loadCurrentProfile(user) {
     if (snap.exists()) {
       authState.profile = { id: snap.id, ...snap.data() };
       authState.needsRegistration = false;
+    } else if (user.emailVerified && user.email && user.displayName) {
+      // Auto-complete atomic registration when returning from email verification link
+      await user.getIdToken(true);
+      const displayName = String(user.displayName).trim().slice(0, 50);
+      const photoURL = sanitizeOptionalUrl(user.photoURL || '');
+      const batch = writeBatch(db);
+      batch.set(doc(db, 'users', user.uid), {
+        uid: user.uid,
+        displayName,
+        bio: '',
+        photoURL,
+        role: 'user',
+        status: 'active',
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      batch.set(doc(db, 'users_private', user.uid), {
+        uid: user.uid,
+        email: user.email,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      await batch.commit();
+      const created = await getDoc(doc(db, 'users', user.uid));
+      if (created.exists()) {
+        authState.profile = { id: created.id, ...created.data() };
+        authState.needsRegistration = false;
+      } else {
+        authState.needsRegistration = true;
+      }
     } else {
       authState.profile = null;
       authState.needsRegistration = true;
       authState.authTab = 'profile';
-      openAuthModal({ tab: 'profile' });
     }
   } catch (err) {
     authState.authError = formatUserFacingError(err, '读取账户资料失败');
@@ -279,8 +323,15 @@ function updateHeaderAuthUI() {
 
   if (!authState.user) {
     authBtn.classList.remove('is-signed-in');
-    authBtn.innerHTML = '注册 / 登录';
-    authBtn.title = '注册 / 登录社区账号';
+    authBtn.innerHTML = '登录 / 注册';
+    authBtn.title = '前往登录或注册页面';
+    return;
+  }
+
+  if (!authState.user.emailVerified) {
+    authBtn.classList.remove('is-signed-in');
+    authBtn.innerHTML = '待验证邮箱';
+    authBtn.title = '点击完成邮箱验证';
     return;
   }
 
@@ -665,10 +716,24 @@ async function mountDrawerComments(opts) {
       </div>
       <div class="comment-auth-cta">
         <p>登录后查看并参与乐迷评论讨论</p>
-        <button type="button" class="primary-link-btn" data-open-auth="1">注册 / 登录</button>
+        <button type="button" class="primary-link-btn" data-open-auth="1">登录 / 注册</button>
       </div>
     `;
-    container.querySelector('[data-open-auth]')?.addEventListener('click', () => openAuthModal());
+    container.querySelector('[data-open-auth]')?.addEventListener('click', () => goToAuthPage());
+    return;
+  }
+
+  if (!authState.user.emailVerified) {
+    container.innerHTML = `
+      <div class="drawer-comments-head">
+        <h3 class="drawer-comments-title">乐迷评论</h3>
+      </div>
+      <div class="comment-auth-cta">
+        <p>请先完成邮箱验证后参与评论</p>
+        <button type="button" class="primary-link-btn" data-open-verify="1">去验证邮箱</button>
+      </div>
+    `;
+    container.querySelector('[data-open-verify]')?.addEventListener('click', () => goToAuthPage('verify'));
     return;
   }
 
@@ -1142,7 +1207,17 @@ function renderAdminModalBody() {
 }
 
 function bindStaticDomEvents() {
-  document.getElementById('authActionBtn')?.addEventListener('click', () => openAuthModal({ tab: 'profile' }));
+  document.getElementById('authActionBtn')?.addEventListener('click', () => {
+    if (!authState.user) {
+      goToAuthPage();
+      return;
+    }
+    if (!authState.user.emailVerified) {
+      goToAuthPage('verify');
+      return;
+    }
+    openAuthModal({ tab: 'profile' });
+  });
   document.getElementById('adminPanelBtn')?.addEventListener('click', openAdminModal);
   document.getElementById('closeAuthModal')?.addEventListener('click', closeAuthModal);
   document.getElementById('authModalOverlay')?.addEventListener('click', closeAuthModal);

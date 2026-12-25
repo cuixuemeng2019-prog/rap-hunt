@@ -1,0 +1,855 @@
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/newsreader-latin-700-normal.woff2") format("woff2");
+}
+
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-subtle: #f4f5f7;
+  --surface-hover: #eceef2;
+  --ink: #0f1115;
+  --ink-secondary: #4e5666;
+  --ink-muted: #7b8394;
+  --border: #e5e8ef;
+  --border-strong: #d4d9e4;
+  --accent: #d96b27;
+  --accent-hover: #be581a;
+  --cta-bg: #0b0d12;
+  --cta-ink: #ffffff;
+  --cta-hover: #232732;
+  --ok-bg: rgba(22, 163, 74, 0.1);
+  --ok-ink: #15803d;
+  --err-bg: rgba(220, 38, 38, 0.08);
+  --err-ink: #b91c1c;
+  --visual-line: rgba(209, 134, 79, 0.34);
+  --visual-text: #c98653;
+  --visual-sub: #a08976;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-serif: "Newsreader", "Songti SC", "STSong", Georgia, serif;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0c0d11;
+  --surface: #14161c;
+  --surface-subtle: #1c1f28;
+  --surface-hover: #252934;
+  --ink: #f4f5f7;
+  --ink-secondary: #b7becb;
+  --ink-muted: #868f9f;
+  --border: #252934;
+  --border-strong: #323746;
+  --accent: #f08a4b;
+  --accent-hover: #ffa066;
+  --cta-bg: #f4f5f7;
+  --cta-ink: #0c0d11;
+  --cta-hover: #e2e5eb;
+  --ok-bg: rgba(34, 197, 94, 0.14);
+  --ok-ink: #86efac;
+  --err-bg: rgba(239, 68, 68, 0.14);
+  --err-ink: #fca5a5;
+  --visual-line: rgba(240, 138, 75, 0.28);
+  --visual-text: #f3ad78;
+  --visual-sub: #b9a495;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+/* ================================
+   Left Visual Brand Panel
+   ================================ */
+.auth-visual-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px 56px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 206, 179, 0.56) 0%, rgba(255, 206, 179, 0) 48%),
+    radial-gradient(circle at 82% 18%, rgba(255, 224, 214, 0.52) 0%, rgba(255, 224, 214, 0) 44%),
+    radial-gradient(circle at 76% 84%, rgba(212, 245, 221, 0.58) 0%, rgba(212, 245, 221, 0) 52%),
+    radial-gradient(circle at 20% 80%, rgba(255, 232, 205, 0.55) 0%, rgba(255, 232, 205, 0) 50%),
+    linear-gradient(155deg, #fff6f2 0%, #fffbf7 52%, #f4fbf6 100%);
+}
+
+:root[data-theme="dark"] .auth-visual-panel {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(217, 107, 39, 0.24) 0%, rgba(217, 107, 39, 0) 50%),
+    radial-gradient(circle at 80% 82%, rgba(34, 197, 94, 0.14) 0%, rgba(34, 197, 94, 0) 50%),
+    linear-gradient(160deg, #161318 0%, #101218 60%, #0f1614 100%);
+}
+
+.visual-stage {
+  position: relative;
+  width: min(500px, 100%);
+  height: 390px;
+  color: var(--visual-line);
+}
+
+.visual-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.visual-tile {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: #e47422;
+  box-shadow: 0 18px 36px rgba(214, 134, 82, 0.14);
+  backdrop-filter: blur(8px);
+}
+
+:root[data-theme="dark"] .visual-tile {
+  background: rgba(30, 33, 43, 0.82);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #f29a5b;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+}
+
+.visual-tile--tl {
+  left: 16%;
+  top: 12%;
+  transform: rotate(-8deg);
+}
+
+.visual-tile--tr {
+  right: 12%;
+  top: 10%;
+  transform: rotate(9deg);
+}
+
+.visual-tile--ml {
+  left: 4%;
+  top: 40%;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  transform: rotate(-5deg);
+}
+
+.visual-tile--bl {
+  left: 15%;
+  bottom: 10%;
+  transform: rotate(6deg);
+}
+
+.visual-tile--br {
+  right: 13%;
+  bottom: 10%;
+  transform: rotate(-7deg);
+}
+
+.visual-cube {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(255, 198, 166, 0.88), rgba(255, 240, 232, 0.72));
+  box-shadow: 0 10px 24px rgba(222, 128, 72, 0.16);
+}
+
+:root[data-theme="dark"] .visual-cube {
+  background: linear-gradient(135deg, rgba(240, 138, 75, 0.38), rgba(255, 255, 255, 0.08));
+}
+
+.visual-cube--left {
+  left: 8%;
+  bottom: 34%;
+  transform: rotate(24deg);
+}
+
+.visual-cube--right {
+  right: 8%;
+  top: 44%;
+  width: 26px;
+  height: 26px;
+  transform: rotate(-20deg);
+}
+
+.visual-ghost-card {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 196px;
+  height: 152px;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 24px 48px rgba(208, 146, 108, 0.12);
+  transform: translate(-50%, -32%) rotate(7deg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+:root[data-theme="dark"] .visual-ghost-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.36);
+}
+
+.ghost-line {
+  display: block;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(226, 174, 142, 0.25);
+}
+
+.ghost-line--lg { width: 88%; }
+.ghost-line--md { width: 70%; }
+.ghost-line--sm { width: 58%; }
+.ghost-line--xs { width: 42%; }
+
+.visual-brand-card {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  min-width: 236px;
+  height: 118px;
+  padding: 20px 26px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffa052 0%, #ffbb78 52%, #ffe0bd 100%);
+  box-shadow: 0 28px 54px rgba(232, 126, 46, 0.28);
+  transform: translate(-52%, -46%) rotate(-9deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #ffffff;
+}
+
+.visual-brand-logo-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.92);
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.visual-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.visual-logo--dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .visual-logo--light {
+  display: none;
+}
+
+:root[data-theme="dark"] .visual-logo--dark {
+  display: block;
+}
+
+.visual-brand-wordmark {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(173, 78, 12, 0.22);
+}
+
+.visual-copy {
+  position: relative;
+  text-align: center;
+  max-width: 360px;
+  margin-top: 8px;
+}
+
+.visual-headline {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--visual-text);
+}
+
+.visual-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--visual-sub);
+}
+
+/* ================================
+   Right Form Panel
+   ================================ */
+.auth-form-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 32px;
+  background: var(--surface);
+}
+
+.auth-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.auth-close-btn:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-mobile-brand {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.auth-mobile-brand img {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.auth-title {
+  margin: 0 0 26px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.auth-subtitle {
+  margin: -14px 0 22px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.auth-alert {
+  margin-bottom: 18px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.auth-alert--error {
+  background: var(--err-bg);
+  color: var(--err-ink);
+  border: 1px solid rgba(220, 38, 38, 0.22);
+}
+
+.auth-alert--ok {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border: 1px solid rgba(22, 163, 74, 0.24);
+}
+
+.auth-fallback-link {
+  display: block;
+  margin: -6px 0 16px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--accent);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-field label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.auth-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.auth-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.auth-input:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.auth-input--pw {
+  padding-right: 44px;
+}
+
+.auth-textarea {
+  height: auto;
+  padding: 12px 14px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.password-input-wrap {
+  position: relative;
+}
+
+.pw-toggle-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pw-toggle-btn:hover {
+  color: var(--ink);
+  background: var(--surface-subtle);
+}
+
+.pw-toggle-btn .eye-on {
+  display: none;
+}
+
+.pw-toggle-btn.is-showing .eye-off {
+  display: none;
+}
+
+.pw-toggle-btn.is-showing .eye-on {
+  display: block;
+}
+
+.auth-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2px;
+}
+
+.auth-field-hint {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* Password Checklist */
+.pw-rules {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pw-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.pw-rule::before {
+  content: "○";
+  font-size: 10px;
+}
+
+.pw-rule.is-pass {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border-color: rgba(22, 163, 74, 0.3);
+}
+
+.pw-rule.is-pass::before {
+  content: "✓";
+  font-weight: 700;
+}
+
+.auth-primary-btn {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+}
+
+.auth-primary-btn:hover:not(:disabled) {
+  background: var(--cta-hover);
+}
+
+.auth-primary-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.auth-primary-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.auth-social-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-social-btn {
+  width: 100%;
+  height: 46px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.auth-social-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.auth-social-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.auth-text-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.auth-text-link--accent {
+  color: var(--accent);
+}
+
+.auth-text-link:hover {
+  opacity: 0.8;
+}
+
+.auth-switch-row {
+  margin: 24px 0 0;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.verify-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 18px;
+  background: rgba(217, 107, 39, 0.12);
+  color: var(--accent);
+}
+
+/* ================================
+   WeChat QR Modal
+   ================================ */
+.wechat-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 17, 21, 0.45);
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.wechat-modal-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wechat-modal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -46%) scale(0.97);
+  width: min(390px, calc(100vw - 28px));
+  padding: 28px 24px 24px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+  z-index: 100;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.wechat-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.wechat-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.wechat-modal-close:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.wechat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #07c160;
+  margin-bottom: 8px;
+}
+
+.wechat-modal-title {
+  margin: 0 0 16px;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.wechat-qr-frame {
+  width: 176px;
+  height: 176px;
+  margin: 0 auto 16px;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1.5px dashed rgba(7, 193, 96, 0.45);
+  background: var(--surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wechat-qr-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  align-items: center;
+  justify-items: center;
+}
+
+.wechat-qr-grid span {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--border-strong);
+  opacity: 0.45;
+}
+
+.wechat-qr-grid span.qr-center {
+  background: rgba(7, 193, 96, 0.14);
+  color: #07c160;
+  opacity: 1;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(7, 193, 96, 0.35);
+}
+
+.wechat-modal-desc {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.wechat-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ================================
+   Responsive (Mobile <= 860px)
+   ================================ */
+@media (max-width: 860px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-visual-panel {
+    display: none;
+  }
+
+  .auth-form-panel {
+    min-height: 100vh;
+    align-items: flex-start;
+    padding: 40px 22px 48px;
+  }
+
+  .auth-mobile-brand {
+    display: inline-flex;
+  }
+
+  .auth-title {
+    font-size: 24px;
+    margin-bottom: 22px;
+  }
+
+  .auth-close-btn {
+    top: 16px;
+    right: 16px;
+  }
+}

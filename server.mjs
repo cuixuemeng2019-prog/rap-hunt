@@ -88,6 +88,7 @@ const server = http.createServer(async (req, res) => {
     const reqUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
     let pathname = decodeURIComponent(reqUrl.pathname);
     if (pathname === '/') pathname = '/index.html';
+    if (pathname === '/auth' || pathname === '/login') pathname = '/auth.html';
 
     const cleanRel = path.normalize(pathname).replace(/^(\.\.(\/|\\|$))+/, '').replace(/^[/\\]+/, '');
     if (!cleanRel || cleanRel.includes('\0')) {
