@@ -13,7 +13,7 @@ import json
 import os
 import re
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Callable, Optional
@@ -1226,12 +1226,23 @@ def _fetch_justoneapi_list_posts(
     return items, False
 
 
+def _is_justoneapi_window(interval_hours: int) -> tuple[bool, str]:
+    """检查当前是否处于 JustOneAPI 定时调用窗口（默认从 0:00 开始每 4 小时一次：00/04/08/12/16/20 点）。"""
+    bj_now = datetime.now(timezone(timedelta(hours=8)))
+    label = bj_now.strftime("%H:%M")
+    if os.getenv("FORCE_JUSTONEAPI", "").strip().lower() in ("1", "true", "yes"):
+        return True, f"北京时间 {label} (强制触发)"
+    if interval_hours <= 1:
+        return True, f"北京时间 {label}"
+    return (bj_now.hour % interval_hours == 0), f"北京时间 {label}"
+
+
 def fetch_x_news(
     client: httpx.Client,
     hiphop_filter: Optional[FilterFn] = None,
     exclude_filter: Optional[Callable[[dict], bool]] = None,
 ) -> list[dict]:
-    """按配置抓取 X 音乐博主动态：JustOneAPI 列表优先；若列表 301 则免费 FxTwitter + JustOneAPI 定点补抓失败号。"""
+    """按配置抓取 X 音乐博主动态：每 4 小时（0:00 起）启用 JustOneAPI 列表/定点补抓，其余时段仅走免费 FxTwitter。"""
     cfg = load_x_config()
     handles = [h.lstrip("@").strip() for h in (cfg.get("handles") or []) if str(h).strip()]
     mixed_handles = [h.lstrip("@").strip() for h in (cfg.get("mixed_handles") or []) if str(h).strip()]
@@ -1255,6 +1266,7 @@ def fetch_x_news(
     include_home = bool(cfg.get("include_home_timeline", False))
     use_fxtwitter = bool(cfg.get("use_fxtwitter_fallback", True))
     enrich_fx_api = bool(cfg.get("enrich_via_fxtwitter_api", True))
+    justoneapi_interval = int(cfg.get("justoneapi_interval_hours", 4))
 
     # 1) 若显式配置了官方 X API 凭证，优先使用官方 API
     user_token = os.getenv("X_USER_ACCESS_TOKEN", "").strip()
@@ -1296,10 +1308,18 @@ def fetch_x_news(
 
     collected: list[dict] = []
 
-    # 2) JustOneAPI 公开 X List 通道（成功时 1 次请求拉全，最省钱）
-    justoneapi_token = os.getenv("JUSTONEAPI_TOKEN", "").strip()
+    # 2) JustOneAPI 定时窗口控制：从 0:00 起每 4 小时（00/04/08/12/16/20 点）启用一次
+    raw_justoneapi_token = os.getenv("JUSTONEAPI_TOKEN", "").strip()
+    in_window, time_label = _is_justoneapi_window(justoneapi_interval)
+    if raw_justoneapi_token and not in_window:
+        print(
+            f"  [X] 当前 {time_label} 非 JustOneAPI 调度窗口"
+            f"（每 {justoneapi_interval} 小时 0:00 起调用一次），本次仅使用免费 FxTwitter 通道"
+        )
+    justoneapi_token = raw_justoneapi_token if in_window else ""
     justoneapi_fatal = False
     if justoneapi_token and list_ids:
+        print(f"  [X] 当前 {time_label} 命中 JustOneAPI {justoneapi_interval}h 调度窗口，启用 JustOneAPI")
         for lid in list_ids:
             list_items, fatal = _fetch_justoneapi_list_posts(
                 client,

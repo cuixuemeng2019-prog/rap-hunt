@@ -439,6 +439,36 @@ def find_artist_photo(
     return None, "none"
 
 
+def find_spotify_album_cover(client: httpx.Client, spotify_id: str) -> Optional[str]:
+    """若已有 Spotify 专辑 ID，拉取 Spotify 官方全球 CDN 高清封面（i.scdn.co）。"""
+    sp_id = (spotify_id or "").strip()
+    if not sp_id:
+        return None
+    cache_key = ("spotify_cover", sp_id)
+    if cache_key in _CACHE:
+        return _CACHE[cache_key][0]
+    token = _get_spotify_access_token(client)
+    if not token:
+        return None
+    try:
+        resp = client.get(
+            f"https://api.spotify.com/v1/albums/{sp_id}",
+            headers={"Authorization": f"Bearer {token}"},
+            timeout=8.0,
+        )
+        if resp.status_code == 200:
+            imgs = resp.json().get("images") or []
+            for img in imgs:
+                u = (img.get("url") or "").strip()
+                if u.startswith("http"):
+                    _CACHE[cache_key] = (u, "cover")
+                    return u
+    except Exception:
+        pass
+    _CACHE[cache_key] = (None, "none")
+    return None
+
+
 def enrich_release_image(
     client: httpx.Client,
     artist: str,
@@ -446,8 +476,9 @@ def enrich_release_image(
     existing_image: Optional[str] = None,
     existing_image_type: str = "none",
     fallback_cover: Optional[str] = None,
+    spotify_id: Optional[str] = None,
 ) -> tuple[Optional[str], str]:
-    """新音乐配图逻辑：Discogs/官方高清专辑封面 > 原站详情封面 > 已有封面 > 艺人真实照片 > None。"""
+    """新音乐配图逻辑：Discogs/官方高清专辑封面 > Spotify 官方封面 > 原文详情封面 > 已有封面 > 艺人照片 > None。"""
     has_discogs_token = bool(os.getenv("DISCOGS_TOKEN", "").strip())
 
     # 仅当已有来自全球 CDN 的官方高清封面（非原站热链/缩略图，且无需升级为 Discogs）时直接复用
@@ -466,6 +497,11 @@ def enrich_release_image(
     cover_url, kind = find_album_cover(client, artist, album)
     if cover_url:
         return cover_url, kind
+
+    if spotify_id:
+        sp_cover = find_spotify_album_cover(client, spotify_id)
+        if sp_cover:
+            return sp_cover, "cover"
 
     if fallback_cover:
         return fallback_cover, "cover"

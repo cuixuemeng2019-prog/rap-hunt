@@ -32,5 +32,6 @@
   "rss_feeds": [],
   "max_tweets_per_handle": 8,
   "max_tweets_per_list": 45,
-  "max_following_tweets": 30
+  "max_following_tweets": 30,
+  "justoneapi_interval_hours": 4
 }

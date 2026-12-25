@@ -345,7 +345,7 @@ def parse_release_detail_html(
         or soup
     )
 
-    # 3) 提取高清详情页封面（优先 Respecta highslide 原图，其次正文 img，再兜底 og:image）
+    # 3) 提取高清详情页封面（优先 Respecta highslide 原图，其次正文/特色图 img，再兜底 og:image / twitter:image）
     detail_cover = None
     hs_link = story.select_one("a.highslide[href], a[rel='highslide'][href]")
     if hs_link:
@@ -355,11 +355,17 @@ def parse_release_detail_html(
     if not detail_cover:
         detail_cover = extract_cover_image(story, base_url)
     if not detail_cover:
-        og_img = soup.find("meta", attrs={"property": "og:image"})
-        if og_img and og_img.get("content"):
-            cand = resolve_url(og_img["content"], base_url)
-            if cand and cand.startswith("http") and not JUNK_IMAGE_RE.search(cand):
-                detail_cover = cand
+        feat = soup.select_one("img.wp-post-image, .post-thumbnail img, .featured-image img, article figure img")
+        if feat:
+            detail_cover = extract_cover_image(feat.parent, base_url)
+    if not detail_cover:
+        for attr_name, attr_val in (("property", "og:image"), ("name", "twitter:image"), ("property", "twitter:image")):
+            meta_img = soup.find("meta", attrs={attr_name: attr_val})
+            if meta_img and meta_img.get("content"):
+                cand = resolve_url(meta_img["content"], base_url)
+                if cand and cand.startswith("http") and not JUNK_IMAGE_RE.search(cand):
+                    detail_cover = cand
+                    break
     if detail_cover and "respecta.is/uploads/posts/" in detail_cover:
         detail_cover = detail_cover.replace("http://respecta.is/", "https://respecta.is/")
     result["detail_cover"] = detail_cover
@@ -996,25 +1002,27 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
         source = item.get("source") or ""
         artist, album = _split_release_parts(item)
 
-        # 1) 抓取 Respecta / HipHopa 详情页元数据与曲目列表（跳过已抓取的缓存条目）
+        # 1) 抓取 Respecta / HipHopa 详情页元数据与曲目列表（若缺失封面也强制回原页补抓原文封面）
         need_detail = not item.get("detail_fetched") and not item.get("release_details")
-        if need_detail and url and source in ("Respecta", "HipHopa"):
+        need_source_cover = (not item.get("image")) or (item.get("image_type") != "cover")
+        if (need_detail or need_source_cover) and url and source in ("Respecta", "HipHopa"):
             try:
                 resp = client.get(url, timeout=12.0)
                 if resp.status_code == 200 and resp.text:
                     parsed = parse_release_detail_html(
                         resp.text, url, fallback_artist=artist, fallback_title=item.get("title") or ""
                     )
-                    if parsed["release_details"]:
-                        item["release_details"] = parsed["release_details"]
-                    if parsed["tracklist"]:
-                        item["tracklist"] = parsed["tracklist"]
+                    if need_detail:
+                        if parsed["release_details"]:
+                            item["release_details"] = parsed["release_details"]
+                        if parsed["tracklist"]:
+                            item["tracklist"] = parsed["tracklist"]
+                        if parsed["published_at"] and source == "Respecta":
+                            item["published_at"] = parsed["published_at"]
+                        item["detail_fetched"] = True
+                        detail_fetched_count += 1
                     if parsed["detail_cover"]:
                         detail_cover = parsed["detail_cover"]
-                    if parsed["published_at"] and source == "Respecta":
-                        item["published_at"] = parsed["published_at"]
-                    item["detail_fetched"] = True
-                    detail_fetched_count += 1
             except Exception as e:
                 print(f"  [Detail-Skip] {source} {url}: {e}")
 
@@ -1030,23 +1038,7 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
             rd.get("year", ""),
         )
 
-        # 3) 优先通过 Discogs / iTunes / Deezer / CAA 匹配真实高清专辑封面
-        prev_img = item.get("image")
-        prev_type = item.get("image_type") or "none"
-        img_url, img_type = enrich_release_image(
-            client,
-            artist,
-            album,
-            existing_image=prev_img,
-            existing_image_type=prev_type,
-            fallback_cover=detail_cover,
-        )
-        if img_url and (img_url != prev_img or img_type != prev_type):
-            item["image"] = img_url
-            item["image_type"] = img_type
-            cover_upgraded_count += 1
-
-        # 4) 尝试补全 Spotify / 网易云音乐精确专辑链接与 ID（未匹配则不展示）
+        # 3) 尝试补全 Spotify / 网易云音乐精确专辑链接与 ID（未匹配则不展示）
         has_spotify_creds = bool(os.getenv("SPOTIFY_CLIENT_ID", "").strip() and os.getenv("SPOTIFY_CLIENT_SECRET", "").strip())
         sp_flag = "spotify_api_checked" if has_spotify_creds else "spotify_checked"
         if not item.get("spotify_id") and not item.get(sp_flag):
@@ -1057,6 +1049,23 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
             item["spotify_checked"] = True
             if has_spotify_creds:
                 item["spotify_api_checked"] = True
+
+        # 4) 优先通过 Discogs / iTunes / Deezer / CAA / Spotify 匹配真实高清专辑封面，未匹配则抓取原文封面兜底
+        prev_img = item.get("image")
+        prev_type = item.get("image_type") or "none"
+        img_url, img_type = enrich_release_image(
+            client,
+            artist,
+            album,
+            existing_image=prev_img,
+            existing_image_type=prev_type,
+            fallback_cover=detail_cover,
+            spotify_id=item.get("spotify_id"),
+        )
+        if img_url and (img_url != prev_img or img_type != prev_type):
+            item["image"] = img_url
+            item["image_type"] = img_type
+            cover_upgraded_count += 1
 
         if not item.get("netease_url") and not item.get("netease_checked"):
             ne_url, ne_id = find_netease_album(client, artist, album)
