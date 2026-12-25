@@ -144,6 +144,74 @@ EMBED_LEADIN_RE = re.compile(
     re.I,
 )
 
+# 敏感事件过滤（暴乱、犯罪、暴力、毒品、刑事案件等）；避免误伤正常音乐作品/艺人名（如 ghostwriter、Tragedy Khadafi、Christmas Trees）
+SENSITIVE_EVENT_EN_RE = re.compile(
+    r"(?:"
+    # Riots & civil unrest / mass violence
+    r"\b(?:riot|riots|rioting|rioter|looting|mob\s+violence|civil\s+unrest|mass\s+shooting|terroris[mt]|bomb\s+threat|arson|stabbing|stabbed)\b"
+    # Violent crimes & weapons
+    r"|\b(?:murder|murdered|homicide|manslaughter|convicted\s+killer|killed\s+in\s+a\s+shooting|fatal\s+shooting|shot\s+dead|"
+    r"shooting\s+(?:case|incident|victim|suspect)|drive-by|gunfire|gunshot|gun\s+threat|gun\s+charge|weapon\s+charge|"
+    r"firearm\s+charge|illegal\s+gun|kidnap(?:ping|ped)?|abduct(?:ion|ed)?|armed\s+robbery|robbery\s+(?:case|charge|suspect)|"
+    r"burglary|carjacking|assault\s+charge|aggravated\s+assault|battery\s+(?:case|charge)|domestic\s+violence|death\s+threat|"
+    r"extortion|racketeering|rico\s+(?:case|trial|indictment|charge)|gang\s+(?:violence|shooting|war|indictment))\b"
+    # Arrests, jail, criminal trials & wrongful imprisonment
+    r"|\b(?:arrested|booked\s+into\s+jail|out\s+of\s+jail|sent\s+to\s+jail|behind\s+bars|jailed|imprisoned|prison\s+sentence|"
+    r"sentenced\s+to\s+\d+|felony|indicted|indictment|mugshot|bail\s+denied|criminal\s+charge|criminal\s+trial|"
+    r"murder\s+trial|retrial|convicted\s+of|pleads?\s+guilty|guilty\s+verdict|parole|probation\s+violation|police\s+custody|"
+    r"warrant\s+for\s+arrest|fbi\s+raid|federal\s+raid|homeland\s+security\s+raid|freed\s+after\s+(?:nearly\s+)?\d+\s+years|"
+    r"pardon\s+lifts|pardon(?:ed)?\s+after)\b"
+    # Sexual crimes & trafficking
+    r"|\b(?:sexual\s+assault|sexual\s+battery|sexual\s+abuse|sexual\s+misconduct|sexual\s+demands?|sex\s+trafficking|"
+    r"human\s+trafficking|rape|raped|child\s+abuse|pedophil|grooming\s+allegations?)\b"
+    # Drugs & narcotics
+    r"|\b(?:drug\s+(?:trafficking|possession|charge|arrest|bust|ring|cartel|smuggling|conviction|offense|case)|anti-drug|"
+    r"narcotics|fentanyl|cocaine|heroin|methamphetamine|meth\s+lab|opioid|overdose|overdosed|"
+    r"marijuana\s+(?:arrest|charge|bust|possession)|weed\s+(?:arrest|charge|bust)|cannabis\s+(?:arrest|charge|bust)|"
+    r"dui\s+arrest|dwi\s+arrest)\b"
+    r")",
+    re.I,
+)
+
+SENSITIVE_EVENT_ZH_RE = re.compile(
+    r"(?:暴乱|骚乱|暴动|打砸抢|恐怖袭击|枪击|枪杀|持枪|涉枪|枪支威胁|枪支指控|谋杀|杀人犯|凶杀|命案|"
+    r"绑架|劫持|持械抢劫|入室盗窃|殴打指控|蓄意伤害|家庭暴力|家暴|死亡威胁|性侵|强奸|性骚扰|性要求|"
+    r"人口贩卖|性交易|毒品|贩毒|吸毒|涉毒|禁毒|藏毒|海洛因|可卡因|芬太尼|冰毒|药物过量|"
+    r"被捕|入狱|出狱|判刑|监禁|重罪|刑事指控|保释|通缉|联邦突袭|谋杀重审|冤狱|重审|赦免)"
+)
+
+
+def is_sensitive_event(
+    title: str,
+    summary: str = "",
+    content_blocks: Optional[list[dict]] = None,
+    title_en: str = "",
+    summary_en: str = "",
+) -> bool:
+    """过滤暴乱、犯罪、暴力、枪支、毒品、性侵及刑事案件等敏感事件新闻。"""
+    head_text = " ".join(str(x or "") for x in (title, title_en, summary, summary_en)).strip()
+    if SENSITIVE_EVENT_EN_RE.search(head_text) or SENSITIVE_EVENT_ZH_RE.search(head_text):
+        return True
+
+    if content_blocks:
+        body_parts: list[str] = []
+        total_len = 0
+        for b in content_blocks:
+            if not isinstance(b, dict) or b.get("type") not in ("text", "heading"):
+                continue
+            for key in ("content", "content_en"):
+                txt = str(b.get(key) or "").strip()
+                if txt:
+                    body_parts.append(txt)
+                    total_len += len(txt)
+            if len(body_parts) >= 6 or total_len >= 2500:
+                break
+        body_text = " ".join(body_parts)[:2500]
+        if body_text and (SENSITIVE_EVENT_EN_RE.search(body_text) or SENSITIVE_EVENT_ZH_RE.search(body_text)):
+            return True
+    return False
+
+
 
 def parse_iso_timestamp(iso_str: str) -> float:
     if not iso_str:
@@ -773,8 +841,9 @@ def fetch_feed_group(
 
         count = 0
         skipped_non_hiphop = 0
+        skipped_sensitive = 0
         # 对非垂直媒体多扫描几条 RSS，确保过滤后依然有足够说唱条目
-        scan_limit = limit_per_source * 3 if not hiphop_only else limit_per_source * 2
+        scan_limit = limit_per_source * 4 if (not hiphop_only or category == "news") else limit_per_source * 2
 
         for entry in parsed.entries[:scan_limit]:
             if count >= limit_per_source:
@@ -791,6 +860,9 @@ def fetch_feed_group(
                     continue
 
             summary = clean_text(entry.get("summary") or entry.get("description") or "", max_len=240)
+            if category == "news" and is_sensitive_event(title, summary):
+                skipped_sensitive += 1
+                continue
             # 先基于标题/摘要/RSS tags 快速过滤明显的非说唱条目，减少不必要的全文抓取请求
             if not hiphop_only and category == "news":
                 if not is_hiphop_related(title, summary, tags_text):
@@ -809,6 +881,10 @@ def fetch_feed_group(
             )
             if not image_url and og_img:
                 image_url = og_img
+
+            if category == "news" and is_sensitive_event(title, summary, content_blocks=content_blocks):
+                skipped_sensitive += 1
+                continue
 
             if not hiphop_only:
                 if not is_hiphop_related(
@@ -860,7 +936,9 @@ def fetch_feed_group(
                 item["rating"] = rating
             results.append(item)
             count += 1
-        print(f"  [OK] {source_name}: {count} items (filtered non-hiphop: {skipped_non_hiphop})")
+        print(
+            f"  [OK] {source_name}: {count} items (filtered non-hiphop: {skipped_non_hiphop}, sensitive: {skipped_sensitive})"
+        )
     return results
 
 
@@ -888,6 +966,7 @@ def fetch_html_news(
 
         seen_links = set()
         count = 0
+        skipped_sensitive = 0
         for a in soup.select("article a[href], h2 a[href], h3 a[href], [class*='card'] a[href], [class*='post'] a[href]"):
             if count >= limit_per_source:
                 break
@@ -896,6 +975,9 @@ def fetch_html_news(
             if not title or len(title) < 14 or not href or href in seen_links:
                 continue
             if re.search(r"/(tag|category|author|login|about|contact|privacy|terms|search|video)(/|$)", href, re.I):
+                continue
+            if is_sensitive_event(title):
+                skipped_sensitive += 1
                 continue
 
             container = a.find_parent(["article", "div", "li"])
@@ -919,6 +1001,10 @@ def fetch_html_news(
                     summary = clean_text(b.get("content", ""), max_len=200)
                     break
 
+            if is_sensitive_event(title, summary, content_blocks=content_blocks):
+                skipped_sensitive += 1
+                continue
+
             seen_links.add(href)
             tags = infer_tags(title=title, summary=summary, category="news", genres=page_meta.get("genres"))
             results.append({
@@ -934,7 +1020,7 @@ def fetch_html_news(
                 "tags": tags,
             })
             count += 1
-        print(f"  [OK] {name}: {count} items")
+        print(f"  [OK] {name}: {count} items (filtered sensitive: {skipped_sensitive})")
     return results
 
 
@@ -979,12 +1065,22 @@ def merge_with_existing(
             existing = []
 
     merged_by_url: dict[str, dict] = {}
+    purged_sensitive = 0
     for item in existing:
         if not item.get("url"):
             continue
         if keep_x_only and not is_x_item(item):
             continue
         if exclude_x and is_x_item(item):
+            continue
+        if exclude_x and is_sensitive_event(
+            item.get("title", ""),
+            item.get("summary", ""),
+            content_blocks=item.get("raw_en_blocks") or item.get("content_blocks"),
+            title_en=item.get("title_en", ""),
+            summary_en=item.get("summary_en", ""),
+        ):
+            purged_sensitive += 1
             continue
         merged_by_url[item["url"]] = item
     for item in fresh_items:
@@ -995,7 +1091,19 @@ def merge_with_existing(
             item["source_type"] = "x"
         elif exclude_x and is_x_item(item):
             continue
+        if exclude_x and is_sensitive_event(
+            item.get("title", ""),
+            item.get("summary", ""),
+            content_blocks=item.get("raw_en_blocks") or item.get("content_blocks"),
+            title_en=item.get("title_en", ""),
+            summary_en=item.get("summary_en", ""),
+        ):
+            purged_sensitive += 1
+            continue
         merged_by_url[item["url"]] = item
+
+    if purged_sensitive:
+        print(f"  [Filter] 已从 {out_path.name} 剔除 {purged_sensitive} 条敏感事件新闻")
 
     unique_items = list(merged_by_url.values())
     for item in unique_items:

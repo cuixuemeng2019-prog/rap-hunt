@@ -1,0 +1,13 @@
+.git/
+.github/
+scripts/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env*
+requirements.txt
+firestore.rules
+firebase-blueprint.json
+.firebaserc
+*.md

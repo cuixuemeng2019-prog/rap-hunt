@@ -270,9 +270,56 @@ function estimateReadMinutes(item) {
   return Math.max(1, mins);
 }
 
+function isDistilledNews(item) {
+  return Boolean(item && item.editorial_mode === 'distilled_v1');
+}
+
 function hasTranslation(item) {
+  if (!item) return false;
+  if (isDistilledNews(item)) return true;
   if (item.title_en || item.summary_en) return true;
+  if (Array.isArray(item.raw_en_blocks) && item.raw_en_blocks.length > 0) return true;
   return (item.content_blocks || []).some((b) => b && b.content_en);
+}
+
+function resolveCommentItemType(item) {
+  if (!item) return 'news';
+  if (isXItem(item)) return 'flash';
+  if (isReleaseItem(item)) return 'release';
+  if (item.category === 'review' || item.category === 'reviews') return 'review';
+  return 'news';
+}
+
+function computeCommentItemId(item) {
+  const itemType = resolveCommentItemType(item);
+  const rawKey = String(item?.url || item?.id || item?.title || '').trim().toLowerCase();
+  let h1 = 0x811c9dc5;
+  let h2 = 0x01000193;
+  for (let i = 0; i < rawKey.length; i++) {
+    const ch = rawKey.charCodeAt(i);
+    h1 ^= ch;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= ch + (i & 0xff);
+    h2 = Math.imul(h2, 0x85ebca6b);
+  }
+  const hex = `${(h1 >>> 0).toString(16).padStart(8, '0')}${(h2 >>> 0).toString(16).padStart(8, '0')}`;
+  return `${itemType}_${hex}`;
+}
+
+function mountCurrentDrawerComments(item, displayTitle) {
+  const mountEl = document.getElementById('drawerCommentsMount');
+  if (!mountEl || !item) return;
+  const payload = {
+    container: mountEl,
+    itemId: computeCommentItemId(item),
+    itemType: resolveCommentItemType(item),
+    itemTitle: String(displayTitle || item.title || 'DopeMusicCN').slice(0, 220),
+  };
+  if (window.DopeAuth && typeof window.DopeAuth.mountDrawerComments === 'function') {
+    window.DopeAuth.mountDrawerComments(payload);
+  } else {
+    mountEl.innerHTML = `<div class="drawer-comments-head"><h3 class="drawer-comments-title">乐迷评论</h3></div><p class="comment-status-note">正在连接评论区…</p>`;
+  }
 }
 
 function getInitials(title = '') {
@@ -1192,10 +1239,24 @@ function render() {
    SHARED FULL-TEXT READING DRAWER
    ================================================== */
 function renderContentBlocks(item) {
+  const mode = hasTranslation(item) ? state.langMode : 'en';
+  if (mode === 'en' && Array.isArray(item.raw_en_blocks) && item.raw_en_blocks.length) {
+    const rawParts = item.raw_en_blocks
+      .map((b) => {
+        if (!b || !b.content) return '';
+        const isHeading = b.type === 'heading';
+        const tag = isHeading ? 'h4' : 'p';
+        const cls = isHeading ? 'article-heading' : 'article-paragraph';
+        return `<${tag} class="${cls}">${escapeHtml(b.content)}</${tag}>`;
+      })
+      .filter(Boolean)
+      .join('');
+    return rawParts ? `<div class="article-content">${rawParts}</div>` : '';
+  }
+
   const blocks = Array.isArray(item.content_blocks) ? item.content_blocks : [];
   if (!blocks.length) return '';
 
-  const mode = hasTranslation(item) ? state.langMode : 'en';
   const heroUrl = item.image || '';
   let skippedHeroDup = false;
 
@@ -1497,10 +1558,11 @@ function renderDrawerContent() {
   if (!item) return;
 
   const translated = hasTranslation(item);
-  const mode = translated ? state.langMode : 'en';
+  const distilled = isDistilledNews(item);
+  let mode = translated ? state.langMode : 'en';
+  if (distilled && mode === 'bi') mode = 'zh';
   const readMins = estimateReadMinutes(item);
   const xMode = isXItem(item);
-
   const releaseMode = isReleaseItem(item);
 
   const drawerMetaEl = document.getElementById('drawerMeta');
@@ -1523,12 +1585,14 @@ function renderDrawerContent() {
     drawerLinkEl.href = item.url;
     drawerLinkEl.classList.toggle('is-hidden', releaseMode);
   }
-  document.getElementById('copyLinkBtn')?.classList.toggle('is-hidden', xMode);
 
   const langSwitch = document.getElementById('langSwitch');
   langSwitch.classList.toggle('is-hidden', !translated || releaseMode);
   langSwitch.querySelectorAll('.lang-btn').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.dataset.lang === state.langMode);
+    if (btn.dataset.lang === 'bi') {
+      btn.classList.toggle('is-hidden', distilled);
+    }
+    btn.classList.toggle('is-active', btn.dataset.lang === mode);
   });
 
   const primaryTitle = releaseMode
@@ -1536,9 +1600,10 @@ function renderDrawerContent() {
     : mode === 'en' && item.title_en
     ? item.title_en
     : item.title;
-  const secondaryTitle = !releaseMode && mode === 'bi' && item.title_en && item.title_en !== item.title ? item.title_en : '';
+  const secondaryTitle = !releaseMode && !distilled && mode === 'bi' && item.title_en && item.title_en !== item.title ? item.title_en : '';
 
   const drawerBody = document.getElementById('drawerBody');
+  const commentsMountHtml = `<section id="drawerCommentsMount" class="drawer-comments-section" aria-label="乐迷评论"></section>`;
 
   if (xMode) {
     const handleNoAt = extractXHandle(item);
@@ -1563,10 +1628,11 @@ function renderDrawerContent() {
             <span aria-hidden="true">↗</span>
           </a>
         </div>
+        ${commentsMountHtml}
       </div>
     `;
 
-
+    mountCurrentDrawerComments(item, primaryTitle);
     drawerBody.scrollTop = 0;
     document.getElementById('drawerProgressBar').style.transform = 'scaleX(0)';
     updateBookmarkBtn();
@@ -1801,8 +1867,10 @@ function renderDrawerContent() {
         ${tracklistHtml}
         ${streamingHubHtml}
         ${communitySectionHtml}
+        ${commentsMountHtml}
       </div>
     `;
+    mountCurrentDrawerComments(item, primaryTitle);
     drawerBody.scrollTop = 0;
     document.getElementById('drawerProgressBar').style.transform = 'scaleX(0)';
     updateBookmarkBtn();
@@ -1812,7 +1880,6 @@ function renderDrawerContent() {
   }
 
   const primarySummary = mode === 'en' && item.summary_en ? item.summary_en : item.summary;
-  const secondarySummary = mode === 'bi' && item.summary_en && item.summary_en !== item.summary ? item.summary_en : '';
 
   const badges = [];
   if (item.rating !== null && item.rating !== undefined && item.rating !== '' && Number(item.rating) > 0) {
@@ -1827,7 +1894,9 @@ function renderDrawerContent() {
   if (readMins) {
     badges.push(`<span class="drawer-info-pill">约 ${readMins} 分钟阅读</span>`);
   }
-  if (!translated) {
+  if (distilled && mode !== 'en') {
+    badges.push(`<span class="drawer-info-pill">精选整理</span>`);
+  } else if (!translated) {
     badges.push(`<span class="drawer-info-pill">英文原文</span>`);
   }
   if (Array.isArray(item.tags)) {
@@ -1835,14 +1904,8 @@ function renderDrawerContent() {
   }
 
   const blocksHtml = renderContentBlocks(item);
-  const summarySection = primarySummary
-    ? `<div class="drawer-summary-box">
-         <div class="drawer-box-label">核心导读摘要</div>
-         <div>${escapeHtml(primarySummary)}</div>
-         ${secondarySummary ? `<div class="drawer-summary-en">${escapeHtml(secondarySummary)}</div>` : ''}
-       </div>`
-    : !blocksHtml
-    ? `<div class="drawer-summary-box">暂无全文摘要，可点击下方按钮前往原站阅读。</div>`
+  const fallbackBodyHtml = !blocksHtml && primarySummary
+    ? `<div class="article-content"><p class="article-paragraph">${escapeHtml(primarySummary)}</p></div>`
     : '';
 
   const heroSection = item.image
@@ -1860,14 +1923,14 @@ function renderDrawerContent() {
         ${secondaryTitle ? `<p class="drawer-title-en">${escapeHtml(secondaryTitle)}</p>` : ''}
       </div>
       ${badges.length ? `<div class="drawer-badges">${badges.join('')}</div>` : ''}
-      ${summarySection}
-      ${blocksHtml}
+      ${blocksHtml || fallbackBodyHtml}
       <div class="drawer-source-url">
         <div class="drawer-box-label">信息来源 · ${escapeHtml(item.source || '原站')}</div>
-        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="drawer-source-link">${escapeHtml(item.url)}</a>
       </div>
+      ${commentsMountHtml}
     </div>
   `;
+  mountCurrentDrawerComments(item, primaryTitle);
   drawerBody.scrollTop = 0;
   document.getElementById('drawerProgressBar').style.transform = 'scaleX(0)';
 
@@ -1876,6 +1939,8 @@ function renderDrawerContent() {
   document.getElementById('nextArticleBtn').disabled = state.drawerIndex >= state.drawerList.length - 1;
 }
 
+let drawerHistoryPushed = false;
+
 function openDrawerWithList(list, idx) {
   if (!Array.isArray(list) || idx < 0 || idx >= list.length) return;
   state.drawerList = list;
@@ -1883,23 +1948,142 @@ function openDrawerWithList(list, idx) {
   renderDrawerContent();
   const overlay = document.getElementById('drawerOverlay');
   const drawer = document.getElementById('detailDrawer');
+  const wasOpen = drawer.classList.contains('is-open');
   overlay.classList.add('is-open');
   overlay.setAttribute('aria-hidden', 'false');
+  overlay.style.opacity = '';
   drawer.classList.add('is-open');
   drawer.setAttribute('aria-hidden', 'false');
   drawer.removeAttribute('inert');
+  drawer.style.transform = '';
   document.body.style.overflow = 'hidden';
+  if (!wasOpen) {
+    try {
+      history.pushState({ dopeDrawer: true }, '', window.location.href);
+      drawerHistoryPushed = true;
+    } catch {
+      drawerHistoryPushed = false;
+    }
+  }
 }
 
-function closeDrawer() {
+function closeDrawer(opts = {}) {
+  const fromPopstate = Boolean(opts && opts.fromPopstate);
   const overlay = document.getElementById('drawerOverlay');
   const drawer = document.getElementById('detailDrawer');
-  overlay.classList.remove('is-open');
+  if (!drawer || !drawer.classList.contains('is-open')) return;
+  overlay.classList.remove('is-open', 'is-swiping');
   overlay.setAttribute('aria-hidden', 'true');
-  drawer.classList.remove('is-open');
+  overlay.style.opacity = '';
+  drawer.classList.remove('is-open', 'is-swiping');
   drawer.setAttribute('aria-hidden', 'true');
   drawer.setAttribute('inert', '');
+  drawer.style.transform = '';
   document.body.style.overflow = '';
+  if (fromPopstate) {
+    drawerHistoryPushed = false;
+  } else if (drawerHistoryPushed) {
+    drawerHistoryPushed = false;
+    try {
+      if (history.state && history.state.dopeDrawer) {
+        history.back();
+      }
+    } catch {
+      // ignore history errors
+    }
+  }
+}
+
+function initDrawerSwipeBack() {
+  const drawer = document.getElementById('detailDrawer');
+  const overlay = document.getElementById('drawerOverlay');
+  if (!drawer || !overlay) return;
+
+  let tracking = false;
+  let lockedHorizontal = false;
+  let startX = 0;
+  let startY = 0;
+  let startTime = 0;
+  let currentDx = 0;
+
+  drawer.addEventListener(
+    'touchstart',
+    (e) => {
+      if (!drawer.classList.contains('is-open') || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const target = e.target;
+      const fromLeftEdge = t.clientX <= 28;
+      if (!fromLeftEdge && target && target.closest && target.closest('input, textarea, select, iframe, .streaming-embed-box')) {
+        return;
+      }
+      tracking = true;
+      lockedHorizontal = false;
+      startX = t.clientX;
+      startY = t.clientY;
+      startTime = Date.now();
+      currentDx = 0;
+    },
+    { passive: true }
+  );
+
+  drawer.addEventListener(
+    'touchmove',
+    (e) => {
+      if (!tracking || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - startX;
+      const dy = t.clientY - startY;
+
+      if (!lockedHorizontal) {
+        if (dx > 10 && dx > Math.abs(dy) * 1.35) {
+          lockedHorizontal = true;
+          drawer.classList.add('is-swiping');
+          overlay.classList.add('is-swiping');
+        } else if (Math.abs(dy) > 10) {
+          tracking = false;
+          return;
+        } else {
+          return;
+        }
+      }
+
+      if (lockedHorizontal) {
+        e.preventDefault();
+        currentDx = Math.max(0, dx);
+        const width = Math.max(drawer.offsetWidth || 360, 1);
+        const progress = Math.min(1, currentDx / width);
+        drawer.style.transform = `translateX(${currentDx}px)`;
+        overlay.style.opacity = String(Math.max(0, 1 - progress));
+      }
+    },
+    { passive: false }
+  );
+
+  const finishSwipe = () => {
+    if (!tracking) return;
+    tracking = false;
+    if (!lockedHorizontal) return;
+    lockedHorizontal = false;
+
+    const width = Math.max(drawer.offsetWidth || 360, 1);
+    const elapsed = Math.max(Date.now() - startTime, 1);
+    const velocity = currentDx / elapsed;
+    const shouldClose = currentDx > Math.min(110, width * 0.28) || (currentDx > 45 && velocity > 0.45);
+
+    drawer.classList.remove('is-swiping');
+    overlay.classList.remove('is-swiping');
+
+    if (shouldClose) {
+      closeDrawer();
+    } else {
+      drawer.style.transform = '';
+      overlay.style.opacity = '';
+    }
+    currentDx = 0;
+  };
+
+  drawer.addEventListener('touchend', finishSwipe, { passive: true });
+  drawer.addEventListener('touchcancel', finishSwipe, { passive: true });
 }
 
 function updateBookmarkBtn() {
@@ -2011,8 +2195,8 @@ document.getElementById('bookmarkFilterBtn')?.addEventListener('click', () => {
 });
 
 document.getElementById('reloadBtn')?.addEventListener('click', loadAllData);
-document.getElementById('closeDrawer')?.addEventListener('click', closeDrawer);
-document.getElementById('drawerOverlay')?.addEventListener('click', closeDrawer);
+document.getElementById('closeDrawer')?.addEventListener('click', () => closeDrawer());
+document.getElementById('drawerOverlay')?.addEventListener('click', () => closeDrawer());
 
 document.getElementById('drawerBody')?.addEventListener('scroll', (e) => {
   const el = e.currentTarget;
@@ -2058,21 +2242,6 @@ document.getElementById('drawerBookmark')?.addEventListener('click', () => {
   render();
 });
 
-document.getElementById('copyLinkBtn')?.addEventListener('click', async () => {
-  const item = state.drawerList[state.drawerIndex];
-  if (!item) return;
-  const btn = document.getElementById('copyLinkBtn');
-  try {
-    await navigator.clipboard.writeText(item.url);
-    btn.textContent = '已复制';
-  } catch {
-    btn.textContent = '复制失败';
-  }
-  setTimeout(() => {
-    btn.textContent = '复制链接';
-  }, 1500);
-});
-
 document.getElementById('themeToggle')?.addEventListener('click', () => {
   const isDark = document.documentElement.classList.toggle('dark');
   document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
@@ -2090,12 +2259,39 @@ window.addEventListener('hashchange', () => {
   }
 });
 
-document.addEventListener('keydown', (e) => {
+window.addEventListener('popstate', () => {
+  if (document.getElementById('detailDrawer')?.classList.contains('is-open')) {
+    closeDrawer({ fromPopstate: true });
+  }
+});
+
+const refreshOpenDrawerComments = () => {
   const drawerOpen = document.getElementById('detailDrawer')?.classList.contains('is-open');
+  if (!drawerOpen) return;
+  const item = state.drawerList[state.drawerIndex];
+  if (!item) return;
+  const title = isReleaseItem(item) ? formatReleaseDisplayTitle(item) : item.title;
+  mountCurrentDrawerComments(item, title);
+};
+window.addEventListener('dopeauth:ready', refreshOpenDrawerComments);
+window.addEventListener('dopeauth:change', refreshOpenDrawerComments);
+
+document.addEventListener('keydown', (e) => {
+  const modalOpen =
+    document.getElementById('adminModal')?.classList.contains('is-open') ||
+    document.getElementById('authModal')?.classList.contains('is-open');
+  if (modalOpen) return;
+
+  const activeTag = document.activeElement?.tagName || '';
+  const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT' || Boolean(document.activeElement?.isContentEditable);
+  const drawerOpen = document.getElementById('detailDrawer')?.classList.contains('is-open');
+
   if (e.key === 'Escape' && drawerOpen) {
     closeDrawer();
     return;
   }
+  if (isTyping) return;
+
   if (drawerOpen && e.key === 'ArrowLeft' && state.drawerIndex > 0) {
     openDrawerWithList(state.drawerList, state.drawerIndex - 1);
     return;
@@ -2104,7 +2300,7 @@ document.addEventListener('keydown', (e) => {
     openDrawerWithList(state.drawerList, state.drawerIndex + 1);
     return;
   }
-  if (e.key === '/' && !drawerOpen && document.activeElement.tagName !== 'INPUT') {
+  if (e.key === '/' && !drawerOpen) {
     e.preventDefault();
     document.getElementById('searchInput')?.focus();
   }
@@ -2123,5 +2319,6 @@ if (state.largeFont) {
   document.getElementById('fontSizeToggle')?.classList.add('is-active');
 }
 
+initDrawerSwipeBack();
 syncTabFromHash();
 loadAllData();

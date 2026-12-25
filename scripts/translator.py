@@ -128,7 +128,178 @@ def _inspect_pending_fields(item: dict) -> tuple[bool, bool, list[int]]:
     return need_title, need_summary, untranslated_blocks
 
 
+EDITORIAL_VERSION = "distilled_v1"
+NEWS_EDITORIAL_BATCH_SIZE = 3
+
+NEWS_EDITORIAL_SYSTEM_PROMPT = """你是资深说唱音乐中文编辑，负责将英文 Hip-Hop 媒体新闻**整理提炼**为精炼、清晰、有条理的中文原创式编译稿，而不是逐段硬翻译或搬运水词。
+严格遵守以下规则：
+1. 严禁虚构事实，所有时间、数字、人物关系、作品信息与引述核心观点必须忠实于原文；删除寒暄、重复背景、广告引导、社媒嵌帖提示语等废话。
+2. 所有人名（艺人、制作人、组合、厂牌）、专辑名、Mixtape 名、EP 名、单曲名和英文媒体名保留英文原文。
+3. title_zh：简洁有力的简体中文新闻标题。
+4. summary_zh：1~2 句精炼简体中文摘要（仅用于列表卡片预览）。
+5. sections：根据原文信息量整理为 1~4 个结构化小节（每节含 heading 与 body）：
+   - 短讯（原文 1~2 段）可输出 1~2 节，heading 可为空字符串或简短主题标题。
+   - 常规/长篇新闻请提炼为 2~4 节（如“事件核心”、“关键细节”、“背景与动态”或更贴切的具体小标题），body 用流畅自然、信息密度高的简体中文段落重组表达，避免生硬直译腔。
+6. 仅返回合法的 JSON 数组，数组长度和顺序必须与输入完全一致，不要输出 Markdown 或额外解释。
+"""
+
+NEWS_EDITORIAL_SCHEMA = {
+    "type": "ARRAY",
+    "items": {
+        "type": "OBJECT",
+        "properties": {
+            "title_zh": {"type": "STRING"},
+            "summary_zh": {"type": "STRING"},
+            "sections": {
+                "type": "ARRAY",
+                "items": {
+                    "type": "OBJECT",
+                    "properties": {
+                        "heading": {"type": "STRING"},
+                        "body": {"type": "STRING"},
+                    },
+                    "required": ["heading", "body"],
+                },
+            },
+        },
+        "required": ["title_zh", "summary_zh", "sections"],
+    },
+}
+
+
+def _is_editorial_news_item(item: dict) -> bool:
+    if not isinstance(item, dict):
+        return False
+    cat = str(item.get("category") or "").lower()
+    src = str(item.get("source") or "").strip()
+    return cat == "news" and item.get("source_type") != "x" and not src.startswith("@")
+
+
+def _extract_editorial_source_blocks(item: dict) -> list[dict]:
+    """提取用于编译整理与“原文”切换的英文原始正文段落（过滤垃圾与重复图片）。"""
+    existing_raw = item.get("raw_en_blocks")
+    if isinstance(existing_raw, list) and existing_raw:
+        return [
+            {"type": b.get("type", "text"), "content": str(b.get("content") or "").strip()}
+            for b in existing_raw
+            if isinstance(b, dict) and b.get("type") in ("text", "heading") and str(b.get("content") or "").strip()
+        ]
+    out: list[dict] = []
+    for b in item.get("content_blocks") or []:
+        if not isinstance(b, dict) or b.get("type") not in ("text", "heading"):
+            continue
+        raw_txt = str(b.get("content_en") or b.get("content") or "").strip()
+        if raw_txt:
+            out.append({"type": b["type"], "content": raw_txt})
+    return out
+
+
+def _apply_editorial_result(item: dict, res: dict) -> bool:
+    """将整理提炼后的新闻结构写回 item，同时保留 raw_en_blocks 与原图。"""
+    t_zh = str(res.get("title_zh") or "").strip()
+    s_zh = str(res.get("summary_zh") or "").strip()
+    sections = res.get("sections") or []
+    clean_sections = []
+    for sec in sections:
+        if not isinstance(sec, dict):
+            continue
+        heading = str(sec.get("heading") or "").strip()
+        body = str(sec.get("body") or "").strip()
+        if body and _has_chinese(body):
+            clean_sections.append((heading, body))
+    if not clean_sections:
+        return False
+
+    orig_title = str(item.get("title_en") or item.get("title") or "").strip()
+    orig_summary = str(item.get("summary_en") or item.get("summary") or "").strip()
+    raw_en_blocks = _extract_editorial_source_blocks(item)
+    image_blocks = [
+        b for b in (item.get("content_blocks") or []) if isinstance(b, dict) and b.get("type") == "image" and b.get("url")
+    ]
+    hero_url = item.get("image") or ""
+    extra_imgs = [b for b in image_blocks if b.get("url") != hero_url]
+
+    if orig_title and t_zh and _has_chinese(t_zh):
+        item["title_en"] = orig_title
+        item["title"] = t_zh
+    if orig_summary and s_zh and _has_chinese(s_zh):
+        item["summary_en"] = orig_summary
+        item["summary"] = s_zh
+    elif s_zh and _has_chinese(s_zh):
+        item["summary"] = s_zh
+
+    new_blocks: list[dict] = []
+    img_inserted = False
+    for idx, (heading, body) in enumerate(clean_sections):
+        if heading:
+            new_blocks.append({"type": "heading", "content": heading})
+        for para in [p.strip() for p in re.split(r"\n{2,}", body) if p.strip()]:
+            new_blocks.append({"type": "text", "content": para})
+        if idx == 0 and extra_imgs and not img_inserted:
+            new_blocks.append(extra_imgs[0])
+            img_inserted = True
+    if extra_imgs:
+        for img in extra_imgs[1 if img_inserted else 0 :]:
+            new_blocks.append(img)
+
+    if raw_en_blocks:
+        item["raw_en_blocks"] = raw_en_blocks[:40]
+    item["content_blocks"] = new_blocks
+    item["editorial_mode"] = EDITORIAL_VERSION
+    return True
+
+
+def _request_editorial_batch(
+    client: httpx.Client,
+    model_candidates: list[str],
+    api_key: str,
+    batch_items: list[dict],
+    max_retries: int = 3,
+) -> Optional[list]:
+    payload_input = []
+    for it in batch_items:
+        raw_blocks = _extract_editorial_source_blocks(it)
+        collected: list[str] = []
+        total_chars = 0
+        for b in raw_blocks[:35]:
+            txt = b["content"]
+            if total_chars + len(txt) > 7800:
+                break
+            collected.append(txt)
+            total_chars += len(txt)
+        payload_input.append(
+            {
+                "source": it.get("source", ""),
+                "title": it.get("title_en") or it.get("title", ""),
+                "summary": it.get("summary_en") or it.get("summary", ""),
+                "paragraphs": collected,
+            }
+        )
+
+    text = _post_gemini_json(
+        client=client,
+        model_candidates=model_candidates,
+        api_key=api_key,
+        system_prompt=NEWS_EDITORIAL_SYSTEM_PROMPT,
+        user_payload=payload_input,
+        response_schema=NEWS_EDITORIAL_SCHEMA,
+        max_retries=max_retries,
+    )
+    if not text:
+        return None
+    parsed = _extract_json_array(text)
+    if isinstance(parsed, list) and len(parsed) == len(batch_items):
+        return parsed
+    active = model_candidates[0] if model_candidates else "none"
+    print(
+        f"  [Translator] 编译整理条数不匹配 ({active}, expected={len(batch_items)}, got={len(parsed) if isinstance(parsed, list) else 'invalid'})"
+    )
+    return None
+
+
 def _is_item_fully_translated(item: dict) -> bool:
+    if _is_editorial_news_item(item):
+        return item.get("editorial_mode") == EDITORIAL_VERSION
     need_title, need_summary, untranslated_blocks = _inspect_pending_fields(item)
     return not need_title and not need_summary and not untranslated_blocks
 
@@ -148,6 +319,9 @@ def load_translation_cache(json_path: Path) -> dict[str, dict]:
             url = item.get("url")
             if not url:
                 continue
+            if item.get("editorial_mode") == EDITORIAL_VERSION:
+                cache[url] = item
+                continue
             _sanitize_item_translations(item)
             has_block_zh = any(
                 b.get("content_en") and _has_chinese(b.get("content", ""))
@@ -166,6 +340,14 @@ def load_translation_cache(json_path: Path) -> dict[str, dict]:
 
 def _apply_cached_translation(item: dict, cached: dict) -> bool:
     """将缓存中已成功翻译的中文部分回填到条目上，仅当全部字段翻译完整时返回 True。"""
+    if _is_editorial_news_item(item):
+        if cached.get("editorial_mode") == EDITORIAL_VERSION:
+            for key in ("title", "title_en", "summary", "summary_en", "content_blocks", "raw_en_blocks", "editorial_mode"):
+                if key in cached and cached[key] is not None:
+                    item[key] = cached[key]
+            return True
+        return False
+
     _sanitize_item_translations(item)
 
     if cached.get("title_en") and _has_chinese(cached.get("title", "")) and not _has_chinese(item.get("title", "")):
@@ -525,9 +707,21 @@ def translate_items(
 
     cache = load_translation_cache(cache_path) if cache_path else {}
     pending_tasks: list[dict] = []
+    pending_editorial: list[dict] = []
     cached_hits = 0
 
     for it in items:
+        if _is_editorial_news_item(it):
+            if it.get("editorial_mode") == EDITORIAL_VERSION:
+                cached_hits += 1
+                continue
+            if it.get("url") in cache and _apply_cached_translation(it, cache[it["url"]]):
+                cached_hits += 1
+                continue
+            if _extract_editorial_source_blocks(it) or it.get("summary_en") or it.get("summary"):
+                pending_editorial.append(it)
+            continue
+
         _sanitize_item_translations(it)
         if it.get("url") in cache and _apply_cached_translation(it, cache[it["url"]]):
             cached_hits += 1
@@ -564,7 +758,7 @@ def translate_items(
     if cached_hits:
         print(f"  [Translator] 命中完整翻译缓存 {cached_hits} 条")
 
-    if not pending_tasks:
+    if not pending_tasks and not pending_editorial:
         translate_release_details(items, cache_path=cache_path)
         return items
 
@@ -572,7 +766,9 @@ def translate_items(
     model = os.getenv("GEMINI_MODEL", GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
 
     if not api_key:
-        print(f"  [Translator] 未检测到 GEMINI_API_KEY，跳过 {len(pending_tasks)} 条翻译（保留英文原文）")
+        print(
+            f"  [Translator] 未检测到 GEMINI_API_KEY，跳过 {len(pending_tasks) + len(pending_editorial)} 条翻译/整理（保留原内容）"
+        )
         translate_release_details(items, cache_path=cache_path)
         return items
 
@@ -582,6 +778,31 @@ def translate_items(
     short_tasks = [t for t in pending_tasks if len(t["block_indices"]) <= MAX_PARAGRAPHS_PER_REQUEST]
 
     with httpx.Client(timeout=90.0) as client:
+        # 0) 官方媒体新闻：整理提炼为结构化中文编译稿
+        if pending_editorial:
+            for start in range(0, len(pending_editorial), NEWS_EDITORIAL_BATCH_SIZE):
+                if not model_candidates:
+                    break
+                ed_batch = pending_editorial[start : start + NEWS_EDITORIAL_BATCH_SIZE]
+                end_idx = start + len(ed_batch)
+                ed_results = _request_editorial_batch(client, model_candidates, api_key, ed_batch)
+                if ed_results is not None:
+                    ok_cnt = 0
+                    for ed_item, ed_res in zip(ed_batch, ed_results):
+                        if _apply_editorial_result(ed_item, ed_res):
+                            ok_cnt += 1
+                    print(f"  [Translator] 已整理提炼新闻 {start + 1}~{end_idx} 条（成功 {ok_cnt}/{len(ed_batch)}）")
+                elif len(ed_batch) > 1 and model_candidates:
+                    print(f"  [Translator] 新闻整理批次 {start + 1}~{end_idx} 降级为逐条处理")
+                    for offset, ed_item in enumerate(ed_batch, start=start + 1):
+                        if not model_candidates:
+                            break
+                        single_ed = _request_editorial_batch(client, model_candidates, api_key, [ed_item], max_retries=2)
+                        if single_ed and _apply_editorial_result(ed_item, single_ed[0]):
+                            print(f"    [Translator] 新闻单条 {offset} 整理成功")
+                        else:
+                            print(f"    [Translator] 新闻单条 {offset} 保留现有内容")
+
         # 1) 常规/短条目动态打包翻译
         packed_batches = _pack_short_batches(short_tasks, batch_size=batch_size)
         done_count = 0

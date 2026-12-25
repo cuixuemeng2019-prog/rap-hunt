@@ -1,0 +1,172 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "PII-free public community profile for registered users.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID (immutable, equals document ID).",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User chosen community nickname.",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short optional bio shown in profile.",
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional avatar URL (https:// URL with host or empty string).",
+          "maxLength": 2048
+        },
+        "role": {
+          "type": "string",
+          "description": "Immutable community role; always 'user' for registered accounts.",
+          "enum": ["user"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Moderation status controlled by admin.",
+          "enum": ["active", "muted"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp of account registration (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp of last update."
+        }
+      },
+      "required": ["uid", "displayName", "bio", "photoURL", "role", "status", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "User Private Info",
+      "description": "Private PII record isolated from public community discovery.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID (immutable, equals document ID).",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email address (immutable).",
+          "maxLength": 320
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp of creation (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp of last update."
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Unified user comment attached to news, 实时X推, music releases, or music reviews.",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "description": "Deterministic item hash ID prefixed with content type (immutable).",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "itemType": {
+          "type": "string",
+          "description": "Content channel type (immutable).",
+          "enum": ["news", "flash", "release", "review"]
+        },
+        "itemTitle": {
+          "type": "string",
+          "description": "Title snapshot of the commented item (immutable).",
+          "minLength": 1,
+          "maxLength": 220
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Author Firebase Auth UID (immutable).",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Author display name snapshot (immutable).",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "authorPhoto": {
+          "type": "string",
+          "description": "Author avatar URL snapshot (immutable).",
+          "maxLength": 2048
+        },
+        "content": {
+          "type": "string",
+          "description": "Comment body text.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "description": "Visibility status controlled by admin moderation.",
+          "enum": ["visible", "hidden"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp of creation (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp of last update."
+        }
+      },
+      "required": [
+        "itemId",
+        "itemType",
+        "itemTitle",
+        "authorId",
+        "authorName",
+        "authorPhoto",
+        "content",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "PII-free registered user profiles and moderation status."
+    },
+    "/users_private/{userId}": {
+      "schema": "UserPrivate",
+      "description": "Owner-and-admin-only private PII records (verified email)."
+    },
+    "/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "User comments across news, 实时X推, music releases, and music reviews."
+    }
+  }
+}

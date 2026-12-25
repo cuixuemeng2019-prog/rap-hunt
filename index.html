@@ -65,6 +65,12 @@
         <button type="button" id="themeToggle" class="icon-btn" title="切换深浅色" aria-label="切换深浅色">
           ◐
         </button>
+        <button type="button" id="adminPanelBtn" class="icon-btn admin-trigger-btn is-hidden" title="管理员后台">
+          后台
+        </button>
+        <button type="button" id="authActionBtn" class="auth-header-btn" title="注册 / 登录">
+          注册 / 登录
+        </button>
       </div>
     </div>
 
@@ -191,7 +197,10 @@
           <button type="button" data-lang="en" class="lang-btn">原文</button>
         </div>
         <button type="button" id="fontSizeToggle" class="icon-btn" title="切换大号字体">A+</button>
-        <button type="button" id="closeDrawer" class="icon-btn" title="关闭 (ESC)">ESC</button>
+        <button type="button" id="closeDrawer" class="icon-btn drawer-close-btn" title="关闭 (ESC)" aria-label="返回上一级">
+          <span class="close-label-desktop">ESC</span>
+          <span class="close-label-mobile">‹ 返回</span>
+        </button>
       </div>
     </div>
 
@@ -203,7 +212,6 @@
         <button type="button" id="nextArticleBtn" class="icon-btn" title="下一篇 (→)">下一篇</button>
       </div>
       <div class="drawer-footer-right">
-        <button type="button" id="copyLinkBtn" class="icon-btn">复制链接</button>
         <button type="button" id="drawerBookmark" class="icon-btn">☆ 收藏</button>
         <a id="drawerLink" href="#" target="_blank" rel="noopener noreferrer" class="primary-link-btn">
           阅读原文
@@ -212,6 +220,27 @@
     </div>
   </aside>
 
+  <!-- User Registration / Auth Modal -->
+  <div id="authModalOverlay" class="site-modal-overlay" aria-hidden="true"></div>
+  <div id="authModal" class="site-modal" role="dialog" aria-modal="true" aria-hidden="true" inert aria-labelledby="authModalTitle">
+    <div class="site-modal-header">
+      <h2 id="authModalTitle" class="site-modal-title">注册 / 登录</h2>
+      <button type="button" id="closeAuthModal" class="icon-btn" aria-label="关闭窗口">×</button>
+    </div>
+    <div id="authModalBody" class="site-modal-body"></div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="adminModalOverlay" class="site-modal-overlay" aria-hidden="true"></div>
+  <div id="adminModal" class="site-modal site-modal--wide" role="dialog" aria-modal="true" aria-hidden="true" inert aria-labelledby="adminModalTitle">
+    <div class="site-modal-header">
+      <h2 id="adminModalTitle" class="site-modal-title">后台管理 · 评论与用户</h2>
+      <button type="button" id="closeAdminModal" class="icon-btn" aria-label="关闭后台">×</button>
+    </div>
+    <div id="adminModalBody" class="site-modal-body"></div>
+  </div>
+
+  <script type="module" src="./firebase-client.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

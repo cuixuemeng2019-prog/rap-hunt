@@ -1,0 +1,233 @@
+rules_version = '2';
+
+// Assumed Data Model:
+//   Collection users (ID: {userId} == auth UID) -> Owner/Admin profile (PII-free):
+//     uid: string (1..128, required, immutable, equals userId and auth.uid)
+//     displayName: string (1..50, trimmed >= 1, required)
+//     bio: string (0..160, required)
+//     photoURL: string (0..2048, https:// URL with host matching token picture or empty, required)
+//     role: string ('user', required, immutable)
+//     status: string ('active' | 'muted', required; owner cannot change)
+//     createdAt: timestamp (required, immutable, == request.time on create)
+//     updatedAt: timestamp (required, == request.time on create/update)
+//   Collection users_private (ID: {userId} == auth UID) -> Private PII:
+//     uid: string (1..128, required, immutable, equals userId and auth.uid)
+//     email: string (valid email, <= 320, required, immutable, matches verified token email)
+//     createdAt: timestamp (required, immutable, == request.time on create)
+//     updatedAt: timestamp (required, immutable, == request.time on create)
+//   Collection comments (ID: auto-generated) -> Unified comments across static-JSON content channels:
+//     itemId: string (1..200, matches '^(news|flash|release|review)_[0-9a-f]{16}$' with matching itemType prefix, required, immutable)
+//     itemType: string ('news' | 'flash' | 'release' | 'review', required, immutable)
+//     itemTitle: string (1..220, trimmed >= 1, required, immutable)
+//     authorId: string (1..128, required, immutable, equals auth.uid)
+//     authorName: string (1..50, trimmed >= 1, required, immutable, matches /users/{uid}.displayName for non-admin)
+//     authorPhoto: string (0..2048, https:// URL with host or empty, required, immutable, matches /users/{uid}.photoURL for non-admin)
+//     content: string (1..500, trimmed >= 1, required)
+//     status: string ('visible' | 'hidden', required; only admin can change)
+//     createdAt: timestamp (required, immutable, == request.time on create)
+//     updatedAt: timestamp (required, == request.time on create/update)
+//
+// Architectural Note:
+//   News/flash/release/review entries are hosted as static JSON rather than Firestore documents, so itemId/itemTitle are format-validated rather than FK-checked.
+//
+// Access Matrix:
+//   users/{userId}:
+//     get: owner or admin
+//     list: admin only
+//     create: owner (verified email, uid == userId == auth.uid, role == 'user', status == 'active', atomic users_private existsAfter, server timestamps)
+//     update: owner (when status == 'active') -> ['displayName', 'bio', 'photoURL', 'updatedAt']; admin (cannot self-mute) -> ['status', 'updatedAt']
+//     delete: admin only (prevents muted users recreating accounts to evade mute)
+//   users_private/{userId}:
+//     get: owner or admin
+//     list: admin only
+//     create: owner (verified email matches auth token, atomic users existsAfter, server timestamps)
+//     update: denied (immutable record)
+//     delete: admin only
+//   comments/{commentId}:
+//     get, list: authenticated users when status == 'visible', or authorId == auth.uid, or admin
+//     create: authenticated active registered user (with authorName/authorPhoto matching /users/{uid}) or admin (authorId == auth.uid, status == 'visible', server timestamps)
+//     update: author (if active and status == 'visible', or admin) -> ['content', 'updatedAt']; admin -> ['status', 'updatedAt']
+//     delete: author or admin
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isVerifiedEmail() {
+      return isAuthenticated() && request.auth.token.get('email_verified', false) == true;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.get('email', '') == 'cuixuemeng2019@gmail.com'
+        && request.auth.token.get('email_verified', false) == true;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 3
+        && email.size() <= 320
+        && email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$');
+    }
+
+    function isValidOptionalUrl(url) {
+      return url is string
+        && (url == '' || (url.size() <= 2048 && url.matches('^https://[^\\s/]+(/.*)?$')));
+    }
+
+    function isValidProfilePhotoForCaller(photoURL) {
+      return photoURL == '' || photoURL == request.auth.token.get('picture', '');
+    }
+
+    function isActiveRegisteredUser() {
+      return isAuthenticated()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('status', '') == 'active';
+    }
+
+    function matchesAuthorProfile(data) {
+      return data.authorName == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('displayName', '')
+        && data.authorPhoto == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('photoURL', '');
+    }
+
+    function isValidUserProfile(data) {
+      return hasRequiredFields(data, ['uid', 'displayName', 'bio', 'photoURL', 'role', 'status', 'createdAt', 'updatedAt'])
+        && hasOnlyAllowedFields(data, ['uid', 'displayName', 'bio', 'photoURL', 'role', 'status', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.displayName is string && data.displayName.trim().size() >= 1 && data.displayName.size() <= 50
+        && data.bio is string && data.bio.size() <= 160
+        && isValidOptionalUrl(data.photoURL)
+        && data.role is string && data.role == 'user'
+        && data.status is string && data.status in ['active', 'muted']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivate(data) {
+      return hasRequiredFields(data, ['uid', 'email', 'createdAt', 'updatedAt'])
+        && hasOnlyAllowedFields(data, ['uid', 'email', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && isValidEmail(data.email)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidComment(data) {
+      return hasRequiredFields(data, ['itemId', 'itemType', 'itemTitle', 'authorId', 'authorName', 'authorPhoto', 'content', 'status', 'createdAt', 'updatedAt'])
+        && hasOnlyAllowedFields(data, ['itemId', 'itemType', 'itemTitle', 'authorId', 'authorName', 'authorPhoto', 'content', 'status', 'createdAt', 'updatedAt'])
+        && data.itemId is string && data.itemId.trim().size() >= 1 && data.itemId.size() <= 200
+        && data.itemType is string && data.itemType in ['news', 'flash', 'release', 'review']
+        && data.itemId.matches('^(news|flash|release|review)_[0-9a-f]{16}$')
+        && data.itemId.split('_')[0] == data.itemType
+        && data.itemTitle is string && data.itemTitle.trim().size() >= 1 && data.itemTitle.size() <= 220
+        && data.authorId is string && data.authorId.size() >= 1 && data.authorId.size() <= 128
+        && data.authorName is string && data.authorName.trim().size() >= 1 && data.authorName.size() <= 50
+        && isValidOptionalUrl(data.authorPhoto)
+        && data.content is string && data.content.trim().size() >= 1 && data.content.size() <= 500
+        && data.status is string && data.status in ['visible', 'hidden']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(userId)
+        && isVerifiedEmail()
+        && isValidUserProfile(request.resource.data)
+        && isValidProfilePhotoForCaller(request.resource.data.photoURL)
+        && request.resource.data.uid == userId
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.role == 'user'
+        && request.resource.data.status == 'active'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/users_private/$(userId));
+      allow update: if isAuthenticated()
+        && isValidUserProfile(request.resource.data)
+        && areImmutableFieldsUnchanged(['uid', 'role', 'createdAt'])
+        && request.resource.data.updatedAt == request.time
+        && (
+          (isOwner(userId)
+            && resource.data.get('status', '') == 'active'
+            && (request.resource.data.photoURL == resource.data.get('photoURL', '')
+              || isValidProfilePhotoForCaller(request.resource.data.photoURL))
+            && areImmutableFieldsUnchanged(['status'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'bio', 'photoURL', 'updatedAt']))
+          || (isAdmin()
+            && request.auth.uid != userId
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']))
+        );
+      allow delete: if isAdmin();
+    }
+
+    match /users_private/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(userId)
+        && isVerifiedEmail()
+        && isValidUserPrivate(request.resource.data)
+        && request.resource.data.uid == userId
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.get('email', '')
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/users/$(userId));
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    match /comments/{commentId} {
+      allow get, list: if isAuthenticated()
+        && (resource.data.get('status', '') == 'visible'
+          || resource.data.get('authorId', '') == request.auth.uid
+          || isAdmin());
+      allow create: if isAuthenticated()
+        && isValidComment(request.resource.data)
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.status == 'visible'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && (
+          (isActiveRegisteredUser() && matchesAuthorProfile(request.resource.data))
+          || isAdmin()
+        );
+      allow update: if isAuthenticated()
+        && isValidComment(request.resource.data)
+        && areImmutableFieldsUnchanged(['itemId', 'itemType', 'itemTitle', 'authorId', 'authorName', 'authorPhoto', 'createdAt'])
+        && request.resource.data.updatedAt == request.time
+        && (
+          (resource.data.get('authorId', '') == request.auth.uid
+            && ((isActiveRegisteredUser() && resource.data.get('status', '') == 'visible') || isAdmin())
+            && areImmutableFieldsUnchanged(['status'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['content', 'updatedAt']))
+          || (isAdmin()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']))
+        );
+      allow delete: if isAuthenticated()
+        && (resource.data.get('authorId', '') == request.auth.uid || isAdmin());
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
