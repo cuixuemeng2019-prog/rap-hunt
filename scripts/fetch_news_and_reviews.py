@@ -144,19 +144,25 @@ EMBED_LEADIN_RE = re.compile(
     re.I,
 )
 
-# 敏感事件过滤（暴乱、犯罪、暴力、毒品、刑事案件等）；避免误伤正常音乐作品/艺人名（如 ghostwriter、Tragedy Khadafi、Christmas Trees）
+# 敏感事件过滤（暴乱、犯罪、暴力、毒品、刑事案件、冲突抗议等）；避免误伤正常音乐作品/艺人名（如 ghostwriter、Tragedy Khadafi、Christmas Trees）
 SENSITIVE_EVENT_EN_RE = re.compile(
     r"(?:"
-    # Riots & civil unrest / mass violence
-    r"\b(?:riot|riots|rioting|rioter|looting|mob\s+violence|civil\s+unrest|mass\s+shooting|terroris[mt]|bomb\s+threat|arson|stabbing|stabbed)\b"
-    # Violent crimes & weapons
+    # Riots, protests & civil unrest / mass violence
+    r"\b(?:riot|riots|rioting|rioter|looting|mob\s+violence|civil\s+unrest|mass\s+shooting|terroris[mt]|bomb\s+threat|arson|stabbing|stabbed|"
+    r"protest(?:s|ers|ing)?|demonstration(?:s|rs)?|pro-palestinian|pro-israel|political\s+rally|riot\s+police|clashes?\s+with\s+police)\b"
+    # Violent crimes, fights & weapons
     r"|\b(?:murder|murdered|homicide|manslaughter|convicted\s+killer|killed\s+in\s+a\s+shooting|fatal\s+shooting|shot\s+dead|"
+    r"being\s+shot|been\s+shot|was\s+shot|were\s+shot|got\s+shot|gets\s+shot|"
     r"shooting\s+(?:case|incident|victim|suspect)|drive-by|gunfire|gunshot|gun\s+threat|gun\s+charge|weapon\s+charge|"
     r"firearm\s+charge|illegal\s+gun|kidnap(?:ping|ped)?|abduct(?:ion|ed)?|armed\s+robbery|robbery\s+(?:case|charge|suspect)|"
-    r"burglary|carjacking|assault\s+charge|aggravated\s+assault|battery\s+(?:case|charge)|domestic\s+violence|death\s+threat|"
+    r"burglary|carjacking|breaking\s+into\s+(?:a\s+|an\s+|the\s+)?(?:school|house|home|store|building|bank|car|apartment|gym|business)|"
+    r"broke\s+into\s+(?:a\s+|an\s+|the\s+)?(?:school|house|home|store|building|bank|car|apartment|gym|business)|trespassing|"
+    r"assault\s+charge|aggravated\s+assault|battery\s+(?:case|charge)|domestic\s+violence|death\s+threat|"
+    r"fist\s*fight|brawl|brawling|are\s+fighting|jumped\s+by|beats?\s+up|beaten\s+up|"
     r"extortion|racketeering|rico\s+(?:case|trial|indictment|charge)|gang\s+(?:violence|shooting|war|indictment))\b"
-    # Arrests, jail, criminal trials & wrongful imprisonment
-    r"|\b(?:arrested|booked\s+into\s+jail|out\s+of\s+jail|sent\s+to\s+jail|behind\s+bars|jailed|imprisoned|prison\s+sentence|"
+    # Arrests, jail, prison & criminal trials
+    r"|\b(?:arrested|booked\s+into\s+jail|out\s+of\s+jail|sent\s+to\s+jail|behind\s+bars|"
+    r"prison\s+(?:menu|cell|life|time|inmate|guard|sentence)|jailed|imprisoned|"
     r"sentenced\s+to\s+\d+|felony|indicted|indictment|mugshot|bail\s+denied|criminal\s+charge|criminal\s+trial|"
     r"murder\s+trial|retrial|convicted\s+of|pleads?\s+guilty|guilty\s+verdict|parole|probation\s+violation|police\s+custody|"
     r"warrant\s+for\s+arrest|fbi\s+raid|federal\s+raid|homeland\s+security\s+raid|freed\s+after\s+(?:nearly\s+)?\d+\s+years|"
@@ -173,26 +179,69 @@ SENSITIVE_EVENT_EN_RE = re.compile(
     re.I,
 )
 
+# 仅匹配标题/摘要的敏感词（防止在回顾传记类音乐文章正文中误伤如 "10 Essential Tragedy Khadafi Songs"）
+SENSITIVE_HEAD_ONLY_EN_RE = re.compile(r"\b(?:in\s+jail|in\s+prison)\b", re.I)
+
 SENSITIVE_EVENT_ZH_RE = re.compile(
-    r"(?:暴乱|骚乱|暴动|打砸抢|恐怖袭击|枪击|枪杀|持枪|涉枪|枪支威胁|枪支指控|谋杀|杀人犯|凶杀|命案|"
+    r"(?:暴乱|骚乱|暴动|打砸抢|恐怖袭击|游行|示威|抗议活动|爆发冲突|打架|斗殴|潜入|非法闯入|"
+    r"枪击|枪杀|持枪|涉枪|枪支威胁|枪支指控|谋杀|杀人犯|凶杀|命案|"
     r"绑架|劫持|持械抢劫|入室盗窃|殴打指控|蓄意伤害|家庭暴力|家暴|死亡威胁|性侵|强奸|性骚扰|性要求|"
     r"人口贩卖|性交易|毒品|贩毒|吸毒|涉毒|禁毒|藏毒|海洛因|可卡因|芬太尼|冰毒|药物过量|"
-    r"被捕|入狱|出狱|判刑|监禁|重罪|刑事指控|保释|通缉|联邦突袭|谋杀重审|冤狱|重审|赦免)"
+    r"被捕|入狱|出狱|狱中|监狱|看守所|判刑|监禁|重罪|刑事指控|保释|通缉|联邦突袭|谋杀重审|冤狱|重审|赦免)"
+)
+
+# 拳击格斗、体育赛事与博彩（老虎机/赌球）过滤（仅匹配标题/摘要/引用推文，保留音乐节演出现场及歌词/曲名中顺带提及词汇的音乐稿件）
+OFFTOPIC_SPORTS_GAMBLING_EN_RE = re.compile(
+    r"(?:"
+    # Boxing / MMA / Combat Sports
+    r"\b(?:boxing|boxer|heavyweight|middleweight|lightweight|welterweight|featherweight|"
+    r"knocked\s+out|gets?\s+ko['’]?d|ko['’]?d|tko|ufc|mma|wwe|kickboxing|"
+    r"title\s+fight|comeback\s+fight|boxing\s+match|boxing\s+bout|fight\s+night|"
+    r"round\s+\d+\s+(?:ko|knockout|tko|stoppage)|in\s+round\s+\d+|"
+    r"jake\s+paul|logan\s+paul|floyd\s+mayweather|c[eé]dric\s+doumb[eé]|anthony\s+joshua|"
+    r"tyson\s+fury|canelo|gervonta\s+davis|ryan\s+garcia|conor\s+mcgregor|dana\s+white)\b"
+    # Sports Events / Leagues / Teams / Non-Music Athlete News
+    r"|\b(?:nfl|mlb|nhl|ncaa|fifa|uefa|mls|wnba|premier\s+league|champions\s+league|world\s+cup|olympics|olympic\s+games|"
+    r"super\s+bowl\s+(?:game|win|loss|odds|bet|champ|matchup)|"
+    r"nba\s+(?:game|finals|playoffs|season|christmas|draft|trade|star|player|team|league|mvp|rookie|coach)|"
+    r"youth\s+basketball|basketball\s+(?:league|game|team|player|coach|court)|"
+    r"football\s+(?:game|team|player|coach|season|league)|baseball\s+(?:game|team|player|league)|"
+    r"soccer\s+(?:game|match|team|player|league)|tennis\s+(?:match|open|tournament)|golf\s+(?:tournament|open)|"
+    r"formula\s*1|f1\s+(?:race|grand\s+prix)|"
+    r"76ers|lakers|celtics|warriors|knicks|bucks|nuggets|mavericks|clippers|chiefs|eagles|cowboys|49ers|yankees|dodgers|"
+    r"lebron\s+james|bronny\s+james|kevin\s+durant|jaylen\s+brown|steph(?:en)?\s+curry|shohei\s+ohtani|lionel\s+messi|cristiano\s+ronaldo|"
+    r"playoffs?|quarterback|touchdown|home\s+run|shooting\s+hoops|christmas\s+day\s+game|father-son\s+duo\s+to\s+play\s+against)\b"
+    # Gambling / Casino / Slots / Sports Betting
+    r"|\b(?:slot\s+machines?|playing\s+slots|online\s+slots|slots|casino|casinos|gambling|gamble|gambler|"
+    r"sportsbook|sports\s+betting|betting\s+on|placed\s+a\s+bet|places?\s+a\s+bet|bets?\s+\$[\d,.]+|"
+    r"bet\s+on\s+(?:the\s+)?(?:fight|game|match)|parlay|parlays|blackjack|roulette|"
+    r"poker\s+(?:game|tournament|table|room)|jackpot|wager(?:ed|ing|s)?|bookmaker|betting\s+odds|"
+    r"rainbet|stake\.com|stake\s+casino|roobet|draftkings|fanduel|prizepicks|betmgm|caesars\s+sportsbook|bovada|polymarket|kalshi)\b"
+    r")",
+    re.I,
+)
+
+OFFTOPIC_SPORTS_GAMBLING_ZH_RE = re.compile(
+    r"(?:"
+    r"拳击|拳王|拳赛|拳手|综合格斗|自由搏击|惨遭\s*KO|被\s*KO|回合\s*KO|第\d+回合|击倒|梅威瑟|杰克·保罗|重量级拳|金腰带"
+    r"|体育赛事|篮球联赛|青年篮球|圣诞大战|季后赛|总决赛|常规赛|锦标赛|世界杯|欧洲杯|欧冠|英超|西甲|意甲|奥运会|"
+    r"网球公开赛|高尔夫公开赛|棒球联赛|橄榄球赛|冰球联赛|NBA\s*球员|NBA\s*球星|76人|湖人队|凯尔特人|勇士队|"
+    r"勒布朗·詹姆斯|詹姆斯父子|凯文·杜兰特|杰伦·布朗|体育馆投篮"
+    r"|老虎机|博彩|赌博|赌场|押注|下注|赌球|盘口|赔率|赌注|筹码|百家乐|德州扑克|轮盘赌|买球|竞猜输赢|菠菜平台"
+    r")"
 )
 
 
-def is_sensitive_event(
+def _collect_filter_texts(
     title: str,
     summary: str = "",
     content_blocks: Optional[list[dict]] = None,
     title_en: str = "",
     summary_en: str = "",
-) -> bool:
-    """过滤暴乱、犯罪、暴力、枪支、毒品、性侵及刑事案件等敏感事件新闻。"""
-    head_text = " ".join(str(x or "") for x in (title, title_en, summary, summary_en)).strip()
-    if SENSITIVE_EVENT_EN_RE.search(head_text) or SENSITIVE_EVENT_ZH_RE.search(head_text):
-        return True
-
+    quote_text: str = "",
+) -> tuple[str, str]:
+    head_text = " ".join(str(x or "") for x in (title, title_en, summary, summary_en, quote_text)).strip()
+    body_text = ""
     if content_blocks:
         body_parts: list[str] = []
         total_len = 0
@@ -207,9 +256,70 @@ def is_sensitive_event(
             if len(body_parts) >= 6 or total_len >= 2500:
                 break
         body_text = " ".join(body_parts)[:2500]
-        if body_text and (SENSITIVE_EVENT_EN_RE.search(body_text) or SENSITIVE_EVENT_ZH_RE.search(body_text)):
-            return True
+    return head_text, body_text
+
+
+def is_sensitive_event(
+    title: str,
+    summary: str = "",
+    content_blocks: Optional[list[dict]] = None,
+    title_en: str = "",
+    summary_en: str = "",
+    quote_text: str = "",
+) -> bool:
+    """过滤暴乱、犯罪、暴力、枪支、毒品、性侵、抗议冲突及刑事案件等敏感事件。"""
+    head_text, body_text = _collect_filter_texts(
+        title, summary, content_blocks, title_en, summary_en, quote_text
+    )
+    if (
+        SENSITIVE_EVENT_EN_RE.search(head_text)
+        or SENSITIVE_EVENT_ZH_RE.search(head_text)
+        or SENSITIVE_HEAD_ONLY_EN_RE.search(head_text)
+    ):
+        return True
+    if body_text and (SENSITIVE_EVENT_EN_RE.search(body_text) or SENSITIVE_EVENT_ZH_RE.search(body_text)):
+        return True
     return False
+
+
+def is_excluded_content(
+    title: str,
+    summary: str = "",
+    content_blocks: Optional[list[dict]] = None,
+    title_en: str = "",
+    summary_en: str = "",
+    quote_text: str = "",
+) -> bool:
+    """统一过滤敏感事件及拳击、体育赛事、博彩（老虎机/赌球）等非音乐内容。"""
+    head_text, body_text = _collect_filter_texts(
+        title, summary, content_blocks, title_en, summary_en, quote_text
+    )
+    if (
+        SENSITIVE_EVENT_EN_RE.search(head_text)
+        or SENSITIVE_EVENT_ZH_RE.search(head_text)
+        or SENSITIVE_HEAD_ONLY_EN_RE.search(head_text)
+        or OFFTOPIC_SPORTS_GAMBLING_EN_RE.search(head_text)
+        or OFFTOPIC_SPORTS_GAMBLING_ZH_RE.search(head_text)
+    ):
+        return True
+    if body_text and (SENSITIVE_EVENT_EN_RE.search(body_text) or SENSITIVE_EVENT_ZH_RE.search(body_text)):
+        return True
+    return False
+
+
+def is_excluded_item(item: dict) -> bool:
+    if not isinstance(item, dict):
+        return False
+    quote_obj = item.get("quote") if isinstance(item.get("quote"), dict) else {}
+    return is_excluded_content(
+        item.get("title", ""),
+        item.get("summary", ""),
+        content_blocks=item.get("raw_en_blocks") or item.get("content_blocks"),
+        title_en=item.get("title_en", ""),
+        summary_en=item.get("summary_en", ""),
+        quote_text=str(quote_obj.get("text") or ""),
+    )
+
 
 
 
@@ -860,7 +970,7 @@ def fetch_feed_group(
                     continue
 
             summary = clean_text(entry.get("summary") or entry.get("description") or "", max_len=240)
-            if category == "news" and is_sensitive_event(title, summary):
+            if category == "news" and is_excluded_content(title, summary):
                 skipped_sensitive += 1
                 continue
             # 先基于标题/摘要/RSS tags 快速过滤明显的非说唱条目，减少不必要的全文抓取请求
@@ -882,7 +992,7 @@ def fetch_feed_group(
             if not image_url and og_img:
                 image_url = og_img
 
-            if category == "news" and is_sensitive_event(title, summary, content_blocks=content_blocks):
+            if category == "news" and is_excluded_content(title, summary, content_blocks=content_blocks):
                 skipped_sensitive += 1
                 continue
 
@@ -937,7 +1047,7 @@ def fetch_feed_group(
             results.append(item)
             count += 1
         print(
-            f"  [OK] {source_name}: {count} items (filtered non-hiphop: {skipped_non_hiphop}, sensitive: {skipped_sensitive})"
+            f"  [OK] {source_name}: {count} items (filtered non-hiphop: {skipped_non_hiphop}, excluded: {skipped_sensitive})"
         )
     return results
 
@@ -976,7 +1086,7 @@ def fetch_html_news(
                 continue
             if re.search(r"/(tag|category|author|login|about|contact|privacy|terms|search|video)(/|$)", href, re.I):
                 continue
-            if is_sensitive_event(title):
+            if is_excluded_content(title):
                 skipped_sensitive += 1
                 continue
 
@@ -1001,7 +1111,7 @@ def fetch_html_news(
                     summary = clean_text(b.get("content", ""), max_len=200)
                     break
 
-            if is_sensitive_event(title, summary, content_blocks=content_blocks):
+            if is_excluded_content(title, summary, content_blocks=content_blocks):
                 skipped_sensitive += 1
                 continue
 
@@ -1020,7 +1130,7 @@ def fetch_html_news(
                 "tags": tags,
             })
             count += 1
-        print(f"  [OK] {name}: {count} items (filtered sensitive: {skipped_sensitive})")
+        print(f"  [OK] {name}: {count} items (filtered excluded: {skipped_sensitive})")
     return results
 
 
@@ -1064,8 +1174,9 @@ def merge_with_existing(
         except Exception:
             existing = []
 
+    apply_content_filter = exclude_x or keep_x_only
     merged_by_url: dict[str, dict] = {}
-    purged_sensitive = 0
+    purged_excluded = 0
     for item in existing:
         if not item.get("url"):
             continue
@@ -1073,14 +1184,8 @@ def merge_with_existing(
             continue
         if exclude_x and is_x_item(item):
             continue
-        if exclude_x and is_sensitive_event(
-            item.get("title", ""),
-            item.get("summary", ""),
-            content_blocks=item.get("raw_en_blocks") or item.get("content_blocks"),
-            title_en=item.get("title_en", ""),
-            summary_en=item.get("summary_en", ""),
-        ):
-            purged_sensitive += 1
+        if apply_content_filter and is_excluded_item(item):
+            purged_excluded += 1
             continue
         merged_by_url[item["url"]] = item
     for item in fresh_items:
@@ -1091,19 +1196,13 @@ def merge_with_existing(
             item["source_type"] = "x"
         elif exclude_x and is_x_item(item):
             continue
-        if exclude_x and is_sensitive_event(
-            item.get("title", ""),
-            item.get("summary", ""),
-            content_blocks=item.get("raw_en_blocks") or item.get("content_blocks"),
-            title_en=item.get("title_en", ""),
-            summary_en=item.get("summary_en", ""),
-        ):
-            purged_sensitive += 1
+        if apply_content_filter and is_excluded_item(item):
+            purged_excluded += 1
             continue
         merged_by_url[item["url"]] = item
 
-    if purged_sensitive:
-        print(f"  [Filter] 已从 {out_path.name} 剔除 {purged_sensitive} 条敏感事件新闻")
+    if purged_excluded:
+        print(f"  [Filter] 已从 {out_path.name} 剔除 {purged_excluded} 条敏感/拳击/体育/博彩条目")
 
     unique_items = list(merged_by_url.values())
     for item in unique_items:
@@ -1279,7 +1378,11 @@ def enrich_review_images(client: httpx.Client, items: list[dict]) -> None:
 def main():
     with httpx.Client(headers=HEADERS) as client:
         # 1) X 博主推文单独归入快讯 data/flash.json，与官方媒体资讯区分
-        x_news = fetch_x_news(client, hiphop_filter=is_hiphop_related)
+        x_news = fetch_x_news(
+            client,
+            hiphop_filter=is_hiphop_related,
+            exclude_filter=is_excluded_item,
+        )
         for it in x_news:
             it["category"] = "flash"
             it["source_type"] = "x"

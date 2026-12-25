@@ -256,6 +256,7 @@ def _parse_rss_feed(
     apply_hiphop_filter: bool = False,
     hiphop_filter: Optional[FilterFn] = None,
     enrich_fx_api: bool = False,
+    exclude_filter: Optional[Callable[[dict], bool]] = None,
 ) -> list[dict]:
     print(f"Fetching [X-rss] {label} -> {feed_url}")
     try:
@@ -268,6 +269,7 @@ def _parse_rss_feed(
 
     items: list[dict] = []
     filtered_out = 0
+    filtered_excluded = 0
     seen_urls = set()
 
     for entry in parsed.entries:
@@ -336,6 +338,10 @@ def _parse_rss_feed(
         if enrich_fx_api:
             item = enrich_tweet_via_fxtwitter_api(client, item)
 
+        if exclude_filter is not None and exclude_filter(item):
+            filtered_excluded += 1
+            continue
+
         if apply_hiphop_filter and hiphop_filter is not None:
             if not hiphop_filter(item["title"], item.get("summary", ""), "", None, item.get("content_blocks")):
                 filtered_out += 1
@@ -344,7 +350,12 @@ def _parse_rss_feed(
         seen_urls.add(link)
         items.append(item)
 
-    suffix = f" (filtered non-hiphop: {filtered_out})" if apply_hiphop_filter else ""
+    parts = []
+    if apply_hiphop_filter:
+        parts.append(f"non-hiphop: {filtered_out}")
+    if exclude_filter is not None:
+        parts.append(f"excluded: {filtered_excluded}")
+    suffix = f" (filtered {', '.join(parts)})" if parts else ""
     print(f"  [OK] X RSS {label}: {len(items)} items{suffix}")
     return items
 
@@ -523,9 +534,10 @@ def _fetch_fxtwitter_api_v2_handle(
     apply_hiphop_filter: bool,
     hiphop_filter: Optional[FilterFn],
     endpoint: str = "statuses",
+    exclude_filter: Optional[Callable[[dict], bool]] = None,
 ) -> list[dict]:
     """调用稳定公开的 FxTwitter API v2 (/2/profile/{handle}/{statuses|media}) 拉取完整推文、头像与媒体。"""
-    fetch_count = max(limit * 3, 15)
+    fetch_count = max(limit * 4, 20)
     url = f"{FX_API_BASE}/2/profile/{handle}/{endpoint}?count={min(fetch_count, 40)}"
     print(f"Fetching [X-v2:{endpoint}] @{handle} -> {url}")
 
@@ -556,12 +568,16 @@ def _fetch_fxtwitter_api_v2_handle(
     items: list[dict] = []
     seen_urls: set[str] = set()
     filtered_out = 0
+    filtered_excluded = 0
 
     for tw in results:
         if len(items) >= limit:
             break
         item = _parse_fxtwitter_v2_status(tw, handle)
         if not item or item["url"] in seen_urls:
+            continue
+        if exclude_filter is not None and exclude_filter(item):
+            filtered_excluded += 1
             continue
         if apply_hiphop_filter and hiphop_filter is not None:
             if not hiphop_filter(item["title"], item.get("summary", ""), "", None, item.get("content_blocks")):
@@ -570,7 +586,12 @@ def _fetch_fxtwitter_api_v2_handle(
         seen_urls.add(item["url"])
         items.append(item)
 
-    suffix = f" (filtered non-hiphop: {filtered_out})" if apply_hiphop_filter else ""
+    parts = []
+    if apply_hiphop_filter:
+        parts.append(f"non-hiphop: {filtered_out}")
+    if exclude_filter is not None:
+        parts.append(f"excluded: {filtered_excluded}")
+    suffix = f" (filtered {', '.join(parts)})" if parts else ""
     print(f"  [OK] X-v2:{endpoint} @{handle}: {len(items)} items{suffix}")
     return items
 
@@ -582,6 +603,7 @@ def _fetch_fxtwitter_handle(
     apply_hiphop_filter: bool,
     hiphop_filter: Optional[FilterFn],
     enrich_fx_api: bool,
+    exclude_filter: Optional[Callable[[dict], bool]] = None,
 ) -> list[dict]:
     """优先使用 FxTwitter API v2（statuses → media 双通道互备），若仍无数据则回退 RSS / Atom 源。"""
     for endpoint in ("statuses", "media"):
@@ -592,6 +614,7 @@ def _fetch_fxtwitter_handle(
             apply_hiphop_filter=apply_hiphop_filter,
             hiphop_filter=hiphop_filter,
             endpoint=endpoint,
+            exclude_filter=exclude_filter,
         )
         if items:
             time.sleep(0.6)
@@ -606,6 +629,7 @@ def _fetch_fxtwitter_handle(
             apply_hiphop_filter=apply_hiphop_filter,
             hiphop_filter=hiphop_filter,
             enrich_fx_api=enrich_fx_api,
+            exclude_filter=exclude_filter,
         )
         if items:
             time.sleep(0.6)
@@ -619,6 +643,7 @@ def _parse_v2_tweets_payload(
     payload: dict,
     apply_hiphop_filter: bool = False,
     hiphop_filter: Optional[FilterFn] = None,
+    exclude_filter: Optional[Callable[[dict], bool]] = None,
 ) -> list[dict]:
     tweets = payload.get("data") or []
     includes = payload.get("includes") or {}
@@ -664,7 +689,7 @@ def _parse_v2_tweets_payload(
         metrics = tw.get("public_metrics") or {}
         published = tw.get("created_at") or datetime.now(timezone.utc).isoformat()
 
-        results.append({
+        item = {
             "id": tweet_url,
             "title": title,
             "url": tweet_url,
@@ -679,7 +704,10 @@ def _parse_v2_tweets_payload(
             "category": "flash",
             "tags": ["X快讯"],
             "engagement": (metrics.get("like_count", 0) or 0) + (metrics.get("retweet_count", 0) or 0) * 2,
-        })
+        }
+        if exclude_filter is not None and exclude_filter(item):
+            continue
+        results.append(item)
 
     return results
 
@@ -690,6 +718,7 @@ def _fetch_via_user_following(
     user_id: str,
     max_results: int = 30,
     hiphop_filter: Optional[FilterFn] = None,
+    exclude_filter: Optional[Callable[[dict], bool]] = None,
 ) -> list[dict]:
     headers = {"Authorization": f"Bearer {token}"}
     params = {
@@ -709,6 +738,7 @@ def _fetch_via_user_following(
             resp.json(),
             apply_hiphop_filter=True,
             hiphop_filter=hiphop_filter,
+            exclude_filter=exclude_filter,
         )
         print(f"  [OK] X Following timeline: {len(items)} items")
         return items
@@ -724,6 +754,7 @@ def _fetch_via_bearer_handles(
     max_per_handle: int = 4,
     apply_hiphop_filter: bool = False,
     hiphop_filter: Optional[FilterFn] = None,
+    exclude_filter: Optional[Callable[[dict], bool]] = None,
 ) -> list[dict]:
     if not handles:
         return []
@@ -744,7 +775,7 @@ def _fetch_via_bearer_handles(
                 f"{X_API_BASE}/users/{uid}/tweets",
                 headers=headers,
                 params={
-                    "max_results": max(5, min(max_per_handle, 20)),
+                    "max_results": max(5, min(max_per_handle * 3, 20)),
                     "exclude": "replies,retweets",
                     "tweet.fields": "created_at,author_id,attachments,public_metrics",
                     "expansions": "author_id,attachments.media_keys",
@@ -758,6 +789,7 @@ def _fetch_via_bearer_handles(
                 t_resp.json(),
                 apply_hiphop_filter=apply_hiphop_filter,
                 hiphop_filter=hiphop_filter,
+                exclude_filter=exclude_filter,
             )[:max_per_handle]
             print(f"  [OK] X @{clean_h}: {len(parsed)} items")
             items.extend(parsed)
@@ -769,6 +801,7 @@ def _fetch_via_bearer_handles(
 def fetch_x_news(
     client: httpx.Client,
     hiphop_filter: Optional[FilterFn] = None,
+    exclude_filter: Optional[Callable[[dict], bool]] = None,
 ) -> list[dict]:
     """按配置抓取 X 音乐博主动态：路线 1 免费 FxTwitter RSS + API 补全；同时兼容 RSSHub 与官方 API。"""
     cfg = load_x_config()
@@ -798,6 +831,7 @@ def fetch_x_news(
             user_id=user_id,
             max_results=max_following,
             hiphop_filter=hiphop_filter,
+            exclude_filter=exclude_filter,
         )
 
     if bearer_token:
@@ -808,6 +842,7 @@ def fetch_x_news(
             max_per_handle=max_per_handle,
             apply_hiphop_filter=filter_handles,
             hiphop_filter=hiphop_filter,
+            exclude_filter=exclude_filter,
         )
         items.extend(
             _fetch_via_bearer_handles(
@@ -817,6 +852,7 @@ def fetch_x_news(
                 max_per_handle=max_per_handle,
                 apply_hiphop_filter=True,
                 hiphop_filter=hiphop_filter,
+                exclude_filter=exclude_filter,
             )
         )
         return items
@@ -836,6 +872,7 @@ def fetch_x_news(
                     apply_hiphop_filter=filter_lists,
                     hiphop_filter=hiphop_filter,
                     enrich_fx_api=enrich_fx_api,
+                    exclude_filter=exclude_filter,
                 )
             )
         if include_home:
@@ -848,6 +885,7 @@ def fetch_x_news(
                     apply_hiphop_filter=True,
                     hiphop_filter=hiphop_filter,
                     enrich_fx_api=enrich_fx_api,
+                    exclude_filter=exclude_filter,
                 )
             )
         if not list_ids and not include_home:
@@ -861,6 +899,7 @@ def fetch_x_news(
                         apply_hiphop_filter=filter_handles,
                         hiphop_filter=hiphop_filter,
                         enrich_fx_api=enrich_fx_api,
+                        exclude_filter=exclude_filter,
                     )
                 )
             for h in mixed_handles:
@@ -873,6 +912,7 @@ def fetch_x_news(
                         apply_hiphop_filter=True,
                         hiphop_filter=hiphop_filter,
                         enrich_fx_api=enrich_fx_api,
+                        exclude_filter=exclude_filter,
                     )
                 )
 
@@ -886,6 +926,7 @@ def fetch_x_news(
                 apply_hiphop_filter=filter_lists,
                 hiphop_filter=hiphop_filter,
                 enrich_fx_api=enrich_fx_api,
+                exclude_filter=exclude_filter,
             )
         )
 
@@ -902,6 +943,7 @@ def fetch_x_news(
                     apply_hiphop_filter=filter_handles,
                     hiphop_filter=hiphop_filter,
                     enrich_fx_api=enrich_fx_api,
+                    exclude_filter=exclude_filter,
                 )
             )
             time.sleep(0.35)
@@ -914,6 +956,7 @@ def fetch_x_news(
                     apply_hiphop_filter=True,
                     hiphop_filter=hiphop_filter,
                     enrich_fx_api=enrich_fx_api,
+                    exclude_filter=exclude_filter,
                 )
             )
             time.sleep(0.35)
