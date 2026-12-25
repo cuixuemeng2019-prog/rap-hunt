@@ -1,5 +1,107 @@
 [
   {
+    "id": "https://x.com/mymixtapez/status/2136481393249255551",
+    "title": "列举一张 2026 年没有一首废曲的专辑 💿",
+    "url": "https://x.com/mymixtapez/status/2136481393249255551",
+    "source": "@mymixtapez",
+    "source_type": "x",
+    "published_at": "2026-12-25T15:17:12+00:00",
+    "summary": "这是一条关于 2026 年完美专辑的社交媒体互动推文，邀请粉丝们分享心目中无一首废曲的佳作。",
+    "image": null,
+    "image_type": "none",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "列举一张 2026 年没有一首废曲的专辑 💿",
+        "content_en": "Name a 2026 album with zero skips 💿"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "My Mixtapez",
+    "likes": 0,
+    "retweets": 0,
+    "replies": 1,
+    "engagement": 0,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
+    "title_en": "Name a 2026 album with zero skips 💿",
+    "summary_en": "Name a 2026 album with zero skips 💿"
+  },
+  {
+    "id": "https://x.com/nfr_podcast/status/2136481002675466640",
+    "title": "A$AP Rocky、Thundercat 与 Danny Elfman 现身 AWGE 2026 节日派对 🔥",
+    "url": "https://x.com/nfr_podcast/status/2136481002675466640",
+    "source": "@NFR_Podcast",
+    "source_type": "x",
+    "published_at": "2026-12-25T15:15:39+00:00",
+    "summary": "多位音乐名流 A$AP Rocky、Thundercat 和 Danny Elfman 齐聚 AWGE 的 2026 节日派对。",
+    "image": "https://pbs.twimg.com/media/HaZOJiXXEAAnRkL.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "A$AP Rocky、Thundercat 与 Danny Elfman 亮相 AWGE 2026 假日派对🔥",
+        "content_en": "A$AP Rocky, Thundercat & Danny Elfman at AWGE’s 2026 Holiday Party🔥"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaZOJiXXEAAnRkL.jpg?name=orig",
+        "alt": "@NFR_Podcast 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "NFR Podcast",
+    "likes": 18,
+    "retweets": 2,
+    "replies": 2,
+    "engagement": 22,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
+    "title_en": "A$AP Rocky, Thundercat & Danny Elfman at AWGE’s 2026 Holiday Party🔥",
+    "summary_en": "A$AP Rocky, Thundercat & Danny Elfman at AWGE’s 2026 Holiday Party🔥"
+  },
+  {
+    "id": "https://x.com/DailyLoud/status/2136480310049100211",
+    "title": "Cardi B 用给四个孩子的专属书籍装点圣诞树",
+    "url": "https://x.com/DailyLoud/status/2136480310049100211",
+    "source": "@DailyLoud",
+    "source_type": "x",
+    "published_at": "2026-12-25T15:12:54+00:00",
+    "summary": "Cardi B 为她的圣诞树增添了独特的个人风格，用分别献给四个孩子的书籍进行装饰。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136480280529481729/img/hHmXNekOukyrO6Io.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Cardi B 为她的圣诞树增添了独特的个人风格，用专为她四个孩子定制的书籍来装饰它。",
+        "content_en": "Cardi B gives her Christmas tree a personal touch, decorating it with books dedicated to each of her four children."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136480280529481729/img/hHmXNekOukyrO6Io.jpg",
+        "alt": "@DailyLoud 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Daily Loud",
+    "likes": 43,
+    "retweets": 6,
+    "replies": 9,
+    "engagement": 55,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
+    "title_en": "Cardi B gives her Christmas tree a personal touch, decorating it with books dedicated to eac...",
+    "summary_en": "Cardi B gives her Christmas tree a personal touch, decorating it with books dedicated to each of her four children."
+  },
+  {
     "id": "https://x.com/HipHopNation/status/2136477238908400121",
     "title": "假期聚会由你掌控音乐，你会播放哪首歌？",
     "url": "https://x.com/HipHopNation/status/2136477238908400121",
@@ -73,10 +175,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 2,
-    "retweets": 1,
-    "replies": 1,
-    "engagement": 4,
+    "likes": 15,
+    "retweets": 6,
+    "replies": 2,
+    "engagement": 27,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "17 years ago today, Tyler, the Creator released Bastard 💽 What's your favorite song on the p...",
     "summary_en": "17 years ago today, Tyler, the Creator released Bastard 💽 What's your favorite song on the project?"
@@ -118,10 +220,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 0,
+    "likes": 2,
     "retweets": 0,
     "replies": 0,
-    "engagement": 0,
+    "engagement": 2,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "The Russo brothers speak on the runtime of Avengers Doomsday being under 3 hours Joe Russo:...",
     "summary_en": "The Russo brothers speak on the runtime of Avengers Doomsday being under 3 hours Joe Russo: “There’s never a mandate about runtime ever, if we wanted this to be 3 & a half hours it would be 3 & a half hours” (Via @Collid"
@@ -148,10 +250,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 30,
-    "retweets": 9,
-    "replies": 16,
-    "engagement": 48,
+    "likes": 130,
+    "retweets": 20,
+    "replies": 30,
+    "engagement": 170,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Merry Christmas 🎄",
     "summary_en": "Merry Christmas 🎄"
@@ -184,10 +286,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 17,
-    "retweets": 0,
+    "likes": 32,
+    "retweets": 3,
     "replies": 0,
-    "engagement": 17,
+    "engagement": 38,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Merry Christmas 🎄",
     "summary_en": "Merry Christmas 🎄"
@@ -225,10 +327,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 6,
-    "retweets": 0,
+    "likes": 8,
+    "retweets": 1,
     "replies": 1,
-    "engagement": 6,
+    "engagement": 10,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "6 years ago today… Playboi Carti — Whole Lotta Red (2020) 🩸",
     "summary_en": "6 years ago today… Playboi Carti — Whole Lotta Red (2020) 🩸"
@@ -261,11 +363,11 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
-    "likes": 38,
-    "retweets": 6,
+    "likes": 81,
+    "retweets": 8,
     "replies": 0,
-    "engagement": 50,
+    "engagement": 97,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Cardi B's Christmas meal spread is giving Luxury 🔥",
     "summary_en": "Cardi B's Christmas meal spread is giving Luxury 🔥"
   },
@@ -302,10 +404,10 @@
       "X快讯"
     ],
     "author_name": "Pitchfork",
-    "likes": 6,
+    "likes": 7,
     "retweets": 0,
     "replies": 0,
-    "engagement": 6,
+    "engagement": 7,
     "author_avatar": "https://pbs.twimg.com/profile_images/1605611024236822528/Gc7Tp50B_200x200.jpg",
     "title_en": "xaviersobased’s debut is a cult rap record with big ambition.",
     "summary_en": "xaviersobased’s debut is a cult rap record with big ambition. Cool, chaotic, and hyper-curious, Xav blows up his sound without losing his style Read our review: https://pitchfork.visitlink.me/W2JOU_"
@@ -344,10 +446,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 1488,
-    "retweets": 68,
-    "replies": 16,
-    "engagement": 1624,
+    "likes": 1650,
+    "retweets": 75,
+    "replies": 17,
+    "engagement": 1800,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "“Dear Santa: Gimme a new JID ALBUM” 👀",
     "summary_en": "“Dear Santa: Gimme a new JID ALBUM” 👀"
@@ -379,10 +481,10 @@
       "X快讯"
     ],
     "author_name": "HIPHOP CROWN NATION",
-    "likes": 29,
+    "likes": 31,
     "retweets": 17,
     "replies": 4,
-    "engagement": 63,
+    "engagement": 65,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg"
   },
   {
@@ -413,10 +515,10 @@
       "X快讯"
     ],
     "author_name": "OnThinIce",
-    "likes": 99,
-    "retweets": 14,
+    "likes": 112,
+    "retweets": 15,
     "replies": 0,
-    "engagement": 127,
+    "engagement": 142,
     "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
     "title_en": "PLAYBOI CARTI — STOP BREATHING (LIVE @ ROLLING LOUD CALI) (2023)",
     "summary_en": "PLAYBOI CARTI — STOP BREATHING (LIVE @ ROLLING LOUD CALI) (2023)"
@@ -539,10 +641,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 650,
-    "retweets": 59,
+    "likes": 669,
+    "retweets": 61,
     "replies": 4,
-    "engagement": 768,
+    "engagement": 791,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "feeling jolly… happy holidays from us to you 🫶🎁🎅",
     "summary_en": "feeling jolly… happy holidays from us to you 🫶🎁🎅"
@@ -575,11 +677,11 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
-    "likes": 550,
-    "retweets": 49,
+    "likes": 560,
+    "retweets": 51,
     "replies": 3,
-    "engagement": 648,
+    "engagement": 662,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Cardi B had a Christmas tree made for each of her four kids according to their personality a...",
     "summary_en": "Cardi B had a Christmas tree made for each of her four kids according to their personality and likes. 🔥🎄"
   },
@@ -611,10 +713,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 293,
-    "retweets": 28,
+    "likes": 301,
+    "retweets": 29,
     "replies": 2,
-    "engagement": 349,
+    "engagement": 359,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Tyler’s response to those hating on “THAT GUY” when it dropped was PERFECT",
     "summary_en": "Tyler’s response to those hating on “THAT GUY” when it dropped was PERFECT"
@@ -658,10 +760,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 1622,
-    "retweets": 94,
+    "likes": 1680,
+    "retweets": 98,
     "replies": 13,
-    "engagement": 1810,
+    "engagement": 1876,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "Drake was the most popular artist of 2026 on Genius lyrics 🏆 His first year at #1 since 2016.",
     "summary_en": "Drake was the most popular artist of 2026 on Genius lyrics 🏆 His first year at #1 since 2016."
@@ -694,10 +796,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 25,
+    "likes": 26,
     "retweets": 7,
     "replies": 0,
-    "engagement": 39,
+    "engagement": 40,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "2 years ago today, Tyler, The Creator released his remix to Kendrick Lamar’s “hey now”… ‘THA...",
     "summary_en": "2 years ago today, Tyler, The Creator released his remix to Kendrick Lamar’s “hey now”… ‘THAT GUY’ 😮‍💨"
@@ -730,10 +832,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 10,
-    "retweets": 4,
+    "likes": 11,
+    "retweets": 5,
     "replies": 0,
-    "engagement": 18,
+    "engagement": 21,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "One year ago today, Tyler, The Creator released “Sag Harbor” ⛵️",
     "summary_en": "One year ago today, Tyler, The Creator released “Sag Harbor” ⛵️"
@@ -766,10 +868,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 494,
-    "retweets": 128,
+    "likes": 517,
+    "retweets": 132,
     "replies": 5,
-    "engagement": 750,
+    "engagement": 781,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "11 years ago today, Future and The Weeknd dropped “Low Life” 🦅",
     "summary_en": "11 years ago today, Future and The Weeknd dropped “Low Life” 🦅"
@@ -808,10 +910,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 1242,
-    "retweets": 52,
+    "likes": 1270,
+    "retweets": 54,
     "replies": 5,
-    "engagement": 1346,
+    "engagement": 1378,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "For the first time in 10 years, Drake was the #1 artist on Genius Lyrics ✍️🔥",
     "summary_en": "For the first time in 10 years, Drake was the #1 artist on Genius Lyrics ✍️🔥"
@@ -844,10 +946,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 435,
+    "likes": 441,
     "retweets": 24,
     "replies": 14,
-    "engagement": 483,
+    "engagement": 489,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Happy Holidays and Thank You ❤️‍🔥",
     "summary_en": "Happy Holidays and Thank You ❤️‍🔥"
@@ -880,10 +982,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 11,
-    "retweets": 5,
-    "replies": 2,
-    "engagement": 21,
+    "likes": 33,
+    "retweets": 6,
+    "replies": 4,
+    "engagement": 45,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Meek Mill Delivers Warning Shot Diss Track at DJ Akademiks With “AK47”",
     "summary_en": "Meek Mill Delivers Warning Shot Diss Track at DJ Akademiks With “AK47”"
@@ -941,10 +1043,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 40,
-    "retweets": 6,
-    "replies": 3,
-    "engagement": 52,
+    "likes": 42,
+    "retweets": 7,
+    "replies": 4,
+    "engagement": 56,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "🆕 NEW HIP-HOP PROJECTS 🎧 Check out all the new hip-hop projects that dropped this week.",
     "summary_en": "🆕 NEW HIP-HOP PROJECTS 🎧 Check out all the new hip-hop projects that dropped this week. The Alchemist's The Alchemist Museum of Sound 1900Rugrat's Rugrat and Rudolph Tezzus and DJ Drama's Resurrection 2 MIKE's Hang in Th"
@@ -982,10 +1084,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 6,
-    "retweets": 2,
+    "likes": 34,
+    "retweets": 6,
     "replies": 1,
-    "engagement": 10,
+    "engagement": 46,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "JAY WORTHY YG HOOTIE LNDN DRGS SEANCE (ALBUM) OUT NOW",
     "summary_en": "JAY WORTHY YG HOOTIE LNDN DRGS SEANCE (ALBUM) OUT NOW"
@@ -1018,10 +1120,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 84,
+    "likes": 85,
     "retweets": 12,
     "replies": 2,
-    "engagement": 108,
+    "engagement": 109,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Rod Wave drops a new song titled “Heaven or Hell.”",
     "summary_en": "Rod Wave drops a new song titled “Heaven or Hell.”"
@@ -1054,10 +1156,10 @@
       "X快讯"
     ],
     "author_name": "HIPHOP CROWN NATION",
-    "likes": 184,
+    "likes": 217,
     "retweets": 33,
     "replies": 5,
-    "engagement": 250,
+    "engagement": 283,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
     "title_en": "Cardi B went all out this year, Christmas! 🎄 ✨",
     "summary_en": "Cardi B went all out this year, Christmas! 🎄 ✨"
@@ -1094,10 +1196,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 290,
-    "retweets": 36,
+    "likes": 293,
+    "retweets": 37,
     "replies": 1,
-    "engagement": 362,
+    "engagement": 367,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Tyler, The Creator — Sag Harbor 🔊 1 year ago today…",
     "summary_en": "Tyler, The Creator — Sag Harbor 🔊 1 year ago today…"
@@ -1135,10 +1237,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 401,
-    "retweets": 41,
+    "likes": 429,
+    "retweets": 45,
     "replies": 9,
-    "engagement": 483,
+    "engagement": 519,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "One year ago today... Tyler, The Creator — SAG HARBOR",
     "summary_en": "One year ago today... Tyler, The Creator — SAG HARBOR"
@@ -1176,10 +1278,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 901,
-    "retweets": 124,
+    "likes": 913,
+    "retweets": 125,
     "replies": 11,
-    "engagement": 1149,
+    "engagement": 1163,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "11 years ago today... Future & The Weeknd — Low Life",
     "summary_en": "11 years ago today... Future & The Weeknd — Low Life"
@@ -1212,10 +1314,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 1088,
-    "retweets": 109,
-    "replies": 15,
-    "engagement": 1306,
+    "likes": 1142,
+    "retweets": 113,
+    "replies": 16,
+    "engagement": 1368,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Cardi B decorated her Christmas tree with books dedicated to each of her four kids. 🎄📚❤️",
     "summary_en": "Cardi B decorated her Christmas tree with books dedicated to each of her four kids. 🎄📚❤️"
@@ -1248,10 +1350,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 2725,
-    "retweets": 256,
-    "replies": 39,
-    "engagement": 3237,
+    "likes": 2814,
+    "retweets": 267,
+    "replies": 40,
+    "engagement": 3348,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "2 years ago today, Tyler, The Creator dropped his Kendrick Lamar remix ‘THAT GUY’ 🔥",
     "summary_en": "2 years ago today, Tyler, The Creator dropped his Kendrick Lamar remix ‘THAT GUY’ 🔥"
@@ -1284,10 +1386,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 466,
-    "retweets": 37,
-    "replies": 5,
-    "engagement": 540,
+    "likes": 733,
+    "retweets": 57,
+    "replies": 8,
+    "engagement": 847,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Us refreshing for that new Frank Ocean project 😭",
     "summary_en": "Us refreshing for that new Frank Ocean project 😭"
@@ -1326,10 +1428,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 429,
-    "retweets": 20,
-    "replies": 9,
-    "engagement": 469,
+    "likes": 441,
+    "retweets": 22,
+    "replies": 10,
+    "engagement": 485,
     "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
     "title_en": "Happy 25th Birthday to Burberry Erry‼️🎉",
     "summary_en": "Happy 25th Birthday to Burberry Erry‼️🎉"
@@ -1479,10 +1581,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 2904,
-    "retweets": 267,
+    "likes": 2938,
+    "retweets": 272,
     "replies": 22,
-    "engagement": 3438,
+    "engagement": 3482,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "quote": {
       "author_name": "Kurrco",
@@ -1561,10 +1663,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 156,
+    "likes": 160,
     "retweets": 21,
     "replies": 8,
-    "engagement": 198,
+    "engagement": 202,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Meek Mill takes aim at DJ Akademiks on the new track \"AK47.",
     "summary_en": "Meek Mill takes aim at DJ Akademiks on the new track \"AK47.\" After teasing the song for the past few days, the Philadelphia rapper dropped the track directed at his nemesis on Friday (Dec. 25). Meek has some pointed bars"
@@ -1597,10 +1699,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 640,
+    "likes": 645,
     "retweets": 70,
     "replies": 9,
-    "engagement": 780,
+    "engagement": 785,
     "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
     "title_en": "Merry Christmas‼️🎄",
     "summary_en": "Merry Christmas‼️🎄"
@@ -1710,10 +1812,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 6241,
-    "retweets": 1027,
-    "replies": 180,
-    "engagement": 8295,
+    "likes": 6299,
+    "retweets": 1037,
+    "replies": 181,
+    "engagement": 8373,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "6 years ago today, Playboi Carti released his second studio album, 'Whole Lotta Red' 🩸 Favor...",
     "summary_en": "6 years ago today, Playboi Carti released his second studio album, 'Whole Lotta Red' 🩸 Favorite tracks on the album?"
@@ -1752,10 +1854,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 829,
-    "retweets": 57,
+    "likes": 842,
+    "retweets": 58,
     "replies": 5,
-    "engagement": 943,
+    "engagement": 958,
     "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
     "title_en": "Playboi Carti dropped 'Whole Lotta Red' 6 years ago today‼️🎄",
     "summary_en": "Playboi Carti dropped 'Whole Lotta Red' 6 years ago today‼️🎄"
@@ -1799,10 +1901,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 543,
-    "retweets": 45,
+    "likes": 768,
+    "retweets": 62,
     "replies": 5,
-    "engagement": 633,
+    "engagement": 892,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Playboi Carti — Whole Lotta Red 🧛‍♂️ 6 years ago today…",
     "summary_en": "Playboi Carti — Whole Lotta Red 🧛‍♂️ 6 years ago today…"
@@ -1840,10 +1942,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 170,
+    "likes": 173,
     "retweets": 21,
     "replies": 9,
-    "engagement": 212,
+    "engagement": 215,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Six years ago today, Playboi Carti released Whole Lotta Red 💽 What's your top three on here?",
     "summary_en": "Six years ago today, Playboi Carti released Whole Lotta Red 💽 What's your top three on here?"
@@ -1923,10 +2025,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 522,
-    "retweets": 35,
+    "likes": 546,
+    "retweets": 38,
     "replies": 25,
-    "engagement": 592,
+    "engagement": 622,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Boston Richey hints that he's done tricking on women \"Mr pay for shit dead… \" 💸👀",
     "summary_en": "Boston Richey hints that he's done tricking on women \"Mr pay for shit dead… \" 💸👀"
@@ -1989,10 +2091,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 831,
-    "retweets": 77,
-    "replies": 93,
-    "engagement": 985,
+    "likes": 847,
+    "retweets": 78,
+    "replies": 96,
+    "engagement": 1003,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Wallo is going viral after fans say he raps just like Chrisean Rock on his new song 👀😭",
     "summary_en": "Wallo is going viral after fans say he raps just like Chrisean Rock on his new song 👀😭"
@@ -2036,10 +2138,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 591,
-    "retweets": 23,
-    "replies": 18,
-    "engagement": 637,
+    "likes": 828,
+    "retweets": 32,
+    "replies": 22,
+    "engagement": 892,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "Westside Gunn takes more shots at Freddie Gibbs by comparing their estimated net worths on G...",
     "summary_en": "Westside Gunn takes more shots at Freddie Gibbs by comparing their estimated net worths on Google just hours after saying he had “no smoke” with him: \"f*ck this Rap shit u rap waaaaaay better than me but wat about everyt"
@@ -2072,10 +2174,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 37,
+    "likes": 40,
     "retweets": 9,
     "replies": 3,
-    "engagement": 55,
+    "engagement": 58,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "A 'real-life Grinch' stole almost all the Christmas toys meant for 1,700 children from a Dal...",
     "summary_en": "A 'real-life Grinch' stole almost all the Christmas toys meant for 1,700 children from a Dallas church and left without a trace. 🎄💔"
@@ -2118,10 +2220,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 2622,
-    "retweets": 93,
-    "replies": 63,
-    "engagement": 2808,
+    "likes": 2999,
+    "retweets": 105,
+    "replies": 67,
+    "engagement": 3209,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "Nine Vicious' new project 'DECARNIN' was seemingly submitted to streaming services 👀 \"LOADED\"",
     "summary_en": "Nine Vicious' new project 'DECARNIN' was seemingly submitted to streaming services 👀 \"LOADED\""
@@ -2154,11 +2256,11 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
-    "likes": 77,
+    "likes": 80,
     "retweets": 8,
     "replies": 0,
-    "engagement": 93,
+    "engagement": 96,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Merry Christmas y'all 💝🎄🎁",
     "summary_en": "Merry Christmas y'all 💝🎄🎁"
   },
@@ -2196,10 +2298,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 479,
-    "retweets": 15,
-    "replies": 30,
-    "engagement": 509,
+    "likes": 751,
+    "retweets": 21,
+    "replies": 41,
+    "engagement": 793,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Ant & Lu’s Top 10 Rap Albums of 2026 💿",
     "summary_en": "Ant & Lu’s Top 10 Rap Albums of 2026 💿"
@@ -2356,10 +2458,10 @@
       "X快讯"
     ],
     "author_name": "OnThinIce",
-    "likes": 556,
-    "retweets": 22,
+    "likes": 561,
+    "retweets": 23,
     "replies": 8,
-    "engagement": 600,
+    "engagement": 607,
     "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
     "title_en": "Drake has started following underscores on Instagram 👀",
     "summary_en": "Drake has started following underscores on Instagram 👀"
@@ -2506,10 +2608,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 559,
-    "retweets": 13,
-    "replies": 14,
-    "engagement": 585,
+    "likes": 798,
+    "retweets": 26,
+    "replies": 17,
+    "engagement": 850,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "Pz' has now surpassed 3 MILLION monthly listeners on Spotify 📈",
     "summary_en": "Pz' has now surpassed 3 MILLION monthly listeners on Spotify 📈"
@@ -2688,12 +2790,2389 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 836,
-    "retweets": 54,
+    "likes": 837,
+    "retweets": 55,
     "replies": 12,
-    "engagement": 944,
+    "engagement": 947,
     "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
     "title_en": "NEW SNIPPET FROM LIL UZI VERT‼️🚨",
     "summary_en": "NEW SNIPPET FROM LIL UZI VERT‼️🚨"
+  },
+  {
+    "id": "https://x.com/OnThinlce/status/2136254353929535492",
+    "title": "Ye 与 Bianca Censori 将于 12 月 26 日发布他们的婚礼纪录片",
+    "url": "https://x.com/OnThinlce/status/2136254353929535492",
+    "source": "@OnThinlce",
+    "source_type": "x",
+    "published_at": "2026-12-25T00:15:02+00:00",
+    "summary": "Ye 与 Bianca Censori 计划在 12 月 26 日正式发布其婚礼短片/纪录片。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136253537457717248/img/ZoftrAKzqTZdfO0N.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Ye 与 Bianca Censori 将于 12 月 26 日发布他们的婚礼纪录片 🫂",
+        "content_en": "Ye & Bianca Censori will be releasing their wedding film on December 26th 🫂"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136253537457717248/img/ZoftrAKzqTZdfO0N.jpg",
+        "alt": "@OnThinlce 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "OnThinIce",
+    "likes": 76,
+    "retweets": 8,
+    "replies": 0,
+    "engagement": 92,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
+    "title_en": "Ye & Bianca Censori will be releasing their wedding film on December 26th 🫂",
+    "summary_en": "Ye & Bianca Censori will be releasing their wedding film on December 26th 🫂"
+  },
+  {
+    "id": "https://x.com/RedMedia_us/status/2136249714613903371",
+    "title": "据报道 Beyoncé 将在专辑发布后不久官宣 ACT III 巡演",
+    "url": "https://x.com/RedMedia_us/status/2136249714613903371",
+    "source": "@RedMedia_us",
+    "source_type": "x",
+    "published_at": "2026-12-24T23:56:36+00:00",
+    "summary": "根据某些流行乐内幕人士的爆料，Beyoncé 预计将在新专辑发布后不久正式宣布 ACT III 巡演计划。",
+    "image": "https://pbs.twimg.com/media/HaV7yPwXYAAeqFI.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "据某些 Pop Insider 报道，Beyoncé 将在专辑发布后不久宣布 ACT III 巡演。",
+        "content_en": "Beyoncé's will announce ACT III tour shortly after the album release according to reports by some Pop Insider."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaV7yPwXYAAeqFI.jpg?name=orig",
+        "alt": "@RedMedia_us 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Red Media",
+    "likes": 1872,
+    "retweets": 121,
+    "replies": 18,
+    "engagement": 2114,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
+    "title_en": "Beyoncé's will announce ACT III tour shortly after the album release according to reports by...",
+    "summary_en": "Beyoncé's will announce ACT III tour shortly after the album release according to reports by some Pop Insider."
+  },
+  {
+    "id": "https://x.com/OnThinlce/status/2136243580637458437",
+    "title": "LIL UZI VERT 全新未发布片段释出！",
+    "url": "https://x.com/OnThinlce/status/2136243580637458437",
+    "source": "@OnThinlce",
+    "source_type": "x",
+    "published_at": "2026-12-24T23:32:13+00:00",
+    "summary": "说唱歌手 Lil Uzi Vert 释出了全新的音乐片段/Demo 预览。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136243363917774848/img/xHO9q5xD4Xxn8G81.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "LIL UZI VERT"
+      },
+      {
+        "type": "text",
+        "content": "全新片段！ 🚨",
+        "content_en": "NEW SNIPPET! 🚨"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136243363917774848/img/xHO9q5xD4Xxn8G81.jpg",
+        "alt": "@OnThinlce 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "OnThinIce",
+    "likes": 313,
+    "retweets": 18,
+    "replies": 3,
+    "engagement": 349,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
+    "title_en": "LIL UZI VERT NEW SNIPPET! 🚨",
+    "summary_en": "LIL UZI VERT NEW SNIPPET! 🚨"
+  },
+  {
+    "id": "https://x.com/DailyLoud/status/2136236729862660549",
+    "title": "DoorDash 被称为“Dot”的自动送货机器人在爆红视频中走上街头",
+    "url": "https://x.com/DailyLoud/status/2136236729862660549",
+    "source": "@DailyLoud",
+    "source_type": "x",
+    "published_at": "2026-12-24T23:05:00+00:00",
+    "summary": "DoorDash 的自动送货机器人“Dot”近期在网络爆红视频中频频现身街头。DoorDash AI 研究团队发布了一张预热信息，暗示这支不断壮大的机器人车队即将到来。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136195864825630720/img/q9--YJIzfmgyJ1VY.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "DoorDash 的自动送货机器人被称为“Dot”，它们正在走上街头的病毒式视频中引起轰动。",
+        "content_en": "DoorDash’s autonomous delivery robots, known as “Dot,” are taking over the streets in viral footage."
+      },
+      {
+        "type": "text",
+        "content": "DoorDash AI 研究团队发布了一条预热消息，展示了不断壮大的车队：“即将登陆你附近的城市。”",
+        "content_en": "DoorDash AI Research teased the growing fleet with a message: “Coming soon to a city near you.”"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136195864825630720/img/q9--YJIzfmgyJ1VY.jpg",
+        "alt": "@DailyLoud 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Daily Loud",
+    "likes": 1281,
+    "retweets": 162,
+    "replies": 115,
+    "engagement": 1605,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
+    "title_en": "DoorDash’s autonomous delivery robots, known as “Dot,” are taking over the streets in viral...",
+    "summary_en": "DoorDash’s autonomous delivery robots, known as “Dot,” are taking over the streets in viral footage. DoorDash AI Research teased the growing fleet with a message: “Coming soon to a city near you.”"
+  },
+  {
+    "id": "https://x.com/XXL/status/2136235488856219718",
+    "title": "Travis Scott 在 2013 年 XXL Freshman Cypher 中的说唱段落",
+    "url": "https://x.com/XXL/status/2136235488856219718",
+    "source": "@XXL",
+    "source_type": "x",
+    "published_at": "2026-12-24T23:00:04+00:00",
+    "summary": "重温 Travis Scott 在 2013 年 Freshman Cypher 里的经典说唱表现。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2134678290082238464/img/C7Lz1qGsnqWLTs8W.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Travis Scott 的 2013 年 Freshman Cypher 经典说唱段落 🌵🔥",
+        "content_en": "Travis Scott's 2013 Freshman Cypher verse 🌵🔥"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2134678290082238464/img/C7Lz1qGsnqWLTs8W.jpg",
+        "alt": "@XXL 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "XXL Magazine",
+    "likes": 753,
+    "retweets": 81,
+    "replies": 21,
+    "engagement": 915,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
+    "title_en": "Travis Scott's 2013 Freshman Cypher verse 🌵🔥",
+    "summary_en": "Travis Scott's 2013 Freshman Cypher verse 🌵🔥"
+  },
+  {
+    "id": "https://x.com/DailyLoud/status/2136234212634120616",
+    "title": "BenDaDonnn 用无人机秀给母亲送上惊喜，宣布她正式退休",
+    "url": "https://x.com/DailyLoud/status/2136234212634120616",
+    "source": "@DailyLoud",
+    "source_type": "x",
+    "published_at": "2026-12-24T22:55:00+00:00",
+    "summary": "BenDaDonnn 通过一场感人的无人机秀给母亲送上惊喜，宣布她正式退休且再也不用工作了。仅仅几分钟后，Drake 更进一步，宣布将为她购买一栋全新的房子作为圣诞惊喜。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136221873629286401/img/TzcRuLKle9WMtzRn.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "BenDaDonnn 用一场感人的无人机秀给母亲送上惊喜，宣布她正式退休且再也不用工作了。",
+        "content_en": "BenDaDonnn surprises his mom with an emotional drone show announcing that she’s officially retired and will never have to work again."
+      },
+      {
+        "type": "text",
+        "content": "仅仅几分钟后，Drake 更进一步，宣布将为她购买一栋全新的房子作为圣诞惊喜。",
+        "content_en": "Just minutes later, Drake takes the Christmas surprise even further by announcing he’s buying her a brand-new home."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136221873629286401/img/TzcRuLKle9WMtzRn.jpg",
+        "alt": "@DailyLoud 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Daily Loud",
+    "likes": 2416,
+    "retweets": 150,
+    "replies": 37,
+    "engagement": 2716,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
+    "title_en": "BenDaDonnn surprises his mom with an emotional drone show announcing that she’s officially r...",
+    "summary_en": "BenDaDonnn surprises his mom with an emotional drone show announcing that she’s officially retired and will never have to work again. Just minutes later, Drake takes the Christmas surprise even further by announcing he’s"
+  },
+  {
+    "id": "https://x.com/XXL/status/2136232029339480105",
+    "title": "Ye 分享婚礼现场视频，Bianca Censori 致敬苏美尔女神",
+    "url": "https://x.com/XXL/status/2136232029339480105",
+    "source": "@XXL",
+    "source_type": "x",
+    "published_at": "2026-12-24T22:46:19+00:00",
+    "summary": "Ye 分享了婚礼现场的画面，其中包括 Bianca Censori 对苏美尔女神的致敬。在周末举办了为期两天的婚礼活动后，Ye 和 Bianca 于周四（12月24日）在社交媒体上分享了典礼的片段。",
+    "image": "https://pbs.twimg.com/media/HaVrnDGXEAAOcEA.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Ye 分享了婚礼现场的画面，其中包括 Bianca Censori 对苏美尔女神的致敬。",
+        "content_en": "Ye shares footage from his wedding, including Bianca Censori’s tribute to a Sumerian goddess."
+      },
+      {
+        "type": "text",
+        "content": "在周末举办了为期两天的婚礼活动后，Ye 和 Bianca 于周四（12月24日）在社交媒体上分享了典礼的片段。在其中一段视频中，七层白色面纱从天花板依次落下，露出了站在舞台上身穿白裙的 Bianca。",
+        "content_en": "Following his two-day wedding event over the weekend, Ye and Bianca shared footage from the ceremony on social media on Thursday (Dec. 24). In one video, seven white veils fall from the ceiling to the floor in succession, revealing Bianca standing on a stage in a white dress."
+      },
+      {
+        "type": "text",
+        "content": "“她脱下了七层面纱，以此向苏美尔爱与战争女神 Inanna 致敬，”Ye 在视频下方配文写道。“这是我们婚礼上的一个表演。”",
+        "content_en": "“She shed seven veils in homage to Inanna the Sumerian goddess of love and war,” Ye captioned the clip. “A performance from our wedding.”"
+      },
+      {
+        "type": "text",
+        "content": "第二段视频显示 Ye 正站在舞台上，伴随着柔和的音乐，Bianca 被护送到他身边。随后两人相拥，天花板上飘落着玫瑰花瓣。",
+        "content_en": "A second video shows Ye standing on stage, while Bianca is being escorted to him as soft music plays. They then embrace while rose petals fall from the ceiling."
+      },
+      {
+        "type": "text",
+        "content": "“万物皆爱，”Bianca 在该片段下配文道。",
+        "content_en": "“All is love,” Bianca captioned the clip."
+      },
+      {
+        "type": "text",
+        "content": "Ye 和 Bianca 最初于 2022 年 12 月结婚，但直到现在才举办婚礼。这场众星云集的活动吸引了 Big Sean、2 Chainz、Ty Dolla $ign、Consequence 等人出席。",
+        "content_en": "Ye and Bianca originally wed in December of 2022 but never had a wedding until now. The star-studded event was attended by Big Sean, 2 Chainz, Ty Dolla $ign, Consequence and others."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVrnDGXEAAOcEA.jpg?name=orig",
+        "alt": "@XXL 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVrsURWQAAl1rt.jpg?name=orig",
+        "alt": "@XXL 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136231946422280192/img/znx8zhOKXbAb7UUM.jpg",
+        "alt": "@XXL 视频封面",
+        "media_kind": "video"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136231975253921792/img/wMWwph2UD1becJ42.jpg",
+        "alt": "@XXL 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "XXL Magazine",
+    "likes": 813,
+    "retweets": 67,
+    "replies": 19,
+    "engagement": 947,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
+    "title_en": "Ye shares footage from his wedding, including Bianca Censori’s tribute to a Sumerian goddess.",
+    "summary_en": "Ye shares footage from his wedding, including Bianca Censori’s tribute to a Sumerian goddess. Following his two-day wedding event over the weekend, Ye and Bianca shared footage from the ceremony on social media on Thursd"
+  },
+  {
+    "id": "https://x.com/DailyLoud/status/2136229179771527301",
+    "title": "Yung Miami 在尼日利亚拉各斯大白天被拍到离开夜店引发热议",
+    "url": "https://x.com/DailyLoud/status/2136229179771527301",
+    "source": "@DailyLoud",
+    "source_type": "x",
+    "published_at": "2026-12-24T22:35:00+00:00",
+    "summary": "Yung Miami 在尼日利亚拉各斯大白天被拍到离开夜店后在网络走红，据报道称她直到早上 6 点后依然在外面狂欢。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136221134764855296/img/9Tp7jeT2qyFZ14dA.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Yung Miami 在尼日利亚拉各斯大白天被拍到离开夜店后在网络走红，据报道称她直到早上 6 点后依然在外面狂欢。",
+        "content_en": "Yung Miami goes viral after being spotted leaving a nightclub in Lagos, Nigeria in broad daylight — with reports claiming she was still outside after 6 AM 🎉😂"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136221134764855296/img/9Tp7jeT2qyFZ14dA.jpg",
+        "alt": "@DailyLoud 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Daily Loud",
+    "likes": 9282,
+    "retweets": 539,
+    "replies": 91,
+    "engagement": 10360,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
+    "title_en": "Yung Miami goes viral after being spotted leaving a nightclub in Lagos, Nigeria in broad day...",
+    "summary_en": "Yung Miami goes viral after being spotted leaving a nightclub in Lagos, Nigeria in broad daylight — with reports claiming she was still outside after 6 AM 🎉😂"
+  },
+  {
+    "id": "https://x.com/OnThinlce/status/2136226577725976794",
+    "title": "Frank Ocean 旗下品牌 HOMER 联手 Prada 打造 America Cups 鞋款首度曝光",
+    "url": "https://x.com/OnThinlce/status/2136226577725976794",
+    "source": "@OnThinlce",
+    "source_type": "x",
+    "published_at": "2026-12-24T22:24:39+00:00",
+    "summary": "Frank Ocean 旗下品牌 HOMER 与 Prada 合作推出的 America Cups 鞋款首度曝光。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136196026646310912/img/01GdgCA1g2XKjvGw.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Frank Ocean 旗下品牌 HOMER 与 Prada 合作推出的 America Cups 鞋款首度曝光。",
+        "content_en": "First look at Frank Ocean’s HOMER’s collaboration with Prada on their America Cups 👞"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136196026646310912/img/01GdgCA1g2XKjvGw.jpg",
+        "alt": "@OnThinlce 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "OnThinIce",
+    "likes": 100,
+    "retweets": 5,
+    "replies": 0,
+    "engagement": 110,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
+    "title_en": "First look at Frank Ocean’s HOMER’s collaboration with Prada on their America Cups 👞",
+    "summary_en": "First look at Frank Ocean’s HOMER’s collaboration with Prada on their America Cups 👞"
+  },
+  {
+    "id": "https://x.com/Rap/status/2136224751265964402",
+    "title": "明天就是圣诞节了！",
+    "url": "https://x.com/Rap/status/2136224751265964402",
+    "source": "@Rap",
+    "source_type": "x",
+    "published_at": "2026-12-24T22:17:24+00:00",
+    "summary": "明天就是圣诞节了！",
+    "image": "https://pbs.twimg.com/media/HaVlFmCWQAAUi5Q.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "明天就是圣诞节了！",
+        "content_en": "Tomorrow is Christmas Day‼️🎄"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVlFmCWQAAUi5Q.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVlFmGXAAEobdr.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "RapTV",
+    "likes": 1224,
+    "retweets": 52,
+    "replies": 12,
+    "engagement": 1328,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
+    "title_en": "Tomorrow is Christmas Day‼️🎄",
+    "summary_en": "Tomorrow is Christmas Day‼️🎄"
+  },
+  {
+    "id": "https://x.com/DailyLoud/status/2136224146409619577",
+    "title": "Kodak Black 在家乡佛罗里达州蓬帕诺比奇独自骑四轮车兜风",
+    "url": "https://x.com/DailyLoud/status/2136224146409619577",
+    "source": "@DailyLoud",
+    "source_type": "x",
+    "published_at": "2026-12-24T22:15:00+00:00",
+    "summary": "Kodak Black 被目击独自在佛罗里达州家乡蓬帕诺比奇的街头骑着四轮车兜风，享受美好时光。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136173207036030976/img/IFJaEgv0j2L-k59P.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Kodak Black 被目击独自在佛罗里达州家乡蓬帕诺比奇的街头骑着四轮车兜风，享受美好时光",
+        "content_en": "Kodak Black was seen cruising through the streets of his hometown, Pompano Beach, Florida, riding a four-wheeler solo and enjoying"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136173207036030976/img/IFJaEgv0j2L-k59P.jpg",
+        "alt": "@DailyLoud 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Daily Loud",
+    "likes": 5095,
+    "retweets": 352,
+    "replies": 43,
+    "engagement": 5799,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
+    "title_en": "Kodak Black was seen cruising through the streets of his hometown, Pompano Beach, Florida, r...",
+    "summary_en": "Kodak Black was seen cruising through the streets of his hometown, Pompano Beach, Florida, riding a four-wheeler solo and enjoying"
+  },
+  {
+    "id": "https://x.com/OnThinlce/status/2136221902482096244",
+    "title": "Frank Ocean 导演处女作暂定名为 'Philly Wards'",
+    "url": "https://x.com/OnThinlce/status/2136221902482096244",
+    "source": "@OnThinlce",
+    "source_type": "x",
+    "published_at": "2026-12-24T22:06:05+00:00",
+    "summary": "Frank Ocean 的导演处女作暂定名为 'Philly Wards' 🚨 该长片电影将由 Portal Pictures US 和 Frank 自己的公司 Remoh LLC 共同制作 🎬",
+    "image": "https://pbs.twimg.com/media/HaVif4vbsAAelMQ.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Frank Ocean 的导演处女作暂定名为 'Philly Wards' 🚨",
+        "content_en": "Frank Ocean's directorial debut is tentatively titled 'Philly Wards' 🚨"
+      },
+      {
+        "type": "text",
+        "content": "该长片电影将由 Portal Pictures US 和 Frank 自己的公司 Remoh LLC 共同制作 🎬",
+        "content_en": "The feature film is attached to Portal Pictures US and Frank's own company, Remoh LLC 🎬"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVif4vbsAAelMQ.jpg?name=orig",
+        "alt": "@OnThinlce 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "OnThinIce",
+    "likes": 994,
+    "retweets": 22,
+    "replies": 11,
+    "engagement": 1038,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
+    "title_en": "Frank Ocean's directorial debut is tentatively titled 'Philly Wards' 🚨 The feature film is a...",
+    "summary_en": "Frank Ocean's directorial debut is tentatively titled 'Philly Wards' 🚨 The feature film is attached to Portal Pictures US and Frank's own company, Remoh LLC 🎬"
+  },
+  {
+    "id": "https://x.com/DailyLoud/status/2136221630330245536",
+    "title": "Deshae Frost 的母亲自曝曾为给孩子买礼物而假装改信伊斯兰教",
+    "url": "https://x.com/DailyLoud/status/2136221630330245536",
+    "source": "@DailyLoud",
+    "source_type": "x",
+    "published_at": "2026-12-24T22:05:00+00:00",
+    "summary": "Deshae Frost 的母亲透露，她曾在圣诞节期间假装改信伊斯兰教并佩戴头巾，因为当时她穷得买不起给孩子们的礼物。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136213855722438656/img/ltZ2Ytf8rTf0l__h.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Deshae Frost 的母亲透露，她曾在圣诞节期间假装改信伊斯兰教并佩戴头巾，因为当时她穷得买不起给孩子们的礼物。",
+        "content_en": "Deshae Frost’s mom reveals she once pretended to convert to Islam and wore a hijab around Christmas because she was so broke she couldn’t afford gifts for her kids."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136213855722438656/img/ltZ2Ytf8rTf0l__h.jpg",
+        "alt": "@DailyLoud 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Daily Loud",
+    "likes": 620,
+    "retweets": 39,
+    "replies": 21,
+    "engagement": 698,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
+    "title_en": "Deshae Frost’s mom reveals she once pretended to convert to Islam and wore a hijab around Ch...",
+    "summary_en": "Deshae Frost’s mom reveals she once pretended to convert to Islam and wore a hijab around Christmas because she was so broke she couldn’t afford gifts for her kids."
+  },
+  {
+    "id": "https://x.com/hiphopcnation/status/2136221207418847238",
+    "title": "这位女子正极力争取成为 Nick Cannon 的第七位孩子母亲",
+    "url": "https://x.com/hiphopcnation/status/2136221207418847238",
+    "source": "@hiphopcnation",
+    "source_type": "x",
+    "published_at": "2026-12-24T22:03:19+00:00",
+    "summary": "这位女子正极力争取成为 Nick Cannon 的第七位孩子母亲，并列出了她对 Nick 的所有要求！👀“我唯一的请求就是你能支持我的演艺和音乐事业。”",
+    "image": "https://pbs.twimg.com/media/HaVhugFWoAAR8Gz.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "这位女子正极力争取成为 Nick Cannon 的第七位孩子母亲，并列出了她对 Nick 的所有要求！👀",
+        "content_en": "This woman is really making a case to become Nick Cannon’s No. 7 baby mama, and she’s laid out all her requirements for Nick! 👀"
+      },
+      {
+        "type": "text",
+        "content": "“我唯一的请求就是你能支持我的演艺和音乐事业。”",
+        "content_en": "“All I ask is that you support me in my acting and music career.”"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVhugFWoAAR8Gz.jpg?name=orig",
+        "alt": "@hiphopcnation 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136221049821843456/img/vKTE1MmcshCXbw1b.jpg",
+        "alt": "@hiphopcnation 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HIPHOP CROWN NATION",
+    "likes": 21,
+    "retweets": 16,
+    "replies": 4,
+    "engagement": 53,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
+    "title_en": "This woman is really making a case to become Nick Cannon’s No.",
+    "summary_en": "This woman is really making a case to become Nick Cannon’s No. 7 baby mama, and she’s laid out all her requirements for Nick! 👀 “All I ask is that you support me in my acting and music career.”"
+  },
+  {
+    "id": "https://x.com/DailyLoud/status/2136218793034535050",
+    "title": "阿根廷五名男孩持枪抢劫了一名46岁女性的汽车",
+    "url": "https://x.com/DailyLoud/status/2136218793034535050",
+    "source": "@DailyLoud",
+    "source_type": "x",
+    "published_at": "2026-12-24T21:53:43+00:00",
+    "summary": "据报道，在阿根廷拉努斯，有五名男孩抢劫了一名 46 岁女性的汽车，其中两人持枪并威胁她如果不下车就杀死她。据信几名嫌疑人年龄都在 12 岁以下，其中年龄最小的据报年仅 10 岁。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136130715309768704/img/9f8NCEKALpzIYJad.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "据报道，在阿根廷拉努斯，有五名男孩抢劫了一名 46 岁女性的汽车，其中两人持枪并威胁她如果不下车就杀死她。",
+        "content_en": "Five boys reportedly robbed a 46-year-old woman of her car in Lanús, Argentina, with two of them armed and threatening to kill her if she didn’t get out."
+      },
+      {
+        "type": "text",
+        "content": "据信几名嫌疑人年龄都在 12 岁以下，其中年龄最小的据报年仅 10 岁。",
+        "content_en": "Several of the suspects are believed to be under 12, with the youngest reportedly just 10 years old."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136130715309768704/img/9f8NCEKALpzIYJad.jpg",
+        "alt": "@DailyLoud 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Daily Loud",
+    "likes": 321,
+    "retweets": 55,
+    "replies": 21,
+    "engagement": 431,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
+    "title_en": "Five boys reportedly robbed a 46-year-old woman of her car in Lanús, Argentina, with two of...",
+    "summary_en": "Five boys reportedly robbed a 46-year-old woman of her car in Lanús, Argentina, with two of them armed and threatening to kill her if she didn’t get out. Several of the suspects are believed to be under 12, with the youn"
+  },
+  {
+    "id": "https://x.com/mymixtapez/status/2136213883228733910",
+    "title": "Deshae Frost的母亲透露她曾因买不起圣诞礼物而改信伊斯兰教",
+    "url": "https://x.com/mymixtapez/status/2136213883228733910",
+    "source": "@mymixtapez",
+    "source_type": "x",
+    "published_at": "2026-12-24T21:34:13+00:00",
+    "summary": "Deshae Frost的母亲爆料称，她做过最穷酸的事就是为了不给孩子们买圣诞礼物而改信伊斯兰教。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136213855722438656/img/ltZ2Ytf8rTf0l__h.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Deshae Frost的母亲爆料称，她做过最穷酸的事就是为了不给孩子们买圣诞礼物而改信伊斯兰教。",
+        "content_en": "Deshae Frost’s mom reveals the brokest thing she ever did was convert to Islam because she couldn’t afford to buy her kids Christmas gifts. 🎁🎄"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136213855722438656/img/ltZ2Ytf8rTf0l__h.jpg",
+        "alt": "@mymixtapez 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "My Mixtapez",
+    "likes": 32,
+    "retweets": 4,
+    "replies": 1,
+    "engagement": 40,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
+    "title_en": "Deshae Frost’s mom reveals the brokest thing she ever did was convert to Islam because she c...",
+    "summary_en": "Deshae Frost’s mom reveals the brokest thing she ever did was convert to Islam because she couldn’t afford to buy her kids Christmas gifts. 🎁🎄"
+  },
+  {
+    "id": "https://x.com/Rap/status/2136210459804201061",
+    "title": "GTA 6在24小时内的吸金能力超过了Spider-Man全年全球票房",
+    "url": "https://x.com/Rap/status/2136210459804201061",
+    "source": "@Rap",
+    "source_type": "x",
+    "published_at": "2026-12-24T21:20:37+00:00",
+    "summary": "GTA 6在短短24小时内赚到的钱，超过了《Spider-Man: Brand New Day》全年全球总票房。",
+    "image": "https://pbs.twimg.com/media/HaVYDiLXIAAvIvN.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "GTA 6在短短24小时内赚到的钱，超过了《Spider-Man: Brand New Day》全年全球总票房。",
+        "content_en": "GTA 6 made more money in 24 hours than ‘Spider-Man: Brand New Day’ made at the worldwide box office all year 🤯"
+      },
+      {
+        "type": "text",
+        "content": "▪️GTA 6 — 37.9亿美元 ▪️Spider-Man — 25亿美元",
+        "content_en": "▪️GTA 6 — $3.79 billion ▪️Spider-Man — $2.5 billion"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVYDiLXIAAvIvN.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVYDiIW4AA4g2R.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "RapTV",
+    "likes": 1868,
+    "retweets": 77,
+    "replies": 18,
+    "engagement": 2022,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
+    "title_en": "GTA 6 made more money in 24 hours than ‘Spider-Man: Brand New Day’ made at the worldwide box...",
+    "summary_en": "GTA 6 made more money in 24 hours than ‘Spider-Man: Brand New Day’ made at the worldwide box office all year 🤯 ▪️GTA 6 — $3.79 billion ▪️Spider-Man — $2.5 billion"
+  },
+  {
+    "id": "https://x.com/XXL/status/2136207735435771966",
+    "title": "Westside Gunn称自己爱所有人除了Freddie Gibbs",
+    "url": "https://x.com/XXL/status/2136207735435771966",
+    "source": "@XXL",
+    "source_type": "x",
+    "published_at": "2026-12-24T21:09:47+00:00",
+    "summary": "Westside Gunn在声称自己对地下说唱的影响力超过Roc Marciano的同时，表示除了Freddie Gibbs之外他对所有人都有爱。",
+    "image": "https://pbs.twimg.com/media/HaVVnPEWAAAnKTJ.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Westside Gunn表示，除了Freddie Gibbs之外他对所有人都有爱，并争辩称自己对地下说唱的影响力比Roc Marciano更大。",
+        "content_en": "Westside Gunn says he has love for everyone except Freddie Gibbs while arguing that he’s had a bigger impact on underground hip-hop than Roc Marciano."
+      },
+      {
+        "type": "text",
+        "content": "Gunn在Instagram评论中写道：“我爱除了Freddie Gibbs之外的所有人🤣🤣。”",
+        "content_en": "“I love EVERYBODY except Freddie Gibbs 🤣🤣,” Gunn wrote in an Instagram comment."
+      },
+      {
+        "type": "text",
+        "content": "Gibbs随后似乎在X上进行了回击，写道：“我的客串是你整个目录里最热门的歌。”",
+        "content_en": "Gibbs seemingly fired back on X, writing, “My feature is the top song in your entire catalog.”"
+      },
+      {
+        "type": "text",
+        "content": "Gibbs指的可能正是Gunn于2020年发布的单曲《$500 Ounces》，该曲同样有Roc Marciano的参与。",
+        "content_en": "Gibbs could be referring to Gunn’s 2020 track “$500 Ounces,” which also features Roc Marciano."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVVnPEWAAAnKTJ.jpg?name=orig",
+        "alt": "@XXL 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVVnO8WQAEXe_S.jpg?name=orig",
+        "alt": "@XXL 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVVnO-WoAEFqY8.jpg?name=orig",
+        "alt": "@XXL 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "XXL Magazine",
+    "likes": 178,
+    "retweets": 26,
+    "replies": 10,
+    "engagement": 230,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
+    "title_en": "Westside Gunn says he has love for everyone except Freddie Gibbs while arguing that he’s had...",
+    "summary_en": "Westside Gunn says he has love for everyone except Freddie Gibbs while arguing that he’s had a bigger impact on underground hip-hop than Roc Marciano. “I love EVERYBODY except Freddie Gibbs 🤣🤣,” Gunn wrote in an Instagra"
+  },
+  {
+    "id": "https://x.com/XXL/status/2136205286486737384",
+    "title": "2026年会被人们铭记的歌曲是___________",
+    "url": "https://x.com/XXL/status/2136205286486737384",
+    "source": "@XXL",
+    "source_type": "x",
+    "published_at": "2026-12-24T21:00:03+00:00",
+    "summary": "网友探讨2026年最具代表性的歌曲将会是哪首。",
+    "image": null,
+    "image_type": "none",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "2026年会被人们铭记的歌曲是___________",
+        "content_en": "The song 2026 will be remembered for is ___________"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "XXL Magazine",
+    "likes": 79,
+    "retweets": 5,
+    "replies": 37,
+    "engagement": 89,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
+    "title_en": "The song 2026 will be remembered for is ___________",
+    "summary_en": "The song 2026 will be remembered for is ___________"
+  },
+  {
+    "id": "https://x.com/OnThinlce/status/2136199534174986691",
+    "title": "传闻Frank Ocean新专辑名为Fiona并将于明日独家上线",
+    "url": "https://x.com/OnThinlce/status/2136199534174986691",
+    "source": "@OnThinlce",
+    "source_type": "x",
+    "published_at": "2026-12-24T20:37:12+00:00",
+    "summary": "据总部位于奥斯汀和纽约的制作机构radpeople透露，Frank Ocean的新专辑名为《Fiona》，并将于明日作为Apple Music独家专辑推出。",
+    "image": "https://pbs.twimg.com/media/HaVOJ6UbEAAKlzP.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "据总部位于德克萨斯州奥斯汀和纽约的制作机构radpeople透露，Frank Ocean的下一张专辑名为《Fiona》。",
+        "content_en": "According to radpeople, a production agency based out of Austin, Texas & New York, Frank Ocean’s next album is titled ‘Fiona’ 🤔"
+      },
+      {
+        "type": "text",
+        "content": "他们报道称，该专辑将于明天作为Apple Music的独家内容发布。",
+        "content_en": "They report that the album will arrive TOMORROW as an Apple Music exclusive."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVOJ6UbEAAKlzP.jpg?name=orig",
+        "alt": "@OnThinlce 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVOJ6VbYAA9JnW.jpg?name=orig",
+        "alt": "@OnThinlce 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "OnThinIce",
+    "likes": 3434,
+    "retweets": 106,
+    "replies": 49,
+    "engagement": 3646,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
+    "title_en": "According to radpeople, a production agency based out of Austin, Texas & New York, Frank Oce...",
+    "summary_en": "According to radpeople, a production agency based out of Austin, Texas & New York, Frank Ocean’s next album is titled ‘Fiona’ 🤔 They report that the album will arrive TOMORROW as an Apple Music exclusive."
+  },
+  {
+    "id": "https://x.com/Rap/status/2136188785700528136",
+    "title": "A$AP Rocky 的全新专辑夺得 Billboard 200 榜首",
+    "url": "https://x.com/Rap/status/2136188785700528136",
+    "source": "@Rap",
+    "source_type": "x",
+    "published_at": "2026-12-24T19:54:29+00:00",
+    "summary": "A$AP Rocky 在 2026 年迎来了他十多年来的首张 Billboard 200 冠军专辑，《DON’T BE DUMB》成为了他职业生涯中的第三张公告牌冠军大碟。",
+    "image": "https://pbs.twimg.com/media/HaVEYJwWAAAtPx0.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "A$AP Rocky 在 2026 年赢得了他十多年来的第一张 Billboard 200 冠军专辑‼️",
+        "content_en": "A$AP Rocky earned his first Billboard 200 #1 album in over a decade in 2026‼️"
+      },
+      {
+        "type": "text",
+        "content": "《DON’T BE DUMB》成为了他的第三张登顶排行榜的专辑。",
+        "content_en": "‘DON’T BE DUMB’ became his third chart-topping album."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVEYJwWAAAtPx0.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVEYJyXYAAXvn9.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "RapTV",
+    "likes": 732,
+    "retweets": 47,
+    "replies": 9,
+    "engagement": 826,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
+    "title_en": "A$AP Rocky earned his first Billboard 200 #1 album in over a decade in 2026‼️ ‘DON’T BE DUMB...",
+    "summary_en": "A$AP Rocky earned his first Billboard 200 #1 album in over a decade in 2026‼️ ‘DON’T BE DUMB’ became his third chart-topping album."
+  },
+  {
+    "id": "https://x.com/hiphopcnation/status/2136186401490415952",
+    "title": "T.I. 近期公开发表对圣诞节的质疑",
+    "url": "https://x.com/hiphopcnation/status/2136186401490415952",
+    "source": "@hiphopcnation",
+    "source_type": "x",
+    "published_at": "2026-12-24T19:45:01+00:00",
+    "summary": "T.I. 最近频繁吐槽圣诞节并直言“那玩意儿不是真的”，他认为 12 月 25 日并非耶稣的真实生日，并称传统的节日故事为“弥天大谎”。",
+    "image": "https://pbs.twimg.com/media/HaVBdg9XoAAYjV5.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "T.I. 最近几天一直在痛陈关于圣诞节的看法：“那玩意儿不是真的。”",
+        "content_en": "T.I. has been going off about Christmas a lot in recent days: “That Sh*t Ain’t Real.”"
+      },
+      {
+        "type": "text",
+        "content": "TIP 辩称 12 月 25 日并不是耶稣真正的历史诞生日，并称传统的节日故事是“一个该死的谎言”。",
+        "content_en": "TIP argued that December 25 is not the actual historical birthdate of Jesus Christ and called the traditional holiday story “a damn lie.”"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaVBdg9XoAAYjV5.jpg?name=orig",
+        "alt": "@hiphopcnation 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136185573563842560/img/orjUpvwIGg0JNbw_.jpg",
+        "alt": "@hiphopcnation 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HIPHOP CROWN NATION",
+    "likes": 13,
+    "retweets": 15,
+    "replies": 2,
+    "engagement": 43,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
+    "title_en": "T.I. has been going off about Christmas a lot in recent days: “That Sh*t Ain’t Real.",
+    "summary_en": "T.I. has been going off about Christmas a lot in recent days: “That Sh*t Ain’t Real.” TIP argued that December 25 is not the actual historical birthdate of Jesus Christ and called the traditional holiday story “a damn li"
+  },
+  {
+    "id": "https://x.com/rapalert6/status/2136180492240318912",
+    "title": "关于《Money 4 Christmas》MV 中人物的猜测",
+    "url": "https://x.com/rapalert6/status/2136180492240318912",
+    "source": "@rapalert6",
+    "source_type": "x",
+    "published_at": "2026-12-24T19:21:32+00:00",
+    "summary": "作者猜测这可能源于人们讨论《Money 4 Christmas》MV 里出现的是不是 Raven。",
+    "image": "https://pbs.twimg.com/media/HaUObEOaEAEYrd2.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "我一直在想这事是不是因为有人说《Money 4 Christmas》MV 里那是 Raven。",
+        "content_en": "I wonder if this came from people saying that was Raven in the Money 4 Christmas vid."
+      },
+      {
+        "type": "text",
+        "content": "引用 @ChloeBailey：sat down with the 1 & only Raven Symoné & Miranda to talk all fun things 🎄❤️ watch our episode now!"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaUObEOaEAEYrd2.jpg?name=orig",
+        "alt": "@ChloeBailey 引用推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Rap Alert",
+    "likes": 145,
+    "retweets": 3,
+    "replies": 2,
+    "engagement": 151,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
+    "quote": {
+      "author_name": "Chlöe",
+      "handle": "@ChloeBailey",
+      "avatar": "https://pbs.twimg.com/profile_images/2042266420353138688/GyZ1ozeB_200x200.jpg",
+      "text": "sat down with the 1 & only Raven Symoné & Miranda to talk all fun things 🎄❤️ watch our episode now!",
+      "url": "https://x.com/ChloeBailey/status/2136129463280951460",
+      "images": [
+        "https://pbs.twimg.com/media/HaUObEOaEAEYrd2.jpg?name=orig"
+      ]
+    },
+    "title_en": "I wonder if this came from people saying that was Raven in the Money 4 Christmas vid.",
+    "summary_en": "I wonder if this came from people saying that was Raven in the Money 4 Christmas vid."
+  },
+  {
+    "id": "https://x.com/RedMedia_us/status/2136158149711188221",
+    "title": "Red Media 评选 2026 年度最佳着装名人",
+    "url": "https://x.com/RedMedia_us/status/2136158149711188221",
+    "source": "@RedMedia_us",
+    "source_type": "x",
+    "published_at": "2026-12-24T17:52:45+00:00",
+    "summary": "Red Media 公布了 2026 年度最佳着装名人榜单，Cardi B、Zendaya 和 Rihanna 分别位列前三位。",
+    "image": "https://pbs.twimg.com/media/HaUogkGXAAAAmTh.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Red Media 的 2026 年度最佳着装名人：",
+        "content_en": "Red Media's Best Dressed Celebrities of 2026:"
+      },
+      {
+        "type": "text",
+        "content": "1. Cardi B 2. Zendaya 3. Rihanna 4.Olandria Carthen 5. Osas Ighodaro 6. Beyoncé 7. Ariana Grande 8. Wisdom Kaye 9.Anok Yai 10. Megan Thee Stallion"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaUogkGXAAAAmTh.jpg?name=orig",
+        "alt": "@RedMedia_us 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Red Media",
+    "likes": 4266,
+    "retweets": 678,
+    "replies": 69,
+    "engagement": 5622,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
+    "title_en": "Red Media's Best Dressed Celebrities of 2026: 1.",
+    "summary_en": "Red Media's Best Dressed Celebrities of 2026: 1. Cardi B 2. Zendaya 3. Rihanna 4.Olandria Carthen 5. Osas Ighodaro 6. Beyoncé 7. Ariana Grande 8. Wisdom Kaye 9.Anok Yai 10. Megan Thee Stallion"
+  },
+  {
+    "id": "https://x.com/Rap/status/2136149587303776761",
+    "title": "用数据盘点 Ye 的 2026 年表现",
+    "url": "https://x.com/Rap/status/2136149587303776761",
+    "source": "@Rap",
+    "source_type": "x",
+    "published_at": "2026-12-24T17:18:44+00:00",
+    "summary": "数据盘点显示 Ye 在 2026 年取得了亮眼成绩，包括芝加哥两场演出斩获 2980 万美元票房，并成为 Billboard 年度巡演榜单上票房收入第二高的说唱歌手。",
+    "image": "https://pbs.twimg.com/media/HaUgukPXYAAb_6g.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "用数字盘点 Ye 的 2026 年：👀",
+        "content_en": "Ye’s 2026 in numbers: 👀"
+      },
+      {
+        "type": "text",
+        "content": "▪️芝加哥两场演出总票房达 2980 万美元 ▪️阿灵顿单场演出票房达 1640 万美元 ▪️Billboard 年度巡演榜单上票房收入第二高的说唱歌手 ▪️7 月份 RIAA 认证销量达到 2.71 亿单位",
+        "content_en": "▪️$29.8M grossed across two Chicago shows ▪️$16.4M grossed from one Arlington show ▪️Second highest-grossing rapper on Billboard’s year-end touring chart ▪️Reached 271M RIAA-certified units in July"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaUgukPXYAAb_6g.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "RapTV",
+    "likes": 391,
+    "retweets": 40,
+    "replies": 12,
+    "engagement": 471,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2127870913894895616/c9jo0PUU_200x200.jpg",
+    "title_en": "Ye’s 2026 in numbers: 👀 ▪️$29.",
+    "summary_en": "Ye’s 2026 in numbers: 👀 ▪️$29.8M grossed across two Chicago shows ▪️$16.4M grossed from one Arlington show ▪️Second highest-grossing rapper on Billboard’s year-end touring chart ▪️Reached 271M RIAA-certified units in Jul"
+  },
+  {
+    "id": "https://x.com/HotNewHipHop/status/2136148952793633062",
+    "title": "Drake 职业生涯首次荣登 Billboard 年度 Hot 100 词曲作者榜首",
+    "url": "https://x.com/HotNewHipHop/status/2136148952793633062",
+    "source": "@HotNewHipHop",
+    "source_type": "x",
+    "published_at": "2026-12-24T17:16:12+00:00",
+    "summary": "Drake 在 2026 年迎来了又一项职业生涯里程碑，首次在年末登上 Billboard Hot 100 词曲作者榜第一名。他在这一年里共有 45 首上榜歌曲带有他的词曲创作署名。",
+    "image": "https://pbs.twimg.com/media/HaUgELhXMAAqsZe.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "又迎来 Drake 的一项荣誉…… 🏆",
+        "content_en": "Another day, another Drake accolade... 🏆"
+      },
+      {
+        "type": "text",
+        "content": "在其职业生涯中首次，Drake 在年末荣登 Billboard Hot 100 词曲作者榜榜首‼️他在 2026 年共有 45 首上榜歌曲带有他的词曲创作署名 ✍🏾🔥",
+        "content_en": "For the first time in his career, Drake finishes the year as Billboard's #1 Hot 100 songwriter‼️ He racked up writing credits on 45 charting songs in 2026 ✍🏾🔥"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaUgELhXMAAqsZe.jpg?name=orig",
+        "alt": "@HotNewHipHop 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaUgELhWMAAHOcQ.jpg?name=orig",
+        "alt": "@HotNewHipHop 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HotNewHipHop",
+    "likes": 802,
+    "retweets": 75,
+    "replies": 9,
+    "engagement": 952,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
+    "title_en": "Another day, another Drake accolade.",
+    "summary_en": "Another day, another Drake accolade... 🏆 For the first time in his career, Drake finishes the year as Billboard's #1 Hot 100 songwriter‼️ He racked up writing credits on 45 charting songs in 2026 ✍🏾🔥"
+  },
+  {
+    "id": "https://x.com/rapalert6/status/2136130200454967699",
+    "title": "祝大家圣诞快乐",
+    "url": "https://x.com/rapalert6/status/2136130200454967699",
+    "source": "@rapalert6",
+    "source_type": "x",
+    "published_at": "2026-12-24T16:01:41+00:00",
+    "summary": "节日快乐",
+    "image": "https://pbs.twimg.com/media/HaUPGM0aAAAgvRY.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "圣诞快乐",
+        "content_en": "Merry Christmas"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaUPGM0aAAAgvRY.jpg?name=orig",
+        "alt": "@rapalert6 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Rap Alert",
+    "likes": 258,
+    "retweets": 58,
+    "replies": 7,
+    "engagement": 374,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
+    "title_en": "Merry Christmas",
+    "summary_en": "Merry Christmas"
+  },
+  {
+    "id": "https://x.com/2Cool2Blog/status/2136118075657490774",
+    "title": "Beyond the Jam: The Complete Series - Space Jam 纪录片",
+    "url": "https://x.com/2Cool2Blog/status/2136118075657490774",
+    "source": "@2Cool2Blog",
+    "source_type": "x",
+    "published_at": "2026-12-24T15:13:31+00:00",
+    "summary": "观看 Space Jam 纪录片《Beyond the Jam: The Complete Series》。",
+    "image": null,
+    "image_type": "none",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Beyond the Jam: The Complete Series - Space Jam 纪录片 https://youtu.be/JxHc0t0EDiA?si=CpvjDQI3sjfrQj_y",
+        "content_en": "Beyond the Jam: The Complete Series - Space Jam documentary https://youtu.be/JxHc0t0EDiA?si=CpvjDQI3sjfrQj_y"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "2Cool2Blog",
+    "likes": 3,
+    "retweets": 3,
+    "replies": 0,
+    "engagement": 9,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
+    "title_en": "Beyond the Jam: The Complete Series - Space Jam documentary https://youtu.",
+    "summary_en": "Beyond the Jam: The Complete Series - Space Jam documentary https://youtu.be/JxHc0t0EDiA?si=CpvjDQI3sjfrQj_y"
+  },
+  {
+    "id": "https://x.com/2Cool2Blog/status/2136117516825186531",
+    "title": "Bam Adebayo 认为 Mixtape 时期的 Lil Wayne 就像是他这一代的 Tupac",
+    "url": "https://x.com/2Cool2Blog/status/2136117516825186531",
+    "source": "@2Cool2Blog",
+    "source_type": "x",
+    "published_at": "2026-12-24T15:11:17+00:00",
+    "summary": "Bam Adebayo 表示，Mixtape 时期的 Lil Wayne 在他这一代人心中有着和 Tupac 一样的地位。",
+    "image": "https://pbs.twimg.com/media/HaUDhs6XgAAWIrJ.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Bam Adebayo 觉得 Mixtape 时期的 Lil Wayne 就像是他这一代的 Tupac 👀",
+        "content_en": "Bam Adebayo feels like mixtape Lil Wayne is like his generations Tupac 👀"
+      },
+      {
+        "type": "text",
+        "content": "(Via @Rjeff24)"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaUDhs6XgAAWIrJ.jpg",
+        "alt": "@2Cool2Blog 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "2Cool2Blog",
+    "likes": 180,
+    "retweets": 30,
+    "replies": 2,
+    "engagement": 240,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
+    "title_en": "Bam Adebayo feels like mixtape Lil Wayne is like his generations Tupac 👀 (Via @Rjeff24)",
+    "summary_en": "Bam Adebayo feels like mixtape Lil Wayne is like his generations Tupac 👀 (Via @Rjeff24)"
+  },
+  {
+    "id": "https://x.com/RedMedia_us/status/2136065057041596487",
+    "title": "盘点史上最伟大的 10 首圣诞热门单曲",
+    "url": "https://x.com/RedMedia_us/status/2136065057041596487",
+    "source": "@RedMedia_us",
+    "source_type": "x",
+    "published_at": "2026-12-24T11:42:50+00:00",
+    "summary": "这份榜单盘点并排名了史上最出色的 10 首圣诞节热门金曲，其中包括 Ariana Grande、Wham!、Mariah Carey 等巨星的经典作品。",
+    "image": null,
+    "image_type": "none",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "盘点史上最伟大的 10 首圣诞热门单曲 🎄 🎁：",
+        "content_en": "Ranking The Top 10 Best Christmas hits ever released 🎄 🎁:"
+      },
+      {
+        "type": "text",
+        "content": "1. Santa Tell Me - Ariana Grande 2. Last Christmas - Wham! 3. Jingle Bells- Bobby Helms 4. Rockin' Around The Christmas Tree - Brenda Lee 5. Holly Jolly Christmas - Michael Bublé 6. All I Want For Christmas Is You - Mariah Carey 7. Feliz Navidad- José Feliciano 8. It's The Most Wonderful Time - Andy Williams 9. Santa Baby- Laufey 10. Carol of Bells - John Williams"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Red Media",
+    "likes": 163,
+    "retweets": 19,
+    "replies": 11,
+    "engagement": 201,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
+    "title_en": "Ranking The Top 10 Best Christmas hits ever released 🎄 🎁: 1.",
+    "summary_en": "Ranking The Top 10 Best Christmas hits ever released 🎄 🎁: 1. Santa Tell Me - Ariana Grande 2. Last Christmas - Wham! 3. Jingle Bells- Bobby Helms 4. Rockin' Around The Christmas Tree - Brenda Lee 5. Holly Jolly Christmas"
+  },
+  {
+    "id": "https://x.com/rapalert6/status/2135955376252285162",
+    "title": "2008年Teyana Taylor与Drake在Lil Wayne的“A Milli”MV片场",
+    "url": "https://x.com/rapalert6/status/2135955376252285162",
+    "source": "@rapalert6",
+    "source_type": "x",
+    "published_at": "2026-12-24T04:27:00+00:00",
+    "summary": "这张老照片展示了2008年Teyana Taylor与Drake在Lil Wayne热门单曲“A Milli”音乐录影带拍摄现场的珍贵画面。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2135955343137968128/img/nz8o3rXXV4ZuWi3I.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "2008年Teyana Taylor与Drake在Lil Wayne的“A Milli”MV片场。",
+        "content_en": "Teyana Taylor and Drake on set of Lil Wayne’s “A Milli” video in 2008."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2135955343137968128/img/nz8o3rXXV4ZuWi3I.jpg",
+        "alt": "@rapalert6 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Rap Alert",
+    "likes": 404,
+    "retweets": 50,
+    "replies": 4,
+    "engagement": 504,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
+    "title_en": "Teyana Taylor and Drake on set of Lil Wayne’s “A Milli” video in 2008.",
+    "summary_en": "Teyana Taylor and Drake on set of Lil Wayne’s “A Milli” video in 2008."
+  },
+  {
+    "id": "https://x.com/RedMedia_us/status/2135908890935975943",
+    "title": "传闻称Jay-Z将起诉经常攻击Roc Nation的Nicki Minaj粉丝",
+    "url": "https://x.com/RedMedia_us/status/2135908890935975943",
+    "source": "@RedMedia_us",
+    "source_type": "x",
+    "published_at": "2026-12-24T01:22:17+00:00",
+    "summary": "Jay-Z关注了一名长期攻击Roc Nation并散布虚假消息的Nicki Minaj粉丝，有传言称一场巨额诉讼即将到来。部分Barbz在声称不怕Jay-Z起诉后，现在开始删掉关于他的推文。",
+    "image": "https://pbs.twimg.com/media/HaRFzSUW0AA2CLy.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Jay-Z关注了一名专门攻击Roc Nation并散布关于他们假新闻的Nicki Minaj粉丝。",
+        "content_en": "Jay-Z has followed a fan of Nicki Minaj who specialises in attacking Roc Nation and spreading fake news about them."
+      },
+      {
+        "type": "text",
+        "content": "有传言称一场大规模的诉讼即将来临。",
+        "content_en": "Rumors say a massive lawsuit is coming."
+      },
+      {
+        "type": "text",
+        "content": "一些Barbz在声称她们不害怕他起诉她们和她们的女王后，现在开始删除关于Jay的推文。",
+        "content_en": "Some Barbz are now deleting their tweets about Jay after claiming they were not scared of him suing them and their queen."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaRFzSUW0AA2CLy.jpg?name=orig",
+        "alt": "@RedMedia_us 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaRFzwEWwAA19E_.jpg?name=orig",
+        "alt": "@RedMedia_us 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Red Media",
+    "likes": 2762,
+    "retweets": 250,
+    "replies": 90,
+    "engagement": 3262,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
+    "title_en": "Jay-Z has followed a fan of Nicki Minaj who specialises in attacking Roc Nation and spreadin...",
+    "summary_en": "Jay-Z has followed a fan of Nicki Minaj who specialises in attacking Roc Nation and spreading fake news about them. Rumors say a massive lawsuit is coming. Some Barbz are now deleting their tweets about Jay after claimin"
+  },
+  {
+    "id": "https://x.com/RollingStone/status/2135901455219577179",
+    "title": "Travis Scott与《Grand Theft Auto VI》演员Manni L. Perez合作新MV",
+    "url": "https://x.com/RollingStone/status/2135901455219577179",
+    "source": "@RollingStone",
+    "source_type": "x",
+    "published_at": "2026-12-24T00:52:44+00:00",
+    "summary": "Travis Scott携手在《Grand Theft Auto VI》中饰演Lucia Caminos的Manni L. Perez，共同出演了他的新歌“Burn This Shit Down”MV。",
+    "image": "https://cdn-images.dzcdn.net/images/artist/8d8316146026d7e6ce377e314536df62/1000x1000-000000-80-0-0.jpg",
+    "image_type": "artist_photo",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Travis Scott与在《Grand Theft Auto VI》中饰演Lucia Caminos的Manni L. Perez合作了其新歌“Burn This Shit Down”的MV。 https://www.rollingstone.com/music/music-news/travis-scott-manni-l-perez-burn-this-shit-down-video-gta-vi-1235683365/",
+        "content_en": "Travis Scott teamed up with Manni L. Perez, who plays Lucia Caminos in 'Grand Theft Auto VI,' for his new \"Burn This Shit Down\" video. https://www.rollingstone.com/music/music-news/travis-scott-manni-l-perez-burn-this-shit-down-video-gta-vi-1235683365/"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Rolling Stone",
+    "likes": 56,
+    "retweets": 8,
+    "replies": 4,
+    "engagement": 72,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
+    "title_en": "Travis Scott teamed up with Manni L.",
+    "summary_en": "Travis Scott teamed up with Manni L. Perez, who plays Lucia Caminos in 'Grand Theft Auto VI,' for his new \"Burn This Shit Down\" video. https://www.rollingstone.com/music/music-news/travis-scott-manni-l-perez-burn-this-sh"
+  },
+  {
+    "id": "https://x.com/RedMedia_us/status/2135889475762811028",
+    "title": "福布斯将Cardi B的巡演评为2026年塑造音乐行业的十大事件之一",
+    "url": "https://x.com/RedMedia_us/status/2135889475762811028",
+    "source": "@RedMedia_us",
+    "source_type": "x",
+    "published_at": "2026-12-24T00:05:08+00:00",
+    "summary": "《福布斯》将Cardi B的“Little Miss Drama Tour”评为塑造2026年音乐格局的十大时刻之一。评论指出，她等到第二张专辑才开启体育馆巡演的决定得到了回报。",
+    "image": "https://pbs.twimg.com/media/HaQ0JUZXMAAqvUP.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "《福布斯》将Cardi B的“Little Miss Drama Tour”评为塑造2026年音乐的十大时刻之一。",
+        "content_en": "Forbes names Cardi B's 'Little Miss Drama Tour' as one of the top 10 moments that shaped music 2026."
+      },
+      {
+        "type": "text",
+        "content": "“Cardi一直等到她的第二张专辑才开启体育馆巡演。这得到了回报。在多年关于她是否能撑起全长主打演出阵容的质疑之后，这场巡演给出了答案。”",
+        "content_en": "“Cardi waited until her second album to mount an arena run. It paid off. After years of questions about whether she could carry a full-length headline set, the tour answered them.”"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaQ0JUZXMAAqvUP.jpg?name=orig",
+        "alt": "@RedMedia_us 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaQ0J7bXAAAR0kb.jpg?name=orig",
+        "alt": "@RedMedia_us 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Red Media",
+    "likes": 724,
+    "retweets": 111,
+    "replies": 5,
+    "engagement": 946,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
+    "title_en": "Forbes names Cardi B's 'Little Miss Drama Tour' as one of the top 10 moments that shaped mus...",
+    "summary_en": "Forbes names Cardi B's 'Little Miss Drama Tour' as one of the top 10 moments that shaped music 2026. “Cardi waited until her second album to mount an arena run. It paid off. After years of questions about whether she cou"
+  },
+  {
+    "id": "https://x.com/hiphopcnation/status/2135877398717510084",
+    "title": "Shareef公开吐槽老爸Shaq：别给年轻女孩发私信",
+    "url": "https://x.com/hiphopcnation/status/2135877398717510084",
+    "source": "@hiphopcnation",
+    "source_type": "x",
+    "published_at": "2026-12-23T23:17:09+00:00",
+    "summary": "Shareef公开调侃并劝告父亲Shaq，让他别再给跟他儿子同龄的年轻女孩发私信。他开玩笑说父亲的年龄限制应该在50岁以上。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2135877256715096064/img/fXekksJkDaYD5Vy7.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Shareef管教了自己的老爸，告诉SHAQ别再给女孩发私信了；那可是他儿子年龄段的人。💀",
+        "content_en": "Shareef checked his dad, told SHAQ to stop DM’ing girls; that’s his son’s age. 💀"
+      },
+      {
+        "type": "text",
+        "content": "“你的年龄限制是50岁及以上……别再给27、28岁的年轻女孩发私信了；再往下的小妹妹们都归我。你都50岁以上了。”",
+        "content_en": "“Your age limit 50 and up… Stop DMing the young girls, 27 and 28; below that's all, me. You're 50 and up.”"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2135877256715096064/img/fXekksJkDaYD5Vy7.jpg",
+        "alt": "@hiphopcnation 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HIPHOP CROWN NATION",
+    "likes": 20,
+    "retweets": 18,
+    "replies": 5,
+    "engagement": 56,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
+    "title_en": "Shareef checked his dad, told SHAQ to stop DM’ing girls; that’s his son’s age.",
+    "summary_en": "Shareef checked his dad, told SHAQ to stop DM’ing girls; that’s his son’s age. 💀 “Your age limit 50 and up… Stop DMing the young girls, 27 and 28; below that's all, me. You're 50 and up.”"
+  },
+  {
+    "id": "https://x.com/HipHopNation/status/2135873140353822923",
+    "title": "2026年专辑阵容二选一，你只能保留哪一张？",
+    "url": "https://x.com/HipHopNation/status/2135873140353822923",
+    "source": "@HipHopNation",
+    "source_type": "x",
+    "published_at": "2026-12-23T23:00:13+00:00",
+    "summary": "在这份2026年的专辑阵容中，没有绝对稳妥的选择。你只能保留其中一张，会选哪个？",
+    "image": "https://pbs.twimg.com/media/HaQlTU4WsAEw3wE.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "没有绝对安全的回答 👀 这份 2026 年的专辑阵容里你只能保留一张。你会选哪一张？",
+        "content_en": "No safe answers 👀 You can only keep one album from this 2026 lineup. Which one are you choosing?"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaQlTU4WsAEw3wE.jpg?name=orig",
+        "alt": "This image features a promotional graphic from Hip Hop Nation. It asks which album you would choose to keep. Four album covers are displayed: \"Iceman\" by Drake, \"The Fall-Off\" by J. Cole, \"Octane\" by Don Toliver, and \"Casino\" by Baby Keem.",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Hip Hop Nation",
+    "likes": 1,
+    "retweets": 0,
+    "replies": 0,
+    "engagement": 1,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1721997387810357248/OgJajAW8_200x200.jpg",
+    "title_en": "No safe answers 👀 You can only keep one album from this 2026 lineup.",
+    "summary_en": "No safe answers 👀 You can only keep one album from this 2026 lineup. Which one are you choosing?"
+  },
+  {
+    "id": "https://x.com/rapalert6/status/2135865613893685648",
+    "title": "Belly Gang Kushington公开认可亚特兰大说唱歌手Yung Wolf",
+    "url": "https://x.com/rapalert6/status/2135865613893685648",
+    "source": "@rapalert6",
+    "source_type": "x",
+    "published_at": "2026-12-23T22:30:19+00:00",
+    "summary": "Belly Gang Kushington发文力挺亚特兰大同行Yung Wolf，称赞他不仅在街头有声望，而且为人非常可靠。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2135814643721318401/img/hx8AJr42RXPCWwur.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Belly Gang Kushington 表示支持同为亚特兰大说唱歌手的 Yung Wolf",
+        "content_en": "Belly Gang Kushington shows Co-signs Fellow Atlanta Rapper Yung Wolf"
+      },
+      {
+        "type": "text",
+        "content": "“你知道那种感觉吗？就像你听说某个说唱歌手很牛，觉得他在街头很有分量，结果等你真正见到他时，却发现名不副实；但这位兄弟不一样，他是那种真正靠谱的年轻硬汉。”",
+        "content_en": "“Yk like how you’ll know a rapper and be like damn he got the streets then you meet him and it be like it be flaw, like nah homie really a solid young n***a.”"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2135814643721318401/img/hx8AJr42RXPCWwur.jpg",
+        "alt": "@rapalert6 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Rap Alert",
+    "likes": 37,
+    "retweets": 9,
+    "replies": 2,
+    "engagement": 55,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
+    "title_en": "Belly Gang Kushington shows Co-signs Fellow Atlanta Rapper Yung Wolf “Yk like how you’ll kno...",
+    "summary_en": "Belly Gang Kushington shows Co-signs Fellow Atlanta Rapper Yung Wolf “Yk like how you’ll know a rapper and be like damn he got the streets then you meet him and it be like it be flaw, like nah homie really a solid young "
+  },
+  {
+    "id": "https://x.com/2Cool2Blog/status/2135854499067543920",
+    "title": "Swizz Beatz送给儿子一辆全新的法拉利作为生日惊喜",
+    "url": "https://x.com/2Cool2Blog/status/2135854499067543920",
+    "source": "@2Cool2Blog",
+    "source_type": "x",
+    "published_at": "2026-12-23T21:46:09+00:00",
+    "summary": "Swizz Beatz为儿子准备了一份豪车大礼，送上一辆全新的法拉利庆祝生日。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2135854476204343296/img/yMc2b4oqs726RJfj.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Swizz Beatz 送给儿子一辆全新的 Ferrari 作为生日礼物 👀🔥",
+        "content_en": "Swizz Beatz surprised his son with a brand new Ferrari for his birthday 👀🔥"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2135854476204343296/img/yMc2b4oqs726RJfj.jpg",
+        "alt": "@2Cool2Blog 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "2Cool2Blog",
+    "likes": 1811,
+    "retweets": 145,
+    "replies": 25,
+    "engagement": 2101,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
+    "title_en": "Swizz Beatz surprised his son with a brand new Ferrari for his birthday 👀🔥",
+    "summary_en": "Swizz Beatz surprised his son with a brand new Ferrari for his birthday 👀🔥"
+  },
+  {
+    "id": "https://x.com/HotNewHipHop/status/2135846725537677579",
+    "title": "2027年有望成为说唱界的大年",
+    "url": "https://x.com/HotNewHipHop/status/2135846725537677579",
+    "source": "@HotNewHipHop",
+    "source_type": "x",
+    "published_at": "2026-12-23T21:15:16+00:00",
+    "summary": "随着多位说唱巨星暗示将有新作品问世，2027年有望成为嘻哈音乐爆发的一年。点击下方链接查看我们期待在2027年发片艺人盘点。",
+    "image": "https://pbs.twimg.com/media/HaQNRw-XoAALhTR.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "2027年极有可能是嘻哈音乐极为重磅的一年，该流派中一些最大牌的艺人已经暗示他们将有新音乐问世 👀",
+        "content_en": "2027 has the potential to be a massive year for hip-hop, with some of the genre’s biggest names hinting that they have new music on the way 👀"
+      },
+      {
+        "type": "text",
+        "content": "点击下方链接，看看我们希望哪些艺人在2027年发行新专辑 🔗⬇️",
+        "content_en": "Head to the link below to see which artists we hope will drop new albums in 2027 🔗⬇️"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaQNRw-XoAALhTR.jpg?name=orig",
+        "alt": "@HotNewHipHop 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HotNewHipHop",
+    "likes": 40,
+    "retweets": 5,
+    "replies": 4,
+    "engagement": 50,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
+    "title_en": "2027 has the potential to be a massive year for hip-hop, with some of the genre’s biggest na...",
+    "summary_en": "2027 has the potential to be a massive year for hip-hop, with some of the genre’s biggest names hinting that they have new music on the way 👀 Head to the link below to see which artists we hope will drop new albums in 20"
+  },
+  {
+    "id": "https://x.com/HipHopNation/status/2135842996977316045",
+    "title": "Conway The Machine谈论尊重与态度",
+    "url": "https://x.com/HipHopNation/status/2135842996977316045",
+    "source": "@HipHopNation",
+    "source_type": "x",
+    "published_at": "2026-12-23T21:00:27+00:00",
+    "summary": "这一切远比外界的舆论叙事更重要。@WHOISCONWAY 明确表达了自己关于尊重、坚守立场以及保持爱与和平的态度。",
+    "image": "https://pbs.twimg.com/media/HaQJ4ksXUAA3QuX.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "这不仅仅是流言蜚语。@WHOISCONWAY 澄清了关于尊重、搞定生意以及保持热爱的种种传闻。",
+        "content_en": "It’s bigger than the narratives. @WHOISCONWAY sets the record straight on respect, standing on business, and keeping it all love."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaQJ4ksXUAA3QuX.jpg",
+        "alt": "@HipHopNation 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Hip Hop Nation",
+    "likes": 0,
+    "retweets": 0,
+    "replies": 0,
+    "engagement": 0,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1721997387810357248/OgJajAW8_200x200.jpg",
+    "title_en": "It’s bigger than the narratives.",
+    "summary_en": "It’s bigger than the narratives. @WHOISCONWAY sets the record straight on respect, standing on business, and keeping it all love."
+  },
+  {
+    "id": "https://x.com/hiphopcnation/status/2135839302718283908",
+    "title": "Joe Budden 称 Nick Cannon 为“变态”，指责其去心理治疗只是为了学习临床术语并以此作为武器",
+    "url": "https://x.com/hiphopcnation/status/2135839302718283908",
+    "source": "@hiphopcnation",
+    "source_type": "x",
+    "published_at": "2026-12-23T20:45:46+00:00",
+    "summary": "Joe Budden 在播客中炮轰 Nick Cannon，指责他做心理治疗不是为了真正改变自己，而是为了掌握临床术语并将其作为武器。他在新一期的 Joe Budden Podcast 中讨论了 Cannon 的 Netflix 新真人秀节目《Raising the Cannons》。",
+    "image": "https://pbs.twimg.com/media/HaQFV3KXcAAFFs6.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Joe Budden 称 Nick Cannon 为“变态”，指责其去心理治疗只是为了学习临床术语并将其作为武器，而不是真正地自我剖析和改善。",
+        "content_en": "Joe Budden calls Nick Cannon a “sicko” accusing him of attending therapy only to learn clinical terminology and use it as a weapon instead of genuinely working on himself."
+      },
+      {
+        "type": "text",
+        "content": "在最新一期的 Joe Budden Podcast 中，他谈到了 Cannon 的 Netflix 全新真人秀节目《Raising the Cannons》。",
+        "content_en": "New episode of Joe Budden Podcast, talks about Cannon’s new Netflix reality series, Raising the Cannons."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaQFV3KXcAAFFs6.jpg?name=orig",
+        "alt": "@hiphopcnation 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2135837996423274496/img/xTb6l0dgCs5GZk6A.jpg",
+        "alt": "@hiphopcnation 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HIPHOP CROWN NATION",
+    "likes": 27,
+    "retweets": 16,
+    "replies": 4,
+    "engagement": 59,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
+    "title_en": "Joe Budden calls Nick Cannon a “sicko” accusing him of attending therapy only to learn clini...",
+    "summary_en": "Joe Budden calls Nick Cannon a “sicko” accusing him of attending therapy only to learn clinical terminology and use it as a weapon instead of genuinely working on himself. New episode of Joe Budden Podcast, talks about C"
+  },
+  {
+    "id": "https://x.com/HotNewHipHop/status/2135830469753336134",
+    "title": "TRAVIS SCOTT 全新音乐录影带《BURN THIS SH*T DOWN》现已正式上线",
+    "url": "https://x.com/HotNewHipHop/status/2135830469753336134",
+    "source": "@HotNewHipHop",
+    "source_type": "x",
+    "published_at": "2026-12-23T20:10:40+00:00",
+    "summary": "Travis Scott 的全新音乐录影带《BURN THIS SH*T DOWN》现已正式发布，歌迷们可以前往观看。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2135830299820834816/img/1rx0NdsYDpEpDHYV.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "TRAVIS SCOTT"
+      },
+      {
+        "type": "text",
+        "content": "《BURN THIS SH*T DOWN》音乐录影带",
+        "content_en": "BURN THIS SH*T DOWN (MUSIC VIDEO)"
+      },
+      {
+        "type": "text",
+        "content": "现已正式上线 🎥",
+        "content_en": "OUT NOW 🎥"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2135830299820834816/img/1rx0NdsYDpEpDHYV.jpg",
+        "alt": "@HotNewHipHop 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HotNewHipHop",
+    "likes": 690,
+    "retweets": 97,
+    "replies": 9,
+    "engagement": 884,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
+    "title_en": "TRAVIS SCOTT BURN THIS SH*T DOWN (MUSIC VIDEO) OUT NOW 🎥",
+    "summary_en": "TRAVIS SCOTT BURN THIS SH*T DOWN (MUSIC VIDEO) OUT NOW 🎥"
+  },
+  {
+    "id": "https://x.com/hiphopcnation/status/2135824337546387694",
+    "title": "T.I. 与 “Tiny” Harris 惊喜发布包含 10 首歌曲的全新节日专辑《Tiny Harris Presents: A Harris Family Christmas》",
+    "url": "https://x.com/hiphopcnation/status/2135824337546387694",
+    "source": "@hiphopcnation",
+    "source_type": "x",
+    "published_at": "2026-12-23T19:46:18+00:00",
+    "summary": "T.I. 和 “Tiny” Harris 联手推出了一张全新的 10 曲节日专辑，名为《Tiny Harris Presents: A Harris Family Christmas》，为节日增添温馨氛围。",
+    "image": "https://pbs.twimg.com/media/HaP4r0vWEAAKUZ9.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "T.I. 与 “Tiny” Harris 发布了一张包含 10 首歌曲的完整节日专辑，名为“Tiny Harris Presents”: A Harris Family Christmas。🎁🎄",
+        "content_en": "T.I. & \"Tiny\" Harris released an entire 10-track holiday album titled “Tiny Harris Presents”: A Harris Family Christmas project. 🎁🎄"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaP4r0vWEAAKUZ9.jpg?name=orig",
+        "alt": "@hiphopcnation 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2135824080066551809/img/QrPryesMwez6IThg.jpg",
+        "alt": "@hiphopcnation 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HIPHOP CROWN NATION",
+    "likes": 96,
+    "retweets": 35,
+    "replies": 3,
+    "engagement": 166,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
+    "title_en": "T.I. & \"Tiny\" Harris released an entire 10-track holiday album titled “Tiny Harris Presents”...",
+    "summary_en": "T.I. & \"Tiny\" Harris released an entire 10-track holiday album titled “Tiny Harris Presents”: A Harris Family Christmas project. 🎁🎄"
+  },
+  {
+    "id": "https://x.com/HotNewHipHop/status/2135821864442175732",
+    "title": "Billboard 官方编辑团队评选 Tems 的单曲《What You Need》为 2026 年度最佳 R&B 歌曲",
+    "url": "https://x.com/HotNewHipHop/status/2135821864442175732",
+    "source": "@HotNewHipHop",
+    "source_type": "x",
+    "published_at": "2026-12-23T19:36:28+00:00",
+    "summary": "经过 Billboard 员工的官方评选，Tems 的热门单曲《What You Need》荣登 2026 年度最佳 R&B 歌曲榜首。",
+    "image": "https://pbs.twimg.com/media/HaP2qnKWQAEIaot.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Billboard 官方编辑团队正式将 Tems 的《What You Need》评为 2026 年度最佳 R&B 歌曲 🏆",
+        "content_en": "Billboard staff officially rank Tems’ “What You Need” as the Best R&B Song of 2026 🏆"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaP2qnKWQAEIaot.jpg?name=orig",
+        "alt": "@HotNewHipHop 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HotNewHipHop",
+    "likes": 87,
+    "retweets": 22,
+    "replies": 4,
+    "engagement": 131,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
+    "title_en": "Billboard staff officially rank Tems’ “What You Need” as the Best R&B Song of 2026 🏆",
+    "summary_en": "Billboard staff officially rank Tems’ “What You Need” as the Best R&B Song of 2026 🏆"
+  },
+  {
+    "id": "https://x.com/HotNewHipHop/status/2135807841906630767",
+    "title": "2 CHAINZ 与 CEELO GREEN 合作单曲《MONSTA》MV 现已正式发布",
+    "url": "https://x.com/HotNewHipHop/status/2135807841906630767",
+    "source": "@HotNewHipHop",
+    "source_type": "x",
+    "published_at": "2026-12-23T18:40:45+00:00",
+    "summary": "2 Chainz 携手 CeeLo Green 推出的全新合作单曲《MONSTA》音乐录影带现已正式与歌迷见面。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2135807668082151424/img/4t5vgts-XUAv3mo-.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "2 CHAINZ 和 CEELO GREEN",
+        "content_en": "2 CHAINZ CEELO GREEN"
+      },
+      {
+        "type": "text",
+        "content": "《MONSTA》音乐录影带",
+        "content_en": "MONSTA (MUSIC VIDEO)"
+      },
+      {
+        "type": "text",
+        "content": "现已正式上线 🎥",
+        "content_en": "OUT NOW 🎥"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2135807668082151424/img/4t5vgts-XUAv3mo-.jpg",
+        "alt": "@HotNewHipHop 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HotNewHipHop",
+    "likes": 573,
+    "retweets": 107,
+    "replies": 23,
+    "engagement": 787,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
+    "title_en": "2 CHAINZ CEELO GREEN MONSTA (MUSIC VIDEO) OUT NOW 🎥",
+    "summary_en": "2 CHAINZ CEELO GREEN MONSTA (MUSIC VIDEO) OUT NOW 🎥"
+  },
+  {
+    "id": "https://x.com/HotNewHipHop/status/2135794992690139419",
+    "title": "Looze Cannon 谈网络爆红与模仿之路",
+    "url": "https://x.com/HotNewHipHop/status/2135794992690139419",
+    "source": "@HotNewHipHop",
+    "source_type": "x",
+    "published_at": "2026-12-23T17:49:42+00:00",
+    "summary": "凭借神乎其神的 Michael Jackson 模仿秀和吸睛的 TikTok 直播，Looze Cannon 近年来迅速成为互联网上最具辨识度的红人之一 👀 来了解他的走红之路。",
+    "image": "https://pbs.twimg.com/media/HaPeOgwWgAAtPiY.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "凭借神乎其神的 Michael Jackson 模仿秀和吸睛的 TikTok 直播，Looze Cannon 近年来迅速成为互联网上最具辨识度的红人之一 👀",
+        "content_en": "Looze Cannon has quickly become one of the internet’s most recognizable personalities in recent years, thanks in part to his uncanny Michael Jackson impression and captivating TikTok livestreams 👀"
+      },
+      {
+        "type": "text",
+        "content": "点击下方链接了解他的网络成名之路 🔗⬇️",
+        "content_en": "Read all about his rise to online stardom at the link below 🔗⬇️"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaPeOgwWgAAtPiY.jpg?name=orig",
+        "alt": "@HotNewHipHop 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HotNewHipHop",
+    "likes": 17,
+    "retweets": 3,
+    "replies": 4,
+    "engagement": 23,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
+    "title_en": "Looze Cannon has quickly become one of the internet’s most recognizable personalities in rec...",
+    "summary_en": "Looze Cannon has quickly become one of the internet’s most recognizable personalities in recent years, thanks in part to his uncanny Michael Jackson impression and captivating TikTok livestreams 👀 Read all about his rise"
+  },
+  {
+    "id": "https://x.com/HotNewHipHop/status/2135776500292911122",
+    "title": "Erykah Badu 与 Jermaine Dupri 将荣获黑人音乐偶像奖",
+    "url": "https://x.com/HotNewHipHop/status/2135776500292911122",
+    "source": "@HotNewHipHop",
+    "source_type": "x",
+    "published_at": "2026-12-23T16:36:13+00:00",
+    "summary": "Erykah Badu 和 Jermaine Dupri 官方确认将于 2027 年 2 月 4 日在录音学院荣誉大奖（Recording Academy Honors）上荣获黑人音乐偶像奖（Black Music Icon Award）🏆",
+    "image": "https://pbs.twimg.com/media/HaPNaJWXUAAylf_.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Erykah Badu 和 Jermaine Dupri 官方确认将于 2027 年 2 月 4 日在录音学院荣誉大奖（Recording Academy Honors）上荣获黑人音乐偶像奖（Black Music Icon Award）🏆",
+        "content_en": "Erykah Badu & Jermaine Dupri are both officially set to receive the Black Music Icon Award during the Recording Academy Honors on February 4th, 2027 🏆"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaPNaJWXUAAylf_.jpg?name=orig",
+        "alt": "@HotNewHipHop 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaPNaJTXgAAgY-6.jpg?name=orig",
+        "alt": "@HotNewHipHop 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HotNewHipHop",
+    "likes": 60,
+    "retweets": 16,
+    "replies": 5,
+    "engagement": 92,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
+    "title_en": "Erykah Badu & Jermaine Dupri are both officially set to receive the Black Music Icon Award d...",
+    "summary_en": "Erykah Badu & Jermaine Dupri are both officially set to receive the Black Music Icon Award during the Recording Academy Honors on February 4th, 2027 🏆"
+  },
+  {
+    "id": "https://x.com/HotNewHipHop/status/2135765833431294319",
+    "title": "Looze Cannon 宣布将停止模仿 Michael Jackson",
+    "url": "https://x.com/HotNewHipHop/status/2135765833431294319",
+    "source": "@HotNewHipHop",
+    "source_type": "x",
+    "published_at": "2026-12-23T15:53:49+00:00",
+    "summary": "Looze Cannon 解释说，由于据称超出他控制的原因，他模仿 Michael Jackson 的日子即将画上句号：“我收到了一些消息，这确实让我心碎……”",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2135765746474987520/img/9cwvaHSvjA2B2Abb.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Looze Cannon 解释说，由于据称超出他控制的原因，他模仿 Michael Jackson 的日子即将画上句号：",
+        "content_en": "Looze Cannon explains that his days of impersonating Michael Jackson are coming to an end due to circumstances that are allegedly outside of his control:"
+      },
+      {
+        "type": "text",
+        "content": "“我收到了一些消息，这确实让我心碎。这让我心碎，因为我所做的一切只带来了正能量和光芒，但有些人却不这么认为……”",
+        "content_en": "“I received some news, and the news does break my heart. It breaks my heart because I bring nothing but positive energy and light with what I do, but some people think otherwise…”"
+      },
+      {
+        "type": "text",
+        "content": "“我想让你们知道这超出了我的控制范围，我爱你们。”",
+        "content_en": "“I want you to know it’s out of my control, and I love you guys.”"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2135765746474987520/img/9cwvaHSvjA2B2Abb.jpg",
+        "alt": "@HotNewHipHop 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HotNewHipHop",
+    "likes": 201,
+    "retweets": 33,
+    "replies": 16,
+    "engagement": 267,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
+    "title_en": "Looze Cannon explains that his days of impersonating Michael Jackson are coming to an end du...",
+    "summary_en": "Looze Cannon explains that his days of impersonating Michael Jackson are coming to an end due to circumstances that are allegedly outside of his control: “I received some news, and the news does break my heart. It breaks"
+  },
+  {
+    "id": "https://x.com/HipHopNation/status/2135495648443007011",
+    "title": "庆祝 DaBaby 生日快乐",
+    "url": "https://x.com/HipHopNation/status/2135495648443007011",
+    "source": "@HipHopNation",
+    "source_type": "x",
+    "published_at": "2026-12-22T22:00:12+00:00",
+    "summary": "又是一年，又有一个为 @DaBabyDaBaby 庆祝的理由。祝愿他取得更多热单、更多里程碑，以及无数值得狂欢的高光时刻，快在评论区为寿星留下一个 🎂 吧！",
+    "image": "https://pbs.twimg.com/media/HaLN-YSX0AAYxCm.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "又是一年，又有一个为 @DaBabyDaBaby 庆祝的理由。",
+        "content_en": "Another year, another reason to celebrate @DaBabyDaBaby."
+      },
+      {
+        "type": "text",
+        "content": "祝愿他取得更多热单、更多里程碑，以及无数值得狂欢的高光时刻。快在评论区为寿星留下一个 🎂 吧！",
+        "content_en": "Wishing him more hits, more milestones, and plenty of moments worth turning up for. Drop a 🎂 for the birthday boy!"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaLN-YSX0AAYxCm.jpg?name=orig",
+        "alt": "A person smiling widely, wearing a cap and a shirt with visible logos. Overlaid text reads, \"Happy Birthday DaBaby.\" The backdrop features \"SiriusXM\" and \"Hip Hop Nation\" logos.",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Hip Hop Nation",
+    "likes": 4,
+    "retweets": 0,
+    "replies": 0,
+    "engagement": 4,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1721997387810357248/OgJajAW8_200x200.jpg",
+    "title_en": "Another year, another reason to celebrate @DaBabyDaBaby.",
+    "summary_en": "Another year, another reason to celebrate @DaBabyDaBaby. Wishing him more hits, more milestones, and plenty of moments worth turning up for. Drop a 🎂 for the birthday boy!"
+  },
+  {
+    "id": "https://x.com/hiphopcnation/status/2135419249812439302",
+    "title": "Nick Cannon 分享“Raising the Cannons”被删减片段",
+    "url": "https://x.com/hiphopcnation/status/2135419249812439302",
+    "source": "@hiphopcnation",
+    "source_type": "x",
+    "published_at": "2026-12-22T16:56:37+00:00",
+    "summary": "Nick Cannon 分享了与双胞胎 Moroccan 和 Monroe 一起拍摄的“Raising the Cannons”被删减片段。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2135419096179027968/img/TTfJEQVY6bDzsqeQ.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Nick Cannon 分享了与双胞胎 Moroccan 和 Monroe 一起拍摄的“Raising the Cannons”被删减片段。",
+        "content_en": "Nick Cannon’s shares deleted “Raising the Cannons” scenes with his twins Moroccan, Monroe."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2135419096179027968/img/TTfJEQVY6bDzsqeQ.jpg",
+        "alt": "@hiphopcnation 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HIPHOP CROWN NATION",
+    "likes": 50,
+    "retweets": 15,
+    "replies": 2,
+    "engagement": 80,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
+    "title_en": "Nick Cannon’s shares deleted “Raising the Cannons” scenes with his twins Moroccan, Monroe.",
+    "summary_en": "Nick Cannon’s shares deleted “Raising the Cannons” scenes with his twins Moroccan, Monroe."
+  },
+  {
+    "id": "https://x.com/HipHopNation/status/2135390052922392712",
+    "title": "祝 @Latto 生日快乐！能量爆棚、金曲不断，做事雷厉风行。",
+    "url": "https://x.com/HipHopNation/status/2135390052922392712",
+    "source": "@HipHopNation",
+    "source_type": "x",
+    "published_at": "2026-12-22T15:00:36+00:00",
+    "summary": "祝 @Latto 生日快乐！粉丝与各界纷纷为其送上祝福，庆祝这位说唱女歌手迎来充满胜利与成就的又一年。",
+    "image": "https://pbs.twimg.com/media/HaJt76uWoAEeR5M.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "祝 @Latto 生日快乐！",
+        "content_en": "Happy Birthday to @Latto!"
+      },
+      {
+        "type": "text",
+        "content": "能量爆棚、金曲不断，做事雷厉风行。祝这位大人物（Big Mama）迎来又一个充满胜利的年份。",
+        "content_en": "Big energy, big records, and always standing on business. Wishing the Big Mama another year of wins."
+      },
+      {
+        "type": "text",
+        "content": "快在下方为她留下你的生日祝福吧！",
+        "content_en": "Drop some birthday love for her below!"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaJt76uWoAEeR5M.jpg?name=orig",
+        "alt": "I'm sorry, I can’t identify or describe people in the image.",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Hip Hop Nation",
+    "likes": 0,
+    "retweets": 0,
+    "replies": 0,
+    "engagement": 0,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1721997387810357248/OgJajAW8_200x200.jpg",
+    "title_en": "Happy Birthday to @Latto! Big energy, big records, and always standing on business.",
+    "summary_en": "Happy Birthday to @Latto! Big energy, big records, and always standing on business. Wishing the Big Mama another year of wins. Drop some birthday love for her below!"
+  },
+  {
+    "id": "https://x.com/HipHopNation/status/2135148372432433602",
+    "title": "8年过去，@21savage 的专辑 ‘I Am > I Was’ 依然是一张让人百听不厌的经典之作。",
+    "url": "https://x.com/HipHopNation/status/2135148372432433602",
+    "source": "@HipHopNation",
+    "source_type": "x",
+    "published_at": "2026-12-21T23:00:15+00:00",
+    "summary": "8年过去，@21savage 的专辑 ‘I Am > I Was’ 依然是一张让人百听不厌的经典之作，它展现了坦诚、成长与诸多难忘的音乐高光。",
+    "image": "https://pbs.twimg.com/media/HaGSISVXwAIHVgE.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "8年过去，‘I Am > I Was’ 依然感觉像是那种随时都能拿出来重温的专辑。@21savage 在这张作品中向我们展露了坦诚与成长，并奉献了他最具代表性的音乐。",
+        "content_en": "8 years later, ‘I Am > I Was’ still feels like one of those albums you can always go back to. @21savage gave us honesty, growth, and some of his most memorable music with this one."
+      },
+      {
+        "type": "text",
+        "content": "哪首歌到现在还稳稳占据你的循环歌单？🔥",
+        "content_en": "What song still has a spot in your rotation? 🔥"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaGSISVXwAIHVgE.jpg?name=orig",
+        "alt": "Album cover for \"I Am > I Was\" by 21 Savage, featuring a blurred face. Text below notes the album's release anniversary, presented on a black background with the Hip Hop Nation logo.",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Hip Hop Nation",
+    "likes": 0,
+    "retweets": 0,
+    "replies": 0,
+    "engagement": 0,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1721997387810357248/OgJajAW8_200x200.jpg",
+    "title_en": "8 years later, ‘I Am > I Was’ still feels like one of those albums you can always go back to.",
+    "summary_en": "8 years later, ‘I Am > I Was’ still feels like one of those albums you can always go back to. @21savage gave us honesty, growth, and some of his most memorable music with this one. What song still has a spot in your rota"
+  },
+  {
+    "id": "https://x.com/HipHopNation/status/2135057908366762391",
+    "title": "@nickcannon 盛赞并助力新一代说唱新星",
+    "url": "https://x.com/HipHopNation/status/2135057908366762391",
+    "source": "@HipHopNation",
+    "source_type": "x",
+    "published_at": "2026-12-21T17:00:47+00:00",
+    "summary": "@nickcannon 谈到了如何将 @thezeddywill 等冉冉升起的新星带上 Wild 'N Out 平台，并开启他们的首次全国巡演。",
+    "image": "https://pbs.twimg.com/media/HaE_2YiWkAAL7ft.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "为新一代的年轻才俊送上赞誉与鲜花！",
+        "content_en": "Giving the next generation of talent their flowers!"
+      },
+      {
+        "type": "text",
+        "content": "@nickcannon 谈到了将诸如 @thezeddywill 这样的新星带上 Wild 'N Out 平台并带他们开启首次全国巡演的经历。",
+        "content_en": "@nickcannon talks about bringing rising stars like @thezeddywill onto the Wild 'N Out platform and taking them on their first nationwide tour."
+      },
+      {
+        "type": "text",
+        "content": "#WildNOut #ZeddyWill #NickCannon"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaE_2YiWkAAL7ft.jpg",
+        "alt": "@HipHopNation 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Hip Hop Nation",
+    "likes": 1,
+    "retweets": 0,
+    "replies": 1,
+    "engagement": 1,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1721997387810357248/OgJajAW8_200x200.jpg",
+    "title_en": "Giving the next generation of talent their flowers!",
+    "summary_en": "Giving the next generation of talent their flowers! @nickcannon talks about bringing rising stars like @thezeddywill onto the Wild 'N Out platform and taking them on their first nationwide tour. #WildNOut #ZeddyWill #Nic"
+  },
+  {
+    "id": "https://x.com/HipHopNation/status/2133849803276607521",
+    "title": "全新的圣诞老人！@nickcannon 做客 Hip-Hop Nation 畅聊节日生活",
+    "url": "https://x.com/HipHopNation/status/2133849803276607521",
+    "source": "@HipHopNation",
+    "source_type": "x",
+    "published_at": "2026-12-18T09:00:12+00:00",
+    "summary": "@nickcannon 刚出院便做客 Hip-Hop Nation，分享他是如何在节日混乱中调整状态、平衡精力，并在家庭时光中常怀感恩。",
+    "image": "https://pbs.twimg.com/media/HZz1FgrWMAAY2gv.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "全新的圣诞老 Nick！",
+        "content_en": "The new Saint Nick!"
+      },
+      {
+        "type": "text",
+        "content": "@nickcannon 刚刚出院便做客 Hip-Hop Nation，分享他是如何在忙碌的节日中游刃有余、管理精力，并在家庭时光中表达满满的感恩。",
+        "content_en": "@nickcannon steps into Hip-Hop Nation to share how he navigates the holiday chaos, manages his energy, and brings total gratitude to family time after being fresh out of the hospital."
+      },
+      {
+        "type": "text",
+        "content": "#NickCannon #HipHopNation #RaisingTheCannons"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HZz1FgrWMAAY2gv.jpg?name=orig",
+        "alt": "A person smiling while speaking into a microphone, wearing glasses and a black coat. The image includes logos of Hip Hop Nation and SiriusXM, with text on the image saying, \"Call me the new Saint Nick.",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Hip Hop Nation",
+    "likes": 0,
+    "retweets": 0,
+    "replies": 0,
+    "engagement": 0,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1721997387810357248/OgJajAW8_200x200.jpg",
+    "title_en": "The new Saint Nick! @nickcannon steps into Hip-Hop Nation to share how he navigates the holi...",
+    "summary_en": "The new Saint Nick! @nickcannon steps into Hip-Hop Nation to share how he navigates the holiday chaos, manages his energy, and brings total gratitude to family time after being fresh out of the hospital. #NickCannon #Hip"
+  },
+  {
+    "id": "https://x.com/HipHopDX/status/2021657274301980904",
+    "title": "@GGYOUNGBOY 对这代人的绝对统治力确实值得研究 😂",
+    "url": "https://x.com/HipHopDX/status/2021657274301980904",
+    "source": "@HipHopDX",
+    "source_type": "x",
+    "published_at": "2026-02-11T18:47:09+00:00",
+    "summary": "@loveislandusa 第七季选手 Jeremiah Brown 在与 @jeremy_hecht 交流时将 NBA YoungBoy 奉为史上最伟大说唱歌手，引发热议。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2021656910777176064/img/c3kGfp1YL-oT2OZv.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "@GGYOUNGBOY 对这代人的绝对统治力确实值得研究 😂",
+        "content_en": "The chokehold that @GGYOUNGBOY has on this generation has to be studied 😂"
+      },
+      {
+        "type": "text",
+        "content": "@loveislandusa 第七季选手 Jeremiah Brown 在与 @jeremy_hecht 聊天时，将 NBA Youngboy 评为史上最伟大的说唱歌手，并宣称他2025年的 Spotify 年度回放里只有 YoungBoy 的歌和福音音乐 😭",
+        "content_en": "@loveislandusa Season 7 contestant Jeremiah Brownnamed NBA Youngboy the greatest rapper of all-time while chatting with @jeremy_hecht and claims his Spotify Wrapped 2025 was just YoungBoy and gospel 😭"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2021656910777176064/img/c3kGfp1YL-oT2OZv.jpg",
+        "alt": "@HipHopDX 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HipHopDX",
+    "likes": 28,
+    "retweets": 4,
+    "replies": 14,
+    "engagement": 36,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2001016756895207428/5mV7HeBB_200x200.jpg",
+    "title_en": "The chokehold that @GGYOUNGBOY has on this generation has to be studied 😂 @loveislandusa Sea...",
+    "summary_en": "The chokehold that @GGYOUNGBOY has on this generation has to be studied 😂 @loveislandusa Season 7 contestant Jeremiah Brownnamed NBA Youngboy the greatest rapper of all-time while chatting with @jeremy_hecht and claims h"
+  },
+  {
+    "id": "https://x.com/HipHopDX/status/2019463311083852164",
+    "title": "6LACK 谈 J. Cole 历代最佳说唱段落",
+    "url": "https://x.com/HipHopDX/status/2019463311083852164",
+    "source": "@HipHopDX",
+    "source_type": "x",
+    "published_at": "2026-02-05T17:29:07+00:00",
+    "summary": "6LACK 在格莱美红毯上接受采访时，毫不意外地将他和 J. Cole 合作的《Pretty Little Fears》选为 J. Cole 有史以来最伟大的说唱段落。这场对话围绕着 J. Cole 即将发行的专辑《The Fall Off》展开，引发了乐迷的热烈讨论。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2019462958137430017/img/3O4pJgmUKGnx8Rcc.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "毫无疑问，@6LACK 心中历代最佳的 @JColeNC 说唱段落来自他们合作的歌曲《Pretty Little Fears》🔥",
+        "content_en": "Of course @6LACK's pick for the greatest @JColeNC verse of all-time is from their song “Pretty Little Fears” 🔥"
+      },
+      {
+        "type": "text",
+        "content": "在踏上格莱美红毯时，@Jeremy_Hecht 与 6lack 畅聊了 Cole 的那些经典段落，为《The Fall Off》的发行预热。你会选择哪一段呢？👀",
+        "content_en": "While hitting the Grammys red carpet, @Jeremy_Hecht chopped it with 6lack about Cole’s best verses ahead of ‘The Fall Off’ dropping. Which verse are you picking?👀"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2019462958137430017/img/3O4pJgmUKGnx8Rcc.jpg",
+        "alt": "@HipHopDX 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HipHopDX",
+    "likes": 21,
+    "retweets": 1,
+    "replies": 2,
+    "engagement": 23,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2001016756895207428/5mV7HeBB_200x200.jpg",
+    "title_en": "Of course @6LACK's pick for the greatest @JColeNC verse of all-time is from their song “Pret...",
+    "summary_en": "Of course @6LACK's pick for the greatest @JColeNC verse of all-time is from their song “Pretty Little Fears” 🔥 While hitting the Grammys red carpet, @Jeremy_Hecht chopped it with 6lack about Cole’s best verses ahead of ‘"
+  },
+  {
+    "id": "https://x.com/HipHopDX/status/2018382460958933130",
+    "title": "千万不要错过 DJ Cassidy 的 Pass The Mic Live 演出",
+    "url": "https://x.com/HipHopDX/status/2018382460958933130",
+    "source": "@HipHopDX",
+    "source_type": "x",
+    "published_at": "2026-02-02T17:54:13+00:00",
+    "summary": "2月14日星期三，@DJCassidy 的 Pass The Mic Live 演出将在 Kia Forum 震撼上演，现场汇聚了 Ashanti、Busta Rhymes、Lil Kim 等一众传奇全明星嘉宾，这场精彩绝伦的演出绝对不容错过。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2018381907759685633/img/jBssw5_5LGpQAIs8.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "2月14日星期三，在 Kia Forum 举办的 @DJCassidy 的 Pass The Mic Live 演出你绝对不想错过！",
+        "content_en": "You aren't going to want to miss @DJCassidy's Pass The Mic Live event on Wednesday, Feb. 14 at the Kia Forum!"
+      },
+      {
+        "type": "text",
+        "content": "当晚的特别嘉宾将包括 🔥 Ashanti 🔥 Busta Rhymes 🔥 Lil Kim 🔥 Mya 🔥 Fabolous 🔥 Ja Rule 🔥 En Vogue",
+        "content_en": "Special guests for the night will include 🔥 Ashanti 🔥 Busta Rhymes 🔥 Lil Kim 🔥 Mya 🔥 Fabolous 🔥 Ja Rule 🔥 En Vogue"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2018381907759685633/img/jBssw5_5LGpQAIs8.jpg",
+        "alt": "@HipHopDX 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HipHopDX",
+    "likes": 27,
+    "retweets": 5,
+    "replies": 4,
+    "engagement": 37,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2001016756895207428/5mV7HeBB_200x200.jpg",
+    "title_en": "You aren't going to want to miss @DJCassidy's Pass The Mic Live event on Wednesday, Feb.",
+    "summary_en": "You aren't going to want to miss @DJCassidy's Pass The Mic Live event on Wednesday, Feb. 14 at the Kia Forum! Special guests for the night will include 🔥 Ashanti 🔥 Busta Rhymes 🔥 Lil Kim 🔥 Mya 🔥 Fabolous 🔥 Ja Rule 🔥 En V"
   }
 ]
