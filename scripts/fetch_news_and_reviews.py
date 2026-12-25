@@ -95,8 +95,15 @@ HIPHOP_KEYWORDS_RE = re.compile(
 
 JUNK_IMAGE_RE = re.compile(
     r"(\.svg(\?|$)|/assets/src/|/wp-content/themes/|google-preferred|"
+    r"townsquare\.media/wp-content/uploads/|(?:www\.)?xxlmag\.png|"
+    r"/xxl(?:-trimmed-spacing|bgmobile\d*|-fb-image\d*)?\.(?:png|jpe?g|webp)|"
     r"logo|avatar|icon|sprite|pixel|1x1|spacer|placeholder|badge|button|share|newsletter|"
     r"gravatar\.com|doubleclick|googlesyndication|facebook\.com/tr)",
+    re.I,
+)
+
+JUNK_IMAGE_ALT_RE = re.compile(
+    r"\b(?:xxl\s*logo|site\s*logo|brand\s*logo|magazine\s*logo|app\s*icon|mobile\s*app)\b|^\s*logo\s*$",
     re.I,
 )
 
@@ -378,23 +385,32 @@ def resolve_url(raw_url: str, base_url: str) -> str:
         return ""
 
 
-def is_valid_image_url(url: str) -> bool:
-    return bool(url) and url.startswith("http") and not JUNK_IMAGE_RE.search(url)
+def is_valid_image_url(url: str, alt: str = "") -> bool:
+    if not url or not url.startswith("http"):
+        return False
+    if JUNK_IMAGE_RE.search(url):
+        return False
+    if alt and JUNK_IMAGE_ALT_RE.search(alt):
+        return False
+    return True
 
 
 def extract_img_src(img_tag, base_url: str) -> str:
+    alt = clean_text(img_tag.get("alt", ""))
+    if alt and JUNK_IMAGE_ALT_RE.search(alt):
+        return ""
     for attr in ("data-src", "data-lazy-src", "data-original", "src"):
         val = (img_tag.get(attr) or "").strip()
         if val and not val.startswith("data:"):
             resolved = resolve_url(val, base_url)
-            if is_valid_image_url(resolved):
+            if is_valid_image_url(resolved, alt=alt):
                 return resolved
     srcset = (img_tag.get("srcset") or img_tag.get("data-srcset") or "").strip()
     if srcset:
         parts = [p.strip().split(" ")[0] for p in srcset.split(",") if p.strip()]
         for cand in reversed(parts):
             resolved = resolve_url(cand, base_url)
-            if is_valid_image_url(resolved):
+            if is_valid_image_url(resolved, alt=alt):
                 return resolved
     return ""
 
@@ -649,6 +665,7 @@ BASE_JUNK_SELECTORS = (
     ".ad, .ads, .advertisement, .related, .related-posts, .related-content, "
     ".newsletter, .share, .social, .pmc-adm, .c-related-links, "
     ".twitter-tweet, .instagram-media, .wp-block-embed, .wp-block-gallery, "
+    "[class*='branded-app' i], [class*='logo-wrap' i], "
     "[class*='comment' i], [id*='comment' i], [class*='respond' i], [id*='respond' i], "
     "[class*='Recirc'], [class*='recirc'], [class*='Newsletter'], "
     "[class*='Related'], [class*='related'], [class*='Trending'], [class*='trending'], "
@@ -666,7 +683,9 @@ SOURCE_EXTRA_JUNK_SELECTORS = {
         "[class*='interaction' i], [class*='reply' i], [class*='after-entry' i]"
     ),
     "XXL Mag": (
-        ".gallery, [class*='gallery' i], [class*='video' i], [class*='embed' i], "
+        ".gallery, .branded-app-shortcode-inarticle, [class*='branded-app' i], "
+        "[class*='logo-wrap' i], [class*='app-promo' i], "
+        "[class*='gallery' i], [class*='video' i], [class*='embed' i], "
         "[class*='external' i], [class*='listicle' i], [class*='promo' i], [class*='card' i]"
     ),
     "Rolling Stone": (
@@ -759,7 +778,8 @@ def clean_article_blocks(blocks: list[dict], source_name: str = "") -> list[dict
             continue
         btype = b.get("type")
         if btype == "image":
-            cleaned.append(b)
+            if is_valid_image_url(str(b.get("url") or ""), alt=str(b.get("alt") or "")):
+                cleaned.append(b)
             continue
 
         raw_en = (b.get("content_en") or "").strip()
@@ -888,7 +908,7 @@ def fetch_article_blocks(
                         caption = clean_text(
                             node.find("figcaption").get_text(" ", strip=True) if node.find("figcaption") else ""
                         )
-                        if src and src not in seen_imgs:
+                        if src and src not in seen_imgs and is_valid_image_url(src, alt=caption):
                             seen_imgs.add(src)
                             blocks.append({"type": "image", "url": src, "alt": caption})
                     else:

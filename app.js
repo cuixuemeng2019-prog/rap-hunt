@@ -340,18 +340,25 @@ function isReliableHeroImage(url = '') {
   return !/allhiphop\.com/i.test(url);
 }
 
+const JUNK_ARTICLE_IMAGE_URL_RE = /(?:townsquare\.media\/wp-content\/uploads\/|(?:www\.)?xxlmag\.png|\/xxl(?:-trimmed-spacing|bgmobile\d*|-fb-image\d*)?\.(?:png|jpe?g|webp))/i;
+const JUNK_ARTICLE_IMAGE_ALT_RE = /\b(?:xxl\s*logo|site\s*logo|brand\s*logo|magazine\s*logo)\b|^\s*logo\s*$/i;
+
+function isJunkArticleImage(url = '', alt = '') {
+  return JUNK_ARTICLE_IMAGE_URL_RE.test(String(url || '')) || JUNK_ARTICLE_IMAGE_ALT_RE.test(String(alt || ''));
+}
+
 function collectItemImages(item) {
   const imgs = [];
   const seen = new Set();
   const add = (u) => {
-    if (u && typeof u === 'string' && !seen.has(u)) {
+    if (u && typeof u === 'string' && !seen.has(u) && !isJunkArticleImage(u)) {
       seen.add(u);
       imgs.push(u);
     }
   };
   if (item.image) add(item.image);
   for (const b of item.content_blocks || []) {
-    if (b && b.type === 'image' && b.url) add(b.url);
+    if (b && b.type === 'image' && b.url && !isJunkArticleImage(b.url, b.alt)) add(b.url);
   }
   return imgs;
 }
@@ -1393,7 +1400,7 @@ function renderContentBlocks(item) {
   const htmlParts = blocks.map((b) => {
     if (!b || !b.type) return '';
     if (b.type === 'image') {
-      if (!b.url) return '';
+      if (!b.url || isJunkArticleImage(b.url, b.alt)) return '';
       if (!skippedHeroDup && heroUrl && b.url === heroUrl) {
         skippedHeroDup = true;
         return '';
