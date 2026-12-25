@@ -12,9 +12,9 @@ const PORT = Number(process.env.PORT || 8080);
 
 const LIVE_DATA_FILES = new Set(['news.json', 'flash.json', 'releases.json', 'reviews.json']);
 const RAW_DATA_BASE = 'https://raw.githubusercontent.com/cuixuemeng2019-prog/rap-hunt/main/data/';
-const DATA_CACHE_TTL_MS = 5 * 60 * 1000;
+const DATA_CACHE_TTL_MS = 3 * 60 * 1000;
 const dataCache = new Map();
-const refreshingData = new Set();
+const refreshingPromises = new Map();
 const staticCache = new Map();
 
 const BLOCKED_FILES = new Set([
@@ -95,28 +95,37 @@ function sendEntry(req, res, entry, { contentType, cacheControl }) {
   res.end(req.method === 'HEAD' ? undefined : body);
 }
 
-async function refreshLiveDataInBackground(filename) {
-  if (refreshingData.has(filename)) return;
-  refreshingData.add(filename);
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
-    const resp = await fetch(`${RAW_DATA_BASE}${filename}`, {
-      signal: controller.signal,
-      headers: { 'User-Agent': 'DopeMusicCN-CloudRun/1.0' },
-    });
-    clearTimeout(timer);
-    if (resp.ok) {
-      const buf = Buffer.from(await resp.arrayBuffer());
-      JSON.parse(buf.toString('utf8'));
-      const entry = buildCompressedEntry(buf, true);
-      dataCache.set(filename, { entry, fetchedAt: Date.now() });
-    }
-  } catch {
-    // Keep existing cached/local entry on transient upstream failure
-  } finally {
-    refreshingData.delete(filename);
+function refreshLiveDataInBackground(filename) {
+  if (refreshingPromises.has(filename)) {
+    return refreshingPromises.get(filename);
   }
+  const task = (async () => {
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        const resp = await fetch(`${RAW_DATA_BASE}${filename}?t=${Date.now()}`, {
+          signal: controller.signal,
+          cache: 'no-store',
+          headers: { 'User-Agent': 'DopeMusicCN-CloudRun/1.0' },
+        });
+        clearTimeout(timer);
+        if (resp.ok) {
+          const buf = Buffer.from(await resp.arrayBuffer());
+          JSON.parse(buf.toString('utf8'));
+          const entry = buildCompressedEntry(buf, true);
+          dataCache.set(filename, { entry, fetchedAt: Date.now() });
+          return;
+        }
+      } catch {
+        // Retry once on transient upstream error
+      }
+    }
+  })().finally(() => {
+    refreshingPromises.delete(filename);
+  });
+  refreshingPromises.set(filename, task);
+  return task;
 }
 
 async function getLiveDataEntry(filename, { force = false } = {}) {
@@ -127,14 +136,14 @@ async function getLiveDataEntry(filename, { force = false } = {}) {
       await refreshLiveDataInBackground(filename);
       return dataCache.get(filename).entry;
     }
-    // Stale-While-Revalidate: return memory cache immediately, refresh upstream asynchronously
+    // Stale-While-Revalidate in memory: return warm live cache immediately, refresh upstream asynchronously
     if (now - cached.fetchedAt >= DATA_CACHE_TTL_MS) {
       refreshLiveDataInBackground(filename);
     }
     return cached.entry;
   }
 
-  // Fallback: load local bundled JSON, then try quick live refresh
+  // Fallback: load local bundled JSON, then await live GitHub refresh before serving
   const localBuf = await fs.readFile(path.join(ROOT, 'data', filename));
   const entry = buildCompressedEntry(localBuf, true);
   dataCache.set(filename, { entry, fetchedAt: 0 });
@@ -149,7 +158,7 @@ async function prewarmDataCache() {
         const localBuf = await fs.readFile(path.join(ROOT, 'data', filename));
         const entry = buildCompressedEntry(localBuf, true);
         dataCache.set(filename, { entry, fetchedAt: 0 });
-        refreshLiveDataInBackground(filename);
+        await refreshLiveDataInBackground(filename);
       } catch {
         // Ignore missing local file
       }
@@ -210,7 +219,7 @@ const server = http.createServer(async (req, res) => {
       const entry = await getLiveDataEntry(segments[1], { force: forceRefresh });
       sendEntry(req, res, entry, {
         contentType: 'application/json; charset=utf-8',
-        cacheControl: forceRefresh ? 'no-cache' : 'public, max-age=60, stale-while-revalidate=300',
+        cacheControl: forceRefresh ? 'no-store' : 'no-cache, must-revalidate',
       });
       return;
     }

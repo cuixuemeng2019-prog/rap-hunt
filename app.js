@@ -366,7 +366,7 @@ function collectItemImages(item) {
 async function loadJsonSafe(path, fallback = [], { force = false } = {}) {
   try {
     const url = force ? `${path}?t=${Date.now()}` : path;
-    const opts = force ? { cache: 'no-store' } : {};
+    const opts = { cache: force ? 'no-store' : 'no-cache' };
     const res = await fetch(url, opts);
     if (!res.ok) return fallback;
     return await res.json();
