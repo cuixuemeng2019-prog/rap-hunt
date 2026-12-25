@@ -2,7 +2,11 @@ name: Update Rap Hunt Data
 
 on:
   schedule:
-    - cron: '17 * * * *'
+    # 3 staggered slots/hour to counter GitHub Actions free-tier cron drops;
+    # the cooldown guard below ensures actual scraping runs at most once per 50 minutes.
+    - cron: '11 * * * *'
+    - cron: '31 * * * *'
+    - cron: '51 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -18,16 +22,38 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+
+      - name: Check 50-minute schedule cooldown
+        id: cooldown
+        if: github.event_name == 'schedule'
+        run: |
+          last_ts=$(git log -n 1 --grep="chore: auto update rap hunt data" --format="%ct" || true)
+          now_ts=$(date +%s)
+          if [ -n "$last_ts" ]; then
+            diff=$((now_ts - last_ts))
+            echo "Seconds since last auto update: $diff"
+            if [ "$diff" -lt 3000 ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "Skipping: already updated $((diff / 60)) minutes ago."
+              exit 0
+            fi
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python
+        if: steps.cooldown.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install dependencies
+        if: steps.cooldown.outputs.skip != 'true'
         run: pip install -r requirements.txt
 
       - name: Fetch news and reviews
+        if: steps.cooldown.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
@@ -39,6 +65,7 @@ jobs:
         run: python scripts/fetch_news_and_reviews.py
 
       - name: Fetch releases
+        if: steps.cooldown.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
@@ -48,6 +75,7 @@ jobs:
         run: python scripts/fetch_releases.py
 
       - name: Commit updated JSON
+        if: steps.cooldown.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

@@ -119,10 +119,14 @@ async function refreshLiveDataInBackground(filename) {
   }
 }
 
-async function getLiveDataEntry(filename) {
+async function getLiveDataEntry(filename, { force = false } = {}) {
   const now = Date.now();
   const cached = dataCache.get(filename);
   if (cached) {
+    if (force || cached.fetchedAt === 0) {
+      await refreshLiveDataInBackground(filename);
+      return dataCache.get(filename).entry;
+    }
     // Stale-While-Revalidate: return memory cache immediately, refresh upstream asynchronously
     if (now - cached.fetchedAt >= DATA_CACHE_TTL_MS) {
       refreshLiveDataInBackground(filename);
@@ -130,12 +134,12 @@ async function getLiveDataEntry(filename) {
     return cached.entry;
   }
 
-  // Fallback: load local bundled JSON immediately and trigger background refresh
+  // Fallback: load local bundled JSON, then try quick live refresh
   const localBuf = await fs.readFile(path.join(ROOT, 'data', filename));
   const entry = buildCompressedEntry(localBuf, true);
   dataCache.set(filename, { entry, fetchedAt: 0 });
-  refreshLiveDataInBackground(filename);
-  return entry;
+  await refreshLiveDataInBackground(filename);
+  return dataCache.get(filename).entry;
 }
 
 async function prewarmDataCache() {
@@ -202,10 +206,11 @@ const server = http.createServer(async (req, res) => {
 
     // Serve hourly-updated data JSONs with pre-compressed br/gzip, ETag 304, and non-blocking SWR
     if (segments.length === 2 && segments[0] === 'data' && LIVE_DATA_FILES.has(segments[1])) {
-      const entry = await getLiveDataEntry(segments[1]);
+      const forceRefresh = reqUrl.searchParams.has('t');
+      const entry = await getLiveDataEntry(segments[1], { force: forceRefresh });
       sendEntry(req, res, entry, {
         contentType: 'application/json; charset=utf-8',
-        cacheControl: 'public, max-age=60, stale-while-revalidate=300',
+        cacheControl: forceRefresh ? 'no-cache' : 'public, max-age=60, stale-while-revalidate=300',
       });
       return;
     }
