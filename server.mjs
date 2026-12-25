@@ -29,7 +29,7 @@ const BLOCKED_FILES = new Set([
   'requirements.txt',
 ]);
 
-const BLOCKED_PREFIXES = ['.git', '.github', 'scripts', '__pycache__', '.venv', 'venv'];
+const BLOCKED_PREFIXES = ['.git', '.github', 'scripts', 'cloudflare-cron', '__pycache__', '.venv', 'venv'];
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',

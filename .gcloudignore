@@ -10,4 +10,5 @@ requirements.txt
 firestore.rules
 firebase-blueprint.json
 .firebaserc
+cloudflare-cron/
 *.md

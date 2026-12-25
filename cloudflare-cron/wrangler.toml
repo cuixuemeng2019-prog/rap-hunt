@@ -1,0 +1,12 @@
+name = "dopemusiccn-hourly-cron"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[triggers]
+crons = ["0 * * * *"]
+
+[vars]
+GITHUB_OWNER = "cuixuemeng2019-prog"
+GITHUB_REPO = "rap-hunt"
+GITHUB_WORKFLOW = "update.yml"
+GITHUB_REF = "main"
