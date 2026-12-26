@@ -1,5 +1,130 @@
 [
   {
+    "id": "https://x.com/2Cool2Blog/status/2136845318742307140",
+    "title": "50 Cent 与 A Boogie 及好友 Bubba 一同现身",
+    "url": "https://x.com/2Cool2Blog/status/2136845318742307140",
+    "source": "@2Cool2Blog",
+    "source_type": "x",
+    "published_at": "2026-12-26T15:23:19+00:00",
+    "summary": "50 Cent 与 A Boogie 以及他的朋友 Bubba 一起在户外露面。",
+    "image": "https://pbs.twimg.com/media/HaeZeu5XwAAA2ZK.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "50 Cent 与 A Boogie 及其好友 Bubba 在户外",
+        "content_en": "50 Cent outside with A Boogie & his friend Bubba"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaeZeu5XwAAA2ZK.jpg",
+        "alt": "@2Cool2Blog 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "2Cool2Blog",
+    "likes": 10,
+    "retweets": 2,
+    "replies": 0,
+    "engagement": 14,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
+    "title_en": "50 Cent outside with A Boogie & his friend Bubba",
+    "summary_en": "50 Cent outside with A Boogie & his friend Bubba"
+  },
+  {
+    "id": "https://x.com/2Cool2Blog/status/2136842779896480075",
+    "title": "Lil Tjay 觉得自己就像 2026 年底的 TUPAC",
+    "url": "https://x.com/2Cool2Blog/status/2136842779896480075",
+    "source": "@2Cool2Blog",
+    "source_type": "x",
+    "published_at": "2026-12-26T15:13:14+00:00",
+    "summary": "Lil Tjay 在言语间表达了自己犹如 2026 年底 TUPAC 般的感受。",
+    "image": "https://pbs.twimg.com/media/HaeXIrlXUAAEXig.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Lil Tjay 感觉自己在 2026 年末就像 TUPAC 一样",
+        "content_en": "Lil Tjay is feeling like TUPAC at the end of 2026"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaeXIrlXUAAEXig.jpg?name=orig",
+        "alt": "@2Cool2Blog 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaeXIryWYAAjX5x.jpg",
+        "alt": "@2Cool2Blog 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "2Cool2Blog",
+    "likes": 0,
+    "retweets": 0,
+    "replies": 0,
+    "engagement": 0,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
+    "title_en": "Lil Tjay is feeling like TUPAC at the end of 2026",
+    "summary_en": "Lil Tjay is feeling like TUPAC at the end of 2026"
+  },
+  {
+    "id": "https://x.com/Rap/status/2136841520347001129",
+    "title": "Drake 成为 2026 年全球 Apple Music 播放量最高的艺人",
+    "url": "https://x.com/Rap/status/2136841520347001129",
+    "source": "@Rap",
+    "source_type": "x",
+    "published_at": "2026-12-26T15:08:13+00:00",
+    "summary": "Drake 斩获 2026 年全球 Apple Music 流媒体播放量最高艺人称号，同时他也在美国和加拿大的 Spotify Wrapped 年终盘点中名列榜首。",
+    "image": "https://pbs.twimg.com/media/HaeWCUXW0AAyPci.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Drake 在 2026 年底成为了全球 Apple Music 上流媒体播放量最高的艺人‼️🌎",
+        "content_en": "Drake finished 2026 as the most-streamed artist on Apple Music worldwide‼️🌎"
+      },
+      {
+        "type": "text",
+        "content": "他还同时登顶了美国和加拿大的 Spotify 年度回顾（Spotify Wrapped）榜单。",
+        "content_en": "He also topped Spotify Wrapped in both the US and Canada."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaeWCUXW0AAyPci.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaeWCURWcAA74Ub.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "RapTV",
+    "likes": 421,
+    "retweets": 45,
+    "replies": 5,
+    "engagement": 511,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
+    "title_en": "Drake finished 2026 as the most-streamed artist on Apple Music worldwide‼️🌎 He also topped S...",
+    "summary_en": "Drake finished 2026 as the most-streamed artist on Apple Music worldwide‼️🌎 He also topped Spotify Wrapped in both the US and Canada."
+  },
+  {
     "id": "https://x.com/XXL/status/2136839463154368542",
     "title": "悼念 OG Maco 逝世两周年",
     "url": "https://x.com/XXL/status/2136839463154368542",
@@ -37,10 +162,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 2,
-    "retweets": 0,
-    "replies": 0,
-    "engagement": 2,
+    "likes": 94,
+    "retweets": 17,
+    "replies": 6,
+    "engagement": 128,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Two years ago today, we lost OG Maco. R.I.P. 🕊️",
     "summary_en": "Two years ago today, we lost OG Maco. R.I.P. 🕊️"
@@ -73,10 +198,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 0,
-    "retweets": 0,
+    "likes": 7,
+    "retweets": 2,
     "replies": 0,
-    "engagement": 0,
+    "engagement": 11,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "DaBaby shows off the outfit he put together with the Christmas edition G-Unit sneakers",
     "summary_en": "DaBaby shows off the outfit he put together with the Christmas edition G-Unit sneakers"
@@ -109,10 +234,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 5,
-    "retweets": 0,
+    "likes": 20,
+    "retweets": 1,
     "replies": 0,
-    "engagement": 5,
+    "engagement": 22,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Freddie Gibbs & The Game spend Christmas with Kanye West",
     "summary_en": "Freddie Gibbs & The Game spend Christmas with Kanye West"
@@ -156,10 +281,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 130,
-    "retweets": 13,
-    "replies": 1,
-    "engagement": 156,
+    "likes": 301,
+    "retweets": 24,
+    "replies": 2,
+    "engagement": 349,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Don Toliver’s ‘NITROUS’ remained the #1 album on US Apple Music on Christmas Day‼️🎄 The albu...",
     "summary_en": "Don Toliver’s ‘NITROUS’ remained the #1 album on US Apple Music on Christmas Day‼️🎄 The album had spent 22 consecutive days at #1."
@@ -197,10 +322,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 318,
-    "retweets": 40,
+    "likes": 357,
+    "retweets": 43,
     "replies": 5,
-    "engagement": 398,
+    "engagement": 443,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Cardi B in the studio working on Christmas day getting her album ready for 2027: \"BG trust m...",
     "summary_en": "Cardi B in the studio working on Christmas day getting her album ready for 2027: \"BG trust me, we are coming\""
@@ -233,10 +358,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 196,
-    "retweets": 15,
-    "replies": 12,
-    "engagement": 226,
+    "likes": 213,
+    "retweets": 16,
+    "replies": 14,
+    "engagement": 245,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "It's Christmas day and they are still miserable and mad at Cardi B for making hits of her ow...",
     "summary_en": "It's Christmas day and they are still miserable and mad at Cardi B for making hits of her own for her album. Let's see the girls also outsell her two albums since the dragging does nothing for their own career 😂"
@@ -313,10 +438,10 @@
       "X快讯"
     ],
     "author_name": "HIPHOP CROWN NATION",
-    "likes": 17,
+    "likes": 18,
     "retweets": 17,
     "replies": 1,
-    "engagement": 51,
+    "engagement": 52,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
     "title_en": "Bow Wow goes into overprotective dad mode after seeing his daughter Shai’s Christmas gifts.",
     "summary_en": "Bow Wow goes into overprotective dad mode after seeing his daughter Shai’s Christmas gifts. #christmas"
@@ -349,10 +474,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 12,
+    "likes": 14,
     "retweets": 2,
     "replies": 0,
-    "engagement": 16,
+    "engagement": 18,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "2 Chainz Admits He ‘Should Have Prepared’ Daughter Harmony Before She Fired a Gun for the Fi...",
     "summary_en": "2 Chainz Admits He ‘Should Have Prepared’ Daughter Harmony Before She Fired a Gun for the First Time"
@@ -389,10 +514,10 @@
       "X快讯"
     ],
     "author_name": "HIPHOP CROWN NATION",
-    "likes": 1269,
-    "retweets": 169,
-    "replies": 32,
-    "engagement": 1607,
+    "likes": 1674,
+    "retweets": 214,
+    "replies": 39,
+    "engagement": 2102,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
     "title_en": "Boosie’s mom surprises him with a gas tank for Christmas because he’s always running out of...",
     "summary_en": "Boosie’s mom surprises him with a gas tank for Christmas because he’s always running out of gas ⛽️ 🤣 #christmas"
@@ -425,10 +550,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 446,
-    "retweets": 36,
-    "replies": 13,
-    "engagement": 518,
+    "likes": 506,
+    "retweets": 42,
+    "replies": 17,
+    "engagement": 590,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "DaBaby says his restaurant made $500K in its first 30 days despite the backlash over his $45...",
     "summary_en": "DaBaby says his restaurant made $500K in its first 30 days despite the backlash over his $45 waffle meal 👀"
@@ -461,10 +586,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 20253,
-    "retweets": 828,
-    "replies": 141,
-    "engagement": 21909,
+    "likes": 21087,
+    "retweets": 861,
+    "replies": 146,
+    "engagement": 22809,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "Ye celebrating Christmas with his children 🤍🎄",
     "summary_en": "Ye celebrating Christmas with his children 🤍🎄"
@@ -491,10 +616,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 142,
-    "retweets": 10,
-    "replies": 94,
-    "engagement": 162,
+    "likes": 151,
+    "retweets": 11,
+    "replies": 97,
+    "engagement": 173,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Name a rapper who owned 2026, one answer 🎤",
     "summary_en": "Name a rapper who owned 2026, one answer 🎤"
@@ -527,10 +652,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 92,
+    "likes": 97,
     "retweets": 7,
     "replies": 2,
-    "engagement": 106,
+    "engagement": 111,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Cleotrapa Announces Pregnancy on Christmas Day: 'Santa Gave Me the Greatest Gift'",
     "summary_en": "Cleotrapa Announces Pregnancy on Christmas Day: 'Santa Gave Me the Greatest Gift'"
@@ -573,10 +698,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 2944,
-    "retweets": 343,
-    "replies": 95,
-    "engagement": 3630,
+    "likes": 3086,
+    "retweets": 357,
+    "replies": 96,
+    "engagement": 3800,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "BLEOOD ANCIENT OUT NOW VIA SOUNDCLOUD 🚨 ▫️ Samples \"Poker Face\" by Lady Gaga",
     "summary_en": "BLEOOD ANCIENT OUT NOW VIA SOUNDCLOUD 🚨 ▫️ Samples \"Poker Face\" by Lady Gaga"
@@ -645,10 +770,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 859,
-    "retweets": 64,
-    "replies": 184,
-    "engagement": 987,
+    "likes": 903,
+    "retweets": 68,
+    "replies": 214,
+    "engagement": 1039,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Rod Wave sets the bar high this Christmas by spoiling his girlfriend Mini Barbie with at lea...",
     "summary_en": "Rod Wave sets the bar high this Christmas by spoiling his girlfriend Mini Barbie with at least 10 luxury bags and purses, a few watches, diamond chains and earrings! 👀🎄"
@@ -681,10 +806,10 @@
       "X快讯"
     ],
     "author_name": "OnThinIce",
-    "likes": 88,
-    "retweets": 4,
+    "likes": 103,
+    "retweets": 6,
     "replies": 0,
-    "engagement": 96,
+    "engagement": 115,
     "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
     "title_en": "Kehlani (2026)",
     "summary_en": "Kehlani (2026)"
@@ -723,10 +848,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 717,
-    "retweets": 36,
+    "likes": 787,
+    "retweets": 41,
     "replies": 9,
-    "engagement": 789,
+    "engagement": 869,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "The GTA 6 soundtrack has already surpassed 1 billion streams on Spotify‼️",
     "summary_en": "The GTA 6 soundtrack has already surpassed 1 billion streams on Spotify‼️"
@@ -795,10 +920,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 33,
-    "retweets": 5,
+    "likes": 34,
+    "retweets": 6,
     "replies": 5,
-    "engagement": 43,
+    "engagement": 46,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Jadakiss Says 'Ms. Pac-Man' Is His Favorite Thing Outside of Music",
     "summary_en": "Jadakiss Says 'Ms. Pac-Man' Is His Favorite Thing Outside of Music"
@@ -902,10 +1027,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 12705,
-    "retweets": 535,
-    "replies": 32,
-    "engagement": 13775,
+    "likes": 13579,
+    "retweets": 564,
+    "replies": 37,
+    "engagement": 14707,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Kodak Black praises a fan for not revealing his location online after spotting him alone: “A...",
     "summary_en": "Kodak Black praises a fan for not revealing his location online after spotting him alone: “At least you’re being real” 💯"
@@ -998,10 +1123,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 612,
+    "likes": 619,
     "retweets": 30,
     "replies": 0,
-    "engagement": 672,
+    "engagement": 679,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "St. Sexyy 🎅",
     "summary_en": "St. Sexyy 🎅"
@@ -1039,10 +1164,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 208,
+    "likes": 211,
     "retweets": 19,
     "replies": 5,
-    "engagement": 246,
+    "engagement": 249,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "NINE VICIOUS IN LOVE WITH QUAGEN OUT NOW (Produced by Ye & SHEFFMADE)",
     "summary_en": "NINE VICIOUS IN LOVE WITH QUAGEN OUT NOW (Produced by Ye & SHEFFMADE)"
@@ -1075,10 +1200,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 793,
+    "likes": 809,
     "retweets": 77,
     "replies": 17,
-    "engagement": 947,
+    "engagement": 963,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Cardi B and her kids stun in new video for Christmas 🔥",
     "summary_en": "Cardi B and her kids stun in new video for Christmas 🔥"
@@ -1111,10 +1236,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 14,
+    "likes": 15,
     "retweets": 4,
     "replies": 0,
-    "engagement": 22,
+    "engagement": 23,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "CHE 2SDAY (VIDEO) OUT NOW",
     "summary_en": "CHE 2SDAY (VIDEO) OUT NOW"
@@ -1147,10 +1272,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 13,
+    "likes": 14,
     "retweets": 2,
     "replies": 1,
-    "engagement": 17,
+    "engagement": 18,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Happy holidays from Xaviersobased, who was gifted an air fryer for Christmas 🎁",
     "summary_en": "Happy holidays from Xaviersobased, who was gifted an air fryer for Christmas 🎁"
@@ -1189,10 +1314,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 256,
+    "likes": 259,
     "retweets": 20,
     "replies": 0,
-    "engagement": 296,
+    "engagement": 299,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Joe Budden with his fiancé on Christmas after she recently gave birth to their daughter",
     "summary_en": "Joe Budden with his fiancé on Christmas after she recently gave birth to their daughter"
@@ -1261,10 +1386,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 10141,
-    "retweets": 712,
-    "replies": 49,
-    "engagement": 11565,
+    "likes": 10350,
+    "retweets": 741,
+    "replies": 50,
+    "engagement": 11832,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "xaviersobased was gifted an air fryer for Christmas 🔥🎁",
     "summary_en": "xaviersobased was gifted an air fryer for Christmas 🔥🎁"
@@ -1302,10 +1427,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 2285,
-    "retweets": 142,
+    "likes": 2387,
+    "retweets": 148,
     "replies": 8,
-    "engagement": 2569,
+    "engagement": 2683,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Quavo keeps Takeoff’s memory alive with a heartbreaking tribute on Christmas Day: “Merry Chr...",
     "summary_en": "Quavo keeps Takeoff’s memory alive with a heartbreaking tribute on Christmas Day: “Merry Christmas Take” 🥺🕊️"
@@ -1532,10 +1657,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 7537,
-    "retweets": 547,
-    "replies": 259,
-    "engagement": 8631,
+    "likes": 7622,
+    "retweets": 555,
+    "replies": 262,
+    "engagement": 8732,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "NINE VICIOUS IN LOVE WITH QUAGEN OUT NOW VIA SOUNDCLOUD 🚨 ▫️ Produced by Ye & Sheffmade",
     "summary_en": "NINE VICIOUS IN LOVE WITH QUAGEN OUT NOW VIA SOUNDCLOUD 🚨 ▫️ Produced by Ye & Sheffmade"
@@ -1568,10 +1693,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 846,
+    "likes": 889,
     "retweets": 33,
-    "replies": 7,
-    "engagement": 912,
+    "replies": 8,
+    "engagement": 955,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Lil Baby’s son Loyal has Jayda Cheaves in her feelings after asking to go to his dad’s house...",
     "summary_en": "Lil Baby’s son Loyal has Jayda Cheaves in her feelings after asking to go to his dad’s house moments after she gifted him a new iPhone for Christmas. 👀"
@@ -1610,10 +1735,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 649,
-    "retweets": 79,
-    "replies": 72,
-    "engagement": 807,
+    "likes": 664,
+    "retweets": 82,
+    "replies": 73,
+    "engagement": 828,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Versus Polls account has been Suspended from Twitter after fans of Nicki Minaj used bots to...",
     "summary_en": "Versus Polls account has been Suspended from Twitter after fans of Nicki Minaj used bots to win polls for her."
@@ -1646,10 +1771,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 1392,
-    "retweets": 187,
-    "replies": 18,
-    "engagement": 1766,
+    "likes": 1437,
+    "retweets": 197,
+    "replies": 21,
+    "engagement": 1831,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "14-year-old Lil Wayne during his early days with Cash Money 🗣",
     "summary_en": "14-year-old Lil Wayne during his early days with Cash Money 🗣"
@@ -1682,10 +1807,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 2220,
-    "retweets": 385,
+    "likes": 2270,
+    "retweets": 394,
     "replies": 18,
-    "engagement": 2990,
+    "engagement": 3058,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "YFN Lucci drops the Players Club inspired video to “LUV DAT” with Belly Gang Kushington & Br...",
     "summary_en": "YFN Lucci drops the Players Club inspired video to “LUV DAT” with Belly Gang Kushington & Breskii along with Boosie starring as Dollar Bill."
@@ -1717,10 +1842,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 250,
+    "likes": 254,
     "retweets": 45,
     "replies": 5,
-    "engagement": 340,
+    "engagement": 344,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "9 years ago today, Lil Wayne gave hip-hop a Christmas gift and reminded everyone who owned t...",
     "summary_en": "9 years ago today, Lil Wayne gave hip-hop a Christmas gift and reminded everyone who owned the mixtape era 🎄 Dedication 6 dropped on Dec 25, 2017 — and it was only half the story 🧵 (1/5)"
@@ -1753,10 +1878,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 12528,
-    "retweets": 1475,
-    "replies": 145,
-    "engagement": 15478,
+    "likes": 12762,
+    "retweets": 1501,
+    "replies": 146,
+    "engagement": 15764,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Rick Ross shows off his luxury suite in Ghana",
     "summary_en": "Rick Ross shows off his luxury suite in Ghana"
@@ -1894,10 +2019,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 1190,
+    "likes": 1201,
     "retweets": 71,
     "replies": 13,
-    "engagement": 1332,
+    "engagement": 1343,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "NEW YEEZY ITEMS NOW AVAILABLE 🚨 ▫️ AB-01: $160 ▫️ BB-11: $140 ▫️ TC-02: $120 ▫️ YS-02: $50",
     "summary_en": "NEW YEEZY ITEMS NOW AVAILABLE 🚨 ▫️ AB-01: $160 ▫️ BB-11: $140 ▫️ TC-02: $120 ▫️ YS-02: $50"
@@ -1938,10 +2063,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 1262,
-    "retweets": 152,
+    "likes": 1291,
+    "retweets": 154,
     "replies": 6,
-    "engagement": 1566,
+    "engagement": 1599,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "DON TOLIVER 🚨 2 MUCH $ 🎥 OFFICIAL MUSIC VIDEO.",
     "summary_en": "DON TOLIVER 🚨 2 MUCH $ 🎥 OFFICIAL MUSIC VIDEO."
@@ -1984,10 +2109,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 4734,
-    "retweets": 580,
-    "replies": 57,
-    "engagement": 5894,
+    "likes": 4843,
+    "retweets": 592,
+    "replies": 58,
+    "engagement": 6027,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "DON TOLIVER x THE-DREAM 2 MUCH $ (MUSIC VIDEO) OUT NOW 🚨",
     "summary_en": "DON TOLIVER x THE-DREAM 2 MUCH $ (MUSIC VIDEO) OUT NOW 🚨"
@@ -2028,10 +2153,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 1169,
-    "retweets": 140,
-    "replies": 5,
-    "engagement": 1449,
+    "likes": 1291,
+    "retweets": 154,
+    "replies": 6,
+    "engagement": 1599,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_400x400.jpg",
     "title_en": "DON TOLIVER 🚨 2 MUCH $ 🎥 OFFICIAL MUSIC VIDEO.",
     "summary_en": "DON TOLIVER 🚨 2 MUCH $ 🎥 OFFICIAL MUSIC VIDEO."
@@ -2069,10 +2194,10 @@
       "X快讯"
     ],
     "author_name": "OnThinIce",
-    "likes": 76,
-    "retweets": 8,
+    "likes": 78,
+    "retweets": 9,
     "replies": 0,
-    "engagement": 92,
+    "engagement": 96,
     "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
     "title_en": "DON TOLIVER & THE-DREAM 2 MUCH $ (MUSIC VIDEO) OUT NOW! 🚨",
     "summary_en": "DON TOLIVER & THE-DREAM 2 MUCH $ (MUSIC VIDEO) OUT NOW! 🚨"
@@ -2135,10 +2260,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 92,
+    "likes": 93,
     "retweets": 19,
     "replies": 48,
-    "engagement": 130,
+    "engagement": 131,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "What’s the best thing you got for Christmas? 🎁",
     "summary_en": "What’s the best thing you got for Christmas? 🎁"
@@ -2219,10 +2344,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 219,
+    "likes": 222,
     "retweets": 15,
     "replies": 2,
-    "engagement": 249,
+    "engagement": 252,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Merry Christmas from Doja Kitty",
     "summary_en": "Merry Christmas from Doja Kitty"
@@ -2255,10 +2380,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 58,
+    "likes": 59,
     "retweets": 5,
     "replies": 0,
-    "engagement": 68,
+    "engagement": 69,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Last Christmas by Wham! is the most streamed song on global Spotify on Christmas Eve.",
     "summary_en": "Last Christmas by Wham! is the most streamed song on global Spotify on Christmas Eve."
@@ -2302,10 +2427,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 2322,
+    "likes": 2334,
     "retweets": 257,
-    "replies": 94,
-    "engagement": 2836,
+    "replies": 95,
+    "engagement": 2848,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "One year ago today, Che dropped 'REST IN BASS: ENCORE' 🗓️ Favorite tracks on the deluxe?",
     "summary_en": "One year ago today, Che dropped 'REST IN BASS: ENCORE' 🗓️ Favorite tracks on the deluxe?"
@@ -2343,10 +2468,10 @@
       "X快讯"
     ],
     "author_name": "Pitchfork",
-    "likes": 33,
+    "likes": 34,
     "retweets": 3,
     "replies": 1,
-    "engagement": 39,
+    "engagement": 40,
     "author_avatar": "https://pbs.twimg.com/profile_images/1605611024236822528/Gc7Tp50B_200x200.jpg",
     "title_en": "B0YG1RL’s electrifying, boundary-bending combination of Haitian kompa, underground rap, regg...",
     "summary_en": "B0YG1RL’s electrifying, boundary-bending combination of Haitian kompa, underground rap, reggaeton, electro-pop, and baile funk is loud as hell and rich in egalitarian spirit Read our review: https://pitchfork.visitlink.m"
@@ -2424,10 +2549,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 381,
+    "likes": 387,
     "retweets": 28,
     "replies": 10,
-    "engagement": 437,
+    "engagement": 443,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "KEN CARSON PLAYBOI CARTI DEAF NOTE (MUSIC VIDEO) 🚨OUT NOW🚨",
     "summary_en": "KEN CARSON PLAYBOI CARTI DEAF NOTE (MUSIC VIDEO) 🚨OUT NOW🚨"
@@ -2547,10 +2672,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 14303,
-    "retweets": 1150,
-    "replies": 207,
-    "engagement": 16603,
+    "likes": 14388,
+    "retweets": 1154,
+    "replies": 209,
+    "engagement": 16696,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "KEN CARSON x PLAYBOI CARTI DEAF NOTE (MUSIC VIDEO) OUT NOW 🚨",
     "summary_en": "KEN CARSON x PLAYBOI CARTI DEAF NOTE (MUSIC VIDEO) OUT NOW 🚨"
@@ -2691,10 +2816,10 @@
       "X快讯"
     ],
     "author_name": "HIPHOP CROWN NATION",
-    "likes": 44,
+    "likes": 46,
     "retweets": 16,
     "replies": 2,
-    "engagement": 76,
+    "engagement": 78,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
     "title_en": "Plies got a new dog for Christmas and named him after his hit song “WENT” 🐶",
     "summary_en": "Plies got a new dog for Christmas and named him after his hit song “WENT” 🐶"
@@ -2767,10 +2892,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 4423,
-    "retweets": 1247,
+    "likes": 4470,
+    "retweets": 1255,
     "replies": 39,
-    "engagement": 6917,
+    "engagement": 6980,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Merry Christmas y’all 🎄 R.I.P DMX 🕊",
     "summary_en": "Merry Christmas y’all 🎄 R.I.P DMX 🕊"
@@ -2947,10 +3072,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 553,
+    "likes": 558,
     "retweets": 37,
     "replies": 6,
-    "engagement": 627,
+    "engagement": 632,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "A$AP Rocky, Thundercat & Danny Elfman at AWGE’s 2026 Holiday Party🔥",
     "summary_en": "A$AP Rocky, Thundercat & Danny Elfman at AWGE’s 2026 Holiday Party🔥"
@@ -2983,10 +3108,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 539,
+    "likes": 558,
     "retweets": 37,
     "replies": 6,
-    "engagement": 613,
+    "engagement": 632,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_400x400.jpg",
     "title_en": "A$AP Rocky, Thundercat &amp; Danny Elfman at AWGE’s 2026 Holiday Party🔥",
     "summary_en": "A$AP Rocky, Thundercat &amp; Danny Elfman at AWGE’s 2026 Holiday Party🔥"
@@ -3019,10 +3144,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 4287,
-    "retweets": 264,
-    "replies": 45,
-    "engagement": 4815,
+    "likes": 4315,
+    "retweets": 268,
+    "replies": 46,
+    "engagement": 4851,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Cardi B gives her Christmas tree a personal touch, decorating it with books dedicated to eac...",
     "summary_en": "Cardi B gives her Christmas tree a personal touch, decorating it with books dedicated to each of her four children."
@@ -3137,10 +3262,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 985,
+    "likes": 983,
     "retweets": 359,
     "replies": 3,
-    "engagement": 1703,
+    "engagement": 1701,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Merry Christmas 🎄",
     "summary_en": "Merry Christmas 🎄"
@@ -3214,10 +3339,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 478,
-    "retweets": 53,
+    "likes": 484,
+    "retweets": 54,
     "replies": 6,
-    "engagement": 584,
+    "engagement": 592,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Cardi B's Christmas meal spread is giving Luxury 🔥",
     "summary_en": "Cardi B's Christmas meal spread is giving Luxury 🔥"
@@ -3297,10 +3422,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 4519,
-    "retweets": 202,
+    "likes": 4540,
+    "retweets": 203,
     "replies": 27,
-    "engagement": 4923,
+    "engagement": 4946,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "“Dear Santa: Gimme a new JID ALBUM” 👀",
     "summary_en": "“Dear Santa: Gimme a new JID ALBUM” 👀"
@@ -3339,10 +3464,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 4453,
-    "retweets": 199,
+    "likes": 4540,
+    "retweets": 203,
     "replies": 27,
-    "engagement": 4851,
+    "engagement": 4946,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_400x400.jpg",
     "title_en": "“Dear Santa: Gimme a new JID ALBUM” 👀",
     "summary_en": "“Dear Santa: Gimme a new JID ALBUM” 👀"
@@ -3408,10 +3533,10 @@
       "X快讯"
     ],
     "author_name": "OnThinIce",
-    "likes": 367,
-    "retweets": 61,
+    "likes": 372,
+    "retweets": 63,
     "replies": 1,
-    "engagement": 489,
+    "engagement": 498,
     "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
     "title_en": "PLAYBOI CARTI — STOP BREATHING (LIVE @ ROLLING LOUD CALI) (2023)",
     "summary_en": "PLAYBOI CARTI — STOP BREATHING (LIVE @ ROLLING LOUD CALI) (2023)"
@@ -3570,10 +3695,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 863,
+    "likes": 866,
     "retweets": 82,
     "replies": 5,
-    "engagement": 1027,
+    "engagement": 1030,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Cardi B had a Christmas tree made for each of her four kids according to their personality a...",
     "summary_en": "Cardi B had a Christmas tree made for each of her four kids according to their personality and likes. 🔥🎄"
@@ -3803,10 +3928,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 1734,
+    "likes": 1744,
     "retweets": 71,
     "replies": 8,
-    "engagement": 1876,
+    "engagement": 1886,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "For the first time in 10 years, Drake was the #1 artist on Genius Lyrics ✍️🔥",
     "summary_en": "For the first time in 10 years, Drake was the #1 artist on Genius Lyrics ✍️🔥"
@@ -3845,10 +3970,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 1716,
-    "retweets": 70,
+    "likes": 1745,
+    "retweets": 71,
     "replies": 8,
-    "engagement": 1856,
+    "engagement": 1887,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_400x400.jpg",
     "title_en": "For the first time in 10 years, Drake was the #1 artist on Genius Lyrics ✍️🔥",
     "summary_en": "For the first time in 10 years, Drake was the #1 artist on Genius Lyrics ✍️🔥"
@@ -3881,10 +4006,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 582,
+    "likes": 583,
     "retweets": 28,
     "replies": 14,
-    "engagement": 638,
+    "engagement": 639,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Happy Holidays and Thank You ❤️‍🔥",
     "summary_en": "Happy Holidays and Thank You ❤️‍🔥"
@@ -3917,10 +4042,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 580,
+    "likes": 583,
     "retweets": 28,
     "replies": 14,
-    "engagement": 636,
+    "engagement": 639,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_400x400.jpg",
     "title_en": "Happy Holidays and Thank You ❤️‍🔥",
     "summary_en": "Happy Holidays and Thank You ❤️‍🔥"
@@ -4127,10 +4252,10 @@
       "X快讯"
     ],
     "author_name": "HIPHOP CROWN NATION",
-    "likes": 3020,
-    "retweets": 233,
-    "replies": 26,
-    "engagement": 3486,
+    "likes": 3056,
+    "retweets": 234,
+    "replies": 27,
+    "engagement": 3524,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
     "title_en": "Cardi B went all out this year, Christmas! 🎄 ✨",
     "summary_en": "Cardi B went all out this year, Christmas! 🎄 ✨"
@@ -4168,10 +4293,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 514,
-    "retweets": 68,
+    "likes": 516,
+    "retweets": 69,
     "replies": 1,
-    "engagement": 650,
+    "engagement": 654,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Tyler, The Creator — Sag Harbor 🔊 1 year ago today…",
     "summary_en": "Tyler, The Creator — Sag Harbor 🔊 1 year ago today…"
@@ -4208,10 +4333,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 504,
-    "retweets": 66,
+    "likes": 516,
+    "retweets": 69,
     "replies": 1,
-    "engagement": 636,
+    "engagement": 654,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_400x400.jpg",
     "title_en": "Tyler, The Creator — Sag Harbor 🔊 1 year ago today…",
     "summary_en": "Tyler, The Creator — Sag Harbor 🔊 1 year ago today…"
@@ -4326,11 +4451,47 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 5720,
-    "retweets": 588,
-    "replies": 84,
-    "engagement": 6896,
+    "likes": 5824,
+    "retweets": 598,
+    "replies": 86,
+    "engagement": 7020,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
+    "title_en": "2 years ago today, Tyler, The Creator dropped his Kendrick Lamar remix ‘THAT GUY’ 🔥",
+    "summary_en": "2 years ago today, Tyler, The Creator dropped his Kendrick Lamar remix ‘THAT GUY’ 🔥"
+  },
+  {
+    "id": "https://x.com/NFR_Podcast/status/2136329270712766537",
+    "title": "Tyler, The Creator 发布 Kendrick Lamar 混音单曲 'THAT GUY' 两周年",
+    "url": "https://x.com/NFR_Podcast/status/2136329270712766537",
+    "source": "@NFR_Podcast",
+    "source_type": "x",
+    "published_at": "2026-12-25T05:12:43+00:00",
+    "summary": "今天是 Tyler, The Creator 发布其 Kendrick Lamar 混音作品 'THAT GUY' 两周年的日子。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136329237099319297/img/xEk9amY7oLRjqH8F.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "两年前的今天，Tyler, The Creator 发布了他对 Kendrick Lamar 歌曲的混音版 ‘THAT GUY’ 🔥",
+        "content_en": "2 years ago today, Tyler, The Creator dropped his Kendrick Lamar remix ‘THAT GUY’ 🔥"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136329237099319297/img/xEk9amY7oLRjqH8F.jpg",
+        "alt": "@NFR_Podcast 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "NFR Podcast",
+    "likes": 5825,
+    "retweets": 598,
+    "replies": 86,
+    "engagement": 7021,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_400x400.jpg",
     "title_en": "2 years ago today, Tyler, The Creator dropped his Kendrick Lamar remix ‘THAT GUY’ 🔥",
     "summary_en": "2 years ago today, Tyler, The Creator dropped his Kendrick Lamar remix ‘THAT GUY’ 🔥"
   },
@@ -4368,10 +4529,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 711,
+    "likes": 713,
     "retweets": 44,
     "replies": 17,
-    "engagement": 799,
+    "engagement": 801,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Happy 25th Birthday to Burberry Erry‼️🎉",
     "summary_en": "Happy 25th Birthday to Burberry Erry‼️🎉"
@@ -4473,10 +4634,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 847,
+    "likes": 848,
     "retweets": 83,
     "replies": 12,
-    "engagement": 1013,
+    "engagement": 1014,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Merry Christmas‼️🎄",
     "summary_en": "Merry Christmas‼️🎄"
@@ -4524,6 +4685,119 @@
     "summary_en": "Playboi Carti dropped 'Whole Lotta Red' 6 years ago today‼️🎄"
   },
   {
+    "id": "https://x.com/Kurrco/status/2136326080998826361",
+    "title": "Playboi Carti 经典专辑 'Whole Lotta Red' 发行 6 周年",
+    "url": "https://x.com/Kurrco/status/2136326080998826361",
+    "source": "@Kurrco",
+    "source_type": "x",
+    "published_at": "2026-12-25T05:00:03+00:00",
+    "summary": "今天是 Playboi Carti 第二张录音室专辑 'Whole Lotta Red' 发行 6 周年的日子，引发乐迷热议。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2136309591923134464/img/GtfiOi72Oq7aCNoX.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "6年前的今天，Playboi Carti 发行了他的第二张录音室专辑 'Whole Lotta Red' 🩸",
+        "content_en": "6 years ago today, Playboi Carti released his second studio album, 'Whole Lotta Red' 🩸"
+      },
+      {
+        "type": "text",
+        "content": "大家最喜欢这张专辑里的哪几首歌呢？",
+        "content_en": "Favorite tracks on the album?"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2136309591923134464/img/GtfiOi72Oq7aCNoX.jpg",
+        "alt": "@Kurrco 视频封面",
+        "media_kind": "video"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaWyQXyXQAAL4vn.jpg",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaWyQVKXgAAbI45.jpg",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaWyQVKWYAA42-3.jpg",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaWyQXyWwAAzqYh.jpg",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaWyQXpWYAAbg6K.jpg",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaWyQVJWMAAhcAK.jpg",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaWyQVGXMAAibQ5.jpg",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaWyQXyWEAA43e2.jpg",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaWyQVJWgAA_8_2.jpg",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaWyQXmXsAAx0Z8.jpg",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaWyQXoWgAITS8l.jpg",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaWyQVQWgAAklQI.jpg",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Kurrco",
+    "likes": 7604,
+    "retweets": 1243,
+    "replies": 206,
+    "engagement": 10090,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_400x400.jpg",
+    "title_en": "6 years ago today, Playboi Carti released his second studio album, 'Whole Lotta Red' 🩸 Favor...",
+    "summary_en": "6 years ago today, Playboi Carti released his second studio album, 'Whole Lotta Red' 🩸 Favorite tracks on the album?"
+  },
+  {
     "id": "https://x.com/nfr_podcast/status/2136326074099495296",
     "title": "Playboi Carti 的 'Whole Lotta Red' 发布6周年纪念",
     "url": "https://x.com/nfr_podcast/status/2136326074099495296",
@@ -4566,6 +4840,52 @@
     "replies": 5,
     "engagement": 992,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
+    "title_en": "Playboi Carti — Whole Lotta Red 🧛‍♂️ 6 years ago today…",
+    "summary_en": "Playboi Carti — Whole Lotta Red 🧛‍♂️ 6 years ago today…"
+  },
+  {
+    "id": "https://x.com/NFR_Podcast/status/2136326074099495296",
+    "title": "Playboi Carti 专辑 'Whole Lotta Red' 发行 6 周年纪念",
+    "url": "https://x.com/NFR_Podcast/status/2136326074099495296",
+    "source": "@NFR_Podcast",
+    "source_type": "x",
+    "published_at": "2026-12-25T05:00:01+00:00",
+    "summary": "今天是 Playboi Carti 标志性专辑 'Whole Lotta Red' 发行 6 周年的日子。",
+    "image": "https://pbs.twimg.com/media/HaW_9sQXMAADFuT.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Playboi Carti — Whole Lotta Red 🧛‍♂️"
+      },
+      {
+        "type": "text",
+        "content": "6年前的今天…",
+        "content_en": "6 years ago today…"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaW_9sQXMAADFuT.jpg",
+        "alt": "@NFR_Podcast 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaW_9sPWsAAQ2WW.jpg",
+        "alt": "@NFR_Podcast 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "NFR Podcast",
+    "likes": 858,
+    "retweets": 67,
+    "replies": 5,
+    "engagement": 992,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_400x400.jpg",
     "title_en": "Playboi Carti — Whole Lotta Red 🧛‍♂️ 6 years ago today…",
     "summary_en": "Playboi Carti — Whole Lotta Red 🧛‍♂️ 6 years ago today…"
   },
@@ -4615,226 +4935,5 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
     "title_en": "6 years ago today — Playboi Carti released 'Whole Lotta Red' 📀",
     "summary_en": "6 years ago today — Playboi Carti released 'Whole Lotta Red' 📀"
-  },
-  {
-    "id": "https://x.com/XXL/status/2136326070668280106",
-    "title": "今天是 Playboi Carti 的专辑 Whole Lotta Red 发行六周年",
-    "url": "https://x.com/XXL/status/2136326070668280106",
-    "source": "@XXL",
-    "source_type": "x",
-    "published_at": "2026-12-25T05:00:00+00:00",
-    "summary": "今天是 Playboi Carti 经典专辑 Whole Lotta Red 发行六周年纪念日。你在其中的 Top 3 最爱歌曲是哪几首？",
-    "image": "https://pbs.twimg.com/media/HZrx7VPWUAEYR4y.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "今天是 Playboi Carti 发布专辑 Whole Lotta Red 六周年纪念日 💽",
-        "content_en": "Six years ago today, Playboi Carti released Whole Lotta Red 💽"
-      },
-      {
-        "type": "text",
-        "content": "你在其中的 Top 3 最爱歌曲是哪几首？",
-        "content_en": "What's your top three on here?"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HZrx7VPWUAEYR4y.jpg?name=orig",
-        "alt": "@XXL 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "XXL Magazine",
-    "likes": 224,
-    "retweets": 30,
-    "replies": 10,
-    "engagement": 284,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
-    "title_en": "Six years ago today, Playboi Carti released Whole Lotta Red 💽 What's your top three on here?",
-    "summary_en": "Six years ago today, Playboi Carti released Whole Lotta Red 💽 What's your top three on here?"
-  },
-  {
-    "id": "https://x.com/2Cool2Blog/status/2136279964185964657",
-    "title": "Meek Mill 确认他仍将在午夜发布新音乐",
-    "url": "https://x.com/2Cool2Blog/status/2136279964185964657",
-    "source": "@2Cool2Blog",
-    "source_type": "x",
-    "published_at": "2026-12-25T01:56:48+00:00",
-    "summary": "Meek Mill 确认他依然会按照原计划在午夜发布全新音乐作品。",
-    "image": "https://pbs.twimg.com/media/HaWXFfKWMAA0gjr.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Meek Mill 确认他仍将在午夜发布新音乐",
-        "content_en": "Meek Mill confirms that he’s still dropping new music at midnight"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaWXFfKWMAA0gjr.jpg",
-        "alt": "@2Cool2Blog 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "2Cool2Blog",
-    "likes": 39,
-    "retweets": 5,
-    "replies": 0,
-    "engagement": 49,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
-    "title_en": "Meek Mill confirms that he’s still dropping new music at midnight",
-    "summary_en": "Meek Mill confirms that he’s still dropping new music at midnight"
-  },
-  {
-    "id": "https://x.com/OnThinlce/status/2136277415211188462",
-    "title": "Drake 在 Instagram 上关注了 underscores 👀",
-    "url": "https://x.com/OnThinlce/status/2136277415211188462",
-    "source": "@OnThinlce",
-    "source_type": "x",
-    "published_at": "2026-12-25T01:46:40+00:00",
-    "summary": "Drake 最近在 Instagram 上关注了音乐人 underscores。",
-    "image": "https://pbs.twimg.com/media/HaWU_IEakAAdKmO.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Drake 已经在 Instagram 上关注了 underscores 👀",
-        "content_en": "Drake has started following underscores on Instagram 👀"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaWU_IEakAAdKmO.jpg?name=orig",
-        "alt": "@OnThinlce 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "OnThinIce",
-    "likes": 587,
-    "retweets": 25,
-    "replies": 8,
-    "engagement": 637,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
-    "title_en": "Drake has started following underscores on Instagram 👀",
-    "summary_en": "Drake has started following underscores on Instagram 👀"
-  },
-  {
-    "id": "https://x.com/Rap/status/2136255579962183810",
-    "title": "Lil Uzi Vert 新歌片段曝光‼️🚨",
-    "url": "https://x.com/Rap/status/2136255579962183810",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-25T00:19:54+00:00",
-    "summary": "Lil Uzi Vert 发布了全新音乐片段。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2136255522894462977/img/Tk3cFl--8a3ZZreE.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Lil Uzi Vert 的全新未发行片段来袭‼️🚨",
-        "content_en": "NEW SNIPPET FROM LIL UZI VERT‼️🚨"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2136255522894462977/img/Tk3cFl--8a3ZZreE.jpg",
-        "alt": "@Rap 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "likes": 933,
-    "retweets": 62,
-    "replies": 12,
-    "engagement": 1057,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
-    "title_en": "NEW SNIPPET FROM LIL UZI VERT‼️🚨",
-    "summary_en": "NEW SNIPPET FROM LIL UZI VERT‼️🚨"
-  },
-  {
-    "id": "https://x.com/OnThinlce/status/2136254353929535492",
-    "title": "Ye 与 Bianca Censori 将于 12 月 26 日发布婚礼纪录片 🫂",
-    "url": "https://x.com/OnThinlce/status/2136254353929535492",
-    "source": "@OnThinlce",
-    "source_type": "x",
-    "published_at": "2026-12-25T00:15:02+00:00",
-    "summary": "Ye 和 Bianca Censori 计划在 12 月 26 日正式推出他们的婚礼电影。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2136253537457717248/img/ZoftrAKzqTZdfO0N.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Ye 与 Bianca Censori 将于 12 月 26 日发布他们的婚礼纪录片 🫂",
-        "content_en": "Ye & Bianca Censori will be releasing their wedding film on December 26th 🫂"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2136253537457717248/img/ZoftrAKzqTZdfO0N.jpg",
-        "alt": "@OnThinlce 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "OnThinIce",
-    "likes": 79,
-    "retweets": 9,
-    "replies": 0,
-    "engagement": 97,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
-    "title_en": "Ye & Bianca Censori will be releasing their wedding film on December 26th 🫂",
-    "summary_en": "Ye & Bianca Censori will be releasing their wedding film on December 26th 🫂"
-  },
-  {
-    "id": "https://x.com/RedMedia_us/status/2136249714613903371",
-    "title": "据报道 Beyoncé 将在专辑发行后不久官宣 ACT III 巡演",
-    "url": "https://x.com/RedMedia_us/status/2136249714613903371",
-    "source": "@RedMedia_us",
-    "source_type": "x",
-    "published_at": "2026-12-24T23:56:36+00:00",
-    "summary": "根据部分流行音乐内幕消息源报道，Beyoncé 将在新专辑发布后不久公布 ACT III 巡演计划。",
-    "image": "https://pbs.twimg.com/media/HaV7yPwXYAAeqFI.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "根据一些 Pop Insider 的报道，Beyoncé 将在专辑发行后不久宣布 ACT III 巡演。",
-        "content_en": "Beyoncé's will announce ACT III tour shortly after the album release according to reports by some Pop Insider."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaV7yPwXYAAeqFI.jpg?name=orig",
-        "alt": "@RedMedia_us 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Red Media",
-    "likes": 2295,
-    "retweets": 143,
-    "replies": 25,
-    "engagement": 2581,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
-    "title_en": "Beyoncé's will announce ACT III tour shortly after the album release according to reports by...",
-    "summary_en": "Beyoncé's will announce ACT III tour shortly after the album release according to reports by some Pop Insider."
   }
 ]

@@ -56,10 +56,10 @@
     "spotify_id": "0VJGZ8EkUDfF1MKsHJZS6U",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=616806256",
     "netease_id": "616806256",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "thomasosiris4208",
@@ -76,7 +76,7 @@
         "content_zh": "这专辑的封面艺术一直都火得不行，太逗了，这帮混蛋之前还在开飞行汽车，现在直接飙上快艇了，“极度震撼”哈哈大笑。"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/26/mg-gost-jazzbap-sessions-volume-1/",
@@ -148,11 +148,11 @@
     "spotify_id": "2iP1TQDDSQ5DVF47pJaV4u",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=616733806",
     "netease_id": "616733806",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/26/shordie-shordie-blurry-nights/",
@@ -203,10 +203,10 @@
     "spotify_id": "2mFQeR8GriGV2xXY1LQRbs",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=616964400",
     "netease_id": "616964400",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "Grand.Theft.Auto.Clipss",
@@ -223,7 +223,7 @@
         "content_zh": "他的这种风格让几乎每首歌都非常耐听。"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/26/zukenee-slaymas/",
@@ -250,9 +250,9 @@
     "detail_fetched": true,
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/26/yhapojj-out-of-control/",
@@ -315,11 +315,11 @@
     "spotify_id": "0bISzBmGCP02FQOPgqBoYC",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=416212312",
     "netease_id": "416212312",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/26/mdot-59-59-mistakes/",
@@ -407,11 +407,11 @@
     "spotify_id": "4NsvPGNk4QkZQh9vlPKZRl",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=416260132",
     "netease_id": "416260132",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/26/hoodmafia-x-roland-jones-iced-out/",
@@ -487,11 +487,11 @@
     "spotify_id": "58OYf9UfTRkHjNx79NQjj1",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617806539",
     "netease_id": "617806539",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/26/rocket-rese-nightmare/",
@@ -546,11 +546,11 @@
     "spotify_id": "3wbBqjmP5rpMJyBktxnvr5",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617042321",
     "netease_id": "617042321",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/26/showjoe-woke-up-neon-2/",
@@ -613,10 +613,10 @@
     "spotify_id": "3CJQmt2LwcePm2GR2TdHsM",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617386526",
     "netease_id": "617386526",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "psyborgmedia",
@@ -633,7 +633,7 @@
         "content_zh": "Avicii 在天堂对你微笑。"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/26/showjoe-2-neon-2-die/",
@@ -700,10 +700,10 @@
     "spotify_id": "3wYohksdIHMqpDO1ScH88E",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617387382",
     "netease_id": "617387382",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "psyborgmedia",
@@ -720,7 +720,7 @@
         "content_zh": "Avicii 在天堂对你微笑。"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/26/bani-load-trip/",
@@ -820,11 +820,11 @@
     "spotify_id": "3O3JCVEWGVGH62z0efoiLC",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=415250876",
     "netease_id": "415250876",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/26/overpade-x/",
@@ -962,9 +962,9 @@
     "detail_fetched": true,
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/26/junkie-radio-x-slime-dollaz-x-dtm-life-blood-on-the-throne-pt-2/",
@@ -1008,11 +1008,11 @@
     "spotify_id": "14WVhWNEsouSepxQUrZGJX",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=616710285",
     "netease_id": "616710285",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/26/bishop-lamont-just-dont-die-part-1-lost-in-the-in-betweentheatrical-cut/",
