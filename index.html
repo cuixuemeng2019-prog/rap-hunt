@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DopeMusicCN · HipHop一直在Rap · 全球 Hip-Hop 官方资讯、实时X与乐评解析</title>
-  <meta name="description" content="DopeMusicCN（HipHop一直在Rap）：分离官方权威媒体资讯与 7×24 实时X，一站追踪全球 Hip-Hop 新闻、音乐分享与权威乐评解析。" />
-  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <title>DopeMusicCN · 汇聚欧美HipHop音乐最新资讯，追踪街头最新声音。</title>
+  <meta name="description" content="DopeMusicCN：汇聚欧美HipHop音乐最新资讯，追踪街头最新声音。一站追踪全球 Hip-Hop 媒体资讯、7×24 实时X、音乐分享与乐评解析。" />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/outfit-latin-800-normal.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin-700-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=20261226q" />
+  <link rel="stylesheet" href="./styles.css?v=20261226r" />
 </head>
 <body data-page="home">
 
@@ -17,12 +18,11 @@
       <div class="header-left">
         <a href="./index.html" id="brandReset" class="brand-link" aria-label="DopeMusicCN 首页">
           <span class="brand-logo-wrap" aria-hidden="true">
-            <img src="./assets/logo-light.png" alt="" class="brand-logo brand-logo--light" width="38" height="38" />
-            <img src="./assets/logo-dark.png" alt="" class="brand-logo brand-logo--dark" width="38" height="38" />
+            <img src="./assets/logo.png" alt="" class="brand-logo" width="42" height="33" />
           </span>
           <span class="brand-text">
             <h1 class="brand-title">DopeMusicCN</h1>
-            <span class="brand-sub">HipHop一直在Rap</span>
+            <span class="brand-sub">汇聚欧美HipHop音乐最新资讯，追踪街头最新声音。</span>
           </span>
         </a>
 
@@ -50,24 +50,19 @@
       </div>
 
       <div class="header-right">
-        <button type="button" id="radioToggleBtn" class="icon-btn radio-toggle-btn" title="打开 24小时说唱电台" aria-pressed="false">
-          <span class="radio-btn-dot" aria-hidden="true"></span>
+        <button type="button" id="radioToggleBtn" class="radio-boombox-btn" title="打开 24小时说唱电台" aria-pressed="false">
+          <span class="radio-chassis" aria-hidden="true">
+            <span class="radio-antenna"></span>
+            <span class="radio-body">
+              <span class="radio-speaker"></span>
+              <span class="radio-dial">
+                <span class="radio-btn-dot radio-led"></span>
+                <span class="radio-dial-scale"></span>
+              </span>
+              <span class="radio-speaker"></span>
+            </span>
+          </span>
           <span class="radio-btn-label">24小时说唱电台</span>
-        </button>
-        <div class="header-search">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <label for="searchInput" class="sr-only">搜索艺人、专辑或关键词</label>
-          <input
-            id="searchInput"
-            type="text"
-            class="search-input"
-            placeholder=""
-            autocomplete="off"
-          />
-          <button type="button" id="searchClear" class="search-clear is-hidden" aria-label="清空搜索">×</button>
-        </div>
-        <button type="button" id="bookmarkFilterBtn" class="icon-btn" title="只看收藏" aria-pressed="false">
-          ☆ <span id="bookmarkCount">0</span>
         </button>
         <button type="button" id="themeToggle" class="icon-btn" title="切换深浅色" aria-label="切换深浅色">
           ◐

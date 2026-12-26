@@ -5,6 +5,15 @@
    Self-Hosted Latin Webfonts (OFL)
    ================================ */
 @font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("./assets/fonts/outfit-latin-800-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+FEFF, U+FFFD;
+}
+
+@font-face {
   font-family: "Newsreader";
   font-style: normal;
   font-weight: 500;
@@ -468,63 +477,58 @@ button:active:not(:disabled),
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  overflow: hidden;
+  width: 42px;
+  height: 34px;
   flex-shrink: 0;
-  background: var(--logo-surface);
-  color: var(--ink);
-  border: 1px solid var(--logo-border);
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+  transition: transform 0.16s ease, filter 0.2s ease;
 }
 
 .brand-link:hover .brand-logo-wrap {
-  transform: translateY(-1px);
+  transform: translateY(-1px) scale(1.03);
 }
 
 .brand-logo {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.brand-logo--dark {
-  display: none;
-}
-
-:root[data-theme="dark"] .brand-logo--light {
-  display: none;
-}
-
-:root[data-theme="dark"] .brand-logo--dark {
+  object-fit: contain;
   display: block;
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
+  line-height: 1.12;
+  min-width: 0;
 }
 
 .brand-title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0;
-  color: var(--ink);
+  font-family: "Outfit", var(--font-sans);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  background: linear-gradient(102deg, #742bf0 0%, #df1d78 44%, #f2354d 72%, #ff8a1e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  width: fit-content;
 }
 
 .brand-sub {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
   color: var(--ink-muted);
   margin-top: 2px;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
 }
 
 /* Primary Nav Links */
@@ -4778,30 +4782,147 @@ button:active:not(:disabled),
 }
 
 /* ================================
-   24小时说唱电台 (Standalone Radio Card)
+   24小时说唱电台 (Retro Boombox Button + Standalone Radio Card)
    ================================ */
-.radio-toggle-btn {
+.radio-boombox-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 0 11px;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px 0 9px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-subtle) 100%);
+  color: var(--ink);
+  font-family: var(--font-sans);
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease, background-color 0.16s ease;
 }
 
-.radio-btn-dot {
-  width: 7px;
-  height: 7px;
+.radio-boombox-btn:hover {
+  border-color: var(--ink-muted);
+  transform: translateY(-1px);
+}
+
+.radio-boombox-btn.is-active {
+  border-color: color-mix(in srgb, #16a34a 55%, var(--border-strong));
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.14), var(--shadow-sm);
+}
+
+.radio-chassis {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-top: 4px;
+  flex-shrink: 0;
+}
+
+.radio-antenna {
+  position: absolute;
+  top: 0;
+  left: 4px;
+  width: 15px;
+  height: 1.5px;
+  background: var(--ink-secondary);
+  border-radius: 2px;
+  transform: rotate(-18deg);
+  transform-origin: left center;
+}
+
+.radio-antenna::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: -1px;
+  width: 3px;
+  height: 3px;
   border-radius: 50%;
-  background: var(--ink-muted);
+  background: var(--ink-secondary);
+}
+
+.radio-body {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: #23202a;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+:root[data-theme="dark"] .radio-body,
+html.dark .radio-body {
+  background: #14121a;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.radio-speaker {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #111 26%, #454152 28%, #2a2733 65%, #5b566b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+
+.radio-dial {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 10px;
+  padding: 0 3px;
+  border-radius: 2px;
+  background: #0f0e14;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.radio-led {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #52525b;
   flex-shrink: 0;
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.radio-toggle-btn.is-active .radio-btn-dot {
-  background: #16a34a;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.24);
+.radio-boombox-btn.is-active .radio-led {
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e, 0 0 0 2px rgba(34, 197, 94, 0.28);
+}
+
+.radio-dial-scale {
+  width: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #ff8a1e 0%, #df1d78 55%, #742bf0 100%);
+  opacity: 0.78;
+}
+
+.radio-boombox-btn.is-active .radio-dial-scale {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .brand-sub {
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .radio-boombox-btn {
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .radio-btn-label {
+    font-size: 11.5px;
+  }
 }
 
 .radio-station-panel {
