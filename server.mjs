@@ -259,16 +259,11 @@ function setCachedImage(key, value) {
   imgCacheTotalBytes += value.buf.length;
 }
 
-async function fetchAllowlistedImage(rawUrl) {
-  let currentUrl;
-  try {
-    currentUrl = new URL(rawUrl);
-  } catch {
-    return null;
-  }
+async function _fetchSingleImageUrl(urlObj, { allowRedirectCheck = true } = {}) {
+  let currentUrl = urlObj;
   for (let hop = 0; hop < 4; hop += 1) {
     if (currentUrl.protocol !== 'http:' && currentUrl.protocol !== 'https:') return null;
-    if (!isAllowedImageHost(currentUrl.hostname)) return null;
+    if (allowRedirectCheck && !isAllowedImageHost(currentUrl.hostname)) return null;
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 10000);
@@ -277,7 +272,11 @@ async function fetchAllowlistedImage(rawUrl) {
         'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
       Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
     };
-    if (currentUrl.hostname.endsWith('hiphopa.net') || currentUrl.hostname.endsWith('respecta.is')) {
+    if (
+      currentUrl.hostname.endsWith('hiphopa.net') ||
+      currentUrl.hostname.endsWith('respecta.is') ||
+      currentUrl.hostname.endsWith('allhiphop.com')
+    ) {
       headers.Referer = `${currentUrl.origin}/`;
     }
 
@@ -311,6 +310,33 @@ async function fetchAllowlistedImage(rawUrl) {
 
     const etag = `"${crypto.createHash('sha1').update(buf).digest('hex').slice(0, 16)}"`;
     return { buf, contentType, etag };
+  }
+  return null;
+}
+
+async function fetchAllowlistedImage(rawUrl) {
+  let target;
+  try {
+    target = new URL(rawUrl);
+  } catch {
+    return null;
+  }
+  if ((target.protocol !== 'http:' && target.protocol !== 'https:') || !isAllowedImageHost(target.hostname)) {
+    return null;
+  }
+
+  const direct = await _fetchSingleImageUrl(target, { allowRedirectCheck: true });
+  if (direct) return direct;
+
+  // Fallback via WordPress Photon CDN (i0.wp.com) when origin Cloudflare blocks datacenter IPs (e.g. allhiphop.com)
+  if (!target.hostname.endsWith('wp.com')) {
+    try {
+      const photonUrl = new URL(`https://i0.wp.com/${target.host}${target.pathname}${target.search}`);
+      const viaPhoton = await _fetchSingleImageUrl(photonUrl, { allowRedirectCheck: true });
+      if (viaPhoton) return viaPhoton;
+    } catch {
+      // Ignore fallback error
+    }
   }
   return null;
 }
