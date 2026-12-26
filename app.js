@@ -3,12 +3,14 @@ const PAGE_MODE = document.body.dataset.page || 'home'; // 'home' | 'flash'
 
 const TAB_META = {
   home: { title: '官方媒体资讯', sub: '' },
-  releases: { title: '音乐分享', sub: '新发行音乐与经典回顾' },
+  'releases-new': { title: '新发行音乐', sub: '' },
+  'releases-classic': { title: '经典回顾', sub: '' },
+  releases: { title: '新发行音乐', sub: '' },
   reviews: { title: '音乐评论', sub: '深度音乐评论与专业评分' },
 };
 
 const state = {
-  tab: 'home', // 'home' | 'releases' | 'reviews' (only used on index.html)
+  tab: 'home', // 'home' | 'releases-new' | 'releases-classic' | 'reviews' (only used on index.html)
   source: '全部',
   tag: '全部',
   releaseGroup: 'all', // 'all' | 'new' | 'classic'
@@ -33,10 +35,21 @@ const state = {
   releasesClassicTotal: 0,
   releasesLoadingMore: false,
   releasesQuery: '',
+  releasesLoadedGroup: 'all',
 };
 
 const fullReleaseCache = new Map();
 const RELEASES_PAGE_SIZE = 24;
+
+function isReleasesTab(tab = state.tab) {
+  return tab === 'releases-new' || tab === 'releases-classic' || tab === 'releases';
+}
+
+function getReleasesGroupForTab(tab = state.tab) {
+  if (tab === 'releases-classic') return 'classic';
+  if (tab === 'releases-new' || tab === 'releases') return 'new';
+  return 'all';
+}
 
 const escapeHtml = (s = '') =>
   String(s)
@@ -417,7 +430,8 @@ async function loadJsonSafe(path, fallback = [], { force = false } = {}) {
   }
 }
 
-async function loadReleasesPage({ page = 1, size = RELEASES_PAGE_SIZE, q = '', append = false, force = false } = {}) {
+async function loadReleasesPage({ page = 1, size = RELEASES_PAGE_SIZE, group = 'all', q = '', append = false, force = false } = {}) {
+  const normalizedGroup = group === 'new' || group === 'classic' ? group : 'all';
   if (!USE_SAME_ORIGIN_IMG_PROXY) {
     const all = await loadJsonSafe('./data/releases.json', [], { force });
     const list = dedupeReleasesClient(Array.isArray(all) ? all : []);
@@ -426,12 +440,14 @@ async function loadReleasesPage({ page = 1, size = RELEASES_PAGE_SIZE, q = '', a
     state.releasesHasMore = false;
     state.releasesTotal = list.length;
     state.releasesQuery = '';
+    state.releasesLoadedGroup = 'all';
     return list;
   }
 
   const params = new URLSearchParams({
     page: String(Math.max(1, page)),
     size: String(size),
+    group: normalizedGroup,
   });
   const trimmedQ = String(q || '').trim();
   if (trimmedQ) params.set('q', trimmedQ);
@@ -446,6 +462,7 @@ async function loadReleasesPage({ page = 1, size = RELEASES_PAGE_SIZE, q = '', a
     state.releasesPage = 1;
     state.releasesHasMore = false;
     state.releasesTotal = list.length;
+    state.releasesLoadedGroup = 'all';
     return list;
   }
 
@@ -457,6 +474,7 @@ async function loadReleasesPage({ page = 1, size = RELEASES_PAGE_SIZE, q = '', a
   state.releasesNewTotal = Number(data.newTotal ?? 0);
   state.releasesClassicTotal = Number(data.classicTotal ?? 0);
   state.releasesQuery = trimmedQ;
+  state.releasesLoadedGroup = normalizedGroup;
   return state.rawData.releases;
 }
 
@@ -719,8 +737,14 @@ async function loadAllData({ force = false } = {}) {
     return;
   }
 
-  if (state.tab === 'releases') {
-    const releasesP = loadReleasesPage({ page: 1, size: RELEASES_PAGE_SIZE, q: state.search, force });
+  if (isReleasesTab()) {
+    const releasesP = loadReleasesPage({
+      page: 1,
+      size: RELEASES_PAGE_SIZE,
+      group: getReleasesGroupForTab(),
+      q: state.search,
+      force,
+    });
     const bgP = Promise.all([
       loadJsonSafe('./data/news.json', [], fetchOpts),
       loadJsonSafe('./data/flash.json', [], fetchOpts),
@@ -745,7 +769,7 @@ async function loadAllData({ force = false } = {}) {
     const bgP = Promise.all([
       loadJsonSafe('./data/news.json', [], fetchOpts),
       loadJsonSafe('./data/flash.json', [], fetchOpts),
-      loadReleasesPage({ page: 1, size: RELEASES_PAGE_SIZE, force }),
+      loadReleasesPage({ page: 1, size: RELEASES_PAGE_SIZE, group: 'all', force }),
     ]);
 
     const reviews = await reviewsP;
@@ -767,7 +791,7 @@ async function loadAllData({ force = false } = {}) {
     loadJsonSafe('./data/flash.json', [], fetchOpts),
   ]);
   const secondaryP = Promise.all([
-    loadReleasesPage({ page: 1, size: RELEASES_PAGE_SIZE, force }),
+    loadReleasesPage({ page: 1, size: RELEASES_PAGE_SIZE, group: 'all', force }),
     loadJsonSafe('./data/reviews.json', [], fetchOpts),
   ]);
 
@@ -799,6 +823,7 @@ function updateNavCounts() {
    ================================================== */
 function getActiveDatasetKey() {
   if (PAGE_MODE === 'flash') return 'flash';
+  if (isReleasesTab()) return 'releases';
   return state.tab === 'home' ? 'news' : state.tab;
 }
 
@@ -806,7 +831,6 @@ function isFilterActive() {
   return (
     state.source !== '全部' ||
     state.tag !== '全部' ||
-    (PAGE_MODE === 'home' && state.tab === 'releases' && state.releaseGroup !== 'all') ||
     state.onlyBookmarked ||
     state.onlyWithMedia ||
     state.search.trim() !== ''
@@ -821,11 +845,14 @@ function filterList(baseList) {
   if (state.onlyWithMedia) {
     list = list.filter((i) => collectItemImages(i).length > 0);
   }
-  if (PAGE_MODE === 'home' && state.tab === 'releases' && state.releaseGroup !== 'all') {
-    list = list.filter((i) => {
-      const { isClassic } = getReleaseYearInfo(i);
-      return state.releaseGroup === 'classic' ? isClassic : !isClassic;
-    });
+  if (PAGE_MODE === 'home' && isReleasesTab()) {
+    const targetGroup = getReleasesGroupForTab();
+    if (targetGroup !== 'all') {
+      list = list.filter((i) => {
+        const { isClassic } = getReleaseYearInfo(i);
+        return targetGroup === 'classic' ? isClassic : !isClassic;
+      });
+    }
   }
   if (state.source !== '全部') {
     list = list.filter((i) => i.source === state.source);
@@ -873,7 +900,7 @@ function renderTickerStrip() {
   if (!wrap || !strip) return;
 
   const drops = state.data.releases.slice(0, 5);
-  if (!drops.length || state.tab === 'releases') {
+  if (!drops.length || isReleasesTab()) {
     wrap.classList.add('is-hidden');
     return;
   }
@@ -916,7 +943,7 @@ function renderTickerStrip() {
 
   const moreBtn = document.getElementById('tickerMoreBtn');
   if (moreBtn) {
-    moreBtn.addEventListener('click', () => switchTab('releases'));
+    moreBtn.addEventListener('click', () => switchTab('releases-new'));
   }
 }
 
@@ -1075,7 +1102,7 @@ function renderHomeSidebar() {
   const relCard = document.getElementById('sidebarReleasesCard');
   const relEl = document.getElementById('sidebarReleasesList');
   if (relCard && relEl) {
-    if (state.tab === 'releases') {
+    if (isReleasesTab()) {
       relCard.classList.add('is-hidden');
     } else {
       relCard.classList.remove('is-hidden');
@@ -1112,38 +1139,13 @@ function renderHomeSidebar() {
 }
 
 function renderSourceAndTags(baseList) {
-  const isReleasesTab = PAGE_MODE === 'home' && state.tab === 'releases';
+  const onReleasesTab = PAGE_MODE === 'home' && isReleasesTab();
   const sf = document.getElementById('sourceFilters');
   if (sf) {
-    if (isReleasesTab) {
+    if (onReleasesTab) {
       state.source = '全部';
-      sf.classList.remove('is-hidden');
-      let newCount = 0;
-      let classicCount = 0;
-      for (const it of baseList) {
-        if (getReleaseYearInfo(it).isClassic) classicCount += 1;
-        else newCount += 1;
-      }
-      const groupOpts = [
-        { key: 'all', label: `全部音乐 (${baseList.length})` },
-        { key: 'new', label: `新发行音乐 (${newCount})` },
-        { key: 'classic', label: `经典回顾 (${classicCount})` },
-      ];
-      sf.innerHTML = groupOpts
-        .map(
-          (g) => `
-          <button type="button" data-release-group="${g.key}" class="pill-btn ${
-            state.releaseGroup === g.key ? 'is-active' : ''
-          }">${escapeHtml(g.label)}</button>`
-        )
-        .join('');
-      sf.querySelectorAll('.pill-btn[data-release-group]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.releaseGroup = btn.dataset.releaseGroup || 'all';
-          state.visibleCount = PAGE_SIZE;
-          render();
-        });
-      });
+      sf.innerHTML = '';
+      sf.classList.add('is-hidden');
     } else {
       sf.classList.remove('is-hidden');
       const sources = ['全部', ...new Set(baseList.map((i) => i.source).filter(Boolean))];
@@ -1324,6 +1326,18 @@ function renderHomePage() {
     if (active) btn.setAttribute('aria-current', 'page');
     else btn.removeAttribute('aria-current');
   });
+  const onReleases = isReleasesTab();
+  document.querySelectorAll('.nav-dropdown[data-nav-dropdown="releases"] .nav-dropdown-trigger').forEach((trigger) => {
+    trigger.classList.toggle('is-active', onReleases);
+    if (onReleases) trigger.setAttribute('aria-current', 'page');
+    else trigger.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('.nav-dropdown-item[data-tab]').forEach((itemBtn) => {
+    const active = itemBtn.dataset.tab === state.tab;
+    itemBtn.classList.toggle('is-active', active);
+    if (active) itemBtn.setAttribute('aria-current', 'page');
+    else itemBtn.removeAttribute('aria-current');
+  });
 
   document.getElementById('feedPanelTitle').textContent = meta.title;
   const subEl = document.getElementById('feedPanelSub');
@@ -1350,7 +1364,7 @@ function renderHomePage() {
   const heroUrls = renderHeroMosaic(state.data.news);
   renderSourceAndTags(baseList);
 
-  const hideSidebar = state.tab === 'releases' || state.tab === 'reviews';
+  const hideSidebar = onReleases || state.tab === 'reviews';
   document.querySelector('.portal-grid')?.classList.toggle('is-single-col', hideSidebar);
   document.querySelector('.portal-sidebar')?.classList.toggle('is-hidden', hideSidebar);
   if (!hideSidebar) {
@@ -1393,38 +1407,16 @@ function renderHomePage() {
 
   let html = '';
   if (activeKey === 'releases') {
-    const newEntries = [];
-    const classicEntries = [];
-    for (const item of streamItems) {
-      const drawerIdx = fullForDrawer.findIndex((x) => x.url === item.url);
-      if (getReleaseYearInfo(item).isClassic) {
-        classicEntries.push({ item, drawerIdx });
-      } else {
-        newEntries.push({ item, drawerIdx });
-      }
-    }
+    const entries = streamItems.map((item) => ({
+      item,
+      drawerIdx: fullForDrawer.findIndex((x) => x.url === item.url),
+    }));
 
-    const renderReleaseSection = (title, sub, entries, modifier) => {
-      if (!entries.length) return '';
-      return `
-        <section class="release-group-section release-group-section--${modifier}">
-          <div class="release-group-header">
-            <div class="release-group-title-wrap">
-              <span class="release-group-badge">${escapeHtml(title)}</span>
-              <span class="release-group-sub">${escapeHtml(sub)}</span>
-            </div>
-            <span class="release-group-count">${entries.length} 张</span>
-          </div>
-          <div class="release-group-grid">
-            ${entries.map((e) => renderFeedRow(e.item, e.drawerIdx, 'releases')).join('')}
-          </div>
-        </section>
-      `;
-    };
-
-    html =
-      renderReleaseSection('新发行音乐', '最新发行专辑、Mixtape 与 EP', newEntries, 'new') +
-      renderReleaseSection('经典回顾', '历年经典专辑与周年纪念重发', classicEntries, 'classic');
+    html = `
+      <div class="release-group-grid">
+        ${entries.map((e) => renderFeedRow(e.item, e.drawerIdx, 'releases')).join('')}
+      </div>
+    `;
 
     container.innerHTML = html;
     container.querySelectorAll('.feed-row-trigger').forEach((el) => {
@@ -1437,7 +1429,7 @@ function renderHomePage() {
     if (USE_SAME_ORIGIN_IMG_PROXY && state.releasesHasMore && !state.onlyBookmarked) {
       loadMoreWrap.classList.remove('is-hidden');
       if (loadMoreBtn) {
-        const loadedCount = state.data.releases.length;
+        const loadedCount = entries.length;
         const totalCount = Math.max(state.releasesTotal, loadedCount);
         loadMoreBtn.disabled = Boolean(state.releasesLoadingMore);
         loadMoreBtn.textContent = state.releasesLoadingMore
@@ -2336,25 +2328,6 @@ function renderDrawerContent() {
   if (item.rating !== null && item.rating !== undefined && item.rating !== '' && Number(item.rating) > 0) {
     badges.push(`<span class="drawer-rating-pill">评分 ${escapeHtml(item.rating)} / 10</span>`);
   }
-  if (item.artist) {
-    badges.push(`<span class="drawer-info-pill">${escapeHtml(item.artist)}</span>`);
-  }
-  if (item.release_type) {
-    badges.push(`<span class="drawer-info-pill">${escapeHtml(item.release_type)}</span>`);
-  }
-  if (readMins) {
-    badges.push(`<span class="drawer-info-pill">约 ${readMins} 分钟阅读</span>`);
-  }
-  if (item.editorial_mode === 'cms_v1' && mode !== 'en') {
-    badges.push(`<span class="drawer-info-pill">${item._cmsCustom ? '本站原创' : '编辑修订'}</span>`);
-  } else if (distilled && mode !== 'en') {
-    badges.push(`<span class="drawer-info-pill">精选整理</span>`);
-  } else if (!translated) {
-    badges.push(`<span class="drawer-info-pill">英文原文</span>`);
-  }
-  if (Array.isArray(item.tags)) {
-    item.tags.forEach((t) => badges.push(`<span class="drawer-info-pill">#${escapeHtml(t)}</span>`));
-  }
 
   const blocksHtml = renderContentBlocks(item);
   const fallbackBodyHtml = !blocksHtml && primarySummary
@@ -2550,19 +2523,49 @@ function updateBookmarkBtn() {
   btn.classList.toggle('is-active', saved);
 }
 
+function closeAllNavDropdowns() {
+  document.querySelectorAll('.nav-dropdown.is-open').forEach((dd) => {
+    dd.classList.remove('is-open');
+    const trigger = dd.querySelector('.nav-dropdown-trigger');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  });
+}
+
 function switchTab(nextTab) {
   if (PAGE_MODE !== 'home') return;
-  state.tab = nextTab;
+  const normalizedTab = nextTab === 'releases' ? 'releases-new' : nextTab;
+  state.tab = normalizedTab;
   state.source = '全部';
   state.tag = '全部';
   state.releaseGroup = 'all';
   state.visibleCount = PAGE_SIZE;
-  const newHash = nextTab === 'home' ? '' : `#${nextTab}`;
+  closeAllNavDropdowns();
+  const newHash = normalizedTab === 'home' ? '' : `#${normalizedTab}`;
   if (window.location.hash !== newHash) {
     history.replaceState(null, '', `${window.location.pathname}${newHash}`);
   }
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (USE_SAME_ORIGIN_IMG_PROXY) {
+    const neededGroup = isReleasesTab(normalizedTab) ? getReleasesGroupForTab(normalizedTab) : 'all';
+    const currentQ = String(state.search || '').trim();
+    const shouldReloadReleases =
+      isReleasesTab(normalizedTab)
+        ? state.releasesLoadedGroup !== neededGroup || state.releasesQuery !== currentQ
+        : state.releasesLoadedGroup !== 'all' || state.releasesQuery !== '';
+    if (shouldReloadReleases) {
+      loadReleasesPage({
+        page: 1,
+        size: RELEASES_PAGE_SIZE,
+        group: neededGroup,
+        q: isReleasesTab(normalizedTab) ? currentQ : '',
+      }).then(() => {
+        applyCmsOverlay();
+        render();
+      });
+    }
+  }
 }
 
 function resetFilters() {
@@ -2576,13 +2579,20 @@ function resetFilters() {
   const searchEl = document.getElementById('searchInput');
   if (searchEl) searchEl.value = '';
   render();
+  if (isReleasesTab()) {
+    scheduleReleasesServerSearch();
+  }
 }
 
 function syncTabFromHash() {
   if (PAGE_MODE !== 'home') return;
   const h = (window.location.hash || '').replace(/^#/, '');
-  if (h === 'releases' || h === 'reviews') {
-    state.tab = h;
+  if (h === 'releases-new' || h === 'releases') {
+    state.tab = 'releases-new';
+  } else if (h === 'releases-classic') {
+    state.tab = 'releases-classic';
+  } else if (h === 'reviews') {
+    state.tab = 'reviews';
   } else {
     state.tab = 'home';
   }
@@ -2591,22 +2601,48 @@ function syncTabFromHash() {
 /* ==================================================
    EVENT BINDINGS
    ================================================== */
-document.querySelectorAll('.nav-link[data-tab]').forEach((btn) => {
+document.querySelectorAll('.nav-link[data-tab], .nav-dropdown-item[data-tab]').forEach((btn) => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+document.querySelectorAll('.nav-dropdown').forEach((dropdown) => {
+  const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+  if (!trigger) return;
+  trigger.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const willOpen = !dropdown.classList.contains('is-open');
+    closeAllNavDropdowns();
+    if (willOpen) {
+      dropdown.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.nav-dropdown')) {
+    closeAllNavDropdowns();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeAllNavDropdowns();
+  }
 });
 
 const brandReset = document.getElementById('brandReset');
 if (brandReset && PAGE_MODE === 'home') {
   brandReset.addEventListener('click', (e) => {
     e.preventDefault();
-    state.tab = 'home';
-    history.replaceState(null, '', window.location.pathname);
+    switchTab('home');
     resetFilters();
   });
 }
 
 document.getElementById('goReviewsBtn')?.addEventListener('click', () => switchTab('reviews'));
-document.getElementById('goReleasesBtn')?.addEventListener('click', () => switchTab('releases'));
+document.getElementById('goReleasesBtn')?.addEventListener('click', () => switchTab('releases-new'));
 document.getElementById('resetFiltersBtn')?.addEventListener('click', resetFilters);
 
 document.getElementById('onlyMediaBtn')?.addEventListener('click', () => {
@@ -2617,10 +2653,15 @@ document.getElementById('onlyMediaBtn')?.addEventListener('click', () => {
 
 let releasesSearchTimer = null;
 function scheduleReleasesServerSearch() {
-  if (!USE_SAME_ORIGIN_IMG_PROXY || state.tab !== 'releases') return;
+  if (!USE_SAME_ORIGIN_IMG_PROXY || !isReleasesTab()) return;
   if (releasesSearchTimer) clearTimeout(releasesSearchTimer);
   releasesSearchTimer = setTimeout(async () => {
-    await loadReleasesPage({ page: 1, size: RELEASES_PAGE_SIZE, q: state.search });
+    await loadReleasesPage({
+      page: 1,
+      size: RELEASES_PAGE_SIZE,
+      group: getReleasesGroupForTab(),
+      q: state.search,
+    });
     applyCmsOverlay();
     render();
   }, 240);
@@ -2652,7 +2693,7 @@ document.getElementById('sortSelect')?.addEventListener('change', (e) => {
 });
 
 document.getElementById('loadMoreBtn')?.addEventListener('click', async () => {
-  if (state.tab === 'releases' && USE_SAME_ORIGIN_IMG_PROXY && state.releasesHasMore) {
+  if (isReleasesTab() && USE_SAME_ORIGIN_IMG_PROXY && state.releasesHasMore) {
     if (state.releasesLoadingMore) return;
     state.releasesLoadingMore = true;
     render();
@@ -2660,6 +2701,7 @@ document.getElementById('loadMoreBtn')?.addEventListener('click', async () => {
       await loadReleasesPage({
         page: state.releasesPage + 1,
         size: RELEASES_PAGE_SIZE,
+        group: getReleasesGroupForTab(),
         q: state.releasesQuery || state.search,
         append: true,
       });
@@ -2741,7 +2783,22 @@ window.addEventListener('hashchange', () => {
     state.source = '全部';
     state.tag = '全部';
     state.visibleCount = PAGE_SIZE;
+    closeAllNavDropdowns();
     render();
+    if (USE_SAME_ORIGIN_IMG_PROXY) {
+      const neededGroup = isReleasesTab() ? getReleasesGroupForTab() : 'all';
+      if (state.releasesLoadedGroup !== neededGroup) {
+        loadReleasesPage({
+          page: 1,
+          size: RELEASES_PAGE_SIZE,
+          group: neededGroup,
+          q: isReleasesTab() ? state.search : '',
+        }).then(() => {
+          applyCmsOverlay();
+          render();
+        });
+      }
+    }
   }
 });
 

@@ -7,7 +7,7 @@
   <meta name="description" content="DopeMusicCN（HipHop一直在Rap）：分离官方权威媒体资讯与 7×24 实时X，一站追踪全球 Hip-Hop 新闻、音乐分享与权威音乐评论。" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin-700-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261226d" />
 </head>
 <body data-page="home">
 
@@ -34,9 +34,15 @@
             <span class="nav-live-dot" aria-hidden="true"></span>
             实时X
           </a>
-          <button type="button" data-tab="releases" class="nav-link">
-            音乐分享
-          </button>
+          <div class="nav-dropdown" data-nav-dropdown="releases">
+            <button type="button" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+              音乐分享 <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <button type="button" data-tab="releases-new" class="nav-dropdown-item" role="menuitem">新发行音乐</button>
+              <button type="button" data-tab="releases-classic" class="nav-dropdown-item" role="menuitem">经典回顾</button>
+            </div>
+          </div>
           <button type="button" data-tab="reviews" class="nav-link">
             音乐评论
           </button>
@@ -81,7 +87,15 @@
         <span class="nav-live-dot" aria-hidden="true"></span>
         实时X
       </a>
-      <button type="button" data-tab="releases" class="nav-link">音乐分享</button>
+      <div class="nav-dropdown" data-nav-dropdown="releases">
+        <button type="button" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          音乐分享 <span class="nav-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu">
+          <button type="button" data-tab="releases-new" class="nav-dropdown-item" role="menuitem">新发行音乐</button>
+          <button type="button" data-tab="releases-classic" class="nav-dropdown-item" role="menuitem">经典回顾</button>
+        </div>
+      </div>
       <button type="button" data-tab="reviews" class="nav-link">音乐评论</button>
     </nav>
   </header>
@@ -227,6 +241,6 @@
   </div>
 
   <script type="module" src="./firebase-client.js"></script>
-  <script src="./app.js?v=20261226c"></script>
+  <script src="./app.js?v=20261226d"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
   <meta name="description" content="DopeMusicCN 实时X专页：7×24 聚合追踪说唱圈 X (Twitter) 博主动态，按时间轴展示中英双语全文与原图。" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin-700-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261226d" />
 </head>
 <body data-page="flash">
 
@@ -32,7 +32,15 @@
             <span class="nav-live-dot" aria-hidden="true"></span>
             实时X
           </a>
-          <a href="./index.html#releases" class="nav-link">音乐分享</a>
+          <div class="nav-dropdown" data-nav-dropdown="releases">
+            <button type="button" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+              音乐分享 <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a href="./index.html#releases-new" class="nav-dropdown-item" role="menuitem">新发行音乐</a>
+              <a href="./index.html#releases-classic" class="nav-dropdown-item" role="menuitem">经典回顾</a>
+            </div>
+          </div>
           <a href="./index.html#reviews" class="nav-link">音乐评论</a>
         </nav>
       </div>
@@ -75,7 +83,15 @@
         <span class="nav-live-dot" aria-hidden="true"></span>
         实时X
       </a>
-      <a href="./index.html#releases" class="nav-link">音乐分享</a>
+      <div class="nav-dropdown" data-nav-dropdown="releases">
+        <button type="button" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          音乐分享 <span class="nav-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu">
+          <a href="./index.html#releases-new" class="nav-dropdown-item" role="menuitem">新发行音乐</a>
+          <a href="./index.html#releases-classic" class="nav-dropdown-item" role="menuitem">经典回顾</a>
+        </div>
+      </div>
       <a href="./index.html#reviews" class="nav-link">音乐评论</a>
     </nav>
   </header>
@@ -182,6 +198,6 @@
   </div>
 
   <script type="module" src="./firebase-client.js"></script>
-  <script src="./app.js?v=20261226c"></script>
+  <script src="./app.js?v=20261226d"></script>
 </body>
 </html>
