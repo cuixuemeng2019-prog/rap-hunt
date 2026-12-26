@@ -24,13 +24,13 @@ const CHANNELS = {
   news: { label: '官方资讯', commentType: 'news' },
   flash: { label: '实时X', commentType: 'flash' },
   releases: { label: '音乐分享', commentType: 'release' },
-  reviews: { label: '音乐评论', commentType: 'review' },
+  reviews: { label: '乐评解析', commentType: 'review' },
 };
 const COMMENT_CHANNEL_LABELS = {
   news: '官方资讯',
   flash: '实时X',
   release: '音乐分享',
-  review: '音乐评论',
+  review: '乐评解析',
 };
 const OperationType = {
   CREATE: 'create',
@@ -689,7 +689,7 @@ function renderContentView(root) {
     { key: 'news', label: `官方资讯 (${state.scraped.news.length})` },
     { key: 'flash', label: `实时X (${state.scraped.flash.length})` },
     { key: 'releases', label: `音乐分享 (${state.scraped.releases.length})` },
-    { key: 'reviews', label: `音乐评论 (${state.scraped.reviews.length})` },
+    { key: 'reviews', label: `乐评解析 (${state.scraped.reviews.length})` },
     { key: 'cms_only', label: `仅看后台编辑 / 原创 (${state.cmsItems.length})` },
   ];
 
@@ -1563,7 +1563,7 @@ function renderCommentsView(root) {
     <div class="view-header">
       <div>
         <h1 class="view-title">评论审核管理</h1>
-        <p class="view-subtitle">审核新闻、实时X、音乐分享与音乐评论下的全部用户留言，支持隐藏恢复与永久删除</p>
+        <p class="view-subtitle">审核新闻、实时X、音乐分享与乐评解析下的全部用户留言，支持隐藏恢复与永久删除</p>
       </div>
     </div>
 
@@ -1574,7 +1574,7 @@ function renderCommentsView(root) {
           <option value="news" ${f.channel === 'news' ? 'selected' : ''}>官方资讯</option>
           <option value="flash" ${f.channel === 'flash' ? 'selected' : ''}>实时X</option>
           <option value="release" ${f.channel === 'release' ? 'selected' : ''}>音乐分享</option>
-          <option value="review" ${f.channel === 'review' ? 'selected' : ''}>音乐评论</option>
+          <option value="review" ${f.channel === 'review' ? 'selected' : ''}>乐评解析</option>
         </select>
         <select id="commentStatusFilter" class="filter-select" aria-label="状态筛选">
           <option value="all" ${f.status === 'all' ? 'selected' : ''}>全部状态</option>

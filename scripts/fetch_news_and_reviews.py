@@ -48,7 +48,6 @@ NEWS_HTML_SOURCES = [
 
 REVIEW_FEEDS = [
     {"name": "Shatter The Standards", "url": "https://www.shatterthestandards.com/feed", "hiphop_only": True},
-    {"name": "HipHopDX", "url": "https://hiphopdx.com/rss/reviews.xml", "hiphop_only": True},
     {"name": "Pitchfork", "url": "https://pitchfork.com/feed/feed-album-reviews/rss", "hiphop_only": False},
     {"name": "Rolling Stone", "url": "https://www.rollingstone.com/music/music-album-reviews/feed/", "hiphop_only": False},
 ]

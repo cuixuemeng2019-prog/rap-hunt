@@ -6,7 +6,7 @@ const TAB_META = {
   'releases-new': { title: '新发行音乐', sub: '' },
   'releases-classic': { title: '经典回顾', sub: '' },
   releases: { title: '新发行音乐', sub: '' },
-  reviews: { title: '音乐评论', sub: '深度音乐评论与专业评分' },
+  reviews: { title: '乐评解析', sub: '深度乐评解析与专业评分' },
 };
 
 const state = {
@@ -1088,7 +1088,7 @@ function renderHomeSidebar() {
               `;
             })
             .join('')
-        : `<div class="empty-state" style="padding:24px 14px">暂无音乐评论</div>`;
+        : `<div class="empty-state" style="padding:24px 14px">暂无乐评解析</div>`;
 
       revEl.querySelectorAll('.side-review-item').forEach((el) => {
         el.addEventListener('click', () => {
@@ -1271,6 +1271,14 @@ function renderFeedRow(item, idx, activeKey) {
     const ratingCorner = hasRating
       ? `<span class="review-cover-score ${isHigh ? 'is-high' : ''}" title="专业评分 ${escapeHtml(item.rating)} / 10">${escapeHtml(item.rating)}</span>`
       : '';
+    const reviewMetaLine = `
+      <div class="row-meta">
+        <span class="row-source">${escapeHtml(item.source || '')}</span>
+        <span>·</span>
+        <span>${formatRelative(item.published_at)}</span>
+        ${saved ? '<span class="row-bookmark-star" title="已收藏">★</span>' : ''}
+      </div>
+    `;
 
     return `
       <article data-idx="${idx}" class="feed-row feed-row-trigger">
@@ -1281,7 +1289,7 @@ function renderFeedRow(item, idx, activeKey) {
         <div class="row-body">
           <h3 class="row-title">${pinBadge}${escapeHtml(item.title)}</h3>
           ${item.summary ? `<p class="row-summary">${escapeHtml(item.summary)}</p>` : ''}
-          ${metaLine}
+          ${reviewMetaLine}
         </div>
       </article>
     `;
@@ -1389,7 +1397,7 @@ function renderHomePage() {
   if (statusTextEl) {
     statusTextEl.textContent = `当前频道 ${filtered.length} 条${
       state.onlyBookmarked ? '收藏' : ''
-    } · 官方资讯 ${state.data.news.length} / 实时X ${state.data.flash.length} / 音乐分享 ${state.data.releases.length} / 音乐评论 ${state.data.reviews.length}`;
+    } · 官方资讯 ${state.data.news.length} / 实时X ${state.data.flash.length} / 音乐分享 ${state.data.releases.length} / 乐评解析 ${state.data.reviews.length}`;
   }
 
   const latestIso = filtered[0]?.published_at;
@@ -1447,24 +1455,36 @@ function renderHomePage() {
     return;
   }
 
-  const groups = new Map();
-  for (const item of visibleItems) {
-    const key = getDayKey(item.published_at);
-    if (!groups.has(key)) groups.set(key, []);
-    const drawerIdx = fullForDrawer.findIndex((x) => x.url === item.url);
-    groups.get(key).push({ item, drawerIdx });
-  }
-
-  for (const [dayKey, entries] of groups.entries()) {
-    html += `
-      <div class="day-divider">
-        <span>${formatDayLabel(dayKey)}</span>
-        <span>${entries.length} 条</span>
-      </div>
+  if (activeKey === 'reviews') {
+    const reviewEntries = visibleItems.map((item) => ({
+      item,
+      drawerIdx: fullForDrawer.findIndex((x) => x.url === item.url),
+    }));
+    html = `
       <div>
-        ${entries.map((e) => renderFeedRow(e.item, e.drawerIdx, activeKey)).join('')}
+        ${reviewEntries.map((e) => renderFeedRow(e.item, e.drawerIdx, activeKey)).join('')}
       </div>
     `;
+  } else {
+    const groups = new Map();
+    for (const item of visibleItems) {
+      const key = getDayKey(item.published_at);
+      if (!groups.has(key)) groups.set(key, []);
+      const drawerIdx = fullForDrawer.findIndex((x) => x.url === item.url);
+      groups.get(key).push({ item, drawerIdx });
+    }
+
+    for (const [dayKey, entries] of groups.entries()) {
+      html += `
+        <div class="day-divider">
+          <span>${formatDayLabel(dayKey)}</span>
+          <span>${entries.length} 条</span>
+        </div>
+        <div>
+          ${entries.map((e) => renderFeedRow(e.item, e.drawerIdx, activeKey)).join('')}
+        </div>
+      `;
+    }
   }
 
   container.innerHTML = html;
