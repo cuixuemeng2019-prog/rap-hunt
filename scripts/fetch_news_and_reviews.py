@@ -869,12 +869,18 @@ def fetch_article_blocks(
 
             meta_og = (
                 soup.find("meta", property="og:image")
+                or soup.find("meta", attrs={"name": "og:image"})
                 or soup.find("meta", attrs={"name": "twitter:image"})
             )
             if meta_og:
                 cand = resolve_url(str(meta_og.get("content", "")), url)
                 if is_valid_image_url(cand):
-                    og_image = cand
+                    og_image = re.sub(
+                        r"^(https?://(?:www\.)?hotnewhiphop\.com)/i/v1/\d+x\d+-[^/]+/",
+                        r"\1/imgprst/2292x1200-fit-81-auto/",
+                        cand,
+                        flags=re.I,
+                    )
 
             container = _select_article_container(soup, source_name=source_name)
 
@@ -1250,8 +1256,24 @@ def fetch_html_news(
             content_blocks, og_img, page_meta = fetch_article_blocks(
                 client, href, fallback_text=title, source_name=name
             )
-            if not img_url and og_img:
+            # 优先使用文章详情页的高清 og:image，避免列表页小缩略图（如 HotNewHipHop 228x152）模糊
+            if og_img:
                 img_url = og_img
+            if img_url:
+                img_url = re.sub(
+                    r"^(https?://(?:www\.)?hotnewhiphop\.com)/i/v1/\d+x\d+-[^/]+/",
+                    r"\1/imgprst/2292x1200-fit-81-auto/",
+                    img_url,
+                    flags=re.I,
+                )
+            for b in content_blocks:
+                if b.get("type") == "image" and b.get("url"):
+                    b["url"] = re.sub(
+                        r"^(https?://(?:www\.)?hotnewhiphop\.com)/i/v1/\d+x\d+-[^/]+/",
+                        r"\1/imgprst/2292x1200-fit-81-auto/",
+                        b["url"],
+                        flags=re.I,
+                    )
 
             summary = ""
             for b in content_blocks:
