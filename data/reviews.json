@@ -91,7 +91,7 @@
     "source": "Rolling Stone",
     "published_at": "2026-12-22T20:07:37+00:00",
     "summary": "来自布鲁克林的布鲁克林说唱歌手 MIKE 发布了其迄今为止制作最精良的新专辑《Hang in There, It Gets Worse》。该项目融合了深沉内省与现场乐队的魔力，通过 20 首曲目展现了他对自我认知的深刻探索。",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/5/5e/MIKE_at_The_Ritz_Raleigh_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": "https://cdn-images.dzcdn.net/images/cover/d18d6e6355529a17b0d422f212a86e72/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -141,7 +141,7 @@
     ],
     "rating": null,
     "artist": "MIKE",
-    "image_type": "artist_photo",
+    "image_type": "cover",
     "title_en": "MIKE Makes a Group Effort Out of Soul-Searching on ‘Hang in There, It Gets Worse’",
     "summary_en": "The Brooklyn rapper captures the loose magic of his live shows on his most finely crafted album yet"
   },
@@ -352,7 +352,7 @@
     "source": "Shatter The Standards",
     "published_at": "2026-12-21T13:02:49+00:00",
     "summary": "作为来自诺维帕扎尔的自学成才的波斯尼亚克词曲创作者，DZANA 将她的巴尔干传承作为其另类 R&B 的创作方法，其细腻的笔触完美支撑了这一风格。",
-    "image": "https://substack-post-media.s3.amazonaws.com/public/images/3d50e6bd-ea63-4ee6-b2ba-b762399535bf_6250x3125.jpeg",
+    "image": "https://cdn-images.dzcdn.net/images/cover/c2ee8e8bb0444b96094df518b1876673/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -422,7 +422,7 @@
     ],
     "artist": "DZANA",
     "rating": null,
-    "image_type": "article",
+    "image_type": "cover",
     "title_en": "Album Review: AGAINST THE STREAM by DZANA",
     "summary_en": "As a self-taught Bosniak songwriter from Novi Pazar, DZANA makes her Balkan inheritance the working method of her alternative R&B, and her writing has the eye for detail to carry it."
   },
@@ -433,7 +433,7 @@
     "source": "Shatter The Standards",
     "published_at": "2026-12-21T13:02:47+00:00",
     "summary": "Qui 亲自掌控成熟风格的 R&B，亲自创作并制作慢燃曲目（slow jams），这些歌曲不仅关注床榻之事，同样关心两个恋人之间的契约。",
-    "image": "https://substack-post-media.s3.amazonaws.com/public/images/dff654a6-77db-423c-ba57-84f4a4b0cddd_6250x3125.jpeg",
+    "image": "https://cdn-images.dzcdn.net/images/cover/9fa37c2815e1ec908e0179e23a699e01/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -498,7 +498,7 @@
     ],
     "artist": "Qui",
     "rating": null,
-    "image_type": "article",
+    "image_type": "cover",
     "title_en": "Album Review: Pretty Strokes by Qui",
     "summary_en": "Qui takes grown-folks R&B into her own hands, writing and producing slow jams that care as much about the deal between two lovers as about the bed."
   },
@@ -509,7 +509,7 @@
     "source": "Shatter The Standards",
     "published_at": "2026-12-21T13:02:45+00:00",
     "summary": "时隔二十年再度携手 DJ Whoo Kid，Lloyd Banks 将他老牌的 Mixtape 系列变成了一场逝者点名册，并为自己的长盛不衰做出了有力证明。",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d6/LloydBanks_cropped.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": "https://cdn-images.dzcdn.net/images/cover/88c8c303622eb833286f927f17ea7679/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -578,7 +578,7 @@
     ],
     "artist": "Lloyd Banks",
     "rating": null,
-    "image_type": "artist_photo",
+    "image_type": "cover",
     "title_en": "Mixtape Review: Money in the Bank, Pt. 6 by Lloyd Banks",
     "summary_en": "Back with DJ Whoo Kid after two decades, Lloyd Banks turns his old mixtape franchise into a roll call of the dead and a case for his own staying power."
   },
@@ -589,7 +589,7 @@
     "source": "Shatter The Standards",
     "published_at": "2026-12-21T05:00:33+00:00",
     "summary": "Mos Def（现名 Yasiin Bey）的第三张个人专辑《True Magic》曾在发行时遭遇泄露和厂牌冷遇，但它用极具现实关怀的笔触记录了遭受洪水重创的 New Orleans 以及街头巷尾的 Brooklyn。这张被低估的作品凭借对政治体制、底层生存与个人情感的深刻剖析，超越了商业契约的束缚，成为了说唱史上一部不可忽视的经典。",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Mos_Def_-_Ilosaarirock_2012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": "https://cdn-images.dzcdn.net/images/artist/6b8fb44a3ce0bc18e2dd2c5ab57517d5/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -719,7 +719,7 @@
     "source": "Shatter The Standards",
     "published_at": "2026-12-20T17:02:14+00:00",
     "summary": "这位来自 New York 的说唱歌手将母亲置于其创作的核心，并在金钱、大麻、祈祷和自尊中权衡失去母亲所付出的代价。他在与乐团的合作中将悲伤与现实生活交织，奉献了一张充满艺术深度与个人情感沉淀的佳作。",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/5/5e/MIKE_at_The_Ritz_Raleigh_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": "https://cdn-images.dzcdn.net/images/cover/d18d6e6355529a17b0d422f212a86e72/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -793,7 +793,7 @@
     ],
     "artist": "MIKE",
     "rating": null,
-    "image_type": "artist_photo",
+    "image_type": "cover",
     "title_en": "Album Review: Hang in There, It Gets Worse by MIKE",
     "summary_en": "The New York rapper keeps his mother at the center of his writing and measures what losing her costs him in money, weed, prayer, and pride."
   },
@@ -1099,7 +1099,7 @@
     "source": "Pitchfork",
     "published_at": "2026-12-10T05:03:00+00:00",
     "summary": "这位来自费城的戴面具说唱歌手通过这张长达 34 首歌曲的作品展现了真正的独创性，其音乐既真挚又抽象，既有着让人意想不到的幽默感，又弥漫着令人揪心的阴郁氛围。",
-    "image": "https://media.pitchfork.com/photos/6b1992ed70eb4d285279143f/master/pass/Happy%20Dranker%20The%20Clean%20Up%20Crew%20-%20Volume%201.jpg",
+    "image": "https://cdn-images.dzcdn.net/images/artist/6bf844a4ce6c9a8ecff09de5c767d726/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -1119,7 +1119,7 @@
     ],
     "artist": "The Clean Up Crew",
     "rating": 0.0,
-    "image_type": "article",
+    "image_type": "artist_photo",
     "title_en": "The Clean Up Crew - Volume 1",
     "summary_en": "The 34-track showcase from the masked Philly rapper is the work of a true original: heartfelt yet abstract, disarmingly funny and pit-in-your-stomach bleak."
   },
@@ -1206,7 +1206,7 @@
     "source": "Rolling Stone",
     "published_at": "2026-11-21T14:41:00+00:00",
     "summary": "从 Travis Scott 到 Fuerza Regida 再到 Michael McDonald，历时13年打造的现象级游戏《GTA VI》原声大碟宛如高速旋转的收音机旋钮，以其包罗万象的多元音乐风格带来了一场精彩纷呈的听觉盛宴。",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": "https://cdn-images.dzcdn.net/images/artist/8d8316146026d7e6ce377e314536df62/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -1256,7 +1256,7 @@
     "source": "Rolling Stone",
     "published_at": "2026-11-01T16:00:00+00:00",
     "summary": "德州说唱歌手 BigXthaPlug 在新专辑《Better Over Time》中展现了功成名就背后的痛苦与反思。尽管他在业内风头正劲并频频致敬前辈，但名利却无法抚平他内心的童年创伤与对周遭嫉妒者的防备。整张专辑兼具强大的个人磁场与深刻的现实矛盾，堪称他音乐生涯的一次重要心理剖析。",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/0/09/BigXthaPlug_2026.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": "https://cdn-images.dzcdn.net/images/artist/3f6d083ad4de06b9cab0c838083cc3fe/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",

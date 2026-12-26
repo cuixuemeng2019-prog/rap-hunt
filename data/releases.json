@@ -80,7 +80,8 @@
         "content_zh": "很高兴再次看到 Lamont。自从混音带时代以来就没见过他了。"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://respecta.is/albums/144088-j-stone-freejstone.html",
@@ -199,7 +200,8 @@
         "content_zh": "Stone 这张很赞，但我希望他能尝试一下不同的制作。那首《Slide Bacc》是真的硬，我就好带点 soul 采样和带劲鼓点这一口 😂🫡"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://respecta.is/albums/144089-the-musalini-suahv-majestic-moneyyyyy.html",
@@ -270,7 +272,8 @@
     "netease_url": "https://music.163.com/#/album?id=413505339",
     "netease_id": "413505339",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://respecta.is/albums/144087-hot-boy-turk-christmas-thuggin.html",
@@ -341,7 +344,8 @@
     "netease_url": "https://music.163.com/#/album?id=616955660",
     "netease_id": "616955660",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://respecta.is/albums/129003-onyx-snowgoons-snowmads-anniversary-edition.html",
@@ -473,7 +477,8 @@
     "overseas_reviews_checked": true,
     "netease_url": "https://music.163.com/#/album?id=416037474",
     "netease_id": "416037474",
-    "netease_checked": true
+    "netease_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/the-alchemist-museum-of-sound/",
@@ -483,7 +488,7 @@
     "source": "HipHopa",
     "published_at": "2026-12-24T17:28:50+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://i.scdn.co/image/ab67616d0000b273f6030250fddd82bc73f157b1",
+    "image": "https://cdn-images.dzcdn.net/images/cover/0e241866f199f0feb2bd72c4e8ae4a80/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -556,7 +561,8 @@
         "source": "YouTube",
         "content_zh": "这些都是他用 ASR-10 做出老 beat。从鼓点的摇摆感和音色就能听出来。这家伙绝对是个传奇，基本上拥有三种不同的风格，而且是全世界最会挖采样的人。"
       }
-    ]
+    ],
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/local-astronauts-syzygy-vol-1/",
@@ -566,7 +572,7 @@
     "source": "HipHopa",
     "published_at": "2026-12-24T17:26:28+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://i.scdn.co/image/ab67616d0000b273173878f6fbd624a294d7fa6c",
+    "image": "https://cdn-images.dzcdn.net/images/cover/af28150212cb8b48830a561b2f39016b/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -647,7 +653,8 @@
     "netease_url": "https://music.163.com/#/album?id=617371830",
     "netease_id": "617371830",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/tezzus-x-dj-drama-the-resurrection-2/",
@@ -657,7 +664,7 @@
     "source": "HipHopa",
     "published_at": "2026-12-24T17:24:33+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://ia600809.us.archive.org/5/items/mbid-f8b9ff4e-0c26-4557-93f1-cf2b7b58d115/mbid-f8b9ff4e-0c26-4557-93f1-cf2b7b58d115-47066281630_thumb500.jpg",
+    "image": "https://cdn-images.dzcdn.net/images/cover/c3ef824a311932e57a8da9aa16d347f1/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -730,7 +737,8 @@
         "source": "YouTube",
         "content_zh": "duties 这小子真是个好学生，我很喜欢他听歌时总爱打听制作人的态度"
       }
-    ]
+    ],
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/tana-fg5/",
@@ -740,7 +748,7 @@
     "source": "HipHopa",
     "published_at": "2026-12-24T17:22:54+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://i.scdn.co/image/ab67616d0000b273c37900af1e48afe5723363ca",
+    "image": "https://cdn-images.dzcdn.net/images/cover/996179e0a50678b933168b727c8ff3f6/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -792,7 +800,8 @@
         "source": "YouTube",
         "content_zh": "dave blunts 的左口袋，slayr 的右口袋😭🔥🔥"
       }
-    ]
+    ],
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/lil-flip-fan-appreciation/",
@@ -883,7 +892,8 @@
     "netease_url": "https://music.163.com/#/album?id=616312837",
     "netease_id": "616312837",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/yg-hootie-x-jay-worthy-of-lndn-drgs-seance/",
@@ -893,7 +903,7 @@
     "source": "HipHopa",
     "published_at": "2026-12-24T17:19:27+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://i.scdn.co/image/ab67616d0000b273fa94d161b2f9811c7020b564",
+    "image": "https://cdn-images.dzcdn.net/images/cover/8cd84fbd554c2288fe7a6bddbb3cc794/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -949,7 +959,8 @@
     "netease_url": "https://music.163.com/#/album?id=416111862",
     "netease_id": "416111862",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/sada-baby-eight-brazy-nites/",
@@ -959,7 +970,7 @@
     "source": "HipHopa",
     "published_at": "2026-12-24T17:17:44+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://i.scdn.co/image/ab67616d0000b273364e58bb477d8b90da0aa1ae",
+    "image": "https://cdn-images.dzcdn.net/images/cover/ebf7339b7925afc873ed63448c0c4dcf/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -1030,7 +1041,8 @@
         "source": "YouTube",
         "content_zh": "SADA BABY 真的进入状态了，一首接一首地输出狠货 💪💪💪🔥🔥🔥"
       }
-    ]
+    ],
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/sha-hef-x-nicholas-craven-shark-tank-2/",
@@ -1040,7 +1052,7 @@
     "source": "HipHopa",
     "published_at": "2026-12-24T17:15:58+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://dn711203.ca.archive.org/0/items/mbid-4141bb77-1667-4ad2-a52f-ebac0a723e36/mbid-4141bb77-1667-4ad2-a52f-ebac0a723e36-46895762520_thumb500.jpg",
+    "image": "https://cdn-images.dzcdn.net/images/cover/beeed3b6a871fecd60c58776f67c6ec7/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
     "release_type": "Deluxe",
     "tags": [
@@ -1129,7 +1141,8 @@
     "netease_url": "https://music.163.com/#/album?id=407394621",
     "netease_id": "407394621",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/sonnyjim-x-rillflyninja-heavy-marinara/",
@@ -1139,7 +1152,7 @@
     "source": "HipHopa",
     "published_at": "2026-12-24T17:12:30+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://i.scdn.co/image/ab67616d0000b2735378226d88ab9a09d2940033",
+    "image": "https://cdn-images.dzcdn.net/images/cover/4c7460de711336735ca20d3305f5554e/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -1208,7 +1221,8 @@
     "netease_url": "https://music.163.com/#/album?id=407030997",
     "netease_id": "407030997",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/mr-green-holiday-special-extravaganza-shalom-vs-santa/",
@@ -1275,7 +1289,8 @@
     "netease_url": "https://music.163.com/#/album?id=617144165",
     "netease_id": "617144165",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/448-brad-x-38-spesh-stuck-in-traffic/",
@@ -1285,7 +1300,7 @@
     "source": "HipHopa",
     "published_at": "2026-12-24T17:08:28+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://i.scdn.co/image/ab67616d0000b2737ad71d4db8049732069c2261",
+    "image": "https://cdn-images.dzcdn.net/images/cover/a44bd5cfc471e071fb24262e19cc5b7c/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -1342,7 +1357,8 @@
     "netease_url": "https://music.163.com/#/album?id=414353068",
     "netease_id": "414353068",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/slimesito-slimester/",
@@ -1352,7 +1368,7 @@
     "source": "HipHopa",
     "published_at": "2026-12-24T17:06:39+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://i.scdn.co/image/ab67616d0000b27305f601d128bce9fa144dcc35",
+    "image": "https://cdn-images.dzcdn.net/images/cover/3bb1bcb40ddfacb94bebedb04fc22729/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -1429,7 +1445,8 @@
         "source": "YouTube",
         "content_zh": "你在 Dolan 的伴奏里展现的那个 groove 就是你独特的标志，没人能做出这味道。"
       }
-    ]
+    ],
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/drego-the-red-print-2-2/",
@@ -1439,7 +1456,7 @@
     "source": "HipHopa",
     "published_at": "2026-12-24T17:00:10+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://i.scdn.co/image/ab67616d0000b2730ff45909536cd6e13c9ebed6",
+    "image": "https://cdn-images.dzcdn.net/images/cover/9015a65e183a5f0b4414c45c9d0a9332/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -1548,7 +1565,8 @@
         "source": "YouTube",
         "content_zh": "Veeze 在这首 beat 上绝对能杀疯 😂"
       }
-    ]
+    ],
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/2sdxrt3all-2s-takeover/",
@@ -1558,7 +1576,7 @@
     "source": "HipHopa",
     "published_at": "2026-12-24T16:57:50+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://i.scdn.co/image/ab67616d0000b27303465c2aa05845fe9cc98096",
+    "image": "https://cdn-images.dzcdn.net/images/cover/f52426a86cf1f54ba1dec15b992b9cdc/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -1667,7 +1685,8 @@
         "source": "YouTube",
         "content_zh": "这小子把 DIRTBALL 那种脏痞 flow 给带回来了，这回玩真的了。"
       }
-    ]
+    ],
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/flee-h4ppy-bd4y-flee/",
@@ -1677,7 +1696,7 @@
     "source": "HipHopa",
     "published_at": "2026-12-24T16:56:28+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://i.scdn.co/image/ab67616d0000b273671a38cbb512858604cbca22",
+    "image": "https://cdn-images.dzcdn.net/images/cover/ae61d3278f3eaf8d9a7a01f2b6c918f7/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -1753,7 +1772,8 @@
     "netease_url": "https://music.163.com/#/album?id=617189647",
     "netease_id": "617189647",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://respecta.is/albums/144084-aj-snow-mr-2-seater.html",
@@ -1823,7 +1843,8 @@
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=414572296",
     "netease_id": "414572296",
-    "netease_checked": true
+    "netease_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/lloyd-banks-money-in-the-bank-pt-6/",
@@ -1925,7 +1946,8 @@
     "overseas_reviews_checked": true,
     "netease_url": "https://music.163.com/#/album?id=616534540",
     "netease_id": "616534540",
-    "netease_checked": true
+    "netease_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/yfn-lucci-everything-i-said-i-am-everything-she-said-she-is/",
@@ -2082,7 +2104,8 @@
     "netease_url": "https://music.163.com/#/album?id=616358747",
     "netease_id": "616358747",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/fredo-bang-fredo-badazz/",
@@ -2141,7 +2164,8 @@
     "netease_url": "https://music.163.com/#/album?id=414828689",
     "netease_id": "414828689",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/yungeen-ace-the-last-one/",
@@ -2243,7 +2267,8 @@
     "netease_url": "https://music.163.com/#/album?id=409530338",
     "netease_id": "409530338",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/pardison-fontaine-here-damn/",
@@ -2326,7 +2351,8 @@
     "netease_url": "https://music.163.com/#/album?id=416261237",
     "netease_id": "416261237",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/don-trip-roosevelt/",
@@ -2420,7 +2446,8 @@
     "netease_url": "https://music.163.com/#/album?id=414955637",
     "netease_id": "414955637",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/bishop-lamont-the-night-before-christmas-when-that-crazy-sht-happened/",
@@ -2491,7 +2518,8 @@
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=414602833",
     "netease_id": "414602833",
-    "netease_checked": true
+    "netease_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/j-dawg-hollygrove-hero/",
@@ -2582,7 +2610,8 @@
     "netease_url": "https://music.163.com/#/album?id=413143522",
     "netease_id": "413143522",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/alkpote-sodome-gomorrhe/",
@@ -2694,7 +2723,8 @@
     "netease_url": "https://music.163.com/#/album?id=416257165",
     "netease_id": "416257165",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/jeezy-x-metro-boomin-abominable/",
@@ -2784,7 +2814,8 @@
         "source": "YouTube",
         "content_zh": "总算有人说出了我多年来的心里话！Recession 绝对是他无可争议的最佳专辑"
       }
-    ]
+    ],
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/death-row-records-oh-christmas-trees/",
@@ -2867,7 +2898,8 @@
     "overseas_reviews_checked": true,
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "netease_checked": true
+    "netease_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/jeremih-jeremih-the-5-senses-of-rhythm/",
@@ -2958,7 +2990,8 @@
         "source": "YouTube",
         "content_zh": "为什么这首歌火不起来？这绝对他所有专辑里最炸的狠货！！！"
       }
-    ]
+    ],
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/vybz-kartel-the-sun/",
@@ -3064,7 +3097,8 @@
         "content_zh": "作为一个加沙人，我本来对这张专辑期待不高，但制作水准确实惊艳到我了。比《god and time》还要好听"
       }
     ],
-    "netease_checked": true
+    "netease_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/big30-for-entertainment-purposes-only/",
@@ -3127,7 +3161,8 @@
     "netease_url": "https://music.163.com/#/album?id=410755851",
     "netease_id": "410755851",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/2dead-boyz-meechy-darko-x-zombie-juice-no1livesforever/",
@@ -3234,7 +3269,8 @@
         "source": "YouTube",
         "content_zh": "操操操！这个 beat 搭配 Meech，简直绝了。太炸了"
       }
-    ]
+    ],
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/24/the-underachievers-issa-gold-x-akthesavior-the-lords-of-flatbush-4/",
@@ -3321,7 +3357,8 @@
         "source": "YouTube",
         "content_zh": "“elevated but you know that i be flexin”这句话完美概括了整张EP。这真是一张炸裂的作品，比《Indigoism》强多了。"
       }
-    ]
+    ],
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/kurupt-x-hus-kingpin-kingpins-theory/",
@@ -3440,7 +3477,8 @@
         "content_zh": "不可思议的完美曲目，还有元老级大咖助阵"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/troy-ave-white-christmas-14/",
@@ -3523,7 +3561,8 @@
         "content_zh": "真不敢相信差不多一年后我才听到这首圣诞炸弹！太顶了！西海岸14要来了吗？？？好吧好吧"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/black-soprano-family-bf-cypher/",
@@ -3579,7 +3618,8 @@
     "spotify_checked": true,
     "spotify_api_checked": true,
     "overseas_reviews_checked": true,
-    "netease_checked": true
+    "netease_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/akthesavior-beneath-the-surface/",
@@ -3653,7 +3693,8 @@
     "netease_url": "https://music.163.com/#/album?id=413829191",
     "netease_id": "413829191",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/kurious-x-cut-beetlez-monkeyman-2/",
@@ -3764,7 +3805,8 @@
         "content_zh": "超级帅！经过几十年打磨的rap技巧，疯狂的采样和粗粝的鼓点——宝刀未老，必须respect！💪"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/cambatta-x-nino-bless-3rd-floor-apt1a-the-house-that-abandoned-itself/",
@@ -3867,7 +3909,8 @@
         "content_zh": "很高兴看到 Nino 和 Batta 再次合体"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/lil-wayne-tha-block-is-hot/",
@@ -3979,7 +4022,8 @@
         "content_zh": "兄弟。虽然路还很长但一直都是我的最爱。我小时候因为他买过一条 Cash Money 的项链。绝对是 GOAT"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/t-i-us-or-else-letter-to-the-system/",
@@ -4090,7 +4134,8 @@
         "content_zh": "1:31 😮 这小子说这些人只会在 Instagram 上投票。他们根本不在乎。太炸了 💥🔥💥🔥💥🔥🔥🔥🔥🔥🔥"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/juicy-j-hustle-till-i-die/",
@@ -4221,7 +4266,8 @@
         "content_zh": "太棒了，这专辑越听越有味。"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/chance-the-rapper-gloria-in-excelsis-deo/",
@@ -4292,7 +4338,8 @@
         "content_zh": "新的最爱福音歌曲，Chance 我们需要你多带我们去教堂感受下老哥！"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/on-the-radar-x-elcalvador-on-the-radar-christmas-cypher-2026-edition/",
@@ -4415,7 +4462,8 @@
         "content_zh": "“我合同里有个圣诞老人条款（santa CLAUSE，谐音双关），意思是我能有三个辣妹（hoes，谐音双关）”他真的太会写了"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/jim-jones-a-dipset-christmas/",
@@ -4506,7 +4554,8 @@
         "content_zh": "每年十二月你都得把这张专辑完整听一遍 💿"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/the-lox-filthy-americaits-beautiful/",
@@ -4605,7 +4654,8 @@
         "content_zh": "Sway 的词太硬了……“你得知道的是，我以前两边倒卖，现在我只卖果汁哈哈”"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/planet-asia-egyptian-merchandise/",
@@ -4704,7 +4754,8 @@
         "content_zh": "7:40 …… Mack a Mill …… 太他妈炸的 beat 了！！！"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/the-lords-of-the-underground-when-the-smoke-clears/",
@@ -4817,7 +4868,8 @@
         "content_zh": "我听 Lords 的时候才 15/16 岁……现在我 34 岁了还在听 Lords …… 对不起我的英语不好，我是法国人……《What I'm After》是我这张专辑里最喜欢的……把头摇起来！！！！！"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/2pac-makaveli-returns-bootleg-set-vol-1/",
@@ -4918,7 +4970,8 @@
     "overseas_reviews_checked": true,
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "netease_checked": true
+    "netease_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/coolio-the-very-best/",
@@ -5038,7 +5091,8 @@
     "overseas_reviews_checked": true,
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "netease_checked": true
+    "netease_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/boosie-badazz-x-kt-blingz-badazz-afrobeat/",
@@ -5139,7 +5193,8 @@
     "spotify_url": "https://open.spotify.com/album/1HzeHaTlU5fY7YfjSPcpf8",
     "spotify_id": "1HzeHaTlU5fY7YfjSPcpf8",
     "spotify_api_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/trick-daddy-back-by-thug-demand/",
@@ -5249,7 +5304,8 @@
     "spotify_url": "https://open.spotify.com/album/5f9VbdZXw9dJYVaLCHu00m",
     "spotify_id": "5f9VbdZXw9dJYVaLCHu00m",
     "spotify_api_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/23/slum-village-fan-tas-tic-vol-2-2023-remastered/",
@@ -5370,6 +5426,256 @@
     "spotify_url": "https://open.spotify.com/album/1EykgOV8vI7Ta7ZncEHZzT",
     "spotify_id": "1EykgOV8vI7Ta7ZncEHZzT",
     "spotify_api_checked": true,
+    "overseas_reviews_checked": true,
+    "cover_checked": true
+  },
+  {
+    "id": "https://respecta.is/albums/128183-kokane-westcoast-stone-finger-roll-music-for-the-soul.html",
+    "title": "Kokane & Westcoast Stone - Finger Roll: Music for the Soul",
+    "artist": "Kokane & Westcoast Stone",
+    "url": "https://respecta.is/albums/128183-kokane-westcoast-stone-finger-roll-music-for-the-soul.html",
+    "source": "Respecta",
+    "published_at": "2026-12-16T12:00:00+00:00",
+    "summary": "经典回顾 · 2019年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/29ee2b96e2d11041726084cf23182dd4/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Kokane & Westcoast Stone - Finger Roll: Music for the Soul",
+      "genre": "G-Funk | Hip-Hop | Funk",
+      "year": "2019",
+      "artist": "Kokane & Westcoast Stone",
+      "label": "Bud E Boy Entertainment",
+      "featuring": "Aanisah Long (Kokane's daughter), Gipp Goodie, Bootsy Collins, Westcoast Stone",
+      "producers": "Westcoast Stone",
+      "duration": "01:07:15",
+      "description": "The album contains 18 tracks of soulful, funky, gangsta sounds with an 70s, 80s, 90s vibe!",
+      "description_zh": "这张专辑包含18首充满70、80、90年代复古风情的灵魂乐、放克和匪帮说唱音乐！"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "[01:38] 01. Pu"
+      },
+      {
+        "type": "track",
+        "text": "[03:59] 02. Go Get That"
+      },
+      {
+        "type": "track",
+        "text": "[03:46] 03. Do It Koka feat. Brass Hogg"
+      },
+      {
+        "type": "track",
+        "text": "[03:23] 04. I'm So Hood"
+      },
+      {
+        "type": "track",
+        "text": "[03:30] 05. Like Daddy Like Daughter feat. Aanisah Long"
+      },
+      {
+        "type": "track",
+        "text": "[02:41] 06. Good Bad Ugly"
+      },
+      {
+        "type": "track",
+        "text": "[03:47] 07. Get to Know You Betta"
+      },
+      {
+        "type": "track",
+        "text": "[03:44] 08. Persian Rug"
+      },
+      {
+        "type": "track",
+        "text": "[04:06] 09. Here We Go Again"
+      },
+      {
+        "type": "track",
+        "text": "[04:34] 10. Christmas Time"
+      },
+      {
+        "type": "track",
+        "text": "[05:20] 11. They Trynna Killus"
+      },
+      {
+        "type": "track",
+        "text": "[02:50] 12. Funkin It Up"
+      },
+      {
+        "type": "track",
+        "text": "[04:40] 13. Doo Doo Headz"
+      },
+      {
+        "type": "track",
+        "text": "[04:11] 14. 40 Below feat. Gipp Goodie & Bootsy Collins"
+      },
+      {
+        "type": "track",
+        "text": "[04:44] 15. Heart Breaker"
+      },
+      {
+        "type": "track",
+        "text": "[03:12] 16. Watered Down"
+      },
+      {
+        "type": "track",
+        "text": "[03:41] 17. Fantasy Island"
+      },
+      {
+        "type": "track",
+        "text": "[03:37] 18. Funk N Berry"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/6BvInNaQLGFCDzDnr3zZJf",
+    "spotify_id": "6BvInNaQLGFCDzDnr3zZJf",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=250215167",
+    "netease_id": "250215167",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "DEE-B-GRUBBING-2",
+        "content": "Were can i buy the album bro i love your music i live in covina....letvme know asap please.....i support you 24 7",
+        "likes": 1,
+        "source": "YouTube",
+        "content_zh": "老哥，请问我在哪能买到这张专辑？我太喜欢你的音乐了，我住在科维纳……请尽快告诉我……我 24 小时支持你"
+      },
+      {
+        "author": "satanwest2923",
+        "content": "Just ordered a CD!!! Been liking the videos that have been coming out from the new album!",
+        "likes": 0,
+        "source": "YouTube",
+        "content_zh": "刚订了一张 CD！！！很喜欢新专辑里放出的这些视频！"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://respecta.is/albums/121676-j-cole-4-your-eyez-only-10th-anniversary-edition.html",
+    "title": "J. Cole - 4 Your Eyez Only (10th Anniversary Edition)",
+    "artist": "J. Cole",
+    "url": "https://respecta.is/albums/121676-j-cole-4-your-eyez-only-10th-anniversary-edition.html",
+    "source": "Respecta",
+    "published_at": "2026-12-11T12:00:00+00:00",
+    "summary": "经典回顾 · 2016 / 2026",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9f/93/b1/9f93b168-f7f4-5520-449c-0a4140c29052/00850498007537.rgb.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "release_type": "Deluxe",
+    "tags": [
+      "Deluxe"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "J. Cole - 4 Your Eyez Only (10th Anniversary Edition)",
+      "genre": "Rap | Hip-Hop",
+      "year": "2016 / 2026",
+      "artist": "J. Cole",
+      "label": "Cole World, Inc. / Dreamville / Interscope Records / Roc Nation",
+      "featuring": "Kaye Fox",
+      "producers": "BLVK., Boi-1da, Cardiak, CharGaux, Childish Major, Deputy, Elijah Scarlett, Elite, Frank Dukes, Freddie Joachim, J. Cole, Ron Gilmore, Sounwave, Steve Lacy, Velous, Vinylz & Willie B",
+      "duration": "01:06:08",
+      "description": "New / Fourth studio album / 10th Anniversary Edition (15 tracks)",
+      "description_zh": "新音乐 / 第四张录音室专辑 / 10周年纪念版（15首曲目）"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "[02:08] 01. For Whom the Bell Tolls"
+      },
+      {
+        "type": "track",
+        "text": "[03:22] 02. Immortal"
+      },
+      {
+        "type": "track",
+        "text": "[04:25] 03. Deja Vu"
+      },
+      {
+        "type": "track",
+        "text": "[03:15] 04. Ville Mentality"
+      },
+      {
+        "type": "track",
+        "text": "[03:30] 05. She's Mine Part 1"
+      },
+      {
+        "type": "track",
+        "text": "[05:32] 06. Change"
+      },
+      {
+        "type": "track",
+        "text": "[03:37] 07. Neighbors"
+      },
+      {
+        "type": "track",
+        "text": "[05:17] 08. Foldin Clothes"
+      },
+      {
+        "type": "track",
+        "text": "[04:39] 09. She's Mine Part 2"
+      },
+      {
+        "type": "track",
+        "text": "[08:51] 10. 4 Your Eyez Only"
+      },
+      {
+        "type": "section",
+        "text": "10th Anniversary Edition:",
+        "text_zh": "10周年纪念版："
+      },
+      {
+        "type": "track",
+        "text": "[02:42] 11. Everybody Dies"
+      },
+      {
+        "type": "track",
+        "text": "[03:58] 12. False Prophets"
+      },
+      {
+        "type": "track",
+        "text": "[03:26] 13. Live Long"
+      },
+      {
+        "type": "track",
+        "text": "[05:59] 14. Javari"
+      },
+      {
+        "type": "track",
+        "text": "[05:32] 15. Who Do You Love feat. Kaye Fox"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/2oPJrl4fP3FV5hUuNw11Gy",
+    "spotify_id": "2oPJrl4fP3FV5hUuNw11Gy",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=415037439",
+    "netease_id": "415037439",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "johnathanlamb671",
+        "content": "This actually may be the best storytelling in a song/album of all time, it’s up there with Eminem Stan, Joyner, Outkast, 2pac, and I think maybe even better because of the perspective it’s written from. You can just bob you head and listen…",
+        "likes": 1100,
+        "source": "YouTube",
+        "content_zh": "这可能真的是有史以来最棒的歌曲/专辑叙事了，它能和 Eminem 的《Stan》、Joyner、Outkast、2pac 相提并论，而且我觉得由于它的视角，可能还要更好。你完全可以一边点头一边听……"
+      },
+      {
+        "author": "ragsriches8213",
+        "content": "Who else cried? No shame when you are listening to a masterpiece.",
+        "likes": 6200,
+        "source": "YouTube",
+        "content_zh": "还有谁哭了？听着这样的杰作，这没什么好丢脸的。"
+      }
+    ],
     "overseas_reviews_checked": true
   },
   {
@@ -5481,114 +5787,8 @@
     "netease_url": "https://music.163.com/#/album?id=413658345",
     "netease_id": "413658345",
     "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://respecta.is/albums/27331-queen-latifah-all-hail-the-queen-deluxe.html",
-    "title": "Queen Latifah - All Hail the Queen (Deluxe)",
-    "artist": "Queen Latifah",
-    "url": "https://respecta.is/albums/27331-queen-latifah-all-hail-the-queen-deluxe.html",
-    "source": "Respecta",
-    "published_at": "2026-12-04T12:00:00+00:00",
-    "summary": "经典回顾 · 1989 / 2026",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b2/73/11/b2731105-b77f-ea71-5414-6f4f6db6fe64/081227867966.png/600x600bb.jpg",
-    "image_type": "cover",
-    "release_type": "Deluxe",
-    "tags": [
-      "Deluxe"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Queen Latifah - All Hail the Queen (Deluxe)",
-      "genre": "Rap | Hip-Hop",
-      "year": "1989 / 2026",
-      "artist": "Queen Latifah",
-      "label": "Tommy Boy Music, LLC / Reservoir Recordings",
-      "featuring": "De La Soul, Quasar, Daddy-O, Monie Love, DJ Mark the 45 King",
-      "producers": "DJ Mark the 45 King, Louis 'Louie Louie' Vega, KRS-One, Daddy-O, Prince Paul",
-      "duration": "01:11:38",
-      "description": "New / Debut studio album / Remastered Deluxe (17 tracks)",
-      "description_zh": "新音乐 / 首张录音室专辑 / 重制豪华版（17首曲目）"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "[03:43] 01. Dance for Me (2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[04:27] 02. Mama Gave Birth to the Soul Children (2026 Remaster) feat. De La Soul"
-      },
-      {
-        "type": "track",
-        "text": "[04:15] 03. Come Into My House (2026 Remaster) feat. Quasar"
-      },
-      {
-        "type": "track",
-        "text": "[03:56] 04. Latifah's Law (2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[04:14] 05. Wrath of My Madness (2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[05:47] 06. The Pros (2026 Remaster) feat. Daddy-O"
-      },
-      {
-        "type": "track",
-        "text": "[03:57] 07. Ladies First (2026 Remaster) feat. Monie Love"
-      },
-      {
-        "type": "track",
-        "text": "[03:38] 08. A King and Queen Creation (2026 Remaster) feat. DJ Mark the 45 King"
-      },
-      {
-        "type": "track",
-        "text": "[03:27] 09. Queen of Royal Badness (2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[04:07] 10. Evil That Men Do (2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[03:53] 11. Princess of the Posse (2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[04:14] 12. Inside Out (2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[03:52] 13. Ladies First (Radio Edit)"
-      },
-      {
-        "type": "track",
-        "text": "[04:26] 14. Come Into My House (Fast Eddie Mix)"
-      },
-      {
-        "type": "track",
-        "text": "[04:07] 15. Dance for Me (Ultimatum Remix - 2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[05:33] 16. Wrath of My Madness (Soulshock Remix - 2026 Remaster)"
-      },
-      {
-        "type": "track",
-        "text": "[04:09] 17. Princess of the Posse (DJ Mark the 45 King Remix - 2026 Remaster)"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/2AMVhr6vox0KwAJeQP7Mk4",
-    "spotify_id": "2AMVhr6vox0KwAJeQP7Mk4",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=400355855",
-    "netease_id": "400355855",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://respecta.is/albums/142826-d12-d12-forever-vol-1-deluxe.html",
@@ -5718,6 +5918,280 @@
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=409787859",
     "netease_id": "409787859",
+    "netease_checked": true,
+    "overseas_reviews_checked": true,
+    "cover_checked": true
+  },
+  {
+    "id": "https://respecta.is/albums/27331-queen-latifah-all-hail-the-queen-deluxe.html",
+    "title": "Queen Latifah - All Hail the Queen (Deluxe)",
+    "artist": "Queen Latifah",
+    "url": "https://respecta.is/albums/27331-queen-latifah-all-hail-the-queen-deluxe.html",
+    "source": "Respecta",
+    "published_at": "2026-12-04T12:00:00+00:00",
+    "summary": "经典回顾 · 1989 / 2026",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b2/73/11/b2731105-b77f-ea71-5414-6f4f6db6fe64/081227867966.png/600x600bb.jpg",
+    "image_type": "cover",
+    "release_type": "Deluxe",
+    "tags": [
+      "Deluxe"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Queen Latifah - All Hail the Queen (Deluxe)",
+      "genre": "Rap | Hip-Hop",
+      "year": "1989 / 2026",
+      "artist": "Queen Latifah",
+      "label": "Tommy Boy Music, LLC / Reservoir Recordings",
+      "featuring": "De La Soul, Quasar, Daddy-O, Monie Love, DJ Mark the 45 King",
+      "producers": "DJ Mark the 45 King, Louis 'Louie Louie' Vega, KRS-One, Daddy-O, Prince Paul",
+      "duration": "01:11:38",
+      "description": "New / Debut studio album / Remastered Deluxe (17 tracks)",
+      "description_zh": "新音乐 / 首张录音室专辑 / 重制豪华版（17首曲目）"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "[03:43] 01. Dance for Me (2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[04:27] 02. Mama Gave Birth to the Soul Children (2026 Remaster) feat. De La Soul"
+      },
+      {
+        "type": "track",
+        "text": "[04:15] 03. Come Into My House (2026 Remaster) feat. Quasar"
+      },
+      {
+        "type": "track",
+        "text": "[03:56] 04. Latifah's Law (2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[04:14] 05. Wrath of My Madness (2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[05:47] 06. The Pros (2026 Remaster) feat. Daddy-O"
+      },
+      {
+        "type": "track",
+        "text": "[03:57] 07. Ladies First (2026 Remaster) feat. Monie Love"
+      },
+      {
+        "type": "track",
+        "text": "[03:38] 08. A King and Queen Creation (2026 Remaster) feat. DJ Mark the 45 King"
+      },
+      {
+        "type": "track",
+        "text": "[03:27] 09. Queen of Royal Badness (2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[04:07] 10. Evil That Men Do (2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[03:53] 11. Princess of the Posse (2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[04:14] 12. Inside Out (2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[03:52] 13. Ladies First (Radio Edit)"
+      },
+      {
+        "type": "track",
+        "text": "[04:26] 14. Come Into My House (Fast Eddie Mix)"
+      },
+      {
+        "type": "track",
+        "text": "[04:07] 15. Dance for Me (Ultimatum Remix - 2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[05:33] 16. Wrath of My Madness (Soulshock Remix - 2026 Remaster)"
+      },
+      {
+        "type": "track",
+        "text": "[04:09] 17. Princess of the Posse (DJ Mark the 45 King Remix - 2026 Remaster)"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/2AMVhr6vox0KwAJeQP7Mk4",
+    "spotify_id": "2AMVhr6vox0KwAJeQP7Mk4",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=400355855",
+    "netease_id": "400355855",
+    "netease_checked": true,
+    "overseas_reviews_checked": true,
+    "cover_checked": true
+  },
+  {
+    "id": "https://respecta.is/albums/124947-dj-jazzy-jeff-the-fresh-prince-hes-the-dj-im-the-rapper-expanded-edition.html",
+    "title": "DJ Jazzy Jeff & The Fresh Prince - He's the DJ, I'm the Rapper (Expanded Edition)",
+    "artist": "DJ Jazzy Jeff & The Fresh Prince",
+    "url": "https://respecta.is/albums/124947-dj-jazzy-jeff-the-fresh-prince-hes-the-dj-im-the-rapper-expanded-edition.html",
+    "source": "Respecta",
+    "published_at": "2026-11-30T12:00:00+00:00",
+    "summary": "经典回顾 · 1988 / 2017",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/43/3e/07/433e0757-a3ab-4bbf-1e41-73e37e9fbec2/mzi.txqhprue.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "release_type": "Deluxe",
+    "tags": [
+      "Deluxe"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "DJ Jazzy Jeff & The Fresh Prince - He's the DJ, I'm the Rapper (Expanded Edition)",
+      "genre": "Rap | Hip-Hop",
+      "year": "1988 / 2017",
+      "artist": "DJ Jazzy Jeff & The Fresh Prince",
+      "label": "Jive / RCA",
+      "producers": "DJ Jazzy Jeff, The Fresh Prince, Pete \"Q\" Harris, Bryan \"Chuck\" New",
+      "duration": "02:17:09",
+      "description": "Second studio album / Expanded Double CD Edition",
+      "description_zh": "第二张录音室专辑 / 扩展双CD版"
+    },
+    "tracklist": [
+      {
+        "type": "section",
+        "text": "CD1:",
+        "text_zh": "CD 1："
+      },
+      {
+        "type": "track",
+        "text": "[06:12] 01. A Nightmare on My Street"
+      },
+      {
+        "type": "track",
+        "text": "[04:03] 02. Here We Go Again"
+      },
+      {
+        "type": "track",
+        "text": "[04:06] 03. Brand New Funk"
+      },
+      {
+        "type": "track",
+        "text": "[04:27] 04. Time to Chill"
+      },
+      {
+        "type": "track",
+        "text": "[04:48] 05. Charlie Mack - First Out the Limo"
+      },
+      {
+        "type": "track",
+        "text": "[06:06] 06. As We Go"
+      },
+      {
+        "type": "track",
+        "text": "[05:39] 07. Parents Just Don't Understand"
+      },
+      {
+        "type": "track",
+        "text": "[05:16] 08. Pump Up the Bass"
+      },
+      {
+        "type": "track",
+        "text": "[04:19] 09. Let's Get Busy Baby"
+      },
+      {
+        "type": "track",
+        "text": "[02:14] 10. Another Special Announcement"
+      },
+      {
+        "type": "track",
+        "text": "[04:09] 11. Live at Union Square, November 1986"
+      },
+      {
+        "type": "track",
+        "text": "[03:28] 12. D.J. on the Wheels"
+      },
+      {
+        "type": "track",
+        "text": "[03:47] 13. My Buddy"
+      },
+      {
+        "type": "track",
+        "text": "[04:42] 14. Rhythm Trax - House Party Style"
+      },
+      {
+        "type": "section",
+        "text": "CD2:",
+        "text_zh": "CD 2："
+      },
+      {
+        "type": "track",
+        "text": "[06:16] 01. He's the DJ, I'm the Rapper"
+      },
+      {
+        "type": "track",
+        "text": "[03:54] 02. Hip Hop Dancer's Theme"
+      },
+      {
+        "type": "track",
+        "text": "[04:15] 03. Jazzy's in the House"
+      },
+      {
+        "type": "track",
+        "text": "[05:42] 04. Human Video Game"
+      },
+      {
+        "type": "track",
+        "text": "[05:14] 05. Parents Just Don't Understand (Single Edit)"
+      },
+      {
+        "type": "track",
+        "text": "[05:37] 06. Parents Just Don't Understand (Instrumental)"
+      },
+      {
+        "type": "track",
+        "text": "[04:57] 07. A Nightmare on My Street (Single Edit)"
+      },
+      {
+        "type": "track",
+        "text": "[06:12] 08. A Nightmare on My Street (Instrumental)"
+      },
+      {
+        "type": "track",
+        "text": "[04:45] 09. Brand New Funk (Extended Remix)"
+      },
+      {
+        "type": "track",
+        "text": "[04:39] 10. Brand New Funk (Live at Nassau Coliseum)"
+      },
+      {
+        "type": "track",
+        "text": "[04:04] 11. Brand New Funk (Single Edit)"
+      },
+      {
+        "type": "track",
+        "text": "[04:15] 12. Brand New Funk (Instrumental)"
+      },
+      {
+        "type": "track",
+        "text": "[04:53] 13. Girls Ain't Nothing But Trouble (1988 Extended Remix)"
+      },
+      {
+        "type": "track",
+        "text": "[04:43] 14. Girls Ain't Nothing But Trouble (Single Version)"
+      },
+      {
+        "type": "track",
+        "text": "[04:41] 15. Girls Ain't Nothing But Trouble (Instrumental Version)"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/3vegD41O8gRipwd6NpDFt6",
+    "spotify_id": "3vegD41O8gRipwd6NpDFt6",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=245523",
+    "netease_id": "245523",
     "netease_checked": true,
     "overseas_reviews_checked": true
   }
