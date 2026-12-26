@@ -403,7 +403,7 @@ def find_artist_photo(
             for item in resp.json().get("data") or []:
                 name_norm = _norm(item.get("name", ""))
                 pic = item.get("picture_xl") or item.get("picture_big") or item.get("picture_medium")
-                if name_norm == target and pic and "default" not in pic.lower():
+                if name_norm == target and pic and "default" not in pic.lower() and "/artist//" not in pic.lower():
                     _CACHE[cache_key] = (pic, "artist_photo")
                     return pic, "artist_photo"
     except Exception:

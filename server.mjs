@@ -209,6 +209,7 @@ const ALLOWED_IMG_DOMAINS = [
   'rapradar.com',
   'rapreviews.com',
   'undergroundhiphopblog.com',
+  'assetcdn.net',
   'uproxx.com',
   'vibe.com',
   'thesource.com',

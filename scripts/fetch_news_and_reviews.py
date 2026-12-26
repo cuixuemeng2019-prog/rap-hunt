@@ -119,7 +119,8 @@ JUNK_TEXT_RE = re.compile(
     r"subscribe|sign up|read more|follow us|copyright|all rights reserved|cookie|"
     r"advertisement|sponsored|trending stories|most popular|recommended for you|"
     r"related(?: stories| articles| news)?|get the latest|join our newsletter|"
-    r"share this article|leave a comment|leave a reply|reader interactions|"
+    r"share this article|share on pinterest|pin it|leave a comment|leave a reply|reader interactions|"
+    r"分享到\s*pinterest|在\s*pinterest\s*上分享|"
     r"comments?|loading\.\.\.|more from\b|more on\b|editor['’]?s picks|"
     r"in this article|click here|watch now|listen now"
     r")",
@@ -1516,6 +1517,8 @@ def dedupe_sort_translate(
 
     cache_source = out_path if out_path.exists() else legacy_fallback_path
     translate_items(unique_items, cache_path=cache_source)
+    if filename == "reviews.json":
+        normalize_review_titles(unique_items)
 
     out_path.write_text(json.dumps(unique_items, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"=> Saved {len(unique_items)} items to {out_path}\n")
@@ -1631,12 +1634,78 @@ def extract_review_artist_album(item: dict) -> tuple[str, str]:
     return artist, album
 
 
-def enrich_review_images(client: httpx.Client, items: list[dict]) -> None:
-    """音乐评论配图策略：优先展示音乐封面（Discogs/iTunes/Deezer/CAA），无封面则展示歌手近期照片。"""
+_NON_ARTIST_KW = {
+    "hip hop", "hip-hop", "rap", "rapper", "rappers", "emcee",
+    "mixtape", "freestyle", "grime", "boom-bap", "trap", "trap music",
+    "r&b", "rnb", "album", "new album", "new single", "music video",
+    "soundcloud", "spotify", "apple music", "billboard", "grammy", "grammys",
+    "rolling loud", "genius lyrics", "studio session", "no skips", "rapping",
+    "album of the year", "diss track", "beatmaker", "cypher", "uk drill",
+    "chicago drill", "ny drill", "cloud rap", "rage rap", "g-funk",
+}
+
+
+def normalize_review_titles(items: list[dict]) -> None:
+    """规范化 UndergroundHipHopBlog 等乐评标题：若为乐评文章，统一以“乐评：”开头并去掉冗余后缀。"""
     for item in items:
-        if item.get("image") and item.get("image_type") in ("cover", "artist_photo"):
+        if not isinstance(item, dict):
             continue
+        if item.get("source") != "UndergroundHipHopBlog":
+            continue
+        title_en = str(item.get("title_en") or "").strip()
+        title = str(item.get("title") or "").strip()
+        if not title:
+            continue
+        is_review = bool(
+            re.search(r"\breview\b", title_en, re.I)
+            or re.search(r"乐评|评测", title)
+            or item.get("category") == "reviews"
+        )
+        if not is_review:
+            continue
+        cleaned = re.sub(
+            r"[\s（(\[]*(?:专辑|EP|单曲|混音带|Mixtape)?\s*(?:乐评|评测|评论|Review)[\s）)\]]*$",
+            "",
+            title,
+            flags=re.I,
+        ).strip()
+        cleaned = re.sub(r"^(?:乐评|专辑乐评|EP\s*乐评)\s*[:：]\s*", "", cleaned).strip()
+        if cleaned:
+            item["title"] = f"乐评：{cleaned}"
+
+
+def enrich_review_images(client: httpx.Client, items: list[dict]) -> None:
+    """乐评配图策略：优先使用原文自带的专辑封面/配图；若原文无配图，则按艺人+专辑检索官方专辑封面，最后兜底艺人照片。"""
+    for item in items:
+        cur_img = str(item.get("image") or "").strip()
+        cur_type = str(item.get("image_type") or "")
+        if "/artist//" in cur_img.lower():
+            item["image"] = None
+            cur_img = ""
+            cur_type = ""
+
+        # 1) 若正文里自带原站封面图（如 UndergroundHipHopBlog 首张专辑封面），优先作为主图并去重
+        body_img_url = ""
+        blocks = item.get("content_blocks") or []
+        for b in blocks:
+            if isinstance(b, dict) and b.get("type") == "image" and b.get("url"):
+                cand_url = str(b["url"]).strip()
+                if is_valid_image_url(cand_url):
+                    body_img_url = cand_url
+                    break
+
+        if item.get("source") in ("UndergroundHipHopBlog", "RapReviews") and body_img_url:
+            if not cur_img or cur_type == "artist_photo":
+                item["image"] = body_img_url
+                item["image_type"] = "cover"
+                continue
+
+        if cur_img and cur_type in ("cover", "article"):
+            continue
+
         artist, album = extract_review_artist_album(item)
+        if artist and artist.lower() in _NON_ARTIST_KW:
+            artist = ""
         if artist and not item.get("artist"):
             item["artist"] = artist
 
