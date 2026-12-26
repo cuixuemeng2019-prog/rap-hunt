@@ -4631,8 +4631,8 @@ button:active:not(:disabled),
 
 .radio-station-panel {
   position: fixed;
-  right: 20px;
-  bottom: 142px;
+  right: 16px;
+  bottom: 140px;
   width: 275px;
   z-index: 1210;
   background: color-mix(in srgb, var(--surface) 96%, transparent);

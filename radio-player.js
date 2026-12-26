@@ -1,6 +1,8 @@
 /* ==================================================
-   DopeMusicCN · Webamp (Winamp 2.9) + US 24/7 Hip-Hop Radio
-   High-contrast skins + companion station switcher panel
+   DopeMusicCN · 24小时说唱电台 (Webamp + 5 US 24/7 Hip-Hop Stations)
+   - Default skin: 明亮清晰 (MacOSXAqua)
+   - Right-docked vertical stack (Station Console above Webamp)
+   - Persists open/playing/station/skin state across tab switches & reloads
    ================================================== */
 (function initDopeRadioPlayer() {
   const USE_RADIO_PROXY =
@@ -52,22 +54,39 @@
   ];
 
   const SKINS = [
+    { id: 'aqua', name: '明亮清晰 (Aqua)', url: './assets/skins/MacOSXAqua1-5.wsz' },
     { id: 'topaz', name: '黑金高对比 (Topaz)', url: './assets/skins/TopazAmp1-2.wsz' },
     { id: 'zaxon', name: '极简暗黑 (Zaxon)', url: './assets/skins/ZaxonRemake1-0.wsz' },
-    { id: 'aqua', name: '明亮清晰 (Aqua)', url: './assets/skins/MacOSXAqua1-5.wsz' },
   ];
 
-  const SKIN_STORAGE_KEY = 'dopemusic_webamp_skin';
+  const STATE_STORAGE_KEY = 'dopemusic_radio_state_v2';
 
-  function getSavedSkin() {
+  function loadPersistedState() {
     try {
-      const saved = localStorage.getItem(SKIN_STORAGE_KEY);
-      const found = SKINS.find((s) => s.id === saved);
-      if (found) return found;
+      const raw = localStorage.getItem(STATE_STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
     } catch {
-      // ignore
+      return {};
     }
-    return SKINS[0];
+  }
+
+  function savePersistedState(patch) {
+    try {
+      const prev = loadPersistedState();
+      localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify({ ...prev, ...patch }));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function getStationById(id) {
+    return STATIONS.find((s) => s.id === id) || STATIONS[0];
+  }
+
+  function getSkinById(id) {
+    return SKINS.find((s) => s.id === id) || SKINS[0];
   }
 
   function getStationStreamUrl(station) {
@@ -88,15 +107,17 @@
     };
   }
 
+  const savedInit = loadPersistedState();
   let webampInstance = null;
   let webampOpen = false;
   let loadingBundle = false;
-  let activeStationId = STATIONS[0].id;
-  let activeSkinId = getSavedSkin().id;
+  let activeStationId = getStationById(savedInit.stationId).id;
+  let activeSkinId = getSkinById(savedInit.skinId).id;
   let stationPanelEl = null;
   let mobileDockEl = null;
   let mobileAudioEl = null;
-  let mobileStationIdx = 0;
+  let mobileStationIdx = Math.max(0, STATIONS.findIndex((s) => s.id === activeStationId));
+  let pendingGestureResume = false;
 
   function setTriggerState(active, loading = false) {
     const btn = document.getElementById('radioToggleBtn');
@@ -106,13 +127,13 @@
     btn.disabled = Boolean(loading);
     const label = btn.querySelector('.radio-btn-label');
     if (label) {
-      label.textContent = loading ? '加载中…' : '电台';
+      label.textContent = loading ? '加载中…' : '24小时说唱电台';
     }
   }
 
   function updateStationPanelUI() {
     if (!stationPanelEl) return;
-    const st = STATIONS.find((s) => s.id === activeStationId) || STATIONS[0];
+    const st = getStationById(activeStationId);
     const nameEl = stationPanelEl.querySelector('.radio-now-name');
     const tagEl = stationPanelEl.querySelector('.radio-now-tag');
     if (nameEl) nameEl.textContent = st.shortName;
@@ -130,14 +151,27 @@
     }
   }
 
+  function bindOneShotGestureResume(resumeFn) {
+    if (pendingGestureResume) return;
+    pendingGestureResume = true;
+    const handler = () => {
+      pendingGestureResume = false;
+      window.removeEventListener('pointerdown', handler, true);
+      window.removeEventListener('keydown', handler, true);
+      resumeFn();
+    };
+    window.addEventListener('pointerdown', handler, true);
+    window.addEventListener('keydown', handler, true);
+  }
+
   function switchWebampStation(stationId) {
     const idx = STATIONS.findIndex((s) => s.id === stationId);
     if (idx === -1) return;
     activeStationId = stationId;
+    savePersistedState({ stationId: activeStationId, open: true, playing: true });
     updateStationPanelUI();
 
     if (webampInstance) {
-      // Put selected station first so Webamp starts playing it immediately while keeping all 5 in playlist
       const ordered = [...STATIONS.slice(idx), ...STATIONS.slice(0, idx)].map(buildTrackObj);
       try {
         webampInstance.setTracksToPlay(ordered);
@@ -148,14 +182,9 @@
   }
 
   function switchWebampSkin(skinId) {
-    const skin = SKINS.find((s) => s.id === skinId);
-    if (!skin) return;
+    const skin = getSkinById(skinId);
     activeSkinId = skin.id;
-    try {
-      localStorage.setItem(SKIN_STORAGE_KEY, skin.id);
-    } catch {
-      // ignore
-    }
+    savePersistedState({ skinId: activeSkinId });
     updateStationPanelUI();
     if (webampInstance && typeof webampInstance.setSkinFromUrl === 'function') {
       try {
@@ -171,18 +200,18 @@
     const panel = document.createElement('aside');
     panel.id = 'radioStationPanel';
     panel.className = 'radio-station-panel is-hidden';
-    panel.setAttribute('aria-label', '美国 24 小时说唱电台控制台');
+    panel.setAttribute('aria-label', '24小时说唱电台');
     panel.innerHTML = `
       <div class="radio-panel-head">
         <div class="radio-now-wrap">
-          <span class="radio-live-pill"><span class="live-dot" aria-hidden="true"></span>ON AIR</span>
+          <span class="radio-live-pill"><span class="live-dot" aria-hidden="true"></span>24小时说唱电台</span>
           <div class="radio-now-text">
             <div class="radio-now-name"></div>
             <div class="radio-now-tag"></div>
           </div>
         </div>
         <div class="radio-panel-actions">
-          <select class="radio-skin-select" title="切换 Winamp 皮肤" aria-label="切换播放器皮肤">
+          <select class="radio-skin-select" title="切换播放器皮肤" aria-label="切换播放器皮肤">
             ${SKINS.map((sk) => `<option value="${sk.id}">${sk.name}</option>`).join('')}
           </select>
           <button type="button" class="radio-panel-close" title="关闭电台" aria-label="关闭电台">×</button>
@@ -216,6 +245,7 @@
       }
       webampOpen = false;
       panel.classList.add('is-hidden');
+      savePersistedState({ open: false, playing: false });
       setTriggerState(false);
     });
 
@@ -254,16 +284,16 @@
     dock.id = 'mobileRadioDock';
     dock.className = 'mobile-radio-dock is-hidden';
     dock.setAttribute('role', 'region');
-    dock.setAttribute('aria-label', '美国 24 小时说唱电台');
+    dock.setAttribute('aria-label', '24小时说唱电台');
     dock.innerHTML = `
       <div class="mobile-radio-top">
-        <span class="mobile-radio-badge"><span class="live-dot" aria-hidden="true"></span>24H 说唱电台</span>
+        <span class="mobile-radio-badge"><span class="live-dot" aria-hidden="true"></span>24小时说唱电台</span>
         <button type="button" class="mobile-radio-close" aria-label="关闭电台">×</button>
       </div>
       <div class="mobile-radio-controls">
         <button type="button" class="mobile-radio-play" aria-label="播放/暂停">▶</button>
         <select class="mobile-radio-select" aria-label="选择电台">
-          ${STATIONS.map((s, idx) => `<option value="${idx}">${s.shortName} · ${s.tag}</option>`).join('')}
+          ${STATIONS.map((s, idx) => `<option value="${idx}" ${idx === mobileStationIdx ? 'selected' : ''}>${s.shortName} · ${s.tag}</option>`).join('')}
         </select>
       </div>
     `;
@@ -281,12 +311,24 @@
     const playStation = (idx) => {
       mobileStationIdx = idx;
       const st = STATIONS[idx] || STATIONS[0];
+      activeStationId = st.id;
+      savePersistedState({ open: true, playing: true, stationId: st.id });
       mobileAudioEl.src = getStationStreamUrl(st);
-      mobileAudioEl.play().then(() => {
-        playBtn.textContent = '❚❚';
-      }).catch(() => {
-        playBtn.textContent = '▶';
-      });
+      mobileAudioEl
+        .play()
+        .then(() => {
+          playBtn.textContent = '❚❚';
+        })
+        .catch(() => {
+          playBtn.textContent = '▶';
+          bindOneShotGestureResume(() => {
+            if (!dock.classList.contains('is-hidden') && mobileAudioEl.paused) {
+              mobileAudioEl.play().then(() => {
+                playBtn.textContent = '❚❚';
+              }).catch(() => {});
+            }
+          });
+        });
     };
 
     playBtn.addEventListener('click', () => {
@@ -296,11 +338,13 @@
         } else {
           mobileAudioEl.play().then(() => {
             playBtn.textContent = '❚❚';
+            savePersistedState({ playing: true });
           }).catch(() => {});
         }
       } else {
         mobileAudioEl.pause();
         playBtn.textContent = '▶';
+        savePersistedState({ playing: false });
       }
     });
 
@@ -314,6 +358,7 @@
       mobileAudioEl.load();
       playBtn.textContent = '▶';
       dock.classList.add('is-hidden');
+      savePersistedState({ open: false, playing: false });
       setTriggerState(false);
     });
 
@@ -321,45 +366,65 @@
     return dock;
   }
 
-  function toggleMobileDock() {
+  function openMobileDock(shouldAutoPlay = true) {
     const dock = ensureMobileDock();
-    const willShow = dock.classList.contains('is-hidden');
-    if (willShow) {
-      dock.classList.remove('is-hidden');
-      setTriggerState(true);
+    dock.classList.remove('is-hidden');
+    setTriggerState(true);
+    savePersistedState({ open: true, stationId: STATIONS[mobileStationIdx]?.id || STATIONS[0].id });
+    if (shouldAutoPlay) {
       const st = STATIONS[mobileStationIdx] || STATIONS[0];
       mobileAudioEl.src = getStationStreamUrl(st);
       const playBtn = dock.querySelector('.mobile-radio-play');
       mobileAudioEl.play().then(() => {
         if (playBtn) playBtn.textContent = '❚❚';
-      }).catch(() => {});
+        savePersistedState({ playing: true });
+      }).catch(() => {
+        bindOneShotGestureResume(() => {
+          if (!dock.classList.contains('is-hidden') && mobileAudioEl.paused) {
+            mobileAudioEl.play().then(() => {
+              if (playBtn) playBtn.textContent = '❚❚';
+            }).catch(() => {});
+          }
+        });
+      });
+    }
+  }
+
+  function toggleMobileDock() {
+    const dock = ensureMobileDock();
+    const willShow = dock.classList.contains('is-hidden');
+    if (willShow) {
+      openMobileDock(true);
     } else {
       mobileAudioEl.pause();
       dock.classList.add('is-hidden');
+      savePersistedState({ open: false, playing: false });
       setTriggerState(false);
     }
   }
 
-  async function toggleRadioPlayer() {
+  async function openRadioPlayer({ autoPlay = true } = {}) {
     if (loadingBundle) return;
 
     if (window.innerWidth < 640) {
-      toggleMobileDock();
+      openMobileDock(autoPlay);
       return;
     }
 
     if (webampInstance) {
       const panel = ensureStationPanel();
-      if (webampOpen) {
-        webampInstance.close();
-        webampOpen = false;
-        panel.classList.add('is-hidden');
-        setTriggerState(false);
-      } else {
-        webampInstance.reopen();
-        webampOpen = true;
-        panel.classList.remove('is-hidden');
-        setTriggerState(true);
+      webampInstance.reopen();
+      webampOpen = true;
+      panel.classList.remove('is-hidden');
+      savePersistedState({ open: true });
+      setTriggerState(true);
+      if (autoPlay) {
+        try {
+          webampInstance.play();
+          savePersistedState({ playing: true });
+        } catch {
+          // ignore
+        }
       }
       return;
     }
@@ -370,7 +435,7 @@
       const Webamp = await loadWebampScript();
       if (!Webamp || (typeof Webamp.browserIsSupported === 'function' && !Webamp.browserIsSupported())) {
         loadingBundle = false;
-        toggleMobileDock();
+        openMobileDock(autoPlay);
         return;
       }
 
@@ -382,13 +447,15 @@
         document.body.appendChild(mount);
       }
 
-      const initialTracks = STATIONS.map(buildTrackObj);
-      const initialSkin = getSavedSkin();
+      const startIdx = Math.max(0, STATIONS.findIndex((s) => s.id === activeStationId));
+      const initialTracks = [...STATIONS.slice(startIdx), ...STATIONS.slice(0, startIdx)].map(buildTrackObj);
+      const initialSkin = getSkinById(activeSkinId);
       activeSkinId = initialSkin.id;
 
-      // Position Webamp main window neatly at bottom-right; companion station panel sits right above it
-      const posX = Math.max(16, window.innerWidth - 295);
-      const mainY = Math.max(84, window.innerHeight - 134);
+      // Right-aligned vertical stack: Webamp (275x116) docked at bottom-right (right: 16px, bottom: 16px),
+      // companion station switcher panel (275px wide) sits cleanly right above it (bottom: 140px).
+      const posX = Math.max(16, window.innerWidth - 291);
+      const mainY = Math.max(84, window.innerHeight - 132);
 
       webampInstance = new Webamp({
         initialTracks,
@@ -405,6 +472,7 @@
       webampInstance.onClose(() => {
         webampOpen = false;
         if (stationPanelEl) stationPanelEl.classList.add('is-hidden');
+        savePersistedState({ open: false, playing: false });
         setTriggerState(false);
       });
 
@@ -414,6 +482,7 @@
           const matched = STATIONS.find((s) => track.url.includes(`station=${s.id}`) || track.url === s.directUrl);
           if (matched) {
             activeStationId = matched.id;
+            savePersistedState({ stationId: activeStationId });
             updateStationPanelUI();
           }
         });
@@ -424,24 +493,62 @@
       const panel = ensureStationPanel();
       panel.classList.remove('is-hidden');
       updateStationPanelUI();
+      savePersistedState({ open: true, stationId: activeStationId, skinId: activeSkinId });
       setTriggerState(true, false);
 
-      try {
-        webampInstance.play();
-      } catch {
-        // User can click play inside Winamp if browser blocks autoplay
+      if (autoPlay) {
+        savePersistedState({ playing: true });
+        try {
+          webampInstance.play();
+        } catch {
+          // ignore
+        }
+        // If browser autoplay policy blocked sound after a hard reload, seamlessly resume on first user interaction
+        bindOneShotGestureResume(() => {
+          if (webampInstance && webampOpen) {
+            try {
+              webampInstance.play();
+            } catch {
+              // ignore
+            }
+          }
+        });
       }
     } catch (err) {
       console.warn('[DopeRadio] Webamp init failed, falling back to mobile dock:', err);
-      toggleMobileDock();
+      openMobileDock(autoPlay);
     } finally {
       loadingBundle = false;
       setTriggerState(webampOpen || (mobileDockEl && !mobileDockEl.classList.contains('is-hidden')), false);
     }
   }
 
+  async function toggleRadioPlayer() {
+    if (loadingBundle) return;
+    if (window.innerWidth < 640) {
+      toggleMobileDock();
+      return;
+    }
+    if (webampInstance && webampOpen) {
+      webampInstance.close();
+      webampOpen = false;
+      if (stationPanelEl) stationPanelEl.classList.add('is-hidden');
+      savePersistedState({ open: false, playing: false });
+      setTriggerState(false);
+      return;
+    }
+    await openRadioPlayer({ autoPlay: true });
+  }
+
   const radioBtn = document.getElementById('radioToggleBtn');
   if (radioBtn) {
     radioBtn.addEventListener('click', toggleRadioPlayer);
+  }
+
+  // Restore open & playing radio player seamlessly after page navigation or refresh
+  if (savedInit.open) {
+    window.setTimeout(() => {
+      openRadioPlayer({ autoPlay: savedInit.playing !== false });
+    }, 120);
   }
 })();
