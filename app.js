@@ -36,6 +36,7 @@ const state = {
   releasesLoadingMore: false,
   releasesQuery: '',
   releasesLoadedGroup: 'all',
+  releasesVisiblePages: 1,
 };
 
 const fullReleaseCache = new Map();
@@ -49,6 +50,50 @@ function getReleasesGroupForTab(tab = state.tab) {
   if (tab === 'releases-classic') return 'classic';
   if (tab === 'releases-new' || tab === 'releases') return 'new';
   return 'all';
+}
+
+function getHiddenReleasesCount() {
+  if (!Array.isArray(state.cmsItems) || !state.cmsItems.length) return 0;
+  let count = 0;
+  for (const docItem of state.cmsItems) {
+    if (docItem && docItem.channel === 'releases' && docItem.hidden === true) {
+      count += 1;
+    }
+  }
+  return count;
+}
+
+let releasesTopUpInFlight = false;
+async function ensureReleasesPageFilled() {
+  if (
+    releasesTopUpInFlight ||
+    !USE_SAME_ORIGIN_IMG_PROXY ||
+    PAGE_MODE !== 'home' ||
+    !isReleasesTab() ||
+    !state.releasesHasMore ||
+    state.onlyBookmarked ||
+    state.releasesLoadingMore
+  ) {
+    return;
+  }
+  const targetCount = Math.max(1, state.releasesVisiblePages) * RELEASES_PAGE_SIZE;
+  const currentVisible = filterList(state.data.releases || []).length;
+  if (currentVisible >= targetCount) return;
+
+  releasesTopUpInFlight = true;
+  try {
+    await loadReleasesPage({
+      page: state.releasesPage + 1,
+      size: RELEASES_PAGE_SIZE,
+      group: getReleasesGroupForTab(),
+      q: state.releasesQuery || state.search,
+      append: true,
+    });
+    applyCmsOverlay();
+    render();
+  } finally {
+    releasesTopUpInFlight = false;
+  }
 }
 
 const escapeHtml = (s = '') =>
@@ -1420,8 +1465,8 @@ function renderHomePage() {
       drawerIdx: fullForDrawer.findIndex((x) => x.url === item.url),
     }));
     const usingServerPaging = USE_SAME_ORIGIN_IMG_PROXY && state.releasesLoadedGroup === getReleasesGroupForTab();
-    const visibleLimit = Math.max(RELEASES_PAGE_SIZE, state.visibleCount);
-    const entries = usingServerPaging ? allEntries : allEntries.slice(0, visibleLimit);
+    const visibleLimit = Math.max(1, state.releasesVisiblePages) * RELEASES_PAGE_SIZE;
+    const entries = allEntries.slice(0, visibleLimit);
 
     html = `
       <div class="release-group-grid">
@@ -1437,13 +1482,16 @@ function renderHomePage() {
     });
     const loadMoreWrap = document.getElementById('loadMoreWrap');
     const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const hasMoreBuffered = allEntries.length > entries.length;
     const hasMoreServer = usingServerPaging && state.releasesHasMore && !state.onlyBookmarked;
-    const hasMoreLocal = !usingServerPaging && allEntries.length > entries.length;
-    if (hasMoreServer || hasMoreLocal) {
+    if (hasMoreBuffered || hasMoreServer) {
       loadMoreWrap.classList.remove('is-hidden');
       if (loadMoreBtn) {
         const loadedCount = entries.length;
-        const totalCount = hasMoreServer ? Math.max(state.releasesTotal, loadedCount) : allEntries.length;
+        const estimatedTotal = usingServerPaging
+          ? Math.max(allEntries.length, state.releasesTotal - getHiddenReleasesCount())
+          : allEntries.length;
+        const totalCount = Math.max(estimatedTotal, loadedCount);
         loadMoreBtn.disabled = Boolean(state.releasesLoadingMore);
         loadMoreBtn.textContent = state.releasesLoadingMore
           ? '正在加载更多专辑...'
@@ -1451,6 +1499,9 @@ function renderHomePage() {
       }
     } else {
       loadMoreWrap.classList.add('is-hidden');
+    }
+    if (usingServerPaging && entries.length < visibleLimit && state.releasesHasMore && !state.onlyBookmarked) {
+      ensureReleasesPageFilled();
     }
     return;
   }
@@ -2564,6 +2615,7 @@ function switchTab(nextTab) {
   state.tag = '全部';
   state.releaseGroup = 'all';
   state.visibleCount = PAGE_SIZE;
+  state.releasesVisiblePages = 1;
   closeAllNavDropdowns();
   const newHash = normalizedTab === 'home' ? '' : `#${normalizedTab}`;
   if (window.location.hash !== newHash) {
@@ -2601,6 +2653,7 @@ function resetFilters() {
   state.onlyWithMedia = false;
   state.search = '';
   state.visibleCount = PAGE_SIZE;
+  state.releasesVisiblePages = 1;
   const searchEl = document.getElementById('searchInput');
   if (searchEl) searchEl.value = '';
   render();
@@ -2681,6 +2734,7 @@ function scheduleReleasesServerSearch() {
   if (!USE_SAME_ORIGIN_IMG_PROXY || !isReleasesTab()) return;
   if (releasesSearchTimer) clearTimeout(releasesSearchTimer);
   releasesSearchTimer = setTimeout(async () => {
+    state.releasesVisiblePages = 1;
     await loadReleasesPage({
       page: 1,
       size: RELEASES_PAGE_SIZE,
@@ -2695,6 +2749,7 @@ function scheduleReleasesServerSearch() {
 document.getElementById('searchInput')?.addEventListener('input', (e) => {
   state.search = e.target.value;
   state.visibleCount = PAGE_SIZE;
+  state.releasesVisiblePages = 1;
   render();
   scheduleReleasesServerSearch();
 });
@@ -2707,6 +2762,7 @@ document.getElementById('searchClear')?.addEventListener('click', () => {
     el.focus();
   }
   state.visibleCount = PAGE_SIZE;
+  state.releasesVisiblePages = 1;
   render();
   scheduleReleasesServerSearch();
 });
@@ -2718,28 +2774,33 @@ document.getElementById('sortSelect')?.addEventListener('change', (e) => {
 });
 
 document.getElementById('loadMoreBtn')?.addEventListener('click', async () => {
-  if (isReleasesTab() && USE_SAME_ORIGIN_IMG_PROXY && state.releasesHasMore) {
-    if (state.releasesLoadingMore) return;
-    state.releasesLoadingMore = true;
-    render();
-    try {
-      await loadReleasesPage({
-        page: state.releasesPage + 1,
-        size: RELEASES_PAGE_SIZE,
-        group: getReleasesGroupForTab(),
-        q: state.releasesQuery || state.search,
-        append: true,
-      });
-      applyCmsOverlay();
-    } finally {
-      state.releasesLoadingMore = false;
+  if (isReleasesTab()) {
+    state.releasesVisiblePages += 1;
+    const neededCount = state.releasesVisiblePages * RELEASES_PAGE_SIZE;
+    const currentBuffered = filterList(state.data.releases || []).length;
+    if (USE_SAME_ORIGIN_IMG_PROXY && state.releasesHasMore && currentBuffered < neededCount) {
+      if (state.releasesLoadingMore) return;
+      state.releasesLoadingMore = true;
       render();
+      try {
+        await loadReleasesPage({
+          page: state.releasesPage + 1,
+          size: RELEASES_PAGE_SIZE,
+          group: getReleasesGroupForTab(),
+          q: state.releasesQuery || state.search,
+          append: true,
+        });
+        applyCmsOverlay();
+      } finally {
+        state.releasesLoadingMore = false;
+        render();
+      }
+      return;
     }
+    render();
     return;
   }
-  state.visibleCount = isReleasesTab()
-    ? Math.max(RELEASES_PAGE_SIZE, state.visibleCount) + RELEASES_PAGE_SIZE
-    : state.visibleCount + PAGE_SIZE;
+  state.visibleCount += PAGE_SIZE;
   render();
 });
 
@@ -2810,6 +2871,7 @@ window.addEventListener('hashchange', () => {
     state.source = '全部';
     state.tag = '全部';
     state.visibleCount = PAGE_SIZE;
+    state.releasesVisiblePages = 1;
     closeAllNavDropdowns();
     render();
     if (USE_SAME_ORIGIN_IMG_PROXY) {
