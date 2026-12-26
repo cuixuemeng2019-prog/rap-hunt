@@ -177,6 +177,199 @@ async function getStaticEntry(absPath, ext, stat) {
   return entry;
 }
 
+const ALLOWED_IMG_DOMAINS = [
+  'twimg.com',
+  'dzcdn.net',
+  'mzstatic.com',
+  'scdn.co',
+  'discogs.com',
+  'archive.org',
+  'hiphopa.net',
+  'respecta.is',
+  'fastly.net',
+  'wikimedia.org',
+  'wikipedia.org',
+  'ytimg.com',
+  'ggpht.com',
+  'googleusercontent.com',
+  'allhiphop.com',
+  'hiphopmagz.com',
+  'townsquare.media',
+  'pitchfork.com',
+  'rollingstone.com',
+  'blackamericaweb.com',
+  'hiphopdx.com',
+  'hotnewhiphop.com',
+  'xxlmag.com',
+  'complex.com',
+  'thefader.com',
+  'stereogum.com',
+  'consequence.net',
+  'billboard.com',
+  'rapradar.com',
+  'uproxx.com',
+  'vibe.com',
+  'thesource.com',
+  's3.amazonaws.com',
+  'cloudfront.net',
+  'wp.com',
+  'gravatar.com',
+  'substackcdn.com',
+  'imgur.com',
+];
+
+const IMG_CACHE_MAX_ENTRIES = 120;
+const IMG_CACHE_MAX_BYTES = 32 * 1024 * 1024;
+const IMG_MAX_SINGLE_BYTES = 6 * 1024 * 1024;
+const imgCache = new Map();
+let imgCacheTotalBytes = 0;
+
+function isAllowedImageHost(hostname) {
+  const h = String(hostname || '').toLowerCase().replace(/\.$/, '');
+  if (!h || h === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(h) || h.includes(':')) {
+    return false;
+  }
+  return ALLOWED_IMG_DOMAINS.some((dom) => h === dom || h.endsWith(`.${dom}`));
+}
+
+function getCachedImage(key) {
+  const hit = imgCache.get(key);
+  if (!hit) return null;
+  imgCache.delete(key);
+  imgCache.set(key, hit);
+  return hit;
+}
+
+function setCachedImage(key, value) {
+  if (value.buf.length > 2 * 1024 * 1024) return;
+  if (imgCache.has(key)) {
+    imgCacheTotalBytes -= imgCache.get(key).buf.length;
+    imgCache.delete(key);
+  }
+  while (
+    imgCache.size >= IMG_CACHE_MAX_ENTRIES ||
+    imgCacheTotalBytes + value.buf.length > IMG_CACHE_MAX_BYTES
+  ) {
+    const oldestKey = imgCache.keys().next().value;
+    if (!oldestKey) break;
+    imgCacheTotalBytes -= imgCache.get(oldestKey).buf.length;
+    imgCache.delete(oldestKey);
+  }
+  imgCache.set(key, value);
+  imgCacheTotalBytes += value.buf.length;
+}
+
+async function fetchAllowlistedImage(rawUrl) {
+  let currentUrl;
+  try {
+    currentUrl = new URL(rawUrl);
+  } catch {
+    return null;
+  }
+  for (let hop = 0; hop < 4; hop += 1) {
+    if (currentUrl.protocol !== 'http:' && currentUrl.protocol !== 'https:') return null;
+    if (!isAllowedImageHost(currentUrl.hostname)) return null;
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    const headers = {
+      'User-Agent':
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+      Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
+    };
+    if (currentUrl.hostname.endsWith('hiphopa.net') || currentUrl.hostname.endsWith('respecta.is')) {
+      headers.Referer = `${currentUrl.origin}/`;
+    }
+
+    let resp;
+    try {
+      resp = await fetch(currentUrl.toString(), {
+        signal: controller.signal,
+        redirect: 'manual',
+        headers,
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (resp.status >= 300 && resp.status < 400) {
+      const loc = resp.headers.get('location');
+      if (!loc) return null;
+      currentUrl = new URL(loc, currentUrl);
+      continue;
+    }
+
+    if (!resp.ok) return null;
+    const contentType = String(resp.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+    if (!contentType.startsWith('image/')) return null;
+
+    const contentLen = Number(resp.headers.get('content-length') || 0);
+    if (contentLen > IMG_MAX_SINGLE_BYTES) return null;
+
+    const buf = Buffer.from(await resp.arrayBuffer());
+    if (!buf.length || buf.length > IMG_MAX_SINGLE_BYTES) return null;
+
+    const etag = `"${crypto.createHash('sha1').update(buf).digest('hex').slice(0, 16)}"`;
+    return { buf, contentType, etag };
+  }
+  return null;
+}
+
+async function handleImageProxy(req, res, reqUrl) {
+  const rawUrl = (reqUrl.searchParams.get('url') || '').trim();
+  if (!rawUrl || rawUrl.length > 2048) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Bad Request');
+    return;
+  }
+
+  let parsed;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Invalid URL');
+    return;
+  }
+  if ((parsed.protocol !== 'http:' && parsed.protocol !== 'https:') || !isAllowedImageHost(parsed.hostname)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Forbidden Host');
+    return;
+  }
+
+  const cacheKey = parsed.toString();
+  let img = getCachedImage(cacheKey);
+  if (!img) {
+    try {
+      img = await fetchAllowlistedImage(cacheKey);
+    } catch {
+      img = null;
+    }
+    if (!img) {
+      res.writeHead(502, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end('Image Upstream Failed');
+      return;
+    }
+    setCachedImage(cacheKey, img);
+  }
+
+  const headers = {
+    'Content-Type': img.contentType,
+    'Cache-Control': 'public, max-age=604800, immutable',
+    ETag: img.etag,
+    'X-Content-Type-Options': 'nosniff',
+  };
+  const ifNoneMatch = req.headers['if-none-match'];
+  if (ifNoneMatch && ifNoneMatch.includes(img.etag)) {
+    res.writeHead(304, headers);
+    res.end();
+    return;
+  }
+  headers['Content-Length'] = String(img.buf.length);
+  res.writeHead(200, headers);
+  res.end(req.method === 'HEAD' ? undefined : img.buf);
+}
+
 function send404(res) {
   res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
   res.end('Not Found');
@@ -193,6 +386,10 @@ const server = http.createServer(async (req, res) => {
 
     const reqUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
     let pathname = decodeURIComponent(reqUrl.pathname);
+    if (pathname === '/api/img') {
+      await handleImageProxy(req, res, reqUrl);
+      return;
+    }
     if (pathname === '/') pathname = '/index.html';
     if (pathname === '/auth' || pathname === '/login') pathname = '/auth.html';
     if (pathname === '/admin') pathname = '/admin.html';

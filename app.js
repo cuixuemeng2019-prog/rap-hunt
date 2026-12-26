@@ -347,6 +347,38 @@ function isJunkArticleImage(url = '', alt = '') {
   return JUNK_ARTICLE_IMAGE_URL_RE.test(String(url || '')) || JUNK_ARTICLE_IMAGE_ALT_RE.test(String(alt || ''));
 }
 
+const USE_SAME_ORIGIN_IMG_PROXY =
+  typeof window !== 'undefined' &&
+  /^https?:$/i.test(window.location.protocol) &&
+  !window.location.hostname.endsWith('github.io');
+
+const PROXY_IMG_DOMAINS = [
+  'twimg.com', 'dzcdn.net', 'mzstatic.com', 'scdn.co', 'discogs.com', 'archive.org',
+  'hiphopa.net', 'respecta.is', 'fastly.net', 'wikimedia.org', 'wikipedia.org',
+  'ytimg.com', 'ggpht.com', 'googleusercontent.com', 'allhiphop.com', 'hiphopmagz.com',
+  'townsquare.media', 'pitchfork.com', 'rollingstone.com', 'blackamericaweb.com',
+  'hiphopdx.com', 'hotnewhiphop.com', 'xxlmag.com', 'complex.com', 'thefader.com',
+  'stereogum.com', 'consequence.net', 'billboard.com', 'rapradar.com', 'uproxx.com',
+  'vibe.com', 'thesource.com', 's3.amazonaws.com', 'cloudfront.net', 'wp.com',
+  'gravatar.com', 'substackcdn.com', 'imgur.com',
+];
+
+function proxifyImageUrl(rawUrl) {
+  const u = String(rawUrl || '').trim();
+  if (!u || !USE_SAME_ORIGIN_IMG_PROXY || !/^https?:\/\//i.test(u)) return u;
+  try {
+    const parsed = new URL(u);
+    if (parsed.origin === window.location.origin) return u;
+    const h = parsed.hostname.toLowerCase();
+    if (PROXY_IMG_DOMAINS.some((dom) => h === dom || h.endsWith(`.${dom}`))) {
+      return `/api/img?url=${encodeURIComponent(u)}`;
+    }
+  } catch {
+    return u;
+  }
+  return u;
+}
+
 function collectItemImages(item) {
   const imgs = [];
   const seen = new Set();
@@ -761,7 +793,7 @@ function renderTickerStrip() {
         getInitials(item.artist || item.title)
       )}</span></div>`;
       const cover = item.image
-        ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
+        ? `<img src="${escapeHtml(proxifyImageUrl(item.image))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
         : mono;
       const displayTitle = formatReleaseDisplayTitle(item);
       const yearInfo = getReleaseYearInfo(item);
@@ -827,7 +859,7 @@ function renderHeroMosaic(officialNews) {
       <article class="hero-card ${isLead ? 'hero-card--lead' : ''} ${hasImg ? '' : 'is-text-only'}" data-hero-idx="${idx}">
         ${
           hasImg
-            ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="${
+            ? `<img src="${escapeHtml(proxifyImageUrl(item.image))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="${
                 isLead ? 'eager' : 'lazy'
               }" onerror="this.closest('.hero-card').classList.add('is-text-only'); this.remove();" />`
             : ''
@@ -875,7 +907,7 @@ function renderHomeSidebar() {
           const handle = item.source || '@X';
           const thumb = item.image
             ? `<div class="flash-rail-thumb">
-                 <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.classList.add('is-img-failed'); this.remove();" />
+                 <img src="${escapeHtml(proxifyImageUrl(item.image))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.classList.add('is-img-failed'); this.remove();" />
                  <span class="x-handle-badge-overlay">${escapeHtml(handle)}</span>
                </div>`
             : `<div class="flash-rail-foot">
@@ -963,7 +995,7 @@ function renderHomeSidebar() {
                 getInitials(item.artist || item.title)
               )}</span></div>`;
               const cover = item.image
-                ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
+                ? `<img src="${escapeHtml(proxifyImageUrl(item.image))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
                 : mono;
               return `
                 <article class="side-review-item" data-side-release="${idx}">
@@ -1113,7 +1145,7 @@ function renderFeedRow(item, idx, activeKey) {
       getInitials(artistLabel || item.title)
     )}</span><span class="vinyl-type">${escapeHtml((item.release_type || 'ALBUM').slice(0, 8))}</span></div>`;
     const cover = item.image
-      ? `<img src="${escapeHtml(item.image)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(displayTitle)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
+      ? `<img src="${escapeHtml(proxifyImageUrl(item.image))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(displayTitle)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
       : fallbackHtml;
 
     return `
@@ -1140,7 +1172,7 @@ function renderFeedRow(item, idx, activeKey) {
       getInitials(item.artist || item.title)
     )}</span><span class="vinyl-type">REVIEW</span></div>`;
     const coverImg = item.image
-      ? `<img src="${escapeHtml(item.image)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(item.title)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
+      ? `<img src="${escapeHtml(proxifyImageUrl(item.image))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(item.title)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
       : fallbackHtml;
     const ratingCorner = hasRating
       ? `<span class="review-cover-score ${isHigh ? 'is-high' : ''}" title="专业评分 ${escapeHtml(item.rating)} / 10">${escapeHtml(item.rating)}</span>`
@@ -1164,7 +1196,7 @@ function renderFeedRow(item, idx, activeKey) {
   // 官方媒体新闻：华尔街见闻经典左图右文卡片
   const thumb = item.image
     ? `<div class="news-thumb">
-         <img src="${escapeHtml(item.image)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(item.title)}" onerror="this.parentElement.remove()" />
+         <img src="${escapeHtml(proxifyImageUrl(item.image))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(item.title)}" onerror="this.parentElement.remove()" />
        </div>`
     : '';
 
@@ -1560,7 +1592,7 @@ function renderContentBlocks(item) {
       }
       return `
         <figure class="article-figure">
-          <img src="${escapeHtml(b.url)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(b.alt || '')}" onerror="this.parentElement.style.display='none'" />
+          <img src="${escapeHtml(proxifyImageUrl(b.url))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(b.alt || '')}" onerror="this.parentElement.style.display='none'" />
           ${b.alt ? `<figcaption>${escapeHtml(b.alt)}</figcaption>` : ''}
         </figure>
       `;
@@ -1757,7 +1789,7 @@ function renderXEmbedCard(item, handleNoAt) {
           .map(
             (m) => `
               <span class="x-embed-media-tile">
-                <img src="${escapeHtml(m.url)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(m.alt)}" onerror="this.parentElement.style.display='none'" />
+                <img src="${escapeHtml(proxifyImageUrl(m.url))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(m.alt)}" onerror="this.parentElement.style.display='none'" />
                 ${m.isVideo ? `<span class="x-embed-play-badge" aria-hidden="true">${X_PLAY_SVG}</span>` : ''}
               </span>
             `
@@ -1781,7 +1813,7 @@ function renderXEmbedCard(item, handleNoAt) {
 
   const avatarHtml = item.author_avatar
     ? `<span class="x-embed-avatar">
-         <img src="${escapeHtml(item.author_avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()" />
+         <img src="${escapeHtml(proxifyImageUrl(item.author_avatar))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()" />
          <span class="x-embed-avatar-fallback" aria-hidden="true">${escapeHtml(initials)}</span>
        </span>`
     : `<span class="x-embed-avatar" aria-hidden="true">
@@ -1907,7 +1939,7 @@ function renderDrawerContent() {
     const embedCardHtml = hasTweetUrl ? renderXEmbedCard(item, handleNoAt) : '';
     const customHeroImg =
       !hasTweetUrl && item.image
-        ? `<figure class="article-figure" style="margin:0"><img src="${escapeHtml(item.image)}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" /></figure>`
+        ? `<figure class="article-figure" style="margin:0"><img src="${escapeHtml(proxifyImageUrl(item.image))}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" /></figure>`
         : '';
     const heatCount = formatCompactCount(item.engagement || item.likes || 0);
 
@@ -1956,7 +1988,7 @@ function renderDrawerContent() {
 
     const coverHtml = item.image
       ? `<div class="release-detail-cover">
-           <img src="${escapeHtml(item.image)}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.innerHTML='${coverFallback.replace(/"/g, '&quot;')}'" />
+           <img src="${escapeHtml(proxifyImageUrl(item.image))}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.innerHTML='${coverFallback.replace(/"/g, '&quot;')}'" />
          </div>`
       : `<div class="release-detail-cover">${coverFallback}</div>`;
 
@@ -2049,7 +2081,7 @@ function renderDrawerContent() {
         <div class="streaming-banner-art">
           ${
             item.image
-              ? `<img src="${escapeHtml(item.image)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(albumOnlyName)}" onerror="this.remove()" />`
+              ? `<img src="${escapeHtml(proxifyImageUrl(item.image))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(albumOnlyName)}" onerror="this.remove()" />`
               : iconSvg
           }
         </div>
@@ -2217,7 +2249,7 @@ function renderDrawerContent() {
 
   const heroSection = item.image
     ? `<figure class="article-figure" style="margin:0">
-         <img src="${escapeHtml(item.image)}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" />
+         <img src="${escapeHtml(proxifyImageUrl(item.image))}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" />
          ${item.image_type === 'artist_photo' ? `<figcaption>配图说明：原条目无官方配图，已自动匹配音乐人真实照片</figcaption>` : ''}
        </figure>`
     : '';
