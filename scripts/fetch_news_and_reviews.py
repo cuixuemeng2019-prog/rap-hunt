@@ -86,8 +86,13 @@ HIPHOP_KEYWORDS_RE = re.compile(
     r"vic spencer|don trip|ill bill|bishop lamont|max b|french montana|fabolous|"
     r"jadakiss|cam'?ron|jim jones|dipset|g-?unit|bone thugs|three 6 mafia|juicy j|"
     r"project pat|bun b|geto boys|curren\$y|larry june|dom kennedy|"
-    r"sza|frank ocean|the weeknd|brent faiyaz|summer walker|kehlani|joyce wrice|beyonc[eé]"
-    r")\b",
+    r"sza|frank ocean|the weeknd|brent faiyaz|summer walker|kehlani|joyce wrice|beyonc[eé]|"
+    r"dababy|boosie|g herbo|6lack|joe budden|kash doll|davido|bow wow|nick cannon|2 chainz|"
+    r"plies|dmx|jid|fivio foreign|yfn lucci|ja rule|fat joe|dj akademiks|the-dream|thundercat|"
+    r"yeezy|sexyy red|doja kitty|lil yachty|carti|rapping|freestyling|"
+    r"music video|new album|new single|album of the year|no skips|soundcloud|spotify|apple music|"
+    r"billboard|grammy|grammys|rolling loud|genius lyrics|hip hop|r&b|rnb|studio session"
+    r")\b|(?<![a-z])t\.i\.(?![a-z])|(?:说唱|专辑|新歌|单曲|音乐录影带|巡演|音乐节)",
     re.I,
 )
 
@@ -229,10 +234,39 @@ OFFTOPIC_SPORTS_GAMBLING_EN_RE = re.compile(
 OFFTOPIC_SPORTS_GAMBLING_ZH_RE = re.compile(
     r"(?:"
     r"拳击|拳王|拳赛|拳手|综合格斗|自由搏击|惨遭\s*KO|被\s*KO|回合\s*KO|第\d+回合|击倒|梅威瑟|杰克·保罗|重量级拳|金腰带"
-    r"|体育赛事|篮球联赛|青年篮球|圣诞大战|季后赛|总决赛|常规赛|锦标赛|世界杯|欧洲杯|欧冠|英超|西甲|意甲|奥运会|"
+    r"|体育赛事|篮球联赛|青年篮球|圣诞大战|季后赛|总决赛|常规赛|锦标赛|世界杯|欧洲杯|欧冠|英超|西甲|意甲|奥运会|奥运短跑|"
     r"网球公开赛|高尔夫公开赛|棒球联赛|橄榄球赛|冰球联赛|NBA\s*球员|NBA\s*球星|76人|湖人队|凯尔特人|勇士队|"
     r"勒布朗·詹姆斯|詹姆斯父子|凯文·杜兰特|杰伦·布朗|体育馆投篮"
     r"|老虎机|博彩|赌博|赌场|押注|下注|赌球|盘口|赔率|赌注|筹码|百家乐|德州扑克|轮盘赌|买球|竞猜输赢|菠菜平台"
+    r")"
+)
+
+OFFTOPIC_POLITICS_SOCIAL_EN_RE = re.compile(
+    r"(?:"
+    r"\b(?:white\s+house|pentagon|u\.?s\.?\s+troops|u\.?s\.?\s+military|military\s+base|armed\s+forces|"
+    r"defense\s+deal|security\s+pact|bilateral\s+deal|foreign\s+policy|diplomatic|geopolitic\w*|"
+    r"congress|senate|senator|house\s+of\s+representatives|capitol\s+hill|supreme\s+court|"
+    r"presidential\s+election|midterm\s+election|democrat(?:s|ic)?\s+party|republican(?:s)?\s+party|"
+    r"gop|tariff(?:s)?|sanction(?:s|ed)?|nato|united\s+nations|airstrike|missile\s+strike|"
+    r"ceasefire|border\s+wall|immigration\s+policy|deportation|federal\s+reserve|inflation\s+rate|"
+    r"governor|prime\s+minister|parliament|legislation|executive\s+order|impeach\w*)\b"
+    r"|\b(?:united\s+airlines|american\s+airlines|delta\s+air\s+lines|southwest\s+airlines|"
+    r"flight\s+attendant|co-?pilot|cockpit|emergency\s+landing|airline\s+passenger|"
+    r"police\s+chase|high-?speed\s+chase|semi-?truck|highway\s+patrol|state\s+trooper|"
+    r"little\s+caesars|fast\s+food\s+worker|food\s+prep\s+counter|health\s+inspector|"
+    r"florida\s+police|dallas\s+church|single\s+mom|olympic\s+sprinter|200m\s+record|"
+    r"avengers:\s*(?:secret\s+wars|doomsday)|russo\s+brothers|spider-?man|macaulay\s+culkin|home\s+alone)\b"
+    r")",
+    re.I,
+)
+
+OFFTOPIC_POLITICS_SOCIAL_ZH_RE = re.compile(
+    r"(?:"
+    r"美军驻留|美军基地|军事协议|防务协议|国防部|五角大楼|白宫|美国国会|参议院|众议院|最高法院|"
+    r"总统大选|中期选举|民主党|共和党|关税|经济制裁|外交政策|北约|联合国|空袭|导弹袭击|停火协议|"
+    r"移民政策|驱逐出境|美联储|通货膨胀|行政命令|弹劾|首相|议会|州长|时政"
+    r"|美联航|达美航空|航班副驾驶|乘务员|驾驶舱|紧急迫降|安全降落|半挂车|追逐战|高速追捕|"
+    r"食品准备台|光脚坐|单亲妈妈|佛罗里达州警察|教堂.*礼物|隔着监狱|复仇者联盟|蜘蛛侠|小鬼当家"
     r")"
 )
 
@@ -295,7 +329,7 @@ def is_excluded_content(
     summary_en: str = "",
     quote_text: str = "",
 ) -> bool:
-    """统一过滤敏感事件及拳击、体育赛事、博彩（老虎机/赌球）等非音乐内容。"""
+    """统一过滤敏感事件、时政/社会/非音乐娱乐新闻及拳击、体育赛事、博彩等非音乐内容。"""
     head_text, body_text = _collect_filter_texts(
         title, summary, content_blocks, title_en, summary_en, quote_text
     )
@@ -305,6 +339,8 @@ def is_excluded_content(
         or SENSITIVE_HEAD_ONLY_EN_RE.search(head_text)
         or OFFTOPIC_SPORTS_GAMBLING_EN_RE.search(head_text)
         or OFFTOPIC_SPORTS_GAMBLING_ZH_RE.search(head_text)
+        or OFFTOPIC_POLITICS_SOCIAL_EN_RE.search(head_text)
+        or OFFTOPIC_POLITICS_SOCIAL_ZH_RE.search(head_text)
     ):
         return True
     if body_text and (SENSITIVE_EVENT_EN_RE.search(body_text) or SENSITIVE_EVENT_ZH_RE.search(body_text)):
