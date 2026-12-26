@@ -6,7 +6,7 @@
     "source": "UndergroundHipHopBlog",
     "published_at": "2026-12-25T08:01:00+00:00",
     "summary": "出生于加拿大温哥华但在加州康普顿长大的说唱歌手 Jay Worthy 与当地本土说唱歌手 YG Hootie 合作发布了全新 EP《Séance》。这张时长 20 分钟的作品充满了西海岸 G-Funk 风格，展现了两人纯正的黑帮说唱化学反应。",
-    "image": "https://b684316.assetcdn.net/2.0/684316/wp-content/uploads/2026/12/600x600bb-1-e1798156911533.jpg?lossy=1&strip=1&webp=1",
+    "image": "https://undergroundhiphopblog.com/wp-content/uploads/2026/12/600x600bb-1-e1798156911533.jpg",
     "content_blocks": [
       {
         "type": "image",
@@ -40,8 +40,7 @@
       "Underground"
     ],
     "rating": null,
-    "artist": "emcee",
-    "image_type": "cover",
+    "image_type": "article",
     "title_en": "Jay Worthy & YG Hootie Celebrate Christmas With a “Séance” (EP Review)",
     "summary_en": "Vancouver, British Columbia, Canada born albeit Compton, California raised emcee Jay Worthy & local CPT native YG Hootie celebrating Christmas with a brand new collaborative extended play. One of whom would go on to sign to Griselda Records..."
   },
@@ -597,7 +596,7 @@
     ],
     "rating": null,
     "artist": "Tr38cho",
-    "image_type": "cover",
+    "image_type": "article",
     "title_en": "Tr38cho :: Cobalt For Sulfur",
     "summary_en": "It’s been five years since Oakland by-way-of Buffalo emcee Tr38cho released his 2015 instrumental album “…Et Coagula”, essentially a concept beat tape built around spirituality and sonic alchemy. With “Cobalt for Sulfur”, Tré Ocho shows tha..."
   },
@@ -767,7 +766,7 @@
     "source": "RapReviews",
     "published_at": "2026-12-22T00:02:00+00:00",
     "summary": "制作人 Tropico 试图对包括 Freddie Gibbs 在内的 Madlib 经典作品进行混音，然而整体效果却差强人意。尽管这位法国制作人偶尔展现出细腻的美感，但整张专辑在节奏把握和采样融合上频频失误，最终被证明是一次失败的尝试。",
-    "image": "https://www.rapreviews.com/wp-content/uploads/2025/05/Paris-Under-the-Sun.jpg",
+    "image": "https://cdn-images.dzcdn.net/images/artist/ce8757c77f738250147a1b5f5f396d05/1000x1000-000000-80-0-0.jpg",
     "content_blocks": [
       {
         "type": "text",
@@ -801,7 +800,7 @@
     ],
     "rating": null,
     "artist": "Tropico",
-    "image_type": "cover",
+    "image_type": "artist_photo",
     "title_en": "Tropico :: Paris Under the Sun",
     "summary_en": "It takes a certain amount of hubris to remix a Madlib track featuring Freddie Gibbs and think you can do it better. I’ve got bad news for Tropico — he can’t. Paris Under The Sun by Tropico On paper there’s no reason two different producers ..."
   },
@@ -1143,7 +1142,7 @@
     "source": "UndergroundHipHopBlog",
     "published_at": "2026-12-21T08:01:00+00:00",
     "summary": "来自新泽西州利文斯顿的说唱歌手兼制作人 MIKE 推出了他的第十张录音室专辑，这也是他加入 Warp Records 后的首秀。这张名为《Hang in There, It Gets Worse》的新作延续了他标志性的抽象嘻哈风格，展现出极具实验性与个人色彩的创作内核。",
-    "image": "https://b684316.assetcdn.net/2.0/684316/wp-content/uploads/2026/12/photo-output-20-1200x1200.jpg?lossy=1&strip=1&webp=1",
+    "image": "https://undergroundhiphopblog.com/wp-content/uploads/2026/12/photo-output-20-1200x1200.jpg",
     "content_blocks": [
       {
         "type": "image",
@@ -1191,8 +1190,7 @@
       "Mixtape"
     ],
     "rating": null,
-    "artist": "emcee",
-    "image_type": "cover",
+    "image_type": "article",
     "title_en": "MIKE’s Debut for Warp Records Suggests to”Hang in There, It Gets Worse (Album Review)",
     "summary_en": "Here we have the 10th studio LP albeit Warp Records debut from Livingston, New Jersey emcee/producer & 10k Global founder MIKE. Breaking out a decade ago off his debut mixtape Winter New York, he would continue to make a name for himself by..."
   },
@@ -1463,7 +1461,7 @@
     "source": "UndergroundHipHopBlog",
     "published_at": "2026-12-18T08:01:00+00:00",
     "summary": "这是来自新泽西州贝尔维尔的说唱歌手兼制作人 Action Figure 973 的最新 EP 也是他的第 16 张作品。整张 EP 伴随着爵士风格的 boom bap 和无鼓点 chipmunk soul 伴奏，深刻记录了他对挚友离世的哀思与悼念。",
-    "image": "https://b684316.assetcdn.net/2.0/684316/wp-content/uploads/2026/12/img_8870-e1797557345836.jpg?lossy=1&strip=1&webp=1",
+    "image": "https://undergroundhiphopblog.com/wp-content/uploads/2026/12/img_8870-e1797557345836.jpg",
     "content_blocks": [
       {
         "type": "image",
@@ -1495,8 +1493,7 @@
       "EP"
     ],
     "rating": null,
-    "artist": "emcee",
-    "image_type": "cover",
+    "image_type": "article",
     "title_en": "“War Ready Was Right” Profoundly Remembers Action Figure 973’s Late Friend (EP Review)",
     "summary_en": "This is the latest extended play & 16th overall from Belleville, New Jersey emcee/producer Action Figure 973. For a while at this point, his first couple mixtapes followed by his last 15 EPs & the full-length debut t DOOM Was Right over a y..."
   },
@@ -1507,7 +1504,7 @@
     "source": "UndergroundHipHopBlog",
     "published_at": "2026-12-18T08:01:00+00:00",
     "summary": "来自纽约哈莱姆的说唱歌手 UFO Fev 推出了他今年的第 14 张录音室专辑，本次由制作人 Eto 操刀全碟。整张作品将 Eto 极简的伴奏风格与 UFO Fev 充满街头叙事的密集说唱完美融合，呈现出独特的听感。",
-    "image": "https://b684316.assetcdn.net/2.0/684316/wp-content/uploads/2026/12/600x600bb-e1797565238895.jpg?lossy=1&strip=1&webp=1",
+    "image": "https://undergroundhiphopblog.com/wp-content/uploads/2026/12/600x600bb-e1797565238895.jpg",
     "content_blocks": [
       {
         "type": "image",
@@ -1540,8 +1537,7 @@
       "Album"
     ],
     "rating": null,
-    "artist": "emcee",
-    "image_type": "cover",
+    "image_type": "article",
     "title_en": "“Creatine” Prod. by Eto Presents a More Stripped-Down Side to UFO Fev’s Dense Lyrics (Album Review)",
     "summary_en": "Harlem, New York emcee UFO Fev finishing the year with his 14th studio LP. Coming up a little over a decade ago off his full-length debut Around My Way, it wasn’t until 2020 when he saw his biggest year yet by dropping not 1 but 3 well rece..."
   },
@@ -1847,7 +1843,7 @@
     "source": "UndergroundHipHopBlog",
     "published_at": "2026-12-14T21:39:00+00:00",
     "summary": "这是来自新泽西州贝尔维尔的说唱歌手兼制作人 Action Figure 973 推出的第四张录音室专辑。在这张新作中，他延续了以往将职业摔角文化与精湛说唱技巧相结合的风格，并在专辑中致敬了多位摔角传奇人物。",
-    "image": "https://b684316.assetcdn.net/2.0/684316/wp-content/uploads/2026/12/a3987580801_10-e1797298267687.jpg?lossy=1&strip=1&webp=1",
+    "image": "https://undergroundhiphopblog.com/wp-content/uploads/2026/12/a3987580801_10-e1797298267687.jpg",
     "content_blocks": [
       {
         "type": "image",
@@ -1899,8 +1895,7 @@
       "Album"
     ],
     "rating": null,
-    "artist": "emcee",
-    "image_type": "cover",
+    "image_type": "article",
     "title_en": "Action Figure 973 Explains “Wrestling is Real” After the Recent Death of Bronson Reed (Album Review)",
     "summary_en": "This is the new surprise 4th studio LP from Belleville, New Jersey emcee/producer Action Figure 973. For a while at this point, his first couple mixtapes followed by his last 15 EPs & the full-length debut DOOM Was Right over a year ago giv..."
   },
@@ -2170,7 +2165,6 @@
       "Album"
     ],
     "rating": null,
-    "artist": "new album",
     "image_type": "article",
     "title_en": "Dominic Fike Might Be Growing Up, But He’s Angsty as Ever",
     "summary_en": "On his new album, How to Quit Smoking, Fike sketches out his anxieties while keeping his music refreshingly catchy"
