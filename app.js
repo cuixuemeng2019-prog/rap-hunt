@@ -2502,7 +2502,8 @@ function renderDrawerContent() {
     ? `<div class="article-content"><p class="article-paragraph">${escapeHtml(primarySummary)}</p></div>`
     : '';
 
-  const heroSection = item.image
+  const isReviewArticle = item.category === 'reviews' || item.category === 'review' || state.tab === 'reviews';
+  const heroSection = !isReviewArticle && item.image
     ? `<figure class="article-figure" style="margin:0">
          <img src="${escapeHtml(proxifyImageUrl(item.image))}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" />
        </figure>`
