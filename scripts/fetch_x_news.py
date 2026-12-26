@@ -1266,7 +1266,9 @@ def fetch_x_news(
     include_home = bool(cfg.get("include_home_timeline", False))
     use_fxtwitter = bool(cfg.get("use_fxtwitter_fallback", True))
     enrich_fx_api = bool(cfg.get("enrich_via_fxtwitter_api", True))
+    use_justoneapi_list = bool(cfg.get("use_justoneapi_list", False))
     justoneapi_interval = int(cfg.get("justoneapi_interval_hours", 4))
+    justoneapi_stale_hours = float(cfg.get("justoneapi_stale_hours", 4))
 
     # 1) 若显式配置了官方 X API 凭证，优先使用官方 API
     user_token = os.getenv("X_USER_ACCESS_TOKEN", "").strip()
@@ -1318,8 +1320,9 @@ def fetch_x_news(
         )
     justoneapi_token = raw_justoneapi_token if in_window else ""
     justoneapi_fatal = False
-    if justoneapi_token and list_ids:
-        print(f"  [X] 当前 {time_label} 命中 JustOneAPI {justoneapi_interval}h 调度窗口，启用 JustOneAPI")
+    if justoneapi_token:
+        print(f"  [X] 当前 {time_label} 命中 JustOneAPI {justoneapi_interval}h 调度窗口，启用失败/滞后账号定点补抓")
+    if justoneapi_token and use_justoneapi_list and list_ids:
         for lid in list_ids:
             list_items, fatal = _fetch_justoneapi_list_posts(
                 client,
@@ -1338,7 +1341,7 @@ def fetch_x_news(
                 justoneapi_fatal = True
                 break
         if not collected:
-            print("  [X] JustOneAPI 列表接口暂未返回数据，切换至「免费 FxTwitter + JustOneAPI 失败号补抓」混合模式")
+            print("  [X] JustOneAPI 列表接口暂未返回数据，切换至「免费 FxTwitter + JustOneAPI 失败/滞后补抓」混合模式")
 
     # 3) 零 API 费用方案：RSSHub（如已配） + 自定义 RSS
     rsshub_base = os.getenv("RSSHUB_BASE_URL", "").strip().rstrip("/")
@@ -1412,8 +1415,29 @@ def fetch_x_news(
             )
         )
 
-    # 4) 混合模式：免费 FxTwitter 全量抓取 + 仅对失败账号用 JustOneAPI (100/100 健康度) 定点补抓
-    failed_handles: list[tuple[str, bool]] = []
+    # 4) 混合模式：免费 FxTwitter 全量抓取 + 仅对失败或滞后超过 N 小时的活跃账号用 JustOneAPI (100/100 健康度) 补抓
+    failed_handles: list[tuple[str, bool, str]] = []
+    stale_handles: list[tuple[float, str, bool, str]] = []
+    now_utc = datetime.now(timezone.utc)
+
+    def _latest_age_hours(items_list: list[dict]) -> Optional[float]:
+        newest: Optional[datetime] = None
+        for it in items_list:
+            raw_ts = str(it.get("published_at") or "").strip()
+            if not raw_ts:
+                continue
+            try:
+                dt = datetime.fromisoformat(raw_ts.replace("Z", "+00:00"))
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                if newest is None or dt > newest:
+                    newest = dt
+            except Exception:
+                continue
+        if newest is None:
+            return None
+        return max(0.0, (now_utc - newest).total_seconds() / 3600.0)
+
     if not collected and use_fxtwitter and (handles or mixed_handles):
         total = len(handles) + len(mixed_handles)
         print(f"Fetching [X-fxtwitter] {total} handles ({len(handles)} hip-hop + {len(mixed_handles)} mixed)")
@@ -1429,8 +1453,12 @@ def fetch_x_news(
             )
             if got:
                 collected.extend(got)
+                age_h = _latest_age_hours(got)
+                # 仅对近期活跃（72h 内发过推）但 FxTwitter 缓存滞后 >= 4h 的纯说唱号排队补抓，避免对长期停更号重复付费
+                if age_h is not None and justoneapi_stale_hours <= age_h <= 72.0:
+                    stale_handles.append((age_h, h, filter_handles, f"stale {age_h:.1f}h"))
             else:
-                failed_handles.append((h, filter_handles))
+                failed_handles.append((h, filter_handles, "failed"))
             time.sleep(0.35)
         for h in mixed_handles:
             got = _fetch_fxtwitter_handle(
@@ -1445,15 +1473,20 @@ def fetch_x_news(
             if got:
                 collected.extend(got)
             else:
-                failed_handles.append((h, True))
+                failed_handles.append((h, True, "failed"))
             time.sleep(0.35)
 
-    # 仅针对 FxTwitter 抓失败的账号（单次最多补抓 6 个，严格控费）调用 JustOneAPI 高健康度用户接口
-    if failed_handles and justoneapi_token and not justoneapi_fatal:
+    # 优先补抓失败账号，其次按滞后时长从久到近补抓缓存滞后账号（单次上限 6 个，严格控费）
+    stale_handles.sort(key=lambda x: x[0], reverse=True)
+    backfill_queue: list[tuple[str, bool, str]] = list(failed_handles) + [
+        (h, apply_hh, reason) for _, h, apply_hh, reason in stale_handles
+    ]
+    if backfill_queue and justoneapi_token and not justoneapi_fatal:
         max_backfill = int(cfg.get("max_justoneapi_backfill_per_run", 6))
-        targets = failed_handles[:max_backfill]
-        print(f"Backfilling {len(targets)} failed handle(s) via JustOneAPI: {[f'@{h}' for h, _ in targets]}")
-        for h, apply_hh in targets:
+        targets = backfill_queue[:max_backfill]
+        summary_str = ", ".join(f"@{h}({reason})" for h, _, reason in targets)
+        print(f"Backfilling {len(targets)} handle(s) via JustOneAPI: {summary_str}")
+        for h, apply_hh, _ in targets:
             rest_id = _resolve_x_rest_id(client, h, configured_rest_ids)
             if not rest_id:
                 print(f"  [SKIP] JustOneAPI @{h}: 无法解析数字 Rest ID")
