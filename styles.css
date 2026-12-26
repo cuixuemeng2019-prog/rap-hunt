@@ -4622,17 +4622,18 @@ button:active:not(:disabled),
   box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.24);
 }
 
-.webamp-mount {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1200;
+.webamp-mount,
+#webamp {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: 1200 !important;
 }
 
 .radio-station-panel {
   position: fixed;
   right: 16px;
-  bottom: 140px;
+  bottom: 16px;
   width: 275px;
   z-index: 1210;
   background: color-mix(in srgb, var(--surface) 96%, transparent);
@@ -4641,10 +4642,10 @@ button:active:not(:disabled),
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
-  padding: 10px 11px;
+  padding: 9px 10px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .radio-panel-head {

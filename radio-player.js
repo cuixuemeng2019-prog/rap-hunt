@@ -452,10 +452,20 @@
       const initialSkin = getSkinById(activeSkinId);
       activeSkinId = initialSkin.id;
 
-      // Right-aligned vertical stack: Webamp (275x116) docked at bottom-right (right: 16px, bottom: 16px),
-      // companion station switcher panel (275px wide) sits cleanly right above it (bottom: 140px).
+      // Show bottom-right 24小时说唱电台 card first so we can measure its exact height
+      const panel = ensureStationPanel();
+      panel.classList.remove('is-hidden');
+      updateStationPanelUI();
+
+      // Stack all 3 Winamp windows vertically (Main -> Equalizer -> Playlist, each 275x116)
+      // fixed directly above the bottom-right 24小时说唱电台 card.
+      const panelHeight = panel.offsetHeight || 226;
       const posX = Math.max(16, window.innerWidth - 291);
-      const mainY = Math.max(84, window.innerHeight - 132);
+      const stackBottom = window.innerHeight - 16 - panelHeight - 8;
+      const winH = 116;
+      const mainY = Math.max(72, stackBottom - winH * 3);
+      const eqY = mainY + winH;
+      const plY = eqY + winH;
 
       webampInstance = new Webamp({
         initialTracks,
@@ -464,8 +474,8 @@
         zIndex: 1200,
         __initialWindowLayout: {
           main: { position: { x: posX, y: mainY } },
-          equalizer: { position: { x: posX - 275, y: mainY }, closed: true },
-          playlist: { position: { x: posX, y: Math.max(84, mainY - 116) }, closed: true },
+          equalizer: { position: { x: posX, y: eqY } },
+          playlist: { position: { x: posX, y: plY }, size: [0, 0] },
         },
       });
 
@@ -490,9 +500,6 @@
 
       await webampInstance.renderWhenReady(mount);
       webampOpen = true;
-      const panel = ensureStationPanel();
-      panel.classList.remove('is-hidden');
-      updateStationPanelUI();
       savePersistedState({ open: true, stationId: activeStationId, skinId: activeSkinId });
       setTriggerState(true, false);
 
