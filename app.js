@@ -1407,10 +1407,13 @@ function renderHomePage() {
 
   let html = '';
   if (activeKey === 'releases') {
-    const entries = streamItems.map((item) => ({
+    const allEntries = streamItems.map((item) => ({
       item,
       drawerIdx: fullForDrawer.findIndex((x) => x.url === item.url),
     }));
+    const usingServerPaging = USE_SAME_ORIGIN_IMG_PROXY && state.releasesLoadedGroup === getReleasesGroupForTab();
+    const visibleLimit = Math.max(RELEASES_PAGE_SIZE, state.visibleCount);
+    const entries = usingServerPaging ? allEntries : allEntries.slice(0, visibleLimit);
 
     html = `
       <div class="release-group-grid">
@@ -1426,11 +1429,13 @@ function renderHomePage() {
     });
     const loadMoreWrap = document.getElementById('loadMoreWrap');
     const loadMoreBtn = document.getElementById('loadMoreBtn');
-    if (USE_SAME_ORIGIN_IMG_PROXY && state.releasesHasMore && !state.onlyBookmarked) {
+    const hasMoreServer = usingServerPaging && state.releasesHasMore && !state.onlyBookmarked;
+    const hasMoreLocal = !usingServerPaging && allEntries.length > entries.length;
+    if (hasMoreServer || hasMoreLocal) {
       loadMoreWrap.classList.remove('is-hidden');
       if (loadMoreBtn) {
         const loadedCount = entries.length;
-        const totalCount = Math.max(state.releasesTotal, loadedCount);
+        const totalCount = hasMoreServer ? Math.max(state.releasesTotal, loadedCount) : allEntries.length;
         loadMoreBtn.disabled = Boolean(state.releasesLoadingMore);
         loadMoreBtn.textContent = state.releasesLoadingMore
           ? '正在加载更多专辑...'
@@ -2712,7 +2717,9 @@ document.getElementById('loadMoreBtn')?.addEventListener('click', async () => {
     }
     return;
   }
-  state.visibleCount += PAGE_SIZE;
+  state.visibleCount = isReleasesTab()
+    ? Math.max(RELEASES_PAGE_SIZE, state.visibleCount) + RELEASES_PAGE_SIZE
+    : state.visibleCount + PAGE_SIZE;
   render();
 });
 
