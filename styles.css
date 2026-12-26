@@ -2139,6 +2139,14 @@ button:active:not(:disabled),
   color: var(--ink-muted);
 }
 
+.drawer-source-inline {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+}
+
 .drawer-badges {
   display: flex;
   flex-wrap: wrap;

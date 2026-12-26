@@ -216,6 +216,9 @@ const ALLOWED_IMG_DOMAINS = [
   'gravatar.com',
   'substackcdn.com',
   'imgur.com',
+  'revolt.tv',
+  'aem.live',
+  'hnhh.co',
 ];
 
 const IMG_CACHE_MAX_ENTRIES = 120;

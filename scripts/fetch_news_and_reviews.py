@@ -29,7 +29,6 @@ HEADERS = {
 
 # hiphop_only=True 表示该源本身垂直聚焦说唱/Hip-Hop/R&B；False 表示综合音乐媒体，需经说唱相关性过滤
 NEWS_FEEDS = [
-    {"name": "HotNewHipHop", "url": "https://www.hotnewhiphop.com/rss/news.xml", "hiphop_only": True},
     {"name": "HipHopMagz", "url": "https://hiphopmagz.com/feed/", "hiphop_only": True},
     {"name": "HipHopDX", "url": "https://hiphopdx.com/rss/news.xml", "hiphop_only": True},
     {"name": "XXL Mag", "url": "https://www.xxlmag.com/feed/", "hiphop_only": True},
@@ -42,9 +41,9 @@ NEWS_FEEDS = [
 ]
 
 NEWS_HTML_SOURCES = [
-    {"name": "HotNewHipHop", "url": "https://www.hotnewhiphop.com/news", "hiphop_only": True},
+    {"name": "HotNewHipHop", "url": "https://www.hotnewhiphop.com/articles/music", "hiphop_only": True},
+    {"name": "REVOLT", "url": "https://www.revolt.tv/category/news", "sitemap_url": "https://www.revolt.tv/sitemap-article-1.xml", "hiphop_only": True},
     {"name": "HipHopMagz", "url": "https://hiphopmagz.com/", "hiphop_only": True},
-    {"name": "Revolt", "url": "https://www.revolt.tv/news", "hiphop_only": True},
 ]
 
 REVIEW_FEEDS = [
@@ -1072,6 +1071,121 @@ def fetch_feed_group(
     return results
 
 
+def _fetch_sitemap_news_source(
+    client: httpx.Client,
+    name: str,
+    sitemap_url: str,
+    limit_per_source: int = 8,
+) -> list[dict]:
+    """解析文章 Sitemap XML（如 REVOLT AEM 站点），抓取最新新闻正文与高清封面。"""
+    print(f"Fetching [news-sitemap] {name} -> {sitemap_url}")
+    try:
+        resp = client.get(sitemap_url, timeout=14.0, follow_redirects=True)
+        resp.raise_for_status()
+        xml_text = resp.text
+    except Exception as e:
+        print(f"  [SKIP] {name} sitemap failed: {e}")
+        return []
+
+    url_blocks = re.findall(r"<url>(.*?)</url>", xml_text, flags=re.S | re.I)
+    candidates: list[tuple[str, str]] = []
+    for blk in url_blocks:
+        m_loc = re.search(r"<loc>\s*([^<\s]+)\s*</loc>", blk, flags=re.I)
+        if not m_loc:
+            continue
+        loc = m_loc.group(1).strip()
+        if not loc.startswith("http"):
+            continue
+        if re.search(r"/(tag|category|author|login|about|contact|privacy|terms|search|video|ally-all-access)(/|$)", loc, re.I):
+            continue
+        m_mod = re.search(r"<lastmod>\s*([^<\s]+)\s*</lastmod>", blk, flags=re.I)
+        lastmod = m_mod.group(1).strip() if m_mod else ""
+        candidates.append((loc, lastmod))
+
+    # 按 lastmod 倒序，取最新条目
+    candidates.sort(key=lambda x: x[1], reverse=True)
+
+    results: list[dict] = []
+    seen_links: set[str] = set()
+    skipped_sensitive = 0
+    for href, lastmod in candidates[: limit_per_source * 3]:
+        if len(results) >= limit_per_source:
+            break
+        if href in seen_links:
+            continue
+        try:
+            art_resp = client.get(href, timeout=12.0, follow_redirects=True)
+            if art_resp.status_code != 200 or not art_resp.text:
+                continue
+            art_soup = BeautifulSoup(art_resp.text, "html.parser")
+            title = ""
+            og_t = art_soup.find("meta", attrs={"property": "og:title"})
+            if og_t and og_t.get("content"):
+                title = clean_text(og_t["content"], max_len=140)
+            if not title:
+                h1 = art_soup.find("h1")
+                if h1:
+                    title = clean_text(h1.get_text(" ", strip=True), max_len=140)
+            title = re.sub(r"\s*\|\s*REVOLT\s*$", "", title, flags=re.I).strip()
+            if not title or len(title) < 12:
+                continue
+            if is_excluded_content(title):
+                skipped_sensitive += 1
+                continue
+
+            content_blocks, og_img, page_meta = fetch_article_blocks(
+                client, href, fallback_text=title, source_name=name
+            )
+            img_url = og_img
+            if img_url and "default-meta-image" in img_url.lower():
+                img_url = None
+
+            summary = ""
+            for b in content_blocks:
+                if b.get("type") == "text":
+                    summary = clean_text(b.get("content", ""), max_len=200)
+                    break
+            if not summary:
+                og_d = art_soup.find("meta", attrs={"property": "og:description"}) or art_soup.find("meta", attrs={"name": "description"})
+                if og_d and og_d.get("content"):
+                    summary = clean_text(og_d["content"], max_len=200)
+
+            if is_excluded_content(title, summary, content_blocks=content_blocks):
+                skipped_sensitive += 1
+                continue
+
+            pub_iso = datetime.now(timezone.utc).isoformat()
+            raw_pub = lastmod or ""
+            if raw_pub:
+                try:
+                    dt = datetime.fromisoformat(raw_pub.replace("Z", "+00:00"))
+                    if dt.tzinfo is None:
+                        dt = dt.replace(tzinfo=timezone.utc)
+                    pub_iso = dt.astimezone(timezone.utc).isoformat()
+                except Exception:
+                    pass
+
+            seen_links.add(href)
+            tags = infer_tags(title=title, summary=summary, category="news", genres=page_meta.get("genres"))
+            results.append({
+                "id": href,
+                "title": title,
+                "url": href,
+                "source": name,
+                "published_at": pub_iso,
+                "summary": summary,
+                "image": img_url,
+                "content_blocks": content_blocks,
+                "category": "news",
+                "tags": tags,
+            })
+        except Exception:
+            continue
+
+    print(f"  [OK] {name}: {len(results)} items (filtered excluded: {skipped_sensitive})")
+    return results
+
+
 def fetch_html_news(
     client: httpx.Client,
     sources: list[dict],
@@ -1084,6 +1198,11 @@ def fetch_html_news(
         name = src["name"]
         if name in existing_sources:
             continue
+        sitemap_url = (src.get("sitemap_url") or "").strip()
+        if sitemap_url:
+            results.extend(_fetch_sitemap_news_source(client, name, sitemap_url, limit_per_source=limit_per_source))
+            continue
+
         url = src["url"]
         print(f"Fetching [news-html] {name} -> {url}")
         try:
@@ -1097,14 +1216,23 @@ def fetch_html_news(
         seen_links = set()
         count = 0
         skipped_sensitive = 0
-        for a in soup.select("article a[href], h2 a[href], h3 a[href], [class*='card'] a[href], [class*='post'] a[href]"):
+        anchors = list(
+            soup.select("article a[href], h2 a[href], h3 a[href], [class*='card'] a[href], [class*='post'] a[href]")
+        )
+        # 兼容 HotNewHipHop 等 Astro/Next 站点：按数字 slug 补充候选链接
+        if "hotnewhiphop.com" in url.lower():
+            for a in soup.find_all("a", href=True):
+                if re.search(r"/\d{5,}-[a-z0-9-]+", a.get("href") or "", re.I):
+                    anchors.append(a)
+
+        for a in anchors:
             if count >= limit_per_source:
                 break
             title = clean_text(a.get_text(" ", strip=True), max_len=140)
             href = resolve_url(a.get("href") or "", url)
             if not title or len(title) < 14 or not href or href in seen_links:
                 continue
-            if re.search(r"/(tag|category|author|login|about|contact|privacy|terms|search|video)(/|$)", href, re.I):
+            if re.search(r"/(tag|category|author|login|about|contact|privacy|terms|search|video|articles)(/|$)", href, re.I):
                 continue
             if is_excluded_content(title):
                 skipped_sensitive += 1

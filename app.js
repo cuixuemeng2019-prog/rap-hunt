@@ -360,7 +360,7 @@ const PROXY_IMG_DOMAINS = [
   'hiphopdx.com', 'hotnewhiphop.com', 'xxlmag.com', 'complex.com', 'thefader.com',
   'stereogum.com', 'consequence.net', 'billboard.com', 'rapradar.com', 'uproxx.com',
   'vibe.com', 'thesource.com', 's3.amazonaws.com', 'cloudfront.net', 'wp.com',
-  'gravatar.com', 'substackcdn.com', 'imgur.com',
+  'gravatar.com', 'substackcdn.com', 'imgur.com', 'revolt.tv', 'aem.live', 'hnhh.co',
 ];
 
 function proxifyImageUrl(rawUrl) {
@@ -1193,12 +1193,20 @@ function renderFeedRow(item, idx, activeKey) {
     `;
   }
 
-  // 官方媒体新闻：华尔街见闻经典左图右文卡片
+  // 官方媒体新闻：华尔街见闻经典左图右文卡片（不展示标签和大约阅读时间）
   const thumb = item.image
     ? `<div class="news-thumb">
          <img src="${escapeHtml(proxifyImageUrl(item.image))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(item.title)}" onerror="this.parentElement.remove()" />
        </div>`
     : '';
+  const newsMetaLine = `
+    <div class="row-meta">
+      <span class="row-source">${escapeHtml(item.source || '')}</span>
+      <span>·</span>
+      <span>${formatRelative(item.published_at)}</span>
+      ${saved ? '<span class="row-bookmark-star" title="已收藏">★</span>' : ''}
+    </div>
+  `;
 
   return `
     <article data-idx="${idx}" class="feed-row feed-row-trigger">
@@ -1206,7 +1214,7 @@ function renderFeedRow(item, idx, activeKey) {
       <div class="row-body">
         <h3 class="row-title">${pinBadge}${escapeHtml(item.title)}</h3>
         ${item.summary ? `<p class="row-summary">${escapeHtml(item.summary)}</p>` : ''}
-        ${metaLine}
+        ${newsMetaLine}
       </div>
     </article>
   `;
@@ -2260,12 +2268,10 @@ function renderDrawerContent() {
       <div>
         <h2 class="drawer-title">${escapeHtml(primaryTitle)}</h2>
         ${secondaryTitle ? `<p class="drawer-title-en">${escapeHtml(secondaryTitle)}</p>` : ''}
+        <div class="drawer-source-inline">信息来源 · ${escapeHtml(item.source || '原站')}</div>
       </div>
       ${badges.length ? `<div class="drawer-badges">${badges.join('')}</div>` : ''}
       ${blocksHtml || fallbackBodyHtml}
-      <div class="drawer-source-url">
-        <div class="drawer-box-label">信息来源 · ${escapeHtml(item.source || '原站')}</div>
-      </div>
       ${commentsMountHtml}
     </div>
   `;
