@@ -379,22 +379,43 @@ def parse_iso_timestamp(iso_str: str) -> float:
         return 0.0
 
 
+def normalize_datetime_str(raw: str) -> str:
+    """将 ISO-8601 / RFC2822 / 常见日期字符串规范化为 UTC ISO-8601；解析失败返回空串。"""
+    s = str(raw or "").strip()
+    if not s:
+        return ""
+    now_ts = datetime.now(timezone.utc).timestamp()
+    candidates = [s]
+    # 兼容 "2026-12-24 12:00:00" 或带毫秒/Z 格式
+    if re.match(r"^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}(:\d{2})?$", s):
+        candidates.insert(0, s.replace(" ", "T", 1))
+    dt = None
+    for cand in candidates:
+        try:
+            dt = datetime.fromisoformat(cand.replace("Z", "+00:00"))
+            break
+        except Exception:
+            pass
+    if dt is None:
+        try:
+            dt = parsedate_to_datetime(s)
+        except Exception:
+            dt = None
+    if dt is None:
+        return ""
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    dt_utc = dt.astimezone(timezone.utc)
+    if dt_utc.year < 1990 or dt_utc.timestamp() > now_ts + 86400:
+        return ""
+    return dt_utc.isoformat()
+
+
 def normalize_time(entry) -> str:
     raw = entry.get("published") or entry.get("updated")
-    if raw:
-        try:
-            dt = parsedate_to_datetime(raw)
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=timezone.utc)
-            return dt.astimezone(timezone.utc).isoformat()
-        except Exception:
-            try:
-                dt = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
-                if dt.tzinfo is None:
-                    dt = dt.replace(tzinfo=timezone.utc)
-                return dt.astimezone(timezone.utc).isoformat()
-            except Exception:
-                pass
+    parsed = normalize_datetime_str(raw)
+    if parsed:
+        return parsed
     return datetime.now(timezone.utc).isoformat()
 
 
@@ -513,15 +534,16 @@ def extract_rating_from_text(text: str) -> Optional[float]:
 
 
 def extract_page_metadata(soup: BeautifulSoup, source_name: str = "") -> dict:
-    """从文章 HTML 的 JSON-LD、meta 和乐评评分节点提取评分、流派、Best New Music 等元信息。"""
+    """从文章 HTML 的 JSON-LD、meta 和乐评评分节点提取评分、流派、发布时间、Best New Music 等元信息。"""
     meta = {
         "rating": None,
         "genres": [],
         "artist": "",
         "is_bnm": False,
+        "published_at": "",
     }
 
-    # 1) JSON-LD 结构化数据（Pitchfork / Rolling Stone / HipHopDX 等常见）
+    # 1) JSON-LD 结构化数据（Pitchfork / Rolling Stone / HipHopDX / HotNewHipHop 等常见）
     for script in soup.find_all("script", type="application/ld+json"):
         raw = script.string or script.get_text() or ""
         if not raw.strip():
@@ -538,6 +560,17 @@ def extract_page_metadata(soup: BeautifulSoup, source_name: str = "") -> dict:
                 if isinstance(obj.get("@graph"), list):
                     expanded.extend(g for g in obj["@graph"] if isinstance(g, dict))
         for obj in expanded:
+            if not meta["published_at"]:
+                obj_type = obj.get("@type") or ""
+                if isinstance(obj_type, list):
+                    obj_type = " ".join(str(t) for t in obj_type)
+                if "Comment" not in str(obj_type):
+                    for dk in ("datePublished", "dateCreated", "uploadDate"):
+                        if obj.get(dk):
+                            norm = normalize_datetime_str(obj.get(dk))
+                            if norm:
+                                meta["published_at"] = norm
+                                break
             rr = obj.get("reviewRating")
             if isinstance(rr, dict) and rr.get("ratingValue") is not None and meta["rating"] is None:
                 try:
@@ -558,6 +591,39 @@ def extract_page_metadata(soup: BeautifulSoup, source_name: str = "") -> dict:
                     meta["artist"] = str(by_artist["name"]).strip()
                 elif isinstance(by_artist, list) and by_artist and isinstance(by_artist[0], dict):
                     meta["artist"] = str(by_artist[0].get("name", "")).strip()
+
+    # 1.5) Meta / <time> 发布时间兜底
+    if not meta["published_at"]:
+        for sel in (
+            "meta[property='article:published_time']",
+            "meta[name='article:published_time']",
+            "meta[property='og:published_time']",
+            "meta[name='pubdate']",
+            "meta[name='publish-date']",
+            "meta[itemprop='datePublished']",
+        ):
+            el = soup.select_one(sel)
+            if el and el.get("content"):
+                norm = normalize_datetime_str(el.get("content"))
+                if norm:
+                    meta["published_at"] = norm
+                    break
+    if not meta["published_at"]:
+        for sel in (
+            "time.client-timestamp",
+            "article time[datetime]",
+            "main time[datetime]",
+            "time[itemprop='datePublished']",
+            "time[datetime]",
+            "time[data-date]",
+        ):
+            el = soup.select_one(sel)
+            if el:
+                raw_dt = el.get("datetime") or el.get("data-date") or ""
+                norm = normalize_datetime_str(raw_dt)
+                if norm:
+                    meta["published_at"] = norm
+                    break
 
     # 2) Pitchfork DOM 评分节点兜底
     if meta["rating"] is None and source_name == "Pitchfork":
@@ -1384,12 +1450,14 @@ def fetch_html_news(
 
             seen_links.add(href)
             tags = infer_tags(title=title, summary=summary, category="news", genres=page_meta.get("genres"))
+            real_pub = page_meta.get("published_at") or ""
             results.append({
                 "id": href,
                 "title": title,
                 "url": href,
                 "source": name,
-                "published_at": datetime.now(timezone.utc).isoformat(),
+                "published_at": real_pub or datetime.now(timezone.utc).isoformat(),
+                "_published_at_is_fallback": not bool(real_pub),
                 "summary": summary,
                 "image": img_url,
                 "content_blocks": content_blocks,
@@ -1466,6 +1534,10 @@ def merge_with_existing(
         if apply_content_filter and is_excluded_item(item):
             purged_excluded += 1
             continue
+        is_fallback_ts = bool(item.pop("_published_at_is_fallback", False))
+        prev = merged_by_url.get(item["url"])
+        if prev and is_fallback_ts and prev.get("published_at"):
+            item["published_at"] = prev["published_at"]
         merged_by_url[item["url"]] = item
 
     if purged_excluded:
@@ -1473,6 +1545,7 @@ def merge_with_existing(
 
     unique_items = list(merged_by_url.values())
     for item in unique_items:
+        item.pop("_published_at_is_fallback", None)
         if isinstance(item.get("content_blocks"), list):
             item["content_blocks"] = clean_article_blocks(
                 item["content_blocks"], source_name=item.get("source", "")
