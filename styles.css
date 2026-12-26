@@ -4595,3 +4595,112 @@ button:active:not(:disabled),
   margin-right: 0;
 }
 
+/* ================================
+   Webamp 24/7 US Hip-Hop Radio
+   ================================ */
+.radio-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.radio-btn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.radio-toggle-btn.is-active .radio-btn-dot {
+  background: #1db954;
+  box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.24);
+}
+
+.webamp-mount {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1200;
+}
+
+.mobile-radio-dock {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1200;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mobile-radio-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobile-radio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.mobile-radio-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--ink-muted);
+}
+
+.mobile-radio-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-radio-play {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mobile-radio-select {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+

@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
+import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -554,10 +555,125 @@ function send404(res) {
   res.end('Not Found');
 }
 
+const RADIO_STATIONS = {
+  hot108: {
+    name: 'Hot 108 JAMZ',
+    url: 'http://sc.hot108.com:4000/',
+  },
+  '181beat': {
+    name: '181.FM The Beat',
+    url: 'https://listen.181fm.com/181-beat_128k.mp3',
+  },
+  '181oldschool': {
+    name: '181.FM Old School Hip-Hop',
+    url: 'https://listen.181fm.com/181-oldschool_128k.mp3',
+  },
+  powerhitz: {
+    name: 'PowerHitz 1Power',
+    url: 'https://live.powerhitz.com/1power',
+  },
+  muzichub: {
+    name: 'Hip Hop Muzic Hub',
+    url: 'https://c11.radioboss.fm:8187/stream',
+  },
+};
+
+async function handleRadioStreamProxy(req, res, reqUrl) {
+  const stationId = String(reqUrl.searchParams.get('station') || '').trim().toLowerCase();
+  const station = RADIO_STATIONS[stationId];
+  if (!station) {
+    res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ error: 'Unknown station' }));
+    return;
+  }
+
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+      'Access-Control-Allow-Headers': 'Range',
+    });
+    res.end();
+    return;
+  }
+
+  const controller = new AbortController();
+  const connectTimeout = setTimeout(() => controller.abort(), 12000);
+  const cleanup = () => {
+    clearTimeout(connectTimeout);
+    try {
+      controller.abort();
+    } catch {
+      // ignore
+    }
+  };
+  req.on('close', cleanup);
+
+  try {
+    const upstream = await fetch(station.url, {
+      method: req.method === 'HEAD' ? 'HEAD' : 'GET',
+      redirect: 'follow',
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36',
+        Accept: 'audio/mpeg, audio/*;q=0.9, */*;q=0.5',
+      },
+    });
+    clearTimeout(connectTimeout);
+
+    if (!upstream.ok || (!upstream.body && req.method !== 'HEAD')) {
+      if (!res.headersSent) {
+        res.writeHead(502, { 'Content-Type': 'text/plain; charset=utf-8', 'Access-Control-Allow-Origin': '*' });
+        res.end('Radio stream unavailable');
+      }
+      return;
+    }
+
+    const contentType = upstream.headers.get('content-type') || 'audio/mpeg';
+    res.writeHead(200, {
+      'Content-Type': contentType,
+      'Cache-Control': 'no-store, no-cache',
+      'Access-Control-Allow-Origin': '*',
+      'X-Content-Type-Options': 'nosniff',
+    });
+
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
+
+    const nodeStream = Readable.fromWeb(upstream.body);
+    nodeStream.on('error', () => {
+      try {
+        res.end();
+      } catch {
+        // ignore
+      }
+    });
+    res.on('close', () => {
+      nodeStream.destroy();
+      cleanup();
+    });
+    nodeStream.pipe(res);
+  } catch {
+    clearTimeout(connectTimeout);
+    if (!res.headersSent) {
+      res.writeHead(502, { 'Content-Type': 'text/plain; charset=utf-8', 'Access-Control-Allow-Origin': '*' });
+      res.end('Radio stream error');
+    } else {
+      try {
+        res.end();
+      } catch {
+        // ignore
+      }
+    }
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const method = req.method || 'GET';
-    if (method !== 'GET' && method !== 'HEAD') {
+    if (method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS') {
       res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Method Not Allowed');
       return;
@@ -567,6 +683,10 @@ const server = http.createServer(async (req, res) => {
     let pathname = decodeURIComponent(reqUrl.pathname);
     if (pathname === '/api/img') {
       await handleImageProxy(req, res, reqUrl);
+      return;
+    }
+    if (pathname === '/api/radio') {
+      await handleRadioStreamProxy(req, res, reqUrl);
       return;
     }
     if (pathname === '/api/releases') {
