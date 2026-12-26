@@ -1,10 +1,8 @@
 /* ==================================================
-   DopeMusicCN · 24小时说唱电台 (Webamp + 5 US 24/7 Hip-Hop Stations)
-   - Default skin: 明亮清晰 (MacOSXAqua)
-   - Right-docked vertical stack (Station Console above Webamp)
-   - Persists open/playing/station/skin state across tab switches & reloads
+   DopeMusicCN · 24小时说唱电台 (Standalone Live Radio Card)
+   Zero external dependencies · Uses /api/radio same-origin stream proxy
    ================================================== */
-(function initDopeRadioPlayer() {
+(function initDopeRadioCard() {
   const USE_RADIO_PROXY =
     typeof window !== 'undefined' &&
     /^https?:$/i.test(window.location.protocol) &&
@@ -15,55 +13,39 @@
       id: 'hot108',
       shortName: 'Hot 108 JAMZ',
       tag: '美国 #1 热门 Hip-Hop',
-      artist: 'US 24/7 Hip-Hop',
-      title: 'Hot 108 JAMZ (#1 Hip-Hop)',
       directUrl: 'http://sc.hot108.com:4000/',
     },
     {
       id: '181beat',
       shortName: '181.FM The Beat',
       tag: '潮流新锐 / R&B',
-      artist: 'US 24/7 Hip-Hop',
-      title: '181.FM The Beat (Hip-Hop / R&B)',
       directUrl: 'https://listen.181fm.com/181-beat_128k.mp3',
     },
     {
       id: '181oldschool',
       shortName: '181.FM Old School',
       tag: '90s/00s 黄金年代',
-      artist: 'US 24/7 Hip-Hop',
-      title: '181.FM Old School (90s/00s Rap)',
       directUrl: 'https://listen.181fm.com/181-oldschool_128k.mp3',
     },
     {
       id: 'powerhitz',
       shortName: 'PowerHitz 1Power',
       tag: '全美榜单热单',
-      artist: 'US 24/7 Hip-Hop',
-      title: 'PowerHitz 1Power (Top Hip-Hop)',
       directUrl: 'https://live.powerhitz.com/1power',
     },
     {
       id: 'muzichub',
       shortName: 'Hip Hop Muzic Hub',
       tag: '独立与地下说唱',
-      artist: 'US 24/7 Hip-Hop',
-      title: 'Hip Hop Muzic Hub (Underground)',
       directUrl: 'https://c11.radioboss.fm:8187/stream',
     },
   ];
 
-  const SKINS = [
-    { id: 'aqua', name: '明亮清晰 (Aqua)', url: './assets/skins/MacOSXAqua1-5.wsz' },
-    { id: 'topaz', name: '黑金高对比 (Topaz)', url: './assets/skins/TopazAmp1-2.wsz' },
-    { id: 'zaxon', name: '极简暗黑 (Zaxon)', url: './assets/skins/ZaxonRemake1-0.wsz' },
-  ];
+  const STATE_KEY = 'dopemusic_radio_card_v1';
 
-  const STATE_STORAGE_KEY = 'dopemusic_radio_state_v2';
-
-  function loadPersistedState() {
+  function loadState() {
     try {
-      const raw = localStorage.getItem(STATE_STORAGE_KEY);
+      const raw = localStorage.getItem(STATE_KEY);
       if (!raw) return {};
       const parsed = JSON.parse(raw);
       return parsed && typeof parsed === 'object' ? parsed : {};
@@ -72,490 +54,335 @@
     }
   }
 
-  function savePersistedState(patch) {
+  function saveState(patch) {
     try {
-      const prev = loadPersistedState();
-      localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify({ ...prev, ...patch }));
+      const prev = loadState();
+      localStorage.setItem(STATE_KEY, JSON.stringify({ ...prev, ...patch }));
     } catch {
       // ignore storage errors
     }
   }
 
-  function getStationById(id) {
+  function getStation(id) {
     return STATIONS.find((s) => s.id === id) || STATIONS[0];
   }
 
-  function getSkinById(id) {
-    return SKINS.find((s) => s.id === id) || SKINS[0];
-  }
-
-  function getStationStreamUrl(station) {
+  function getStreamUrl(station) {
     if (USE_RADIO_PROXY) {
       return `${window.location.origin}/api/radio?station=${encodeURIComponent(station.id)}`;
     }
     return station.directUrl;
   }
 
-  function buildTrackObj(station) {
-    return {
-      metaData: {
-        artist: station.artist,
-        title: station.title,
-      },
-      url: getStationStreamUrl(station),
-      duration: 0,
-    };
-  }
-
-  const savedInit = loadPersistedState();
-  let webampInstance = null;
-  let webampOpen = false;
-  let loadingBundle = false;
-  let activeStationId = getStationById(savedInit.stationId).id;
-  let activeSkinId = getSkinById(savedInit.skinId).id;
-  let stationPanelEl = null;
-  let mobileDockEl = null;
-  let mobileAudioEl = null;
-  let mobileStationIdx = Math.max(0, STATIONS.findIndex((s) => s.id === activeStationId));
+  const saved = loadState();
+  let isOpen = false;
+  let isMinimized = Boolean(saved.minimized);
+  let isPlaying = false;
+  let isBuffering = false;
+  let activeStationId = getStation(saved.stationId).id;
+  let volume = typeof saved.volume === 'number' && saved.volume >= 0 && saved.volume <= 1 ? saved.volume : 0.85;
+  let isMuted = Boolean(saved.muted);
   let pendingGestureResume = false;
 
-  function setTriggerState(active, loading = false) {
+  let cardEl = null;
+  let audioEl = null;
+
+  function setHeaderBtnState(open, playing) {
     const btn = document.getElementById('radioToggleBtn');
     if (!btn) return;
-    btn.classList.toggle('is-active', Boolean(active));
-    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    btn.disabled = Boolean(loading);
-    const label = btn.querySelector('.radio-btn-label');
-    if (label) {
-      label.textContent = loading ? '加载中…' : '24小时说唱电台';
-    }
+    btn.classList.toggle('is-active', Boolean(open));
+    btn.classList.toggle('is-playing', Boolean(open && playing));
+    btn.setAttribute('aria-pressed', open ? 'true' : 'false');
   }
 
-  function updateStationPanelUI() {
-    if (!stationPanelEl) return;
-    const st = getStationById(activeStationId);
-    const nameEl = stationPanelEl.querySelector('.radio-now-name');
-    const tagEl = stationPanelEl.querySelector('.radio-now-tag');
+  function ensureAudio() {
+    if (audioEl) return audioEl;
+    audioEl = document.createElement('audio');
+    audioEl.preload = 'none';
+    audioEl.crossOrigin = 'anonymous';
+    audioEl.volume = isMuted ? 0 : volume;
+    document.body.appendChild(audioEl);
+
+    audioEl.addEventListener('waiting', () => {
+      isBuffering = true;
+      updateUI();
+    });
+    audioEl.addEventListener('playing', () => {
+      isBuffering = false;
+      isPlaying = true;
+      saveState({ playing: true });
+      updateUI();
+    });
+    audioEl.addEventListener('pause', () => {
+      isBuffering = false;
+      isPlaying = false;
+      updateUI();
+    });
+    audioEl.addEventListener('error', () => {
+      isBuffering = false;
+      isPlaying = false;
+      updateUI('频道连接波动，点击重试');
+    });
+    return audioEl;
+  }
+
+  function bindOneShotGestureResume() {
+    if (pendingGestureResume) return;
+    pendingGestureResume = true;
+    const resume = () => {
+      pendingGestureResume = false;
+      window.removeEventListener('pointerdown', resume, true);
+      window.removeEventListener('keydown', resume, true);
+      if (isOpen && !isPlaying) {
+        startPlayback(activeStationId);
+      }
+    };
+    window.addEventListener('pointerdown', resume, true);
+    window.addEventListener('keydown', resume, true);
+  }
+
+  function startPlayback(stationId) {
+    const st = getStation(stationId);
+    activeStationId = st.id;
+    const audio = ensureAudio();
+    const nextUrl = getStreamUrl(st);
+    const needSwitch = audio.dataset.stationId !== st.id || !audio.src;
+
+    isBuffering = true;
+    saveState({ open: true, playing: true, stationId: st.id });
+    updateUI();
+
+    if (needSwitch) {
+      audio.dataset.stationId = st.id;
+      audio.src = nextUrl;
+    }
+
+    audio.volume = isMuted ? 0 : volume;
+    audio
+      .play()
+      .then(() => {
+        isBuffering = false;
+        isPlaying = true;
+        updateUI();
+      })
+      .catch(() => {
+        isBuffering = false;
+        isPlaying = false;
+        updateUI('点击播放按钮开始收听');
+        bindOneShotGestureResume();
+      });
+  }
+
+  function stopPlayback({ clearSrc = false } = {}) {
+    if (!audioEl) return;
+    audioEl.pause();
+    if (clearSrc) {
+      audioEl.removeAttribute('src');
+      delete audioEl.dataset.stationId;
+      audioEl.load();
+    }
+    isBuffering = false;
+    isPlaying = false;
+    saveState({ playing: false });
+    updateUI();
+  }
+
+  function updateUI(statusOverride = '') {
+    setHeaderBtnState(isOpen, isPlaying);
+    if (!cardEl) return;
+
+    const st = getStation(activeStationId);
+    cardEl.classList.toggle('is-hidden', !isOpen);
+    cardEl.classList.toggle('is-minimized', isMinimized);
+    cardEl.classList.toggle('is-playing', isPlaying);
+    cardEl.classList.toggle('is-buffering', isBuffering);
+
+    const statusEl = cardEl.querySelector('.radio-live-text');
+    if (statusEl) {
+      if (statusOverride) {
+        statusEl.textContent = statusOverride;
+      } else if (isBuffering) {
+        statusEl.textContent = '连接电台流…';
+      } else if (isPlaying) {
+        statusEl.textContent = 'LIVE · 正在直播';
+      } else {
+        statusEl.textContent = '24小时说唱电台';
+      }
+    }
+
+    const nameEl = cardEl.querySelector('.radio-now-name');
+    const tagEl = cardEl.querySelector('.radio-now-tag');
     if (nameEl) nameEl.textContent = st.shortName;
     if (tagEl) tagEl.textContent = st.tag;
 
-    stationPanelEl.querySelectorAll('.radio-station-chip').forEach((chip) => {
-      const isCurrent = chip.dataset.stationId === st.id;
-      chip.classList.toggle('is-active', isCurrent);
-      chip.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+    const playBtn = cardEl.querySelector('.radio-play-btn');
+    if (playBtn) {
+      playBtn.setAttribute('aria-label', isPlaying ? '暂停播放' : '开始播放');
+      playBtn.innerHTML = isBuffering
+        ? '<span class="radio-spinner" aria-hidden="true"></span>'
+        : isPlaying
+        ? '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
+        : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+    }
+
+    const minBtn = cardEl.querySelector('.radio-panel-min');
+    if (minBtn) {
+      minBtn.textContent = isMinimized ? '□' : '—';
+      minBtn.title = isMinimized ? '展开频道列表' : '收起为迷你条';
+      minBtn.setAttribute('aria-label', minBtn.title);
+    }
+
+    const muteBtn = cardEl.querySelector('.radio-mute-btn');
+    if (muteBtn) {
+      const effectivelyMuted = isMuted || volume === 0;
+      muteBtn.textContent = effectivelyMuted ? '🔇' : volume < 0.45 ? '🔉' : '🔊';
+      muteBtn.title = effectivelyMuted ? '取消静音' : '静音';
+    }
+
+    const volSlider = cardEl.querySelector('.radio-vol-slider');
+    if (volSlider) {
+      volSlider.value = String(Math.round((isMuted ? 0 : volume) * 100));
+    }
+
+    cardEl.querySelectorAll('.radio-station-chip').forEach((chip) => {
+      const current = chip.dataset.stationId === st.id;
+      chip.classList.toggle('is-active', current);
+      chip.setAttribute('aria-pressed', current ? 'true' : 'false');
     });
-
-    const skinSel = stationPanelEl.querySelector('.radio-skin-select');
-    if (skinSel && skinSel.value !== activeSkinId) {
-      skinSel.value = activeSkinId;
-    }
   }
 
-  function bindOneShotGestureResume(resumeFn) {
-    if (pendingGestureResume) return;
-    pendingGestureResume = true;
-    const handler = () => {
-      pendingGestureResume = false;
-      window.removeEventListener('pointerdown', handler, true);
-      window.removeEventListener('keydown', handler, true);
-      resumeFn();
-    };
-    window.addEventListener('pointerdown', handler, true);
-    window.addEventListener('keydown', handler, true);
-  }
-
-  function switchWebampStation(stationId) {
-    const idx = STATIONS.findIndex((s) => s.id === stationId);
-    if (idx === -1) return;
-    activeStationId = stationId;
-    savePersistedState({ stationId: activeStationId, open: true, playing: true });
-    updateStationPanelUI();
-
-    if (webampInstance) {
-      const ordered = [...STATIONS.slice(idx), ...STATIONS.slice(0, idx)].map(buildTrackObj);
-      try {
-        webampInstance.setTracksToPlay(ordered);
-      } catch {
-        // ignore
-      }
-    }
-  }
-
-  function switchWebampSkin(skinId) {
-    const skin = getSkinById(skinId);
-    activeSkinId = skin.id;
-    savePersistedState({ skinId: activeSkinId });
-    updateStationPanelUI();
-    if (webampInstance && typeof webampInstance.setSkinFromUrl === 'function') {
-      try {
-        webampInstance.setSkinFromUrl(skin.url);
-      } catch {
-        // ignore
-      }
-    }
-  }
-
-  function ensureStationPanel() {
-    if (stationPanelEl) return stationPanelEl;
-    const panel = document.createElement('aside');
-    panel.id = 'radioStationPanel';
-    panel.className = 'radio-station-panel is-hidden';
-    panel.setAttribute('aria-label', '24小时说唱电台');
-    panel.innerHTML = `
+  function ensureCard() {
+    if (cardEl) return cardEl;
+    const card = document.createElement('aside');
+    card.id = 'radioStationPanel';
+    card.className = 'radio-station-panel is-hidden';
+    card.setAttribute('aria-label', '24小时说唱电台');
+    card.innerHTML = `
       <div class="radio-panel-head">
-        <div class="radio-now-wrap">
-          <span class="radio-live-pill"><span class="live-dot" aria-hidden="true"></span>24小时说唱电台</span>
-          <div class="radio-now-text">
-            <div class="radio-now-name"></div>
-            <div class="radio-now-tag"></div>
-          </div>
-        </div>
+        <span class="radio-live-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="radio-live-text">24小时说唱电台</span>
+        </span>
         <div class="radio-panel-actions">
-          <select class="radio-skin-select" title="切换播放器皮肤" aria-label="切换播放器皮肤">
-            ${SKINS.map((sk) => `<option value="${sk.id}">${sk.name}</option>`).join('')}
-          </select>
+          <button type="button" class="radio-panel-min" title="收起为迷你条" aria-label="收起为迷你条">—</button>
           <button type="button" class="radio-panel-close" title="关闭电台" aria-label="关闭电台">×</button>
         </div>
       </div>
+
+      <div class="radio-player-bar">
+        <button type="button" class="radio-play-btn" aria-label="开始播放"></button>
+        <div class="radio-now-text">
+          <div class="radio-now-name"></div>
+          <div class="radio-now-tag"></div>
+        </div>
+        <div class="radio-eq-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="radio-volume-row">
+        <button type="button" class="radio-mute-btn" title="静音" aria-label="静音">🔊</button>
+        <input type="range" class="radio-vol-slider" min="0" max="100" value="85" aria-label="音量" />
+      </div>
+
       <div class="radio-station-list" role="group" aria-label="切换电台频道">
         ${STATIONS.map(
           (s) => `
           <button type="button" class="radio-station-chip" data-station-id="${s.id}" aria-pressed="false">
-            <span class="radio-chip-title">${s.shortName}</span>
+            <span class="radio-chip-left">
+              <span class="radio-chip-dot" aria-hidden="true"></span>
+              <span class="radio-chip-title">${s.shortName}</span>
+            </span>
             <span class="radio-chip-sub">${s.tag}</span>
           </button>`
         ).join('')}
       </div>
     `;
-    document.body.appendChild(panel);
+    document.body.appendChild(card);
 
-    panel.querySelectorAll('.radio-station-chip').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        switchWebampStation(btn.dataset.stationId);
-      });
-    });
-
-    panel.querySelector('.radio-skin-select')?.addEventListener('change', (e) => {
-      switchWebampSkin(e.target.value);
-    });
-
-    panel.querySelector('.radio-panel-close')?.addEventListener('click', () => {
-      if (webampInstance && webampOpen) {
-        webampInstance.close();
-      }
-      webampOpen = false;
-      panel.classList.add('is-hidden');
-      savePersistedState({ open: false, playing: false });
-      setTriggerState(false);
-    });
-
-    stationPanelEl = panel;
-    updateStationPanelUI();
-    return panel;
-  }
-
-  function loadWebampScript() {
-    if (typeof window.Webamp === 'function') {
-      return Promise.resolve(window.Webamp);
-    }
-    return new Promise((resolve, reject) => {
-      const existing = document.querySelector('script[data-webamp-bundle="1"]');
-      if (existing) {
-        existing.addEventListener('load', () => resolve(window.Webamp), { once: true });
-        existing.addEventListener('error', reject, { once: true });
-        return;
-      }
-      const script = document.createElement('script');
-      script.src = './assets/vendor/webamp.bundle.min.js';
-      script.async = true;
-      script.dataset.webampBundle = '1';
-      script.onload = () => {
-        if (typeof window.Webamp === 'function') resolve(window.Webamp);
-        else reject(new Error('Webamp global not found'));
-      };
-      script.onerror = () => reject(new Error('Failed to load Webamp bundle'));
-      document.head.appendChild(script);
-    });
-  }
-
-  function ensureMobileDock() {
-    if (mobileDockEl) return mobileDockEl;
-    const dock = document.createElement('div');
-    dock.id = 'mobileRadioDock';
-    dock.className = 'mobile-radio-dock is-hidden';
-    dock.setAttribute('role', 'region');
-    dock.setAttribute('aria-label', '24小时说唱电台');
-    dock.innerHTML = `
-      <div class="mobile-radio-top">
-        <span class="mobile-radio-badge"><span class="live-dot" aria-hidden="true"></span>24小时说唱电台</span>
-        <button type="button" class="mobile-radio-close" aria-label="关闭电台">×</button>
-      </div>
-      <div class="mobile-radio-controls">
-        <button type="button" class="mobile-radio-play" aria-label="播放/暂停">▶</button>
-        <select class="mobile-radio-select" aria-label="选择电台">
-          ${STATIONS.map((s, idx) => `<option value="${idx}" ${idx === mobileStationIdx ? 'selected' : ''}>${s.shortName} · ${s.tag}</option>`).join('')}
-        </select>
-      </div>
-    `;
-    document.body.appendChild(dock);
-
-    mobileAudioEl = document.createElement('audio');
-    mobileAudioEl.preload = 'none';
-    mobileAudioEl.crossOrigin = 'anonymous';
-    dock.appendChild(mobileAudioEl);
-
-    const playBtn = dock.querySelector('.mobile-radio-play');
-    const selectEl = dock.querySelector('.mobile-radio-select');
-    const closeBtn = dock.querySelector('.mobile-radio-close');
-
-    const playStation = (idx) => {
-      mobileStationIdx = idx;
-      const st = STATIONS[idx] || STATIONS[0];
-      activeStationId = st.id;
-      savePersistedState({ open: true, playing: true, stationId: st.id });
-      mobileAudioEl.src = getStationStreamUrl(st);
-      mobileAudioEl
-        .play()
-        .then(() => {
-          playBtn.textContent = '❚❚';
-        })
-        .catch(() => {
-          playBtn.textContent = '▶';
-          bindOneShotGestureResume(() => {
-            if (!dock.classList.contains('is-hidden') && mobileAudioEl.paused) {
-              mobileAudioEl.play().then(() => {
-                playBtn.textContent = '❚❚';
-              }).catch(() => {});
-            }
-          });
-        });
-    };
-
-    playBtn.addEventListener('click', () => {
-      if (mobileAudioEl.paused) {
-        if (!mobileAudioEl.src) {
-          playStation(mobileStationIdx);
-        } else {
-          mobileAudioEl.play().then(() => {
-            playBtn.textContent = '❚❚';
-            savePersistedState({ playing: true });
-          }).catch(() => {});
-        }
+    card.querySelector('.radio-play-btn')?.addEventListener('click', () => {
+      if (isPlaying || isBuffering) {
+        stopPlayback({ clearSrc: false });
       } else {
-        mobileAudioEl.pause();
-        playBtn.textContent = '▶';
-        savePersistedState({ playing: false });
+        startPlayback(activeStationId);
       }
     });
 
-    selectEl.addEventListener('change', () => {
-      playStation(Number(selectEl.value) || 0);
+    card.querySelector('.radio-panel-min')?.addEventListener('click', () => {
+      isMinimized = !isMinimized;
+      saveState({ minimized: isMinimized });
+      updateUI();
     });
 
-    closeBtn.addEventListener('click', () => {
-      mobileAudioEl.pause();
-      mobileAudioEl.removeAttribute('src');
-      mobileAudioEl.load();
-      playBtn.textContent = '▶';
-      dock.classList.add('is-hidden');
-      savePersistedState({ open: false, playing: false });
-      setTriggerState(false);
+    card.querySelector('.radio-panel-close')?.addEventListener('click', () => {
+      isOpen = false;
+      stopPlayback({ clearSrc: true });
+      saveState({ open: false, playing: false });
+      updateUI();
     });
 
-    mobileDockEl = dock;
-    return dock;
+    card.querySelector('.radio-mute-btn')?.addEventListener('click', () => {
+      isMuted = !isMuted;
+      if (!isMuted && volume === 0) volume = 0.7;
+      if (audioEl) audioEl.volume = isMuted ? 0 : volume;
+      saveState({ muted: isMuted, volume });
+      updateUI();
+    });
+
+    card.querySelector('.radio-vol-slider')?.addEventListener('input', (e) => {
+      const val = Math.max(0, Math.min(100, Number(e.target.value) || 0)) / 100;
+      volume = val;
+      isMuted = val === 0;
+      if (audioEl) audioEl.volume = val;
+      saveState({ volume, muted: isMuted });
+      updateUI();
+    });
+
+    card.querySelectorAll('.radio-station-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextId = btn.dataset.stationId;
+        if (nextId === activeStationId && isPlaying) return;
+        startPlayback(nextId);
+      });
+    });
+
+    cardEl = card;
+    updateUI();
+    return card;
   }
 
-  function openMobileDock(shouldAutoPlay = true) {
-    const dock = ensureMobileDock();
-    dock.classList.remove('is-hidden');
-    setTriggerState(true);
-    savePersistedState({ open: true, stationId: STATIONS[mobileStationIdx]?.id || STATIONS[0].id });
-    if (shouldAutoPlay) {
-      const st = STATIONS[mobileStationIdx] || STATIONS[0];
-      mobileAudioEl.src = getStationStreamUrl(st);
-      const playBtn = dock.querySelector('.mobile-radio-play');
-      mobileAudioEl.play().then(() => {
-        if (playBtn) playBtn.textContent = '❚❚';
-        savePersistedState({ playing: true });
-      }).catch(() => {
-        bindOneShotGestureResume(() => {
-          if (!dock.classList.contains('is-hidden') && mobileAudioEl.paused) {
-            mobileAudioEl.play().then(() => {
-              if (playBtn) playBtn.textContent = '❚❚';
-            }).catch(() => {});
-          }
-        });
-      });
+  function openCard({ autoPlay = true } = {}) {
+    ensureCard();
+    isOpen = true;
+    saveState({ open: true });
+    updateUI();
+    if (autoPlay) {
+      startPlayback(activeStationId);
     }
   }
 
-  function toggleMobileDock() {
-    const dock = ensureMobileDock();
-    const willShow = dock.classList.contains('is-hidden');
-    if (willShow) {
-      openMobileDock(true);
+  function toggleCard() {
+    if (isOpen) {
+      isOpen = false;
+      stopPlayback({ clearSrc: true });
+      saveState({ open: false, playing: false });
+      updateUI();
     } else {
-      mobileAudioEl.pause();
-      dock.classList.add('is-hidden');
-      savePersistedState({ open: false, playing: false });
-      setTriggerState(false);
+      isMinimized = false;
+      saveState({ minimized: false });
+      openCard({ autoPlay: true });
     }
-  }
-
-  async function openRadioPlayer({ autoPlay = true } = {}) {
-    if (loadingBundle) return;
-
-    if (window.innerWidth < 640) {
-      openMobileDock(autoPlay);
-      return;
-    }
-
-    if (webampInstance) {
-      const panel = ensureStationPanel();
-      webampInstance.reopen();
-      webampOpen = true;
-      panel.classList.remove('is-hidden');
-      savePersistedState({ open: true });
-      setTriggerState(true);
-      if (autoPlay) {
-        try {
-          webampInstance.play();
-          savePersistedState({ playing: true });
-        } catch {
-          // ignore
-        }
-      }
-      return;
-    }
-
-    loadingBundle = true;
-    setTriggerState(false, true);
-    try {
-      const Webamp = await loadWebampScript();
-      if (!Webamp || (typeof Webamp.browserIsSupported === 'function' && !Webamp.browserIsSupported())) {
-        loadingBundle = false;
-        openMobileDock(autoPlay);
-        return;
-      }
-
-      let mount = document.getElementById('webampMount');
-      if (!mount) {
-        mount = document.createElement('div');
-        mount.id = 'webampMount';
-        mount.className = 'webamp-mount';
-        document.body.appendChild(mount);
-      }
-
-      const startIdx = Math.max(0, STATIONS.findIndex((s) => s.id === activeStationId));
-      const initialTracks = [...STATIONS.slice(startIdx), ...STATIONS.slice(0, startIdx)].map(buildTrackObj);
-      const initialSkin = getSkinById(activeSkinId);
-      activeSkinId = initialSkin.id;
-
-      // Show bottom-right 24小时说唱电台 card first so we can measure its exact height
-      const panel = ensureStationPanel();
-      panel.classList.remove('is-hidden');
-      updateStationPanelUI();
-
-      // Stack all 3 Winamp windows vertically (Main -> Equalizer -> Playlist, each 275x116)
-      // fixed directly above the bottom-right 24小时说唱电台 card.
-      const panelHeight = panel.offsetHeight || 226;
-      const posX = Math.max(16, window.innerWidth - 291);
-      const stackBottom = window.innerHeight - 16 - panelHeight - 8;
-      const winH = 116;
-      const mainY = Math.max(72, stackBottom - winH * 3);
-      const eqY = mainY + winH;
-      const plY = eqY + winH;
-
-      webampInstance = new Webamp({
-        initialTracks,
-        initialSkin: { url: initialSkin.url },
-        availableSkins: SKINS.map((s) => ({ url: s.url, name: s.name })),
-        zIndex: 1200,
-        __initialWindowLayout: {
-          main: { position: { x: posX, y: mainY } },
-          equalizer: { position: { x: posX, y: eqY } },
-          playlist: { position: { x: posX, y: plY }, size: [0, 0] },
-        },
-      });
-
-      webampInstance.onClose(() => {
-        webampOpen = false;
-        if (stationPanelEl) stationPanelEl.classList.add('is-hidden');
-        savePersistedState({ open: false, playing: false });
-        setTriggerState(false);
-      });
-
-      if (typeof webampInstance.onTrackDidChange === 'function') {
-        webampInstance.onTrackDidChange((track) => {
-          if (!track || !track.url) return;
-          const matched = STATIONS.find((s) => track.url.includes(`station=${s.id}`) || track.url === s.directUrl);
-          if (matched) {
-            activeStationId = matched.id;
-            savePersistedState({ stationId: activeStationId });
-            updateStationPanelUI();
-          }
-        });
-      }
-
-      await webampInstance.renderWhenReady(mount);
-      webampOpen = true;
-      savePersistedState({ open: true, stationId: activeStationId, skinId: activeSkinId });
-      setTriggerState(true, false);
-
-      if (autoPlay) {
-        savePersistedState({ playing: true });
-        try {
-          webampInstance.play();
-        } catch {
-          // ignore
-        }
-        // If browser autoplay policy blocked sound after a hard reload, seamlessly resume on first user interaction
-        bindOneShotGestureResume(() => {
-          if (webampInstance && webampOpen) {
-            try {
-              webampInstance.play();
-            } catch {
-              // ignore
-            }
-          }
-        });
-      }
-    } catch (err) {
-      console.warn('[DopeRadio] Webamp init failed, falling back to mobile dock:', err);
-      openMobileDock(autoPlay);
-    } finally {
-      loadingBundle = false;
-      setTriggerState(webampOpen || (mobileDockEl && !mobileDockEl.classList.contains('is-hidden')), false);
-    }
-  }
-
-  async function toggleRadioPlayer() {
-    if (loadingBundle) return;
-    if (window.innerWidth < 640) {
-      toggleMobileDock();
-      return;
-    }
-    if (webampInstance && webampOpen) {
-      webampInstance.close();
-      webampOpen = false;
-      if (stationPanelEl) stationPanelEl.classList.add('is-hidden');
-      savePersistedState({ open: false, playing: false });
-      setTriggerState(false);
-      return;
-    }
-    await openRadioPlayer({ autoPlay: true });
   }
 
   const radioBtn = document.getElementById('radioToggleBtn');
   if (radioBtn) {
-    radioBtn.addEventListener('click', toggleRadioPlayer);
+    radioBtn.addEventListener('click', toggleCard);
   }
 
-  // Restore open & playing radio player seamlessly after page navigation or refresh
-  if (savedInit.open) {
+  // Restore open & playing state across page navigation or refresh
+  if (saved.open) {
     window.setTimeout(() => {
-      openRadioPlayer({ autoPlay: savedInit.playing !== false });
-    }, 120);
+      openCard({ autoPlay: saved.playing !== false });
+    }, 80);
   }
 })();
