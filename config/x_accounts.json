@@ -19,7 +19,8 @@
     "Rap",
     "rapalert6",
     "hiphopcnation",
-    "HipHopNation"
+    "HipHopNation",
+    "RapUp"
   ],
   "mixed_handles": [
     "DailyLoud",
@@ -27,8 +28,13 @@
     "2Cool2Blog",
     "RedMedia_us",
     "pitchfork",
-    "RollingStone"
+    "RollingStone",
+    "chartdata"
   ],
+  "handle_rest_ids": {
+    "RapUp": "14076329",
+    "chartdata": "744260935527735296"
+  },
   "rss_feeds": [],
   "max_tweets_per_handle": 8,
   "max_tweets_per_list": 45,
