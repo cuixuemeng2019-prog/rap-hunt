@@ -7,7 +7,7 @@
   <meta name="description" content="DopeMusicCN（HipHop一直在Rap）：分离官方权威媒体资讯与 7×24 实时X，一站追踪全球 Hip-Hop 新闻、音乐分享与权威乐评解析。" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin-700-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=20261226p" />
+  <link rel="stylesheet" href="./styles.css?v=20261226q" />
 </head>
 <body data-page="home">
 
@@ -119,14 +119,15 @@
         <section class="panel-card" aria-label="主信息流">
           <div class="panel-header">
             <div class="panel-title-wrap">
-              <h2 id="feedPanelTitle" class="panel-title">官方媒体资讯</h2>
+              <h2 id="feedPanelTitle" class="panel-title">媒体资讯</h2>
               <span id="feedPanelSub" class="panel-subtitle is-hidden"></span>
             </div>
-          </div>
-
-          <div class="filter-toolbar">
-            <div class="filter-row">
-              <div class="pill-list" id="sourceFilters" aria-label="来源筛选"></div>
+            <div id="sourceFilterDropdown" class="source-dropdown is-hidden">
+              <button type="button" id="sourceFilterTrigger" class="source-dropdown-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span id="sourceFilterLabel">媒体分类</span>
+                <span class="nav-caret" aria-hidden="true">▾</span>
+              </button>
+              <div id="sourceFilters" class="source-dropdown-menu" role="listbox" aria-label="媒体分类"></div>
             </div>
           </div>
 
@@ -242,7 +243,7 @@
   </div>
 
   <script type="module" src="./firebase-client.js"></script>
-  <script src="./app.js?v=20261226j"></script>
+  <script src="./app.js?v=20261226q"></script>
   <script src="./radio-player.js?v=20261226p"></script>
 </body>
 </html>

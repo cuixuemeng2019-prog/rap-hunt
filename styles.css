@@ -145,6 +145,7 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   background-color: var(--bg);
   color: var(--ink);
@@ -158,6 +159,76 @@ body {
   min-height: 100vh;
   overflow-x: clip;
   caret-color: var(--accent);
+}
+
+/* Subtle Vinyl Record Concentric Groove Background Texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    repeating-radial-gradient(
+      circle at 96% 12%,
+      transparent 0px,
+      transparent 6px,
+      rgba(20, 18, 28, 0.036) 6px,
+      rgba(20, 18, 28, 0.036) 7px
+    ),
+    repeating-radial-gradient(
+      circle at 4% 88%,
+      transparent 0px,
+      transparent 7px,
+      rgba(20, 18, 28, 0.032) 7px,
+      rgba(20, 18, 28, 0.032) 8px
+    ),
+    conic-gradient(
+      from 215deg at 96% 12%,
+      transparent 0deg,
+      rgba(20, 18, 28, 0.028) 28deg,
+      transparent 64deg,
+      transparent 190deg,
+      rgba(20, 18, 28, 0.022) 220deg,
+      transparent 260deg
+    );
+  -webkit-mask-image: radial-gradient(ellipse 95% 95% at 50% 50%, rgba(0, 0, 0, 0.35) 35%, rgba(0, 0, 0, 1) 100%);
+  mask-image: radial-gradient(ellipse 95% 95% at 50% 50%, rgba(0, 0, 0, 0.35) 35%, rgba(0, 0, 0, 1) 100%);
+}
+
+:root[data-theme="dark"] body::before,
+html.dark body::before {
+  background-image:
+    repeating-radial-gradient(
+      circle at 96% 12%,
+      transparent 0px,
+      transparent 6px,
+      rgba(255, 255, 255, 0.042) 6px,
+      rgba(255, 255, 255, 0.042) 7px
+    ),
+    repeating-radial-gradient(
+      circle at 4% 88%,
+      transparent 0px,
+      transparent 7px,
+      rgba(255, 255, 255, 0.036) 7px,
+      rgba(255, 255, 255, 0.036) 8px
+    ),
+    conic-gradient(
+      from 215deg at 96% 12%,
+      transparent 0deg,
+      rgba(255, 255, 255, 0.032) 28deg,
+      transparent 64deg,
+      transparent 190deg,
+      rgba(255, 255, 255, 0.024) 220deg,
+      transparent 260deg
+    );
+}
+
+.ticker-strip-wrap,
+.main-shell,
+.site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 h1,
@@ -1027,16 +1098,127 @@ button:active:not(:disabled),
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .panel-header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 16px 20px;
+  padding: 14px 20px;
   border-bottom: 1px solid var(--border);
+}
+
+/* Header Media Category Dropdown (媒体分类) */
+.source-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.source-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.source-dropdown-trigger:hover {
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+.source-dropdown.has-selection .source-dropdown-trigger,
+.source-dropdown.is-open .source-dropdown-trigger {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.source-dropdown.is-open .nav-caret {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.source-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 176px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+}
+
+.source-dropdown.is-open .source-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.source-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.source-dropdown-item:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.source-dropdown-item.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.source-dropdown-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.source-dropdown-item.is-active .source-dropdown-count {
+  color: var(--accent);
 }
 
 .panel-title-wrap {

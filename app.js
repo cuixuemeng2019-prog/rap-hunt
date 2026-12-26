@@ -2,7 +2,7 @@ const PAGE_SIZE = 20;
 const PAGE_MODE = document.body.dataset.page || 'home'; // 'home' | 'flash'
 
 const TAB_META = {
-  home: { title: '官方媒体资讯', sub: '' },
+  home: { title: '媒体资讯', sub: '' },
   'releases-new': { title: '新发行音乐', sub: '' },
   'releases-classic': { title: '经典回顾', sub: '' },
   releases: { title: '新发行音乐', sub: '' },
@@ -1183,19 +1183,70 @@ function renderHomeSidebar() {
   }
 }
 
+function closeSourceDropdown() {
+  const dd = document.getElementById('sourceFilterDropdown');
+  if (!dd) return;
+  dd.classList.remove('is-open');
+  const trigger = document.getElementById('sourceFilterTrigger');
+  if (trigger) trigger.setAttribute('aria-expanded', 'false');
+}
+
 function renderSourceAndTags(baseList) {
   const onReleasesTab = PAGE_MODE === 'home' && isReleasesTab();
+  const dd = document.getElementById('sourceFilterDropdown');
+  const labelEl = document.getElementById('sourceFilterLabel');
   const sf = document.getElementById('sourceFilters');
   if (sf) {
     if (onReleasesTab) {
       state.source = '全部';
       sf.innerHTML = '';
-      sf.classList.add('is-hidden');
+      if (dd) {
+        dd.classList.add('is-hidden');
+        dd.classList.remove('is-open', 'has-selection');
+      } else {
+        sf.classList.add('is-hidden');
+      }
+    } else if (dd) {
+      dd.classList.remove('is-hidden');
+      const countMap = new Map();
+      for (const it of baseList) {
+        if (it.source) countMap.set(it.source, (countMap.get(it.source) || 0) + 1);
+      }
+      const sources = ['全部', ...countMap.keys()];
+      if (!sources.includes(state.source)) state.source = '全部';
+
+      dd.classList.toggle('has-selection', state.source !== '全部');
+      if (labelEl) {
+        labelEl.textContent = state.source === '全部' ? '媒体分类' : `媒体分类 · ${state.source}`;
+      }
+
+      sf.innerHTML = sources
+        .map((s) => {
+          const cnt = s === '全部' ? baseList.length : countMap.get(s) || 0;
+          const label = s === '全部' ? '全部媒体' : s;
+          return `
+            <button type="button" data-source="${escapeHtml(s)}" role="option" aria-selected="${
+              s === state.source ? 'true' : 'false'
+            }" class="source-dropdown-item ${s === state.source ? 'is-active' : ''}">
+              <span>${escapeHtml(label)}</span>
+              <span class="source-dropdown-count">${cnt}</span>
+            </button>`;
+        })
+        .join('');
+
+      sf.querySelectorAll('.source-dropdown-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.source = btn.dataset.source;
+          state.visibleCount = PAGE_SIZE;
+          closeSourceDropdown();
+          render();
+        });
+      });
     } else {
       sf.classList.remove('is-hidden');
       const sources = ['全部', ...new Set(baseList.map((i) => i.source).filter(Boolean))];
       if (!sources.includes(state.source)) state.source = '全部';
-      const allLabel = PAGE_MODE === 'flash' ? '全部 X 博主' : state.tab === 'home' ? '全部官方媒体' : '全部来源';
+      const allLabel = PAGE_MODE === 'flash' ? '全部 X 博主' : '全部媒体';
       sf.innerHTML = sources
         .map(
           (s) => `
@@ -2738,15 +2789,30 @@ document.querySelectorAll('.nav-dropdown').forEach((dropdown) => {
   });
 });
 
+document.getElementById('sourceFilterTrigger')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  const dd = document.getElementById('sourceFilterDropdown');
+  if (!dd) return;
+  const willOpen = !dd.classList.contains('is-open');
+  closeAllNavDropdowns();
+  dd.classList.toggle('is-open', willOpen);
+  e.currentTarget.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+});
+
 document.addEventListener('click', (e) => {
   if (!e.target.closest('.nav-dropdown')) {
     closeAllNavDropdowns();
+  }
+  if (!e.target.closest('#sourceFilterDropdown')) {
+    closeSourceDropdown();
   }
 });
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     closeAllNavDropdowns();
+    closeSourceDropdown();
   }
 });
 
