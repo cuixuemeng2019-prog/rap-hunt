@@ -207,6 +207,8 @@ const ALLOWED_IMG_DOMAINS = [
   'consequence.net',
   'billboard.com',
   'rapradar.com',
+  'rapreviews.com',
+  'undergroundhiphopblog.com',
   'uproxx.com',
   'vibe.com',
   'thesource.com',

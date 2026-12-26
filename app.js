@@ -429,6 +429,7 @@ const PROXY_IMG_DOMAINS = [
   'stereogum.com', 'consequence.net', 'billboard.com', 'rapradar.com', 'uproxx.com',
   'vibe.com', 'thesource.com', 's3.amazonaws.com', 'cloudfront.net', 'wp.com',
   'gravatar.com', 'substackcdn.com', 'imgur.com', 'revolt.tv', 'aem.live', 'hnhh.co',
+  'rapreviews.com', 'undergroundhiphopblog.com',
 ];
 
 function proxifyImageUrl(rawUrl) {
@@ -1766,6 +1767,55 @@ function renderContentBlocks(item) {
 
   const htmlParts = blocks.map((b) => {
     if (!b || !b.type) return '';
+    if (b.type === 'music_embed') {
+      const platform = String(b.platform || '').toLowerCase();
+      const kind = b.kind === 'album' ? 'album' : 'track';
+      const id = String(b.id || '').trim();
+      const href = String(b.url || '').trim();
+      const labelTitle = String(b.title || '').trim();
+      const labelArtist = String(b.artist || '').trim();
+      const displayLabel = labelArtist && labelTitle
+        ? `${labelArtist} -《${labelTitle}》`
+        : labelTitle || labelArtist || (platform === 'netease' ? '网易云音乐试听' : 'Spotify 试听');
+
+      if (platform === 'netease' && href) {
+        const neteaseSvg = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.7 13.2a4.6 4.6 0 0 1-4.6 3.7c-2.7 0-4.8-2-4.8-4.7 0-2.5 1.8-4.4 4.1-4.8l.4-1.7c.4-1.5 1.7-2.4 3.2-2.1 1.1.2 1.8 1.2 1.6 2.2-.1.5-.6.8-1.1.7-.5-.1-.8-.6-.7-1.1.1-.3-.1-.5-.3-.5-.5-.1-.9.2-1.1.8l-.3 1.4c2.4.3 4.1 2.2 4.1 4.6 0 .9-.2 1.8-.5 2.5zm-4.5-4.1c-1.5.2-2.7 1.4-2.7 3 0 1.6 1.2 2.9 2.9 2.9 1.4 0 2.5-.9 2.8-2.2.2-.9-.1-1.9-.7-2.6l-.5 2.2a1.7 1.7 0 1 1-1.6-2.1c.2 0 .4 0 .6.1l.4-1.3c-.4-.1-.8-.1-1.2 0z"/></svg>`;
+        return `
+          <div class="article-music-embed">
+            <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="streaming-banner streaming-banner--netease">
+              <span class="streaming-banner-icon">${neteaseSvg}</span>
+              <span class="streaming-banner-body">
+                <span class="streaming-banner-title">${escapeHtml(displayLabel)}</span>
+                <span class="article-music-embed-sub">网易云音乐 · ${kind === 'album' ? '完整专辑' : '单曲试听'}</span>
+              </span>
+              <span class="streaming-banner-cta">
+                <span>在网易云音乐收听</span>
+                <span aria-hidden="true">↗</span>
+              </span>
+            </a>
+          </div>
+        `;
+      }
+
+      if (platform === 'spotify' && id) {
+        const spUrl = href || `https://open.spotify.com/${kind}/${id}`;
+        const spotifySvg = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 0 1-.28-1.22c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.16a.78.78 0 0 1-.45-1.49c3.64-1.1 8.16-.57 11.24 1.32.37.22.48.7.25 1.07zm.11-2.83C14.7 8.95 9.38 8.77 6.3 9.7a.94.94 0 1 1-.54-1.79c3.54-1.07 9.41-.87 13.12 1.34a.94.94 0 0 1-.96 1.62z"/></svg>`;
+        return `
+          <div class="article-music-embed">
+            <div class="streaming-embed-box streaming-embed-box--spotify">
+              <iframe src="https://open.spotify.com/embed/${kind}/${escapeHtml(id)}?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="${escapeHtml(displayLabel)} - Spotify"></iframe>
+              <div class="streaming-embed-foot">
+                <a href="${escapeHtml(spUrl)}" target="_blank" rel="noopener noreferrer" class="streaming-embed-link streaming-embed-link--spotify">
+                  ${spotifySvg}<span>在 Spotify 收听${kind === 'album' ? '完整专辑' : '单曲'} ↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
     if (b.type === 'image') {
       if (!b.url || isJunkArticleImage(b.url, b.alt)) return '';
       if (!skippedHeroDup && heroUrl && b.url === heroUrl) {

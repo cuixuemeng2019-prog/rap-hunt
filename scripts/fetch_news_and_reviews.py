@@ -10,7 +10,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from fetch_x_news import fetch_x_news
-from media_finder import find_album_cover, find_artist_photo
+from media_finder import find_album_cover, find_artist_photo, find_embedded_music_card
 from translator import translate_items
 
 DATA_DIR = Path("data")
@@ -47,6 +47,8 @@ NEWS_HTML_SOURCES = [
 ]
 
 REVIEW_FEEDS = [
+    {"name": "RapReviews", "url": "https://www.rapreviews.com/category/review/feed/", "hiphop_only": True},
+    {"name": "UndergroundHipHopBlog", "url": "https://undergroundhiphopblog.com/category/reviews/feed/", "hiphop_only": True},
     {"name": "Shatter The Standards", "url": "https://www.shatterthestandards.com/feed", "hiphop_only": True},
     {"name": "Pitchfork", "url": "https://pitchfork.com/feed/feed-album-reviews/rss", "hiphop_only": False},
     {"name": "Rolling Stone", "url": "https://www.rollingstone.com/music/music-album-reviews/feed/", "hiphop_only": False},
@@ -676,6 +678,8 @@ SOURCE_BODY_SELECTORS = {
     "XXL Mag": [".pod-content", ".article-body", ".article-content", ".entry-content", "[itemprop='articleBody']"],
     "Rolling Stone": [".pmc-paywall", ".a-content", "[itemprop='articleBody']", ".article-content"],
     "HipHopDX": [".entry-content", ".article-content", ".article-body", ".post-content", "[itemprop='articleBody']"],
+    "RapReviews": ["[itemprop='reviewBody']", ".entry-content", ".cb-entry-content", ".post-content"],
+    "UndergroundHipHopBlog": [".entry-content", ".td-post-content", ".post-content", "[itemprop='articleBody']"],
 }
 
 SPECIFIC_BODY_SELECTORS = [
@@ -815,6 +819,10 @@ def clean_article_blocks(blocks: list[dict], source_name: str = "") -> list[dict
             if is_valid_image_url(str(b.get("url") or ""), alt=str(b.get("alt") or "")):
                 cleaned.append(b)
             continue
+        if btype == "music_embed":
+            if b.get("platform") in ("netease", "spotify") and b.get("id") and b.get("url"):
+                cleaned.append(b)
+            continue
 
         raw_en = (b.get("content_en") or "").strip()
         raw_cur = (b.get("content") or "").strip()
@@ -920,6 +928,39 @@ def fetch_article_blocks(
             container = _select_article_container(soup, source_name=source_name)
 
             if container:
+                extract_music_embeds = source_name in (
+                    "RapReviews",
+                    "UndergroundHipHopBlog",
+                    "Shatter The Standards",
+                    "Pitchfork",
+                    "Rolling Stone",
+                )
+                default_embed_artist = (page_meta.get("artist") or "").strip()
+                if not default_embed_artist:
+                    h1 = soup.find("h1")
+                    h1_txt = clean_text(h1.get_text(" ", strip=True)) if h1 else ""
+                    if "::" in h1_txt:
+                        default_embed_artist = h1_txt.split("::", 1)[0].strip()
+                    else:
+                        default_embed_artist = infer_artist_from_title(h1_txt)
+
+                if extract_music_embeds:
+                    for iframe in list(container.find_all("iframe")):
+                        isrc = str(iframe.get("src") or iframe.get("data-src") or "").strip()
+                        if not re.search(r"(?:youtube\.com/embed/|youtu\.be/|open\.spotify\.com/embed/|bandcamp\.com/EmbeddedPlayer)", isrc, re.I):
+                            continue
+                        ititle = clean_text(str(iframe.get("title") or ""))
+                        placeholder = soup.new_tag("div")
+                        placeholder["data-music-embed-src"] = isrc
+                        placeholder["data-music-embed-title"] = ititle
+                        embed_fig = iframe.find_parent(
+                            lambda t: t.name == "figure" and "wp-block-embed" in (t.get("class") or [])
+                        )
+                        if embed_fig is not None:
+                            embed_fig.replace_with(placeholder)
+                        else:
+                            iframe.replace_with(placeholder)
+
                 junk_selector = BASE_JUNK_SELECTORS
                 extra_sel = SOURCE_EXTRA_JUNK_SELECTORS.get(source_name)
                 if extra_sel:
@@ -930,9 +971,29 @@ def fetch_article_blocks(
 
                 seen_imgs = set()
                 seen_texts = set()
+                seen_embeds = set()
+                embed_count = 0
                 skip_link_headings = source_name in ("XXL Mag", "Rolling Stone", "HipHopDX", "AllHipHop")
 
-                for node in container.find_all(["p", "h2", "h3", "figure", "img", "blockquote", "li"]):
+                for node in container.find_all(["p", "h2", "h3", "figure", "img", "blockquote", "li", "div"]):
+                    if node.name == "div":
+                        embed_src = str(node.get("data-music-embed-src") or "").strip()
+                        if not embed_src or embed_count >= 5:
+                            continue
+                        embed_title = str(node.get("data-music-embed-title") or "").strip()
+                        card = find_embedded_music_card(
+                            client,
+                            raw_title=embed_title,
+                            default_artist=default_embed_artist,
+                            embed_src=embed_src,
+                        )
+                        if card:
+                            ekey = (card["platform"], card["kind"], card["id"])
+                            if ekey not in seen_embeds:
+                                seen_embeds.add(ekey)
+                                blocks.append(card)
+                                embed_count += 1
+                        continue
                     if node.name == "img":
                         if node.find_parent("figure"):
                             continue
@@ -1500,6 +1561,12 @@ def extract_review_artist_album(item: dict) -> tuple[str, str]:
     artist = (item.get("artist") or "").strip()
     album = ""
 
+    # 0) RapReviews "<Artist> :: <Album>"
+    if "::" in title_raw:
+        left, right = title_raw.split("::", 1)
+        if left.strip() and right.strip():
+            return left.strip(" '‘’\"“”"), right.strip(" '‘’\"“”")
+
     # 1) "Album Review: <Album> by <Artist>" / "Mixtape Review: <Album> by <Artist>"
     m = _REVIEW_BY_RE.search(title_raw)
     if m:
@@ -1513,6 +1580,18 @@ def extract_review_artist_album(item: dict) -> tuple[str, str]:
         artist = m.group(1).strip(" '‘’\"“”")
         album = m.group(2).strip(" '‘’\"“”")
         return artist, album
+
+    # 2b) UndergroundHipHopBlog style: ... “<Album>” (EP/Album Review)
+    qm = re.search(r"[“\"]([^”\"]{2,65})[”\"]", title_raw)
+    if qm and re.search(r"\b(?:ep|album|mixtape)\s+review\b", title_raw, re.I):
+        album = qm.group(1).strip(" '‘’\"“”")
+        if not artist:
+            prefix = title_raw[: qm.start()].strip()
+            km = HIPHOP_KEYWORDS_RE.search(prefix) or HIPHOP_KEYWORDS_RE.search(title_raw)
+            if km and km.group(1):
+                artist = km.group(1).strip()
+        if artist and album:
+            return artist, album
 
     # 3) Pitchfork URL slug: /reviews/albums/<artist-album>/
     url = str(item.get("url") or "")

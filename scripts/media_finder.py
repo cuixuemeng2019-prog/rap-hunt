@@ -740,6 +740,315 @@ def find_netease_album(client: httpx.Client, artist: str, album: str) -> tuple[O
     return None, None
 
 
+_EMBED_NOISE_BRACKET_RE = re.compile(
+    r"[\(\[]\s*[^)\]]*?(?:official(?:\s+(?:hd|4k|music|lyric|audio|visual\w*))?\s*(?:video|audio|mv)?|"
+    r"music\s+video|lyric\s+video|audio|visualizer|hd|4k|prod\.?[^)\]]*|explicit|clean|live|remaster\w*|hq|mv)[^)\]]*[\)\]]",
+    re.I,
+)
+_EMBED_FEAT_RE = re.compile(r"\s*[\(\[]?\s*(?:feat\.?|ft\.?|featuring)\s+[^)\]]+[\)\]]?", re.I)
+_SPOTIFY_EMBED_URL_RE = re.compile(r"open\.spotify\.com/(?:embed/)?(track|album)/([A-Za-z0-9]{10,})", re.I)
+_YT_EMBED_ID_RE = re.compile(r"(?:youtube\.com/embed/|youtu\.be/|youtube\.com/watch\?v=)([A-Za-z0-9_-]{11})", re.I)
+
+
+def _clean_embed_title(raw: str) -> str:
+    s = str(raw or "").strip()
+    if not s:
+        return ""
+    s = re.sub(r"^Spotify\s+Embed\s*:\s*", "", s, flags=re.I).strip()
+    s = _EMBED_NOISE_BRACKET_RE.sub(" ", s)
+    s = re.sub(r"\s*\|\s*[^|]{0,40}$", "", s)
+    s = re.sub(r"\s+", " ", s).strip(" -–—:|\"'“”‘’")
+    return s
+
+
+def _track_matches(target_track: str, candidate_track: str) -> bool:
+    t_full = _norm(target_track)
+    t_clean = _norm(_EMBED_FEAT_RE.sub(" ", target_track))
+    c_full = _norm(candidate_track)
+    c_clean = _norm(_EMBED_FEAT_RE.sub(" ", candidate_track))
+    if not t_full or not c_full:
+        return False
+    for tv in (t_full, t_clean):
+        if not tv or len(tv) < 2:
+            continue
+        for cv in (c_full, c_clean):
+            if not cv or len(cv) < 2:
+                continue
+            if tv == cv:
+                return True
+            if min(len(tv), len(cv)) >= 5 and (tv in cv or cv in tv):
+                return True
+    return False
+
+
+def _fetch_youtube_oembed_title(client: httpx.Client, video_id: str) -> str:
+    cache_key = ("yt_oembed", video_id)
+    if cache_key in _CACHE:
+        return str(_CACHE[cache_key] or "")
+    try:
+        resp = client.get(
+            "https://www.youtube.com/oembed",
+            params={"url": f"https://www.youtube.com/watch?v={video_id}", "format": "json"},
+            timeout=6.0,
+        )
+        if resp.status_code == 200:
+            title = str((resp.json() or {}).get("title") or "").strip()
+            _CACHE[cache_key] = title
+            return title
+    except Exception:
+        pass
+    _CACHE[cache_key] = ""
+    return ""
+
+
+def find_netease_track(
+    client: httpx.Client,
+    artist: str,
+    track: str,
+) -> tuple[Optional[str], Optional[str], str, str]:
+    """通过网易云音乐公开单曲检索接口精确匹配歌曲，返回 (url, song_id, title, artist)。"""
+    if not track:
+        return None, None, "", ""
+    cache_key = ("netease_track", _norm(artist), _norm(track))
+    if cache_key in _CACHE:
+        return _CACHE[cache_key]
+
+    clean_track = _EMBED_FEAT_RE.sub(" ", track).strip() or track
+    p_artist = _primary_artist(artist) if artist else ""
+    queries: list[str] = []
+    if artist:
+        queries.append(f"{artist} {clean_track}".strip())
+    if p_artist and _norm(p_artist) != _norm(artist):
+        queries.append(f"{p_artist} {clean_track}".strip())
+    if not artist and len(_norm(clean_track)) >= 4:
+        queries.append(clean_track)
+
+    seen_q: set[str] = set()
+    for q_str in queries:
+        if not q_str or q_str in seen_q:
+            continue
+        seen_q.add(q_str)
+        try:
+            time.sleep(0.2)
+            resp = client.post(
+                "https://music.163.com/api/cloudsearch/pc",
+                data={"s": q_str, "type": "1", "limit": "10", "offset": "0"},
+                headers={"Referer": "https://music.163.com/"},
+                timeout=8.0,
+            )
+            if resp.status_code != 200:
+                continue
+            songs = (((resp.json() or {}).get("result") or {}).get("songs")) or []
+            for row in songs:
+                cand_name = (row.get("name") or "").strip()
+                cand_artists = [
+                    (a.get("name") or "").strip()
+                    for a in (row.get("ar") or row.get("artists") or [])
+                    if isinstance(a, dict) and a.get("name")
+                ]
+                cand_artist_str = ", ".join(cand_artists)
+                song_id = str(row.get("id") or "").strip()
+                if song_id and _artist_matches(artist, cand_artist_str) and _track_matches(track, cand_name):
+                    res = (
+                        f"https://music.163.com/#/song?id={song_id}",
+                        song_id,
+                        cand_name,
+                        cand_artist_str or artist,
+                    )
+                    _CACHE[cache_key] = res
+                    return res
+        except Exception:
+            continue
+
+    res = (None, None, "", "")
+    _CACHE[cache_key] = res
+    return res
+
+
+def find_spotify_track(
+    client: httpx.Client,
+    artist: str,
+    track: str,
+) -> tuple[Optional[str], Optional[str], str, str]:
+    """通过 Spotify Web API 检索单曲，返回 (spotify_url, track_id, title, artist)。"""
+    if not track:
+        return None, None, "", ""
+    cache_key = ("spotify_track", _norm(artist), _norm(track))
+    if cache_key in _CACHE:
+        return _CACHE[cache_key]
+
+    token = _get_spotify_access_token(client)
+    if not token:
+        res = (None, None, "", "")
+        _CACHE[cache_key] = res
+        return res
+
+    clean_track = _EMBED_FEAT_RE.sub(" ", track).strip() or track
+    p_artist = _primary_artist(artist) if artist else ""
+    queries: list[str] = []
+    if artist:
+        queries.append(f'track:"{clean_track}" artist:"{p_artist or artist}"')
+        queries.append(f"{p_artist or artist} {clean_track}".strip())
+    elif len(_norm(clean_track)) >= 4:
+        queries.append(clean_track)
+
+    seen_q: set[str] = set()
+    for q in queries:
+        if not q or q in seen_q:
+            continue
+        seen_q.add(q)
+        try:
+            resp = client.get(
+                "https://api.spotify.com/v1/search",
+                params={"q": q, "type": "track", "limit": 10},
+                headers={"Authorization": f"Bearer {token}"},
+                timeout=8.0,
+            )
+            if resp.status_code == 429:
+                time.sleep(1.5)
+                continue
+            if resp.status_code != 200:
+                continue
+            items = (((resp.json() or {}).get("tracks") or {}).get("items")) or []
+            for it in items:
+                cand_name = (it.get("name") or "").strip()
+                cand_artists = ", ".join(a.get("name") or "" for a in (it.get("artists") or []))
+                sp_id = (it.get("id") or "").strip()
+                sp_url = ((it.get("external_urls") or {}).get("spotify") or "").strip()
+                if sp_id and _artist_matches(artist, cand_artists) and _track_matches(track, cand_name):
+                    res = (
+                        sp_url or f"https://open.spotify.com/track/{sp_id}",
+                        sp_id,
+                        cand_name,
+                        cand_artists or artist,
+                    )
+                    _CACHE[cache_key] = res
+                    return res
+        except Exception:
+            continue
+
+    res = (None, None, "", "")
+    _CACHE[cache_key] = res
+    return res
+
+
+def find_embedded_music_card(
+    client: httpx.Client,
+    raw_title: str = "",
+    default_artist: str = "",
+    embed_src: str = "",
+) -> Optional[dict]:
+    """
+    将乐评正文中的 YouTube / Spotify / Bandcamp 嵌入音乐替换为国内可访问的试听卡片：
+    1. 优先匹配网易云音乐（单曲或专辑）
+    2. 网易云音乐无匹配时，回退嵌入 Spotify 试听卡片
+    """
+    src_str = str(embed_src or "").strip()
+    sp_match = _SPOTIFY_EMBED_URL_RE.search(src_str)
+    sp_direct_kind = sp_match.group(1).lower() if sp_match else ""
+    sp_direct_id = sp_match.group(2) if sp_match else ""
+
+    title_str = str(raw_title or "").strip()
+    if not title_str and src_str:
+        yt_m = _YT_EMBED_ID_RE.search(src_str)
+        if yt_m:
+            title_str = _fetch_youtube_oembed_title(client, yt_m.group(1))
+
+    cleaned = _clean_embed_title(title_str)
+    artist = ""
+    name = cleaned
+    for sep in (" - ", " – ", " — "):
+        if sep in cleaned:
+            left, right = cleaned.split(sep, 1)
+            if left.strip() and right.strip():
+                artist = left.strip()
+                name = right.strip()
+                break
+    if not artist and default_artist:
+        artist = default_artist.strip()
+
+    is_album = sp_direct_kind == "album"
+
+    # 1) 优先网易云音乐
+    if name:
+        if is_album and artist:
+            ne_url, ne_id = find_netease_album(client, artist, name)
+            if ne_url and ne_id:
+                return {
+                    "type": "music_embed",
+                    "platform": "netease",
+                    "kind": "album",
+                    "id": ne_id,
+                    "url": ne_url,
+                    "title": name,
+                    "artist": artist,
+                }
+        else:
+            ne_url, ne_id, ne_title, ne_artist = find_netease_track(client, artist, name)
+            if ne_url and ne_id:
+                return {
+                    "type": "music_embed",
+                    "platform": "netease",
+                    "kind": "track",
+                    "id": ne_id,
+                    "url": ne_url,
+                    "title": ne_title or name,
+                    "artist": ne_artist or artist,
+                }
+            if artist:
+                ne_alb_url, ne_alb_id = find_netease_album(client, artist, name)
+                if ne_alb_url and ne_alb_id:
+                    return {
+                        "type": "music_embed",
+                        "platform": "netease",
+                        "kind": "album",
+                        "id": ne_alb_id,
+                        "url": ne_alb_url,
+                        "title": name,
+                        "artist": artist,
+                    }
+
+    # 2) 网易云未搜到，回退 Spotify
+    if sp_direct_id and sp_direct_kind in ("track", "album"):
+        return {
+            "type": "music_embed",
+            "platform": "spotify",
+            "kind": sp_direct_kind,
+            "id": sp_direct_id,
+            "url": f"https://open.spotify.com/{sp_direct_kind}/{sp_direct_id}",
+            "title": name or cleaned or "Spotify",
+            "artist": artist,
+        }
+
+    if name:
+        if is_album and artist:
+            sp_url, sp_id = find_spotify_album(client, artist, name)
+            if sp_url and sp_id:
+                return {
+                    "type": "music_embed",
+                    "platform": "spotify",
+                    "kind": "album",
+                    "id": sp_id,
+                    "url": sp_url,
+                    "title": name,
+                    "artist": artist,
+                }
+        else:
+            sp_url, sp_id, sp_title, sp_artist = find_spotify_track(client, artist, name)
+            if sp_url and sp_id:
+                return {
+                    "type": "music_embed",
+                    "platform": "spotify",
+                    "kind": "track",
+                    "id": sp_id,
+                    "url": sp_url,
+                    "title": sp_title or name,
+                    "artist": sp_artist or artist,
+                }
+
+    return None
+
+
 _YT_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
     "Accept-Language": "en-US,en;q=0.9",
