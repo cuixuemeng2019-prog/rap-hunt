@@ -6,7 +6,7 @@ const TAB_META = {
   'releases-new': { title: '新发行音乐', sub: '' },
   'releases-classic': { title: '经典回顾', sub: '' },
   releases: { title: '新发行音乐', sub: '' },
-  reviews: { title: '乐评解析', sub: '深度乐评解析与专业评分' },
+  reviews: { title: '乐评解析', sub: '' },
 };
 
 const state = {
@@ -1109,23 +1109,22 @@ function renderHomeSidebar() {
       revCard.classList.add('is-hidden');
     } else {
       revCard.classList.remove('is-hidden');
-      const sortedReviews = [...state.data.reviews].sort((a, b) => {
-        const ra = a.rating != null && Number(a.rating) > 0 ? Number(a.rating) : -1;
-        const rb = b.rating != null && Number(b.rating) > 0 ? Number(b.rating) : -1;
-        if (rb !== ra) return rb - ra;
-        return String(b.published_at || '').localeCompare(String(a.published_at || ''));
-      });
+      const sortedReviews = [...state.data.reviews].sort((a, b) =>
+        String(b.published_at || '').localeCompare(String(a.published_at || ''))
+      );
       const topReviews = sortedReviews.slice(0, 5);
       revEl.innerHTML = topReviews.length
         ? topReviews
             .map((item, idx) => {
-              const hasScore = item.rating !== null && item.rating !== undefined && item.rating !== '' && Number(item.rating) > 0;
-              const high = hasScore && Number(item.rating) >= 8.0;
+              const mono = `<div class="vinyl-monogram"><span class="vinyl-initials" style="font-size:12px">${escapeHtml(
+                getInitials(item.artist || item.title)
+              )}</span></div>`;
+              const cover = item.image
+                ? `<img src="${escapeHtml(proxifyImageUrl(item.image))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
+                : mono;
               return `
                 <article class="side-review-item" data-side-review="${idx}">
-                  <div class="side-score ${high ? 'is-high' : hasScore ? '' : 'is-unrated'}">
-                    ${hasScore ? escapeHtml(item.rating) : '评论'}
-                  </div>
+                  <div class="ticker-cover">${cover}</div>
                   <div class="side-item-body">
                     <div class="side-item-title">${escapeHtml(item.title)}</div>
                     <div class="side-item-meta">${escapeHtml(item.source || '')} · ${formatRelative(item.published_at)}</div>
@@ -1306,17 +1305,12 @@ function renderFeedRow(item, idx, activeKey) {
   }
 
   if (activeKey === 'reviews') {
-    const hasRating = item.rating !== null && item.rating !== undefined && item.rating !== '' && Number(item.rating) > 0;
-    const isHigh = hasRating && Number(item.rating) >= 8.0;
     const fallbackHtml = `<div class="vinyl-monogram"><span class="vinyl-initials">${escapeHtml(
       getInitials(item.artist || item.title)
     )}</span><span class="vinyl-type">REVIEW</span></div>`;
     const coverImg = item.image
       ? `<img src="${escapeHtml(proxifyImageUrl(item.image))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(item.title)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
       : fallbackHtml;
-    const ratingCorner = hasRating
-      ? `<span class="review-cover-score ${isHigh ? 'is-high' : ''}" title="专业评分 ${escapeHtml(item.rating)} / 10">${escapeHtml(item.rating)}</span>`
-      : '';
     const reviewMetaLine = `
       <div class="row-meta">
         <span class="row-source">${escapeHtml(item.source || '')}</span>
@@ -1330,7 +1324,6 @@ function renderFeedRow(item, idx, activeKey) {
       <article data-idx="${idx}" class="feed-row feed-row-trigger">
         <div class="review-cover">
           ${coverImg}
-          ${ratingCorner}
         </div>
         <div class="row-body">
           <h3 class="row-title">${pinBadge}${escapeHtml(item.title)}</h3>
@@ -1403,14 +1396,10 @@ function renderHomePage() {
   const sortSelect = document.getElementById('sortSelect');
   const ratingOpt = sortSelect?.querySelector('option[value="rating"]');
   if (ratingOpt) {
-    if (activeKey === 'reviews') {
-      ratingOpt.hidden = false;
-    } else {
-      ratingOpt.hidden = true;
-      if (state.sort === 'rating') {
-        state.sort = 'latest';
-        sortSelect.value = 'latest';
-      }
+    ratingOpt.hidden = true;
+    if (state.sort === 'rating') {
+      state.sort = 'latest';
+      sortSelect.value = 'latest';
     }
   }
 
@@ -2456,9 +2445,6 @@ function renderDrawerContent() {
   const primarySummary = mode === 'en' && item.summary_en ? item.summary_en : item.summary;
 
   const badges = [];
-  if (item.rating !== null && item.rating !== undefined && item.rating !== '' && Number(item.rating) > 0) {
-    badges.push(`<span class="drawer-rating-pill">评分 ${escapeHtml(item.rating)} / 10</span>`);
-  }
 
   const blocksHtml = renderContentBlocks(item);
   const fallbackBodyHtml = !blocksHtml && primarySummary
