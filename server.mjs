@@ -399,6 +399,153 @@ async function handleImageProxy(req, res, reqUrl) {
   res.end(req.method === 'HEAD' ? undefined : img.buf);
 }
 
+let releasesIndexCache = { etag: '', list: [], liteList: [], byId: new Map(), newTotal: 0, classicTotal: 0 };
+
+function isReleaseClassicItem(item) {
+  const curYear = new Date().getFullYear();
+  const rawYear = String((item?.release_details && item.release_details.year) || '').trim();
+  const years = rawYear.match(/\b(19|20)\d{2}\b/g);
+  if (years && years.length) {
+    const earliest = Math.min(...years.map(Number));
+    return earliest < curYear;
+  }
+  const pub = String(item?.published_at || '');
+  const m = pub.match(/^(19|20)\d{2}/);
+  if (m) return Number(m[0]) < curYear;
+  return false;
+}
+
+function toLiteRelease(item) {
+  const rd = item && typeof item.release_details === 'object' && item.release_details ? item.release_details : null;
+  const liteRd = rd
+    ? {
+        ...(rd.year ? { year: rd.year } : {}),
+        ...(rd.genre ? { genre: rd.genre } : {}),
+        ...(rd.artist ? { artist: rd.artist } : {}),
+      }
+    : undefined;
+  return {
+    id: item.id || item.url,
+    url: item.url,
+    title: item.title,
+    artist: item.artist || '',
+    source: item.source || '',
+    published_at: item.published_at || '',
+    summary: item.summary || '',
+    image: item.image || null,
+    image_type: item.image_type || 'none',
+    release_type: item.release_type || 'Album',
+    tags: Array.isArray(item.tags) ? item.tags : [],
+    category: 'release',
+    ...(liteRd && Object.keys(liteRd).length ? { release_details: liteRd } : {}),
+    ...(item.spotify_id ? { spotify_id: item.spotify_id } : {}),
+    ...(item.netease_id ? { netease_id: item.netease_id } : {}),
+    _lite: true,
+  };
+}
+
+async function getReleasesIndex({ force = false } = {}) {
+  const entry = await getLiveDataEntry('releases.json', { force });
+  if (releasesIndexCache.etag === entry.etag && releasesIndexCache.list.length) {
+    return releasesIndexCache;
+  }
+  const parsed = JSON.parse(entry.raw.toString('utf8'));
+  const list = Array.isArray(parsed) ? parsed : [];
+  const byId = new Map();
+  const liteList = [];
+  let newTotal = 0;
+  let classicTotal = 0;
+
+  for (const item of list) {
+    if (!item || typeof item !== 'object') continue;
+    const key = String(item.url || item.id || '');
+    if (key) byId.set(key, item);
+    if (item.id && String(item.id) !== key) byId.set(String(item.id), item);
+    if (isReleaseClassicItem(item)) classicTotal += 1;
+    else newTotal += 1;
+    liteList.push(toLiteRelease(item));
+  }
+
+  releasesIndexCache = { etag: entry.etag, list, liteList, byId, newTotal, classicTotal };
+  return releasesIndexCache;
+}
+
+async function handleReleasesListApi(req, res, reqUrl) {
+  const forceRefresh = reqUrl.searchParams.has('t');
+  const idx = await getReleasesIndex({ force: forceRefresh });
+  const page = Math.max(1, Number.parseInt(reqUrl.searchParams.get('page') || '1', 10) || 1);
+  const size = Math.min(100, Math.max(1, Number.parseInt(reqUrl.searchParams.get('size') || '24', 10) || 24));
+  const group = String(reqUrl.searchParams.get('group') || 'all').toLowerCase();
+  const q = String(reqUrl.searchParams.get('q') || '').trim().toLowerCase();
+
+  let filtered = idx.liteList;
+  if (group === 'new') {
+    filtered = filtered.filter((it) => !isReleaseClassicItem(it));
+  } else if (group === 'classic') {
+    filtered = filtered.filter((it) => isReleaseClassicItem(it));
+  }
+  if (q) {
+    filtered = filtered.filter((it) => {
+      const hay = [
+        it.title,
+        it.artist,
+        it.summary,
+        it.source,
+        it.release_details?.artist,
+        it.release_details?.genre,
+        it.release_details?.year,
+        ...(it.tags || []),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  const total = filtered.length;
+  const start = (page - 1) * size;
+  const items = filtered.slice(start, start + size);
+  const payload = {
+    total,
+    allTotal: idx.liteList.length,
+    newTotal: idx.newTotal,
+    classicTotal: idx.classicTotal,
+    page,
+    size,
+    hasMore: start + items.length < total,
+    items,
+  };
+  const buf = Buffer.from(JSON.stringify(payload), 'utf8');
+  const entry = buildCompressedEntry(buf, true);
+  sendEntry(req, res, entry, {
+    contentType: 'application/json; charset=utf-8',
+    cacheControl: forceRefresh ? 'no-store' : 'no-cache, must-revalidate',
+  });
+}
+
+async function handleReleaseDetailApi(req, res, reqUrl) {
+  const id = (reqUrl.searchParams.get('id') || '').trim();
+  if (!id || id.length > 1024) {
+    res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ error: 'Missing release id' }));
+    return;
+  }
+  const idx = await getReleasesIndex();
+  const item = idx.byId.get(id);
+  if (!item) {
+    res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ error: 'Release not found' }));
+    return;
+  }
+  const buf = Buffer.from(JSON.stringify(item), 'utf8');
+  const entry = buildCompressedEntry(buf, true);
+  sendEntry(req, res, entry, {
+    contentType: 'application/json; charset=utf-8',
+    cacheControl: 'no-cache, must-revalidate',
+  });
+}
+
 function send404(res) {
   res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
   res.end('Not Found');
@@ -417,6 +564,14 @@ const server = http.createServer(async (req, res) => {
     let pathname = decodeURIComponent(reqUrl.pathname);
     if (pathname === '/api/img') {
       await handleImageProxy(req, res, reqUrl);
+      return;
+    }
+    if (pathname === '/api/releases') {
+      await handleReleasesListApi(req, res, reqUrl);
+      return;
+    }
+    if (pathname === '/api/release') {
+      await handleReleaseDetailApi(req, res, reqUrl);
       return;
     }
     if (pathname === '/') pathname = '/index.html';

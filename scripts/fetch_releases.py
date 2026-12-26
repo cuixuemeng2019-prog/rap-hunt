@@ -20,7 +20,8 @@ from translator import translate_items
 DATA_DIR = Path("data")
 DATA_DIR.mkdir(exist_ok=True)
 
-MAX_SAVED_RELEASES = 60
+# 音乐分享不设上限（None = 永久累积去重保留，配合服务端分页秒开）
+MAX_SAVED_RELEASES = None
 
 HEADERS = {
     "User-Agent": (
@@ -985,7 +986,7 @@ def dedupe_releases(items: list[dict]) -> list[dict]:
         print(f"  [Dedupe] 合并 {merged_count} 条跨源重复新音乐")
 
     kept.sort(key=lambda x: x.get("published_at", ""), reverse=True)
-    return kept[:MAX_SAVED_RELEASES]
+    return kept[:MAX_SAVED_RELEASES] if MAX_SAVED_RELEASES else kept
 
 
 def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -> None:
@@ -1053,19 +1054,22 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
         # 4) 优先通过 Discogs / iTunes / Deezer / CAA / Spotify 匹配真实高清专辑封面，未匹配则抓取原文封面兜底
         prev_img = item.get("image")
         prev_type = item.get("image_type") or "none"
-        img_url, img_type = enrich_release_image(
-            client,
-            artist,
-            album,
-            existing_image=prev_img,
-            existing_image_type=prev_type,
-            fallback_cover=detail_cover,
-            spotify_id=item.get("spotify_id"),
-        )
-        if img_url and (img_url != prev_img or img_type != prev_type):
-            item["image"] = img_url
-            item["image_type"] = img_type
-            cover_upgraded_count += 1
+        if not (prev_img and prev_type == "cover" and item.get("cover_checked")):
+            img_url, img_type = enrich_release_image(
+                client,
+                artist,
+                album,
+                existing_image=prev_img,
+                existing_image_type=prev_type,
+                fallback_cover=detail_cover,
+                spotify_id=item.get("spotify_id"),
+            )
+            if img_url and (img_url != prev_img or img_type != prev_type):
+                item["image"] = img_url
+                item["image_type"] = img_type
+                cover_upgraded_count += 1
+            if item.get("image") and item.get("image_type") == "cover":
+                item["cover_checked"] = True
 
         if not item.get("netease_url") and not item.get("netease_checked"):
             ne_url, ne_id = find_netease_album(client, artist, album)

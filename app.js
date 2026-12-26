@@ -26,7 +26,17 @@ const state = {
   largeFont: localStorage.getItem('raphunt_font_lg') === '1',
   drawerList: [],
   drawerIndex: -1,
+  releasesPage: 1,
+  releasesHasMore: false,
+  releasesTotal: 0,
+  releasesNewTotal: 0,
+  releasesClassicTotal: 0,
+  releasesLoadingMore: false,
+  releasesQuery: '',
 };
+
+const fullReleaseCache = new Map();
+const RELEASES_PAGE_SIZE = 24;
 
 const escapeHtml = (s = '') =>
   String(s)
@@ -407,6 +417,91 @@ async function loadJsonSafe(path, fallback = [], { force = false } = {}) {
   }
 }
 
+async function loadReleasesPage({ page = 1, size = RELEASES_PAGE_SIZE, q = '', append = false, force = false } = {}) {
+  if (!USE_SAME_ORIGIN_IMG_PROXY) {
+    const all = await loadJsonSafe('./data/releases.json', [], { force });
+    const list = dedupeReleasesClient(Array.isArray(all) ? all : []);
+    state.rawData.releases = list;
+    state.releasesPage = 1;
+    state.releasesHasMore = false;
+    state.releasesTotal = list.length;
+    state.releasesQuery = '';
+    return list;
+  }
+
+  const params = new URLSearchParams({
+    page: String(Math.max(1, page)),
+    size: String(size),
+  });
+  const trimmedQ = String(q || '').trim();
+  if (trimmedQ) params.set('q', trimmedQ);
+  if (force) params.set('t', String(Date.now()));
+
+  const data = await loadJsonSafe(`/api/releases?${params.toString()}`, null, { force });
+  if (!data || !Array.isArray(data.items)) {
+    // Fallback to static JSON if server API unavailable
+    const all = await loadJsonSafe('./data/releases.json', [], { force });
+    const list = dedupeReleasesClient(Array.isArray(all) ? all : []);
+    state.rawData.releases = list;
+    state.releasesPage = 1;
+    state.releasesHasMore = false;
+    state.releasesTotal = list.length;
+    return list;
+  }
+
+  const merged = append ? [...(state.rawData.releases || []), ...data.items] : data.items;
+  state.rawData.releases = dedupeReleasesClient(merged);
+  state.releasesPage = Number(data.page || page);
+  state.releasesHasMore = Boolean(data.hasMore);
+  state.releasesTotal = Number(data.total ?? state.rawData.releases.length);
+  state.releasesNewTotal = Number(data.newTotal ?? 0);
+  state.releasesClassicTotal = Number(data.classicTotal ?? 0);
+  state.releasesQuery = trimmedQ;
+  return state.rawData.releases;
+}
+
+async function hydrateReleaseDetailIfNeeded(item) {
+  if (!item || !item._lite || !USE_SAME_ORIGIN_IMG_PROXY) return;
+  const key = String(item.url || item.id || '').trim();
+  if (!key) return;
+
+  let full = fullReleaseCache.get(key);
+  if (!full) {
+    full = await loadJsonSafe(`/api/release?id=${encodeURIComponent(key)}`, null);
+    if (full && typeof full === 'object' && !full.error) {
+      fullReleaseCache.set(key, full);
+    } else {
+      return;
+    }
+  }
+
+  // Merge full fields (tracklist, release_details, embeds, fan_reviews) while keeping any CMS overrides
+  const preserved = {
+    title: item._cmsEdited ? item.title : full.title,
+    summary: item._cmsEdited ? item.summary : full.summary,
+    image: item._cmsEdited ? item.image : full.image,
+    _pinned: item._pinned,
+    _cmsEdited: item._cmsEdited,
+    _cmsCustom: item._cmsCustom,
+  };
+  Object.assign(item, full, preserved, { _lite: false });
+
+  // Also update matching item in state.rawData.releases & state.data.releases
+  for (const list of [state.rawData.releases, state.data.releases]) {
+    if (!Array.isArray(list)) continue;
+    const hit = list.find((x) => x && (x.url === key || x.id === key));
+    if (hit && hit !== item) {
+      Object.assign(hit, full, preserved, { _lite: false });
+    }
+  }
+
+  // Re-render drawer if this item is still the active open item
+  const current = state.drawerList[state.drawerIndex];
+  if (current && (current.url === key || current.id === key)) {
+    renderDrawerContent();
+  }
+}
+
 function toTimestamp(iso) {
   if (!iso) return 0;
   const t = Date.parse(iso);
@@ -625,15 +720,14 @@ async function loadAllData({ force = false } = {}) {
   }
 
   if (state.tab === 'releases') {
-    const releasesP = loadJsonSafe('./data/releases.json', [], fetchOpts);
+    const releasesP = loadReleasesPage({ page: 1, size: RELEASES_PAGE_SIZE, q: state.search, force });
     const bgP = Promise.all([
       loadJsonSafe('./data/news.json', [], fetchOpts),
       loadJsonSafe('./data/flash.json', [], fetchOpts),
       loadJsonSafe('./data/reviews.json', [], fetchOpts),
     ]);
 
-    const releases = await releasesP;
-    state.rawData.releases = dedupeReleasesClient(Array.isArray(releases) ? releases : []);
+    await releasesP;
     applyCmsOverlay();
     render();
 
@@ -651,7 +745,7 @@ async function loadAllData({ force = false } = {}) {
     const bgP = Promise.all([
       loadJsonSafe('./data/news.json', [], fetchOpts),
       loadJsonSafe('./data/flash.json', [], fetchOpts),
-      loadJsonSafe('./data/releases.json', [], fetchOpts),
+      loadReleasesPage({ page: 1, size: RELEASES_PAGE_SIZE, force }),
     ]);
 
     const reviews = await reviewsP;
@@ -659,22 +753,21 @@ async function loadAllData({ force = false } = {}) {
     applyCmsOverlay();
     render();
 
-    const [rawNews, rawFlash, releases] = await bgP;
+    const [rawNews, rawFlash] = await bgP;
     applyNewsAndFlashPair(rawNews, rawFlash);
-    state.rawData.releases = dedupeReleasesClient(Array.isArray(releases) ? releases : []);
     applyCmsOverlay();
     render();
     writeFeedSessionCache();
     return;
   }
 
-  // Default home tab: prioritize news + flash first, then load releases + reviews in parallel
+  // Default home tab: prioritize news + flash first, then load 1 page of releases + reviews in parallel
   const primaryP = Promise.all([
     loadJsonSafe('./data/news.json', [], fetchOpts),
     loadJsonSafe('./data/flash.json', [], fetchOpts),
   ]);
   const secondaryP = Promise.all([
-    loadJsonSafe('./data/releases.json', [], fetchOpts),
+    loadReleasesPage({ page: 1, size: RELEASES_PAGE_SIZE, force }),
     loadJsonSafe('./data/reviews.json', [], fetchOpts),
   ]);
 
@@ -683,8 +776,7 @@ async function loadAllData({ force = false } = {}) {
   applyCmsOverlay();
   render();
 
-  const [releases, reviews] = await secondaryP;
-  state.rawData.releases = dedupeReleasesClient(Array.isArray(releases) ? releases : []);
+  const [, reviews] = await secondaryP;
   state.rawData.reviews = dedupeByUrl(Array.isArray(reviews) ? reviews : []);
   applyCmsOverlay();
   render();
@@ -1340,7 +1432,21 @@ function renderHomePage() {
         openDrawerWithList(fullForDrawer, Number(el.dataset.idx));
       });
     });
-    document.getElementById('loadMoreWrap').classList.add('is-hidden');
+    const loadMoreWrap = document.getElementById('loadMoreWrap');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    if (USE_SAME_ORIGIN_IMG_PROXY && state.releasesHasMore && !state.onlyBookmarked) {
+      loadMoreWrap.classList.remove('is-hidden');
+      if (loadMoreBtn) {
+        const loadedCount = state.data.releases.length;
+        const totalCount = Math.max(state.releasesTotal, loadedCount);
+        loadMoreBtn.disabled = Boolean(state.releasesLoadingMore);
+        loadMoreBtn.textContent = state.releasesLoadingMore
+          ? '正在加载更多专辑...'
+          : `加载更多专辑（已加载 ${loadedCount} / 共 ${totalCount} 张）`;
+      }
+    } else {
+      loadMoreWrap.classList.add('is-hidden');
+    }
     return;
   }
 
@@ -2290,6 +2396,10 @@ function openDrawerWithList(list, idx) {
   if (!Array.isArray(list) || idx < 0 || idx >= list.length) return;
   state.drawerList = list;
   state.drawerIndex = idx;
+  const targetItem = list[idx];
+  if (targetItem && targetItem._lite) {
+    hydrateReleaseDetailIfNeeded(targetItem);
+  }
   renderDrawerContent();
   const overlay = document.getElementById('drawerOverlay');
   const drawer = document.getElementById('detailDrawer');
@@ -2505,10 +2615,22 @@ document.getElementById('onlyMediaBtn')?.addEventListener('click', () => {
   render();
 });
 
+let releasesSearchTimer = null;
+function scheduleReleasesServerSearch() {
+  if (!USE_SAME_ORIGIN_IMG_PROXY || state.tab !== 'releases') return;
+  if (releasesSearchTimer) clearTimeout(releasesSearchTimer);
+  releasesSearchTimer = setTimeout(async () => {
+    await loadReleasesPage({ page: 1, size: RELEASES_PAGE_SIZE, q: state.search });
+    applyCmsOverlay();
+    render();
+  }, 240);
+}
+
 document.getElementById('searchInput')?.addEventListener('input', (e) => {
   state.search = e.target.value;
   state.visibleCount = PAGE_SIZE;
   render();
+  scheduleReleasesServerSearch();
 });
 
 document.getElementById('searchClear')?.addEventListener('click', () => {
@@ -2520,6 +2642,7 @@ document.getElementById('searchClear')?.addEventListener('click', () => {
   }
   state.visibleCount = PAGE_SIZE;
   render();
+  scheduleReleasesServerSearch();
 });
 
 document.getElementById('sortSelect')?.addEventListener('change', (e) => {
@@ -2528,7 +2651,25 @@ document.getElementById('sortSelect')?.addEventListener('change', (e) => {
   render();
 });
 
-document.getElementById('loadMoreBtn')?.addEventListener('click', () => {
+document.getElementById('loadMoreBtn')?.addEventListener('click', async () => {
+  if (state.tab === 'releases' && USE_SAME_ORIGIN_IMG_PROXY && state.releasesHasMore) {
+    if (state.releasesLoadingMore) return;
+    state.releasesLoadingMore = true;
+    render();
+    try {
+      await loadReleasesPage({
+        page: state.releasesPage + 1,
+        size: RELEASES_PAGE_SIZE,
+        q: state.releasesQuery || state.search,
+        append: true,
+      });
+      applyCmsOverlay();
+    } finally {
+      state.releasesLoadingMore = false;
+      render();
+    }
+    return;
+  }
   state.visibleCount += PAGE_SIZE;
   render();
 });
