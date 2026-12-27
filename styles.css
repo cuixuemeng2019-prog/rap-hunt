@@ -5155,6 +5155,16 @@ button:active:not(:disabled),
   opacity: 0.88;
 }
 
+.radio-now-tag.is-live-track {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+:root[data-theme="dark"] .radio-now-tag.is-live-track,
+html.dark .radio-now-tag.is-live-track {
+  color: #4ade80;
+}
+
 .radio-station-panel.is-minimized {
   width: 248px;
   padding: 9px 11px;

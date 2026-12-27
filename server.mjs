@@ -671,6 +671,133 @@ async function handleRadioStreamProxy(req, res, reqUrl) {
   }
 }
 
+const RADIO_NOW_CACHE = new Map();
+const RADIO_NOW_INFLIGHT = new Map();
+const RADIO_NOW_TTL_MS = 12 * 1000;
+
+function cleanIcyStreamTitle(raw) {
+  let s = String(raw || '').replace(/\0/g, '').trim();
+  if (!s) return '';
+  // Strip common station promo prefixes (e.g., Hot 108 app banner)
+  s = s.replace(/^We\s+UPDATED\s+Our\s+Free\s+App\s*-\s*Download\s+Now\s+[^\s-]+\s*-\s*/i, '');
+  s = s.replace(/\s{2,}/g, ' ').trim();
+  return s;
+}
+
+async function probeRadioIcyTitle(station) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  let reader = null;
+  try {
+    const upstream = await fetch(station.url, {
+      method: 'GET',
+      redirect: 'follow',
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36',
+        'Icy-MetaData': '1',
+      },
+    });
+    if (!upstream.ok || !upstream.body) return '';
+    const metaInt = Number.parseInt(upstream.headers.get('icy-metaint') || '', 10);
+    if (!Number.isFinite(metaInt) || metaInt <= 0 || metaInt > 262144) {
+      return '';
+    }
+
+    reader = upstream.body.getReader();
+    const chunks = [];
+    let totalBytes = 0;
+    let targetBytes = metaInt + 1;
+    let metaLen = -1;
+
+    while (totalBytes < targetBytes) {
+      const { value, done } = await reader.read();
+      if (done || !value) break;
+      chunks.push(Buffer.from(value));
+      totalBytes += value.byteLength;
+      if (metaLen < 0 && totalBytes >= metaInt + 1) {
+        const merged = Buffer.concat(chunks, totalBytes);
+        metaLen = merged[metaInt] * 16;
+        targetBytes = metaInt + 1 + metaLen;
+        if (metaLen === 0) break;
+      }
+    }
+
+    if (metaLen > 0 && totalBytes >= metaInt + 1 + metaLen) {
+      const merged = Buffer.concat(chunks, totalBytes);
+      const metaRaw = merged.subarray(metaInt + 1, metaInt + 1 + metaLen).toString('utf8');
+      const m = metaRaw.match(/StreamTitle='([\s\S]*?)';/i) || metaRaw.match(/StreamTitle='([^']*)'/i);
+      return cleanIcyStreamTitle(m ? m[1] : '');
+    }
+    return '';
+  } catch {
+    return '';
+  } finally {
+    clearTimeout(timer);
+    if (reader) {
+      try {
+        await reader.cancel();
+      } catch {
+        // ignore
+      }
+    }
+    try {
+      controller.abort();
+    } catch {
+      // ignore
+    }
+  }
+}
+
+async function handleRadioNowPlayingApi(req, res, reqUrl) {
+  const stationId = String(reqUrl.searchParams.get('station') || '').trim().toLowerCase();
+  const station = RADIO_STATIONS[stationId];
+  if (!station) {
+    res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*' });
+    res.end(JSON.stringify({ error: 'Unknown station' }));
+    return;
+  }
+
+  const now = Date.now();
+  const cached = RADIO_NOW_CACHE.get(stationId);
+  if (cached && now - cached.fetchedAt < RADIO_NOW_TTL_MS) {
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'public, max-age=10',
+      'Access-Control-Allow-Origin': '*',
+    });
+    res.end(JSON.stringify(cached.payload));
+    return;
+  }
+
+  let promise = RADIO_NOW_INFLIGHT.get(stationId);
+  if (!promise) {
+    promise = probeRadioIcyTitle(station)
+      .then((title) => {
+        const payload = {
+          station: stationId,
+          name: station.name,
+          title,
+          updatedAt: new Date().toISOString(),
+        };
+        RADIO_NOW_CACHE.set(stationId, { fetchedAt: Date.now(), payload });
+        return payload;
+      })
+      .finally(() => {
+        RADIO_NOW_INFLIGHT.delete(stationId);
+      });
+    RADIO_NOW_INFLIGHT.set(stationId, promise);
+  }
+
+  const payload = await promise;
+  res.writeHead(200, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'public, max-age=10',
+    'Access-Control-Allow-Origin': '*',
+  });
+  res.end(JSON.stringify(payload));
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const method = req.method || 'GET';
@@ -688,6 +815,10 @@ const server = http.createServer(async (req, res) => {
     }
     if (pathname === '/api/radio') {
       await handleRadioStreamProxy(req, res, reqUrl);
+      return;
+    }
+    if (pathname === '/api/radio/now') {
+      await handleRadioNowPlayingApi(req, res, reqUrl);
       return;
     }
     if (pathname === '/api/releases') {

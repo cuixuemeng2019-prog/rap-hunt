@@ -83,9 +83,67 @@
   let volume = typeof saved.volume === 'number' && saved.volume >= 0 && saved.volume <= 1 ? saved.volume : 0.85;
   let isMuted = Boolean(saved.muted);
   let pendingGestureResume = false;
+  let nowPlayingTrack = '';
+  let nowPlayingStationId = '';
+  let nowPlayingTimer = null;
 
   let cardEl = null;
   let audioEl = null;
+
+  function updateMediaSession(st) {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') {
+      return;
+    }
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: nowPlayingTrack || st.shortName,
+        artist: nowPlayingTrack ? st.shortName : st.tag,
+        album: 'DopeMusicCN · 24小时说唱电台',
+      });
+    } catch {
+      // ignore
+    }
+  }
+
+  async function fetchNowPlaying(stationId) {
+    if (!USE_RADIO_PROXY) return;
+    const reqStation = stationId || activeStationId;
+    try {
+      const resp = await fetch(`${window.location.origin}/api/radio/now?station=${encodeURIComponent(reqStation)}`, {
+        cache: 'no-store',
+      });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (reqStation !== activeStationId) return;
+      const nextTitle = String(data && data.title ? data.title : '').trim();
+      nowPlayingStationId = reqStation;
+      if (nextTitle !== nowPlayingTrack) {
+        nowPlayingTrack = nextTitle;
+        updateMediaSession(getStation(activeStationId));
+        updateUI();
+      }
+    } catch {
+      // ignore transient metadata errors
+    }
+  }
+
+  function startNowPlayingPolling(stationId) {
+    stopNowPlayingPolling();
+    if (!USE_RADIO_PROXY) return;
+    fetchNowPlaying(stationId);
+    nowPlayingTimer = window.setInterval(() => {
+      if (isPlaying || isBuffering) {
+        fetchNowPlaying(activeStationId);
+      }
+    }, 15000);
+  }
+
+  function stopNowPlayingPolling() {
+    if (nowPlayingTimer) {
+      window.clearInterval(nowPlayingTimer);
+      nowPlayingTimer = null;
+    }
+  }
 
   function setHeaderBtnState(expanded, playing) {
     const btn = document.getElementById('radioToggleBtn');
@@ -112,16 +170,19 @@
       isBuffering = false;
       isPlaying = true;
       saveState({ playing: true });
+      startNowPlayingPolling(activeStationId);
       updateUI();
     });
     audioEl.addEventListener('pause', () => {
       isBuffering = false;
       isPlaying = false;
+      stopNowPlayingPolling();
       updateUI();
     });
     audioEl.addEventListener('error', () => {
       isBuffering = false;
       isPlaying = false;
+      stopNowPlayingPolling();
       updateUI('频道连接波动，点击重试');
     });
     return audioEl;
@@ -144,7 +205,12 @@
 
   function startPlayback(stationId) {
     const st = getStation(stationId);
+    const stationChanged = activeStationId !== st.id;
     activeStationId = st.id;
+    if (stationChanged || nowPlayingStationId !== st.id) {
+      nowPlayingTrack = '';
+      nowPlayingStationId = st.id;
+    }
     const audio = ensureAudio();
     const nextUrl = getStreamUrl(st);
     const needSwitch = audio.dataset.stationId !== st.id || !audio.src;
@@ -164,23 +230,28 @@
       .then(() => {
         isBuffering = false;
         isPlaying = true;
+        updateMediaSession(st);
+        startNowPlayingPolling(st.id);
         updateUI();
       })
       .catch(() => {
         isBuffering = false;
         isPlaying = false;
+        stopNowPlayingPolling();
         updateUI('点击播放按钮开始收听');
         bindOneShotGestureResume();
       });
   }
 
   function stopPlayback({ clearSrc = false } = {}) {
+    stopNowPlayingPolling();
     if (!audioEl) return;
     audioEl.pause();
     if (clearSrc) {
       audioEl.removeAttribute('src');
       delete audioEl.dataset.stationId;
       audioEl.load();
+      nowPlayingTrack = '';
     }
     isBuffering = false;
     isPlaying = false;
@@ -214,7 +285,12 @@
     const nameEl = cardEl.querySelector('.radio-now-name');
     const tagEl = cardEl.querySelector('.radio-now-tag');
     if (nameEl) nameEl.textContent = st.shortName;
-    if (tagEl) tagEl.textContent = st.tag;
+    if (tagEl) {
+      const hasLiveTrack = Boolean(isPlaying && nowPlayingTrack && nowPlayingStationId === st.id);
+      tagEl.textContent = hasLiveTrack ? `♪ ${nowPlayingTrack}` : st.tag;
+      tagEl.title = hasLiveTrack ? nowPlayingTrack : st.tag;
+      tagEl.classList.toggle('is-live-track', hasLiveTrack);
+    }
 
     const playBtn = cardEl.querySelector('.radio-play-btn');
     if (playBtn) {
