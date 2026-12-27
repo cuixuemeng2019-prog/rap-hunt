@@ -76,7 +76,7 @@
 
   const saved = loadState();
   let isOpen = true;
-  let isMinimized = saved.playing === true && saved.minimized === false ? false : true;
+  let isMinimized = true;
   let isPlaying = false;
   let isBuffering = false;
   let activeStationId = getStation(saved.stationId).id;
@@ -381,9 +381,26 @@
       if (isPlaying || isBuffering) {
         stopPlayback({ clearSrc: false });
       } else {
+        if (isMinimized) {
+          isMinimized = false;
+          saveState({ open: true, minimized: false });
+        }
         startPlayback(activeStationId);
       }
     });
+
+    const expandAndPlayIfMinimized = () => {
+      if (!isMinimized) return;
+      isOpen = true;
+      isMinimized = false;
+      saveState({ open: true, minimized: false });
+      updateUI();
+      if (!isPlaying && !isBuffering) {
+        startPlayback(activeStationId);
+      }
+    };
+    card.querySelector('.radio-now-text')?.addEventListener('click', expandAndPlayIfMinimized);
+    card.querySelector('.radio-live-pill')?.addEventListener('click', expandAndPlayIfMinimized);
 
     card.querySelector('.radio-panel-min')?.addEventListener('click', () => {
       isMinimized = !isMinimized;
@@ -429,16 +446,6 @@
     return card;
   }
 
-  function openCard({ autoPlay = true } = {}) {
-    ensureCard();
-    isOpen = true;
-    saveState({ open: true, minimized: isMinimized });
-    updateUI();
-    if (autoPlay && !isPlaying && !isBuffering) {
-      startPlayback(activeStationId);
-    }
-  }
-
   function toggleCard() {
     ensureCard();
     if (!isOpen || isMinimized) {
@@ -461,11 +468,6 @@
     radioBtn.addEventListener('click', toggleCard);
   }
 
-  // Mount minimized in bottom-right on entry; resume playback if user was already listening
+  // Always mount minimized in bottom-right on entry without auto-playing; user click expands & plays
   ensureCard();
-  if (saved.playing === true) {
-    window.setTimeout(() => {
-      openCard({ autoPlay: true });
-    }, 80);
-  }
 })();
