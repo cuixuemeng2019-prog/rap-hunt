@@ -1,5 +1,79 @@
 [
   {
+    "id": "https://www.rollingstone.com/?p=1235683622",
+    "title": "Frank Ocean 发布全新未命名圣诞单曲，Taylor Russell 献声语音留言",
+    "url": "https://www.rollingstone.com/music/music-news/frank-ocean-new-christmas-song-taylor-russell-1235683622/",
+    "source": "Rolling Stone",
+    "published_at": "2026-12-27T12:33:54+00:00",
+    "summary": "Frank Ocean 在社交媒体惊喜释出一首 Lo-fi 风格的圣诞新单，歌曲开头由据传将出演其电影处女作的女演员 Taylor Russell 提供语音留言。",
+    "image": "https://www.rollingstone.com/wp-content/uploads/2025/04/frank-ocean-classical-covers.jpg?w=1600&h=900&crop=1",
+    "content_blocks": [
+      {
+        "type": "heading",
+        "content": "新单发布与 Taylor Russell 的献声"
+      },
+      {
+        "type": "text",
+        "content": "Frank Ocean 于周日凌晨在 Instagram 上分享了一首未定名的圣诞新单，并附带了一段自己驾车的 grainy 质感视频。歌曲开头是一段女演员 Taylor Russell 的语音留言，她向对方表达了节日祝福并说道“抱歉我总是迟到”。Frank Ocean 的发言人已向 Rolling Stone 确认该声音确实属于 Taylor Russell。歌词中探讨了无法与爱人共度假日的痛苦，而 Russell 在歌词文本中被简单署名为“Taylor”。"
+      },
+      {
+        "type": "heading",
+        "content": "电影项目动态与背景关联"
+      },
+      {
+        "type": "text",
+        "content": "此前有报道指出 Taylor Russell 将出演 Frank Ocean 执导并编剧的首部剧情长片，该片目前片名未公开，由 David Jonsson 主演并在墨西哥城拍摄。尽管关于这首新歌是否与电影相关尚无官方定论，但两人的合作早有渊源。此前 Russell 曾在 2019 年电影《Waves》中与 Lucas Hedges 一起在 Frank Ocean 的音乐伴随下完成公路旅行的经典场景。"
+      }
+    ],
+    "category": "news",
+    "tags": [
+      "Single"
+    ],
+    "source_type": "media",
+    "image_type": "article",
+    "title_en": "Frank Ocean Shares Rare New Song That Opens With a Voicemail From Taylor Russell",
+    "summary_en": "A rep for Ocean confirmed to Rolling Stone that the actress, who’s reportedly starring in his first feature film, is the “Taylor” heard on the track",
+    "raw_en_blocks": [
+      {
+        "type": "text",
+        "content": "In the wee hours of Sunday morning, Frank Ocean shared a new song via a post on Instagram . The track, which as of this writing doesn’t have a title, is a Christmas song. A rep for Ocean confirmed to Rolling Stone that the voice at the beginning of the record belongs to actress Taylor Russell."
+      },
+      {
+        "type": "text",
+        "content": "“Sorry i’m always late,” Russell says at the top of the record, after wishing someone a happy new year, a merry Christmas and a happy anniversary. In the clip, five minutes and 52 seconds of grainy footage shot from the passenger side of a car, Ocean, in a plaid shirt, sings along as he drives."
+      },
+      {
+        "type": "text",
+        "content": "Ocean sings over a sparse, lo-fi acoustic guitar, near whispering about a lover who won’t let him meet their family for the holidays and the pain of trying to love those who aren’t interested in receiving love. In the caption of the post, where Ocean’s transcribed the lyrics, Russell is credited simply as “Taylor.” News of her involvement in Ocean’s forthcoming feature film came by way of a July 2025 Deadline story about the Bones and All star exiting Michael B. Jordan’s remake of The Thomas Crown Affair ."
+      },
+      {
+        "type": "text",
+        "content": "Ocean wrote and directed the film, in which he’s also rumored to star. Its title remains unknown. In January 2025, Variety reported that Industry ’s David Jonsson had landed the lead and that filming was underway in Mexico City. “I’m working with someone who is risking something,” Jonsson told GQ last year."
+      },
+      {
+        "type": "text",
+        "content": "Asked whether the song was connected to the film, Ocean’s rep had no further information to share."
+      },
+      {
+        "type": "text",
+        "content": "Earlier this month, rumors circulated that Ocean planned to release both the film and a new album on Christmas Day. On Dec. 18, Ocean posted a photo of a rosebush bearing a sign that read “Remember Me.” Around the same time, a listing for “Untitled A24 (12/25/26)” had turned up on AMC Theatres’ website. The mystery movie, a source close to A24 told IndieWire , was Jesse Eisenberg’s The Debut , which was expanding to more theaters for the holiday."
+      },
+      {
+        "type": "text",
+        "content": "There’s precedent, of course, for Ocean releasing music on Christmas. In 2021, on a special Christmas Day episode of his Apple Music show, Blonded Radio , Ocean shared nearly nine minutes of himself rapping over a piano, most of it recorded in one take."
+      },
+      {
+        "type": "text",
+        "content": "One of the more memorable uses of a song from Blonde , Ocean’s last studio album, which turned 10 in August, was in Trey Edward Shults’ 2019 film Waves . “Seigfried” plays as Russell and Lucas Hedges take a road trip."
+      },
+      {
+        "type": "text",
+        "content": "In a 2020 interview with Wonderland , Russell recalled her excitement at the prospect of Shults getting the rights to the music he’d written into the script. “I mean even if it’s just singing along with Frank Ocean on a car ride.”"
+      }
+    ],
+    "editorial_mode": "distilled_v1"
+  },
+  {
     "id": "https://allhiphop.com/?p=6178625",
     "title": "超级碗中场秀临近带动流量，Jay-Z Spotify 月度听众数突破 537 万",
     "url": "https://allhiphop.com/news/jay-zs-spotify-audience-climbs-to-53-7-million-as-halftime-debut-nears/",
@@ -4589,76 +4663,6 @@
       {
         "type": "text",
         "content": "ThreeSixty offers men ages 18 to 21 access to one-on-one coaching, help with legal issues and support after leaving jail."
-      }
-    ],
-    "editorial_mode": "distilled_v1"
-  },
-  {
-    "id": "https://allhiphop.com/?p=6177950",
-    "title": "Killer Mike 坦言在《Ric Flair》爆红前曾萌生退意",
-    "url": "https://allhiphop.com/news/killer-mike-nearly-quit-rap-ric-flair-management/",
-    "source": "AllHipHop",
-    "published_at": "2026-12-25T09:00:00+00:00",
-    "summary": "Killer Mike 在播客节目中回顾了 2011 年单曲《Ric Flair》发布前的职业低谷，并分享了当时更换经纪人及与制作人 El-P 合作的关键转折。",
-    "image": "https://allhiphop.com/wp-content/uploads/2024/02/Killer-Mike-1-1200x675.jpg",
-    "content_blocks": [
-      {
-        "type": "heading",
-        "content": "险些放弃的职业十字路口"
-      },
-      {
-        "type": "text",
-        "content": "Killer Mike 在自己的播客节目 Conversate with Killer Mike 中与音乐经理人 Chioke “Stretch” McCoy 展开对话，回顾了他在 2011 年单曲《Ric Flair》取得成功前所面临的巨大压力。他坦言当时由于经纪人安排不再适合自己的发展野心，曾一度萌生退意。在妻子和朋友的鼓励下，他最终决定更换经纪团队，投向音乐高管 Will Bronson 的麾下。"
-      },
-      {
-        "type": "heading",
-        "content": "从转折点到斩获格莱美"
-      },
-      {
-        "type": "text",
-        "content": "2011 年推出的《Ric Flair》（收录于专辑 PL3DGE）成为了 Killer Mike 职业生涯的重要突破口，不仅登上 Rolling Stone 的年度榜单，还让他与这位传奇摔角手结下友谊。随后，在 Cartoon Network 的 Jason DeMarco 牵线搭桥下，他结识了来自布鲁克林的制作人 El-P 并合作了专辑 R.A.P. Music，两人随后组建了 Run The Jewels。Killer Mike 早在 2003 年就凭客串 OutKast 的《The Whole World》赢得首座格莱美，并在 2024 年凭借个人专辑 Michael 及单曲《Scientists & Engineers》再斩获三座格莱美奖。"
-      }
-    ],
-    "category": "news",
-    "tags": [
-      "资讯"
-    ],
-    "source_type": "media",
-    "image_type": "article",
-    "title_en": "Killer Mike Reveals He Nearly Quit Rap Before “Ric Flair” Took Off",
-    "summary_en": "Killer Mike remembers a tough choice over his management and the Ric Flair track that gave his career a welcome boost.",
-    "raw_en_blocks": [
-      {
-        "type": "text",
-        "content": "Killer Mike revisited a crossroads in his career when his management arrangement no longer fit his ambitions in Hip-Hop. He discussed the pressures he faced before the success of his 2011 song “Ric Flair” with music manager Chioke “Stretch” McCoy on his podcast Conversate with Killer Mike . “I remember wanting to give up,” Killer Mike said as they reflected on his partnership with music executive Will Bronson."
-      },
-      {
-        "type": "text",
-        "content": "Before Bronson took on his management, Killer Mike had been relying on a man who knew one of his relatives. Killer Mike explained he “kept that person attached kind of out of loyalty for friends and family versus the right thing to do.”"
-      },
-      {
-        "type": "text",
-        "content": "Killer Mike wanted Bronson to represent him but recalled that neither man wanted to force a change in his existing arrangement. Stretch urged Bronson to work through the situation while the Atlanta rapper’s wife pushed him to make the move."
-      },
-      {
-        "type": "text",
-        "content": "Stretch knew Bronson’s approach firsthand because their working relationship grew out of an independent distribution deal for Bay Area rapper Mistah F.A.B. at SMC Recordings. He explained that people close to an artist can still offer valuable company on the road without necessarily having the skills to handle every business responsibility."
-      },
-      {
-        "type": "text",
-        "content": "Killer Mike recalled an early career breakthrough with Bronson after I Pledge Allegiance to the Grind II , when they worked on “Ric Flair” for PL3DGE . He remembered Rolling Stone putting the song on its year-end list and later described shooting the song’s video in Los Angeles."
-      },
-      {
-        "type": "text",
-        "content": "His next solo album was 2012’s R.A.P. Music , which Brooklyn rapper and producer El-P produced after the two were introduced by Cartoon Network’s Jason DeMarco. Their collaboration continued when they formed Run The Jewels and released their debut as a duo in 2013."
-      },
-      {
-        "type": "text",
-        "content": "Killer Mike won his first Grammy in 2003 for his appearance on OutKast’s “The Whole World.” He collected three more Grammy wins in 2024 , for his solo album Michael and the track “Scientists & Engineers” featuring André 3000, Future and Eryn Allen Kane."
-      },
-      {
-        "type": "text",
-        "content": "Killer Mike also told Stretch that his 2011 track eventually led to a friendship with the wrestling star Ric Flair himself."
       }
     ],
     "editorial_mode": "distilled_v1"

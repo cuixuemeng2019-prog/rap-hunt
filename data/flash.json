@@ -1,5 +1,76 @@
 [
   {
+    "id": "https://x.com/2Cool2Blog/status/2137170549776281954",
+    "title": "Tafia 携手 DJ Khaled 和 Rick Ross 推出 “Good at it” Remix",
+    "url": "https://x.com/2Cool2Blog/status/2137170549776281954",
+    "source": "@2Cool2Blog",
+    "source_type": "x",
+    "published_at": "2026-12-27T12:55:40+00:00",
+    "summary": "Tafia 邀请了 DJ Khaled 和 Rick Ross 合作推出 “Good at it” 的混音版本。",
+    "image": "https://pbs.twimg.com/media/HajAqE8W4AAL8Wo.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Tafia 携手 DJ Khaled 和 Rick Ross 推出 “Good at it” Remix 👀",
+        "content_en": "Tafia gets DJ Khaled & Rick Ross for the “Good at it” remix 👀"
+      },
+      {
+        "type": "text",
+        "content": "听起来怎么样呢 ??",
+        "content_en": "how is it sounding ??"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HajAqE8W4AAL8Wo.jpg",
+        "alt": "@2Cool2Blog 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "2Cool2Blog",
+    "likes": 1,
+    "retweets": 1,
+    "replies": 0,
+    "engagement": 3,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
+    "title_en": "Tafia gets DJ Khaled & Rick Ross for the “Good at it” remix 👀 how is it sounding ??",
+    "summary_en": "Tafia gets DJ Khaled & Rick Ross for the “Good at it” remix 👀 how is it sounding ??"
+  },
+  {
+    "id": "https://x.com/RollingStone/status/2137167836736893164",
+    "title": "Frank Ocean 时隔近七年通过 Instagram 发布新歌",
+    "url": "https://x.com/RollingStone/status/2137167836736893164",
+    "source": "@RollingStone",
+    "source_type": "x",
+    "published_at": "2026-12-27T12:44:53+00:00",
+    "summary": "距离上一张单曲发行近七年后，Frank Ocean 在 Instagram 上分享了一首新歌，开场带有据传将出演其新片的 Taylor Russell 的语音留言。",
+    "image": "https://cdn-images.dzcdn.net/images/artist/882155c08dc31d6464d6d580083c968c/1000x1000-000000-80-0-0.jpg",
+    "image_type": "artist_photo",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "在距离上一张单曲发行近七年之际，Frank Ocean 在 Instagram 上分享了一首新歌。歌曲以 Taylor Russell 的语音留言开场，据悉她将出演 Frank Ocean 即将上映的电影。",
+        "content_en": "Nearly seven years after his last singles, Frank Ocean has shared a new song on Instagram. It opens with a voicemail from Taylor Russell, who’s reportedly starring in his upcoming film."
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Rolling Stone",
+    "likes": 18,
+    "retweets": 3,
+    "replies": 1,
+    "engagement": 24,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
+    "title_en": "Nearly seven years after his last singles, Frank Ocean has shared a new song on Instagram.",
+    "summary_en": "Nearly seven years after his last singles, Frank Ocean has shared a new song on Instagram. It opens with a voicemail from Taylor Russell, who’s reportedly starring in his upcoming film. https://www.rollingstone.com/music"
+  },
+  {
     "id": "https://x.com/RedMedia_us/status/2137146061684666778",
     "title": "距离上一张专辑十年后，Frank Ocean 在 Instagram 上发布了新歌",
     "url": "https://x.com/RedMedia_us/status/2137146061684666778",
@@ -33,10 +104,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 26,
-    "retweets": 5,
+    "likes": 55,
+    "retweets": 9,
     "replies": 0,
-    "engagement": 36,
+    "engagement": 73,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Frank Ocean has released a new song on Instagram 10 years after his last album.",
     "summary_en": "Frank Ocean has released a new song on Instagram 10 years after his last album."
@@ -73,10 +144,10 @@
       "X快讯"
     ],
     "author_name": "OnThinIce",
-    "likes": 508,
-    "retweets": 33,
+    "likes": 569,
+    "retweets": 37,
     "replies": 2,
-    "engagement": 574,
+    "engagement": 643,
     "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
     "quote": {
       "author_name": "OnThinIce",
@@ -155,10 +226,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 9,
+    "likes": 11,
     "retweets": 2,
     "replies": 0,
-    "engagement": 13,
+    "engagement": 15,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Justin Timberlake Says He Won’t Do Another World Tour to Focus on Family",
     "summary_en": "Justin Timberlake Says He Won’t Do Another World Tour to Focus on Family"
@@ -191,10 +262,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 13,
+    "likes": 15,
     "retweets": 2,
     "replies": 0,
-    "engagement": 17,
+    "engagement": 19,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Paul Wall Jokes He 'Just Barely Found Out' He's White in Response to Fan’s Group Chat",
     "summary_en": "Paul Wall Jokes He 'Just Barely Found Out' He's White in Response to Fan’s Group Chat"
@@ -227,10 +298,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 526,
-    "retweets": 39,
-    "replies": 10,
-    "engagement": 604,
+    "likes": 642,
+    "retweets": 51,
+    "replies": 11,
+    "engagement": 744,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Doja Cat can't get enough of Megan Thee Stallion's 'Thin Ice' 😀.",
     "summary_en": "Doja Cat can't get enough of Megan Thee Stallion's 'Thin Ice' 😀. She kept slowing it down to watch the twerk part 😭"
@@ -263,10 +334,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 2197,
-    "retweets": 269,
+    "likes": 2398,
+    "retweets": 281,
     "replies": 38,
-    "engagement": 2735,
+    "engagement": 2960,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Doja Cat's 'GIRLJUNK MIXTAPE' has reached #1 on US iTunes.",
     "summary_en": "Doja Cat's 'GIRLJUNK MIXTAPE' has reached #1 on US iTunes."
@@ -299,10 +370,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 1659,
-    "retweets": 104,
-    "replies": 37,
-    "engagement": 1867,
+    "likes": 1860,
+    "retweets": 120,
+    "replies": 39,
+    "engagement": 2100,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Boosie’s family gifted him a gas tank to make sure he never runs out of gas again 👀😂",
     "summary_en": "Boosie’s family gifted him a gas tank to make sure he never runs out of gas again 👀😂"
@@ -387,10 +458,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 448,
-    "retweets": 53,
+    "likes": 491,
+    "retweets": 58,
     "replies": 4,
-    "engagement": 554,
+    "engagement": 607,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "quote": {
       "author_name": "NFR Podcast",
@@ -442,10 +513,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 401,
-    "retweets": 27,
-    "replies": 4,
-    "engagement": 455,
+    "likes": 448,
+    "retweets": 30,
+    "replies": 6,
+    "engagement": 508,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Travis Scott & Cactus Jack's 'JACKBOYS' dropped 7 years ago today🔥🌵",
     "summary_en": "Travis Scott & Cactus Jack's 'JACKBOYS' dropped 7 years ago today🔥🌵"
@@ -524,10 +595,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 341,
-    "retweets": 36,
+    "likes": 361,
+    "retweets": 38,
     "replies": 6,
-    "engagement": 413,
+    "engagement": 437,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Travis Scott / Cactus Jack — JACKBOYS 💿 7 years ago today…",
     "summary_en": "Travis Scott / Cactus Jack — JACKBOYS 💿 7 years ago today…"
@@ -589,10 +660,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 712,
-    "retweets": 80,
-    "replies": 24,
-    "engagement": 872,
+    "likes": 759,
+    "retweets": 86,
+    "replies": 25,
+    "engagement": 931,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "7 years ago today, Travis Scott & Cactus Jack dropped 'JACKBOYS' 🌵 Favorite tracks on the pr...",
     "summary_en": "7 years ago today, Travis Scott & Cactus Jack dropped 'JACKBOYS' 🌵 Favorite tracks on the project?"
@@ -661,10 +732,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 11,
-    "retweets": 3,
+    "likes": 13,
+    "retweets": 4,
     "replies": 1,
-    "engagement": 17,
+    "engagement": 21,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Westside Gunn Says It’s His ‘Last Time Trolling’ After Trading Shots With Freddie Gibbs",
     "summary_en": "Westside Gunn Says It’s His ‘Last Time Trolling’ After Trading Shots With Freddie Gibbs"
@@ -691,10 +762,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 157,
-    "retweets": 12,
-    "replies": 43,
-    "engagement": 181,
+    "likes": 179,
+    "retweets": 14,
+    "replies": 45,
+    "engagement": 207,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "What's the best R&B track from Justin Bieber ?",
     "summary_en": "What's the best R&B track from Justin Bieber ?"
@@ -721,10 +792,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 88,
+    "likes": 92,
     "retweets": 3,
     "replies": 7,
-    "engagement": 94,
+    "engagement": 98,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Doja Cat just surprise-dropped a 20-track mixtape made entirely of leaks.",
     "summary_en": "Doja Cat just surprise-dropped a 20-track mixtape made entirely of leaks. Here's the story behind GIRLJUNK 🧵 (1/5)"
@@ -767,10 +838,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 303,
-    "retweets": 25,
+    "likes": 332,
+    "retweets": 27,
     "replies": 5,
-    "engagement": 353,
+    "engagement": 386,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "“That’s the most important thing.",
     "summary_en": "“That’s the most important thing. Like, I want you to cry. I really want to get in there.” Olivia Dean speaks on the importance of making people feel something through her music and embracing her place in pop music. Via:"
@@ -803,10 +874,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 85,
+    "likes": 88,
     "retweets": 7,
-    "replies": 3,
-    "engagement": 99,
+    "replies": 4,
+    "engagement": 102,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Nine Vicious teases new snippet with Ye production‼️🔥",
     "summary_en": "Nine Vicious teases new snippet with Ye production‼️🔥"
@@ -844,10 +915,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 84,
+    "likes": 94,
     "retweets": 11,
     "replies": 2,
-    "engagement": 106,
+    "engagement": 116,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "8 years ago this month… Nardwuar knew too much and Lil Uzi Vert really sprinted away mid-int...",
     "summary_en": "8 years ago this month… Nardwuar knew too much and Lil Uzi Vert really sprinted away mid-interview 😭"
@@ -882,10 +953,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 804,
-    "retweets": 65,
+    "likes": 830,
+    "retweets": 67,
     "replies": 9,
-    "engagement": 934,
+    "engagement": 964,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Drake was the most-streamed artist on US Spotify on Christmas Eve.",
     "summary_en": "Drake was the most-streamed artist on US Spotify on Christmas Eve. 🎄 Drake Bing Crosby Ariana Grande Frank Sinatra Michael Bublé Nat King Cole Olivia Rodrigo Taylor Swift Mariah Carey Don Toliver via @chartdata"
@@ -918,10 +989,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 1617,
-    "retweets": 84,
-    "replies": 31,
-    "engagement": 1785,
+    "likes": 1798,
+    "retweets": 91,
+    "replies": 32,
+    "engagement": 1980,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Young Thug performing in Dubai",
     "summary_en": "Young Thug performing in Dubai"
@@ -954,10 +1025,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 2897,
-    "retweets": 124,
-    "replies": 55,
-    "engagement": 3145,
+    "likes": 3110,
+    "retweets": 131,
+    "replies": 59,
+    "engagement": 3372,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Polo G mom says he went downhill after his sister stopped being his manager",
     "summary_en": "Polo G mom says he went downhill after his sister stopped being his manager"
@@ -990,10 +1061,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 536,
-    "retweets": 49,
-    "replies": 17,
-    "engagement": 634,
+    "likes": 573,
+    "retweets": 52,
+    "replies": 19,
+    "engagement": 677,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "DaBaby shows off the outfit he put together with the Christmas edition G-Unit sneakers",
     "summary_en": "DaBaby shows off the outfit he put together with the Christmas edition G-Unit sneakers"
@@ -1026,10 +1097,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 1209,
-    "retweets": 97,
+    "likes": 1280,
+    "retweets": 101,
     "replies": 14,
-    "engagement": 1403,
+    "engagement": 1482,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Doja Cat vibing to Don Toliver’s “Party With The Boys” on Twitch.",
     "summary_en": "Doja Cat vibing to Don Toliver’s “Party With The Boys” on Twitch."
@@ -1066,10 +1137,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 428,
-    "retweets": 16,
+    "likes": 448,
+    "retweets": 17,
     "replies": 36,
-    "engagement": 460,
+    "engagement": 482,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Some “Perfect” Albums, according to Ant 💿 Imaginal Disk — Magdalena Bay 💿 Lahai — Sampha 💿 A...",
     "summary_en": "Some “Perfect” Albums, according to Ant 💿 Imaginal Disk — Magdalena Bay 💿 Lahai — Sampha 💿 Alfredo — Freddie Gibbs & The Alchemist 💿 Hurry Up Tomorrow — The Weeknd 💿 1999 — Joey Bada$$ 💿 What’s Going On — Marvin Gaye 💿 L"
@@ -1107,10 +1178,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 333,
-    "retweets": 23,
+    "likes": 349,
+    "retweets": 24,
     "replies": 9,
-    "engagement": 379,
+    "engagement": 397,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Doja Cat revealed that she recorded her verses for “sweet n salty” while drunk just a few da...",
     "summary_en": "Doja Cat revealed that she recorded her verses for “sweet n salty” while drunk just a few days ago. via Twitch"
@@ -1184,10 +1255,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 1519,
-    "retweets": 111,
+    "likes": 1544,
+    "retweets": 115,
     "replies": 42,
-    "engagement": 1741,
+    "engagement": 1774,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "NEW NINE VICIOUS SNIPPET 🚨 ▫️ Produced by Ye, 406ahmad, and Sheffmade",
     "summary_en": "NEW NINE VICIOUS SNIPPET 🚨 ▫️ Produced by Ye, 406ahmad, and Sheffmade"
@@ -1224,10 +1295,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 411,
-    "retweets": 52,
-    "replies": 19,
-    "engagement": 515,
+    "likes": 438,
+    "retweets": 53,
+    "replies": 22,
+    "engagement": 544,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "quote": {
       "author_name": "Fan | IT’S BARBIE BITCH 🎀",
@@ -1329,10 +1400,10 @@
       "X快讯"
     ],
     "author_name": "Rap-Up",
-    "likes": 41,
+    "likes": 42,
     "retweets": 5,
     "replies": 0,
-    "engagement": 51,
+    "engagement": 52,
     "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
     "title_en": "Young Thug took it back to a classic in Dubai, performing \"Lifestyle\" at Club BLU and the wh...",
     "summary_en": "Young Thug took it back to a classic in Dubai, performing \"Lifestyle\" at Club BLU and the whole room was locked in. Is \"Lifestyle\" still Thug's most timeless record?"
@@ -1447,10 +1518,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 480,
-    "retweets": 30,
-    "replies": 173,
-    "engagement": 540,
+    "likes": 501,
+    "retweets": 31,
+    "replies": 177,
+    "engagement": 563,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "What’s Kendrick Lamar’s best verse of all time?",
     "summary_en": "What’s Kendrick Lamar’s best verse of all time?"
@@ -1489,10 +1560,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 889,
-    "retweets": 29,
+    "likes": 906,
+    "retweets": 30,
     "replies": 9,
-    "engagement": 947,
+    "engagement": 966,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "Don Toliver’s ‘NITROUS’ reclaims the #1 spot on US Apple Music as Christmas music starts to...",
     "summary_en": "Don Toliver’s ‘NITROUS’ reclaims the #1 spot on US Apple Music as Christmas music starts to slow down 🤯"
@@ -1530,10 +1601,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 1284,
-    "retweets": 59,
-    "replies": 29,
-    "engagement": 1402,
+    "likes": 1333,
+    "retweets": 61,
+    "replies": 30,
+    "engagement": 1455,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Polo G’s mom accuses his sister of being jealous of him and says he fell off after she stopp...",
     "summary_en": "Polo G’s mom accuses his sister of being jealous of him and says he fell off after she stopped managing him: “This n*gga a streamer now.” 👀"
@@ -1577,10 +1648,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 216,
+    "likes": 225,
     "retweets": 10,
     "replies": 5,
-    "engagement": 236,
+    "engagement": 245,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Four rap albums occupied the Top 10 on US Apple Music on Christmas Day‼️🎄 ▪️#1 Don Toliver —...",
     "summary_en": "Four rap albums occupied the Top 10 on US Apple Music on Christmas Day‼️🎄 ▪️#1 Don Toliver — NITROUS ▪️#4 Jeezy — Abominable ▪️#6 Lil Baby — FRESH (Deluxe) ▪️#9 Drake — HABIBTI (FOMO)"
@@ -1690,10 +1761,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 702,
+    "likes": 721,
     "retweets": 69,
-    "replies": 17,
-    "engagement": 840,
+    "replies": 18,
+    "engagement": 859,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "50 Cent outside with A Boogie",
     "summary_en": "50 Cent outside with A Boogie"
@@ -1798,10 +1869,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 1296,
-    "retweets": 69,
-    "replies": 70,
-    "engagement": 1434,
+    "likes": 1359,
+    "retweets": 75,
+    "replies": 71,
+    "engagement": 1509,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "DaBaby says his restaurant made $500K in its first 30 days despite the backlash over his $45...",
     "summary_en": "DaBaby says his restaurant made $500K in its first 30 days despite the backlash over his $45 waffle meal"
@@ -1834,10 +1905,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 892,
-    "retweets": 45,
-    "replies": 19,
-    "engagement": 982,
+    "likes": 919,
+    "retweets": 49,
+    "replies": 20,
+    "engagement": 1017,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "NoLimit Kyro says he wouldn't let anything happen to G Herbo despite them not speaking after...",
     "summary_en": "NoLimit Kyro says he wouldn't let anything happen to G Herbo despite them not speaking after inmates asked if he would let him get j*mped in front of him."
@@ -1912,10 +1983,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 126,
+    "likes": 133,
     "retweets": 9,
     "replies": 1,
-    "engagement": 144,
+    "engagement": 151,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "NoLimit Kyro says he wouldn't let anything happen to G Herbo despite them not speaking after...",
     "summary_en": "NoLimit Kyro says he wouldn't let anything happen to G Herbo despite them not speaking after inmates asked if he would let him get j*mped in front of him. 👀"
@@ -1993,10 +2064,10 @@
       "X快讯"
     ],
     "author_name": "OnThinIce",
-    "likes": 76,
-    "retweets": 3,
-    "replies": 4,
-    "engagement": 82,
+    "likes": 82,
+    "retweets": 4,
+    "replies": 5,
+    "engagement": 90,
     "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
     "title_en": "FREDDIE GIBBS NEW SNIPPET! 🚨",
     "summary_en": "FREDDIE GIBBS NEW SNIPPET! 🚨"
@@ -2034,10 +2105,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 966,
-    "retweets": 70,
+    "likes": 988,
+    "retweets": 71,
     "replies": 6,
-    "engagement": 1106,
+    "engagement": 1130,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Interviewer Jazzy’s World was brought to tears after she met with SZA 🙏 “When you meet your...",
     "summary_en": "Interviewer Jazzy’s World was brought to tears after she met with SZA 🙏 “When you meet your favorite artist & she’s everything you imagined she would be.”"
@@ -2070,10 +2141,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 189,
+    "likes": 190,
     "retweets": 15,
-    "replies": 12,
-    "engagement": 219,
+    "replies": 13,
+    "engagement": 220,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "BLP Kosher debuts new hairstyle in new single “Lake Placid” 🔥",
     "summary_en": "BLP Kosher debuts new hairstyle in new single “Lake Placid” 🔥"
@@ -2106,10 +2177,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 1845,
-    "retweets": 197,
+    "likes": 1953,
+    "retweets": 205,
     "replies": 22,
-    "engagement": 2239,
+    "engagement": 2363,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Ye playing “Through The Wire” for Pharrell for the first time 🔥",
     "summary_en": "Ye playing “Through The Wire” for Pharrell for the first time 🔥"
@@ -2136,10 +2207,10 @@
       "X快讯"
     ],
     "author_name": "Rolling Stone",
-    "likes": 221,
+    "likes": 224,
     "retweets": 32,
     "replies": 11,
-    "engagement": 285,
+    "engagement": 288,
     "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
     "title_en": "On the day after Christmas, Doja Cat surprise released her 'Girljunk Mixtape,' a collection...",
     "summary_en": "On the day after Christmas, Doja Cat surprise released her 'Girljunk Mixtape,' a collection of 20 unreleased tracks https://www.rollingstone.com/music/music-news/doja-cat-surprise-releases-girljunk-mixtape-1235683558/"
@@ -2183,10 +2254,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 925,
-    "retweets": 67,
-    "replies": 19,
-    "engagement": 1059,
+    "likes": 949,
+    "retweets": 68,
+    "replies": 18,
+    "engagement": 1085,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Drake was the most-streamed artist on Spotify in four major music markets in 2026: 👀 🇺🇸 Unit...",
     "summary_en": "Drake was the most-streamed artist on Spotify in four major music markets in 2026: 👀 🇺🇸 United States 🇨🇦 Canada 🇬🇧 United Kingdom 🇦🇺 Australia"
@@ -2259,10 +2330,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 3827,
-    "retweets": 352,
-    "replies": 73,
-    "engagement": 4531,
+    "likes": 3889,
+    "retweets": 361,
+    "replies": 74,
+    "engagement": 4611,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "FREDDIE GIBBS 🚨 NEW SNIPPET 🔊",
     "summary_en": "FREDDIE GIBBS 🚨 NEW SNIPPET 🔊"
@@ -2354,10 +2425,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 5384,
-    "retweets": 272,
+    "likes": 5420,
+    "retweets": 275,
     "replies": 127,
-    "engagement": 5928,
+    "engagement": 5970,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "Shai Gilgeous-Alexander previewed a new Nine Vicious song in his latest IG post 👀",
     "summary_en": "Shai Gilgeous-Alexander previewed a new Nine Vicious song in his latest IG post 👀"
@@ -2396,10 +2467,10 @@
       "X快讯"
     ],
     "author_name": "HIPHOP CROWN NATION",
-    "likes": 30,
+    "likes": 31,
     "retweets": 18,
     "replies": 4,
-    "engagement": 66,
+    "engagement": 67,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
     "title_en": "A video circulating around Christmas 2026 showed Soulja Boy sharing a video of his son excit...",
     "summary_en": "A video circulating around Christmas 2026 showed Soulja Boy sharing a video of his son excitedly & thanking him after getting a collection of manga books. 📚"
@@ -2443,10 +2514,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 391,
+    "likes": 396,
     "retweets": 24,
     "replies": 6,
-    "engagement": 439,
+    "engagement": 444,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Drake had the joint-most songs on Apple Music’s global year-end chart in 2026‼️🏆 He tied Mor...",
     "summary_en": "Drake had the joint-most songs on Apple Music’s global year-end chart in 2026‼️🏆 He tied Morgan Wallen with nine entries each."
@@ -2479,10 +2550,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 6262,
-    "retweets": 416,
+    "likes": 6503,
+    "retweets": 434,
     "replies": 44,
-    "engagement": 7094,
+    "engagement": 7371,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Young Thug links up with Paul Pogba",
     "summary_en": "Young Thug links up with Paul Pogba"
@@ -2515,10 +2586,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 211,
+    "likes": 213,
     "retweets": 17,
     "replies": 18,
-    "engagement": 245,
+    "engagement": 247,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Doja Cat has released a surprise Mixtape. 🔥🔥 What is it giving so far?",
     "summary_en": "Doja Cat has released a surprise Mixtape. 🔥🔥 What is it giving so far?"
@@ -2551,10 +2622,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 82,
+    "likes": 83,
     "retweets": 6,
     "replies": 1,
-    "engagement": 94,
+    "engagement": 95,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Ceddy Nash says he was confronted by NBA YoungBoy members, but the ones who escalated the si...",
     "summary_en": "Ceddy Nash says he was confronted by NBA YoungBoy members, but the ones who escalated the situation and pulled his dreads were fans 👀"
@@ -2632,10 +2703,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 798,
+    "likes": 802,
     "retweets": 109,
     "replies": 17,
-    "engagement": 1016,
+    "engagement": 1020,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "🗣️DOJA CAT 💽 GIRLJUNK (MIXTAPE) 🚨OUT NOW",
     "summary_en": "🗣️DOJA CAT 💽 GIRLJUNK (MIXTAPE) 🚨OUT NOW"
@@ -2662,10 +2733,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 12,
+    "likes": 13,
     "retweets": 5,
     "replies": 4,
-    "engagement": 22,
+    "engagement": 23,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "As the year comes to a close, here are the biggest first-week sales for hip-hop projects in...",
     "summary_en": "As the year comes to a close, here are the biggest first-week sales for hip-hop projects in 2026. https://www.xxlmag.com/highest-hip-hop-project-sales-2026/"
@@ -2734,10 +2805,10 @@
       "X快讯"
     ],
     "author_name": "Rap-Up",
-    "likes": 13,
+    "likes": 14,
     "retweets": 3,
     "replies": 1,
-    "engagement": 19,
+    "engagement": 20,
     "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
     "title_en": "This DaBaby and Yung Miami club clip is going viral and nobody can agree on what's being said.",
     "summary_en": "This DaBaby and Yung Miami club clip is going viral and nobody can agree on what's being said. What do you think is happening here?"
@@ -2779,10 +2850,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 2190,
-    "retweets": 260,
+    "likes": 2213,
+    "retweets": 262,
     "replies": 39,
-    "engagement": 2710,
+    "engagement": 2737,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "DOJA CAT GIRLJUNK MIXTAPE (NEW RELEASE) OUT NOW 🚨",
     "summary_en": "DOJA CAT GIRLJUNK MIXTAPE (NEW RELEASE) OUT NOW 🚨"
@@ -2809,10 +2880,10 @@
       "X快讯"
     ],
     "author_name": "Rolling Stone",
-    "likes": 54,
+    "likes": 55,
     "retweets": 13,
     "replies": 6,
-    "engagement": 80,
+    "engagement": 81,
     "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
     "title_en": "Charley Crockett gifted fans on Christmas with his new song \"Amarillo Slim,\" the first offer...",
     "summary_en": "Charley Crockett gifted fans on Christmas with his new song \"Amarillo Slim,\" the first offering from the singer’s upcoming new album https://www.rollingstone.com/music/music-country/charley-crockett-new-song-amarillo-sli"
@@ -2856,10 +2927,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 2028,
-    "retweets": 65,
-    "replies": 15,
-    "engagement": 2158,
+    "likes": 2090,
+    "retweets": 68,
+    "replies": 16,
+    "engagement": 2226,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "GTA 6 generated over six times more revenue than the second-biggest video game launch of 202...",
     "summary_en": "GTA 6 generated over six times more revenue than the second-biggest video game launch of 2026‼️🤯 The game hasn't even launched on PC yet."
@@ -2928,10 +2999,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 184,
+    "likes": 187,
     "retweets": 19,
     "replies": 2,
-    "engagement": 222,
+    "engagement": 225,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Remember when Cardi B got revenge for Kesha 😭",
     "summary_en": "Remember when Cardi B got revenge for Kesha 😭"
@@ -3000,10 +3071,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 12222,
-    "retweets": 1646,
+    "likes": 12247,
+    "retweets": 1648,
     "replies": 156,
-    "engagement": 15514,
+    "engagement": 15543,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Doja Cat has surprise released her new mixtape 'GIRLJUNK'.",
     "summary_en": "Doja Cat has surprise released her new mixtape 'GIRLJUNK'."
@@ -3066,10 +3137,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 202,
+    "likes": 204,
     "retweets": 24,
     "replies": 136,
-    "engagement": 250,
+    "engagement": 252,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "The best ScHoolboy Q song is _____________",
     "summary_en": "The best ScHoolboy Q song is _____________"
@@ -3179,10 +3250,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 4959,
-    "retweets": 574,
+    "likes": 4994,
+    "retweets": 576,
     "replies": 29,
-    "engagement": 6107,
+    "engagement": 6146,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Ariana Grande was the #1 most streamed female artist on global Spotify on Christmas Day.",
     "summary_en": "Ariana Grande was the #1 most streamed female artist on global Spotify on Christmas Day. She also achieved this on the same day in 2024 and 2025."
@@ -3215,10 +3286,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 1003,
-    "retweets": 47,
+    "likes": 1014,
+    "retweets": 48,
     "replies": 24,
-    "engagement": 1097,
+    "engagement": 1110,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Young Thug wonders what he did wrong after he wasn’t able to wear matching pajamas this holi...",
     "summary_en": "Young Thug wonders what he did wrong after he wasn’t able to wear matching pajamas this holiday like other couples 😂"
@@ -3262,10 +3333,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 6161,
-    "retweets": 421,
+    "likes": 6219,
+    "retweets": 426,
     "replies": 52,
-    "engagement": 7003,
+    "engagement": 7071,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Wham!'s \"Last Christmas\" remains at #1 on the global Spotify chart with 19.",
     "summary_en": "Wham!'s \"Last Christmas\" remains at #1 on the global Spotify chart with 19.45 million streams on December 25. It earns its first Christmas Day at #1 and has now spent 25 days at #1."
@@ -3333,10 +3404,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 2918,
+    "likes": 2959,
     "retweets": 92,
     "replies": 22,
-    "engagement": 3102,
+    "engagement": 3143,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Most streamed artist on global Spotify each Christmas Day: 2021: Michael Bublé 2022: Bad Bun...",
     "summary_en": "Most streamed artist on global Spotify each Christmas Day: 2021: Michael Bublé 2022: Bad Bunny 2023: Taylor Swift 2024: Michael Bublé 2025: Michael Bublé 2026: Michael Bublé"
@@ -3369,10 +3440,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 868,
-    "retweets": 46,
+    "likes": 883,
+    "retweets": 47,
     "replies": 13,
-    "engagement": 960,
+    "engagement": 977,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Michael Bublé was the #1 most streamed artist overall on global Spotify on Christmas Day.",
     "summary_en": "Michael Bublé was the #1 most streamed artist overall on global Spotify on Christmas Day."
@@ -3494,10 +3565,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 2452,
-    "retweets": 249,
-    "replies": 29,
-    "engagement": 2950,
+    "likes": 2500,
+    "retweets": 252,
+    "replies": 30,
+    "engagement": 3004,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Drake finished 2026 as the most-streamed artist on Apple Music worldwide‼️🌎 He also topped S...",
     "summary_en": "Drake finished 2026 as the most-streamed artist on Apple Music worldwide‼️🌎 He also topped Spotify Wrapped in both the US and Canada."
@@ -3540,10 +3611,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 2431,
-    "retweets": 274,
+    "likes": 2458,
+    "retweets": 278,
     "replies": 58,
-    "engagement": 2979,
+    "engagement": 3014,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Two years ago today, we lost OG Maco. R.I.P. 🕊️",
     "summary_en": "Two years ago today, we lost OG Maco. R.I.P. 🕊️"
@@ -3612,10 +3683,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 75,
+    "likes": 76,
     "retweets": 6,
     "replies": 1,
-    "engagement": 87,
+    "engagement": 88,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Freddie Gibbs & The Game spend Christmas with Kanye West",
     "summary_en": "Freddie Gibbs & The Game spend Christmas with Kanye West"
@@ -3659,10 +3730,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 1236,
+    "likes": 1248,
     "retweets": 89,
     "replies": 3,
-    "engagement": 1414,
+    "engagement": 1426,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Don Toliver’s ‘NITROUS’ remained the #1 album on US Apple Music on Christmas Day‼️🎄 The albu...",
     "summary_en": "Don Toliver’s ‘NITROUS’ remained the #1 album on US Apple Music on Christmas Day‼️🎄 The album had spent 22 consecutive days at #1."
@@ -3700,10 +3771,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 777,
-    "retweets": 92,
+    "likes": 787,
+    "retweets": 93,
     "replies": 12,
-    "engagement": 961,
+    "engagement": 973,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Cardi B in the studio working on Christmas day getting her album ready for 2027: \"BG trust m...",
     "summary_en": "Cardi B in the studio working on Christmas day getting her album ready for 2027: \"BG trust me, we are coming\""
@@ -3736,10 +3807,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 390,
+    "likes": 391,
     "retweets": 31,
     "replies": 19,
-    "engagement": 452,
+    "engagement": 453,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "It's Christmas day and they are still miserable and mad at Cardi B for making hits of her ow...",
     "summary_en": "It's Christmas day and they are still miserable and mad at Cardi B for making hits of her own for her album. Let's see the girls also outsell her two albums since the dragging does nothing for their own career 😂"
@@ -3892,10 +3963,10 @@
       "X快讯"
     ],
     "author_name": "HIPHOP CROWN NATION",
-    "likes": 3251,
+    "likes": 3253,
     "retweets": 401,
     "replies": 75,
-    "engagement": 4053,
+    "engagement": 4055,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
     "title_en": "Boosie’s mom surprises him with a gas tank for Christmas because he’s always running out of...",
     "summary_en": "Boosie’s mom surprises him with a gas tank for Christmas because he’s always running out of gas ⛽️ 🤣 #christmas"
@@ -3964,10 +4035,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 27399,
-    "retweets": 1184,
+    "likes": 27558,
+    "retweets": 1191,
     "replies": 191,
-    "engagement": 29767,
+    "engagement": 29940,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "Ye celebrating Christmas with his children 🤍🎄",
     "summary_en": "Ye celebrating Christmas with his children 🤍🎄"
@@ -4076,10 +4147,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 4416,
-    "retweets": 489,
+    "likes": 4440,
+    "retweets": 492,
     "replies": 154,
-    "engagement": 5394,
+    "engagement": 5424,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "BLEOOD ANCIENT OUT NOW VIA SOUNDCLOUD 🚨 ▫️ Samples \"Poker Face\" by Lady Gaga",
     "summary_en": "BLEOOD ANCIENT OUT NOW VIA SOUNDCLOUD 🚨 ▫️ Samples \"Poker Face\" by Lady Gaga"
@@ -4184,10 +4255,10 @@
       "X快讯"
     ],
     "author_name": "OnThinIce",
-    "likes": 148,
+    "likes": 149,
     "retweets": 7,
     "replies": 1,
-    "engagement": 162,
+    "engagement": 163,
     "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
     "title_en": "Kehlani (2026)",
     "summary_en": "Kehlani (2026)"
@@ -4331,10 +4402,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 2880,
-    "retweets": 291,
+    "likes": 2886,
+    "retweets": 292,
     "replies": 53,
-    "engagement": 3462,
+    "engagement": 3470,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Most streamed 2000s songs by female artists on Spotify: #1 Hips Don't Lie #2 Umbrella #3 Pok...",
     "summary_en": "Most streamed 2000s songs by female artists on Spotify: #1 Hips Don't Lie #2 Umbrella #3 Poker Face #4 Party In the U.S.A. #5 Promiscuous #6 Toxic #7 Halo #8 Bad Romance #9 Crazy In Love #10 Unwritten"
@@ -4689,77 +4760,5 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Cardi B and her kids stun in new video for Christmas 🔥",
     "summary_en": "Cardi B and her kids stun in new video for Christmas 🔥"
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2136615092925947906",
-    "title": "CHE 全新单曲《2SDAY》MV 现已正式发布",
-    "url": "https://x.com/ComplexMusic/status/2136615092925947906",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-26T00:08:29+00:00",
-    "summary": "说唱歌手 CHE 的全新单曲《2SDAY》官方 MV 现已火热上线。精彩画面不容错过，赶快去观看吧。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2136598339936555008/img/6ohV7VwDJsz0rJuz.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "CHE 2SDAY（MV）现已正式上线",
-        "content_en": "CHE 2SDAY (VIDEO) OUT NOW"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2136598339936555008/img/6ohV7VwDJsz0rJuz.jpg",
-        "alt": "@ComplexMusic 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 16,
-    "retweets": 4,
-    "replies": 0,
-    "engagement": 24,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "CHE 2SDAY (VIDEO) OUT NOW",
-    "summary_en": "CHE 2SDAY (VIDEO) OUT NOW"
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2136614928337306110",
-    "title": "来自 Xaviersobased 的节日祝福，他今年圣诞节收到了空气炸锅作为礼物 🎁",
-    "url": "https://x.com/ComplexMusic/status/2136614928337306110",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-26T00:07:49+00:00",
-    "summary": "Xaviersobased 向大家送上节日问候，并分享了他收到空气炸锅这一实用圣诞礼物的喜悦。祝大家节日快乐。",
-    "image": "https://pbs.twimg.com/media/HabH8jsWgAEzNTo.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Xaviersobased 祝大家节日快乐，他在圣诞节收到了一台空气炸锅作为礼物 🎁",
-        "content_en": "Happy holidays from Xaviersobased, who was gifted an air fryer for Christmas 🎁"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HabH8jsWgAEzNTo.jpg?name=orig",
-        "alt": "@ComplexMusic 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 14,
-    "retweets": 2,
-    "replies": 1,
-    "engagement": 18,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "Happy holidays from Xaviersobased, who was gifted an air fryer for Christmas 🎁",
-    "summary_en": "Happy holidays from Xaviersobased, who was gifted an air fryer for Christmas 🎁"
   }
 ]
