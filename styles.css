@@ -4782,130 +4782,68 @@ button:active:not(:disabled),
 }
 
 /* ================================
-   24小时说唱电台 (Retro Boombox Button + Standalone Radio Card)
+   24小时说唱电台 (Compact Radio Icon Button + Standalone Radio Card)
    ================================ */
-.radio-boombox-btn {
+.radio-icon-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 10px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 12px 0 9px;
-  border-radius: 10px;
-  border: 1px solid var(--border-strong);
-  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-subtle) 100%);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease, background-color 0.16s ease;
+  justify-content: center;
+  color: var(--ink-secondary);
+  transition: border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease, background-color 0.16s ease;
 }
 
-.radio-boombox-btn:hover {
-  border-color: var(--ink-muted);
+.radio-icon-btn:hover {
+  color: var(--ink);
   transform: translateY(-1px);
 }
 
-.radio-boombox-btn.is-active {
-  border-color: color-mix(in srgb, #16a34a 55%, var(--border-strong));
-  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.14), var(--shadow-sm);
+.radio-icon-btn.is-active {
+  color: var(--ink);
+  border-color: color-mix(in srgb, #16a34a 52%, var(--border-strong));
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.14);
 }
 
-.radio-chassis {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-end;
-  padding-top: 4px;
+.radio-svg-icon {
+  display: block;
+  width: 17px;
+  height: 17px;
   flex-shrink: 0;
-}
-
-.radio-antenna {
-  position: absolute;
-  top: 0;
-  left: 4px;
-  width: 15px;
-  height: 1.5px;
-  background: var(--ink-secondary);
-  border-radius: 2px;
-  transform: rotate(-18deg);
-  transform-origin: left center;
-}
-
-.radio-antenna::after {
-  content: '';
-  position: absolute;
-  right: -1px;
-  top: -1px;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--ink-secondary);
-}
-
-.radio-body {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  height: 18px;
-  padding: 2px 4px;
-  border-radius: 4px;
-  background: #23202a;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
-:root[data-theme="dark"] .radio-body,
-html.dark .radio-body {
-  background: #14121a;
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
-.radio-speaker {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #111 26%, #454152 28%, #2a2733 65%, #5b566b 100%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  flex-shrink: 0;
-}
-
-.radio-dial {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  height: 10px;
-  padding: 0 3px;
-  border-radius: 2px;
-  background: #0f0e14;
-  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .radio-led {
+  position: absolute;
+  top: 5px;
+  right: 5px;
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #52525b;
-  flex-shrink: 0;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  background: var(--ink-muted);
+  opacity: 0.45;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 
-.radio-boombox-btn.is-active .radio-led {
+.radio-icon-btn.is-active .radio-led {
   background: #22c55e;
-  box-shadow: 0 0 6px #22c55e, 0 0 0 2px rgba(34, 197, 94, 0.28);
-}
-
-.radio-dial-scale {
-  width: 10px;
-  height: 2px;
-  border-radius: 1px;
-  background: linear-gradient(90deg, #ff8a1e 0%, #df1d78 55%, #742bf0 100%);
-  opacity: 0.78;
-}
-
-.radio-boombox-btn.is-active .radio-dial-scale {
   opacity: 1;
+  box-shadow: 0 0 6px #22c55e, 0 0 0 2px rgba(34, 197, 94, 0.26);
+}
+
+.radio-icon-btn.is-playing .radio-led {
+  animation: radioLedPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes radioLedPulse {
+  0%, 100% {
+    box-shadow: 0 0 5px #22c55e, 0 0 0 2px rgba(34, 197, 94, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 9px #22c55e, 0 0 0 4px rgba(34, 197, 94, 0.12);
+  }
 }
 
 @media (max-width: 760px) {
@@ -4913,15 +4851,6 @@ html.dark .radio-body {
     max-width: 190px;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-
-  .radio-boombox-btn {
-    padding: 0 8px;
-    gap: 6px;
-  }
-
-  .radio-btn-label {
-    font-size: 11.5px;
   }
 }
 
@@ -5226,6 +5155,22 @@ html.dark .radio-body {
   opacity: 0.88;
 }
 
+.radio-station-panel.is-minimized {
+  width: 248px;
+  padding: 9px 11px;
+  gap: 7px;
+}
+
+.radio-station-panel.is-minimized .radio-player-bar {
+  padding: 7px 8px;
+  gap: 8px;
+}
+
+.radio-station-panel.is-minimized .radio-play-btn {
+  width: 32px;
+  height: 32px;
+}
+
 .radio-station-panel.is-minimized .radio-volume-row,
 .radio-station-panel.is-minimized .radio-station-list {
   display: none;
@@ -5237,6 +5182,12 @@ html.dark .radio-body {
     right: 12px;
     bottom: 12px;
     width: auto;
+  }
+
+  .radio-station-panel.is-minimized {
+    left: auto;
+    right: 12px;
+    width: 236px;
   }
 }
 

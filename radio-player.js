@@ -75,8 +75,8 @@
   }
 
   const saved = loadState();
-  let isOpen = false;
-  let isMinimized = Boolean(saved.minimized);
+  let isOpen = true;
+  let isMinimized = saved.playing === true && saved.minimized === false ? false : true;
   let isPlaying = false;
   let isBuffering = false;
   let activeStationId = getStation(saved.stationId).id;
@@ -87,12 +87,13 @@
   let cardEl = null;
   let audioEl = null;
 
-  function setHeaderBtnState(open, playing) {
+  function setHeaderBtnState(expanded, playing) {
     const btn = document.getElementById('radioToggleBtn');
     if (!btn) return;
-    btn.classList.toggle('is-active', Boolean(open));
-    btn.classList.toggle('is-playing', Boolean(open && playing));
-    btn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    btn.classList.toggle('is-active', Boolean(expanded || playing));
+    btn.classList.toggle('is-playing', Boolean(playing));
+    btn.setAttribute('aria-pressed', expanded ? 'true' : 'false');
+    btn.title = expanded ? '收起 24小时说唱电台' : '打开 24小时说唱电台';
   }
 
   function ensureAudio() {
@@ -188,7 +189,7 @@
   }
 
   function updateUI(statusOverride = '') {
-    setHeaderBtnState(isOpen, isPlaying);
+    setHeaderBtnState(isOpen && !isMinimized, isPlaying);
     if (!cardEl) return;
 
     const st = getStation(activeStationId);
@@ -255,7 +256,7 @@
     if (cardEl) return cardEl;
     const card = document.createElement('aside');
     card.id = 'radioStationPanel';
-    card.className = 'radio-station-panel is-hidden';
+    card.className = 'radio-station-panel';
     card.setAttribute('aria-label', '24小时说唱电台');
     card.innerHTML = `
       <div class="radio-panel-head">
@@ -264,8 +265,8 @@
           <span class="radio-live-text">24小时说唱电台</span>
         </span>
         <div class="radio-panel-actions">
-          <button type="button" class="radio-panel-min" title="收起为迷你条" aria-label="收起为迷你条">—</button>
-          <button type="button" class="radio-panel-close" title="关闭电台" aria-label="关闭电台">×</button>
+          <button type="button" class="radio-panel-min" title="展开频道列表" aria-label="展开频道列表">□</button>
+          <button type="button" class="radio-panel-close" title="停止并收起" aria-label="停止并收起">×</button>
         </div>
       </div>
 
@@ -310,14 +311,15 @@
 
     card.querySelector('.radio-panel-min')?.addEventListener('click', () => {
       isMinimized = !isMinimized;
-      saveState({ minimized: isMinimized });
+      saveState({ open: true, minimized: isMinimized });
       updateUI();
     });
 
     card.querySelector('.radio-panel-close')?.addEventListener('click', () => {
-      isOpen = false;
       stopPlayback({ clearSrc: true });
-      saveState({ open: false, playing: false });
+      isOpen = true;
+      isMinimized = true;
+      saveState({ open: true, minimized: true, playing: false });
       updateUI();
     });
 
@@ -354,23 +356,27 @@
   function openCard({ autoPlay = true } = {}) {
     ensureCard();
     isOpen = true;
-    saveState({ open: true });
+    saveState({ open: true, minimized: isMinimized });
     updateUI();
-    if (autoPlay) {
+    if (autoPlay && !isPlaying && !isBuffering) {
       startPlayback(activeStationId);
     }
   }
 
   function toggleCard() {
-    if (isOpen) {
-      isOpen = false;
-      stopPlayback({ clearSrc: true });
-      saveState({ open: false, playing: false });
-      updateUI();
-    } else {
+    ensureCard();
+    if (!isOpen || isMinimized) {
+      isOpen = true;
       isMinimized = false;
-      saveState({ minimized: false });
-      openCard({ autoPlay: true });
+      saveState({ open: true, minimized: false });
+      updateUI();
+      if (!isPlaying && !isBuffering) {
+        startPlayback(activeStationId);
+      }
+    } else {
+      isMinimized = true;
+      saveState({ open: true, minimized: true });
+      updateUI();
     }
   }
 
@@ -379,10 +385,11 @@
     radioBtn.addEventListener('click', toggleCard);
   }
 
-  // Restore open & playing state across page navigation or refresh
-  if (saved.open) {
+  // Mount minimized in bottom-right on entry; resume playback if user was already listening
+  ensureCard();
+  if (saved.playing === true) {
     window.setTimeout(() => {
-      openCard({ autoPlay: saved.playing !== false });
+      openCard({ autoPlay: true });
     }, 80);
   }
 })();

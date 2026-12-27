@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/outfit-latin-800-normal.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin-700-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=20261226r" />
+  <link rel="stylesheet" href="./styles.css?v=20261227a" />
 </head>
 <body data-page="flash">
 
@@ -46,19 +46,15 @@
       </div>
 
       <div class="header-right">
-        <button type="button" id="radioToggleBtn" class="radio-boombox-btn" title="打开 24小时说唱电台" aria-pressed="false">
-          <span class="radio-chassis" aria-hidden="true">
-            <span class="radio-antenna"></span>
-            <span class="radio-body">
-              <span class="radio-speaker"></span>
-              <span class="radio-dial">
-                <span class="radio-btn-dot radio-led"></span>
-                <span class="radio-dial-scale"></span>
-              </span>
-              <span class="radio-speaker"></span>
-            </span>
-          </span>
-          <span class="radio-btn-label">24小时说唱电台</span>
+        <button type="button" id="radioToggleBtn" class="icon-btn radio-icon-btn" title="24小时说唱电台" aria-label="24小时说唱电台" aria-pressed="false">
+          <svg class="radio-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 9L16.5 4.2" />
+            <rect x="3" y="9" width="18" height="11" rx="2.5" />
+            <circle cx="8.5" cy="14.5" r="2.3" />
+            <line x1="13.5" y1="12.5" x2="17.5" y2="12.5" />
+            <line x1="13.5" y1="15.5" x2="17.5" y2="15.5" />
+          </svg>
+          <span class="radio-led" aria-hidden="true"></span>
         </button>
         <button type="button" id="themeToggle" class="icon-btn" title="切换深浅色" aria-label="切换深浅色">
           ◐
@@ -195,6 +191,6 @@
 
   <script type="module" src="./firebase-client.js"></script>
   <script src="./app.js?v=20261226s"></script>
-  <script src="./radio-player.js?v=20261226p"></script>
+  <script src="./radio-player.js?v=20261227a"></script>
 </body>
 </html>
