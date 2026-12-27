@@ -287,9 +287,35 @@
     if (nameEl) nameEl.textContent = st.shortName;
     if (tagEl) {
       const hasLiveTrack = Boolean(isPlaying && nowPlayingTrack && nowPlayingStationId === st.id);
-      tagEl.textContent = hasLiveTrack ? `♪ ${nowPlayingTrack}` : st.tag;
+      const displayText = hasLiveTrack ? `♪ ${nowPlayingTrack}` : st.tag;
       tagEl.title = hasLiveTrack ? nowPlayingTrack : st.tag;
       tagEl.classList.toggle('is-live-track', hasLiveTrack);
+
+      const useMarquee = hasLiveTrack && isMinimized && nowPlayingTrack.length > 18;
+      tagEl.classList.toggle('is-marquee', useMarquee);
+      if (useMarquee) {
+        const currentRaw = tagEl.dataset.marqueeText || '';
+        if (currentRaw !== displayText) {
+          tagEl.dataset.marqueeText = displayText;
+          tagEl.innerHTML = '';
+          const track = document.createElement('span');
+          track.className = 'radio-marquee-track';
+          const s1 = document.createElement('span');
+          s1.textContent = displayText;
+          const s2 = document.createElement('span');
+          s2.textContent = displayText;
+          s2.setAttribute('aria-hidden', 'true');
+          track.appendChild(s1);
+          track.appendChild(s2);
+          // Scale duration proportionally with title length for comfortable reading speed
+          const secs = Math.max(10, Math.min(24, Math.round(displayText.length * 0.34)));
+          track.style.animationDuration = `${secs}s`;
+          tagEl.appendChild(track);
+        }
+      } else {
+        delete tagEl.dataset.marqueeText;
+        tagEl.textContent = displayText;
+      }
     }
 
     const playBtn = cardEl.querySelector('.radio-play-btn');

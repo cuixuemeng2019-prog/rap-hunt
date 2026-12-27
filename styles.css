@@ -5158,11 +5158,51 @@ button:active:not(:disabled),
 .radio-now-tag.is-live-track {
   color: #16a34a;
   font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.38;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  word-break: break-word;
 }
 
 :root[data-theme="dark"] .radio-now-tag.is-live-track,
 html.dark .radio-now-tag.is-live-track {
   color: #4ade80;
+}
+
+.radio-station-panel.is-minimized .radio-now-tag.is-live-track {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.radio-station-panel.is-minimized .radio-now-tag.is-live-track.is-marquee {
+  text-overflow: clip;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.radio-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  white-space: nowrap;
+  will-change: transform;
+  animation: radioTrackMarquee 14s linear infinite;
+}
+
+.radio-station-panel.is-minimized .radio-now-tag.is-marquee:hover .radio-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes radioTrackMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 14px));
+  }
 }
 
 .radio-station-panel.is-minimized {
