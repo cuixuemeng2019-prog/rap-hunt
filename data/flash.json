@@ -1,5 +1,268 @@
 [
   {
+    "id": "https://x.com/RedMedia_us/status/2137413514461405676",
+    "title": "传闻称 Jay-Z 将于一月发行新专辑",
+    "url": "https://x.com/RedMedia_us/status/2137413514461405676",
+    "source": "@RedMedia_us",
+    "source_type": "x",
+    "published_at": "2026-12-28T05:01:07+00:00",
+    "summary": "据相关报道称，有传闻显示 Jay-Z 可能会在今年一月份发行一张全新专辑。",
+    "image": "https://pbs.twimg.com/media/HameQlEW0AEpjaE.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "据相关报道称，有传闻显示 Jay-Z 将于一月发行新专辑。",
+        "content_en": "Jay-Z is rumoured to release a new album in January according to reports."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HameQlEW0AEpjaE.jpg?name=orig",
+        "alt": "@RedMedia_us 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Red Media",
+    "likes": 15,
+    "retweets": 1,
+    "replies": 1,
+    "engagement": 17,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
+    "title_en": "Jay-Z is rumoured to release a new album in January according to reports.",
+    "summary_en": "Jay-Z is rumoured to release a new album in January according to reports."
+  },
+  {
+    "id": "https://x.com/chartdata/status/2137408084410875920",
+    "title": "Frank Sinatra 专辑 'Ultimate Christmas' 重回 Billboard 200 榜单第九位",
+    "url": "https://x.com/chartdata/status/2137408084410875920",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2026-12-28T04:39:33+00:00",
+    "summary": "Frank Sinatra 的专辑 'Ultimate Christmas' 本周销量大涨 43% 至 6,8000 张，重回 Billboard 200 专辑榜第九位的巅峰。",
+    "image": "https://pbs.twimg.com/media/HamZS0mbsAAdD1t.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Frank Sinatra 的专辑 'Ultimate Christmas' 本周销量达到 68,000 张（环比增长 43%），重回本周 Billboard 200 榜单的第九位巅峰。",
+        "content_en": "Frank Sinatra's 'Ultimate Christmas' returns to its peak of #9 on this week's Billboard 200 with 68,000 sold, up 43%."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HamZS0mbsAAdD1t.jpg?name=orig",
+        "alt": "@chartdata 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 31,
+    "retweets": 4,
+    "replies": 0,
+    "engagement": 39,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Frank Sinatra's 'Ultimate Christmas' returns to its peak of #9 on this week's Billboard 200...",
+    "summary_en": "Frank Sinatra's 'Ultimate Christmas' returns to its peak of #9 on this week's Billboard 200 with 68,000 sold, up 43%."
+  },
+  {
+    "id": "https://x.com/chartdata/status/2137407723197415863",
+    "title": "Andy Williams 经典圣诞专辑打入 Billboard 200 前十",
+    "url": "https://x.com/chartdata/status/2137407723197415863",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2026-12-28T04:38:06+00:00",
+    "summary": "Andy Williams 的 'The Andy Williams Christmas Album' 销量上涨 26% 达 74,000 张，在 Billboard 200 上创下第八名的新高，并首次杀入前十。",
+    "image": "https://pbs.twimg.com/media/HamY8IXbAAA8pMJ.png?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Andy Williams 的专辑 'The Andy Williams Christmas Album' 本周销量大增 26% 达到 74,000 张，在 Billboard 200 榜单上创下第八名的新高。",
+        "content_en": "Andy Williams’ 'The Andy Williams Christmas Album' reaches a new peak of #8 on this week's Billboard 200 with 74,000 sold, up 26%."
+      },
+      {
+        "type": "text",
+        "content": "这也是该专辑首次进入排行榜前十名。",
+        "content_en": "It earns its first week in the top 10."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HamY8IXbAAA8pMJ.png?name=orig",
+        "alt": "@chartdata 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 54,
+    "retweets": 8,
+    "replies": 2,
+    "engagement": 70,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Andy Williams’ 'The Andy Williams Christmas Album' reaches a new peak of #8 on this week's B...",
+    "summary_en": "Andy Williams’ 'The Andy Williams Christmas Album' reaches a new peak of #8 on this week's Billboard 200 with 74,000 sold, up 26%. It earns its first week in the top 10."
+  },
+  {
+    "id": "https://x.com/chartdata/status/2137407314307231932",
+    "title": "'A Charlie Brown Christmas' 原声带升至 Billboard 200 第七位",
+    "url": "https://x.com/chartdata/status/2137407314307231932",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2026-12-28T04:36:29+00:00",
+    "summary": "'A Charlie Brown Christmas' 电影原声带本周销量增长 28% 达到 74,000 张，上升至 Billboard 200 榜单第七位。",
+    "image": "https://pbs.twimg.com/media/HamYklcaoAE7558.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "'A Charlie Brown Christmas' 电影原声带本周销量上升 28% 达到 74,000 张，成功升至本周 Billboard 200 榜单的第七位。",
+        "content_en": "'A Charlie Brown Christmas' soundtrack rises to #7 on this week's Billboard 200 with 74,000 sold, up 28%."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HamYklcaoAE7558.jpg?name=orig",
+        "alt": "@chartdata 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HamYnAWbcAAY4DO.jpg?name=orig",
+        "alt": "@chartdata 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 151,
+    "retweets": 17,
+    "replies": 2,
+    "engagement": 185,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "'A Charlie Brown Christmas' soundtrack rises to #7 on this week's Billboard 200 with 74,000...",
+    "summary_en": "'A Charlie Brown Christmas' soundtrack rises to #7 on this week's Billboard 200 with 74,000 sold, up 28%."
+  },
+  {
+    "id": "https://x.com/mymixtapez/status/2137394633940283667",
+    "title": "你觉得哪位说唱歌手最配拥有自己的电子游戏？🎮",
+    "url": "https://x.com/mymixtapez/status/2137394633940283667",
+    "source": "@mymixtapez",
+    "source_type": "x",
+    "published_at": "2026-12-28T03:46:06+00:00",
+    "summary": "网友热议：哪位说唱歌手最值得推出专属的电子游戏？🎮",
+    "image": null,
+    "image_type": "none",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "你觉得哪位说唱歌手最配拥有自己的电子游戏？🎮",
+        "content_en": "Which rapper deserves their own video game? 🎮"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "My Mixtapez",
+    "likes": 19,
+    "retweets": 4,
+    "replies": 26,
+    "engagement": 27,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
+    "title_en": "Which rapper deserves their own video game? 🎮",
+    "summary_en": "Which rapper deserves their own video game? 🎮"
+  },
+  {
+    "id": "https://x.com/RapUp/status/2137393295068447104",
+    "title": "Coi Leray 与 Karrahbooo 在 X 上爆发口水战",
+    "url": "https://x.com/RapUp/status/2137393295068447104",
+    "source": "@RapUp",
+    "source_type": "x",
+    "published_at": "2026-12-28T03:40:47+00:00",
+    "summary": "Coi Leray 与 Karrahbooo 在社交平台 X 上展开激烈交锋。Coi 指责对方表面一套背后一套，而 Karrahbooo 则回应称自己与此事无关并建议 Coi 去看医生。",
+    "image": "https://pbs.twimg.com/media/HamL30GWsAAKQ4_.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Coi Leray 和 Karrahbooo 正在 X 上互撕。Coi 表示 Karrahbooo 在评论区和私信里表现得虚伪假好心，背地里却飞去找她男人并腻在一起。Karrahbooo 则声称自己跟他毫无关系，并让 Coi 去寻求心理帮助。你更相信谁？",
+        "content_en": "Coi Leray and Karrahbooo are going at it on X. Coi says Karrahbooo was fake friendly in her comments and DMs while flying out to be cuddled up with her man. Karrahbooo says she has nothing to do with him and told Coi to seek help. Who are you believing here?"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HamL30GWsAAKQ4_.jpg?name=orig",
+        "alt": "@RapUp 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Rap-Up",
+    "likes": 1,
+    "retweets": 0,
+    "replies": 0,
+    "engagement": 1,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
+    "title_en": "Coi Leray and Karrahbooo are going at it on X.",
+    "summary_en": "Coi Leray and Karrahbooo are going at it on X. Coi says Karrahbooo was fake friendly in her comments and DMs while flying out to be cuddled up with her man. Karrahbooo says she has nothing to do with him and told Coi to "
+  },
+  {
+    "id": "https://x.com/Rap/status/2137391057864392834",
+    "title": "Frank Ocean 发布新歌后在 Instagram 上涨粉百万",
+    "url": "https://x.com/Rap/status/2137391057864392834",
+    "source": "@Rap",
+    "source_type": "x",
+    "published_at": "2026-12-28T03:31:53+00:00",
+    "summary": "在发布新歌后的短短 16 小时内，Frank Ocean 的 Instagram 账号暴增了 100 万粉丝。",
+    "image": "https://pbs.twimg.com/media/HamJxe7aUAAIp8n.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Frank Ocean 在发布新歌后的 16 小时内，Instagram 粉丝暴增了 100 万‼️🤯",
+        "content_en": "Frank Ocean has gained 1 million Instagram followers in the 16 hours since he posted his new song‼️🤯"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HamJxe7aUAAIp8n.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HamJy07bEAAMnyU.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "RapTV",
+    "likes": 456,
+    "retweets": 20,
+    "replies": 5,
+    "engagement": 496,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
+    "title_en": "Frank Ocean has gained 1 million Instagram followers in the 16 hours since he posted his new...",
+    "summary_en": "Frank Ocean has gained 1 million Instagram followers in the 16 hours since he posted his new song‼️🤯"
+  },
+  {
     "id": "https://x.com/2Cool2Blog/status/2137389233396662776",
     "title": "Tylil 在 Popcaan 演唱会后台看到 DJ Akademiks 与 BenDaDonnn 在一起后喊话让其别动",
     "url": "https://x.com/2Cool2Blog/status/2137389233396662776",
@@ -27,10 +290,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 0,
+    "likes": 87,
     "retweets": 0,
-    "replies": 0,
-    "engagement": 0,
+    "replies": 5,
+    "engagement": 87,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Tylil tells DJ Akademiks to stay right there after seeing him backstage with BenDaDonnn at P...",
     "summary_en": "Tylil tells DJ Akademiks to stay right there after seeing him backstage with BenDaDonnn at Popcaan’s Barclays center concert"
@@ -129,13 +392,60 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 2426,
-    "retweets": 136,
-    "replies": 83,
-    "engagement": 2698,
+    "likes": 3005,
+    "retweets": 177,
+    "replies": 108,
+    "engagement": 3359,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "DaBaby reveals he's been sitting in a tinted car watching the food critics and says his old...",
     "summary_en": "DaBaby reveals he's been sitting in a tinted car watching the food critics and says his old self would have caught every one of them. 👀"
+  },
+  {
+    "id": "https://x.com/Rap/status/2137314392072974501",
+    "title": "如果 Frank Ocean 在 2027 年发行专辑，其空白期将超过上一张的两倍",
+    "url": "https://x.com/Rap/status/2137314392072974501",
+    "source": "@Rap",
+    "source_type": "x",
+    "published_at": "2026-12-27T22:27:15+00:00",
+    "summary": "若 Frank Ocean 于 2027 年推出新专辑，他的专辑空白期将持续超过十年，这比他前两张专辑之间的间隔时间长了一倍以上。",
+    "image": "https://pbs.twimg.com/media/HalEAoVX0AAzIAY.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "如果 Frank Ocean 在 2027 年发行新专辑，他的专辑空白期将比上一次长两倍以上‼️🤯",
+        "content_en": "If Frank Ocean drops an album in 2027, his album hiatus will have lasted more than twice as long as his last‼️🤯"
+      },
+      {
+        "type": "text",
+        "content": "▪️‘channel ORANGE’ → ‘Blonde’ — 4年 ▪️‘Blonde’ → 下一张专辑 — 10年以上",
+        "content_en": "▪️‘channel ORANGE’ → ‘Blonde’ — 4 years ▪️‘Blonde’ → next album — 10+ years"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HalEAoVX0AAzIAY.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HalEDTaWUAAvsjH.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "RapTV",
+    "likes": 497,
+    "retweets": 13,
+    "replies": 5,
+    "engagement": 523,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
+    "title_en": "If Frank Ocean drops an album in 2027, his album hiatus will have lasted more than twice as...",
+    "summary_en": "If Frank Ocean drops an album in 2027, his album hiatus will have lasted more than twice as long as his last‼️🤯 ▪️‘channel ORANGE’ → ‘Blonde’ — 4 years ▪️‘Blonde’ → next album — 10+ years"
   },
   {
     "id": "https://x.com/mymixtapez/status/2137301935216873542",
@@ -165,10 +475,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 789,
-    "retweets": 129,
-    "replies": 15,
-    "engagement": 1047,
+    "likes": 1023,
+    "retweets": 161,
+    "replies": 18,
+    "engagement": 1345,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Lil Wayne’s ‘Tha Carter III’ has currently spent 332 weeks on the Billboard 200, more than a...",
     "summary_en": "Lil Wayne’s ‘Tha Carter III’ has currently spent 332 weeks on the Billboard 200, more than any of his other albums 🐐🔥"
@@ -201,13 +511,60 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 1284,
-    "retweets": 128,
+    "likes": 1451,
+    "retweets": 141,
     "replies": 14,
-    "engagement": 1540,
+    "engagement": 1733,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": ".@MariahCarey's 'Merry Christmas' rises to #6 on this week's Billboard 200 with 77,000 sold,...",
     "summary_en": ".@MariahCarey's 'Merry Christmas' rises to #6 on this week's Billboard 200 with 77,000 sold, up 46%."
+  },
+  {
+    "id": "https://x.com/Rap/status/2137300121301798914",
+    "title": "《GTA 6》创下 PlayStation 历史上规模最大的首发纪录",
+    "url": "https://x.com/Rap/status/2137300121301798914",
+    "source": "@Rap",
+    "source_type": "x",
+    "published_at": "2026-12-27T21:30:32+00:00",
+    "summary": "《GTA 6》迎来了 PlayStation 历史上最轰动的发售，仅在首个周末就吸引了超过 3900 万独立 PS5 玩家。",
+    "image": "https://pbs.twimg.com/media/Hak3FngXkAAUdo2.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "《GTA 6》创下了 PlayStation 历史上规模最大的首发纪录‼️🏆",
+        "content_en": "GTA 6 had the biggest launch in PlayStation history‼️🏆"
+      },
+      {
+        "type": "text",
+        "content": "仅在首个周末，该游戏的独立 PS5 玩家数量就超过了 3900 万。",
+        "content_en": "The game had over 39M unique PS5 players during its opening weekend alone."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Hak3FngXkAAUdo2.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Hak3HbAXcAAI1b1.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "RapTV",
+    "likes": 1127,
+    "retweets": 56,
+    "replies": 4,
+    "engagement": 1239,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
+    "title_en": "GTA 6 had the biggest launch in PlayStation history‼️🏆 The game had over 39M unique PS5 play...",
+    "summary_en": "GTA 6 had the biggest launch in PlayStation history‼️🏆 The game had over 39M unique PS5 players during its opening weekend alone."
   },
   {
     "id": "https://x.com/RedMedia_us/status/2137297872186138825",
@@ -242,10 +599,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 162,
-    "retweets": 15,
+    "likes": 178,
+    "retweets": 16,
     "replies": 5,
-    "engagement": 192,
+    "engagement": 210,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Doja Cat Mixtape, \"GIRL JUNK\" received 2.",
     "summary_en": "Doja Cat Mixtape, \"GIRL JUNK\" received 2.5M streams with just 7 hours of tracking. Tomorrow's update is expected to rise"
@@ -278,10 +635,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 109,
-    "retweets": 8,
+    "likes": 120,
+    "retweets": 9,
     "replies": 7,
-    "engagement": 125,
+    "engagement": 138,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "'A Christmas Gift for You From Phil Spector' returns to its peak of #5 on this week’s Billbo...",
     "summary_en": "'A Christmas Gift for You From Phil Spector' returns to its peak of #5 on this week’s Billboard 200 with 91,000 sold, up 50%."
@@ -350,13 +707,48 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 77,
-    "retweets": 12,
-    "replies": 6,
-    "engagement": 101,
+    "likes": 151,
+    "retweets": 16,
+    "replies": 7,
+    "engagement": 183,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Young Thug is questioning where he went wrong after seeing even the “eaters” boo’d up in mat...",
     "summary_en": "Young Thug is questioning where he went wrong after seeing even the “eaters” boo’d up in matching Christmas pajamas. 😭"
+  },
+  {
+    "id": "https://x.com/mymixtapez/status/2137288565398884719",
+    "title": "18年前的本周，T.I. 与 Beyoncé 在 2008 年末争夺公告牌榜首",
+    "url": "https://x.com/mymixtapez/status/2137288565398884719",
+    "source": "@mymixtapez",
+    "source_type": "x",
+    "published_at": "2026-12-27T20:44:37+00:00",
+    "summary": "回顾 18 年前的本周，T.I. 与 Beyoncé 共同统治了 2008 年底的音乐榜单，单曲《Live Your Life》也实现了从第 80 位飙升至冠军的逆袭。",
+    "image": "https://cdn-images.dzcdn.net/images/artist/77f8109f2a8f6bf0ebaf7214d9e964ab/1000x1000-000000-80-0-0.jpg",
+    "image_type": "artist_photo",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "18年前的本周，T.I. 在 2008 年末与 Beyoncé 轮流霸占排行榜首位 👑",
+        "content_en": "18 years ago this week, T.I. closed out 2008 trading the No. 1 spot with Beyoncé 👑"
+      },
+      {
+        "type": "text",
+        "content": "科普携手 Rihanna 的《Live Your Life》是如何从第 80 位一路飙升至冠军的 🧵 (1/5)",
+        "content_en": "How “Live Your Life” ft. Rihanna went from No. 80 to No. 1 🧵 (1/5)"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "My Mixtapez",
+    "likes": 15,
+    "retweets": 6,
+    "replies": 5,
+    "engagement": 27,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
+    "title_en": "18 years ago this week, T.I. closed out 2008 trading the No.",
+    "summary_en": "18 years ago this week, T.I. closed out 2008 trading the No. 1 spot with Beyoncé 👑 How “Live Your Life” ft. Rihanna went from No. 80 to No. 1 🧵 (1/5)"
   },
   {
     "id": "https://x.com/chartdata/status/2137286520285671681",
@@ -421,10 +813,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 327,
-    "retweets": 17,
+    "likes": 358,
+    "retweets": 21,
     "replies": 6,
-    "engagement": 361,
+    "engagement": 400,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": ".@MichaelBuble's 'Christmas' rises to #3 on this week’s Billboard 200 with 97,000 sold, up 35%.",
     "summary_en": ".@MichaelBuble's 'Christmas' rises to #3 on this week’s Billboard 200 with 97,000 sold, up 35%. It previously spent 5 weeks at #1 and has sold over 8 million total units."
@@ -457,10 +849,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 284,
-    "retweets": 35,
+    "likes": 308,
+    "retweets": 43,
     "replies": 6,
-    "engagement": 354,
+    "engagement": 394,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Nat King Cole's 'The Christmas Song' reaches a new peak of #2 on this week's Billboard 200 w...",
     "summary_en": "Nat King Cole's 'The Christmas Song' reaches a new peak of #2 on this week's Billboard 200 with 98,000 sold, up 46%."
@@ -498,10 +890,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 503,
-    "retweets": 54,
-    "replies": 15,
-    "engagement": 611,
+    "likes": 550,
+    "retweets": 58,
+    "replies": 16,
+    "engagement": 666,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Bing Crosby's 'Ultimate Christmas' officially hits #1 on this week’s Billboard 200 with 113,...",
     "summary_en": "Bing Crosby's 'Ultimate Christmas' officially hits #1 on this week’s Billboard 200 with 113,000 sold, up 45%. It earns its first ever week at #1 and becomes the first #1 Holiday album in 10 years."
@@ -534,10 +926,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 617,
-    "retweets": 40,
+    "likes": 705,
+    "retweets": 42,
     "replies": 11,
-    "engagement": 697,
+    "engagement": 789,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Boosie reveals he drops up to $200K on his family every Christmas, making sure nobody is lef...",
     "summary_en": "Boosie reveals he drops up to $200K on his family every Christmas, making sure nobody is left out during the holidays ❤️"
@@ -669,10 +1061,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 57,
-    "retweets": 2,
-    "replies": 1,
-    "engagement": 61,
+    "likes": 349,
+    "retweets": 19,
+    "replies": 2,
+    "engagement": 387,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Drake returns to #1 on Spotify’s Global Artists chart following Christmas‼️🏆 He ranked #4 gl...",
     "summary_en": "Drake returns to #1 on Spotify’s Global Artists chart following Christmas‼️🏆 He ranked #4 globally on Christmas Eve."
@@ -880,10 +1272,10 @@
       "X快讯"
     ],
     "author_name": "HIPHOP CROWN NATION",
-    "likes": 27,
+    "likes": 29,
     "retweets": 15,
     "replies": 2,
-    "engagement": 57,
+    "engagement": 59,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
     "title_en": "Kanye West aka Ye celebrated Christmas with his children at his home this year. 📷",
     "summary_en": "Kanye West aka Ye celebrated Christmas with his children at his home this year. 📷"
@@ -1277,10 +1669,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 194,
-    "retweets": 27,
+    "likes": 203,
+    "retweets": 28,
     "replies": 17,
-    "engagement": 248,
+    "engagement": 259,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Meek Mill says his NEW song “AK-47” is not a DJ Akademiks diss.",
     "summary_en": "Meek Mill says his NEW song “AK-47” is not a DJ Akademiks diss. Lil Baby also reposts the song. thoughts on the song ??"
@@ -1471,10 +1863,10 @@
       "X快讯"
     ],
     "author_name": "Rolling Stone",
-    "likes": 478,
-    "retweets": 43,
-    "replies": 27,
-    "engagement": 564,
+    "likes": 519,
+    "retweets": 54,
+    "replies": 28,
+    "engagement": 627,
     "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
     "title_en": "The 100 Best Albums of 2026 💿 #10 - @ashleymonroe, 'Dear Nashville' #9 - @Madonna, 'Confessi...",
     "summary_en": "The 100 Best Albums of 2026 💿 #10 - @ashleymonroe, 'Dear Nashville' #9 - @Madonna, 'Confessions II' #8 - Drake, 'Habibti' #7 - @slayyyter, 'Wor$t Girl in America’ Full list: https://rollingstone.com/music/music-lists/bes"
@@ -1507,10 +1899,10 @@
       "X快讯"
     ],
     "author_name": "Rap-Up",
-    "likes": 2,
+    "likes": 3,
     "retweets": 0,
     "replies": 0,
-    "engagement": 2,
+    "engagement": 3,
     "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
     "title_en": "Finesse2Tymes rushed to the hospital after a health scare.",
     "summary_en": "Finesse2Tymes rushed to the hospital after a health scare. Footage shows medics wheeling him out on a stretcher. No official word on his condition yet."
@@ -1932,10 +2324,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 272,
-    "retweets": 16,
-    "replies": 2,
-    "engagement": 304,
+    "likes": 652,
+    "retweets": 20,
+    "replies": 3,
+    "engagement": 692,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Frank Ocean’s new song features an intro from actress Taylor Russell‼️👀 She’s also set to st...",
     "summary_en": "Frank Ocean’s new song features an intro from actress Taylor Russell‼️👀 She’s also set to star in his upcoming directorial debut."
@@ -2038,10 +2430,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 360,
-    "retweets": 14,
-    "replies": 2,
-    "engagement": 388,
+    "likes": 567,
+    "retweets": 16,
+    "replies": 3,
+    "engagement": 599,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Frank Ocean's Mother speaks on his new song ❤️",
     "summary_en": "Frank Ocean's Mother speaks on his new song ❤️"
@@ -2121,10 +2513,10 @@
       "X快讯"
     ],
     "author_name": "Rap-Up",
-    "likes": 4,
+    "likes": 5,
     "retweets": 1,
     "replies": 0,
-    "engagement": 6,
+    "engagement": 7,
     "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
     "title_en": "A night meant for music ended in tragedy in Cameroon.",
     "summary_en": "A night meant for music ended in tragedy in Cameroon. At least 21 fans are dead and 31 injured after a crush before Tiakola's concert in Yaoundé, according to a provisional toll from Cameroon's presidency. Rest in peace "
@@ -2240,10 +2632,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 407,
-    "retweets": 29,
-    "replies": 3,
-    "engagement": 465,
+    "likes": 890,
+    "retweets": 54,
+    "replies": 8,
+    "engagement": 998,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Ye broke the US rap concert attendance record three times in 2026‼️👀 ▪️Los Angeles — 74,389...",
     "summary_en": "Ye broke the US rap concert attendance record three times in 2026‼️👀 ▪️Los Angeles — 74,389 ▪️Houston — 80,210 ▪️Arlington — 83,132"
@@ -2287,10 +2679,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 6308,
-    "retweets": 220,
-    "replies": 15,
-    "engagement": 6748,
+    "likes": 10241,
+    "retweets": 326,
+    "replies": 22,
+    "engagement": 10893,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Frank Ocean has returned with new music over a decade after releasing his last album‼️🤯 ‘Blo...",
     "summary_en": "Frank Ocean has returned with new music over a decade after releasing his last album‼️🤯 ‘Blonde’ was released 3,781 days ago."
@@ -2473,10 +2865,10 @@
       "X快讯"
     ],
     "author_name": "Rap-Up",
-    "likes": 2,
+    "likes": 3,
     "retweets": 1,
     "replies": 1,
-    "engagement": 4,
+    "engagement": 5,
     "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
     "title_en": "Frank Ocean just posted his first new song in six years, an acoustic Christmas ballad he dro...",
     "summary_en": "Frank Ocean just posted his first new song in six years, an acoustic Christmas ballad he dropped on Instagram with no title and no warning. Six years of silence and he comes back singing in a car. Is this the start of th"
@@ -2585,10 +2977,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 187,
-    "retweets": 27,
-    "replies": 13,
-    "engagement": 241,
+    "likes": 233,
+    "retweets": 34,
+    "replies": 20,
+    "engagement": 301,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Seven years ago today, Travis Scott and Cactus Jack released JackBoys 💽 What's your favorite...",
     "summary_en": "Seven years ago today, Travis Scott and Cactus Jack released JackBoys 💽 What's your favorite song on here?"
@@ -3170,10 +3562,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 139,
+    "likes": 142,
     "retweets": 17,
     "replies": 2,
-    "engagement": 173,
+    "engagement": 176,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Frank Ocean has released a new song on Instagram 10 years after his last album.",
     "summary_en": "Frank Ocean has released a new song on Instagram 10 years after his last album."
@@ -3256,11 +3648,11 @@
       "X快讯"
     ],
     "author_name": "OnThinIce",
-    "likes": 25061,
-    "retweets": 4611,
-    "replies": 267,
-    "engagement": 34283,
     "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
+    "likes": 36971,
+    "retweets": 6688,
+    "replies": 380,
+    "engagement": 50347,
     "title_en": "FRANK OCEAN JUST POSTED A NEW SONG ON INSTAGRAM 🚨",
     "summary_en": "FRANK OCEAN JUST POSTED A NEW SONG ON INSTAGRAM 🚨"
   },
@@ -4330,56 +4722,6 @@
     "summary_en": "NEW NINE VICIOUS SNIPPET 🚨 ▫️ Produced by Ye, 406ahmad, and Sheffmade"
   },
   {
-    "id": "https://x.com/RedMedia_us/status/2136971630152679774",
-    "title": "他的最爱颜色不是 5",
-    "url": "https://x.com/RedMedia_us/status/2136971630152679774",
-    "source": "@RedMedia_us",
-    "source_type": "x",
-    "published_at": "2026-12-26T23:45:14+00:00",
-    "summary": "一条关于家庭与过去的隐晦社交媒体动态，表达了对保护孩子免受伤害和摆脱负面影响的立场。",
-    "image": "https://pbs.twimg.com/media/HadlirhWkAA-pNy.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "他的最爱颜色不是 5。他的父亲可以去学校接他放学，也可以带他去公园。他不会敲击勺子或说胡话来让他的母亲感到尴尬。他不会继承强奸犯和被定罪的杀人犯的血脉。他的父亲不必偷他母亲的信用卡去买街头金链。",
-        "content_en": "His favourite colour is not 5. His father can pick him from school and also go to a park. He doesn't bang spoons or speak gibberish and embarss his mother. He will not inherit the blood of a rap!st and convicted murderer. His father doesn't have to steal his mother's credit card to buy hood chains."
-      },
-      {
-        "type": "text",
-        "content": "引用 @BarbzChronicle：Oh, this baby ugly."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HadlirhWkAA-pNy.jpg?name=orig",
-        "alt": "@BarbzChronicle 引用推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Red Media",
-    "likes": 576,
-    "retweets": 75,
-    "replies": 33,
-    "engagement": 726,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
-    "quote": {
-      "author_name": "Fan | IT’S BARBIE BITCH 🎀",
-      "handle": "@BarbzChronicle",
-      "avatar": "https://pbs.twimg.com/profile_images/2072462638261358593/eF_ylQuN_200x200.jpg",
-      "text": "Oh, this baby ugly.",
-      "url": "https://x.com/BarbzChronicle/status/2136788201360506901",
-      "images": [
-        "https://pbs.twimg.com/media/HadlirhWkAA-pNy.jpg?name=orig"
-      ]
-    },
-    "title_en": "His favourite colour is not 5.",
-    "summary_en": "His favourite colour is not 5. His father can pick him from school and also go to a park. He doesn't bang spoons or speak gibberish and embarss his mother. He will not inherit the blood of a rap!st and convicted murderer"
-  },
-  {
     "id": "https://x.com/ComplexMusic/status/2136971125594653104",
     "title": "Ken Carson与Playboi Carti拍摄“Deaf Note”MV的幕后花絮",
     "url": "https://x.com/ComplexMusic/status/2136971125594653104",
@@ -4466,10 +4808,10 @@
       "X快讯"
     ],
     "author_name": "Rap-Up",
-    "likes": 59,
+    "likes": 60,
     "retweets": 8,
     "replies": 0,
-    "engagement": 75,
+    "engagement": 76,
     "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
     "title_en": "Young Thug took it back to a classic in Dubai, performing \"Lifestyle\" at Club BLU and the wh...",
     "summary_en": "Young Thug took it back to a classic in Dubai, performing \"Lifestyle\" at Club BLU and the whole room was locked in. Is \"Lifestyle\" still Thug's most timeless record?"
@@ -4899,356 +5241,12 @@
       "X快讯"
     ],
     "author_name": "OnThinIce",
-    "likes": 27,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
+    "likes": 28,
     "retweets": 0,
     "replies": 2,
-    "engagement": 27,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
+    "engagement": 28,
     "title_en": "Young Thug received a custom lamp inspired by the iconic ‘JEFFERY’ dress from HOME INVASION 🔥",
     "summary_en": "Young Thug received a custom lamp inspired by the iconic ‘JEFFERY’ dress from HOME INVASION 🔥"
-  },
-  {
-    "id": "https://x.com/DailyLoud/status/2136936870764573026",
-    "title": "DaBaby 表示其餐厅在首月营业额达 50 万美元",
-    "url": "https://x.com/DailyLoud/status/2136936870764573026",
-    "source": "@DailyLoud",
-    "source_type": "x",
-    "published_at": "2026-12-26T21:27:07+00:00",
-    "summary": "DaBaby 表示尽管其 45 美元的华夫饼套餐引发了争议，但他的餐厅在开业前 30 天内依然获得了 50 万美元的收入。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2136680317477847040/img/C0pQGlC27qEHfgXn.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "DaBaby 表示尽管其 45 美元的华夫饼套餐引发了争议，但他的餐厅在开业前 30 天内依然获得了 50 万美元的收入。",
-        "content_en": "DaBaby says his restaurant made $500K in its first 30 days despite the backlash over his $45 waffle meal"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2136680317477847040/img/C0pQGlC27qEHfgXn.jpg",
-        "alt": "@DailyLoud 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Daily Loud",
-    "likes": 1696,
-    "retweets": 93,
-    "replies": 78,
-    "engagement": 1882,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
-    "title_en": "DaBaby says his restaurant made $500K in its first 30 days despite the backlash over his $45...",
-    "summary_en": "DaBaby says his restaurant made $500K in its first 30 days despite the backlash over his $45 waffle meal"
-  },
-  {
-    "id": "https://x.com/DailyLoud/status/2136936512646475942",
-    "title": "NoLimit Kyro 称尽管两人目前不说话，但他绝不会让 G Herbo 受到伤害",
-    "url": "https://x.com/DailyLoud/status/2136936512646475942",
-    "source": "@DailyLoud",
-    "source_type": "x",
-    "published_at": "2026-12-26T21:25:41+00:00",
-    "summary": "在被狱友问及是否会袖手旁观看着 G Herbo 在自己面前被打时，NoLimit Kyro 表示尽管两人目前没有联系，但他绝不会让任何事情发生在他身上。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2136935765208928256/img/6pvl3ipXBQO4JmlV.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "在被狱友问及是否会袖手旁观看着 G Herbo 在自己面前被打时，NoLimit Kyro 表示尽管两人目前没有联系，但他绝不会让任何事情发生在他身上。",
-        "content_en": "NoLimit Kyro says he wouldn't let anything happen to G Herbo despite them not speaking after inmates asked if he would let him get j*mped in front of him."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2136935765208928256/img/6pvl3ipXBQO4JmlV.jpg",
-        "alt": "@DailyLoud 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Daily Loud",
-    "likes": 1250,
-    "retweets": 69,
-    "replies": 21,
-    "engagement": 1388,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
-    "title_en": "NoLimit Kyro says he wouldn't let anything happen to G Herbo despite them not speaking after...",
-    "summary_en": "NoLimit Kyro says he wouldn't let anything happen to G Herbo despite them not speaking after inmates asked if he would let him get j*mped in front of him."
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2136936318789914668",
-    "title": "Young Thug 正在思考",
-    "url": "https://x.com/ComplexMusic/status/2136936318789914668",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-26T21:24:55+00:00",
-    "summary": "Young Thug 正在思考。",
-    "image": "https://pbs.twimg.com/media/HafsNqPa8AAvArz.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Young Thug 正在思考...",
-        "content_en": "Young Thug is thinking..."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HafsNqPa8AAvArz.jpg?name=orig",
-        "alt": "@ComplexMusic 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HafsQYIa4AAhrxS.jpg?name=orig",
-        "alt": "@ComplexMusic 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 291,
-    "retweets": 35,
-    "replies": 1,
-    "engagement": 361,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "Young Thug is thinking...",
-    "summary_en": "Young Thug is thinking..."
-  },
-  {
-    "id": "https://x.com/mymixtapez/status/2136935793449120235",
-    "title": "NoLimit Kyro 谈与 G Herbo 的现状：绝不允许对方受伤害",
-    "url": "https://x.com/mymixtapez/status/2136935793449120235",
-    "source": "@mymixtapez",
-    "source_type": "x",
-    "published_at": "2026-12-26T21:22:50+00:00",
-    "summary": "NoLimit Kyro 表示，尽管他和 G Herbo 目前已经不说话了，但在面对“是否会看着对方在眼前挨打”的提问时，他强调绝不会让任何意外降临在 G Herbo 身上。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2136935765208928256/img/6pvl3ipXBQO4JmlV.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "NoLimit Kyro 表示，尽管他和 G Herbo 目前已经不说话了，但在面对“是否会看着对方在眼前挨打”的提问时，他强调绝不会让任何意外降临在 G Herbo 身上。 👀",
-        "content_en": "NoLimit Kyro says he wouldn't let anything happen to G Herbo despite them not speaking after inmates asked if he would let him get j*mped in front of him. 👀"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2136935765208928256/img/6pvl3ipXBQO4JmlV.jpg",
-        "alt": "@mymixtapez 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "My Mixtapez",
-    "likes": 150,
-    "retweets": 12,
-    "replies": 1,
-    "engagement": 174,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
-    "title_en": "NoLimit Kyro says he wouldn't let anything happen to G Herbo despite them not speaking after...",
-    "summary_en": "NoLimit Kyro says he wouldn't let anything happen to G Herbo despite them not speaking after inmates asked if he would let him get j*mped in front of him. 👀"
-  },
-  {
-    "id": "https://x.com/OnThinlce/status/2136934615655084407",
-    "title": "DOJA CAT 全新 Mixtape 项目《GIRLJUNK MIXTAPE》现已正式发布",
-    "url": "https://x.com/OnThinlce/status/2136934615655084407",
-    "source": "@OnThinlce",
-    "source_type": "x",
-    "published_at": "2026-12-26T21:18:09+00:00",
-    "summary": "DOJA CAT 的全新 Mixtape 项目《GIRLJUNK MIXTAPE》现已火热上线。",
-    "image": "https://pbs.twimg.com/media/HafqtVpawAAOOUs.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "DOJA CAT 全新 Mixtape 项目《GIRLJUNK MIXTAPE》",
-        "content_en": "DOJA CAT GIRLJUNK MIXTAPE (NEW PROJECT)"
-      },
-      {
-        "type": "text",
-        "content": "现已正式发布！ 🚨",
-        "content_en": "OUT NOW! 🚨"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HafqtVpawAAOOUs.jpg?name=orig",
-        "alt": "@OnThinlce 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "OnThinIce",
-    "likes": 39,
-    "retweets": 0,
-    "replies": 0,
-    "engagement": 39,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
-    "title_en": "DOJA CAT GIRLJUNK MIXTAPE (NEW PROJECT) OUT NOW! 🚨",
-    "summary_en": "DOJA CAT GIRLJUNK MIXTAPE (NEW PROJECT) OUT NOW! 🚨"
-  },
-  {
-    "id": "https://x.com/OnThinlce/status/2136934022869872686",
-    "title": "Freddie Gibbs 发布全新未发布片段！",
-    "url": "https://x.com/OnThinlce/status/2136934022869872686",
-    "source": "@OnThinlce",
-    "source_type": "x",
-    "published_at": "2026-12-26T21:15:48+00:00",
-    "summary": "说唱歌手 Freddie Gibbs 近日释出了一段全新的音乐片段，引发了粉丝们的广泛关注与期待。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2136918823764672512/img/qwliHB0Mlmd5qDCt.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "FREDDIE GIBBS"
-      },
-      {
-        "type": "text",
-        "content": "全新片段！🚨",
-        "content_en": "NEW SNIPPET! 🚨"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2136918823764672512/img/qwliHB0Mlmd5qDCt.jpg",
-        "alt": "@OnThinlce 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "OnThinIce",
-    "likes": 95,
-    "retweets": 4,
-    "replies": 5,
-    "engagement": 103,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
-    "title_en": "FREDDIE GIBBS NEW SNIPPET! 🚨",
-    "summary_en": "FREDDIE GIBBS NEW SNIPPET! 🚨"
-  },
-  {
-    "id": "https://x.com/nfr_podcast/status/2136933714198487350",
-    "title": "采访者 Jazzy’s World 见到 SZA 后感动落泪",
-    "url": "https://x.com/nfr_podcast/status/2136933714198487350",
-    "source": "@NFR_Podcast",
-    "source_type": "x",
-    "published_at": "2026-12-26T21:14:34+00:00",
-    "summary": "知名采访者 Jazzy’s World 在与 SZA 会面后感动得流下眼泪，并感慨见到偶像比想象中还要完美。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2136928541673402369/img/p8muLWf0Im2FU8k-.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "采访者 Jazzy’s World 在与 SZA 会面后感动落泪 🙏",
-        "content_en": "Interviewer Jazzy’s World was brought to tears after she met with SZA 🙏"
-      },
-      {
-        "type": "text",
-        "content": "“当你见到你最喜欢的艺人，而她完全符合你的一切想象。”",
-        "content_en": "“When you meet your favorite artist & she’s everything you imagined she would be.”"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2136928541673402369/img/p8muLWf0Im2FU8k-.jpg",
-        "alt": "@NFR_Podcast 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "NFR Podcast",
-    "likes": 1075,
-    "retweets": 78,
-    "replies": 6,
-    "engagement": 1231,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
-    "title_en": "Interviewer Jazzy’s World was brought to tears after she met with SZA 🙏 “When you meet your...",
-    "summary_en": "Interviewer Jazzy’s World was brought to tears after she met with SZA 🙏 “When you meet your favorite artist & she’s everything you imagined she would be.”"
-  },
-  {
-    "id": "https://x.com/mymixtapez/status/2136932466418204779",
-    "title": "BLP Kosher 在新单曲《Lake Placid》中展示全新发型",
-    "url": "https://x.com/mymixtapez/status/2136932466418204779",
-    "source": "@mymixtapez",
-    "source_type": "x",
-    "published_at": "2026-12-26T21:09:36+00:00",
-    "summary": "BLP Kosher 在他的全新单曲《Lake Placid》中以全新发型亮相，引发了乐迷们的讨论。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2136931234425286656/img/jioLSUcRWlB8innR.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "BLP Kosher 在新单曲《Lake Placid》中展示全新发型 🔥",
-        "content_en": "BLP Kosher debuts new hairstyle in new single “Lake Placid” 🔥"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2136931234425286656/img/jioLSUcRWlB8innR.jpg",
-        "alt": "@mymixtapez 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "My Mixtapez",
-    "likes": 210,
-    "retweets": 15,
-    "replies": 18,
-    "engagement": 240,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
-    "title_en": "BLP Kosher debuts new hairstyle in new single “Lake Placid” 🔥",
-    "summary_en": "BLP Kosher debuts new hairstyle in new single “Lake Placid” 🔥"
-  },
-  {
-    "id": "https://x.com/XXL/status/2136930047449764262",
-    "title": "Ye 首次向 Pharrell 播放《Through The Wire》",
-    "url": "https://x.com/XXL/status/2136930047449764262",
-    "source": "@XXL",
-    "source_type": "x",
-    "published_at": "2026-12-26T21:00:00+00:00",
-    "summary": "这段珍贵的历史画面展示了 Ye 第一次向 Pharrell 播放经典曲目《Through The Wire》的时刻。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2119772747035209729/img/yGqSTR3p0MF7P7V1.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Ye 首次向 Pharrell 播放《Through The Wire》 🔥",
-        "content_en": "Ye playing “Through The Wire” for Pharrell for the first time 🔥"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2119772747035209729/img/yGqSTR3p0MF7P7V1.jpg",
-        "alt": "@XXL 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "XXL Magazine",
-    "likes": 2480,
-    "retweets": 259,
-    "replies": 25,
-    "engagement": 2998,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
-    "title_en": "Ye playing “Through The Wire” for Pharrell for the first time 🔥",
-    "summary_en": "Ye playing “Through The Wire” for Pharrell for the first time 🔥"
   }
 ]
