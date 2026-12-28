@@ -555,6 +555,11 @@ async function hydrateReleaseDetailIfNeeded(item) {
     title: item._cmsEdited ? item.title : full.title,
     summary: item._cmsEdited ? item.summary : full.summary,
     image: item._cmsEdited ? item.image : full.image,
+    source: item._cmsEdited && item.source ? item.source : full.source,
+    tags: item._cmsEdited && Array.isArray(item.tags) && item.tags.length ? item.tags : full.tags,
+    published_at: item._cmsEdited && item.published_at ? item.published_at : full.published_at,
+    content_blocks: item._cmsEdited && item.editorial_mode === 'cms_v1' ? item.content_blocks : full.content_blocks,
+    editorial_mode: item._cmsEdited && item.editorial_mode === 'cms_v1' ? item.editorial_mode : full.editorial_mode,
     _pinned: item._pinned,
     _cmsEdited: item._cmsEdited,
     _cmsCustom: item._cmsCustom,
@@ -640,7 +645,11 @@ function applyCmsOverlay() {
     if (!customByChannel[ch]) continue;
     if (docItem.mode === 'override' && docItem.sourceUrl) {
       overrideMap.set(`${ch}::${docItem.sourceUrl}`, docItem);
-    } else if (docItem.mode === 'custom' && !docItem.hidden) {
+    } else if (
+      docItem.mode === 'custom' &&
+      !docItem.hidden &&
+      !(Array.isArray(docItem.tags) && docItem.tags.includes('__deleted__'))
+    ) {
       const blocks = parseCmsBodyToBlocks(docItem.bodyText);
       const itemObj = {
         id: docItem.id,
@@ -651,7 +660,7 @@ function applyCmsOverlay() {
         source_type: ch === 'flash' ? 'x' : 'editorial',
         category: ch === 'reviews' ? 'reviews' : ch,
         image: docItem.image || '',
-        tags: Array.isArray(docItem.tags) ? docItem.tags : [],
+        tags: Array.isArray(docItem.tags) ? docItem.tags.filter((t) => t && t !== '__deleted__') : [],
         content_blocks: blocks,
         editorial_mode: 'cms_v1',
         published_at: cmsTimestampToIso(docItem.publishedAt || docItem.createdAt),
@@ -670,13 +679,16 @@ function applyCmsOverlay() {
         out.push(orig);
         continue;
       }
-      if (ov.hidden === true) continue;
+      if (ov.hidden === true || (Array.isArray(ov.tags) && ov.tags.includes('__deleted__'))) continue;
       const merged = { ...orig, _pinned: Boolean(ov.pinned), _cmsEdited: true };
       if (ov.title && String(ov.title).trim()) merged.title = String(ov.title).trim();
       if (ov.summary && String(ov.summary).trim()) merged.summary = String(ov.summary).trim();
       if (ov.source && String(ov.source).trim()) merged.source = String(ov.source).trim();
       if (ov.image && String(ov.image).trim()) merged.image = String(ov.image).trim();
-      if (Array.isArray(ov.tags) && ov.tags.length) merged.tags = ov.tags;
+      if (Array.isArray(ov.tags)) {
+        const cleanTags = ov.tags.filter((t) => t && t !== '__deleted__');
+        if (cleanTags.length) merged.tags = cleanTags;
+      }
       if (ov.publishedAt && String(ov.publishedAt).trim()) {
         merged.published_at = cmsTimestampToIso(ov.publishedAt, orig.published_at);
       }

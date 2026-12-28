@@ -264,7 +264,7 @@ async function loadPublishedCmsItems({ force = false } = {}) {
 
   cmsFetchPromise = (async () => {
     try {
-      const q = query(collection(db, 'cms_items'), where('published', '==', true), limit(200));
+      const q = query(collection(db, 'cms_items'), where('published', '==', true), limit(500));
       const snap = await getDocs(q);
       cmsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
       cmsLoaded = true;

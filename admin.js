@@ -207,11 +207,40 @@ function extractBodyTextFromScraped(item) {
   return String(item.summary || '').trim().slice(0, 30000);
 }
 
+const DELETED_TAG = '__deleted__';
+
+function isCmsDocDeleted(docItem) {
+  return Boolean(docItem && docItem.hidden === true && Array.isArray(docItem.tags) && docItem.tags.includes(DELETED_TAG));
+}
+
+function visibleTagsOf(tags) {
+  return (Array.isArray(tags) ? tags : []).filter((t) => t && t !== DELETED_TAG);
+}
+
+function getDeletedKeySet() {
+  const set = new Set();
+  for (const c of state.cmsItems) {
+    if (c.mode === 'override' && c.sourceUrl && isCmsDocDeleted(c)) {
+      set.add(`${c.channel}::${c.sourceUrl}`);
+    }
+  }
+  return set;
+}
+
+function countActiveScraped(channel, deletedKeys = getDeletedKeySet()) {
+  const list = state.scraped[channel] || [];
+  let n = 0;
+  for (const item of list) {
+    if (!deletedKeys.has(`${channel}::${item.url}`)) n += 1;
+  }
+  return n;
+}
+
 function parseTagsInput(raw) {
   return String(raw || '')
     .split(/[,，、#]+/)
     .map((t) => t.trim().slice(0, 32))
-    .filter(Boolean)
+    .filter((t) => t && t !== DELETED_TAG)
     .slice(0, 10);
 }
 
@@ -290,7 +319,7 @@ async function loadAllAdminData({ silent = false } = {}) {
       loadJsonSafe('./data/flash.json'),
       loadJsonSafe('./data/releases.json'),
       loadJsonSafe('./data/reviews.json'),
-      getDocs(query(collection(db, 'cms_items'), limit(300))),
+      getDocs(query(collection(db, 'cms_items'), limit(500))),
       getDocs(query(collection(db, 'users'), limit(200))),
       getDocs(query(collection(db, 'users_private'), limit(200))),
       getDocs(query(collection(db, 'comments'), orderBy('createdAt', 'desc'), limit(300))),
@@ -335,12 +364,13 @@ async function loadAllAdminData({ silent = false } = {}) {
 }
 
 function updateSidebarBadges() {
+  const deletedKeys = getDeletedKeySet();
   const totalContent =
-    state.scraped.news.length +
-    state.scraped.flash.length +
-    state.scraped.releases.length +
-    state.scraped.reviews.length +
-    state.cmsItems.filter((x) => x.mode === 'custom').length;
+    countActiveScraped('news', deletedKeys) +
+    countActiveScraped('flash', deletedKeys) +
+    countActiveScraped('releases', deletedKeys) +
+    countActiveScraped('reviews', deletedKeys) +
+    state.cmsItems.filter((x) => x.mode === 'custom' && !isCmsDocDeleted(x)).length;
   const cEl = document.getElementById('navBadgeContent');
   const uEl = document.getElementById('navBadgeUsers');
   const mEl = document.getElementById('navBadgeComments');
@@ -413,15 +443,17 @@ function renderOverviewView(root) {
   const mutedUsers = state.users.filter((u) => u.status === 'muted').length;
   const totalComments = state.comments.length;
   const hiddenComments = state.comments.filter((c) => c.status === 'hidden').length;
-  const scrapedTotal =
-    state.scraped.news.length +
-    state.scraped.flash.length +
-    state.scraped.releases.length +
-    state.scraped.reviews.length;
-  const customCount = state.cmsItems.filter((c) => c.mode === 'custom' && c.published).length;
-  const draftCount = state.cmsItems.filter((c) => !c.published).length;
-  const overrideCount = state.cmsItems.filter((c) => c.mode === 'override' && !c.hidden).length;
-  const hiddenItemsCount = state.cmsItems.filter((c) => c.hidden).length;
+  const deletedKeys = getDeletedKeySet();
+  const activeNews = countActiveScraped('news', deletedKeys);
+  const activeFlash = countActiveScraped('flash', deletedKeys);
+  const activeReleases = countActiveScraped('releases', deletedKeys);
+  const activeReviews = countActiveScraped('reviews', deletedKeys);
+  const scrapedTotal = activeNews + activeFlash + activeReleases + activeReviews;
+  const customCount = state.cmsItems.filter((c) => c.mode === 'custom' && c.published && !isCmsDocDeleted(c)).length;
+  const draftCount = state.cmsItems.filter((c) => !c.published && !isCmsDocDeleted(c)).length;
+  const overrideCount = state.cmsItems.filter((c) => c.mode === 'override' && !c.hidden && !isCmsDocDeleted(c)).length;
+  const hiddenItemsCount = state.cmsItems.filter((c) => c.hidden && !isCmsDocDeleted(c)).length;
+  const deletedItemsCount = state.cmsItems.filter((c) => isCmsDocDeleted(c)).length;
 
   const recentUsers = state.users.slice(0, 5);
   const recentComments = state.comments.slice(0, 5);
@@ -452,12 +484,12 @@ function renderOverviewView(root) {
       <article class="kpi-card">
         <div class="kpi-label">抓取源全站条目</div>
         <div class="kpi-value">${scrapedTotal}</div>
-        <div class="kpi-sub">资讯 ${state.scraped.news.length} · X推 ${state.scraped.flash.length} · 音乐 ${state.scraped.releases.length} · 评论 ${state.scraped.reviews.length}</div>
+        <div class="kpi-sub">资讯 ${activeNews} · X推 ${activeFlash} · 音乐 ${activeReleases} · 乐评 ${activeReviews}</div>
       </article>
       <article class="kpi-card">
         <div class="kpi-label">后台编辑与原创</div>
-        <div class="kpi-value">${state.cmsItems.length}</div>
-        <div class="kpi-sub">原创 ${customCount} · 修订 ${overrideCount} · 草稿 ${draftCount} · 下线 ${hiddenItemsCount}</div>
+        <div class="kpi-value">${state.cmsItems.length - deletedItemsCount}</div>
+        <div class="kpi-sub">原创 ${customCount} · 修订 ${overrideCount} · 隐藏 ${hiddenItemsCount}${deletedItemsCount ? ` · 已删 ${deletedItemsCount}` : ''}</div>
       </article>
     </section>
 
@@ -578,6 +610,7 @@ function buildMergedContentRows(channelFilter) {
   const rows = [];
   if (channelFilter === 'cms_only') {
     for (const c of state.cmsItems) {
+      const deleted = isCmsDocDeleted(c);
       rows.push({
         rowKey: c.id,
         kind: c.mode,
@@ -588,12 +621,13 @@ function buildMergedContentRows(channelFilter) {
         summary: c.summary || '',
         source: c.source || 'DopeMusicCN 编辑部',
         image: c.image || '',
-        tags: Array.isArray(c.tags) ? c.tags : [],
+        tags: visibleTagsOf(c.tags),
         sourceUrl: c.sourceUrl || '',
         publishedAt: c.publishedAt || formatDateTime(c.createdAt),
         sortMs: timestampToMs(c.updatedAt || c.createdAt || c.publishedAt),
         pinned: Boolean(c.pinned),
         hidden: Boolean(c.hidden),
+        deleted,
         published: Boolean(c.published),
       });
     }
@@ -607,6 +641,7 @@ function buildMergedContentRows(channelFilter) {
     // 1) Custom CMS posts for this channel
     for (const c of state.cmsItems) {
       if (c.mode !== 'custom' || c.channel !== ch) continue;
+      const deleted = isCmsDocDeleted(c);
       rows.push({
         rowKey: c.id,
         kind: 'custom',
@@ -617,12 +652,13 @@ function buildMergedContentRows(channelFilter) {
         summary: c.summary || '',
         source: c.source || 'DopeMusicCN 编辑部',
         image: c.image || '',
-        tags: Array.isArray(c.tags) ? c.tags : [],
+        tags: visibleTagsOf(c.tags),
         sourceUrl: c.sourceUrl || '',
         publishedAt: c.publishedAt || '',
         sortMs: timestampToMs(c.publishedAt || c.createdAt),
         pinned: Boolean(c.pinned),
         hidden: Boolean(c.hidden),
+        deleted,
         published: Boolean(c.published),
       });
     }
@@ -631,11 +667,13 @@ function buildMergedContentRows(channelFilter) {
     const scrapedList = state.scraped[ch] || [];
     for (const item of scrapedList) {
       const ov = overrideMap.get(`${ch}::${item.url}`) || null;
+      const deleted = isCmsDocDeleted(ov);
       const effectiveTitle = ov && ov.title ? ov.title : item.title || '(无标题)';
       const effectiveSummary = ov && ov.summary ? ov.summary : item.summary || '';
       const effectiveSource = ov && ov.source ? ov.source : item.source || '';
       const effectiveImage = ov && ov.image ? ov.image : item.image || '';
-      const effectiveTags = ov && Array.isArray(ov.tags) && ov.tags.length ? ov.tags : Array.isArray(item.tags) ? item.tags : [];
+      const ovVisibleTags = ov ? visibleTagsOf(ov.tags) : [];
+      const effectiveTags = ovVisibleTags.length ? ovVisibleTags : visibleTagsOf(item.tags);
       const effectivePublishedAt = ov && ov.publishedAt ? ov.publishedAt : item.published_at || '';
 
       rows.push({
@@ -654,6 +692,7 @@ function buildMergedContentRows(channelFilter) {
         sortMs: timestampToMs(effectivePublishedAt),
         pinned: Boolean(ov && ov.pinned),
         hidden: Boolean(ov && ov.hidden),
+        deleted,
         published: ov ? Boolean(ov.published) : true,
       });
     }
@@ -669,11 +708,16 @@ function renderContentView(root) {
   const qLow = f.q.trim().toLowerCase();
 
   const filtered = allRows.filter((r) => {
-    if (f.status === 'edited' && !r.cmsDoc) return false;
-    if (f.status === 'custom' && r.kind !== 'custom') return false;
-    if (f.status === 'pinned' && !r.pinned) return false;
-    if (f.status === 'hidden' && !r.hidden) return false;
-    if (f.status === 'draft' && r.published !== false) return false;
+    if (f.status === 'deleted') {
+      if (!r.deleted) return false;
+    } else {
+      if (r.deleted) return false;
+      if (f.status === 'edited' && !r.cmsDoc) return false;
+      if (f.status === 'custom' && r.kind !== 'custom') return false;
+      if (f.status === 'pinned' && !r.pinned) return false;
+      if (f.status === 'hidden' && !r.hidden) return false;
+      if (f.status === 'draft' && r.published !== false) return false;
+    }
     if (qLow) {
       const hay = `${r.title} ${r.summary} ${r.source} ${(r.tags || []).join(' ')} ${r.sourceUrl}`.toLowerCase();
       if (!hay.includes(qLow)) return false;
@@ -685,19 +729,23 @@ function renderContentView(root) {
   const rowIndexMap = new Map();
   visible.forEach((r) => rowIndexMap.set(r.rowKey, r));
 
+  const deletedKeys = getDeletedKeySet();
+  const activeCmsCount = state.cmsItems.filter((c) => !isCmsDocDeleted(c)).length;
+  const deletedTotalCount = state.cmsItems.filter((c) => isCmsDocDeleted(c)).length;
+
   const channelTabs = [
-    { key: 'news', label: `官方资讯 (${state.scraped.news.length})` },
-    { key: 'flash', label: `实时X (${state.scraped.flash.length})` },
-    { key: 'releases', label: `音乐分享 (${state.scraped.releases.length})` },
-    { key: 'reviews', label: `乐评解析 (${state.scraped.reviews.length})` },
-    { key: 'cms_only', label: `仅看后台编辑 / 原创 (${state.cmsItems.length})` },
+    { key: 'news', label: `官方资讯 (${countActiveScraped('news', deletedKeys)})` },
+    { key: 'flash', label: `实时X (${countActiveScraped('flash', deletedKeys)})` },
+    { key: 'releases', label: `音乐分享 (${countActiveScraped('releases', deletedKeys)})` },
+    { key: 'reviews', label: `乐评解析 (${countActiveScraped('reviews', deletedKeys)})` },
+    { key: 'cms_only', label: `仅看后台编辑 / 原创 (${activeCmsCount})` },
   ];
 
   root.innerHTML = `
     <div class="view-header">
       <div>
         <h1 class="view-title">内容与新闻管理</h1>
-        <p class="view-subtitle">支持发布原创文章，以及对抓取的资讯、实时X与音乐条目进行修订、置顶、下线隐藏或一键还原</p>
+        <p class="view-subtitle">支持发布原创文章，以及对抓取的资讯、实时X与音乐条目进行编辑、置顶、隐藏、删除或还原</p>
       </div>
       <div class="view-actions">
         <button type="button" id="contentNewPostBtn" class="admin-primary-btn">＋ 发布原创内容</button>
@@ -721,6 +769,7 @@ function renderContentView(root) {
           <option value="pinned" ${f.status === 'pinned' ? 'selected' : ''}>已置顶</option>
           <option value="hidden" ${f.status === 'hidden' ? 'selected' : ''}>已隐藏</option>
           <option value="draft" ${f.status === 'draft' ? 'selected' : ''}>草稿箱</option>
+          <option value="deleted" ${f.status === 'deleted' ? 'selected' : ''}>已删除（回收站${deletedTotalCount ? ` · ${deletedTotalCount}` : ''}）</option>
         </select>
         <input id="cmsSearchInput" type="search" class="filter-input" value="${escapeHtml(f.q)}" placeholder="搜索标题、来源、摘要或标签…" />
       </div>
@@ -740,20 +789,41 @@ function renderContentView(root) {
                   if (f.channel === 'cms_only') {
                     pills.push(`<span class="pill pill--neutral">${escapeHtml(CHANNELS[r.channel]?.label || r.channel)}</span>`);
                   }
-                  if (r.kind === 'custom') pills.push(`<span class="pill pill--accent">原创</span>`);
-                  else if (r.kind === 'override') pills.push(`<span class="pill pill--info">已修订</span>`);
-                  if (!r.published) pills.push(`<span class="pill pill--warn">草稿</span>`);
-                  if (r.pinned) pills.push(`<span class="pill pill--accent">置顶</span>`);
-                  if (r.hidden) pills.push(`<span class="pill pill--danger">已隐藏</span>`);
+                  if (r.deleted) {
+                    pills.push(`<span class="pill pill--danger">已删除</span>`);
+                  } else {
+                    if (r.kind === 'custom') pills.push(`<span class="pill pill--accent">原创</span>`);
+                    else if (r.kind === 'override') pills.push(`<span class="pill pill--info">已修订</span>`);
+                    if (!r.published) pills.push(`<span class="pill pill--warn">草稿</span>`);
+                    if (r.pinned) pills.push(`<span class="pill pill--accent">置顶</span>`);
+                    if (r.hidden) pills.push(`<span class="pill pill--danger">已隐藏</span>`);
+                  }
+
+                  const actionsHtml = r.deleted
+                    ? `
+                        <button type="button" class="admin-btn admin-btn--sm admin-btn--accent" data-restore-row="${escapeHtml(r.rowKey)}">恢复</button>
+                        <button type="button" class="admin-btn admin-btn--sm" data-edit-row="${escapeHtml(r.rowKey)}">编辑</button>
+                      `
+                    : `
+                        <button type="button" class="admin-btn admin-btn--sm admin-btn--accent" data-edit-row="${escapeHtml(r.rowKey)}">编辑</button>
+                        <button type="button" class="admin-btn admin-btn--sm" data-pin-row="${escapeHtml(r.rowKey)}">${r.pinned ? '取消置顶' : '置顶'}</button>
+                        <button type="button" class="admin-btn admin-btn--sm" data-hide-row="${escapeHtml(r.rowKey)}">${r.hidden ? '恢复显示' : '隐藏'}</button>
+                        ${
+                          r.kind === 'override'
+                            ? `<button type="button" class="admin-btn admin-btn--sm" data-revert-row="${escapeHtml(r.rowKey)}">还原原稿</button>`
+                            : ''
+                        }
+                        <button type="button" class="admin-btn admin-btn--sm admin-btn--danger" data-delete-row="${escapeHtml(r.rowKey)}">删除</button>
+                      `;
 
                   return `
-                    <article class="data-row ${r.hidden ? 'data-row--hidden' : ''}">
+                    <article class="data-row ${r.hidden || r.deleted ? 'data-row--hidden' : ''}">
                       <div class="row-main">
                         ${thumb}
                         <div class="row-body">
                           <div class="row-title-line">
                             ${pills.join('')}
-                            <h3 class="row-title">${escapeHtml(r.title)}</h3>
+                            <h3 class="row-title" data-edit-row="${escapeHtml(r.rowKey)}" style="cursor:pointer" title="点击编辑">${escapeHtml(r.title)}</h3>
                           </div>
                           ${r.summary ? `<p class="row-summary">${escapeHtml(r.summary)}</p>` : ''}
                           <div class="row-meta-line">
@@ -771,23 +841,12 @@ function renderContentView(root) {
                           </div>
                         </div>
                       </div>
-                      <div class="row-actions">
-                        <button type="button" class="admin-btn admin-btn--sm admin-btn--accent" data-edit-row="${escapeHtml(r.rowKey)}">编辑</button>
-                        <button type="button" class="admin-btn admin-btn--sm" data-pin-row="${escapeHtml(r.rowKey)}">${r.pinned ? '取消置顶' : '置顶'}</button>
-                        <button type="button" class="admin-btn admin-btn--sm ${r.hidden ? '' : 'admin-btn--danger'}" data-hide-row="${escapeHtml(r.rowKey)}">${r.hidden ? '恢复显示' : '隐藏'}</button>
-                        ${
-                          r.kind === 'override'
-                            ? `<button type="button" class="admin-btn admin-btn--sm" data-revert-row="${escapeHtml(r.rowKey)}">还原原稿</button>`
-                            : r.kind === 'custom'
-                            ? `<button type="button" class="admin-btn admin-btn--sm admin-btn--danger" data-delete-custom="${escapeHtml(r.rowKey)}">删除</button>`
-                            : ''
-                        }
-                      </div>
+                      <div class="row-actions">${actionsHtml}</div>
                     </article>
                   `;
                 })
                 .join('')
-            : `<div class="empty-box">当前筛选条件下暂无内容条目。</div>`
+            : `<div class="empty-box">${f.status === 'deleted' ? '回收站暂无已删除条目。' : '当前筛选条件下暂无内容条目。'}</div>`
         }
       </div>
       <div class="list-footer">
@@ -869,10 +928,17 @@ function renderContentView(root) {
     });
   });
 
-  root.querySelectorAll('[data-delete-custom]').forEach((btn) => {
+  root.querySelectorAll('[data-delete-row]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const row = rowIndexMap.get(btn.dataset.deleteCustom);
-      if (row && row.cmsDoc) deleteCmsDoc(row.cmsDoc.id, '确认永久删除这篇原创文章吗？');
+      const row = rowIndexMap.get(btn.dataset.deleteRow);
+      if (row) deleteContentRow(row);
+    });
+  });
+
+  root.querySelectorAll('[data-restore-row]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const row = rowIndexMap.get(btn.dataset.restoreRow);
+      if (row) restoreDeletedRow(row);
     });
   });
 }
@@ -933,18 +999,105 @@ async function quickToggleRowFlag(row, field) {
   }
 }
 
-async function deleteCmsDoc(docId, confirmText) {
+async function deleteCmsDoc(docId, confirmText, successText = '已删除后台记录并同步至前台') {
   if (!docId || !confirm(confirmText)) return;
   try {
     await deleteDoc(doc(db, 'cms_items', docId));
     state.cmsItems = state.cmsItems.filter((c) => c.id !== docId);
     closeCmsEditor();
-    setBanner('已删除后台记录并同步至前台', 'ok');
+    setBanner(successText, 'ok');
     updateSidebarBadges();
     renderActiveView();
   } catch (err) {
     setBanner(formatUserFacingError(err, '删除失败，请稍后重试'), 'error');
     handleFirestoreError(err, OperationType.DELETE, `cms_items/${docId}`);
+  }
+}
+
+async function deleteContentRow(row) {
+  if (!state.isAdmin || !db || !state.user || !row) return;
+  if (row.kind === 'custom' && row.cmsDoc) {
+    await deleteCmsDoc(row.cmsDoc.id, '确认永久删除这篇原创文章吗？删除后无法恢复。', '已永久删除原创文章并同步至前台');
+    return;
+  }
+
+  if (!confirm('确认删除这条信息吗？删除后将从前台网站和管理列表中移除（可在“已删除”回收站中恢复）。')) {
+    return;
+  }
+
+  try {
+    if (row.cmsDoc) {
+      const updates = {
+        hidden: true,
+        pinned: false,
+        published: true,
+        tags: [DELETED_TAG],
+        updatedBy: state.user.uid,
+        updatedAt: serverTimestamp(),
+      };
+      await updateDoc(doc(db, 'cms_items', row.cmsDoc.id), updates);
+      Object.assign(row.cmsDoc, updates, { updatedAt: new Date() });
+    } else {
+      const srcUrl = sanitizeSourceUrl(row.sourceUrl || row.scrapedItem?.url || '');
+      if (!srcUrl || srcUrl.length < 8) {
+        setBanner('该条目缺少有效原始链接，无法执行删除。', 'error');
+        return;
+      }
+      const docId = makeOverrideDocId(row.channel, srcUrl);
+      const payload = {
+        channel: row.channel,
+        mode: 'override',
+        sourceUrl: srcUrl,
+        title: String(row.title || row.scrapedItem?.title || '无标题').trim().slice(0, 220) || '无标题',
+        summary: String(row.summary || row.scrapedItem?.summary || '').trim().slice(0, 600),
+        source: String(row.source || row.scrapedItem?.source || '').trim().slice(0, 80),
+        image: sanitizeHttpsUrl(row.image || row.scrapedItem?.image || ''),
+        tags: [DELETED_TAG],
+        bodyText: '',
+        hidden: true,
+        pinned: false,
+        published: true,
+        publishedAt: String(row.publishedAt || row.scrapedItem?.published_at || new Date().toISOString()).slice(0, 40),
+        updatedBy: state.user.uid,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      };
+      await setDoc(doc(db, 'cms_items', docId), payload);
+      state.cmsItems.unshift({ id: docId, ...payload, createdAt: new Date(), updatedAt: new Date() });
+    }
+    closeCmsEditor();
+    setBanner('已删除该条目并实时同步至前台', 'ok');
+    updateSidebarBadges();
+    renderActiveView();
+  } catch (err) {
+    setBanner(formatUserFacingError(err, '删除条目失败，请稍后重试'), 'error');
+    handleFirestoreError(err, OperationType.WRITE, `cms_items/${row.rowKey || 'delete'}`);
+  }
+}
+
+async function restoreDeletedRow(row) {
+  if (!state.isAdmin || !db || !state.user || !row?.cmsDoc) return;
+  try {
+    if (row.cmsDoc.mode === 'override' && !String(row.cmsDoc.bodyText || '').trim()) {
+      await deleteDoc(doc(db, 'cms_items', row.cmsDoc.id));
+      state.cmsItems = state.cmsItems.filter((c) => c.id !== row.cmsDoc.id);
+    } else {
+      const cleanTags = visibleTagsOf(row.cmsDoc.tags);
+      await updateDoc(doc(db, 'cms_items', row.cmsDoc.id), {
+        hidden: false,
+        tags: cleanTags,
+        updatedBy: state.user.uid,
+        updatedAt: serverTimestamp(),
+      });
+      row.cmsDoc.hidden = false;
+      row.cmsDoc.tags = cleanTags;
+    }
+    setBanner('已恢复该条目并重新显示', 'ok');
+    updateSidebarBadges();
+    renderActiveView();
+  } catch (err) {
+    setBanner(formatUserFacingError(err, '恢复条目失败，请稍后重试'), 'error');
+    handleFirestoreError(err, OperationType.WRITE, `cms_items/${row.cmsDoc.id}`);
   }
 }
 
@@ -987,9 +1140,10 @@ function openCmsEditorDrawer({
   values,
   channelLocked,
   sourceUrlLocked,
-  deleteBtnLabel,
+  revertBtnLabel,
+  canDelete,
 }) {
-  state.editor = { kind, docId, existingDoc, scrapedItem };
+  state.editor = { kind, docId, existingDoc, scrapedItem, channel: values.channel || 'news' };
   setEditorAlert('');
 
   document.getElementById('cmsEditorModeTag').textContent = modeTag;
@@ -1007,7 +1161,8 @@ function openCmsEditorDrawer({
   const pubChk = document.getElementById('cmsPublished');
   const pinChk = document.getElementById('cmsPinned');
   const hidChk = document.getElementById('cmsHidden');
-  const delBtn = document.getElementById('cmsDeleteOrRevertBtn');
+  const delBtn = document.getElementById('cmsDeleteBtn');
+  const revertBtn = document.getElementById('cmsDeleteOrRevertBtn');
 
   chEl.value = values.channel || 'news';
   chEl.disabled = Boolean(channelLocked);
@@ -1015,7 +1170,7 @@ function openCmsEditorDrawer({
   titleEl.value = values.title || '';
   sumEl.value = values.summary || '';
   imgEl.value = values.image || '';
-  tagsEl.value = Array.isArray(values.tags) ? values.tags.join(', ') : '';
+  tagsEl.value = visibleTagsOf(values.tags).join(', ');
   pubAtEl.value = toDatetimeLocalValue(values.publishedAt || Date.now());
   srcUrlEl.value = values.sourceUrl || '';
   srcUrlEl.readOnly = Boolean(sourceUrlLocked);
@@ -1027,11 +1182,22 @@ function openCmsEditorDrawer({
   document.getElementById('cmsBodyCounter').textContent = `${bodyEl.value.length} / 30000`;
   updateImagePreview(imgEl.value);
 
-  if (deleteBtnLabel && existingDoc) {
-    delBtn.textContent = deleteBtnLabel;
-    delBtn.classList.remove('is-hidden');
-  } else {
-    delBtn.classList.add('is-hidden');
+  if (delBtn) {
+    if (canDelete) {
+      delBtn.textContent = kind === 'custom' ? '永久删除' : '删除条目';
+      delBtn.classList.remove('is-hidden');
+    } else {
+      delBtn.classList.add('is-hidden');
+    }
+  }
+
+  if (revertBtn) {
+    if (revertBtnLabel && existingDoc) {
+      revertBtn.textContent = revertBtnLabel;
+      revertBtn.classList.remove('is-hidden');
+    } else {
+      revertBtn.classList.add('is-hidden');
+    }
   }
 
   const overlay = document.getElementById('cmsEditorOverlay');
@@ -1054,7 +1220,8 @@ function openCmsEditorForCustom(defaultChannel = 'news') {
     heading: '发布原创内容',
     channelLocked: false,
     sourceUrlLocked: false,
-    deleteBtnLabel: '',
+    revertBtnLabel: '',
+    canDelete: false,
     values: {
       channel: defaultChannel,
       source: 'DopeMusicCN 编辑部',
@@ -1082,14 +1249,15 @@ function openCmsEditorForExistingCustom(cmsDoc) {
     heading: '编辑原创内容',
     channelLocked: true,
     sourceUrlLocked: true,
-    deleteBtnLabel: '删除原创文章',
+    revertBtnLabel: '',
+    canDelete: true,
     values: {
       channel: cmsDoc.channel,
       source: cmsDoc.source || '',
       title: cmsDoc.title || '',
       summary: cmsDoc.summary || '',
       image: cmsDoc.image || '',
-      tags: cmsDoc.tags || [],
+      tags: visibleTagsOf(cmsDoc.tags),
       publishedAt: cmsDoc.publishedAt || Date.now(),
       sourceUrl: cmsDoc.sourceUrl || '',
       bodyText: cmsDoc.bodyText || '',
@@ -1106,35 +1274,35 @@ function openCmsEditorForScraped(channel, scrapedItem, existingOverride) {
     existingOverride && existingOverride.bodyText
       ? existingOverride.bodyText
       : extractBodyTextFromScraped(scrapedItem);
+  const wasDeleted = isCmsDocDeleted(existingOverride);
 
   openCmsEditorDrawer({
     kind: 'override',
     docId: existingOverride ? existingOverride.id : makeOverrideDocId(channel, sourceUrl),
     existingDoc: existingOverride || null,
     scrapedItem,
-    modeTag: existingOverride ? '修订抓取内容（已有覆盖）' : '修订抓取内容',
+    modeTag: wasDeleted ? '已删除条目（保存即可恢复）' : existingOverride ? '修订抓取内容（已有覆盖）' : '修订抓取内容',
     heading: '编辑新闻 / 资讯条目',
     channelLocked: true,
     sourceUrlLocked: true,
-    deleteBtnLabel: existingOverride ? '还原为原始抓取内容' : '',
+    revertBtnLabel: existingOverride ? '还原为原始抓取内容' : '',
+    canDelete: !wasDeleted,
     values: {
       channel,
-      source: existingOverride?.source || scrapedItem?.source || '',
-      title: existingOverride?.title || scrapedItem?.title || '',
-      summary: existingOverride?.summary || scrapedItem?.summary || '',
+      source: String(existingOverride?.source || scrapedItem?.source || '').slice(0, 80),
+      title: String(existingOverride?.title || scrapedItem?.title || '').slice(0, 220),
+      summary: String(existingOverride?.summary || scrapedItem?.summary || '').slice(0, 600),
       image: existingOverride?.image || sanitizeHttpsUrl(scrapedItem?.image || ''),
       tags:
-        existingOverride && Array.isArray(existingOverride.tags) && existingOverride.tags.length
-          ? existingOverride.tags
-          : Array.isArray(scrapedItem?.tags)
-          ? scrapedItem.tags
-          : [],
+        existingOverride && visibleTagsOf(existingOverride.tags).length
+          ? visibleTagsOf(existingOverride.tags)
+          : visibleTagsOf(scrapedItem?.tags),
       publishedAt: existingOverride?.publishedAt || scrapedItem?.published_at || new Date().toISOString(),
       sourceUrl,
       bodyText: initialBody,
       published: existingOverride ? existingOverride.published !== false : true,
       pinned: Boolean(existingOverride?.pinned),
-      hidden: Boolean(existingOverride?.hidden),
+      hidden: wasDeleted ? false : Boolean(existingOverride?.hidden),
     },
   });
 }
@@ -1746,12 +1914,29 @@ function bindStaticEvents() {
     const c = document.getElementById('cmsBodyCounter');
     if (c) c.textContent = `${e.target.value.length} / 30000`;
   });
+  document.getElementById('cmsDeleteBtn')?.addEventListener('click', () => {
+    if (!state.editor) return;
+    const { kind, existingDoc, scrapedItem, channel, docId } = state.editor;
+    deleteContentRow({
+      rowKey: docId,
+      kind,
+      channel: channel || existingDoc?.channel || document.getElementById('cmsChannel')?.value || 'news',
+      cmsDoc: existingDoc || null,
+      scrapedItem: scrapedItem || null,
+      sourceUrl: existingDoc?.sourceUrl || scrapedItem?.url || document.getElementById('cmsSourceUrl')?.value || '',
+      title: document.getElementById('cmsTitle')?.value || existingDoc?.title || scrapedItem?.title || '',
+      summary: document.getElementById('cmsSummary')?.value || existingDoc?.summary || scrapedItem?.summary || '',
+      source: document.getElementById('cmsSource')?.value || existingDoc?.source || scrapedItem?.source || '',
+      image: document.getElementById('cmsImage')?.value || existingDoc?.image || scrapedItem?.image || '',
+      publishedAt: existingDoc?.publishedAt || scrapedItem?.published_at || new Date().toISOString(),
+    });
+  });
   document.getElementById('cmsDeleteOrRevertBtn')?.addEventListener('click', () => {
     if (!state.editor?.existingDoc) return;
-    const isOverride = state.editor.kind === 'override';
     deleteCmsDoc(
       state.editor.existingDoc.id,
-      isOverride ? '确认还原为原始抓取内容？你的后台修订将被移除。' : '确认永久删除这篇原创文章吗？'
+      '确认还原为原始抓取内容？你的后台修订将被移除。',
+      '已还原为原始抓取内容并同步至前台'
     );
   });
 

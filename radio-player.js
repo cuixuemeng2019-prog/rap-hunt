@@ -86,9 +86,15 @@
   let nowPlayingTrack = '';
   let nowPlayingStationId = '';
   let nowPlayingTimer = null;
+  let consecutiveFailCount = 0;
 
   let cardEl = null;
   let audioEl = null;
+
+  function getNextStationId(currentId) {
+    const idx = STATIONS.findIndex((s) => s.id === currentId);
+    return STATIONS[(idx + 1 + STATIONS.length) % STATIONS.length].id;
+  }
 
   function updateMediaSession(st) {
     if (typeof navigator === 'undefined' || !('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') {
@@ -167,6 +173,7 @@
       updateUI();
     });
     audioEl.addEventListener('playing', () => {
+      consecutiveFailCount = 0;
       isBuffering = false;
       isPlaying = true;
       saveState({ playing: true });
@@ -179,10 +186,28 @@
       stopNowPlayingPolling();
       updateUI();
     });
+    audioEl.addEventListener('ended', () => {
+      isBuffering = false;
+      isPlaying = false;
+      stopNowPlayingPolling();
+      if (isOpen) {
+        startPlayback(getNextStationId(activeStationId));
+      } else {
+        updateUI();
+      }
+    });
     audioEl.addEventListener('error', () => {
       isBuffering = false;
       isPlaying = false;
       stopNowPlayingPolling();
+      if (isOpen && audioEl.src && consecutiveFailCount < STATIONS.length - 1) {
+        consecutiveFailCount += 1;
+        const nextId = getNextStationId(activeStationId);
+        updateUI('切换下一频道…');
+        startPlayback(nextId);
+        return;
+      }
+      consecutiveFailCount = 0;
       updateUI('频道连接波动，点击重试');
     });
     return audioEl;
@@ -228,6 +253,7 @@
     audio
       .play()
       .then(() => {
+        consecutiveFailCount = 0;
         isBuffering = false;
         isPlaying = true;
         updateMediaSession(st);
@@ -245,6 +271,7 @@
 
   function stopPlayback({ clearSrc = false } = {}) {
     stopNowPlayingPolling();
+    consecutiveFailCount = 0;
     if (!audioEl) return;
     audioEl.pause();
     if (clearSrc) {
@@ -368,7 +395,7 @@
         </span>
         <div class="radio-panel-actions">
           <button type="button" class="radio-panel-min" title="展开频道列表" aria-label="展开频道列表">□</button>
-          <button type="button" class="radio-panel-close" title="停止并收起" aria-label="停止并收起">×</button>
+          <button type="button" class="radio-panel-close" title="关闭电台" aria-label="关闭电台">×</button>
         </div>
       </div>
 
@@ -436,9 +463,9 @@
 
     card.querySelector('.radio-panel-close')?.addEventListener('click', () => {
       stopPlayback({ clearSrc: true });
-      isOpen = true;
-      isMinimized = true;
-      saveState({ open: true, minimized: true, playing: false });
+      isOpen = false;
+      isMinimized = false;
+      saveState({ open: false, minimized: false, playing: false });
       updateUI();
     });
 
@@ -475,12 +502,14 @@
   function toggleCard() {
     ensureCard();
     if (!isOpen || isMinimized) {
+      const wasClosed = !isOpen;
       isOpen = true;
       isMinimized = false;
-      saveState({ open: true, minimized: false });
+      const startId = wasClosed ? STATIONS[0].id : activeStationId;
+      saveState({ open: true, minimized: false, stationId: startId });
       updateUI();
       if (!isPlaying && !isBuffering) {
-        startPlayback(activeStationId);
+        startPlayback(startId);
       }
     } else {
       isMinimized = true;
