@@ -1,23 +1,197 @@
 [
   {
+    "id": "https://x.com/chartdata/status/2137685799365996979",
+    "title": "Billboard Hot 100：Olivia Rodrigo单曲《miss this christmas》上升9位至第68位",
+    "url": "https://x.com/chartdata/status/2137685799365996979",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2026-12-28T23:03:05+00:00",
+    "summary": "Olivia Rodrigo的单曲《miss this christmas》在Billboard Hot 100榜单上停留两周后，上升9位来到第68位，创下全新最高排名。",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a4bb37d57962c1270f5d31ebc2637981/1000x1000-000000-80-0-0.jpg",
+    "image_type": "artist_photo",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "公告牌百大单曲榜：第 68 位（上升 9 位），miss this christmas，@oliviarodrigo（在榜 2 周）。*创下排名新高*",
+        "content_en": "Billboard Hot 100: #68(+9) miss this christmas, @oliviarodrigo [2 weeks]. *new peak*"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 16,
+    "retweets": 4,
+    "replies": 1,
+    "engagement": 24,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Billboard Hot 100: #68(+9) miss this christmas, @oliviarodrigo [2 weeks]. *new peak*",
+    "summary_en": "Billboard Hot 100: #68(+9) miss this christmas, @oliviarodrigo [2 weeks]. *new peak*"
+  },
+  {
+    "id": "https://x.com/chartdata/status/2137685634089435535",
+    "title": "Billboard Hot 100：Olivia Rodrigo单曲《take me home (4 christmas)》上升7位至第52位",
+    "url": "https://x.com/chartdata/status/2137685634089435535",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2026-12-28T23:02:26+00:00",
+    "summary": "Olivia Rodrigo的单曲《take me home (4 christmas)》在Billboard Hot 100榜单上榜7周后，上升7位到达第52位，其历史最高排名曾达第32位。",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a4bb37d57962c1270f5d31ebc2637981/1000x1000-000000-80-0-0.jpg",
+    "image_type": "artist_photo",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "公告牌百大单曲榜：第 52 位（上升 7 位）take me home (4 christmas)，@oliviarodrigo【在榜 7 周】*最高排名：第 32 位*",
+        "content_en": "Billboard Hot 100: #52(+7) take me home (4 christmas), @oliviarodrigo [7 weeks]. *peak: #32*"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 15,
+    "retweets": 1,
+    "replies": 3,
+    "engagement": 17,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Billboard Hot 100: #52(+7) take me home (4 christmas), @oliviarodrigo [7 weeks]. *peak: #32*",
+    "summary_en": "Billboard Hot 100: #52(+7) take me home (4 christmas), @oliviarodrigo [7 weeks]. *peak: #32*"
+  },
+  {
+    "id": "https://x.com/mymixtapez/status/2137682430601351624",
+    "title": "Kodak Black亲自定制蛋糕，展现意想不到的蛋糕装饰技巧",
+    "url": "https://x.com/mymixtapez/status/2137682430601351624",
+    "source": "@mymixtapez",
+    "source_type": "x",
+    "published_at": "2026-12-28T22:49:42+00:00",
+    "summary": "Kodak Black通过亲手定制自己的蛋糕，向粉丝们展示了他出人意料的蛋糕装饰才华。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2137682201202315265/img/jA80TgcWjlx0JWnp.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Kodak Black 展示了他意想不到的蛋糕装饰技巧，亲自定制了自己的蛋糕。😂",
+        "content_en": "Kodak Black shows off his unexpected cake-decorating skills by customizing his own cake. 😂"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2137682201202315265/img/jA80TgcWjlx0JWnp.jpg",
+        "alt": "@mymixtapez 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "My Mixtapez",
+    "likes": 13,
+    "retweets": 2,
+    "replies": 3,
+    "engagement": 17,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
+    "title_en": "Kodak Black shows off his unexpected cake-decorating skills by customizing his own cake. 😂",
+    "summary_en": "Kodak Black shows off his unexpected cake-decorating skills by customizing his own cake. 😂"
+  },
+  {
+    "id": "https://x.com/RedMedia_us/status/2137680725914927425",
+    "title": "Billboard评选2026年度最佳说唱主歌：Jay-Z与Megan Thee Stallion分获男女说唱歌手殊荣",
+    "url": "https://x.com/RedMedia_us/status/2137680725914927425",
+    "source": "@RedMedia_us",
+    "source_type": "x",
+    "published_at": "2026-12-28T22:42:55+00:00",
+    "summary": "Billboard分别评选出Jay-Z的《Roots Picnic Freestyle》和Megan Thee Stallion的《Thin Ice》为2026年度最佳男、女说唱歌手主歌。",
+    "image": "https://pbs.twimg.com/media/HaqRRcuWAAE1NXD.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Billboard 评选出 Jay-Z 在 “Roots Picnic Freestyle” 中的说唱段落为 2026 年度最佳男说唱歌手单曲段落，并评选出 Megan Thee Stallion 在 “Thin Ice” 中的说唱段落为 2026 年度最佳女说唱歌手单曲段落。",
+        "content_en": "Billboard names Jay-Z, “Roots Picnic Freestyle” and Megan Thee Stallion, “Thin Ice” the best rap verse of 2026 by a male and female rapper respectively."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaqRRcuWAAE1NXD.jpg?name=orig",
+        "alt": "@RedMedia_us 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaqRSOsXAAA_XfT.jpg?name=orig",
+        "alt": "@RedMedia_us 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Red Media",
+    "likes": 59,
+    "retweets": 14,
+    "replies": 5,
+    "engagement": 87,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
+    "title_en": "Billboard names Jay-Z, “Roots Picnic Freestyle” and Megan Thee Stallion, “Thin Ice” the best...",
+    "summary_en": "Billboard names Jay-Z, “Roots Picnic Freestyle” and Megan Thee Stallion, “Thin Ice” the best rap verse of 2026 by a male and female rapper respectively."
+  },
+  {
+    "id": "https://x.com/mymixtapez/status/2137677532027641928",
+    "title": "深切缅怀在2026年离我们而去的说唱歌手们",
+    "url": "https://x.com/mymixtapez/status/2137677532027641928",
+    "source": "@mymixtapez",
+    "source_type": "x",
+    "published_at": "2026-12-28T22:30:14+00:00",
+    "summary": "向所有在2026年不幸离世的说唱歌手致以哀悼，他们虽已离去，但永远不会被遗忘。",
+    "image": "https://pbs.twimg.com/media/HaqOJ6XXoAEWC0b.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "沉痛悼念我们在 2026 年失去的所有说唱歌手。他们虽已离去，但永远不会被遗忘。🕊️💔",
+        "content_en": "RIP to all the rappers we lost in 2026. Gone but never forgotten. 🕊️💔"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaqOJ6XXoAEWC0b.jpg?name=orig",
+        "alt": "@mymixtapez 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "My Mixtapez",
+    "likes": 78,
+    "retweets": 11,
+    "replies": 6,
+    "engagement": 100,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
+    "title_en": "RIP to all the rappers we lost in 2026. Gone but never forgotten. 🕊️💔",
+    "summary_en": "RIP to all the rappers we lost in 2026. Gone but never forgotten. 🕊️💔"
+  },
+  {
     "id": "https://x.com/XXL/status/2137677476545618378",
-    "title": "Rich The Kid 暗示 Migos 将于 2027 年回归并带来新音乐",
+    "title": "Rich The Kid 暗示 Migos 将于 2027 年推出新音乐",
     "url": "https://x.com/XXL/status/2137677476545618378",
     "source": "@XXL",
     "source_type": "x",
     "published_at": "2026-12-28T22:30:01+00:00",
-    "summary": "Rich The Kid 在社媒透露 Migos 将于 2027 年发布新音乐，引发粉丝热议。你是否期待他们的全新合作？",
+    "summary": "Rich The Kid 在社交媒体上透露 Migos 将于 2027 年带来全新音乐作品，引发粉丝热议与期待。",
     "image": "https://pbs.twimg.com/media/HaqMtMHXAAASnER.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Rich The Kid 暗示 Migos 将于 2027 年带来新音乐 👀",
+        "content": "Rich The Kid 暗示 Migos 将于 2027 年推出新音乐 👀",
         "content_en": "Rich The Kid teases new music with Migos coming in 2027 👀"
       },
       {
         "type": "text",
-        "content": "你是否期待他们的全新音乐？",
+        "content": "你期待他们带来全新作品吗？",
         "content_en": "Are you looking forward to new music from them?"
       },
       {
@@ -41,13 +215,49 @@
     "summary_en": "Rich The Kid teases new music with Migos coming in 2027 👀 Are you looking forward to new music from them?"
   },
   {
+    "id": "https://x.com/mymixtapez/status/2137676985954455638",
+    "title": "Jay-Z 正在为 2027 年超级碗中场秀招募现场表演者",
+    "url": "https://x.com/mymixtapez/status/2137676985954455638",
+    "source": "@mymixtapez",
+    "source_type": "x",
+    "published_at": "2026-12-28T22:28:04+00:00",
+    "summary": "Jay-Z 正在为其时长 15 分钟的 2027 年超级碗中场秀招募现场表演者，时薪开出 18.47 美元。",
+    "image": "https://pbs.twimg.com/media/HaqN4nSXsAEhD3r.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Jay-Z 正在为他时长 15 分钟的 2027 年超级碗中场秀招募现场表演者，时薪为 18.47 美元！！ 👀🏈💸",
+        "content_en": "Jay-Z is recruiting field performers for his 15-minute 2027 Super Bowl halftime show, offering $18.47 an hour!! 👀🏈💸"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaqN4nSXsAEhD3r.jpg?name=orig",
+        "alt": "@mymixtapez 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "My Mixtapez",
+    "likes": 53,
+    "retweets": 3,
+    "replies": 3,
+    "engagement": 59,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
+    "title_en": "Jay-Z is recruiting field performers for his 15-minute 2027 Super Bowl halftime show, offeri...",
+    "summary_en": "Jay-Z is recruiting field performers for his 15-minute 2027 Super Bowl halftime show, offering $18.47 an hour!! 👀🏈💸"
+  },
+  {
     "id": "https://x.com/Kurrco/status/2137674702864764969",
-    "title": "SOSOCAMO 新单曲《FACE TAT》音乐录影带现已正式上线",
+    "title": "SOSOCAMO 新歌《FACE TAT》MV 现已正式上线",
     "url": "https://x.com/Kurrco/status/2137674702864764969",
     "source": "@Kurrco",
     "source_type": "x",
     "published_at": "2026-12-28T22:18:59+00:00",
-    "summary": "SOSOCAMO 的新单曲《FACE TAT》MV 现已火热发布，不容错过。",
+    "summary": "SOSOCAMO 带来全新单曲《FACE TAT》的音乐录影带，目前已全面上线。",
     "image": "https://pbs.twimg.com/amplify_video_thumb/2137673463485562881/img/VPHZbA-PHiDv-8NV.jpg",
     "image_type": "article",
     "content_blocks": [
@@ -87,33 +297,33 @@
   },
   {
     "id": "https://x.com/XXL/status/2137673449287942266",
-    "title": "Frank Ocean 时隔六年多再度发歌，并联手演员 Taylor Russell",
+    "title": "Frank Ocean 携手演员 Taylor Russell 推出六年多来的首支新歌",
     "url": "https://x.com/XXL/status/2137673449287942266",
     "source": "@XXL",
     "source_type": "x",
     "published_at": "2026-12-28T22:14:01+00:00",
-    "summary": "Frank Ocean 惊喜发布了六年多来的首支新歌，其中包含演员 Taylor Russell 的语音串场。这首未命名的新单曲讲述了圣诞节期间对爱人的思念，目前尚未登录各大流媒体平台。",
+    "summary": "Frank Ocean 惊喜发布全新单曲及音乐录影带，这也是他六年多来的首支正式新歌，并邀请了演员 Taylor Russell 参与。这首尚未登陆各大流媒体平台的作品讲述了圣诞节期间对爱人的思念。",
     "image": "https://pbs.twimg.com/media/HaqJqAdXYAA7Nrj.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Frank Ocean 推出了六年多来的首支新歌，并由演员 Taylor Russell 倾情献声。",
+        "content": "Frank Ocean 携手演员 Taylor Russell 发布了他六年多来的首支新歌。",
         "content_en": "Frank Ocean drops his first song in over six years, featuring actress Taylor Russell."
       },
       {
         "type": "text",
-        "content": "周日（12月27日），此前有传言称他将在圣诞节当天惊喜发布一张完整专辑，随后 Frank 在其 Blonded Instagram 页面上分享了一首新歌和视频。视频中是 Frank 开车时伴随着歌曲歌唱的粗颗粒感画面，歌曲开头是 Russell 发给 Frank 的圣诞快乐语音留言。该歌曲尚未上传至任何 DSP 平台。",
+        "content": "周日（12月27日），此前有传言称他将在圣诞节当天惊喜发布一张完整专辑，随后 Frank 在其 Blonded Instagram 页面上分享了一首新歌和视频。视频中播放了模糊的画面，显示 Frank 一边开车一边演唱这首歌的歌词。歌曲以 Russell 的一段语音留言开头，祝 Frank 圣诞快乐。这首歌尚未上传到任何流媒体平台（DSPs）。",
         "content_en": "On Sunday (Dec. 27), following rumors that he would drop a surprise full-length album on Christmas Day, Frank shared a new song and video on his Blonded Instagram page. The visual for the song shows grainy footage of Frank driving while singing the lyrics to the track, which starts off with a voicemail from Russell wishing Frank a merry Christmas. The song has yet to be uploaded to any DSPs."
       },
       {
         "type": "text",
-        "content": "Russell 因出演《Waves》和《Bones and All》而广为人知。Frank 在 Instagram 的配文中仅以“Taylor”称呼她，并附上了歌曲的歌词。在这首未命名的歌曲中，Frank 唱到了与所爱之人分开过圣诞节的心情。",
+        "content": "Russell 因出演《Waves》和《Bones and All》而广为人知。在包含歌曲歌词的 Instagram 标题中，Frank 简单地将她署名为“Taylor”。在这首未命名的新歌中，Frank 唱到了与心爱之人分隔两地过圣诞节的感受。",
         "content_en": "Russell is best known for her roles in Waves and Bones and All. Frank credited her simply as “Taylor” in the Instagram caption, which includes the song’s lyrics. On the untitled song, Frank sings about spending Christmas apart from someone he loves."
       },
       {
         "type": "text",
-        "content": "这首新单曲标志着 Frank 自 2020 年发布单曲《Dear April》和《Cayendo》以来的首批官方新音乐。此前，他还在 2021 年的 Apple Music 节目《Blonded Radio》圣诞特辑中分享了一首未发行歌曲，并于 2023 年预览了新素材的片段。",
+        "content": "这首新单曲标志着 Frank 自 2020 年推出单曲《Dear April》和《Cayendo》以来发行的首批官方新音乐。2021年，在其 Apple Music 节目《Blonded Radio》的圣诞特别节目中，他还分享过一首未发行歌曲，并于 2023 年预览了新素材的片段。",
         "content_en": "The new record marks Frank’s first official new music since he put out the singles “Dear April” and “Cayendo,” in 2020. He also shared an unreleased song during a 2021 Christmas special of his Apple Music show, Blonded Radio and previewed snippets of new material in 2023."
       },
       {
@@ -134,13 +344,49 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 23,
+    "likes": 24,
     "retweets": 5,
     "replies": 2,
-    "engagement": 33,
+    "engagement": 34,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Frank Ocean drops his first song in over six years, featuring actress Taylor Russell.",
     "summary_en": "Frank Ocean drops his first song in over six years, featuring actress Taylor Russell. On Sunday (Dec. 27), following rumors that he would drop a surprise full-length album on Christmas Day, Frank shared a new song and vi"
+  },
+  {
+    "id": "https://x.com/2Cool2Blog/status/2137672832318578914",
+    "title": "YourRAGE 分享对 Meek Mill 新歌《AK-47》的看法",
+    "url": "https://x.com/2Cool2Blog/status/2137672832318578914",
+    "source": "@2Cool2Blog",
+    "source_type": "x",
+    "published_at": "2026-12-28T22:11:33+00:00",
+    "summary": "YourRAGE 公开表达了他对 Meek Mill 新单曲《AK-47》的真实想法。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2137671866030473216/img/9jyQQq-9bxyTxe8g.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "YourRAGE 分享了他对 Meek Mill 新歌《AK-47》的看法",
+        "content_en": "YourRAGE shares his thoughts on Meek Mill’s new song “AK-47”"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2137671866030473216/img/9jyQQq-9bxyTxe8g.jpg",
+        "alt": "@2Cool2Blog 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "2Cool2Blog",
+    "likes": 25,
+    "retweets": 2,
+    "replies": 0,
+    "engagement": 29,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
+    "title_en": "YourRAGE shares his thoughts on Meek Mill’s new song “AK-47”",
+    "summary_en": "YourRAGE shares his thoughts on Meek Mill’s new song “AK-47”"
   },
   {
     "id": "https://x.com/ComplexMusic/status/2137668884870127890",
@@ -170,10 +416,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 14,
+    "likes": 15,
     "retweets": 0,
     "replies": 6,
-    "engagement": 14,
+    "engagement": 15,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Jay-Z's Halftime Show Is Seeking 5-Foot-9 Performers at $18.47 an Hour, Ticket Not Included",
     "summary_en": "Jay-Z's Halftime Show Is Seeking 5-Foot-9 Performers at $18.47 an Hour, Ticket Not Included"
@@ -213,6 +459,53 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "GloRilla Says It’s ‘Hard to Put Music Out’ Because ‘Everybody Is So Sensitive’ Now",
     "summary_en": "GloRilla Says It’s ‘Hard to Put Music Out’ Because ‘Everybody Is So Sensitive’ Now"
+  },
+  {
+    "id": "https://x.com/chartdata/status/2137668267980517594",
+    "title": "Ariana Grande单曲《Into You》重返Spotify全球榜单前100",
+    "url": "https://x.com/chartdata/status/2137668267980517594",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2026-12-28T21:53:25+00:00",
+    "summary": "Ariana Grande的热门单曲《Into You》以127.8万次的播放量重返Spotify全球榜单第100位，创下了近十年来的最高排名。",
+    "image": "https://pbs.twimg.com/media/HaqF0u3aYAAyR2B.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Ariana Grande的单曲《Into You》以127.8万次播放量重返Spotify全球排行榜前100名，位列第100位。",
+        "content_en": "Ariana Grande's \"Into You\" returns to the top 100 on the global Spotify chart at #100 with 1.278 million streams."
+      },
+      {
+        "type": "text",
+        "content": "这也是该曲近10年来的最高排名。",
+        "content_en": "Its highest rank in nearly 10 years."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaqF0u3aYAAyR2B.jpg?name=orig",
+        "alt": "@chartdata 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaqF0u4b0AAr3KE.jpg?name=orig",
+        "alt": "@chartdata 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 1073,
+    "retweets": 119,
+    "replies": 7,
+    "engagement": 1311,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Ariana Grande's \"Into You\" returns to the top 100 on the global Spotify chart at #100 with 1.",
+    "summary_en": "Ariana Grande's \"Into You\" returns to the top 100 on the global Spotify chart at #100 with 1.278 million streams. Its highest rank in nearly 10 years."
   },
   {
     "id": "https://x.com/XXL/status/2137662408441073915",
@@ -330,6 +623,47 @@
     "summary_en": "President Trump has reportedly authorized military strikes against 8 countries within a single year, following the US attack on Cuba. Trump has ordered military strikes since returning to office in January 2025. Iran, Ir"
   },
   {
+    "id": "https://x.com/mymixtapez/status/2137658682355941738",
+    "title": "Ceddy Nash回应NBA YoungBoy团队的道歉要求",
+    "url": "https://x.com/mymixtapez/status/2137658682355941738",
+    "source": "@mymixtapez",
+    "source_type": "x",
+    "published_at": "2026-12-28T21:15:20+00:00",
+    "summary": "据称NBA YoungBoy的团队要求Ceddy Nash道歉，但遭到对方嘲讽“太软弱”，并挑衅称现在终于明白他们为什么带上Quando Rondo了。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2137658273314557952/img/_O5wZknLKpCxxcwd.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "NBA YoungBoy的团队据称要求Ceddy Nash道歉，但他直言对方“太软弱”并表示：",
+        "content_en": "NBA YoungBoy’s crew allegedly demanded an apology from Ceddy Nash, but he calls them “soft” and says:"
+      },
+      {
+        "type": "text",
+        "content": "“现在我明白为什么你们带上Quando Rondo了” 👀",
+        "content_en": "“Now I see why you got Quando Rondo” 👀"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2137658273314557952/img/_O5wZknLKpCxxcwd.jpg",
+        "alt": "@mymixtapez 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "My Mixtapez",
+    "likes": 237,
+    "retweets": 20,
+    "replies": 11,
+    "engagement": 277,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
+    "title_en": "NBA YoungBoy’s crew allegedly demanded an apology from Ceddy Nash, but he calls them “soft”...",
+    "summary_en": "NBA YoungBoy’s crew allegedly demanded an apology from Ceddy Nash, but he calls them “soft” and says: “Now I see why you got Quando Rondo” 👀"
+  },
+  {
     "id": "https://x.com/Rap/status/2137654986091729112",
     "title": "老年人对 Playboi Carti 的反应来了",
     "url": "https://x.com/Rap/status/2137654986091729112",
@@ -409,10 +743,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 60,
-    "retweets": 10,
-    "replies": 2,
-    "engagement": 80,
+    "likes": 667,
+    "retweets": 81,
+    "replies": 12,
+    "engagement": 829,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Christmas music simultaneously tops the Billboard 200 and Hot 100 for the first time since t...",
     "summary_en": "Christmas music simultaneously tops the Billboard 200 and Hot 100 for the first time since the Holiday season of 1958. Bing Crosby has the #1 album and Mariah Carey has the #1 single this week."
@@ -460,10 +794,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 82,
+    "likes": 85,
     "retweets": 14,
-    "replies": 29,
-    "engagement": 110,
+    "replies": 30,
+    "engagement": 113,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Jaÿ-Z's Super Bowl LXI halftime show is casting field performers for $18.",
     "summary_en": "Jaÿ-Z's Super Bowl LXI halftime show is casting field performers for $18.47 an hour, TMZ reports Performers coming from out of town have to cover their own travel and lodging, and no tickets to the game are included. Acc"
@@ -502,10 +836,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 172,
-    "retweets": 21,
-    "replies": 10,
-    "engagement": 214,
+    "likes": 1468,
+    "retweets": 123,
+    "replies": 27,
+    "engagement": 1714,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "SZA's \"Normal Girl\" debuts at #177 on the US Spotify chart with 250K streams, nearly 10 year...",
     "summary_en": "SZA's \"Normal Girl\" debuts at #177 on the US Spotify chart with 250K streams, nearly 10 years after release."
@@ -573,10 +907,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 5,
+    "likes": 9,
     "retweets": 0,
     "replies": 3,
-    "engagement": 5,
+    "engagement": 9,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "27 years ago today, Jay-Z dropped an album days before Y2K and still landed the first No.",
     "summary_en": "27 years ago today, Jay-Z dropped an album days before Y2K and still landed the first No. 1 of 2000 👑 The story of Vol. 3… Life and Times of S. Carter 🧵 (1/5)"
@@ -649,10 +983,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 129,
+    "likes": 131,
     "retweets": 16,
     "replies": 9,
-    "engagement": 161,
+    "engagement": 163,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "GloRilla on if she thinks Rap is in a healthy space right now via Boardroom: “No…”",
     "summary_en": "GloRilla on if she thinks Rap is in a healthy space right now via Boardroom: “No…”"
@@ -679,10 +1013,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 60,
-    "retweets": 10,
+    "likes": 154,
+    "retweets": 22,
     "replies": 2,
-    "engagement": 80,
+    "engagement": 198,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Billboard Hot 100: #40(new) What Christmas Means to Me, Stevie Wonder.",
     "summary_en": "Billboard Hot 100: #40(new) What Christmas Means to Me, Stevie Wonder."
@@ -720,10 +1054,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 32,
-    "retweets": 3,
-    "replies": 11,
-    "engagement": 38,
+    "likes": 90,
+    "retweets": 9,
+    "replies": 24,
+    "engagement": 108,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "GloRilla says she doesn't make music for the numbers or the awards: \"I just wanna make music...",
     "summary_en": "GloRilla says she doesn't make music for the numbers or the awards: \"I just wanna make music that people resonate with, I don't wanna make music just for the awards or numbers\""
@@ -766,10 +1100,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 835,
-    "retweets": 92,
-    "replies": 502,
-    "engagement": 1019,
+    "likes": 853,
+    "retweets": 94,
+    "replies": 504,
+    "engagement": 1041,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "JAY-Z’s Roots Picnic Freestyle has been named the BEST rap verse of 2026 by Billboard staff...",
     "summary_en": "JAY-Z’s Roots Picnic Freestyle has been named the BEST rap verse of 2026 by Billboard staff 🏆 ▫️ #1 JAY-Z — Roots Picnic Freestyle ▫️ #2 Drake — National Treasure (Verse 1) ▫️ #3 Megan Thee Stallion — Thin Ice ▫️ #4 Tyle"
@@ -838,10 +1172,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 95,
-    "retweets": 20,
+    "likes": 96,
+    "retweets": 21,
     "replies": 1,
-    "engagement": 135,
+    "engagement": 138,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Billboard crowns JAY-Z’s Roots Picnic freestyle as the best verse of 2026.",
     "summary_en": "Billboard crowns JAY-Z’s Roots Picnic freestyle as the best verse of 2026."
@@ -878,10 +1212,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 7,
-    "retweets": 0,
-    "replies": 2,
-    "engagement": 7,
+    "likes": 19,
+    "retweets": 1,
+    "replies": 4,
+    "engagement": 21,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Glorilla speaks on getting criticism for making “Jiggly Bow Bow” with Sexy Redd & not seeing...",
     "summary_en": "Glorilla speaks on getting criticism for making “Jiggly Bow Bow” with Sexy Redd & not seeing the fans support her records with her rapping compared to turn up songs (Via @boardroom)"
@@ -919,10 +1253,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 1262,
-    "retweets": 71,
-    "replies": 12,
-    "engagement": 1404,
+    "likes": 2100,
+    "retweets": 126,
+    "replies": 15,
+    "engagement": 2352,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Frank Ocean was the greatest gainer on the global Spotify Top Artists chart on December 27,...",
     "summary_en": "Frank Ocean was the greatest gainer on the global Spotify Top Artists chart on December 27, up 31 spots to #66. He did not release any new music to the platform."
@@ -1042,10 +1376,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 3110,
+    "likes": 3119,
     "retweets": 260,
     "replies": 113,
-    "engagement": 3630,
+    "engagement": 3639,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "KEN CARSON FRAZIER + NOISE (TWO PROJECTS) COMING 2027 🚨",
     "summary_en": "KEN CARSON FRAZIER + NOISE (TWO PROJECTS) COMING 2027 🚨"
@@ -1083,10 +1417,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 1196,
-    "retweets": 89,
-    "replies": 35,
-    "engagement": 1374,
+    "likes": 1816,
+    "retweets": 132,
+    "replies": 40,
+    "engagement": 2080,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Doja Cat's 'GIRLJUNK MIXTAPE' earned 5.",
     "summary_en": "Doja Cat's 'GIRLJUNK MIXTAPE' earned 5.72 million streams in its first full day of release on Spotify. It previously earned 2.56 million streams in its first seven hours of release."
@@ -1135,10 +1469,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 4362,
-    "retweets": 190,
-    "replies": 353,
-    "engagement": 4742,
+    "likes": 4422,
+    "retweets": 191,
+    "replies": 360,
+    "engagement": 4804,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "JAY-Z’s Super Bowl halftime show is casting field performers 🏈 ▫️ Paid $18.",
     "summary_en": "JAY-Z’s Super Bowl halftime show is casting field performers 🏈 ▫️ Paid $18.47 an hour ▫️ Must be at least 5’9” tall ▫️ Must pay for their own travel & lodging ▫️ No dancing skills required ▫️ 9 days of rehearsals & wardr"
@@ -1181,10 +1515,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 256,
-    "retweets": 21,
+    "likes": 258,
+    "retweets": 22,
     "replies": 7,
-    "engagement": 298,
+    "engagement": 302,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "🗣️KEN CARSON 🗣️PLAYBOI CARTI 🎬 “DEAF NOTE” (MUSIC VIDEO) 🚨OUT NOW",
     "summary_en": "🗣️KEN CARSON 🗣️PLAYBOI CARTI 🎬 “DEAF NOTE” (MUSIC VIDEO) 🚨OUT NOW"
@@ -1217,10 +1551,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 697,
-    "retweets": 37,
-    "replies": 15,
-    "engagement": 771,
+    "likes": 2099,
+    "retweets": 103,
+    "replies": 42,
+    "engagement": 2305,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Rapper OneWay LilSteve has reportedly passed away from cancer at just 20 years old 💔🕊",
     "summary_en": "Rapper OneWay LilSteve has reportedly passed away from cancer at just 20 years old 💔🕊"
@@ -1259,10 +1593,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 96,
-    "retweets": 7,
-    "replies": 7,
-    "engagement": 110,
+    "likes": 471,
+    "retweets": 31,
+    "replies": 14,
+    "engagement": 533,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Jay-Z and his team are very smart for making applicants pay for their own travel and hotel c...",
     "summary_en": "Jay-Z and his team are very smart for making applicants pay for their own travel and hotel costs. This will give more L A residents the opportunity to apply for these jobs. 🔥"
@@ -1342,10 +1676,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 617,
+    "likes": 619,
     "retweets": 49,
     "replies": 28,
-    "engagement": 715,
+    "engagement": 717,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "The biggest first-week sales by rappers in 2026 🏆 ▫️ 463K • Drake ‘ICEMAN’ ▫️ 280K • J.",
     "summary_en": "The biggest first-week sales by rappers in 2026 🏆 ▫️ 463K • Drake ‘ICEMAN’ ▫️ 280K • J. Cole ‘The Fall-Off’ ▫️ 207K • Don Toliver ‘NITROUS’ ▫️ 162K • Don Toliver ‘OCTANE’ ▫️ 152K • Ye ‘BULLY’ ▫️ 131K • Future ‘The Real M"
@@ -1372,10 +1706,10 @@
       "X快讯"
     ],
     "author_name": "Rolling Stone",
-    "likes": 60,
-    "retweets": 3,
+    "likes": 85,
+    "retweets": 4,
     "replies": 7,
-    "engagement": 66,
+    "engagement": 93,
     "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
     "title_en": "Ethel Cain Claps Back at Alleged Lana Del Rey Diss Track: ‘I Will Now Live Forever in Your D...",
     "summary_en": "Ethel Cain Claps Back at Alleged Lana Del Rey Diss Track: ‘I Will Now Live Forever in Your Discography’ https://www.rollingstone.com/music/music-news/ethel-cain-lana-del-rey-leaked-song-drama-1235684046/"
@@ -1467,10 +1801,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 455,
+    "likes": 459,
     "retweets": 21,
     "replies": 44,
-    "engagement": 497,
+    "engagement": 501,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Some the categories and nominees for the 2026 NFR Awards 🏆 • MVP • Best Rollout • Best Rap A...",
     "summary_en": "Some the categories and nominees for the 2026 NFR Awards 🏆 • MVP • Best Rollout • Best Rap Album • Worst Rap Song • Best Album Title • Best Live Performer & MORE!"
@@ -1615,10 +1949,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 717,
+    "likes": 720,
     "retweets": 54,
     "replies": 4,
-    "engagement": 825,
+    "engagement": 828,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg"
   },
   {
@@ -1653,10 +1987,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 32,
-    "retweets": 3,
-    "replies": 0,
-    "engagement": 38,
+    "likes": 44,
+    "retweets": 5,
+    "replies": 4,
+    "engagement": 54,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Glorilla doesn’t feel like rap is in a healthy space right now saying people are too sensitive.",
     "summary_en": "Glorilla doesn’t feel like rap is in a healthy space right now saying people are too sensitive. what yall think ? (Via @boardroom)"
@@ -1880,10 +2214,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 19,
+    "likes": 20,
     "retweets": 0,
     "replies": 0,
-    "engagement": 19,
+    "engagement": 20,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Skip Bayless & his wife visit Lil Wayne & his fiancé",
     "summary_en": "Skip Bayless & his wife visit Lil Wayne & his fiancé"
@@ -2133,10 +2467,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 992,
-    "retweets": 119,
+    "likes": 998,
+    "retweets": 120,
     "replies": 31,
-    "engagement": 1230,
+    "engagement": 1238,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Albums Turning 10 In 2027 🎂 💿 Playboi Carti — Playboi Carti 💿 Lil Uzi Vert — Luv Is Rage 2 💿...",
     "summary_en": "Albums Turning 10 In 2027 🎂 💿 Playboi Carti — Playboi Carti 💿 Lil Uzi Vert — Luv Is Rage 2 💿 Kendrick Lamar — DAMN. 💿 Tyler, The Creator — Flower Boy 💿 Drake — More Life 💿 Future — FUTURE / HNDRXX 💿 Migos — Culture 💿 JAY"
@@ -2174,10 +2508,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 4282,
+    "likes": 4293,
     "retweets": 306,
     "replies": 109,
-    "engagement": 4894,
+    "engagement": 4905,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "YOUNG THUG x FUTURE MESS IN DIOR NEW SNIPPET 🚨",
     "summary_en": "YOUNG THUG x FUTURE MESS IN DIOR NEW SNIPPET 🚨"
@@ -2306,10 +2640,10 @@
       "X快讯"
     ],
     "author_name": "Rolling Stone",
-    "likes": 8,
-    "retweets": 1,
-    "replies": 3,
-    "engagement": 10,
+    "likes": 13,
+    "retweets": 2,
+    "replies": 4,
+    "engagement": 17,
     "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
     "title_en": "Remi Wolf on The @Womacksisters: \"I actually found out about them through the Grammy nom, an...",
     "summary_en": "Remi Wolf on The @Womacksisters: \"I actually found out about them through the Grammy nom, and they’re really incredible. I had never heard their music before, but I listened that day. They’re just so talented, really goo"
@@ -2781,10 +3115,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 281,
+    "likes": 282,
     "retweets": 11,
     "replies": 4,
-    "engagement": 303,
+    "engagement": 304,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "There is a 53% chance Frank Ocean will drop a new album next year‼️🙏",
     "summary_en": "There is a 53% chance Frank Ocean will drop a new album next year‼️🙏"
@@ -3033,10 +3367,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 400,
+    "likes": 401,
     "retweets": 26,
     "replies": 3,
-    "engagement": 452,
+    "engagement": 453,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 😳",
     "summary_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 😳"
@@ -3207,10 +3541,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 3201,
+    "likes": 3208,
     "retweets": 128,
     "replies": 25,
-    "engagement": 3457,
+    "engagement": 3464,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "Frank Ocean's new song earned over 70 MILLION views in its first day on Instagram 🤯",
     "summary_en": "Frank Ocean's new song earned over 70 MILLION views in its first day on Instagram 🤯"
@@ -3254,10 +3588,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 814,
-    "retweets": 92,
-    "replies": 23,
-    "engagement": 998,
+    "likes": 983,
+    "retweets": 110,
+    "replies": 27,
+    "engagement": 1203,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Cardi B surpasses Nicki Minaj to become the second female rapper with the most songs surpass...",
     "summary_en": "Cardi B surpasses Nicki Minaj to become the second female rapper with the most songs surpassing 700 million streams on Spotify.(11) She's only behind Doja Cat (15). 🔥"
@@ -3567,10 +3901,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 1034,
+    "likes": 1035,
     "retweets": 62,
     "replies": 35,
-    "engagement": 1158,
+    "engagement": 1159,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "R.I.P. LEAKED CX 🕊️ 2021 — 2026 The decision follows a major cyberattack that resulted in us...",
     "summary_en": "R.I.P. LEAKED CX 🕊️ 2021 — 2026 The decision follows a major cyberattack that resulted in usernames, email addresses, password hashes, private conversations, and other information being leaked online."
@@ -3614,10 +3948,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 7457,
+    "likes": 7466,
     "retweets": 327,
     "replies": 46,
-    "engagement": 8111,
+    "engagement": 8120,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 🤯 DROP. THE. ALBUM.",
     "summary_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 🤯 DROP. THE. ALBUM."
@@ -3686,10 +4020,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 737,
-    "retweets": 71,
-    "replies": 21,
-    "engagement": 879,
+    "likes": 768,
+    "retweets": 75,
+    "replies": 24,
+    "engagement": 918,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Doja Cat's \"GIRL JUNK MIXTAPE\" becomes the first female rap album to reach #1 on U.",
     "summary_en": "Doja Cat's \"GIRL JUNK MIXTAPE\" becomes the first female rap album to reach #1 on U.S Apple Music since Cardi B's \"AM I THE DRAMA?\"."
@@ -3773,10 +4107,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 3105,
+    "likes": 3110,
     "retweets": 112,
     "replies": 65,
-    "engagement": 3329,
+    "engagement": 3334,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "“2027” 👀 — Don Toliver",
     "summary_en": "“2027” 👀 — Don Toliver"
@@ -3944,10 +4278,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 16144,
-    "retweets": 2010,
+    "likes": 16174,
+    "retweets": 2014,
     "replies": 202,
-    "engagement": 20164,
+    "engagement": 20202,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Happy 30th birthday to producer WondaGurl 🎂 Her credits: • MY EYES — Travis Scott • 90210 —...",
     "summary_en": "Happy 30th birthday to producer WondaGurl 🎂 Her credits: • MY EYES — Travis Scott • 90210 — Travis Scott & Kacy Hill • Fair Trade — Drake & Travis Scott • CAN’T SAY — Travis Scott & Don Toliver • B*tch Better Have My Mon"
@@ -3980,10 +4314,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 211,
-    "retweets": 18,
-    "replies": 12,
-    "engagement": 247,
+    "likes": 233,
+    "retweets": 21,
+    "replies": 14,
+    "engagement": 275,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Jay-Z is rumoured to release a new album in January according to reports.",
     "summary_en": "Jay-Z is rumoured to release a new album in January according to reports."
@@ -4237,10 +4571,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 1938,
+    "likes": 1941,
     "retweets": 48,
     "replies": 10,
-    "engagement": 2034,
+    "engagement": 2037,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Frank Ocean has gained 1 million Instagram followers in the 16 hours since he posted his new...",
     "summary_en": "Frank Ocean has gained 1 million Instagram followers in the 16 hours since he posted his new song‼️🤯"
@@ -4443,10 +4777,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 923,
+    "likes": 924,
     "retweets": 65,
     "replies": 30,
-    "engagement": 1053,
+    "engagement": 1054,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "The Most-Streamed Artists From Every Letter Of The Alphabet (A-Z)",
     "summary_en": "The Most-Streamed Artists From Every Letter Of The Alphabet (A-Z)"
@@ -4776,364 +5110,5 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Rick Ross on stage performing at the We Love Ya Festival in Cotonou, Benin",
     "summary_en": "Rick Ross on stage performing at the We Love Ya Festival in Cotonou, Benin"
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2137329171168674228",
-    "title": "Chlöe Bailey 自诩为兼具“性感时刻”的“搞笑笨蛋与书呆子”",
-    "url": "https://x.com/ComplexMusic/status/2137329171168674228",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-27T23:25:58+00:00",
-    "summary": "Chlöe Bailey 近期在访谈中形容自己是一个兼具性感魅力的搞笑和书呆子性格的女孩。",
-    "image": "https://pbs.twimg.com/media/HalRjfsX0AALi-F.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Chlöe Bailey 自诩为兼具“性感时刻”的“搞笑笨蛋与书呆子”",
-        "content_en": "Chlöe Bailey Calls Herself a 'Goofball, Nerd' With 'Sexy Moments'"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HalRjfsX0AALi-F.jpg?name=orig",
-        "alt": "Chlöe Bailey Calls Herself a 'Goofball, Nerd' With 'Sexy Moments'",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 58,
-    "retweets": 5,
-    "replies": 1,
-    "engagement": 68,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "Chlöe Bailey Calls Herself a 'Goofball, Nerd' With 'Sexy Moments'",
-    "summary_en": "Chlöe Bailey Calls Herself a 'Goofball, Nerd' With 'Sexy Moments'"
-  },
-  {
-    "id": "https://x.com/mymixtapez/status/2137326852058534368",
-    "title": "DaBaby 透露自己曾坐在贴膜车里观察美食评论家",
-    "url": "https://x.com/mymixtapez/status/2137326852058534368",
-    "source": "@mymixtapez",
-    "source_type": "x",
-    "published_at": "2026-12-27T23:16:45+00:00",
-    "summary": "DaBaby 透露自己一直坐在贴着深色车膜的车里观察那些美食评论家，并表示过去的自己绝不会放过他们中的任何一个。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137326796530180096/img/r_zOH61iW3ygUEyA.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "DaBaby 透露自己一直坐在贴膜车里观察那些美食评论家，并称过去的自己早就把他们全收拾了。👀",
-        "content_en": "DaBaby reveals he's been sitting in a tinted car watching the food critics and says his old self would have caught every one of them. 👀"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137326796530180096/img/r_zOH61iW3ygUEyA.jpg",
-        "alt": "@mymixtapez 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "My Mixtapez",
-    "likes": 5876,
-    "retweets": 384,
-    "replies": 227,
-    "engagement": 6644,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
-    "title_en": "DaBaby reveals he's been sitting in a tinted car watching the food critics and says his old...",
-    "summary_en": "DaBaby reveals he's been sitting in a tinted car watching the food critics and says his old self would have caught every one of them. 👀"
-  },
-  {
-    "id": "https://x.com/Kurrco/status/2137322439906557958",
-    "title": "你心目中的 2026 年度专辑是哪张？",
-    "url": "https://x.com/Kurrco/status/2137322439906557958",
-    "source": "@Kurrco",
-    "source_type": "x",
-    "published_at": "2026-12-27T22:59:13+00:00",
-    "summary": "乐迷们纷纷热议自己心中的 2026 年度最佳说唱专辑。",
-    "image": "https://pbs.twimg.com/media/HalLMClWUAAoFRv.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "你心目中的 2026 年度专辑是哪张？💭",
-        "content_en": "What is YOUR Album of the Year 2026? 💭"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HalLMClWUAAoFRv.jpg?name=orig",
-        "alt": "@Kurrco 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Kurrco",
-    "likes": 2693,
-    "retweets": 137,
-    "replies": 550,
-    "engagement": 2967,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
-    "title_en": "What is YOUR Album of the Year 2026? 💭",
-    "summary_en": "What is YOUR Album of the Year 2026? 💭"
-  },
-  {
-    "id": "https://x.com/DailyLoud/status/2137320241172525266",
-    "title": "Quando Rondo 正式重返舞台进行演出",
-    "url": "https://x.com/DailyLoud/status/2137320241172525266",
-    "source": "@DailyLoud",
-    "source_type": "x",
-    "published_at": "2026-12-27T22:50:29+00:00",
-    "summary": "在经历了近两年的联邦羁押重获自由后，来自 Savannah 的说唱歌手 Quando Rondo 在欢迎回家派对上与 Lul Timm 一同登台，完成了他回归后的首场演出。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137307288784527360/img/7vrQ7MPC9W9_GZ22.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Quando Rondo 正式重返舞台进行演出。",
-        "content_en": "Quando Rondo is officially BACK ON STAGE performing."
-      },
-      {
-        "type": "text",
-        "content": "这位来自 Savannah 的说唱歌手在结束了近两年的联邦羁押回家后，在与 Lul Timm 一同举办的“欢迎回家”派对上完成了他的首次演出。",
-        "content_en": "The Savannah rapper performed for the first time at his Welcome Home party alongside Lul Timm after returning home from nearly two years in federal custody."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137307288784527360/img/7vrQ7MPC9W9_GZ22.jpg",
-        "alt": "@DailyLoud 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Daily Loud",
-    "likes": 1126,
-    "retweets": 61,
-    "replies": 22,
-    "engagement": 1248,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
-    "title_en": "Quando Rondo is officially BACK ON STAGE performing.",
-    "summary_en": "Quando Rondo is officially BACK ON STAGE performing. The Savannah rapper performed for the first time at his Welcome Home party alongside Lul Timm after returning home from nearly two years in federal custody."
-  },
-  {
-    "id": "https://x.com/Rap/status/2137314392072974501",
-    "title": "如果 Frank Ocean 在 2027 年发行专辑，其空白期将超过上一张的两倍",
-    "url": "https://x.com/Rap/status/2137314392072974501",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-27T22:27:15+00:00",
-    "summary": "若 Frank Ocean 于 2027 年推出新专辑，他的专辑空白期将持续超过十年，这比他前两张专辑之间的间隔时间长了一倍以上。",
-    "image": "https://pbs.twimg.com/media/HalEAoVX0AAzIAY.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "如果 Frank Ocean 在 2027 年发行新专辑，他的专辑空白期将比上一次长两倍以上‼️🤯",
-        "content_en": "If Frank Ocean drops an album in 2027, his album hiatus will have lasted more than twice as long as his last‼️🤯"
-      },
-      {
-        "type": "text",
-        "content": "▪️‘channel ORANGE’ → ‘Blonde’ — 4年 ▪️‘Blonde’ → 下一张专辑 — 10年以上",
-        "content_en": "▪️‘channel ORANGE’ → ‘Blonde’ — 4 years ▪️‘Blonde’ → next album — 10+ years"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HalEAoVX0AAzIAY.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HalEDTaWUAAvsjH.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "likes": 1020,
-    "retweets": 22,
-    "replies": 6,
-    "engagement": 1064,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
-    "title_en": "If Frank Ocean drops an album in 2027, his album hiatus will have lasted more than twice as...",
-    "summary_en": "If Frank Ocean drops an album in 2027, his album hiatus will have lasted more than twice as long as his last‼️🤯 ▪️‘channel ORANGE’ → ‘Blonde’ — 4 years ▪️‘Blonde’ → next album — 10+ years"
-  },
-  {
-    "id": "https://x.com/nfr_podcast/status/2137312461992976556",
-    "title": "Mike Dean 发文支持 Ye 与 Bianca 的全新婚礼视频并称赞其“史诗级”",
-    "url": "https://x.com/nfr_podcast/status/2137312461992976556",
-    "source": "@NFR_Podcast",
-    "source_type": "x",
-    "published_at": "2026-12-27T22:19:34+00:00",
-    "summary": "知名制作人 Mike Dean 近日公开转发并表达了对 Ye 和 Bianca 最新婚礼视频的支持。",
-    "image": "https://pbs.twimg.com/media/HalCPnaXYAApHDl.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Mike Dean 发文支持 Ye 与 Bianca 的全新婚礼视频 🙏",
-        "content_en": "Mike Dean shows support for Ye & Bianca’s new wedding video 🙏"
-      },
-      {
-        "type": "text",
-        "content": "“Epic”"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HalCPnaXYAApHDl.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HalCPnSWoAAyj8Z.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "NFR Podcast",
-    "likes": 2546,
-    "retweets": 48,
-    "replies": 1,
-    "engagement": 2642,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
-    "title_en": "Mike Dean shows support for Ye & Bianca’s new wedding video 🙏 “Epic”",
-    "summary_en": "Mike Dean shows support for Ye & Bianca’s new wedding video 🙏 “Epic”"
-  },
-  {
-    "id": "https://x.com/XXL/status/2137309636973777050",
-    "title": "BABYCHIEFDOIT 全新音乐视频《GHETTO LOVE STORY》现已正式发布",
-    "url": "https://x.com/XXL/status/2137309636973777050",
-    "source": "@XXL",
-    "source_type": "x",
-    "published_at": "2026-12-27T22:08:21+00:00",
-    "summary": "BABYCHIEFDOIT 推出了其全新单曲《GHETTO LOVE STORY》的音乐视频，现已全面上线。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137249564650356736/img/PY5Xo3WC06V66DWG.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "🗣️BABYCHIEFDOIT"
-      },
-      {
-        "type": "text",
-        "content": "🎬 《GHETTO LOVE STORY》（音乐视频）",
-        "content_en": "🎬 “GHETTO LOVE STORY” (MUSIC VIDEO)"
-      },
-      {
-        "type": "text",
-        "content": "🚨 现已正式发布",
-        "content_en": "🚨OUT NOW"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137249564650356736/img/PY5Xo3WC06V66DWG.jpg",
-        "alt": "@XXL 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "XXL Magazine",
-    "likes": 1066,
-    "retweets": 158,
-    "replies": 44,
-    "engagement": 1382,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
-    "title_en": "🗣️BABYCHIEFDOIT 🎬 “GHETTO LOVE STORY” (MUSIC VIDEO) 🚨OUT NOW",
-    "summary_en": "🗣️BABYCHIEFDOIT 🎬 “GHETTO LOVE STORY” (MUSIC VIDEO) 🚨OUT NOW"
-  },
-  {
-    "id": "https://x.com/mymixtapez/status/2137301935216873542",
-    "title": "Lil Wayne 经典专辑 Tha Carter III 在 Billboard 200 榜单上停留时间已达 332 周",
-    "url": "https://x.com/mymixtapez/status/2137301935216873542",
-    "source": "@mymixtapez",
-    "source_type": "x",
-    "published_at": "2026-12-27T21:37:45+00:00",
-    "summary": "Lil Wayne 的专辑 Tha Carter III 在 Billboard 200 榜单上的累计停留时间达到了 332 周，超过了他名下的任何其他专辑。",
-    "image": "https://pbs.twimg.com/media/Hak4yAJWYAA4LUn.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Lil Wayne 的《Tha Carter III》目前在 Billboard 200 榜单上已停留 332 周，超过了他所有的其他专辑 🐐🔥",
-        "content_en": "Lil Wayne’s ‘Tha Carter III’ has currently spent 332 weeks on the Billboard 200, more than any of his other albums 🐐🔥"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Hak4yAJWYAA4LUn.jpg?name=orig",
-        "alt": "@mymixtapez 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "My Mixtapez",
-    "likes": 1854,
-    "retweets": 308,
-    "replies": 27,
-    "engagement": 2470,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
-    "title_en": "Lil Wayne’s ‘Tha Carter III’ has currently spent 332 weeks on the Billboard 200, more than a...",
-    "summary_en": "Lil Wayne’s ‘Tha Carter III’ has currently spent 332 weeks on the Billboard 200, more than any of his other albums 🐐🔥"
-  },
-  {
-    "id": "https://x.com/chartdata/status/2137301588935143450",
-    "title": "Mariah Carey 经典专辑《Merry Christmas》重回 Billboard 200 前十",
-    "url": "https://x.com/chartdata/status/2137301588935143450",
-    "source": "@chartdata",
-    "source_type": "x",
-    "published_at": "2026-12-27T21:36:22+00:00",
-    "summary": "Mariah Carey 的专辑《Merry Christmas》在本周 Billboard 200 专辑榜上跃升至第 6 位，销量达到 7 万 7 千张，环比增长 46%。",
-    "image": "https://pbs.twimg.com/media/Haky6IXbUAAPHfL.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Mariah Carey 的《Merry Christmas》在本周 Billboard 200 榜单上以 77,000 张的销量升至第 6 位，销量增长了 46%。",
-        "content_en": ".@MariahCarey's 'Merry Christmas' rises to #6 on this week's Billboard 200 with 77,000 sold, up 46%."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Haky6IXbUAAPHfL.jpg?name=orig",
-        "alt": "@chartdata 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 1858,
-    "retweets": 165,
-    "replies": 16,
-    "engagement": 2188,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": ".@MariahCarey's 'Merry Christmas' rises to #6 on this week's Billboard 200 with 77,000 sold,...",
-    "summary_en": ".@MariahCarey's 'Merry Christmas' rises to #6 on this week's Billboard 200 with 77,000 sold, up 46%."
   }
 ]
