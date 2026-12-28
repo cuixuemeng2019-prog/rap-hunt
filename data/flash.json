@@ -1,5 +1,143 @@
 [
   {
+    "id": "https://x.com/XXL/status/2137549141471556088",
+    "title": "悼念 Doe B 逝世 13 周年",
+    "url": "https://x.com/XXL/status/2137549141471556088",
+    "source": "@XXL",
+    "source_type": "x",
+    "published_at": "2026-12-28T14:00:03+00:00",
+    "summary": "今天是说唱歌手 Doe B 逝世 13 周年的日子，让我们一起缅怀他。",
+    "image": "https://pbs.twimg.com/media/HZt3vQgXcAAxD9P.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "在 13 年前的今天，我们失去了 Doe B。",
+        "content_en": "13 years ago today, we lost Doe B."
+      },
+      {
+        "type": "text",
+        "content": "R.I.P. 🕊️"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HZt3vQgXcAAxD9P.jpg?name=orig",
+        "alt": "@XXL 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "XXL Magazine",
+    "likes": 2,
+    "retweets": 0,
+    "replies": 0,
+    "engagement": 2,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
+    "title_en": "13 years ago today, we lost Doe B. R.I.P. 🕊️",
+    "summary_en": "13 years ago today, we lost Doe B. R.I.P. 🕊️"
+  },
+  {
+    "id": "https://x.com/2Cool2Blog/status/2137544236694229224",
+    "title": "Rick Ross 抵达塞拉利昂弗里敦开启巡演并配备个人翻译",
+    "url": "https://x.com/2Cool2Blog/status/2137544236694229224",
+    "source": "@2Cool2Blog",
+    "source_type": "x",
+    "published_at": "2026-12-28T13:40:34+00:00",
+    "summary": "Rick Ross 抵达塞拉利昂弗里敦开始其巡演，并拥有了一名私人翻译。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2137544187801214976/img/_w2IHvcFgcuJKX3-.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Rick Ross 在抵达塞拉利昂弗里敦开始巡演后，配备了一名个人翻译。",
+        "content_en": "Rick Ross has a personal translator after landing in free town Sierra Leone for his tour"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2137544187801214976/img/_w2IHvcFgcuJKX3-.jpg",
+        "alt": "@2Cool2Blog 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "2Cool2Blog",
+    "likes": 5,
+    "retweets": 0,
+    "replies": 0,
+    "engagement": 5,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
+    "title_en": "Rick Ross has a personal translator after landing in free town Sierra Leone for his tour",
+    "summary_en": "Rick Ross has a personal translator after landing in free town Sierra Leone for his tour"
+  },
+  {
+    "id": "https://x.com/Kurrco/status/2137536409019756767",
+    "title": "最大未发行音乐交易论坛 LEAKED.CX 永久关停",
+    "url": "https://x.com/Kurrco/status/2137536409019756767",
+    "source": "@Kurrco",
+    "source_type": "x",
+    "published_at": "2026-12-28T13:09:28+00:00",
+    "summary": "最大的未发行音乐论坛和交易市场 LEAKED.CX 已经永久关停，此前该网站遭遇黑客攻击，导致海量数据库泄漏。",
+    "image": "https://pbs.twimg.com/media/HaoNqZCWwAAJb8H.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "最大未发行音乐论坛和交易市场 LEAKED.CX 已经永久关停。",
+        "content_en": "LEAKED․CX, the biggest forum and marketplace for unreleased music has shut down for good."
+      },
+      {
+        "type": "text",
+        "content": "该网站的拥有者证实，一名黑客于 12 月 27 日窃取了其整个数据库，暴露了用户名、电子邮件地址、密码哈希值和私密对话。",
+        "content_en": "The site's owner confirmed that a hacker stole its entire database on December 27, exposing usernames, email addresses, password hashes and private conversations."
+      },
+      {
+        "type": "text",
+        "content": "据报道，泄漏的数据库包含：",
+        "content_en": "The leaked database reportedly contains:"
+      },
+      {
+        "type": "text",
+        "content": "▫️ 325,296 名注册用户 ▫️ 220,005 个主题帖 ▫️ 2,990,681 条回复 ▫️ 216,113 条私信",
+        "content_en": "▫️ 325,296 registered users ▫️ 220,005 threads ▫️ 2,990,681 posts ▫️ 216,113 private messages"
+      },
+      {
+        "type": "text",
+        "content": "此后，网站所有者删除了整个网站及所有备份，并敦促用户将他们在该平台上分享过的一切内容（包括私信）都视为已公开。",
+        "content_en": "The owner has since deleted the entire website and all backups, urging users to treat everything they ever shared on the platform, including in private DMs, as public."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaoNqZCWwAAJb8H.jpg?name=orig",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HaoN8aTXgAAq-no.jpg?name=orig",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Kurrco",
+    "likes": 735,
+    "retweets": 41,
+    "replies": 56,
+    "engagement": 817,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
+    "title_en": "LEAKED․CX, the biggest forum and marketplace for unreleased music has shut down for good.",
+    "summary_en": "LEAKED․CX, the biggest forum and marketplace for unreleased music has shut down for good. The site's owner confirmed that a hacker stole its entire database on December 27, exposing usernames, email addresses, password h"
+  },
+  {
     "id": "https://x.com/XXL/status/2137534034460729368",
     "title": "今天是 JAŸ-Z 发布 Vol. 3… Life and Times of S. Carter 的 27 周年纪念日",
     "url": "https://x.com/XXL/status/2137534034460729368",
@@ -32,10 +170,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 2,
-    "retweets": 1,
-    "replies": 0,
-    "engagement": 4,
+    "likes": 49,
+    "retweets": 7,
+    "replies": 4,
+    "engagement": 63,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "27 years ago today, JAŸ-Z released Vol.",
     "summary_en": "27 years ago today, JAŸ-Z released Vol. 3… Life and Times of S. Carter 💽 What's your favorite song on here?"
@@ -83,10 +221,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 353,
-    "retweets": 20,
-    "replies": 25,
-    "engagement": 393,
+    "likes": 568,
+    "retweets": 34,
+    "replies": 27,
+    "engagement": 636,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "R.I.P. LEAKED CX 🕊️ 2021 — 2026 The decision follows a major cyberattack that resulted in us...",
     "summary_en": "R.I.P. LEAKED CX 🕊️ 2021 — 2026 The decision follows a major cyberattack that resulted in usernames, email addresses, password hashes, private conversations, and other information being leaked online."
@@ -130,10 +268,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 2665,
-    "retweets": 134,
-    "replies": 26,
-    "engagement": 2933,
+    "likes": 3741,
+    "retweets": 184,
+    "replies": 27,
+    "engagement": 4109,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 🤯 DROP. THE. ALBUM.",
     "summary_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 🤯 DROP. THE. ALBUM."
@@ -202,10 +340,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 332,
-    "retweets": 33,
-    "replies": 16,
-    "engagement": 398,
+    "likes": 414,
+    "retweets": 42,
+    "replies": 18,
+    "engagement": 498,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Doja Cat's \"GIRL JUNK MIXTAPE\" becomes the first female rap album to reach #1 on U.",
     "summary_en": "Doja Cat's \"GIRL JUNK MIXTAPE\" becomes the first female rap album to reach #1 on U.S Apple Music since Cardi B's \"AM I THE DRAMA?\"."
@@ -244,10 +382,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 2069,
-    "retweets": 82,
-    "replies": 78,
-    "engagement": 2233,
+    "likes": 2205,
+    "retweets": 93,
+    "replies": 79,
+    "engagement": 2391,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "Don Toliver appears to be teasing something for 2027 👀",
     "summary_en": "Don Toliver appears to be teasing something for 2027 👀"
@@ -289,10 +427,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 1895,
-    "retweets": 69,
-    "replies": 40,
-    "engagement": 2033,
+    "likes": 2138,
+    "retweets": 77,
+    "replies": 42,
+    "engagement": 2292,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "“2027” 👀 — Don Toliver",
     "summary_en": "“2027” 👀 — Don Toliver"
@@ -325,10 +463,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 353,
-    "retweets": 68,
-    "replies": 5,
-    "engagement": 489,
+    "likes": 398,
+    "retweets": 76,
+    "replies": 6,
+    "engagement": 550,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Popcaan made quite the entrance at Reggae Fest in Brooklyn. 🇯🇲",
     "summary_en": "Popcaan made quite the entrance at Reggae Fest in Brooklyn. 🇯🇲"
@@ -408,10 +546,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 53,
+    "likes": 55,
     "retweets": 5,
     "replies": 2,
-    "engagement": 63,
+    "engagement": 65,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Frank Ocean has given us some timeless features over the years. Which one is your favorite?",
     "summary_en": "Frank Ocean has given us some timeless features over the years. Which one is your favorite?"
@@ -460,10 +598,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 8602,
-    "retweets": 997,
-    "replies": 112,
-    "engagement": 10596,
+    "likes": 9598,
+    "retweets": 1125,
+    "replies": 124,
+    "engagement": 11848,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Happy 30th birthday to producer WondaGurl 🎂 Her credits: • MY EYES — Travis Scott • 90210 —...",
     "summary_en": "Happy 30th birthday to producer WondaGurl 🎂 Her credits: • MY EYES — Travis Scott • 90210 — Travis Scott & Kacy Hill • Fair Trade — Drake & Travis Scott • CAN’T SAY — Travis Scott & Don Toliver • B*tch Better Have My Mon"
@@ -496,10 +634,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 126,
+    "likes": 142,
     "retweets": 9,
     "replies": 9,
-    "engagement": 144,
+    "engagement": 160,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Jay-Z is rumoured to release a new album in January according to reports.",
     "summary_en": "Jay-Z is rumoured to release a new album in January according to reports."
@@ -562,10 +700,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 101,
-    "retweets": 15,
+    "likes": 111,
+    "retweets": 16,
     "replies": 5,
-    "engagement": 131,
+    "engagement": 143,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Frank Sinatra's 'Ultimate Christmas' returns to its peak of #9 on this week's Billboard 200...",
     "summary_en": "Frank Sinatra's 'Ultimate Christmas' returns to its peak of #9 on this week's Billboard 200 with 68,000 sold, up 43%."
@@ -603,10 +741,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 110,
+    "likes": 112,
     "retweets": 17,
     "replies": 9,
-    "engagement": 144,
+    "engagement": 146,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Andy Williams’ 'The Andy Williams Christmas Album' reaches a new peak of #8 on this week's B...",
     "summary_en": "Andy Williams’ 'The Andy Williams Christmas Album' reaches a new peak of #8 on this week's Billboard 200 with 74,000 sold, up 26%. It earns its first week in the top 10."
@@ -645,10 +783,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 627,
-    "retweets": 59,
-    "replies": 7,
-    "engagement": 745,
+    "likes": 777,
+    "retweets": 68,
+    "replies": 8,
+    "engagement": 913,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "'A Charlie Brown Christmas' soundtrack rises to #7 on this week's Billboard 200 with 74,000...",
     "summary_en": "'A Charlie Brown Christmas' soundtrack rises to #7 on this week's Billboard 200 with 74,000 sold, up 28%."
@@ -675,10 +813,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 42,
+    "likes": 48,
     "retweets": 6,
-    "replies": 43,
-    "engagement": 54,
+    "replies": 46,
+    "engagement": 60,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Which rapper deserves their own video game? 🎮",
     "summary_en": "Which rapper deserves their own video game? 🎮"
@@ -753,10 +891,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 1311,
-    "retweets": 35,
+    "likes": 1375,
+    "retweets": 39,
     "replies": 6,
-    "engagement": 1381,
+    "engagement": 1453,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Frank Ocean has gained 1 million Instagram followers in the 16 hours since he posted his new...",
     "summary_en": "Frank Ocean has gained 1 million Instagram followers in the 16 hours since he posted his new song‼️🤯"
@@ -789,10 +927,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 1229,
-    "retweets": 41,
-    "replies": 41,
-    "engagement": 1311,
+    "likes": 1343,
+    "retweets": 44,
+    "replies": 46,
+    "engagement": 1431,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Tylil tells DJ Akademiks to stay right there after seeing him backstage with BenDaDonnn at P...",
     "summary_en": "Tylil tells DJ Akademiks to stay right there after seeing him backstage with BenDaDonnn at Popcaan’s Barclays center concert"
@@ -836,10 +974,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 1124,
-    "retweets": 50,
-    "replies": 7,
-    "engagement": 1224,
+    "likes": 1171,
+    "retweets": 56,
+    "replies": 8,
+    "engagement": 1283,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Frank Ocean has gained 1 million Instagram followers in just 16 hours after sharing a previe...",
     "summary_en": "Frank Ocean has gained 1 million Instagram followers in just 16 hours after sharing a preview of his new song. The video has already surpassed 60 million views on Instagram alone."
@@ -882,10 +1020,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 55,
+    "likes": 62,
     "retweets": 4,
     "replies": 2,
-    "engagement": 63,
+    "engagement": 70,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Thug has some questions for NASA. What y’all think? 👀 📸: GETTY",
     "summary_en": "Thug has some questions for NASA. What y’all think? 👀 📸: GETTY"
@@ -923,10 +1061,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 2499,
-    "retweets": 59,
-    "replies": 55,
-    "engagement": 2617,
+    "likes": 2583,
+    "retweets": 64,
+    "replies": 56,
+    "engagement": 2711,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "Adam22 claims Ian Connor told him that Playboi Carti is unhappy with his AWGE deal: “He real...",
     "summary_en": "Adam22 claims Ian Connor told him that Playboi Carti is unhappy with his AWGE deal: “He really made it sound like Carti hates Rocky.”"
@@ -959,10 +1097,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 468,
-    "retweets": 31,
+    "likes": 517,
+    "retweets": 35,
     "replies": 18,
-    "engagement": 530,
+    "engagement": 587,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "The Most-Streamed Artists From Every Letter Of The Alphabet (A-Z)",
     "summary_en": "The Most-Streamed Artists From Every Letter Of The Alphabet (A-Z)"
@@ -995,10 +1133,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 118,
+    "likes": 121,
     "retweets": 5,
     "replies": 2,
-    "engagement": 128,
+    "engagement": 131,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Ye shares footage of his wedding to Bianca Censori ❤️💍",
     "summary_en": "Ye shares footage of his wedding to Bianca Censori ❤️💍"
@@ -1040,10 +1178,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 97,
-    "retweets": 14,
+    "likes": 102,
+    "retweets": 15,
     "replies": 1,
-    "engagement": 125,
+    "engagement": 132,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "A$AP Rocky now has five songs as a lead artist with over 1 billion Spotify streams each‼️ •...",
     "summary_en": "A$AP Rocky now has five songs as a lead artist with over 1 billion Spotify streams each‼️ • “Praise The Lord (Da Shine)” • “Sundress” • “Everyday” • “F**kin’ Problems” • “I Smoked Away My Brain” via Kworb"
@@ -1080,10 +1218,10 @@
       "X快讯"
     ],
     "author_name": "OnThinIce",
-    "likes": 516,
-    "retweets": 14,
+    "likes": 517,
+    "retweets": 15,
     "replies": 5,
-    "engagement": 544,
+    "engagement": 547,
     "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
     "quote": {
       "author_name": "OnThinIce",
@@ -1126,10 +1264,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 5606,
-    "retweets": 269,
+    "likes": 5680,
+    "retweets": 275,
     "replies": 50,
-    "engagement": 6144,
+    "engagement": 6230,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "Frank Ocean's new song was produced by Ojivolta 🎹",
     "summary_en": "Frank Ocean's new song was produced by Ojivolta 🎹"
@@ -1156,10 +1294,10 @@
       "X快讯"
     ],
     "author_name": "Rolling Stone",
-    "likes": 47,
+    "likes": 48,
     "retweets": 17,
     "replies": 2,
-    "engagement": 81,
+    "engagement": 82,
     "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
     "title_en": "At least 21 people were killed in a stampede in Cameroon’s capital, Yaoundé, ahead of a conc...",
     "summary_en": "At least 21 people were killed in a stampede in Cameroon’s capital, Yaoundé, ahead of a concert by French rapper Tiakola, authorities said Sunday https://www.rollingstone.com/music/music-news/rapper-tiakola-cameroon-21-k"
@@ -1249,10 +1387,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 66,
+    "likes": 68,
     "retweets": 16,
     "replies": 1,
-    "engagement": 98,
+    "engagement": 100,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "‘JACKBOYS’ turns 7 today. Released on December 27, 2019, the Cactus Jack compilation debuted...",
     "summary_en": "‘JACKBOYS’ turns 7 today. Released on December 27, 2019, the Cactus Jack compilation debuted at No. 1 on the Billboard 200 and gave us bangers like “OUT WEST,” “GATTI,” “WHAT TO DO?” and “HAD ENOUGH.” 7 years later, what"
@@ -1285,10 +1423,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 131,
+    "likes": 136,
     "retweets": 25,
     "replies": 4,
-    "engagement": 181,
+    "engagement": 186,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Rick Ross on stage performing at the We Love Ya Festival in Cotonou, Benin",
     "summary_en": "Rick Ross on stage performing at the We Love Ya Festival in Cotonou, Benin"
@@ -1357,10 +1495,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 4408,
-    "retweets": 274,
-    "replies": 159,
-    "engagement": 4956,
+    "likes": 4573,
+    "retweets": 291,
+    "replies": 167,
+    "engagement": 5155,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "DaBaby reveals he's been sitting in a tinted car watching the food critics and says his old...",
     "summary_en": "DaBaby reveals he's been sitting in a tinted car watching the food critics and says his old self would have caught every one of them. 👀"
@@ -1393,10 +1531,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 2336,
-    "retweets": 116,
-    "replies": 493,
-    "engagement": 2568,
+    "likes": 2395,
+    "retweets": 119,
+    "replies": 506,
+    "engagement": 2633,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "What is YOUR Album of the Year 2026? 💭",
     "summary_en": "What is YOUR Album of the Year 2026? 💭"
@@ -1434,10 +1572,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 908,
-    "retweets": 49,
+    "likes": 946,
+    "retweets": 50,
     "replies": 21,
-    "engagement": 1006,
+    "engagement": 1046,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Quando Rondo is officially BACK ON STAGE performing.",
     "summary_en": "Quando Rondo is officially BACK ON STAGE performing. The Savannah rapper performed for the first time at his Welcome Home party alongside Lul Timm after returning home from nearly two years in federal custody."
@@ -1481,10 +1619,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 719,
+    "likes": 743,
     "retweets": 17,
     "replies": 6,
-    "engagement": 753,
+    "engagement": 777,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "If Frank Ocean drops an album in 2027, his album hiatus will have lasted more than twice as...",
     "summary_en": "If Frank Ocean drops an album in 2027, his album hiatus will have lasted more than twice as long as his last‼️🤯 ▪️‘channel ORANGE’ → ‘Blonde’ — 4 years ▪️‘Blonde’ → next album — 10+ years"
@@ -1527,10 +1665,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 2141,
+    "likes": 2177,
     "retweets": 38,
     "replies": 1,
-    "engagement": 2217,
+    "engagement": 2253,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Mike Dean shows support for Ye & Bianca’s new wedding video 🙏 “Epic”",
     "summary_en": "Mike Dean shows support for Ye & Bianca’s new wedding video 🙏 “Epic”"
@@ -1572,10 +1710,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 861,
-    "retweets": 128,
-    "replies": 34,
-    "engagement": 1117,
+    "likes": 889,
+    "retweets": 130,
+    "replies": 36,
+    "engagement": 1149,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "🗣️BABYCHIEFDOIT 🎬 “GHETTO LOVE STORY” (MUSIC VIDEO) 🚨OUT NOW",
     "summary_en": "🗣️BABYCHIEFDOIT 🎬 “GHETTO LOVE STORY” (MUSIC VIDEO) 🚨OUT NOW"
@@ -1608,10 +1746,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 1519,
-    "retweets": 249,
-    "replies": 24,
-    "engagement": 2017,
+    "likes": 1571,
+    "retweets": 252,
+    "replies": 26,
+    "engagement": 2075,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Lil Wayne’s ‘Tha Carter III’ has currently spent 332 weeks on the Billboard 200, more than a...",
     "summary_en": "Lil Wayne’s ‘Tha Carter III’ has currently spent 332 weeks on the Billboard 200, more than any of his other albums 🐐🔥"
@@ -1644,10 +1782,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 1758,
-    "retweets": 160,
+    "likes": 1790,
+    "retweets": 162,
     "replies": 16,
-    "engagement": 2078,
+    "engagement": 2114,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": ".@MariahCarey's 'Merry Christmas' rises to #6 on this week's Billboard 200 with 77,000 sold,...",
     "summary_en": ".@MariahCarey's 'Merry Christmas' rises to #6 on this week's Billboard 200 with 77,000 sold, up 46%."
@@ -1691,10 +1829,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 1542,
-    "retweets": 73,
-    "replies": 6,
-    "engagement": 1688,
+    "likes": 1590,
+    "retweets": 77,
+    "replies": 7,
+    "engagement": 1744,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "GTA 6 had the biggest launch in PlayStation history‼️🏆 The game had over 39M unique PS5 play...",
     "summary_en": "GTA 6 had the biggest launch in PlayStation history‼️🏆 The game had over 39M unique PS5 players during its opening weekend alone."
@@ -1732,10 +1870,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 210,
+    "likes": 212,
     "retweets": 21,
     "replies": 7,
-    "engagement": 252,
+    "engagement": 254,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Doja Cat Mixtape, \"GIRL JUNK\" received 2.",
     "summary_en": "Doja Cat Mixtape, \"GIRL JUNK\" received 2.5M streams with just 7 hours of tracking. Tomorrow's update is expected to rise"
@@ -1768,10 +1906,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 141,
+    "likes": 142,
     "retweets": 9,
     "replies": 7,
-    "engagement": 159,
+    "engagement": 160,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "'A Christmas Gift for You From Phil Spector' returns to its peak of #5 on this week’s Billbo...",
     "summary_en": "'A Christmas Gift for You From Phil Spector' returns to its peak of #5 on this week’s Billboard 200 with 91,000 sold, up 50%."
@@ -1804,10 +1942,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 2785,
-    "retweets": 197,
+    "likes": 3010,
+    "retweets": 206,
     "replies": 53,
-    "engagement": 3179,
+    "engagement": 3422,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Wham!’s “Last Christmas” has officially dethroned Mariah Carey’s “All I Want for Christmas I...",
     "summary_en": "Wham!’s “Last Christmas” has officially dethroned Mariah Carey’s “All I Want for Christmas Is You” on Spotify’s global chart for Christmas Eve, ending Mariah’s nine-year streak at No. 1."
@@ -1840,10 +1978,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 258,
+    "likes": 267,
     "retweets": 23,
     "replies": 14,
-    "engagement": 304,
+    "engagement": 313,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Young Thug is questioning where he went wrong after seeing even the “eaters” boo’d up in mat...",
     "summary_en": "Young Thug is questioning where he went wrong after seeing even the “eaters” boo’d up in matching Christmas pajamas. 😭"
@@ -1876,10 +2014,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 387,
-    "retweets": 49,
-    "replies": 35,
-    "engagement": 485,
+    "likes": 418,
+    "retweets": 53,
+    "replies": 36,
+    "engagement": 524,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Peezy says he’s cutting off friends who refuse to repost his new album, making it clear he e...",
     "summary_en": "Peezy says he’s cutting off friends who refuse to repost his new album, making it clear he expects the people closest to him to show support for his music."
@@ -1912,10 +2050,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 11045,
-    "retweets": 1099,
-    "replies": 125,
-    "engagement": 13243,
+    "likes": 11409,
+    "retweets": 1141,
+    "replies": 127,
+    "engagement": 13691,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Young Thug Arrives in Lagos",
     "summary_en": "Young Thug Arrives in Lagos"
@@ -2018,10 +2156,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 435,
+    "likes": 444,
     "retweets": 24,
     "replies": 7,
-    "engagement": 483,
+    "engagement": 492,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": ".@MichaelBuble's 'Christmas' rises to #3 on this week’s Billboard 200 with 97,000 sold, up 35%.",
     "summary_en": ".@MichaelBuble's 'Christmas' rises to #3 on this week’s Billboard 200 with 97,000 sold, up 35%. It previously spent 5 weeks at #1 and has sold over 8 million total units."
@@ -2054,10 +2192,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 308,
-    "retweets": 43,
+    "likes": 357,
+    "retweets": 45,
     "replies": 6,
-    "engagement": 394,
+    "engagement": 447,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Nat King Cole's 'The Christmas Song' reaches a new peak of #2 on this week's Billboard 200 w...",
     "summary_en": "Nat King Cole's 'The Christmas Song' reaches a new peak of #2 on this week's Billboard 200 with 98,000 sold, up 46%."
@@ -2095,10 +2233,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 550,
-    "retweets": 58,
-    "replies": 16,
-    "engagement": 666,
+    "likes": 669,
+    "retweets": 67,
+    "replies": 17,
+    "engagement": 803,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Bing Crosby's 'Ultimate Christmas' officially hits #1 on this week’s Billboard 200 with 113,...",
     "summary_en": "Bing Crosby's 'Ultimate Christmas' officially hits #1 on this week’s Billboard 200 with 113,000 sold, up 45%. It earns its first ever week at #1 and becomes the first #1 Holiday album in 10 years."
@@ -2135,10 +2273,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 943,
-    "retweets": 213,
-    "replies": 8,
-    "engagement": 1369,
+    "likes": 988,
+    "retweets": 219,
+    "replies": 9,
+    "engagement": 1426,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "quote": {
       "author_name": "Zach 🌍",
@@ -2195,10 +2333,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 5624,
-    "retweets": 525,
+    "likes": 5731,
+    "retweets": 535,
     "replies": 93,
-    "engagement": 6674,
+    "engagement": 6801,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "JOEY BADA$$ ALBUM 🚨 PRODUCED BY STATIK SELEKTAH 💿 DROPPING 2027.",
     "summary_en": "JOEY BADA$$ ALBUM 🚨 PRODUCED BY STATIK SELEKTAH 💿 DROPPING 2027."
@@ -2231,10 +2369,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 953,
+    "likes": 992,
     "retweets": 59,
     "replies": 11,
-    "engagement": 1071,
+    "engagement": 1110,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Boosie reveals he drops up to $200K on his family every Christmas, making sure nobody is lef...",
     "summary_en": "Boosie reveals he drops up to $200K on his family every Christmas, making sure nobody is left out during the holidays ❤️"
@@ -2272,10 +2410,10 @@
       "X快讯"
     ],
     "author_name": "Pitchfork",
-    "likes": 62,
+    "likes": 64,
     "retweets": 13,
     "replies": 5,
-    "engagement": 88,
+    "engagement": 90,
     "author_avatar": "https://pbs.twimg.com/profile_images/1605611024236822528/Gc7Tp50B_200x200.jpg",
     "title_en": "Laced with occult imagery and enigmatic samples, Boards of Canada’s immersive new album—thei...",
     "summary_en": "Laced with occult imagery and enigmatic samples, Boards of Canada’s immersive new album—their first in 13 years—offers some of the most captivating music of their career Read our review: https://pitchfork.visitlink.me/g0"
@@ -2366,10 +2504,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 434,
-    "retweets": 21,
+    "likes": 451,
+    "retweets": 23,
     "replies": 3,
-    "engagement": 476,
+    "engagement": 497,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Drake returns to #1 on Spotify’s Global Artists chart following Christmas‼️🏆 He ranked #4 gl...",
     "summary_en": "Drake returns to #1 on Spotify’s Global Artists chart following Christmas‼️🏆 He ranked #4 globally on Christmas Eve."
@@ -2402,10 +2540,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 248,
+    "likes": 254,
     "retweets": 40,
     "replies": 3,
-    "engagement": 328,
+    "engagement": 334,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "BabyChiefDoIt drops the video to “Ghetto Love Story.”",
     "summary_en": "BabyChiefDoIt drops the video to “Ghetto Love Story.”"
@@ -2496,10 +2634,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 3053,
-    "retweets": 166,
+    "likes": 3082,
+    "retweets": 168,
     "replies": 16,
-    "engagement": 3385,
+    "engagement": 3418,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Frank Ocean dropped his new single exactly 15 years to the day he wrote his iconic “Open Let...",
     "summary_en": "Frank Ocean dropped his new single exactly 15 years to the day he wrote his iconic “Open Letter” ✍️ On December 27, 2011, while flying from New Orleans to Los Angeles, Frank wrote a personal letter reflecting on his firs"
@@ -2607,10 +2745,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 259,
-    "retweets": 18,
-    "replies": 193,
-    "engagement": 295,
+    "likes": 261,
+    "retweets": 19,
+    "replies": 194,
+    "engagement": 299,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "The album I’m most excited for in 2027 is _________.",
     "summary_en": "The album I’m most excited for in 2027 is _________."
@@ -2855,10 +2993,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 3638,
-    "retweets": 298,
-    "replies": 99,
-    "engagement": 4234,
+    "likes": 3693,
+    "retweets": 305,
+    "replies": 100,
+    "engagement": 4303,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "BABYCHIEFDOIT GHETTO LOVE STORY (MUSIC VIDEO) OUT NOW 🚨",
     "summary_en": "BABYCHIEFDOIT GHETTO LOVE STORY (MUSIC VIDEO) OUT NOW 🚨"
@@ -2927,10 +3065,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 59,
+    "likes": 60,
     "retweets": 7,
     "replies": 1,
-    "engagement": 73,
+    "engagement": 74,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Kanye West shares a film of him and Bianca Censori’s wedding.",
     "summary_en": "Kanye West shares a film of him and Bianca Censori’s wedding."
@@ -3010,10 +3148,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 2159,
+    "likes": 2166,
     "retweets": 111,
     "replies": 32,
-    "engagement": 2381,
+    "engagement": 2388,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "Ye shares footage from his wedding to Bianca Censori 💍",
     "summary_en": "Ye shares footage from his wedding to Bianca Censori 💍"
@@ -3168,10 +3306,10 @@
       "X快讯"
     ],
     "author_name": "Rolling Stone",
-    "likes": 638,
-    "retweets": 68,
+    "likes": 652,
+    "retweets": 69,
     "replies": 30,
-    "engagement": 774,
+    "engagement": 790,
     "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
     "title_en": "The 100 Best Albums of 2026 💿 #10 - @ashleymonroe, 'Dear Nashville' #9 - @Madonna, 'Confessi...",
     "summary_en": "The 100 Best Albums of 2026 💿 #10 - @ashleymonroe, 'Dear Nashville' #9 - @Madonna, 'Confessions II' #8 - Drake, 'Habibti' #7 - @slayyyter, 'Wor$t Girl in America’ Full list: https://rollingstone.com/music/music-lists/bes"
@@ -3629,10 +3767,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 817,
+    "likes": 839,
     "retweets": 23,
     "replies": 3,
-    "engagement": 863,
+    "engagement": 885,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Frank Ocean’s new song features an intro from actress Taylor Russell‼️👀 She’s also set to st...",
     "summary_en": "Frank Ocean’s new song features an intro from actress Taylor Russell‼️👀 She’s also set to star in his upcoming directorial debut."
@@ -3699,10 +3837,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 269,
-    "retweets": 26,
-    "replies": 210,
-    "engagement": 321,
+    "likes": 273,
+    "retweets": 27,
+    "replies": 211,
+    "engagement": 327,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Name one artist whose music you can’t live without 🤔👇",
     "summary_en": "Name one artist whose music you can’t live without 🤔👇"
@@ -3735,10 +3873,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 660,
-    "retweets": 21,
+    "likes": 668,
+    "retweets": 22,
     "replies": 3,
-    "engagement": 702,
+    "engagement": 712,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Frank Ocean's Mother speaks on his new song ❤️",
     "summary_en": "Frank Ocean's Mother speaks on his new song ❤️"
@@ -3937,10 +4075,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 1130,
-    "retweets": 63,
+    "likes": 1150,
+    "retweets": 65,
     "replies": 9,
-    "engagement": 1256,
+    "engagement": 1280,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Ye broke the US rap concert attendance record three times in 2026‼️👀 ▪️Los Angeles — 74,389...",
     "summary_en": "Ye broke the US rap concert attendance record three times in 2026‼️👀 ▪️Los Angeles — 74,389 ▪️Houston — 80,210 ▪️Arlington — 83,132"
@@ -4088,10 +4226,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 2980,
+    "likes": 2993,
     "retweets": 108,
     "replies": 35,
-    "engagement": 3196,
+    "engagement": 3209,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "quote": {
       "author_name": "Kurrco",
@@ -4134,10 +4272,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 38,
+    "likes": 39,
     "retweets": 6,
     "replies": 1,
-    "engagement": 50,
+    "engagement": 51,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Frank Ocean shares a new song on Instagram.",
     "summary_en": "Frank Ocean shares a new song on Instagram."
@@ -4282,10 +4420,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 280,
+    "likes": 288,
     "retweets": 38,
     "replies": 24,
-    "engagement": 356,
+    "engagement": 364,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Seven years ago today, Travis Scott and Cactus Jack released JackBoys 💽 What's your favorite...",
     "summary_en": "Seven years ago today, Travis Scott and Cactus Jack released JackBoys 💽 What's your favorite song on here?"
@@ -4537,10 +4675,10 @@
       "X快讯"
     ],
     "author_name": "Pitchfork",
-    "likes": 1422,
-    "retweets": 121,
+    "likes": 1431,
+    "retweets": 123,
     "replies": 14,
-    "engagement": 1664,
+    "engagement": 1677,
     "author_avatar": "https://pbs.twimg.com/profile_images/1605611024236822528/Gc7Tp50B_200x200.jpg",
     "title_en": "Frank Ocean has returned with a new song https://pitchfork.",
     "summary_en": "Frank Ocean has returned with a new song https://pitchfork.com/story/frank-ocean-debuts-new-song?utm_source=twitter&utm_medium=social&utm_campaign=dhtwitter&utm_content=null"
@@ -5061,10 +5199,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 1683,
+    "likes": 1686,
     "retweets": 162,
     "replies": 18,
-    "engagement": 2007,
+    "engagement": 2010,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Doja Cat can't get enough of Megan Thee Stallion's 'Thin Ice' 😀.",
     "summary_en": "Doja Cat can't get enough of Megan Thee Stallion's 'Thin Ice' 😀. She kept slowing it down to watch the twerk part 😭"
@@ -5140,230 +5278,5 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Boosie’s family gifted him a gas tank to make sure he never runs out of gas again 👀😂",
     "summary_en": "Boosie’s family gifted him a gas tank to make sure he never runs out of gas again 👀😂"
-  },
-  {
-    "id": "https://x.com/nfr_podcast/status/2137051026234671226",
-    "title": "Travis Scott 与 Pop Smoke 合作单曲 GATTI",
-    "url": "https://x.com/nfr_podcast/status/2137051026234671226",
-    "source": "@NFR_Podcast",
-    "source_type": "x",
-    "published_at": "2026-12-27T05:00:43+00:00",
-    "summary": "Travis Scott 与 Pop Smoke 的单曲 GATTI 正在热播。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137050923352440832/img/mQMHVq6dBJmUZyjV.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Travis Scott 与 Pop Smoke 合作单曲 — GATTI 🔊",
-        "content_en": "Travis Scott & Pop Smoke — GATTI 🔊"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137050923352440832/img/mQMHVq6dBJmUZyjV.jpg",
-        "alt": "@NFR_Podcast 视频封面",
-        "media_kind": "video"
-      },
-      {
-        "type": "text",
-        "content": "引用 @nfr_podcast：Travis Scott / Cactus Jack — JACKBOYS 💿 7 years ago today…"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HagxRSUW0AAU1Gq.jpg?name=orig",
-        "alt": "@nfr_podcast 引用推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HagxRSaWoAAxaDH.jpg?name=orig",
-        "alt": "@nfr_podcast 引用推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HagxRSOWYAAE6xs.jpg?name=orig",
-        "alt": "@nfr_podcast 引用推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HagxRSTW4AABega.jpg?name=orig",
-        "alt": "@nfr_podcast 引用推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HagxRSWXUAAM-7y.jpg?name=orig",
-        "alt": "@nfr_podcast 引用推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HagxRSOWUAAwjFu.jpg?name=orig",
-        "alt": "@nfr_podcast 引用推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HagxRSTWoAE6C7Z.jpg?name=orig",
-        "alt": "@nfr_podcast 引用推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HagxRSTWIAA2YqB.jpg?name=orig",
-        "alt": "@nfr_podcast 引用推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "NFR Podcast",
-    "likes": 701,
-    "retweets": 82,
-    "replies": 7,
-    "engagement": 865,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
-    "quote": {
-      "author_name": "NFR Podcast",
-      "handle": "@nfr_podcast",
-      "avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
-      "text": "Travis Scott / Cactus Jack — JACKBOYS 💿 7 years ago today…",
-      "url": "https://x.com/nfr_podcast/status/2137050843363106872",
-      "images": [
-        "https://pbs.twimg.com/media/HagxRSUW0AAU1Gq.jpg?name=orig",
-        "https://pbs.twimg.com/media/HagxRSaWoAAxaDH.jpg?name=orig",
-        "https://pbs.twimg.com/media/HagxRSOWYAAE6xs.jpg?name=orig",
-        "https://pbs.twimg.com/media/HagxRSTW4AABega.jpg?name=orig"
-      ]
-    },
-    "title_en": "Travis Scott & Pop Smoke — GATTI 🔊",
-    "summary_en": "Travis Scott & Pop Smoke — GATTI 🔊"
-  },
-  {
-    "id": "https://x.com/Rap/status/2137050848849273209",
-    "title": "Travis Scott 与 Cactus Jack 的专辑 JACKBOYS 发行 7 周年",
-    "url": "https://x.com/Rap/status/2137050848849273209",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-27T05:00:01+00:00",
-    "summary": "今天是 Travis Scott 旗下厂牌 Cactus Jack 的专辑 JACKBOYS 发行 7 周年纪念日。",
-    "image": "https://pbs.twimg.com/media/HaSu9AtWEAAapT7.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Travis Scott 与旗下厂牌 Cactus Jack 推出的专辑 'JACKBOYS' 在整整 7 年前的今天正式发布🔥🌵",
-        "content_en": "Travis Scott & Cactus Jack's 'JACKBOYS' dropped 7 years ago today🔥🌵"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaSu9AtWEAAapT7.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaSu9AnXcAAn056.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "likes": 763,
-    "retweets": 46,
-    "replies": 6,
-    "engagement": 855,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
-    "title_en": "Travis Scott & Cactus Jack's 'JACKBOYS' dropped 7 years ago today🔥🌵",
-    "summary_en": "Travis Scott & Cactus Jack's 'JACKBOYS' dropped 7 years ago today🔥🌵"
-  },
-  {
-    "id": "https://x.com/nfr_podcast/status/2137050843363106872",
-    "title": "Travis Scott 与 Cactus Jack 专辑 JACKBOYS 发行 7 周年纪念",
-    "url": "https://x.com/nfr_podcast/status/2137050843363106872",
-    "source": "@NFR_Podcast",
-    "source_type": "x",
-    "published_at": "2026-12-27T05:00:00+00:00",
-    "summary": "回顾 Travis Scott 与 Cactus Jack 的专辑 JACKBOYS 发布 7 周年。",
-    "image": "https://pbs.twimg.com/media/HagxRSUW0AAU1Gq.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Travis Scott / Cactus Jack — JACKBOYS 💿"
-      },
-      {
-        "type": "text",
-        "content": "在 7 年前的今天…",
-        "content_en": "7 years ago today…"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HagxRSUW0AAU1Gq.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HagxRSaWoAAxaDH.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HagxRSOWYAAE6xs.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HagxRSTW4AABega.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HagxRSWXUAAM-7y.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HagxRSOWUAAwjFu.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HagxRSTWoAE6C7Z.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HagxRSTWIAA2YqB.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "NFR Podcast",
-    "likes": 466,
-    "retweets": 42,
-    "replies": 8,
-    "engagement": 550,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
-    "title_en": "Travis Scott / Cactus Jack — JACKBOYS 💿 7 years ago today…",
-    "summary_en": "Travis Scott / Cactus Jack — JACKBOYS 💿 7 years ago today…"
   }
 ]

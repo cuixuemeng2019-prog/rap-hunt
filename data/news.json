@@ -1,5 +1,87 @@
 [
   {
+    "id": "https://allhiphop.com/?p=6178656",
+    "title": "伦敦 Grime 海盗电台历史遗迹面临消失风险，业内呼吁紧急保护",
+    "url": "https://allhiphop.com/news/grimes-pirate-radio-history-faces-threat-as-london-broadcasters-urge-preservation/",
+    "source": "AllHipHop",
+    "published_at": "2026-12-28T14:00:00+00:00",
+    "summary": "伦敦 Grime 音乐发源地的老旧海盗电台设备正面临被遗忘或摧毁的风险，引发业内人士与学者的抢救呼吁。",
+    "image": "https://allhiphop.com/wp-content/uploads/2025/04/Dizzee-Rascal-1200x675.jpg",
+    "content_blocks": [
+      {
+        "type": "heading",
+        "content": "海盗电台的历史根基与危机"
+      },
+      {
+        "type": "text",
+        "content": "伦敦现存的 Grime 海盗电台设备正面临消失的危险，广播爱好者与业内人士呼吁对其进行保护。Goldsmiths 媒体研究教授 Matthew Fuller 指出，没有海盗电台就没有 Grime、Drill、Garage、Rave 以及 Jungle 文化。这些由黑人及混血群体主导的电台缺乏资金支持，其历史价值长期未获应有认可。广播工程师 Andy Clockwork 表示，这些电台为难以获得主流空气质量的黑人艺术家提供了空间。"
+      },
+      {
+        "type": "heading",
+        "content": "历史遗迹与档案记录"
+      },
+      {
+        "type": "text",
+        "content": "摄影师 James Burns 曾在伦敦屋顶发现废弃的广播设备残余，曾参与海盗电台的 DJ Jay 担忧这些历史将在几年内被彻底遗忘。为了留存这段记忆，UK Pirate Radio 独立档案网站目前已记录了 1409 家英国海盗电台的历史，涵盖 20 世纪 60 年代的离岸广播及 80、90 年代的城市电台，并提供录音检索与论坛互动。"
+      },
+      {
+        "type": "heading",
+        "content": "从非法电台到传奇摇篮"
+      },
+      {
+        "type": "text",
+        "content": "尽管英国监管机构 Ofcom 警告无证电台会干扰应急通讯并进行设备查没，但部分前海盗电台最终成功转型为合法社区广播。例如 1994 年成立的 Rinse FM，Dizzee Rascal 与 Flowdan 等 Grime 巨星当年都曾在此类电台深夜轮班，开启了他们的传奇音乐生涯。"
+      }
+    ],
+    "category": "news",
+    "tags": [
+      "资讯"
+    ],
+    "source_type": "media",
+    "image_type": "article",
+    "title_en": "Grime’s Pirate Radio History Faces Threat As London Broadcasters Urge Preservation",
+    "summary_en": "Grime's London radio roots face the loss of old equipment as a separate online archive documents some 1,400 British stations.",
+    "raw_en_blocks": [
+      {
+        "type": "text",
+        "content": "Grime ‘s surviving pirate-radio equipment is at risk of disappearing as London broadcasters and radio enthusiasts call for its preservation. They believe hundreds of pieces remain somewhere in the city and could be destroyed or simply forgotten."
+      },
+      {
+        "type": "text",
+        "content": "Matthew Fuller, a media studies professor at Goldsmiths, explained the stations’ influence in The Guardian’s report on the preservation calls . “Without pirate radio, you don’t get grime. You don’t get drill. You don’t get garage. You don’t get the rave culture, you don’t get jungle.”"
+      },
+      {
+        "type": "text",
+        "content": "Fuller said the Black and mixed communities behind London’s pirate stations lacked the affluent backers of earlier offshore stations and haven’t received the same recognition. Broadcast engineer Andy Clockwork, who wrote “Clapton Pirate Park” about East London’s pirate stations, said the broadcasts made room for Black artists who struggled to get mainstream airplay. He also pointed to the influence of the Windrush generation on that community."
+      },
+      {
+        "type": "text",
+        "content": "Photographer James Burns has encountered remnants of old broadcasting equipment on London’s rooftops. A DJ identified as Jay, who became involved in pirate radio at 14, fears the history of those stations could be forgotten within a few years."
+      },
+      {
+        "type": "text",
+        "content": "While enthusiasts want to save the equipment itself, the UK Pirate Radio archive documents the histories of 1,409 British pirate stations."
+      },
+      {
+        "type": "text",
+        "content": "The independent website covers offshore broadcasts that date back to the 1960s and urban stations that emerged in the 1980s and 1990s. The site links to thousands of recorded broadcasts that users can search by DJ, station or date. It also restores the early 2000s y2kpirates forum and invites people to contribute personal recollections, pictures and corrections."
+      },
+      {
+        "type": "text",
+        "content": "Britain’s communications regulator Ofcom has warned that unlicensed stations can interfere with emergency communications and legitimate broadcasts. Enforcement has included seizing equipment, but some former pirate stations became licensed community broadcasters."
+      },
+      {
+        "type": "text",
+        "content": "Rinse FM is one such station, having started on pirate radio in 1994. Dizzee Rascal recalled his teenage radio days in an interview with Red Bull Music Academy . “I did a graveyard shift on Rinse FM, for like one till three in the morning and then went to school,” he said."
+      },
+      {
+        "type": "text",
+        "content": "Grime MC Flowdan got his start on pirate radio and later won a Grammy with Skrillex and Fred again.. in 2024."
+      }
+    ],
+    "editorial_mode": "distilled_v1"
+  },
+  {
     "id": "https://allhiphop.com/?p=6178647",
     "title": "Questlove 计划利用脱口秀广告时间排练，让 The Roots 的经典老歌重回现场演出",
     "url": "https://allhiphop.com/news/questlove-looks-to-bring-five-songs-back-into-the-roots-setlist/",
@@ -4643,84 +4725,6 @@
       {
         "type": "text",
         "content": "Howard’s filing lists January 20, 2027, at 1:30 p.m. for a hearing before Hwang in Los Angeles, subject to court availability."
-      }
-    ],
-    "editorial_mode": "distilled_v1"
-  },
-  {
-    "id": "https://allhiphop.com/?p=6178552",
-    "title": "2 Chainz 坦言后悔带女儿开枪：育儿需要更多沟通与准备",
-    "url": "https://allhiphop.com/news/2-chainz-regrets-how-he-prepared-daughter-harmony-before-she-fired-a-gun/",
-    "source": "AllHipHop",
-    "published_at": "2026-12-26T19:00:00+00:00",
-    "summary": "2 Chainz 在播客节目中回顾了女儿 Harmony 第一次开枪的惊吓经历，并探讨了如何与孩子们坦诚交流及自己的育儿理念。",
-    "image": "https://allhiphop.com/wp-content/uploads/2025/03/2-Chainz-1200x675.png",
-    "content_blocks": [
-      {
-        "type": "heading",
-        "content": "开枪经历的遗憾"
-      },
-      {
-        "type": "text",
-        "content": "在播客节目“Me & Halo”的节日特辑中，2 Chainz 与儿子 Halo 及女儿们展开了家庭对话。当女儿 Harmony 回忆起第一次开枪时被巨大的噪音吓到时，这位说唱歌手坦言自己当时应该做好更多的准备工作，而 Harmony 也表示不想再尝试射击。"
-      },
-      {
-        "type": "heading",
-        "content": "开放式家庭教育"
-      },
-      {
-        "type": "text",
-        "content": "2 Chainz 强调父母不应回避与孩子谈论任何话题，并鼓励孩子们遇到烦恼时随时向父母倾诉。大女儿 Heaven Epps 曾指出自己并未从父亲身上学到东西，这促使 2 Chainz 改变教育方式，比起单纯买礼物，他更倾向于通过亲身经历来教育孩子。"
-      },
-      {
-        "type": "heading",
-        "content": "引以为傲的家庭成就"
-      },
-      {
-        "type": "text",
-        "content": "2 Chainz 将孩子们的成视为自己传奇的一部分。就读于 Howard University 的长女 Heaven 最近在 HBCU Honors 颁奖典礼上为父亲颁发了 Hip Hop Vanguard Award，表彰他在黑人高等教育背景下的成就。"
-      }
-    ],
-    "category": "news",
-    "tags": [
-      "资讯"
-    ],
-    "source_type": "media",
-    "image_type": "article",
-    "title_en": "2 Chainz Regrets How He Prepared Daughter Harmony Before She Fired A Gun",
-    "summary_en": "2 Chainz revisits a frightening memory with daughter Harmony and explains why he encourages his kids to speak freely.",
-    "raw_en_blocks": [
-      {
-        "type": "text",
-        "content": "2 Chainz had a lesson in fatherhood when his daughter Harmony recalled being frightened by the noise the first time she fired a gun. The experience came up during a holiday episode of the rapper’s “Me & Halo” podcast with his son Halo."
-      },
-      {
-        "type": "text",
-        "content": "“I should have prepared you, I think, a little bit more,” 2 Chainz told Harmony during their family conversation. Harmony declined when the conversation turned to whether she’d want to try it again."
-      },
-      {
-        "type": "text",
-        "content": "Before the conversation turned to that experience, her father had been talking to his children about how they handle uncomfortable subjects. Recalling what he’d taken away from an earlier podcast, 2 Chainz said, “we shouldn’t shy away or be ashamed to talk to our kids about anything.”"
-      },
-      {
-        "type": "text",
-        "content": "In the holiday episode of the podcast , he encouraged his children to go to either parent whenever something was troubling them. He told them that even if the grown-ups didn’t have an immediate answer, the family could pray and work out a solution together."
-      },
-      {
-        "type": "text",
-        "content": "His oldest daughter Heaven Epps had challenged his approach to parenting when she told him she hadn’t learned anything from him. He’d thought he was teaching her through the things he’d shown her, but she saw it differently. Giving his children experiences rather than constantly buying them things is an approach 2 Chainz has described in another interview about his parenting."
-      },
-      {
-        "type": "text",
-        "content": "Their accomplishments are also how the rapper measures his legacy, and Heaven was the first to leave home for college. He praised how she’d handled the semester and what she’d accomplished when they took the stage together at an awards ceremony."
-      },
-      {
-        "type": "text",
-        "content": "Heaven, a Howard University student, presented her father with the Hip Hop Vanguard Award at HBCU Honors. The award connects with his own experience at historically Black colleges because he played basketball at Alabama State University . The fourth annual ceremony was taped December 9 at the Theater at MGM National Harbor in Prince George’s County, Maryland, with comedian Roy Wood Jr. as host."
-      },
-      {
-        "type": "text",
-        "content": "After its December 20 national premiere, the HBCU Honors special is set to air again December 31 at 10 p.m. Eastern."
       }
     ],
     "editorial_mode": "distilled_v1"
