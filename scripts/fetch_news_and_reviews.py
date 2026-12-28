@@ -1613,8 +1613,8 @@ def enrich_missing_article_images(client: httpx.Client, items: list[dict]) -> No
         if not artist:
             m = HIPHOP_KEYWORDS_RE.search(item.get("title", ""))
             if m:
-                cand = m.group(1).strip()
-                if cand.lower() not in ("hip hop", "hip-hop", "rap", "rapper", "rappers", "mixtape", "freestyle", "grime", "boom-bap"):
+                cand = (m.group(0) or "").strip()
+                if cand and cand.lower() not in ("hip hop", "hip-hop", "rap", "rapper", "rappers", "mixtape", "freestyle", "grime", "boom-bap"):
                     artist = cand
         if artist:
             photo_url, img_type = find_artist_photo(client, artist)
@@ -1702,8 +1702,8 @@ def extract_review_artist_album(item: dict) -> tuple[str, str]:
         for text in (title_raw, item.get("summary_en") or "", item.get("summary") or ""):
             km = HIPHOP_KEYWORDS_RE.search(text)
             if km:
-                cand = km.group(1).strip()
-                if cand.lower() not in (
+                cand = (km.group(0) or "").strip()
+                if cand and cand.lower() not in (
                     "hip hop", "hip-hop", "rap", "rapper", "rappers",
                     "mixtape", "freestyle", "grime", "boom-bap", "trap",
                 ):
