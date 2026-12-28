@@ -432,6 +432,17 @@ const PROXY_IMG_DOMAINS = [
   'rapreviews.com', 'undergroundhiphopblog.com', 'assetcdn.net',
 ];
 
+// 代理失败（上游屏蔽服务器 IP 等）时，先回退到原图直连，再交给各自的 onerror 占位逻辑
+window.addEventListener('error', (e) => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || img.dataset.proxyRetried) return;
+  const m = (img.getAttribute('src') || '').match(/^\/api\/img\?url=(.+)$/);
+  if (!m) return;
+  img.dataset.proxyRetried = '1';
+  e.stopImmediatePropagation();
+  try { img.src = decodeURIComponent(m[1]); } catch { /* ignore */ }
+}, true);
+
 function proxifyImageUrl(rawUrl) {
   const u = String(rawUrl || '').trim();
   if (!u || !USE_SAME_ORIGIN_IMG_PROXY || !/^https?:\/\//i.test(u)) return u;
