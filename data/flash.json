@@ -1,18 +1,344 @@
 [
   {
-    "id": "https://x.com/chartdata/status/2137609576589746254",
-    "title": "Billboard Hot 100: #1(=) All I Want For Christmas Is You, @MariahCarey [87 weeks].",
-    "url": "https://x.com/chartdata/status/2137609576589746254",
+    "id": "https://x.com/chartdata/status/2137623460910395744",
+    "title": "美国 Apple Music 当前热门说唱歌曲排行榜前十名揭晓",
+    "url": "https://x.com/chartdata/status/2137623460910395744",
     "source": "@chartdata",
     "source_type": "x",
-    "published_at": "2026-12-28T18:00:12+00:00",
-    "summary": "Billboard Hot 100: #1(=) All I Want For Christmas Is You, @MariahCarey [87 weeks]. *twenty-sixth week at #1*",
+    "published_at": "2026-12-28T18:55:22+00:00",
+    "summary": "本文列出了当前美国 Apple Music 上最受欢迎的说唱歌曲前十名，其中 Lil Baby、Drake 和 Future 等艺人的热门单曲纷纷上榜。",
+    "image": null,
+    "image_type": "none",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "美国 Apple Music 当前热门说唱歌曲排行榜前十名：",
+        "content_en": "Top 10 hip-hop songs on US Apple Music currently:"
+      },
+      {
+        "type": "text",
+        "content": "#1 In A Minute - Lil Baby #2 Janice STFU - Drake #3 Freestyle - Lil Baby #4 VOGUE - Don Toliver, Tame Impala & FKA twigs #5 WAIT FOR U - Future, Drake & Tems #6 LIKE ME - Future, 42 Dugg & Lil Baby #7 Best I Ever Had - Drake #8 Marvins Room - Drake #9 Frozen - Lil Baby #10 Power Trip - J. Cole & Miguel"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 25,
+    "retweets": 3,
+    "replies": 2,
+    "engagement": 31,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Top 10 hip-hop songs on US Apple Music currently: #1 In A Minute - Lil Baby #2 Janice STFU -...",
+    "summary_en": "Top 10 hip-hop songs on US Apple Music currently: #1 In A Minute - Lil Baby #2 Janice STFU - Drake #3 Freestyle - Lil Baby #4 VOGUE - Don Toliver, Tame Impala & FKA twigs #5 WAIT FOR U - Future, Drake & Tems #6 LIKE ME -"
+  },
+  {
+    "id": "https://x.com/2Cool2Blog/status/2137615509155979559",
+    "title": "GloRilla 认为当前说唱音乐环境不够健康并指出人们过于敏感",
+    "url": "https://x.com/2Cool2Blog/status/2137615509155979559",
+    "source": "@2Cool2Blog",
+    "source_type": "x",
+    "published_at": "2026-12-28T18:23:47+00:00",
+    "summary": "GloRilla 近期表示说唱界目前的状态并不健康，主要因为大家现在都变得过于敏感。你怎么看？",
+    "image": "https://pbs.twimg.com/media/HapV62vWUAEsTwQ.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "GloRilla 认为当前说唱音乐环境不够健康并指出人们过于敏感。大家怎么看？",
+        "content_en": "Glorilla doesn’t feel like rap is in a healthy space right now saying people are too sensitive. what yall think ?"
+      },
+      {
+        "type": "text",
+        "content": "(Via @boardroom)"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HapV62vWUAEsTwQ.jpg",
+        "alt": "@2Cool2Blog 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "2Cool2Blog",
+    "likes": 4,
+    "retweets": 0,
+    "replies": 0,
+    "engagement": 4,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
+    "title_en": "Glorilla doesn’t feel like rap is in a healthy space right now saying people are too sensitive.",
+    "summary_en": "Glorilla doesn’t feel like rap is in a healthy space right now saying people are too sensitive. what yall think ? (Via @boardroom)"
+  },
+  {
+    "id": "https://x.com/chartdata/status/2137613112228606321",
+    "title": "Billboard Hot 100 历史单曲榜冠军周数最多的艺人排行榜",
+    "url": "https://x.com/chartdata/status/2137613112228606321",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2026-12-28T18:14:15+00:00",
+    "summary": "本文盘点了 Billboard Hot 100 历史单曲榜上获得冠军周数最多的前十位艺人。Mariah Carey 以 105 周的绝对优势位居榜首，Rihanna 和 The Beatles 分别以 60 周和 59 周紧随其后。",
+    "image": null,
+    "image_type": "none",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Billboard Hot 100 历史单曲榜冠军周数最多的艺人：",
+        "content_en": "Artists with the most weeks at #1 in Hot 100 history:"
+      },
+      {
+        "type": "text",
+        "content": "#1 Mariah Carey 105 周，#2 Rihanna 60 周，#3 The Beatles 59 周，#4 Drake 58 周，#5 Taylor Swift 52 周，#6 Boyz II Men 50 周，#7 Usher 47 周，#8 Beyoncé 46 周，#9 Bruno Mars 42 周，#10 Michael Jackson 37 周",
+        "content_en": "#1 Mariah Carey 105 #2 Rihanna 60 #3 The Beatles 59 #4 Drake 58 #5 Taylor Swift 52 #6 Boyz II Men 50 #7 Usher 47 #8 Beyoncé 46 #9 Bruno Mars 42 #10 Michael Jackson 37"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 348,
+    "retweets": 59,
+    "replies": 20,
+    "engagement": 466,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Artists with the most weeks at #1 in Hot 100 history: #1 Mariah Carey 105 #2 Rihanna 60 #3 T...",
+    "summary_en": "Artists with the most weeks at #1 in Hot 100 history: #1 Mariah Carey 105 #2 Rihanna 60 #3 The Beatles 59 #4 Drake 58 #5 Taylor Swift 52 #6 Boyz II Men 50 #7 Usher 47 #8 Beyoncé 46 #9 Bruno Mars 42 #10 Michael Jackson 37"
+  },
+  {
+    "id": "https://x.com/chartdata/status/2137612394461626666",
+    "title": "José Feliciano 的单曲《Feliz Navidad》在 Billboard Hot 100 保持第十位",
+    "url": "https://x.com/chartdata/status/2137612394461626666",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2026-12-28T18:11:24+00:00",
+    "summary": "José Feliciano 的经典歌曲《Feliz Navidad》在 Billboard Hot 100 单曲榜上维持在第 10 位，这是该曲在榜上的第 49 周，历史最高排名曾达到第 6 位。",
     "image": "https://cdn-images.dzcdn.net/images/artist/a4bb37d57962c1270f5d31ebc2637981/1000x1000-000000-80-0-0.jpg",
     "image_type": "artist_photo",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Billboard Hot 100: #1(=) All I Want For Christmas Is You, @MariahCarey [87 weeks]. *twenty-sixth week at #1*"
+        "content": "公告牌百大单曲榜 (Billboard Hot 100): 第10位(=) Feliz Navidad, José Feliciano [在榜49周]。*最高排名: 第6位*",
+        "content_en": "Billboard Hot 100: #10(=) Feliz Navidad, José Feliciano [49 weeks]. *peak: #6*"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 41,
+    "retweets": 4,
+    "replies": 1,
+    "engagement": 49,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Billboard Hot 100: #10(=) Feliz Navidad, José Feliciano [49 weeks]. *peak: #6*",
+    "summary_en": "Billboard Hot 100: #10(=) Feliz Navidad, José Feliciano [49 weeks]. *peak: #6*"
+  },
+  {
+    "id": "https://x.com/chartdata/status/2137612251150639203",
+    "title": "Nat King Cole 的名曲 The Christmas Song (Merry Christmas To You) 维持在 Billboard Hot 100 第 9 位",
+    "url": "https://x.com/chartdata/status/2137612251150639203",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2026-12-28T18:10:50+00:00",
+    "summary": "Nat King Cole 的经典单曲 The Christmas Song (Merry Christmas To You) 在本周 Billboard Hot 100 榜单上保持在第 9 位，累计上榜已达 62 周，历史最高排名曾达到第 6 位。",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a4bb37d57962c1270f5d31ebc2637981/1000x1000-000000-80-0-0.jpg",
+    "image_type": "artist_photo",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "公告牌百大单曲榜：#9(=) The Christmas Song (Merry Christmas To You)，Nat King Cole（在榜 62 周）。*最高排名：#6*",
+        "content_en": "Billboard Hot 100: #9(=) The Christmas Song (Merry Christmas To You), Nat King Cole [62 weeks]. *peak: #6*"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 29,
+    "retweets": 1,
+    "replies": 0,
+    "engagement": 31,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Billboard Hot 100: #9(=) The Christmas Song (Merry Christmas To You), Nat King Cole [62 weeks].",
+    "summary_en": "Billboard Hot 100: #9(=) The Christmas Song (Merry Christmas To You), Nat King Cole [62 weeks]. *peak: #6*"
+  },
+  {
+    "id": "https://x.com/chartdata/status/2137611942122700911",
+    "title": "The Ronettes单曲Sleigh Ride在公告牌百大单曲榜维持第八位",
+    "url": "https://x.com/chartdata/status/2137611942122700911",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2026-12-28T18:09:36+00:00",
+    "summary": "The Ronettes的热门单曲Sleigh Ride在公告牌百大单曲榜上连续第45周在榜，本周维持在第八位，这也是该曲第四次达到这一巅峰排名。",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a4bb37d57962c1270f5d31ebc2637981/1000x1000-000000-80-0-0.jpg",
+    "image_type": "artist_photo",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Billboard Hot 100 榜单：第 8 位（=）单曲 《Sleigh Ride》，演唱者 The Ronettes（上榜 45 周）。*第四周保持峰值排名*",
+        "content_en": "Billboard Hot 100: #8(=) Sleigh Ride, The Ronettes [45 weeks]. *fourth week at peak*"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 28,
+    "retweets": 1,
+    "replies": 2,
+    "engagement": 30,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Billboard Hot 100: #8(=) Sleigh Ride, The Ronettes [45 weeks]. *fourth week at peak*",
+    "summary_en": "Billboard Hot 100: #8(=) Sleigh Ride, The Ronettes [45 weeks]. *fourth week at peak*"
+  },
+  {
+    "id": "https://x.com/chartdata/status/2137611700086128984",
+    "title": "Kelly Clarkson单曲Underneath The Tree在公告牌百大单曲榜位居第七",
+    "url": "https://x.com/chartdata/status/2137611700086128984",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2026-12-28T18:08:38+00:00",
+    "summary": "Kelly Clarkson的经典单曲Underneath The Tree在公告牌百大单曲榜上已在榜46周，本周保持在第七位，迎来该排名的第四周。",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a4bb37d57962c1270f5d31ebc2637981/1000x1000-000000-80-0-0.jpg",
+    "image_type": "artist_photo",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "公告牌百大单曲榜：第 7 位（持平）《Underneath The Tree》，@KellyClarkson（46 周）。*第四周保持在巅峰排名*",
+        "content_en": "Billboard Hot 100: #7(=) Underneath The Tree, @KellyClarkson [46 weeks]. *fourth week at peak*"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 69,
+    "retweets": 7,
+    "replies": 1,
+    "engagement": 83,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Billboard Hot 100: #7(=) Underneath The Tree, @KellyClarkson [46 weeks]. *fourth week at peak*",
+    "summary_en": "Billboard Hot 100: #7(=) Underneath The Tree, @KellyClarkson [46 weeks]. *fourth week at peak*"
+  },
+  {
+    "id": "https://x.com/chartdata/status/2137611394057130444",
+    "title": "Andy Williams单曲It's The Most Wonderful Time Of The Year位列公告牌百大单曲榜第六",
+    "url": "https://x.com/chartdata/status/2137611394057130444",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2026-12-28T18:07:25+00:00",
+    "summary": "Andy Williams的It's The Most Wonderful Time Of The Year在公告牌百大单曲榜上在榜59周，本周排名维持在第六位。",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a4bb37d57962c1270f5d31ebc2637981/1000x1000-000000-80-0-0.jpg",
+    "image_type": "artist_photo",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "公告牌百大单曲榜：第6位（保持不变）《It's The Most Wonderful Time Of The Year》，Andy Williams（上榜59周）。*最高排名：第6位，共维持3周*",
+        "content_en": "Billboard Hot 100: #6(=) It's The Most Wonderful Time Of The Year, Andy Williams [59 weeks]. *peak: #5 for 3 weeks*"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 38,
+    "retweets": 3,
+    "replies": 2,
+    "engagement": 44,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Billboard Hot 100: #6(=) It's The Most Wonderful Time Of The Year, Andy Williams [59 weeks].",
+    "summary_en": "Billboard Hot 100: #6(=) It's The Most Wonderful Time Of The Year, Andy Williams [59 weeks]. *peak: #5 for 3 weeks*"
+  },
+  {
+    "id": "https://x.com/chartdata/status/2137611018172084242",
+    "title": "Ariana Grande单曲Santa Tell Me在公告牌百大单曲榜排名第五",
+    "url": "https://x.com/chartdata/status/2137611018172084242",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2026-12-28T18:05:56+00:00",
+    "summary": "Ariana Grande的节日单曲Santa Tell Me在公告牌百大单曲榜上在榜43周，本周继续保持第五位，这也是该曲第六次达到此巅峰排名。",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a4bb37d57962c1270f5d31ebc2637981/1000x1000-000000-80-0-0.jpg",
+    "image_type": "artist_photo",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "公告牌百大单曲榜 (Billboard Hot 100)：第 5 名 (=)《Santa Tell Me》，Ariana Grande [43周]。*在巅峰位置停留第六周*",
+        "content_en": "Billboard Hot 100: #5(=) Santa Tell Me, Ariana Grande [43 weeks]. *sixth week at peak*"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 712,
+    "retweets": 84,
+    "replies": 11,
+    "engagement": 880,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Billboard Hot 100: #5(=) Santa Tell Me, Ariana Grande [43 weeks]. *sixth week at peak*",
+    "summary_en": "Billboard Hot 100: #5(=) Santa Tell Me, Ariana Grande [43 weeks]. *sixth week at peak*"
+  },
+  {
+    "id": "https://x.com/2Cool2Blog/status/2137610966481437139",
+    "title": "Skip Bayless与妻子探访Lil Wayne及未婚妻",
+    "url": "https://x.com/2Cool2Blog/status/2137610966481437139",
+    "source": "@2Cool2Blog",
+    "source_type": "x",
+    "published_at": "2026-12-28T18:05:43+00:00",
+    "summary": "体育评论员Skip Bayless及其妻子近日拜访了Lil Wayne和他的未婚妻。",
+    "image": "https://pbs.twimg.com/media/HapR1_1XMAA13Aj.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Skip Bayless 和他的妻子拜访 Lil Wayne 及其未婚妻",
+        "content_en": "Skip Bayless & his wife visit Lil Wayne & his fiancé"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HapR1_1XMAA13Aj.jpg?name=orig",
+        "alt": "@2Cool2Blog 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "2Cool2Blog",
+    "likes": 18,
+    "retweets": 0,
+    "replies": 0,
+    "engagement": 18,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
+    "title_en": "Skip Bayless & his wife visit Lil Wayne & his fiancé",
+    "summary_en": "Skip Bayless & his wife visit Lil Wayne & his fiancé"
+  },
+  {
+    "id": "https://x.com/chartdata/status/2137609576589746254",
+    "title": "Mariah Carey 的《All I Want For Christmas Is You》再次蝉联 Billboard 冠军",
+    "url": "https://x.com/chartdata/status/2137609576589746254",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2026-12-28T18:00:12+00:00",
+    "summary": "Mariah Carey 的经典单曲《All I Want For Christmas Is You》继续稳坐 Billboard Hot 100 榜首，在榜周数达到 87 周，这也是该曲斩获的第一名总计第二十六周。",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a4bb37d57962c1270f5d31ebc2637981/1000x1000-000000-80-0-0.jpg",
+    "image_type": "artist_photo",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "公告牌百大单曲榜：#1(=) 《All I Want For Christmas Is You》，@MariahCarey（87周）。*第26周蝉联冠军*",
+        "content_en": "Billboard Hot 100: #1(=) All I Want For Christmas Is You, @MariahCarey [87 weeks]. *twenty-sixth week at #1*"
       }
     ],
     "category": "flash",
@@ -24,7 +350,9 @@
     "retweets": 4,
     "replies": 3,
     "engagement": 34,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg"
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Billboard Hot 100: #1(=) All I Want For Christmas Is You, @MariahCarey [87 weeks].",
+    "summary_en": "Billboard Hot 100: #1(=) All I Want For Christmas Is You, @MariahCarey [87 weeks]. *twenty-sixth week at #1*"
   },
   {
     "id": "https://x.com/XXL/status/2137609164977291692",
@@ -241,22 +569,24 @@
   },
   {
     "id": "https://x.com/Kurrco/status/2137603602180898990",
-    "title": "YOUNG THUG x FUTURE MESS IN DIOR NEW SNIPPET 🚨",
+    "title": "Young Thug 与 Future 合作全新单曲片段曝光",
     "url": "https://x.com/Kurrco/status/2137603602180898990",
     "source": "@Kurrco",
     "source_type": "x",
     "published_at": "2026-12-28T17:36:28+00:00",
-    "summary": "YOUNG THUG x FUTURE MESS IN DIOR NEW SNIPPET 🚨",
+    "summary": "Young Thug 与 Future 合作的新歌片段在 Dior 宣传中曝光，引发说唱乐迷高度关注。",
     "image": "https://pbs.twimg.com/amplify_video_thumb/2137598136784703488/img/DvF3tibu82RrDW9i.jpg",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "YOUNG THUG x FUTURE MESS IN DIOR"
+        "content": "Young Thug 携手 Future 在 Dior 带来全新合作",
+        "content_en": "YOUNG THUG x FUTURE MESS IN DIOR"
       },
       {
         "type": "text",
-        "content": "NEW SNIPPET 🚨"
+        "content": "全新音乐片段曝光 🚨",
+        "content_en": "NEW SNIPPET 🚨"
       },
       {
         "type": "image",
@@ -274,7 +604,9 @@
     "retweets": 47,
     "replies": 33,
     "engagement": 562,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg"
+    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
+    "title_en": "YOUNG THUG x FUTURE MESS IN DIOR NEW SNIPPET 🚨",
+    "summary_en": "YOUNG THUG x FUTURE MESS IN DIOR NEW SNIPPET 🚨"
   },
   {
     "id": "https://x.com/Kurrco/status/2137601617155543247",
@@ -400,10 +732,10 @@
       "X快讯"
     ],
     "author_name": "Rolling Stone",
-    "likes": 2,
-    "retweets": 0,
+    "likes": 6,
+    "retweets": 1,
     "replies": 2,
-    "engagement": 2,
+    "engagement": 8,
     "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
     "title_en": "Remi Wolf on The @Womacksisters: \"I actually found out about them through the Grammy nom, an...",
     "summary_en": "Remi Wolf on The @Womacksisters: \"I actually found out about them through the Grammy nom, and they’re really incredible. I had never heard their music before, but I listened that day. They’re just so talented, really goo"
@@ -605,18 +937,19 @@
   },
   {
     "id": "https://x.com/chartdata/status/2137595456545009936",
-    "title": "BESTie's \"Love Options\" is the greatest gainer on the global Spotify chart, up 76 spots to a...",
+    "title": "BESTie 的《Love Options》成为 Spotify 全球榜单上排名跃升最快的歌曲",
     "url": "https://x.com/chartdata/status/2137595456545009936",
     "source": "@chartdata",
     "source_type": "x",
     "published_at": "2026-12-28T17:04:06+00:00",
-    "summary": "BESTie's \"Love Options\" is the greatest gainer on the global Spotify chart, up 76 spots to a new peak of #73 with 1.427 million streams.",
+    "summary": "BESTie 的热门单曲《Love Options》在 Spotify 全球榜单上飙升 76 位，以 142.7 万次的播放量冲上第 73 名的新高。",
     "image": "https://pbs.twimg.com/media/HapDsXOaEAAfuru.png?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "BESTie's \"Love Options\" is the greatest gainer on the global Spotify chart, up 76 spots to a new peak of #73 with 1.427 million streams."
+        "content": "BESTie 的《Love Options》是 Spotify 全球榜单上排名跃升最快的歌曲，暴涨 76 位至第 73 名的新高，播放量达到 142.7 万次。",
+        "content_en": "BESTie's \"Love Options\" is the greatest gainer on the global Spotify chart, up 76 spots to a new peak of #73 with 1.427 million streams."
       },
       {
         "type": "image",
@@ -634,22 +967,25 @@
     "retweets": 31,
     "replies": 3,
     "engagement": 371,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg"
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "BESTie's \"Love Options\" is the greatest gainer on the global Spotify chart, up 76 spots to a...",
+    "summary_en": "BESTie's \"Love Options\" is the greatest gainer on the global Spotify chart, up 76 spots to a new peak of #73 with 1.427 million streams."
   },
   {
     "id": "https://x.com/chartdata/status/2137595184905146496",
-    "title": "Faouzia's \"UNETHICAL\" reaches a new peak of #46 on the global Spotify chart with 1.",
+    "title": "Faouzia 热单 《UNETHICAL》 在 Spotify 全球榜升至第 46 位新高",
     "url": "https://x.com/chartdata/status/2137595184905146496",
     "source": "@chartdata",
     "source_type": "x",
     "published_at": "2026-12-28T17:03:01+00:00",
-    "summary": "Faouzia's \"UNETHICAL\" reaches a new peak of #46 on the global Spotify chart with 1.677 million streams.",
+    "summary": "Faouzia 的单曲 《UNETHICAL》 凭借 167.7 万次的播放量，在 Spotify 全球榜上攀升至第 46 位的新高。",
     "image": "https://pbs.twimg.com/media/HapDfhibgAAlK2b.png?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Faouzia's \"UNETHICAL\" reaches a new peak of #46 on the global Spotify chart with 1.677 million streams."
+        "content": "Faouzia 的 《UNETHICAL》 凭借 167.7 万次的播放量，在 Spotify 全球榜上攀升至第 46 位的新高。",
+        "content_en": "Faouzia's \"UNETHICAL\" reaches a new peak of #46 on the global Spotify chart with 1.677 million streams."
       },
       {
         "type": "image",
@@ -667,26 +1003,30 @@
     "retweets": 75,
     "replies": 20,
     "engagement": 536,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg"
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Faouzia's \"UNETHICAL\" reaches a new peak of #46 on the global Spotify chart with 1.",
+    "summary_en": "Faouzia's \"UNETHICAL\" reaches a new peak of #46 on the global Spotify chart with 1.677 million streams."
   },
   {
     "id": "https://x.com/chartdata/status/2137594927693615512",
-    "title": "Arctic Monkeys' \"Do I Wanna Know?",
+    "title": "Arctic Monkeys 经典单曲 《Do I Wanna Know?》 在发行十三年后再度刷新 Spotify 全球榜纪录",
     "url": "https://x.com/chartdata/status/2137594927693615512",
     "source": "@chartdata",
     "source_type": "x",
     "published_at": "2026-12-28T17:02:00+00:00",
-    "summary": "Arctic Monkeys' \"Do I Wanna Know?\" reaches a new peak of #17 on the global Spotify chart with 2.155 million streams, over 13 years after release. It's already one of the most streamed songs in history, with 3.3 billion s",
+    "summary": "发行超过 13 年后，Arctic Monkeys 的 《Do I Wanna Know?》 凭借 215.5 万次播放量冲上 Spotify 全球榜第 17 位的新高，其历史总播放量已达 33 亿次。",
     "image": "https://pbs.twimg.com/media/HapCtDxbUAAo6tB.png?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Arctic Monkeys' \"Do I Wanna Know?\" reaches a new peak of #17 on the global Spotify chart with 2.155 million streams, over 13 years after release."
+        "content": "在发行超过 13 年后，Arctic Monkeys 的 《Do I Wanna Know?》 凭借 215.5 万次的播放量在 Spotify 全球榜上冲到了第 17 位的新高。",
+        "content_en": "Arctic Monkeys' \"Do I Wanna Know?\" reaches a new peak of #17 on the global Spotify chart with 2.155 million streams, over 13 years after release."
       },
       {
         "type": "text",
-        "content": "It's already one of the most streamed songs in history, with 3.3 billion streams."
+        "content": "它早已成为历史上播放量最高的歌曲之一，总播放量已达 33 亿次。",
+        "content_en": "It's already one of the most streamed songs in history, with 3.3 billion streams."
       },
       {
         "type": "image",
@@ -710,7 +1050,9 @@
     "retweets": 19,
     "replies": 7,
     "engagement": 265,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg"
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Arctic Monkeys' \"Do I Wanna Know?",
+    "summary_en": "Arctic Monkeys' \"Do I Wanna Know?\" reaches a new peak of #17 on the global Spotify chart with 2.155 million streams, over 13 years after release. It's already one of the most streamed songs in history, with 3.3 billion s"
   },
   {
     "id": "https://x.com/XXL/status/2137594439744835855",
@@ -1338,10 +1680,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 502,
-    "retweets": 54,
-    "replies": 12,
-    "engagement": 610,
+    "likes": 614,
+    "retweets": 72,
+    "replies": 16,
+    "engagement": 758,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Cardi B surpasses Nicki Minaj to become the second female rapper with the most songs surpass...",
     "summary_en": "Cardi B surpasses Nicki Minaj to become the second female rapper with the most songs surpassing 700 million streams on Spotify.(11) She's only behind Doja Cat (15). 🔥"
@@ -1381,53 +1723,6 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "JP’s UK Culture Picks: The Best Of 2026",
     "summary_en": "JP’s UK Culture Picks: The Best Of 2026"
-  },
-  {
-    "id": "https://x.com/Rap/status/2137554522448781458",
-    "title": "美国对古巴发动军事打击‼️",
-    "url": "https://x.com/Rap/status/2137554522448781458",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-28T14:21:26+00:00",
-    "summary": "美国对古巴发动了军事打击，目标直指其进攻性无人机与导弹项目，不过古巴总统此前否认了正在发展进攻性武器。",
-    "image": "https://pbs.twimg.com/media/Haoegf8WgAA-nu7.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "美国对古巴发动了军事打击‼️",
-        "content_en": "The US has launched military strikes on Cuba‼️"
-      },
-      {
-        "type": "text",
-        "content": "打击目标针对其进攻性无人机与导弹项目，尽管古巴总统此前否认了进攻性武器的发展。",
-        "content_en": "The strikes targeted its offensive drone & missile program, although the Cuban president denied the development of offensive weapons."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Haoegf8WgAA-nu7.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaoegfuWsAAOtBK.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "likes": 133,
-    "retweets": 8,
-    "replies": 1,
-    "engagement": 149,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
-    "title_en": "The US has launched military strikes on Cuba‼️ The strikes targeted its offensive drone & mi...",
-    "summary_en": "The US has launched military strikes on Cuba‼️ The strikes targeted its offensive drone & missile program, although the Cuban president denied the development of offensive weapons."
   },
   {
     "id": "https://x.com/XXL/status/2137549141471556088",
@@ -1497,10 +1792,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 52,
+    "likes": 58,
     "retweets": 6,
     "replies": 3,
-    "engagement": 64,
+    "engagement": 70,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Rick Ross has a personal translator after landing in free town Sierra Leone for his tour",
     "summary_en": "Rick Ross has a personal translator after landing in free town Sierra Leone for his tour"
@@ -1770,10 +2065,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 674,
-    "retweets": 65,
+    "likes": 696,
+    "retweets": 66,
     "replies": 20,
-    "engagement": 804,
+    "engagement": 828,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Doja Cat's \"GIRL JUNK MIXTAPE\" becomes the first female rap album to reach #1 on U.",
     "summary_en": "Doja Cat's \"GIRL JUNK MIXTAPE\" becomes the first female rap album to reach #1 on U.S Apple Music since Cardi B's \"AM I THE DRAMA?\"."
@@ -2064,10 +2359,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 180,
-    "retweets": 16,
-    "replies": 9,
-    "engagement": 212,
+    "likes": 190,
+    "retweets": 17,
+    "replies": 10,
+    "engagement": 224,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Jay-Z is rumoured to release a new album in January according to reports.",
     "summary_en": "Jay-Z is rumoured to release a new album in January according to reports."
@@ -2243,10 +2538,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 58,
-    "retweets": 9,
-    "replies": 56,
-    "engagement": 76,
+    "likes": 64,
+    "retweets": 12,
+    "replies": 58,
+    "engagement": 88,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Which rapper deserves their own video game? 🎮",
     "summary_en": "Which rapper deserves their own video game? 🎮"
@@ -2357,10 +2652,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 1680,
-    "retweets": 59,
-    "replies": 56,
-    "engagement": 1798,
+    "likes": 1745,
+    "retweets": 62,
+    "replies": 57,
+    "engagement": 1869,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Tylil tells DJ Akademiks to stay right there after seeing him backstage with BenDaDonnn at P...",
     "summary_en": "Tylil tells DJ Akademiks to stay right there after seeing him backstage with BenDaDonnn at Popcaan’s Barclays center concert"
@@ -2925,10 +3220,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 5470,
-    "retweets": 360,
-    "replies": 211,
-    "engagement": 6190,
+    "likes": 5682,
+    "retweets": 371,
+    "replies": 221,
+    "engagement": 6424,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "DaBaby reveals he's been sitting in a tinted car watching the food critics and says his old...",
     "summary_en": "DaBaby reveals he's been sitting in a tinted car watching the food critics and says his old self would have caught every one of them. 👀"
@@ -3002,10 +3297,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 1066,
-    "retweets": 59,
-    "replies": 21,
-    "engagement": 1184,
+    "likes": 1102,
+    "retweets": 60,
+    "replies": 22,
+    "engagement": 1222,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Quando Rondo is officially BACK ON STAGE performing.",
     "summary_en": "Quando Rondo is officially BACK ON STAGE performing. The Savannah rapper performed for the first time at his Welcome Home party alongside Lul Timm after returning home from nearly two years in federal custody."
@@ -3176,10 +3471,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 1749,
-    "retweets": 283,
+    "likes": 1803,
+    "retweets": 295,
     "replies": 26,
-    "engagement": 2315,
+    "engagement": 2393,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Lil Wayne’s ‘Tha Carter III’ has currently spent 332 weeks on the Billboard 200, more than a...",
     "summary_en": "Lil Wayne’s ‘Tha Carter III’ has currently spent 332 weeks on the Billboard 200, more than any of his other albums 🐐🔥"
@@ -3300,10 +3595,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 229,
+    "likes": 232,
     "retweets": 21,
     "replies": 7,
-    "engagement": 271,
+    "engagement": 274,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Doja Cat Mixtape, \"GIRL JUNK\" received 2.",
     "summary_en": "Doja Cat Mixtape, \"GIRL JUNK\" received 2.5M streams with just 7 hours of tracking. Tomorrow's update is expected to rise"
@@ -3515,10 +3810,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 16,
-    "retweets": 7,
+    "likes": 18,
+    "retweets": 8,
     "replies": 5,
-    "engagement": 30,
+    "engagement": 34,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "18 years ago this week, T.I. closed out 2008 trading the No.",
     "summary_en": "18 years ago this week, T.I. closed out 2008 trading the No. 1 spot with Beyoncé 👑 How “Live Your Life” ft. Rihanna went from No. 80 to No. 1 🧵 (1/5)"
@@ -3840,10 +4135,10 @@
       "X快讯"
     ],
     "author_name": "Pitchfork",
-    "likes": 75,
+    "likes": 80,
     "retweets": 13,
     "replies": 5,
-    "engagement": 101,
+    "engagement": 106,
     "author_avatar": "https://pbs.twimg.com/profile_images/1605611024236822528/Gc7Tp50B_200x200.jpg",
     "title_en": "Laced with occult imagery and enigmatic samples, Boards of Canada’s immersive new album—thei...",
     "summary_en": "Laced with occult imagery and enigmatic samples, Boards of Canada’s immersive new album—their first in 13 years—offers some of the most captivating music of their career Read our review: https://pitchfork.visitlink.me/g0"
@@ -4743,655 +5038,5 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
     "title_en": "The 100 Best Albums of 2026 💿 #10 - @ashleymonroe, 'Dear Nashville' #9 - @Madonna, 'Confessi...",
     "summary_en": "The 100 Best Albums of 2026 💿 #10 - @ashleymonroe, 'Dear Nashville' #9 - @Madonna, 'Confessions II' #8 - Drake, 'Habibti' #7 - @slayyyter, 'Wor$t Girl in America’ Full list: https://rollingstone.com/music/music-lists/bes"
-  },
-  {
-    "id": "https://x.com/RapUp/status/2137239157621829813",
-    "title": "Finesse2Tymes 因健康问题突发紧急送医",
-    "url": "https://x.com/RapUp/status/2137239157621829813",
-    "source": "@RapUp",
-    "source_type": "x",
-    "published_at": "2026-12-27T17:28:17+00:00",
-    "summary": "Finesse2Tymes 因健康状况亮起红灯被紧急送往医院，现场画面显示医护人员用担架将其推走，目前官方尚未公布其健康状况的具体消息。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137239066949115904/img/-6_vgXxt6mBoXMR6.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Finesse2Tymes 因健康问题突发紧急送医。现场画面显示医护人员用担架将其推走。目前官方尚未公布其健康状况的具体消息。",
-        "content_en": "Finesse2Tymes rushed to the hospital after a health scare. Footage shows medics wheeling him out on a stretcher. No official word on his condition yet."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137239066949115904/img/-6_vgXxt6mBoXMR6.jpg",
-        "alt": "@RapUp 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Rap-Up",
-    "likes": 4,
-    "retweets": 0,
-    "replies": 0,
-    "engagement": 4,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
-    "title_en": "Finesse2Tymes rushed to the hospital after a health scare.",
-    "summary_en": "Finesse2Tymes rushed to the hospital after a health scare. Footage shows medics wheeling him out on a stretcher. No official word on his condition yet."
-  },
-  {
-    "id": "https://x.com/nfr_podcast/status/2137238286577852924",
-    "title": "盘点有望在2027年发布的重磅专辑",
-    "url": "https://x.com/nfr_podcast/status/2137238286577852924",
-    "source": "@NFR_Podcast",
-    "source_type": "x",
-    "published_at": "2026-12-27T17:24:50+00:00",
-    "summary": "本文盘点了多位知名说唱与流行歌手有望在2027年发行的专辑，包括Frank Ocean、Lil Uzi Vert、Playboi Carti和Kendrick Lamar等人的作品。",
-    "image": "https://pbs.twimg.com/media/Haj-yrRWIAAObv1.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "有望在2027年发布的专辑 👀",
-        "content_en": "Albums Expected To Drop In 2027 👀"
-      },
-      {
-        "type": "text",
-        "content": "💿 Frank Ocean — 待定",
-        "content_en": "💿 Frank Ocean — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Lil Uzi Vert — FOREVER YOUNG"
-      },
-      {
-        "type": "text",
-        "content": "💿 Playboi Carti — BABYBOI"
-      },
-      {
-        "type": "text",
-        "content": "💿 Kendrick Lamar — 待定",
-        "content_en": "💿 Kendrick Lamar — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Travis Scott — 待定",
-        "content_en": "💿 Travis Scott — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Ye — 待定",
-        "content_en": "💿 Ye — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Future — INFINITY"
-      },
-      {
-        "type": "text",
-        "content": "💿 Solange — 待定",
-        "content_en": "💿 Solange — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 The Weeknd — KISSLAND (重制版)",
-        "content_en": "💿 The Weeknd — KISSLAND (Remastered)"
-      },
-      {
-        "type": "text",
-        "content": "💿 J. Cole — IT’S A BOY"
-      },
-      {
-        "type": "text",
-        "content": "💿 JAY-Z — 待定",
-        "content_en": "💿 JAY-Z — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 SZA — 待定",
-        "content_en": "💿 SZA — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Ken Carson — FRAZIER"
-      },
-      {
-        "type": "text",
-        "content": "💿 A$AP Rocky — DON’T BE DUMB (第二张)",
-        "content_en": "💿 A$AP Rocky — DON’T BE DUMB (Disc 2)"
-      },
-      {
-        "type": "text",
-        "content": "💿 PinkPanthress — 待定",
-        "content_en": "💿 PinkPanthress — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 JID — 待定",
-        "content_en": "💿 JID — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Pusha T & Pharrell — 待定",
-        "content_en": "💿 Pusha T & Pharrell — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Migos — 最终专辑",
-        "content_en": "💿 Migos — FINAL ALBUM"
-      },
-      {
-        "type": "text",
-        "content": "💿 ScHoolboy Q — THANK QUE"
-      },
-      {
-        "type": "text",
-        "content": "💿 Doechii — 首张专辑",
-        "content_en": "💿 Doechii — DEBUT ALBUM"
-      },
-      {
-        "type": "text",
-        "content": "💿 The Internet — 待定",
-        "content_en": "💿 The Internet — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 OsamaSon — NOCTURNAL"
-      },
-      {
-        "type": "text",
-        "content": "💿 Isaiah Rashad — 《IT’S AWFUL (豪华版)》",
-        "content_en": "💿 Isaiah Rashad — IT’S AWFUL (Deluxe)"
-      },
-      {
-        "type": "text",
-        "content": "💿 Destroy Lonely — DROP DEAD GORGEOUS"
-      },
-      {
-        "type": "text",
-        "content": "💿 Freddie Gibbs & The Alchemist — ALFREDO 3"
-      },
-      {
-        "type": "text",
-        "content": "💿 Gunna — SPLURGE"
-      },
-      {
-        "type": "text",
-        "content": "💿 Eminem — 待定",
-        "content_en": "💿 Eminem — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Denzel Curry — 待定",
-        "content_en": "💿 Denzel Curry — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Takeoff — 待定",
-        "content_en": "💿 Takeoff — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Baby Keem — CHILD WITH WOLVES"
-      },
-      {
-        "type": "text",
-        "content": "💿 SZA & Don Toliver — 待定",
-        "content_en": "💿 SZA & Don Toliver — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 LUCKI — 待定",
-        "content_en": "💿 LUCKI — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Clairo — 待定",
-        "content_en": "💿 Clairo — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Young Thug — R&B 专辑",
-        "content_en": "💿 Young Thug — R&B ALBUM"
-      },
-      {
-        "type": "text",
-        "content": "💿 Destroy Lonely & Ken Carson — 00TWINZ"
-      },
-      {
-        "type": "text",
-        "content": "💿 Nas — 待定",
-        "content_en": "💿 Nas — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Stove God Cooks 与 Swizz Beatz 合作的《ALL THIS FOR ME?》",
-        "content_en": "💿 Stove God Cooks & Swizz Beatz — ALL THIS FOR ME?"
-      },
-      {
-        "type": "text",
-        "content": "💿 Pz’ — 待定",
-        "content_en": "💿 Pz’ — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Nicki Minaj — 待定",
-        "content_en": "💿 Nicki Minaj — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 NBA YoungBoy 的《ALL DOGS GO TO HEAVEN》",
-        "content_en": "💿 NBA YoungBoy — ALL DOGS GO TO HEAVEN"
-      },
-      {
-        "type": "text",
-        "content": "💿 Westside Gunn 的《FLYGOD IS AN AWESOME GOD III》",
-        "content_en": "💿 Westside Gunn — FLYGOD IS AN AWESOME GOD III"
-      },
-      {
-        "type": "text",
-        "content": "💿 Lil Baby 的《DOMINIQUE》",
-        "content_en": "💿 Lil Baby — DOMINIQUE"
-      },
-      {
-        "type": "text",
-        "content": "💿 The Roots 的《ENDGAME》",
-        "content_en": "💿 The Roots — ENDGAME"
-      },
-      {
-        "type": "text",
-        "content": "💿 The Alchemist 与 Yasiin Bey 合作的《FORENSICS》",
-        "content_en": "💿 The Alchemist & Yasiin Bey — FORENSICS"
-      },
-      {
-        "type": "text",
-        "content": "💿 diamond* 的《BØRN TØ SHINE》",
-        "content_en": "💿 diamond* — BØRN TØ SHINE"
-      },
-      {
-        "type": "text",
-        "content": "💿 Che 的《HORNY LUXURY》",
-        "content_en": "💿 Che — HORNY LUXURY"
-      },
-      {
-        "type": "text",
-        "content": "💿 Kid Cudi 的《TBA》",
-        "content_en": "💿 Kid Cudi — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Teezo Touchdown — 待定",
-        "content_en": "💿 Teezo Touchdown — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 underscores — 待定",
-        "content_en": "💿 underscores — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Benny The Butcher 的《TANA TALK 5》",
-        "content_en": "💿 Benny The Butcher — TANA TALK 5"
-      },
-      {
-        "type": "text",
-        "content": "💿 Smino — 待定",
-        "content_en": "💿 Smino — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Stevie Wonder 的《THROUGH THE EYES OF WONDER》",
-        "content_en": "💿 Stevie Wonder — THROUGH THE EYES OF WONDER"
-      },
-      {
-        "type": "text",
-        "content": "💿 D’Angelo — 待定",
-        "content_en": "💿 D’Angelo — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 The Fugees — 待定",
-        "content_en": "💿 The Fugees — TBA"
-      },
-      {
-        "type": "text",
-        "content": "💿 Common 与 Madlib 合作的《STILL WATERS》",
-        "content_en": "💿 Common & Madlib — STILL WATERS"
-      },
-      {
-        "type": "text",
-        "content": "💿 MAVI & Ovrkast. — MAVKAST"
-      },
-      {
-        "type": "text",
-        "content": "💿 PARTNEXTDOOR — PARTYNEXTDOOR 5"
-      },
-      {
-        "type": "text",
-        "content": "➕ 还有更多…",
-        "content_en": "➕ Way More…"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Haj-yrRWIAAObv1.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Haj-yraWgAA38LV.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Haj-yrOW4AAQ1Hw.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Haj-yrRXYAAcAmp.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Haj-yrPXYAESfG1.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Haj-yrSWcAAHlWS.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "NFR Podcast",
-    "likes": 7622,
-    "retweets": 597,
-    "replies": 294,
-    "engagement": 8816,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
-    "title_en": "Albums Expected To Drop In 2027 👀 💿 Frank Ocean — TBA 💿 Lil Uzi Vert — FOREVER YOUNG 💿 Playb...",
-    "summary_en": "Albums Expected To Drop In 2027 👀 💿 Frank Ocean — TBA 💿 Lil Uzi Vert — FOREVER YOUNG 💿 Playboi Carti — BABYBOI 💿 Kendrick Lamar — TBA 💿 Travis Scott — TBA 💿 Ye — TBA 💿 Future — INFINITY 💿 Solange — TBA 💿 The Weeknd — KIS"
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2137238088552509510",
-    "title": "祝 Hayley Williams 生日快乐 🎈",
-    "url": "https://x.com/ComplexMusic/status/2137238088552509510",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-27T17:24:02+00:00",
-    "summary": "祝 Hayley Williams 生日快乐。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2018776403617947648/img/qL6aWoFVUxQ4_doZ.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "祝 Hayley Williams 生日快乐 🎈",
-        "content_en": "Happy birthday, Hayley Williams 🎈"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2018776403617947648/img/qL6aWoFVUxQ4_doZ.jpg",
-        "alt": "@ComplexMusic 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 494,
-    "retweets": 98,
-    "replies": 6,
-    "engagement": 690,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "Happy birthday, Hayley Williams 🎈",
-    "summary_en": "Happy birthday, Hayley Williams 🎈"
-  },
-  {
-    "id": "https://x.com/Rap/status/2137236233239822778",
-    "title": "Frank Ocean 新歌包含演员 Taylor Russell 的开场白",
-    "url": "https://x.com/Rap/status/2137236233239822778",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-27T17:16:40+00:00",
-    "summary": "Frank Ocean 的新歌加入了演员 Taylor Russell 的开场白，她同时也将出演这位音乐人的导演处女作。",
-    "image": "https://pbs.twimg.com/media/Haj84z4XAAAGYWb.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Frank Ocean 的新歌包含演员 Taylor Russell 的开场白‼️👀",
-        "content_en": "Frank Ocean’s new song features an intro from actress Taylor Russell‼️👀"
-      },
-      {
-        "type": "text",
-        "content": "她同时也将出演他即将上映的导演处女作。",
-        "content_en": "She’s also set to star in his upcoming directorial debut."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Haj84z4XAAAGYWb.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Haj9AbzWgAA4puq.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "likes": 883,
-    "retweets": 25,
-    "replies": 3,
-    "engagement": 933,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
-    "title_en": "Frank Ocean’s new song features an intro from actress Taylor Russell‼️👀 She’s also set to st...",
-    "summary_en": "Frank Ocean’s new song features an intro from actress Taylor Russell‼️👀 She’s also set to star in his upcoming directorial debut."
-  },
-  {
-    "id": "https://x.com/2Cool2Blog/status/2137235528843960670",
-    "title": "Boosie 在机场采访中坦言不介意坐民航客机以节省开支",
-    "url": "https://x.com/2Cool2Blog/status/2137235528843960670",
-    "source": "@2Cool2Blog",
-    "source_type": "x",
-    "published_at": "2026-12-27T17:13:52+00:00",
-    "summary": "Boosie 在机场接受采访时表示，自己毫不掩饰为了省钱而选择搭乘商业航班。",
-    "image": "https://pbs.twimg.com/media/Haj7sGzXAAAbyJf.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Boosie 在机场接受采访时坦言，自己毫不介意为了省钱而搭乘民航客机",
-        "content_en": "Boosie isn’t ashamed to say he flys commercial to save money during an interview in the airport"
-      },
-      {
-        "type": "text",
-        "content": "(Via @MillsHayesTV)"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Haj7sGzXAAAbyJf.jpg",
-        "alt": "@2Cool2Blog 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "2Cool2Blog",
-    "likes": 169,
-    "retweets": 9,
-    "replies": 2,
-    "engagement": 187,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
-    "title_en": "Boosie isn’t ashamed to say he flys commercial to save money during an interview in the airp...",
-    "summary_en": "Boosie isn’t ashamed to say he flys commercial to save money during an interview in the airport (Via @MillsHayesTV)"
-  },
-  {
-    "id": "https://x.com/XXL/status/2137232041116942817",
-    "title": "说出一个你音乐生活中不可或缺的艺人 🤔👇",
-    "url": "https://x.com/XXL/status/2137232041116942817",
-    "source": "@XXL",
-    "source_type": "x",
-    "published_at": "2026-12-27T17:00:01+00:00",
-    "summary": "说出一个你音乐生活中不可或缺的艺人 🤔👇",
-    "image": null,
-    "image_type": "none",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "说出一个你音乐生活中不可或缺的艺人 🤔👇",
-        "content_en": "Name one artist whose music you can’t live without 🤔👇"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "XXL Magazine",
-    "likes": 282,
-    "retweets": 28,
-    "replies": 215,
-    "engagement": 338,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
-    "title_en": "Name one artist whose music you can’t live without 🤔👇",
-    "summary_en": "Name one artist whose music you can’t live without 🤔👇"
-  },
-  {
-    "id": "https://x.com/Rap/status/2137230675145347265",
-    "title": "Frank Ocean 的母亲谈论其新歌 ❤️",
-    "url": "https://x.com/Rap/status/2137230675145347265",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-27T16:54:35+00:00",
-    "summary": "Frank Ocean 的母亲谈论其新歌 ❤️",
-    "image": "https://pbs.twimg.com/media/Haj35JxWkAA1JXw.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Frank Ocean 的母亲谈论其新歌 ❤️",
-        "content_en": "Frank Ocean's Mother speaks on his new song ❤️"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Haj35JxWkAA1JXw.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "likes": 680,
-    "retweets": 22,
-    "replies": 3,
-    "engagement": 724,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
-    "title_en": "Frank Ocean's Mother speaks on his new song ❤️",
-    "summary_en": "Frank Ocean's Mother speaks on his new song ❤️"
-  },
-  {
-    "id": "https://x.com/chartdata/status/2137225502373093679",
-    "title": "Wham! 的单曲 \"Last Christmas\" 继续蝉联 Spotify 全球榜单冠军",
-    "url": "https://x.com/chartdata/status/2137225502373093679",
-    "source": "@chartdata",
-    "source_type": "x",
-    "published_at": "2026-12-27T16:34:02+00:00",
-    "summary": "Wham! 的经典曲目 \"Last Christmas\" 在 12 月 26 日斩获 595.1 万次播放量，继续稳居 Spotify 全球榜单第一位，目前该曲已累计 26 天登顶。",
-    "image": "https://pbs.twimg.com/media/HajzPa8bQAAfxiC.png?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Wham! 的 \"Last Christmas\" 在 12 月 26 日以 595.1 万次的播放量继续稳居 Spotify 全球榜单第一位。",
-        "content_en": "Wham!'s \"Last Christmas\" remains at #1 on the global Spotify chart with 5.951 million streams on December 26."
-      },
-      {
-        "type": "text",
-        "content": "该曲目前已累计 26 天夺得榜首。",
-        "content_en": "It has now spent 26 days at #1."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HajzPa8bQAAfxiC.png?name=orig",
-        "alt": "@chartdata 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HajzPa9b0AARIzc.jpg?name=orig",
-        "alt": "@chartdata 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 3779,
-    "retweets": 228,
-    "replies": 29,
-    "engagement": 4235,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "Wham!'s \"Last Christmas\" remains at #1 on the global Spotify chart with 5.",
-    "summary_en": "Wham!'s \"Last Christmas\" remains at #1 on the global Spotify chart with 5.951 million streams on December 26. It has now spent 26 days at #1."
-  },
-  {
-    "id": "https://x.com/RapUp/status/2137223024424444090",
-    "title": "喀麦隆一场音乐活动演变成悲剧",
-    "url": "https://x.com/RapUp/status/2137223024424444090",
-    "source": "@RapUp",
-    "source_type": "x",
-    "published_at": "2026-12-27T16:24:11+00:00",
-    "summary": "喀麦隆雅温得一场本该属于音乐的夜晚最终演变成悲剧。根据喀麦隆总统府的初步统计，在 Tiakola 的演唱会开始前发生踩踏事故，造成至少 21 名歌迷不幸遇难、31 人受伤。愿逝者安息。",
-    "image": "https://pbs.twimg.com/media/HajxAxrWEAExiL1.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "喀麦隆一场本该属于音乐的夜晚最终演变成悲剧。据喀麦隆总统府的初步统计，在 Tiakola 位于雅温得的演唱会开始前发生踩踏事故，导致至少 21 名歌迷不幸身亡、31 人受伤。愿所有失去生命的人安息。",
-        "content_en": "A night meant for music ended in tragedy in Cameroon. At least 21 fans are dead and 31 injured after a crush before Tiakola's concert in Yaoundé, according to a provisional toll from Cameroon's presidency. Rest in peace to everyone who lost their life."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HajxAxrWEAExiL1.jpg?name=orig",
-        "alt": "@RapUp 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Rap-Up",
-    "likes": 8,
-    "retweets": 2,
-    "replies": 0,
-    "engagement": 12,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
-    "title_en": "A night meant for music ended in tragedy in Cameroon.",
-    "summary_en": "A night meant for music ended in tragedy in Cameroon. At least 21 fans are dead and 31 injured after a crush before Tiakola's concert in Yaoundé, according to a provisional toll from Cameroon's presidency. Rest in peace "
   }
 ]
