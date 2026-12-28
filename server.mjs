@@ -267,14 +267,17 @@ function setCachedImage(key, value) {
   imgCacheTotalBytes += value.buf.length;
 }
 
-async function _fetchSingleImageUrl(urlObj, { allowRedirectCheck = true } = {}) {
+async function _fetchSingleImageUrl(urlObj, { allowRedirectCheck = true, extraAllowedHost = '' } = {}) {
   let currentUrl = urlObj;
   for (let hop = 0; hop < 4; hop += 1) {
     if (currentUrl.protocol !== 'http:' && currentUrl.protocol !== 'https:') return null;
-    if (allowRedirectCheck && !isAllowedImageHost(currentUrl.hostname)) return null;
+    const hostOk =
+      isAllowedImageHost(currentUrl.hostname) ||
+      (extraAllowedHost && currentUrl.hostname.toLowerCase() === extraAllowedHost);
+    if (allowRedirectCheck && !hostOk) return null;
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 10000);
+    const timer = setTimeout(() => controller.abort(), 8000);
     const headers = {
       'User-Agent':
         'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
@@ -295,6 +298,8 @@ async function _fetchSingleImageUrl(urlObj, { allowRedirectCheck = true } = {}) 
         redirect: 'manual',
         headers,
       });
+    } catch {
+      return null;
     } finally {
       clearTimeout(timer);
     }
@@ -313,7 +318,12 @@ async function _fetchSingleImageUrl(urlObj, { allowRedirectCheck = true } = {}) 
     const contentLen = Number(resp.headers.get('content-length') || 0);
     if (contentLen > IMG_MAX_SINGLE_BYTES) return null;
 
-    const buf = Buffer.from(await resp.arrayBuffer());
+    let buf;
+    try {
+      buf = Buffer.from(await resp.arrayBuffer());
+    } catch {
+      return null;
+    }
     if (!buf.length || buf.length > IMG_MAX_SINGLE_BYTES) return null;
 
     const etag = `"${crypto.createHash('sha1').update(buf).digest('hex').slice(0, 16)}"`;
@@ -321,6 +331,8 @@ async function _fetchSingleImageUrl(urlObj, { allowRedirectCheck = true } = {}) 
   }
   return null;
 }
+
+const PHOTON_FIRST_HOSTS = ['hiphopa.net'];
 
 async function fetchAllowlistedImage(rawUrl) {
   let target;
@@ -333,11 +345,16 @@ async function fetchAllowlistedImage(rawUrl) {
     return null;
   }
 
-  const direct = await _fetchSingleImageUrl(target, { allowRedirectCheck: true });
-  if (direct) return direct;
+  const hostLower = target.hostname.toLowerCase();
+  const preferCdnFirst = PHOTON_FIRST_HOSTS.some((dom) => hostLower === dom || hostLower.endsWith(`.${dom}`));
 
-  // Fallback via WordPress Photon CDN (i0.wp.com) when origin Cloudflare blocks datacenter IPs (e.g. allhiphop.com)
-  if (!target.hostname.endsWith('wp.com')) {
+  if (!preferCdnFirst) {
+    const direct = await _fetchSingleImageUrl(target, { allowRedirectCheck: true });
+    if (direct) return direct;
+  }
+
+  // Fallback via WordPress Photon CDN (i0.wp.com) when origin blocks datacenter IPs (e.g. hiphopa.net, allhiphop.com)
+  if (!hostLower.endsWith('wp.com')) {
     try {
       const photonUrl = new URL(`https://i0.wp.com/${target.host}${target.pathname}${target.search}`);
       const viaPhoton = await _fetchSingleImageUrl(photonUrl, { allowRedirectCheck: true });
@@ -345,6 +362,23 @@ async function fetchAllowlistedImage(rawUrl) {
     } catch {
       // Ignore fallback error
     }
+  }
+
+  // Secondary fallback via wsrv.nl for already-allowlisted origins
+  try {
+    const wsrvUrl = new URL(`https://wsrv.nl/?url=${encodeURIComponent(`${target.host}${target.pathname}${target.search}`)}`);
+    const viaWsrv = await _fetchSingleImageUrl(wsrvUrl, {
+      allowRedirectCheck: true,
+      extraAllowedHost: 'wsrv.nl',
+    });
+    if (viaWsrv) return viaWsrv;
+  } catch {
+    // Ignore fallback error
+  }
+
+  if (preferCdnFirst) {
+    const direct = await _fetchSingleImageUrl(target, { allowRedirectCheck: true });
+    if (direct) return direct;
   }
   return null;
 }
