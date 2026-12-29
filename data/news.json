@@ -1,5 +1,95 @@
 [
   {
+    "id": "https://allhiphop.com/?p=6179253",
+    "title": "Lil Baby 热单《Dead Fresh》卷入 AI 传闻，幕后制作真实性遭质疑",
+    "url": "https://allhiphop.com/news/lil-babys-dead-fresh-under-scrutiny-after-viral-ai-claim/",
+    "source": "AllHipHop",
+    "published_at": "2026-12-29T15:00:00+00:00",
+    "summary": "Lil Baby 的热门单曲《Dead Fresh》近日在社媒上遭遇网民指控涉嫌使用 AI 工具制作，不过相关文件的真实性尚未得到证实。",
+    "image": "https://allhiphop.com/wp-content/uploads/2025/06/Lil-Baby-3-1200x675.png",
+    "content_blocks": [
+      {
+        "type": "heading",
+        "content": "AI 传闻浮现"
+      },
+      {
+        "type": "text",
+        "content": "Lil Baby 的热门单曲《Dead Fresh》近期面临关于是否使用人工智能制作的质疑。12月27日，一位 X（原推特）用户发文声称所谓的录音室文件中包含了“为该歌曲制作的 AI Suno 参考音轨、ChatGPT 自由说唱等内容”。尽管该言论在周一引发广泛关注与讨论，但这些曝光文件的真实性目前仍未得到证实。"
+      },
+      {
+        "type": "heading",
+        "content": "Pharrell 合作背景"
+      },
+      {
+        "type": "text",
+        "content": "在这场风波之前，Lil Baby 曾详细谈及他与 Pharrell Williams 合作打造该曲的经过。他透露 Pharrell 当时直接发送了两首beat供其尝试，最终选定的一首演变为《Dead Fresh》，另一首则被 Pharrell 保留。这首歌曲是两人首次合作，并在6月份的 Louis Vuitton 2027春夏男装秀上首次曝光，单曲随后于7月17日正式发行。"
+      },
+      {
+        "type": "heading",
+        "content": "专辑商业表现"
+      },
+      {
+        "type": "text",
+        "content": "《Dead Fresh》随后被收录于 Lil Baby 的17首曲目专辑《FRESH》中。该专辑于11月6日发布，首周斩获约5.9万张等效专辑销量（其中5.5万张来自流媒体，4000张来自实体销量），空降 Billboard 200 专辑榜第二位，并成为他职业生涯中第五张登顶 Billboard 顶级 R&B/嘻哈专辑榜的作品。此外，这首单曲历经17周才最终登上 Hot Rap Songs 榜首，期间曾遭 Drake 的《Janice STFU》阻击长达14个非连续周。"
+      }
+    ],
+    "category": "news",
+    "tags": [
+      "资讯"
+    ],
+    "source_type": "media",
+    "image_type": "article",
+    "title_en": "Lil Baby’s “Dead Fresh” Under Scrutiny After Viral AI Claim",
+    "summary_en": "Lil Baby's hit \"Dead Fresh\" is the subject of a viral AI claim months after he detailed his collaboration with Pharrell.",
+    "raw_en_blocks": [
+      {
+        "type": "text",
+        "content": "Lil Baby is facing questions about how he made “Dead Fresh” after a viral post alleged artificial intelligence was involved in the recording process."
+      },
+      {
+        "type": "text",
+        "content": "An X user claimed on December 27 that purported studio files included “an AI Suno reference track made for the song, a ChatGPT freestyle and more.” The claim gained traction Monday, but the authenticity of those files remains unverified."
+      },
+      {
+        "type": "text",
+        "content": "Before the allegations surfaced, the Atlanta rapper had already explained how he ended up recording the song with Pharrell Williams in an interview ."
+      },
+      {
+        "type": "text",
+        "content": "“Actually he just sent me 2 beats, you know what I’m saying, versus like a producer sending me a pack of beats,” Lil Baby said."
+      },
+      {
+        "type": "text",
+        "content": "He tried recording over both beats before settling on the one that became “Dead Fresh.” Pharrell kept the other."
+      },
+      {
+        "type": "text",
+        "content": "Lil Baby also talked about how his recording habits have changed since the beginning of his career in an interview on Popcast . He could still recall what he was wearing, who was around him and what he had been doing on the days he recorded some of his earliest songs."
+      },
+      {
+        "type": "text",
+        "content": "Now he has a bedroom inside his studio, but he described his approach to music as rooted in his experiences and the things he sees."
+      },
+      {
+        "type": "text",
+        "content": "“I’m an artist. But it’s more of a storyteller of like experience. Even though I don’t have to do it, I can see it,” he said."
+      },
+      {
+        "type": "text",
+        "content": "“Dead Fresh” was Lil Baby’s first collaboration with Pharrell. The public got an early taste of the song at the Louis Vuitton Spring/Summer 2027 menswear show in June, with Lil Baby sitting in the front row. The single was released July 17."
+      },
+      {
+        "type": "text",
+        "content": "It later landed on Lil Baby’s 17-track album FRESH , which arrived November 6 and debuted at No. 2 on the Billboard 200 with 59,000 equivalent album units . The album also became Lil Baby’s fifth No. 1 on Billboard’s Top R&B/Hip-Hop Albums chart. Of the album’s first-week units, 55,000 came from streaming and 4,000 from sales."
+      },
+      {
+        "type": "text",
+        "content": "It took 17 weeks for “Dead Fresh” to reach No. 1 on Hot Rap Songs, with Drake’s “Janice STFU” holding Lil Baby at No. 2 for 14 nonconsecutive weeks."
+      }
+    ],
+    "editorial_mode": "distilled_v1"
+  },
+  {
     "id": "https://www.hotnewhiphop.com/1019069-lil-baby-dj-akademiks-ghostwriting",
     "title": "Lil Baby陷入AI作词与枪手传闻，DJ Akademiks爆料曾有大牌艺人指控其找人代笔",
     "url": "https://www.hotnewhiphop.com/1019069-lil-baby-dj-akademiks-ghostwriting",
@@ -4950,80 +5040,6 @@
       {
         "type": "text",
         "content": "Even with the most rigorous habits, accidents can occur. Preparedness is your ultimate defense against the inconvenience of a lost wallet. Should your wallet go missing, immediately retrace your physical path to identify where you last utilized it. If the item remains lost, act swiftly to freeze or cancel your payment cards and contact your financial institutions. Having a pre-planned strategy for replacing identification and securing sensitive documents ensures that you can navigate a potential loss with composure and efficiency."
-      }
-    ],
-    "editorial_mode": "distilled_v1"
-  },
-  {
-    "id": "https://allhiphop.com/?p=6178655",
-    "title": "Cardi B 圣诞视频引发牙买加歌手 Nesbeth 回顾当年颁奖礼争议",
-    "url": "https://allhiphop.com/news/cardi-bs-holiday-video-prompts-nesbeth-to-revisit-vybz-kartels-win/",
-    "source": "AllHipHop",
-    "published_at": "2026-12-28T09:00:00+00:00",
-    "summary": "Cardi B 在圣诞视频中使用牙买加歌手 Nesbeth 的经典单曲《My Dream》，让这首歌再度获得国际关注，并促使 Nesbeth 旧事重提，谈及该曲曾在 2017 年 Youth View Awards 上败给 Vybz Kartel 的争议。",
-    "image": "https://allhiphop.com/wp-content/uploads/2026/02/Cardi-B-1-1200x675.jpg",
-    "content_blocks": [
-      {
-        "type": "heading",
-        "content": "Cardi B 的圣诞视频与音乐影响力"
-      },
-      {
-        "type": "text",
-        "content": "Cardi B 在圣诞节当天发布的豪宅导览 Instagram Reel 视频中，采用了牙买加雷鬼歌手 Nesbeth 于 2015 年发行的热门单曲《My Dream》作为背景音乐。Nesbeth 在接受《Jamaica Observer》采访时表示，看到像 Cardi B 这样具有国际影响力的巨星使用自己在牙买加创作的歌曲，既让人感到谦卑又无比兴奋。这首歌源于对普通人生活困境与对美好生活向往的灵感，旨在激励听众打破环境的束缚。这并非 Cardi 首次使用他的音乐，早在 2019 年的排练中以及 2021 年的社媒动态里，她就曾使用过这首单曲。"
-      },
-      {
-        "type": "heading",
-        "content": "旧事重提：关于 2017 年颁奖礼的争议"
-      },
-      {
-        "type": "text",
-        "content": "借着歌曲再度受到关注的契机，Nesbeth 在社交媒体上重提了 2017 年 Youth View Awards 的评选结果。他认为《My Dream》当年理应赢得奖项，而不是败给牙买加 Dancehall 巨星 Vybz Kartel 的《Fever》。他在贴文中表示：“向 Vybz Kartel 致以最高敬意，但奖杯和影响力是衡量伟大的两个完全不同的标准。有些歌曲定义了一年，而另一些则定义了一个时代。”尽管当时 Vybz Kartel 横扫了多个奖项，Nesbeth 也曾在 2022 年澄清自己并非针对 Kartel 本人，但这座奖项的归属依然是他心中一段深刻的回忆。"
-      }
-    ],
-    "category": "news",
-    "tags": [
-      "资讯"
-    ],
-    "source_type": "media",
-    "image_type": "article",
-    "title_en": "Cardi B’s Holiday Video Prompts Nesbeth To Revisit Vybz Kartel’s Win",
-    "summary_en": "Cardi B's Christmas video prompts Nesbeth to revisit his 2017 award loss to Vybz Kartel and celebrate the song's reach.",
-    "raw_en_blocks": [
-      {
-        "type": "text",
-        "content": "Cardi B put Jamaican reggae singer Nesbeth’s music on an international stage again and he used the moment to question an old awards result. His 2015 record “My Dream” accompanied her Christmas Day home tour, nine years after it lost at the 2017 Youth View Awards. Her Christmas Day Instagram reel showed giant storybooks bearing her children’s names alongside themed trees throughout the house."
-      },
-      {
-        "type": "text",
-        "content": "“To see someone of Cardi B’s international influence use a song that I created in Jamaica is both humbling and exciting,” Nesbeth said in an interview with the Jamaica Observer ."
-      },
-      {
-        "type": "text",
-        "content": "Nesbeth said the struggles of ordinary people and their hopes for better lives had given him the inspiration to write the song. He wanted listeners to realize that whatever situation they found themselves in didn’t have to determine what they could achieve."
-      },
-      {
-        "type": "text",
-        "content": "In a Facebook post responding to Cardi’s use of his song in her Christmas video, the singer revisited the awards controversy. Nesbeth also revisited the decision in his own Instagram post , arguing that “My Dream” should’ve taken home the trophy instead of “Fever” by Jamaican dancehall star Vybz Kartel."
-      },
-      {
-        "type": "text",
-        "content": "“Maximum respect to Vybz Kartel, but trophies and impact are two completely different measurements of greatness. Some songs define a year. Others define a generation,” Nesbeth said in the Facebook post."
-      },
-      {
-        "type": "text",
-        "content": "Kartel won five awards at the event, including the prize for favorite local chart-topping song for “Fever.” When Nesbeth challenged the result in 2017, the organizers defended their voting process and distanced themselves from remarks by a member of the event’s crew."
-      },
-      {
-        "type": "text",
-        "content": "Nesbeth had picked up on Cardi’s interest in his music years before she posted her Christmas celebration with her family . Cardi used his music at rehearsals in 2019 and again on social media in 2021, when Nesbeth expressed interest in working with her."
-      },
-      {
-        "type": "text",
-        "content": "The track had already changed Nesbeth’s career in ways he couldn’t have imagined when he released it in late 2015. Even though he expected it to do well, he said its international success went beyond what he had anticipated. That success gave him a greater sense of responsibility as an artist creating music meant to give people encouragement."
-      },
-      {
-        "type": "text",
-        "content": "Nesbeth revisited the awards controversy in 2022, when he denied taking a personal shot at Kartel and expressed appreciation for the dancehall artist’s music."
       }
     ],
     "editorial_mode": "distilled_v1"
