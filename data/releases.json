@@ -338,8 +338,8 @@
     "detail_fetched": true,
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "roberthoward5374",
@@ -356,7 +356,7 @@
         "content_zh": "The Game 可不是好惹的。纯正说唱，绝对硬核！"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/big-tuck-tha-absolute-truth/",
@@ -452,11 +452,11 @@
     "spotify_id": "7E8uLSUEWkEv7PfnXmq34i",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=1523710",
     "netease_id": "1523710",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/michael-jackson-the-essential-michael-jackson/",
@@ -597,10 +597,10 @@
     "spotify_id": "77dNyQA0z8dV33M4so4eRY",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=369123751",
     "netease_id": "369123751",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "Chris Jones",
@@ -610,7 +610,7 @@
         "content_zh": "这是今年最无可避免的一张专辑。索尼开始了一场艰难的战役，试图通过一张精选集来重振迈克尔·杰克逊在庭审之后的职业生涯，这张专辑终于给人们带来了他们真正想要的——对这位流行之王最佳生涯的全面回顾……"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/kehlani-kehlani/",
@@ -750,10 +750,10 @@
     "spotify_id": "5IAfvzdgSu25KAnerb6YsJ",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=375760554",
     "netease_id": "375760554",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "Antoni_a",
@@ -770,7 +770,7 @@
         "content_zh": "谁的最爱也是她唱“BUST DOWN ON YOUR FUTURE BABY MOMMY”那个部分和语气？修改：哇哦，我们居然有 470 个赞嘿嘿 😁 太感谢啦，而且哦，Kehlani 刚刚在她的 IG 发文也用了这句歌词作为配文 😊 啊对了，这才是生活"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/onyx-x-snowgoons-snowmads/",
@@ -1006,10 +1006,10 @@
     "spotify_id": "4JIJGl7mnXQqLxf2KaZIcU",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=616317763",
     "netease_id": "616317763",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "PompeiiUtilityGlazer",
@@ -1026,7 +1026,7 @@
         "content_zh": "其实前奏就是第一首歌"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/centurydeath-x-stu-bangas-o-r-i-g-i-n-s/",
@@ -1106,11 +1106,11 @@
     "spotify_id": "0my566igSeo8vid6JMicPC",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=410512457",
     "netease_id": "410512457",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/doc-gyneco-bb-label/",
@@ -1157,11 +1157,11 @@
     "spotify_id": "6YbOxAcSgZwPqNY8KBiMmx",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=415028654",
     "netease_id": "415028654",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/26/ruh-x-jay-nice-famili-8/",
