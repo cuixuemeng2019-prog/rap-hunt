@@ -1,5 +1,118 @@
 [
   {
+    "id": "https://x.com/rapalert6/status/2137759863065452726",
+    "title": "我倒上饮料并播放着 Jodeci",
+    "url": "https://x.com/rapalert6/status/2137759863065452726",
+    "source": "@rapalert6",
+    "source_type": "x",
+    "published_at": "2026-12-29T03:57:23+00:00",
+    "summary": "我倒上饮料并播放着 Jodeci。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2137759779837919233/img/AbQxmbURV703a2z3.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "我倒上饮料并播放着 Jodeci。",
+        "content_en": "I pour grove and I bump Jodeci."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2137759779837919233/img/AbQxmbURV703a2z3.jpg",
+        "alt": "@rapalert6 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Rap Alert",
+    "likes": 6,
+    "retweets": 0,
+    "replies": 0,
+    "engagement": 6,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
+    "title_en": "I pour grove and I bump Jodeci.",
+    "summary_en": "I pour grove and I bump Jodeci."
+  },
+  {
+    "id": "https://x.com/DailyLoud/status/2137753152367829218",
+    "title": "阿拉巴马州说唱歌手 Doe B 在 13 年前的今天离世",
+    "url": "https://x.com/DailyLoud/status/2137753152367829218",
+    "source": "@DailyLoud",
+    "source_type": "x",
+    "published_at": "2026-12-29T03:30:43+00:00",
+    "summary": "阿拉巴马州说唱歌手 Doe B 在 13 年前的今天离世。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2137718208735952896/img/3lodQnQBa98el9DR.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "阿拉巴马州说唱歌手 Doe B 在 13 年前的今天离世",
+        "content_en": "Alabama rapper Doe B passed away 13 years ago today"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2137718208735952896/img/3lodQnQBa98el9DR.jpg",
+        "alt": "@DailyLoud 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Daily Loud",
+    "likes": 64,
+    "retweets": 9,
+    "replies": 3,
+    "engagement": 82,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
+    "title_en": "Alabama rapper Doe B passed away 13 years ago today",
+    "summary_en": "Alabama rapper Doe B passed away 13 years ago today"
+  },
+  {
+    "id": "https://x.com/mymixtapez/status/2137752847131287563",
+    "title": "当你在约会的女孩问起“我们算什么关系？”时，T.I. 给出了完美的回答",
+    "url": "https://x.com/mymixtapez/status/2137752847131287563",
+    "source": "@mymixtapez",
+    "source_type": "x",
+    "published_at": "2026-12-29T03:29:30+00:00",
+    "summary": "当你在约会的女孩问起“我们算什么关系？”时，T.I. 给出了完美的回答。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2137752608479555584/img/CjLrbwVKoVtS3rdV.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "当跟你约会的女孩问你：",
+        "content_en": "T.I. came up with the perfect answer for when a girl you’re dating asks:"
+      },
+      {
+        "type": "text",
+        "content": "“我们现在算什么关系？” T.I. 想出了一个绝妙的回答。😂",
+        "content_en": "“What are we?” 😂"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2137752608479555584/img/CjLrbwVKoVtS3rdV.jpg",
+        "alt": "@mymixtapez 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "My Mixtapez",
+    "likes": 21,
+    "retweets": 1,
+    "replies": 1,
+    "engagement": 23,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
+    "title_en": "T.I. came up with the perfect answer for when a girl you’re dating asks: “What are we?” 😂",
+    "summary_en": "T.I. came up with the perfect answer for when a girl you’re dating asks: “What are we?” 😂"
+  },
+  {
     "id": "https://x.com/RedMedia_us/status/2137745216207528190",
     "title": "尼日利亚制作人 Deola 称赞 Cardi B 极为真实",
     "url": "https://x.com/RedMedia_us/status/2137745216207528190",
@@ -32,10 +145,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 2,
-    "retweets": 0,
+    "likes": 41,
+    "retweets": 6,
     "replies": 0,
-    "engagement": 2,
+    "engagement": 53,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Nigerian producer, Deola describes Cardi B as aunthentic while speaking about her visit to N...",
     "summary_en": "Nigerian producer, Deola describes Cardi B as aunthentic while speaking about her visit to Nigeria in 2019: \"Cardi B is the definition of authentic, what you see is what you get\""
@@ -68,10 +181,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 61,
+    "likes": 66,
     "retweets": 5,
     "replies": 7,
-    "engagement": 71,
+    "engagement": 76,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Kodak Black shows off his unexpected cake-decorating skills by customizing his own cake. 😂",
     "summary_en": "Kodak Black shows off his unexpected cake-decorating skills by customizing his own cake. 😂"
@@ -104,10 +217,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 182,
-    "retweets": 19,
-    "replies": 18,
-    "engagement": 220,
+    "likes": 298,
+    "retweets": 26,
+    "replies": 19,
+    "engagement": 350,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Lil Baby doing donuts in a mini car",
     "summary_en": "Lil Baby doing donuts in a mini car"
@@ -134,10 +247,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 47,
-    "retweets": 15,
-    "replies": 8,
-    "engagement": 77,
+    "likes": 74,
+    "retweets": 23,
+    "replies": 11,
+    "engagement": 120,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Billboard Hot 100: #89(new) 2000 Miles, Freya Skye.",
     "summary_en": "Billboard Hot 100: #89(new) 2000 Miles, Freya Skye."
@@ -164,10 +277,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 507,
-    "retweets": 35,
+    "likes": 558,
+    "retweets": 40,
     "replies": 6,
-    "engagement": 577,
+    "engagement": 638,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Billboard Hot 100: #52(+7) take me home (4 christmas), @oliviarodrigo [7 weeks]. *peak: #32*",
     "summary_en": "Billboard Hot 100: #52(+7) take me home (4 christmas), @oliviarodrigo [7 weeks]. *peak: #32*"
@@ -211,10 +324,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 865,
-    "retweets": 45,
-    "replies": 15,
-    "engagement": 955,
+    "likes": 1321,
+    "retweets": 66,
+    "replies": 18,
+    "engagement": 1453,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Slayyyter’s \"brand new chanel$\" reaches a new peak of #48 on the US Spotify chart, up 66 spots.",
     "summary_en": "Slayyyter’s \"brand new chanel$\" reaches a new peak of #48 on the US Spotify chart, up 66 spots. The highest rank she's ever achieved on the chart."
@@ -252,10 +365,10 @@
       "X快讯"
     ],
     "author_name": "OnThinIce",
-    "likes": 261,
+    "likes": 262,
     "retweets": 22,
     "replies": 2,
-    "engagement": 305,
+    "engagement": 306,
     "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
     "title_en": "YOUNG THUG X FUTURE MESS IN DIOR NEW SNIPPET! 🚨",
     "summary_en": "YOUNG THUG X FUTURE MESS IN DIOR NEW SNIPPET! 🚨"
@@ -293,10 +406,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 32,
-    "retweets": 4,
+    "likes": 44,
+    "retweets": 5,
     "replies": 7,
-    "engagement": 40,
+    "engagement": 54,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "2026 was a year hip-hop will never forget: shocking arrests, unexpected verdicts and life-ch...",
     "summary_en": "2026 was a year hip-hop will never forget: shocking arrests, unexpected verdicts and life-changing prison sentences. ⚖️ Which hip-hop court case surprised you the most this year?"
@@ -365,10 +478,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 61,
-    "retweets": 14,
+    "likes": 90,
+    "retweets": 19,
     "replies": 17,
-    "engagement": 89,
+    "engagement": 128,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Nick Cannon reportedly hit with a $6.",
     "summary_en": "Nick Cannon reportedly hit with a $6.6 million tax lien as the IRS claims he failed to pay taxes for five years while continuing to juggle expenses for his 12 children and their six mothers. 😳"
@@ -421,10 +534,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 39,
-    "retweets": 5,
-    "replies": 16,
-    "engagement": 49,
+    "likes": 62,
+    "retweets": 8,
+    "replies": 20,
+    "engagement": 78,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "JAY-Z’s Super Bowl Halftime Show is officially casting field performers 🏈 Here’s what the ca...",
     "summary_en": "JAY-Z’s Super Bowl Halftime Show is officially casting field performers 🏈 Here’s what the casting call entails: • $18.47 per hour • Must be at least 5’9” tall • Responsible for your own travel and lodging • No dance expe"
@@ -485,10 +598,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 19,
+    "likes": 24,
     "retweets": 6,
     "replies": 0,
-    "engagement": 31,
+    "engagement": 36,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "New Ken Carson in the new year?",
     "summary_en": "New Ken Carson in the new year? 👀 Ken created another alt Instagram account, previewing an unreleased snippet titled “waited this long” and seemingly teased another double-project drop in 2027. The account’s username fea"
@@ -557,10 +670,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 52,
-    "retweets": 7,
-    "replies": 1,
-    "engagement": 66,
+    "likes": 70,
+    "retweets": 10,
+    "replies": 2,
+    "engagement": 90,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Young Guru Mourns Dave Pensado, Calls Late Engineer 'One of the Greatest'",
     "summary_en": "Young Guru Mourns Dave Pensado, Calls Late Engineer 'One of the Greatest'"
@@ -629,10 +742,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 2852,
-    "retweets": 281,
-    "replies": 121,
-    "engagement": 3414,
+    "likes": 3689,
+    "retweets": 373,
+    "replies": 146,
+    "engagement": 4435,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Young thug swimming in naira bills in Nigeria",
     "summary_en": "Young thug swimming in naira bills in Nigeria"
@@ -685,10 +798,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 224,
-    "retweets": 27,
-    "replies": 10,
-    "engagement": 278,
+    "likes": 247,
+    "retweets": 32,
+    "replies": 11,
+    "engagement": 311,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Ye shares a cinematic short film from his wedding with Bianca Censori, including unseen afte...",
     "summary_en": "Ye shares a cinematic short film from his wedding with Bianca Censori, including unseen after-party footage. Yeezy continues to share visuals from his recent wedding ceremony. On Sunday (Dec. 27), the Chicago rapper post"
@@ -721,10 +834,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 717,
-    "retweets": 34,
-    "replies": 20,
-    "engagement": 785,
+    "likes": 944,
+    "retweets": 42,
+    "replies": 21,
+    "engagement": 1028,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Chicago rapper JillaOff1500 shows how easy it is to catch someone lacking in 2026 as he take...",
     "summary_en": "Chicago rapper JillaOff1500 shows how easy it is to catch someone lacking in 2026 as he takes all his homie’s jewelry while he’s sleeping 😭"
@@ -757,10 +870,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 99,
+    "likes": 118,
     "retweets": 7,
-    "replies": 6,
-    "engagement": 113,
+    "replies": 7,
+    "engagement": 132,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Go Yayo says he’s quitting rap at age 30 and has no plans to continue his rap career in 2027. 👀",
     "summary_en": "Go Yayo says he’s quitting rap at age 30 and has no plans to continue his rap career in 2027. 👀"
@@ -793,10 +906,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 49,
-    "retweets": 3,
+    "likes": 59,
+    "retweets": 5,
     "replies": 4,
-    "engagement": 55,
+    "engagement": 69,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "What do you think of Frank Ocean’s new song?",
     "summary_en": "What do you think of Frank Ocean’s new song?"
@@ -838,10 +951,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 95,
-    "retweets": 9,
-    "replies": 14,
-    "engagement": 113,
+    "likes": 138,
+    "retweets": 13,
+    "replies": 22,
+    "engagement": 164,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "GloRilla explains why Rap isn’t in a good place right now 👀 “The audience is getting harder...",
     "summary_en": "GloRilla explains why Rap isn’t in a good place right now 👀 “The audience is getting harder to please… You really can't be as raw and authentic as you was back then because now, everybody is so sensitive… it's hard to pu"
@@ -915,10 +1028,10 @@
       "X快讯"
     ],
     "author_name": "Hip Hop Nation",
-    "likes": 3,
+    "likes": 4,
     "retweets": 0,
     "replies": 1,
-    "engagement": 3,
+    "engagement": 4,
     "author_avatar": "https://pbs.twimg.com/profile_images/1721997387810357248/OgJajAW8_200x200.jpg",
     "title_en": "\"I still got something to prove!",
     "summary_en": "\"I still got something to prove!\" @WHOISCONWAY gets real about working alongside icons like Jay-Z, Eminem, and Busta Rhymes, and why he NEVER loses that fan feeling in the studio."
@@ -951,10 +1064,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 91,
-    "retweets": 21,
+    "likes": 121,
+    "retweets": 23,
     "replies": 1,
-    "engagement": 133,
+    "engagement": 167,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "REMA VELVET (MUSIC VIDEO) WEDNESDAY (12/30)",
     "summary_en": "REMA VELVET (MUSIC VIDEO) WEDNESDAY (12/30)"
@@ -987,10 +1100,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 23,
+    "likes": 30,
     "retweets": 10,
     "replies": 0,
-    "engagement": 43,
+    "engagement": 50,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Coi Leray teases a new song off her upcoming album ‘MULTI’ (out 2/26/27) 🔥",
     "summary_en": "Coi Leray teases a new song off her upcoming album ‘MULTI’ (out 2/26/27) 🔥"
@@ -1029,10 +1142,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 2892,
-    "retweets": 363,
+    "likes": 3452,
+    "retweets": 435,
     "replies": 25,
-    "engagement": 3618,
+    "engagement": 4322,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Billboard names Jay-Z, “Roots Picnic Freestyle” and Megan Thee Stallion, “Thin Ice” the best...",
     "summary_en": "Billboard names Jay-Z, “Roots Picnic Freestyle” and Megan Thee Stallion, “Thin Ice” the best rap verse of 2026 by a male and female rapper respectively."
@@ -1065,10 +1178,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 777,
-    "retweets": 75,
-    "replies": 56,
-    "engagement": 927,
+    "likes": 863,
+    "retweets": 81,
+    "replies": 65,
+    "engagement": 1025,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "RIP to all the rappers we lost in 2026. Gone but never forgotten. 🕊️💔",
     "summary_en": "RIP to all the rappers we lost in 2026. Gone but never forgotten. 🕊️💔"
@@ -1106,10 +1219,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 58,
-    "retweets": 11,
+    "likes": 70,
+    "retweets": 12,
     "replies": 10,
-    "engagement": 80,
+    "engagement": 94,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Rich The Kid teases new music with Migos coming in 2027 👀 Are you looking forward to new mus...",
     "summary_en": "Rich The Kid teases new music with Migos coming in 2027 👀 Are you looking forward to new music from them?"
@@ -1142,10 +1255,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 147,
-    "retweets": 4,
-    "replies": 9,
-    "engagement": 155,
+    "likes": 162,
+    "retweets": 5,
+    "replies": 10,
+    "engagement": 172,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Jay-Z is recruiting field performers for his 15-minute 2027 Super Bowl halftime show, offeri...",
     "summary_en": "Jay-Z is recruiting field performers for his 15-minute 2027 Super Bowl halftime show, offering $18.47 an hour!! 👀🏈💸"
@@ -1187,10 +1300,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 98,
+    "likes": 100,
     "retweets": 8,
     "replies": 6,
-    "engagement": 114,
+    "engagement": 116,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "SOSOCAMO FACE TAT (MUSIC VIDEO) OUT NOW 🚨",
     "summary_en": "SOSOCAMO FACE TAT (MUSIC VIDEO) OUT NOW 🚨"
@@ -1244,10 +1357,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 226,
+    "likes": 257,
     "retweets": 15,
     "replies": 2,
-    "engagement": 256,
+    "engagement": 287,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Frank Ocean drops his first song in over six years, featuring actress Taylor Russell.",
     "summary_en": "Frank Ocean drops his first song in over six years, featuring actress Taylor Russell. On Sunday (Dec. 27), following rumors that he would drop a surprise full-length album on Christmas Day, Frank shared a new song and vi"
@@ -1280,10 +1393,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 83,
+    "likes": 85,
     "retweets": 5,
     "replies": 1,
-    "engagement": 93,
+    "engagement": 95,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "YourRAGE shares his thoughts on Meek Mill’s new song “AK-47”",
     "summary_en": "YourRAGE shares his thoughts on Meek Mill’s new song “AK-47”"
@@ -1316,10 +1429,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 40,
+    "likes": 43,
     "retweets": 2,
     "replies": 12,
-    "engagement": 44,
+    "engagement": 47,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Jay-Z's Halftime Show Is Seeking 5-Foot-9 Performers at $18.47 an Hour, Ticket Not Included",
     "summary_en": "Jay-Z's Halftime Show Is Seeking 5-Foot-9 Performers at $18.47 an Hour, Ticket Not Included"
@@ -1352,10 +1465,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 10,
+    "likes": 11,
     "retweets": 3,
     "replies": 0,
-    "engagement": 16,
+    "engagement": 17,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "GloRilla Says It’s ‘Hard to Put Music Out’ Because ‘Everybody Is So Sensitive’ Now",
     "summary_en": "GloRilla Says It’s ‘Hard to Put Music Out’ Because ‘Everybody Is So Sensitive’ Now"
@@ -1399,10 +1512,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 3199,
-    "retweets": 296,
-    "replies": 22,
-    "engagement": 3791,
+    "likes": 3443,
+    "retweets": 315,
+    "replies": 23,
+    "engagement": 4073,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Ariana Grande's \"Into You\" returns to the top 100 on the global Spotify chart at #100 with 1.",
     "summary_en": "Ariana Grande's \"Into You\" returns to the top 100 on the global Spotify chart at #100 with 1.278 million streams. Its highest rank in nearly 10 years."
@@ -1473,10 +1586,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 21,
+    "likes": 23,
     "retweets": 4,
     "replies": 7,
-    "engagement": 29,
+    "engagement": 31,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Blueface’s alleged fifth child is born, but he isn’t there for it.",
     "summary_en": "Blueface’s alleged fifth child is born, but he isn’t there for it. On Dec. 26, Rela Coleman shared video on livestream showing her in labor. Notably absent from the delivery room was Blueface. Rela later commented on fak"
@@ -1638,10 +1751,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 2808,
-    "retweets": 207,
-    "replies": 37,
-    "engagement": 3222,
+    "likes": 2925,
+    "retweets": 221,
+    "replies": 39,
+    "engagement": 3367,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "SZA's \"Normal Girl\" debuts at #177 on the US Spotify chart with 250K streams, nearly 10 year...",
     "summary_en": "SZA's \"Normal Girl\" debuts at #177 on the US Spotify chart with 250K streams, nearly 10 years after release."
@@ -1749,10 +1862,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 242,
-    "retweets": 22,
+    "likes": 251,
+    "retweets": 23,
     "replies": 15,
-    "engagement": 286,
+    "engagement": 297,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "GloRilla on if she thinks Rap is in a healthy space right now via Boardroom: “No…”",
     "summary_en": "GloRilla on if she thinks Rap is in a healthy space right now via Boardroom: “No…”"
@@ -1779,10 +1892,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 209,
+    "likes": 212,
     "retweets": 28,
     "replies": 2,
-    "engagement": 265,
+    "engagement": 268,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Billboard Hot 100: #40(new) What Christmas Means to Me, Stevie Wonder.",
     "summary_en": "Billboard Hot 100: #40(new) What Christmas Means to Me, Stevie Wonder."
@@ -1820,10 +1933,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 141,
+    "likes": 145,
     "retweets": 12,
     "replies": 37,
-    "engagement": 165,
+    "engagement": 169,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "GloRilla says she doesn't make music for the numbers or the awards: \"I just wanna make music...",
     "summary_en": "GloRilla says she doesn't make music for the numbers or the awards: \"I just wanna make music that people resonate with, I don't wanna make music just for the awards or numbers\""
@@ -1867,10 +1980,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 1288,
-    "retweets": 149,
-    "replies": 739,
-    "engagement": 1586,
+    "likes": 1354,
+    "retweets": 158,
+    "replies": 770,
+    "engagement": 1670,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "JAY-Z’s Roots Picnic Freestyle has been named the BEST rap verse of 2026 by Billboard staff...",
     "summary_en": "JAY-Z’s Roots Picnic Freestyle has been named the BEST rap verse of 2026 by Billboard staff 🏆 ▫️ #1 JAY-Z — Roots Picnic Freestyle ▫️ #2 Drake — National Treasure (Verse 1) ▫️ #3 Megan Thee Stallion — Thin Ice ▫️ #4 Tyle"
@@ -1907,10 +2020,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 40,
+    "likes": 42,
     "retweets": 2,
-    "replies": 8,
-    "engagement": 44,
+    "replies": 9,
+    "engagement": 46,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Glorilla speaks on getting criticism for making “Jiggly Bow Bow” with Sexy Redd & not seeing...",
     "summary_en": "Glorilla speaks on getting criticism for making “Jiggly Bow Bow” with Sexy Redd & not seeing the fans support her records with her rapping compared to turn up songs (Via @boardroom)"
@@ -1984,10 +2097,10 @@
       "X快讯"
     ],
     "author_name": "Rap-Up",
-    "likes": 1,
-    "retweets": 0,
+    "likes": 2,
+    "retweets": 1,
     "replies": 0,
-    "engagement": 1,
+    "engagement": 4,
     "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
     "title_en": "GloRilla says rap isn't in a healthy place right now because fans got too sensitive and judg...",
     "summary_en": "GloRilla says rap isn't in a healthy place right now because fans got too sensitive and judgmental. Do you agree?"
@@ -2030,10 +2143,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 3808,
-    "retweets": 313,
-    "replies": 118,
-    "engagement": 4434,
+    "likes": 3897,
+    "retweets": 323,
+    "replies": 117,
+    "engagement": 4543,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "KEN CARSON FRAZIER + NOISE (TWO PROJECTS) COMING 2027 🚨",
     "summary_en": "KEN CARSON FRAZIER + NOISE (TWO PROJECTS) COMING 2027 🚨"
@@ -2117,10 +2230,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 489,
-    "retweets": 40,
+    "likes": 522,
+    "retweets": 43,
     "replies": 11,
-    "engagement": 569,
+    "engagement": 608,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "🗣️KEN CARSON 🗣️PLAYBOI CARTI 🎬 “DEAF NOTE” (MUSIC VIDEO) 🚨OUT NOW",
     "summary_en": "🗣️KEN CARSON 🗣️PLAYBOI CARTI 🎬 “DEAF NOTE” (MUSIC VIDEO) 🚨OUT NOW"
@@ -2195,10 +2308,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 767,
-    "retweets": 42,
-    "replies": 19,
-    "engagement": 851,
+    "likes": 799,
+    "retweets": 43,
+    "replies": 20,
+    "engagement": 885,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Jay-Z and his team are very smart for making applicants pay for their own travel and hotel c...",
     "summary_en": "Jay-Z and his team are very smart for making applicants pay for their own travel and hotel costs. This will give more L A residents the opportunity to apply for these jobs. 🔥"
@@ -2278,10 +2391,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 737,
-    "retweets": 57,
+    "likes": 756,
+    "retweets": 58,
     "replies": 32,
-    "engagement": 851,
+    "engagement": 872,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "The biggest first-week sales by rappers in 2026 🏆 ▫️ 463K • Drake ‘ICEMAN’ ▫️ 280K • J.",
     "summary_en": "The biggest first-week sales by rappers in 2026 🏆 ▫️ 463K • Drake ‘ICEMAN’ ▫️ 280K • J. Cole ‘The Fall-Off’ ▫️ 207K • Don Toliver ‘NITROUS’ ▫️ 162K • Don Toliver ‘OCTANE’ ▫️ 152K • Ye ‘BULLY’ ▫️ 131K • Future ‘The Real M"
@@ -2409,10 +2522,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 584,
+    "likes": 591,
     "retweets": 23,
-    "replies": 50,
-    "engagement": 630,
+    "replies": 51,
+    "engagement": 637,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Some the categories and nominees for the 2026 NFR Awards 🏆 • MVP • Best Rollout • Best Rap A...",
     "summary_en": "Some the categories and nominees for the 2026 NFR Awards 🏆 • MVP • Best Rollout • Best Rap Album • Worst Rap Song • Best Album Title • Best Live Performer & MORE!"
@@ -2491,10 +2604,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 7854,
-    "retweets": 346,
+    "likes": 7927,
+    "retweets": 349,
     "replies": 48,
-    "engagement": 8546,
+    "engagement": 8625,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 🤯 DROP. THE. ALBUM.",
     "summary_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 🤯 DROP. THE. ALBUM."
@@ -2526,10 +2639,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 862,
-    "retweets": 65,
+    "likes": 880,
+    "retweets": 67,
     "replies": 4,
-    "engagement": 992,
+    "engagement": 1014,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg"
   },
   {
@@ -2564,10 +2677,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 58,
-    "retweets": 5,
+    "likes": 59,
+    "retweets": 6,
     "replies": 10,
-    "engagement": 68,
+    "engagement": 71,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Glorilla doesn’t feel like rap is in a healthy space right now saying people are too sensitive.",
     "summary_en": "Glorilla doesn’t feel like rap is in a healthy space right now saying people are too sensitive. what yall think ? (Via @boardroom)"
@@ -2802,10 +2915,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 87,
+    "likes": 93,
     "retweets": 11,
-    "replies": 20,
-    "engagement": 109,
+    "replies": 21,
+    "engagement": 115,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Soulja Boy is shooting his shot with Rockstar Games to make a Soulja Boy video game 🎮 Would...",
     "summary_en": "Soulja Boy is shooting his shot with Rockstar Games to make a Soulja Boy video game 🎮 Would you cop the game?👀"
@@ -2984,10 +3097,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 1310,
-    "retweets": 167,
-    "replies": 34,
-    "engagement": 1644,
+    "likes": 1390,
+    "retweets": 181,
+    "replies": 35,
+    "engagement": 1752,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Albums Turning 10 In 2027 🎂 💿 Playboi Carti — Playboi Carti 💿 Lil Uzi Vert — Luv Is Rage 2 💿...",
     "summary_en": "Albums Turning 10 In 2027 🎂 💿 Playboi Carti — Playboi Carti 💿 Lil Uzi Vert — Luv Is Rage 2 💿 Kendrick Lamar — DAMN. 💿 Tyler, The Creator — Flower Boy 💿 Drake — More Life 💿 Future — FUTURE / HNDRXX 💿 Migos — Culture 💿 JAY"
@@ -3025,10 +3138,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 168,
-    "retweets": 24,
-    "replies": 8,
-    "engagement": 216,
+    "likes": 180,
+    "retweets": 25,
+    "replies": 9,
+    "engagement": 230,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "HURRICANE WISDOM NIL OUT NOW 🚨",
     "summary_en": "HURRICANE WISDOM NIL OUT NOW 🚨"
@@ -3065,10 +3178,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 287,
+    "likes": 289,
     "retweets": 31,
     "replies": 3,
-    "engagement": 349,
+    "engagement": 351,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Every #1 rap album in 2026: 👀 💿 Don't Be Dumb — A$AP Rocky 💿 OCTANE — Don Toliver 💿 The Fall...",
     "summary_en": "Every #1 rap album in 2026: 👀 💿 Don't Be Dumb — A$AP Rocky 💿 OCTANE — Don Toliver 💿 The Fall-Off — J. Cole 💿 ICEMAN — Drake 💿 The Real Me — Future 💿 Don't Look Down — Rod Wave 💿 NITROUS — Don Toliver"
@@ -3436,10 +3549,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 318,
+    "likes": 326,
     "retweets": 11,
     "replies": 4,
-    "engagement": 340,
+    "engagement": 348,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "There is a 53% chance Frank Ocean will drop a new album next year‼️🙏",
     "summary_en": "There is a 53% chance Frank Ocean will drop a new album next year‼️🙏"
@@ -3747,10 +3860,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 1194,
-    "retweets": 128,
-    "replies": 32,
-    "engagement": 1450,
+    "likes": 1240,
+    "retweets": 133,
+    "replies": 36,
+    "engagement": 1506,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Cardi B surpasses Nicki Minaj to become the second female rapper with the most songs surpass...",
     "summary_en": "Cardi B surpasses Nicki Minaj to become the second female rapper with the most songs surpassing 700 million streams on Spotify.(11) She's only behind Doja Cat (15). 🔥"
@@ -3830,10 +3943,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 236,
+    "likes": 238,
     "retweets": 9,
     "replies": 1,
-    "engagement": 254,
+    "engagement": 256,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "The US has launched military strikes on Cuba‼️ The strikes targeted its offensive drone & mi...",
     "summary_en": "The US has launched military strikes on Cuba‼️ The strikes targeted its offensive drone & missile program, although the Cuban president denied the development of offensive weapons."
@@ -4060,10 +4173,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 1070,
+    "likes": 1076,
     "retweets": 64,
     "replies": 37,
-    "engagement": 1198,
+    "engagement": 1204,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "R.I.P. LEAKED CX 🕊️ 2021 — 2026 The decision follows a major cyberattack that resulted in us...",
     "summary_en": "R.I.P. LEAKED CX 🕊️ 2021 — 2026 The decision follows a major cyberattack that resulted in usernames, email addresses, password hashes, private conversations, and other information being leaked online."
@@ -4141,10 +4254,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 3290,
-    "retweets": 118,
-    "replies": 66,
-    "engagement": 3526,
+    "likes": 3322,
+    "retweets": 119,
+    "replies": 69,
+    "engagement": 3560,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "“2027” 👀 — Don Toliver",
     "summary_en": "“2027” 👀 — Don Toliver"
@@ -4312,10 +4425,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 17495,
-    "retweets": 2171,
-    "replies": 221,
-    "engagement": 21837,
+    "likes": 17692,
+    "retweets": 2200,
+    "replies": 225,
+    "engagement": 22092,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Happy 30th birthday to producer WondaGurl 🎂 Her credits: • MY EYES — Travis Scott • 90210 —...",
     "summary_en": "Happy 30th birthday to producer WondaGurl 🎂 Her credits: • MY EYES — Travis Scott • 90210 — Travis Scott & Kacy Hill • Fair Trade — Drake & Travis Scott • CAN’T SAY — Travis Scott & Don Toliver • B*tch Better Have My Mon"
@@ -4348,10 +4461,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 258,
-    "retweets": 22,
+    "likes": 261,
+    "retweets": 23,
     "replies": 14,
-    "engagement": 302,
+    "engagement": 307,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Jay-Z is rumoured to release a new album in January according to reports.",
     "summary_en": "Jay-Z is rumoured to release a new album in January according to reports."
@@ -4468,77 +4581,5 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "'A Charlie Brown Christmas' soundtrack rises to #7 on this week's Billboard 200 with 74,000...",
     "summary_en": "'A Charlie Brown Christmas' soundtrack rises to #7 on this week's Billboard 200 with 74,000 sold, up 28%."
-  },
-  {
-    "id": "https://x.com/mymixtapez/status/2137394633940283667",
-    "title": "你觉得哪位说唱歌手最配拥有自己的电子游戏？🎮",
-    "url": "https://x.com/mymixtapez/status/2137394633940283667",
-    "source": "@mymixtapez",
-    "source_type": "x",
-    "published_at": "2026-12-28T03:46:06+00:00",
-    "summary": "网友热议：哪位说唱歌手最值得推出专属的电子游戏？🎮",
-    "image": null,
-    "image_type": "none",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "你觉得哪位说唱歌手最配拥有自己的电子游戏？🎮",
-        "content_en": "Which rapper deserves their own video game? 🎮"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "My Mixtapez",
-    "likes": 76,
-    "retweets": 14,
-    "replies": 66,
-    "engagement": 104,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
-    "title_en": "Which rapper deserves their own video game? 🎮",
-    "summary_en": "Which rapper deserves their own video game? 🎮"
-  },
-  {
-    "id": "https://x.com/Rap/status/2137391057864392834",
-    "title": "Frank Ocean 发布新歌 16 小时内 Instagram 涨粉 100 万",
-    "url": "https://x.com/Rap/status/2137391057864392834",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-28T03:31:53+00:00",
-    "summary": "Frank Ocean 在发布新歌后的 16 小时内，其 Instagram 粉丝数量猛增 100 万。",
-    "image": "https://pbs.twimg.com/media/HamJxe7aUAAIp8n.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Frank Ocean 在发布新歌后的 16 小时内，Instagram 粉丝数猛增 100 万‼️🤯",
-        "content_en": "Frank Ocean has gained 1 million Instagram followers in the 16 hours since he posted his new song‼️🤯"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HamJxe7aUAAIp8n.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HamJy07bEAAMnyU.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "likes": 2038,
-    "retweets": 50,
-    "replies": 11,
-    "engagement": 2138,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
-    "title_en": "Frank Ocean has gained 1 million Instagram followers in the 16 hours since he posted his new...",
-    "summary_en": "Frank Ocean has gained 1 million Instagram followers in the 16 hours since he posted his new song‼️🤯"
   }
 ]
