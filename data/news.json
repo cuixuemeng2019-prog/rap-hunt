@@ -1,5 +1,87 @@
 [
   {
+    "id": "https://allhiphop.com/?p=6179284",
+    "title": "GloRilla 谈说唱听众过于苛刻，力挺轻松派对音乐",
+    "url": "https://allhiphop.com/news/glorilla-calls-rap-audiences-judgmental-as-she-defends-fun-music/",
+    "source": "AllHipHop",
+    "published_at": "2026-12-29T22:00:00+00:00",
+    "summary": "GloRilla 在采访中探讨了说唱听众的严苛标准，并鼓励艺人们不要害怕作品失利，同时分享了她与 Sexyy Red 合作新单的幕后故事。",
+    "image": "https://allhiphop.com/wp-content/uploads/2026/02/GloRilla-1200x675.jpg",
+    "content_blocks": [
+      {
+        "type": "heading",
+        "content": "说唱听众的严苛标准"
+      },
+      {
+        "type": "text",
+        "content": "来自孟菲斯的说唱歌手 GloRilla 在接受 Boardroom 采访时坦言，发行音乐并非易事，并直言说唱听众“超级、超级、超级苛刻”。她回忆起在单曲“Yeah Glo!”爆红前所遭遇的质疑，并鼓励同行们不要害怕新歌达不到预期：“就算发行的东西没达到效果也没关系，艺人必须勇于尝试。”"
+      },
+      {
+        "type": "heading",
+        "content": "打破短视频时代的注意力极限"
+      },
+      {
+        "type": "text",
+        "content": "GloRilla 呼吁乐坛应该多出一些能让大家在派对上跳舞的音乐。她指出，现在的艺人不得不去争夺那些在 Instagram 和 TikTok 上刷屏用户的注意力，一首歌通常只有大约 25 秒的时间来吸引人，否则听众就会划走。"
+      },
+      {
+        "type": "heading",
+        "content": "持续合作与新单发布"
+      },
+      {
+        "type": "text",
+        "content": "面对社交媒体上的挑剔声音，GloRilla 坚持自我。她与 Sexyy Red 推出了两人的第五次合作单曲“Jiggly Bow Bow”。这首歌由 Ace Charisma 制作，融入了 2000 年代中期的俱乐部音乐风格，并由 Arrad 执导了充满趣味的 MV。此前，两人在首张专辑 GLORIOUS 及多首热门单曲中均有深度合作。"
+      }
+    ],
+    "category": "news",
+    "tags": [
+      "资讯"
+    ],
+    "source_type": "media",
+    "image_type": "article",
+    "title_en": "GloRilla Calls Rap Audiences Judgmental As She Defends Fun Music",
+    "summary_en": "GloRilla addresses rap's judgmental audience, quick listening habits and why artists should keep trying after a song misses.",
+    "raw_en_blocks": [
+      {
+        "type": "text",
+        "content": "GloRilla still remembers the doubts surrounding her career before “Yeah Glo!” and has advice for rappers worried a new release won’t live up to expectations. “It’s hard to put music out,” the Memphis rapper said in an interview with Boardroom . “The rap audience is super, super, super judgmental.”"
+      },
+      {
+        "type": "text",
+        "content": "The track peaked at No. 28 on the Billboard Hot 100 and appeared on her mixtape Ehhthang Ehhthang . Grammy voters nominated it for Best Rap Song and Best Rap Performance, but GloRilla urged artists not to be afraid of failure: “It’s OK to put something out, and it don’t work.”"
+      },
+      {
+        "type": "text",
+        "content": "By then, GloRilla already had a Grammy nomination for her 2022 breakout collaboration with producer Hitkidd, “F.N.F. (Let’s Go).” She signed with Yo Gotti’s CMG before releasing “Tomorrow 2” featuring Cardi B."
+      },
+      {
+        "type": "text",
+        "content": "GloRilla and Sexyy Red first joined forces on “Whatchu Kno About Me” from GloRilla’s 2024 debut album GLORIOUS , spending five weeks atop Billboard’s Rap Airplay chart. The pair went on to appear together with Lil Wayne on Tyler, The Creator’s “Sticky.”"
+      },
+      {
+        "type": "text",
+        "content": "Both GLORIOUS and “Sticky” went on to receive 2026 Grammy nominations for Best Rap Album and Best Rap Song, respectively. GloRilla and Sexyy Red also share credits on Chris Brown’s May single “Call Your Name” and Summer Walker’s “Baller,” which also features Monaleo."
+      },
+      {
+        "type": "text",
+        "content": "GloRilla faced that kind of scrutiny again when she and Sexyy Red previewed “Jiggly Bow Bow.” A listener on X objected to the song, but GloRilla made it clear she wasn’t going to scrap the single to please the critic."
+      },
+      {
+        "type": "text",
+        "content": "The pair released the track on November 5 through CMG and Interscope, with producer Ace Charisma drawing on the club sounds popular in the mid-2000s. In director Arrad’s video, the two play older versions of themselves at a retirement home."
+      },
+      {
+        "type": "text",
+        "content": "GloRilla wants more rap records that get people dancing at parties, like the ones she remembers from years ago. She said artists now have to compete for the attention of people scrolling through Instagram and TikTok; she figures a song gets around 25 seconds before they move on."
+      },
+      {
+        "type": "text",
+        "content": "The November single was the fifth collaboration between GloRilla and Sexyy Red."
+      }
+    ],
+    "editorial_mode": "distilled_v1"
+  },
+  {
     "id": "https://allhiphop.com/?p=6179207",
     "title": "Duane Martin 宣誓力挺 Jada Pinkett Smith，否认涉入 300 万美元诉讼纠纷",
     "url": "https://allhiphop.com/news/duane-martin-backs-jada-pinkett-smith-in-3-million-bilaal-salaam-lawsuit/",
@@ -5050,116 +5132,6 @@
       {
         "type": "text",
         "content": "Do you believe JAY-Z is going to drop an album before the Super Bowl? Let us know in the comments below and stay tuned to HNHH for more news and updates from around the music world."
-      }
-    ],
-    "editorial_mode": "distilled_v1"
-  },
-  {
-    "id": "https://allhiphop.com/?p=6178969",
-    "title": "Looze Cannon 旗下虚拟角色 Big Michael Michael 传出复出传闻",
-    "url": "https://allhiphop.com/rumors/looze-cannon-big-michael-michael-comeback-estate/",
-    "source": "AllHipHop",
-    "published_at": "2026-12-28T15:30:00+00:00",
-    "summary": "网络流传的虚假消息称 Looze Cannon 已获 Michael Jackson 遗产管理委员会授权，将以 AI 形式复活 Big Michael Michael。",
-    "image": "https://allhiphop.com/wp-content/uploads/2026/11/Gemini_Generated_Image_tzl1zctzl1zctzl1-1200x675.jpg",
-    "content_blocks": [
-      {
-        "type": "heading",
-        "content": "退役与授权传闻"
-      },
-      {
-        "type": "text",
-        "content": "底特律说唱歌手兼喜剧演员 Looze Cannon 在圣诞节前曾宣布，由于“不可抗力”其标志性搞笑角色 Big Michael Michael 将不再更新，引发网友对 Michael Jackson 遗产管理委员会是否施压的猜测。然而，12 月 27 日流传的一则 Instagram Reel 短片声称，MJ 遗产管理委员会已授权 Cannon 将 Big Michael 以 AI 角色复活，但该消息目前真实性存疑。"
-      },
-      {
-        "type": "heading",
-        "content": "角色未来与音乐事业"
-      },
-      {
-        "type": "text",
-        "content": "与此同时，网络上还有传言称 Cannon 打算通过戴假发的方式让该角色回归。无论角色去留，Cannon 近期正持续推进其音乐事业，其早期便推出了《In The Kitchen》等说唱作品，并希望公众能更多关注他在网红喜剧角色之外的音乐才华。目前，关于与 MJ 遗产管理委员会达成协议的说法均未获得官方证实。"
-      }
-    ],
-    "category": "news",
-    "tags": [
-      "资讯"
-    ],
-    "source_type": "media",
-    "image_type": "article",
-    "title_en": "Did Big Michael Michael Just Moonwalk Out Of Retirement?",
-    "summary_en": "An unverified social media claim suggests Looze Cannon could resurrect Big Michael Michael with permission from Michael Jackson's estate.",
-    "raw_en_blocks": [
-      {
-        "type": "text",
-        "content": "Looze Cannon may have pulled off a Christmas miracle involving Michael Jackson’s estate and the resurrection of his beloved Big Michael Michael character."
-      },
-      {
-        "type": "text",
-        "content": "Well, that would be a short retirement!"
-      },
-      {
-        "type": "text",
-        "content": "The Detroit rapper and comedian sent social media into mourning just before Christmas when he announced that Big Michael Michael would no longer appear on his page due to “circumstances beyond my control.”"
-      },
-      {
-        "type": "text",
-        "content": "Naturally, everybody started looking in the direction of Michael Jackson ‘s estate."
-      },
-      {
-        "type": "text",
-        "content": "As we previously discussed on AllHipHop , a business owner claimed she received a cease-and-desist letter after sending Cannon a gift. The alleged correspondence raised questions about whether the estate was cracking down on the commercial exploitation of the King of Pop’s likeness. We still have not gotten a real letter."
-      },
-      {
-        "type": "text",
-        "content": "But we may have another development in this increasingly peculiar saga."
-      },
-      {
-        "type": "text",
-        "content": "An Instagram Reel circulating on December 27 claimed that Michael Jackson’s estate had authorized Looze Cannon to resurrect Big Michael as an AI character. Now, I cannot vouch for the person making this proclamation. I have seen a video and another video. Both keep me suspicious."
-      },
-      {
-        "type": "text",
-        "content": "Could somebody be trolling us? Absolutely. Nevertheless, the prospect of Big Michael Michael moonwalking out of retirement just days after his farewell is intriguing enough to warrant a conversation."
-      },
-      {
-        "type": "text",
-        "content": "For now, this is strictly a rumor. Neither Cannon nor Michael Jackson’s estate has been verified as confirming such an arrangement. We have not independently located the original Reel or found confirmation on Cannon’s official Instagram profile ."
-      },
-      {
-        "type": "text",
-        "content": "There is a separate development. Complex reported on Monday (December 28) that Cannon said in a circulating video he intended to bring the character back with a wig. “Big Michael Michael staying. I’m just going to throw a wig on,” he said. We have not verified that footage ourselves, and his reported plans do not establish that Jackson’s estate granted permission or that an AI version is in the works."
-      },
-      {
-        "type": "text",
-        "content": "Did somebody negotiate a deal? Is there a distinction between the original filter and this proposed AI version? Or is somebody simply having fun at our expense?"
-      },
-      {
-        "type": "text",
-        "content": "Imagine being so good at impersonating Michael Jackson through a digital filter that people are wondering whether his estate might do business with you. Technology has taken us to some strange places."
-      },
-      {
-        "type": "text",
-        "content": "Meanwhile, Cannon has been making moves as a recording artist. As we previously reported , he has released music, including “In The Kitchen,” and has expressed an interest in being recognized for his musical abilities beyond the viral character."
-      },
-      {
-        "type": "text",
-        "content": "The man has been putting out projects dating back to 2016 . Big Michael may have introduced him to a considerably larger audience, but there was an artist there long before the internet discovered his comedic alter ego."
-      },
-      {
-        "type": "text",
-        "content": "Perhaps the retirement will ultimately benefit his music career, regardless of whether the character returns."
-      },
-      {
-        "type": "text",
-        "content": "As for the alleged agreement with the Jackson estate, we have yet to see verified documentation or an official statement confirming that anybody has granted permission."
-      },
-      {
-        "type": "text",
-        "content": "Until then, consider Big Michael’s resurrection a rumor."
-      },
-      {
-        "type": "text",
-        "content": "Apparently, even digital Michael Jackson characters have complicated business affairs."
       }
     ],
     "editorial_mode": "distilled_v1"
