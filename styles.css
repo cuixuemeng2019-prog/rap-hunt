@@ -1698,6 +1698,7 @@ button:active:not(:disabled),
   align-items: center;
   padding: 2px 8px;
   border-radius: var(--radius-xs);
+  border: 1px solid transparent;
   background: var(--time-pill-bg);
   color: var(--time-pill-ink);
   font-family: var(--font-mono);
@@ -1705,6 +1706,10 @@ button:active:not(:disabled),
   font-weight: 500;
   letter-spacing: 0.04em;
   font-variant-numeric: lining-nums tabular-nums;
+}
+
+:root[data-theme="dark"] .time-pill {
+  border-color: var(--border-strong);
 }
 
 .x-handle-pill {
@@ -4198,9 +4203,10 @@ button:active:not(:disabled),
   }
 
   .auth-header-btn {
-    height: 32px;
-    padding: 0 9px;
-    font-size: 11.5px;
+    min-height: 44px;
+    height: 44px;
+    padding: 0 11px;
+    font-size: 12px;
   }
 
   .auth-header-name {
@@ -4881,6 +4887,10 @@ button:active:not(:disabled),
   transform: translateY(-1px);
 }
 
+:root[data-theme="dark"] .radio-icon-btn {
+  color: var(--ink);
+}
+
 .radio-icon-btn.is-active {
   color: var(--ink);
   border-color: color-mix(in srgb, #16a34a 52%, var(--border-strong));
@@ -5361,19 +5371,50 @@ body.is-drawer-open .radio-station-panel {
 }
 
 /* ================================
+   Dark-Mode Album Cover Framing
+   ================================ */
+:root[data-theme="dark"] .release-card-cover,
+:root[data-theme="dark"] .ticker-cover,
+:root[data-theme="dark"] .release-cover {
+  border-color: var(--border-strong);
+}
+
+:root[data-theme="dark"] .release-card-cover::after,
+:root[data-theme="dark"] .ticker-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(244, 242, 247, 0.14);
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .ticker-cover {
+  position: relative;
+}
+
+/* ================================
    Mobile 44px Touch Target Floor
    ================================ */
 @media (max-width: 768px) {
+  .brand-link,
   .icon-btn,
+  .auth-header-btn,
   .nav-link,
   .cat-tab,
   .filter-pill,
   .lang-btn,
+  .source-dropdown-trigger,
+  .load-more-btn,
+  .concerts-search-input,
   .drawer-footer .icon-btn,
   .drawer-footer .primary-link-btn,
   .drawer-close-btn,
   .radio-panel-min,
-  .radio-panel-close {
+  .radio-panel-close,
+  [data-open-auth],
+  .bookmarks-empty-actions .primary-link-btn,
+  .bookmarks-secondary-cta {
     min-height: 44px;
   }
 
@@ -5556,10 +5597,17 @@ body.is-drawer-open .radio-station-panel {
 /* ================================
    Dedicated Bookmarks Page
    ================================ */
+body[data-page="bookmarks"] {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .bookmarks-main {
+  flex: 1 0 auto;
+  width: 100%;
   padding-top: 28px;
-  padding-bottom: 48px;
-  min-height: calc(100vh - 200px);
+  padding-bottom: 40px;
 }
 
 .bookmarks-header {
@@ -5643,13 +5691,62 @@ body.is-drawer-open .radio-station-panel {
 }
 
 .bookmarks-empty {
-  padding: 48px 20px;
+  padding: 48px 24px;
   text-align: center;
   color: var(--ink-muted);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
   font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bookmarks-empty-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.bookmarks-empty-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.bookmarks-empty-desc {
+  margin: 0;
+  max-width: 440px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.bookmarks-empty-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.bookmarks-secondary-cta {
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .bm-card {

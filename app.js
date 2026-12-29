@@ -2427,7 +2427,7 @@ function renderDrawerContent() {
         ${embedCardHtml}
         <div class="x-drawer-footmeta">
           <div class="x-drawer-footmeta-left">
-            ${heatCount ? `<span class="x-foot-stat" title="互动热度">♥ ${escapeHtml(heatCount)}</span>` : ''}
+            ${heatCount ? `<span class="x-foot-stat" title="X 综合互动热度（点赞、转发与回复）">综合热度 ${escapeHtml(heatCount)}</span>` : ''}
           </div>
           ${
             hasExternalUrl
