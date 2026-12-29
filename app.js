@@ -3003,11 +3003,15 @@ function updateBookmarkBtn() {
   btn.classList.toggle('is-active', saved);
 }
 
-function closeAllNavDropdowns() {
-  document.querySelectorAll('.nav-dropdown.is-open').forEach((dd) => {
+function closeAllNavDropdowns({ dismissHover = false } = {}) {
+  document.querySelectorAll('.nav-dropdown').forEach((dd) => {
     dd.classList.remove('is-open');
+    if (dismissHover) dd.classList.add('is-dismissed');
     const trigger = dd.querySelector('.nav-dropdown-trigger');
     if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    if (document.activeElement && dd.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
   });
 }
 
@@ -3020,7 +3024,7 @@ function switchTab(nextTab) {
   state.releaseGroup = 'all';
   state.visibleCount = PAGE_SIZE;
   state.releasesVisiblePages = 1;
-  closeAllNavDropdowns();
+  closeAllNavDropdowns({ dismissHover: true });
   const newHash = normalizedTab === 'home' ? '' : `#${normalizedTab}`;
   if (window.location.hash !== newHash) {
     history.replaceState(null, '', `${window.location.pathname}${newHash}`);
@@ -3087,7 +3091,7 @@ function syncTabFromHash() {
 document.querySelectorAll('.nav-link[data-tab], .nav-dropdown-item[data-tab]').forEach((btn) => {
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
-    closeAllNavDropdowns();
+    closeAllNavDropdowns({ dismissHover: true });
     switchTab(btn.dataset.tab);
   });
 });
@@ -3095,9 +3099,13 @@ document.querySelectorAll('.nav-link[data-tab], .nav-dropdown-item[data-tab]').f
 document.querySelectorAll('.nav-dropdown').forEach((dropdown) => {
   const trigger = dropdown.querySelector('.nav-dropdown-trigger');
   if (!trigger) return;
+  dropdown.addEventListener('mouseleave', () => {
+    dropdown.classList.remove('is-dismissed');
+  });
   trigger.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
+    dropdown.classList.remove('is-dismissed');
     const willOpen = !dropdown.classList.contains('is-open');
     closeAllNavDropdowns();
     if (willOpen) {

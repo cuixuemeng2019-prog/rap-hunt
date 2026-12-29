@@ -648,16 +648,14 @@ button:active:not(:disabled),
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .nav-dropdown:hover .nav-dropdown-menu,
-  .nav-dropdown:focus-within .nav-dropdown-menu {
+  .nav-dropdown:not(.is-dismissed):hover .nav-dropdown-menu {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
     transform: translateY(4px);
   }
 
-  .nav-dropdown:hover .nav-caret,
-  .nav-dropdown:focus-within .nav-caret {
+  .nav-dropdown:not(.is-dismissed):hover .nav-caret {
     transform: rotate(180deg);
     opacity: 1;
   }
