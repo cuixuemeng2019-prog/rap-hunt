@@ -367,61 +367,61 @@
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/Hapa5URXoAAa8WS.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
+        "alt": "@nfr_podcast 推文配图",
         "media_kind": "photo"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/Hapa5UeXsAALbwc.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
+        "alt": "@nfr_podcast 推文配图",
         "media_kind": "photo"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/Hapa5UeWQAAE5er.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
+        "alt": "@nfr_podcast 推文配图",
         "media_kind": "photo"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/Hapa5UPWQAEuex0.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
+        "alt": "@nfr_podcast 推文配图",
         "media_kind": "photo"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/Hapa5UIW0AwFInr.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
+        "alt": "@nfr_podcast 推文配图",
         "media_kind": "photo"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/Hapa5UYXsAA2XsZ.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
+        "alt": "@nfr_podcast 推文配图",
         "media_kind": "photo"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/Hapa5UOWMAAyyAD.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
+        "alt": "@nfr_podcast 推文配图",
         "media_kind": "photo"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/Hapa5UVX0AAT70T.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
+        "alt": "@nfr_podcast 推文配图",
         "media_kind": "photo"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/Hapa5ULXwAAiYmS.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
+        "alt": "@nfr_podcast 推文配图",
         "media_kind": "photo"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/Hapa5UgXIAA6HTo.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
+        "alt": "@nfr_podcast 推文配图",
         "media_kind": "photo"
       }
     ],
@@ -430,55 +430,13 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 634,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
+    "likes": 636,
     "retweets": 23,
     "replies": 52,
-    "engagement": 680,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
+    "engagement": 682,
     "title_en": "Some the categories and nominees for the 2026 NFR Awards 🏆 • MVP • Best Rollout • Best Rap A...",
     "summary_en": "Some the categories and nominees for the 2026 NFR Awards 🏆 • MVP • Best Rollout • Best Rap Album • Worst Rap Song • Best Album Title • Best Live Performer & MORE!"
-  },
-  {
-    "id": "https://x.com/2Cool2Blog/status/2137768346804531572",
-    "title": "Rick Ross 引发塞拉利昂骚乱，安保人员紧急筑起人墙",
-    "url": "https://x.com/2Cool2Blog/status/2137768346804531572",
-    "source": "@2Cool2Blog",
-    "source_type": "x",
-    "published_at": "2026-12-29T04:31:06+00:00",
-    "summary": "Rick Ross 在塞拉利昂引发了巨大的轰动，安保人员不得不为其筑起人墙维持秩序。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137768315414093824/img/0gB265RFyayLzobH.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Rick Ross 在塞拉利昂引发混乱后，安保人员不得不为他筑起人墙。",
-        "content_en": "Security had to create a wall for Rick Ross after causing pandemonium in Sierra Leone"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137768315414093824/img/0gB265RFyayLzobH.jpg",
-        "alt": "@2Cool2Blog 视频封面",
-        "media_kind": "video"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137768315418193920/img/ez8QtcgLPHOJg5NX.jpg",
-        "alt": "@2Cool2Blog 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "2Cool2Blog",
-    "likes": 37,
-    "retweets": 6,
-    "replies": 0,
-    "engagement": 49,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
-    "title_en": "Security had to create a wall for Rick Ross after causing pandemonium in Sierra Leone",
-    "summary_en": "Security had to create a wall for Rick Ross after causing pandemonium in Sierra Leone"
   },
   {
     "id": "https://x.com/rapalert6/status/2137764282251215197",
@@ -712,42 +670,6 @@
     "summary_en": "Nigerian producer, Deola describes Cardi B as aunthentic while speaking about her visit to Nigeria in 2019: \"Cardi B is the definition of authentic, what you see is what you get\""
   },
   {
-    "id": "https://x.com/mymixtapez/status/2137682430601351624",
-    "title": "Kodak Black亲自定制蛋糕，展现意想不到的蛋糕装饰技巧",
-    "url": "https://x.com/mymixtapez/status/2137682430601351624",
-    "source": "@mymixtapez",
-    "source_type": "x",
-    "published_at": "2026-12-28T22:49:42+00:00",
-    "summary": "Kodak Black通过亲手定制自己的蛋糕，向粉丝们展示了他出人意料的蛋糕装饰才华。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137682201202315265/img/jA80TgcWjlx0JWnp.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Kodak Black 展示了他意想不到的蛋糕装饰技巧，亲自定制了自己的蛋糕。😂",
-        "content_en": "Kodak Black shows off his unexpected cake-decorating skills by customizing his own cake. 😂"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137682201202315265/img/jA80TgcWjlx0JWnp.jpg",
-        "alt": "@mymixtapez 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "My Mixtapez",
-    "likes": 82,
-    "retweets": 7,
-    "replies": 7,
-    "engagement": 96,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
-    "title_en": "Kodak Black shows off his unexpected cake-decorating skills by customizing his own cake. 😂",
-    "summary_en": "Kodak Black shows off his unexpected cake-decorating skills by customizing his own cake. 😂"
-  },
-  {
     "id": "https://x.com/DailyLoud/status/2137732665159684156",
     "title": "Lil Baby 开着迷你车玩原地甩尾",
     "url": "https://x.com/DailyLoud/status/2137732665159684156",
@@ -900,47 +822,6 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
     "title_en": "YOUNG THUG X FUTURE MESS IN DIOR NEW SNIPPET! 🚨",
     "summary_en": "YOUNG THUG X FUTURE MESS IN DIOR NEW SNIPPET! 🚨"
-  },
-  {
-    "id": "https://x.com/mymixtapez/status/2137726236373979483",
-    "title": "2026 年是 Hip-Hop 圈难忘的一年：震惊的逮捕、意外的判决与重判",
-    "url": "https://x.com/mymixtapez/status/2137726236373979483",
-    "source": "@mymixtapez",
-    "source_type": "x",
-    "published_at": "2026-12-29T01:43:46+00:00",
-    "summary": "2026 年是 Hip-Hop 圈难以忘怀的一年，经历了震惊大众的逮捕、出乎意料的判决以及改变命运的监禁判决。今年哪起 Hip-Hop 案件最让你感到意外？",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137724527408807937/img/tzLUcfsIjRj1i8qt.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "2026 年是 Hip-Hop 圈永远难以忘怀的一年：令人震惊的逮捕、出乎意料的判决以及改变命运的监禁判决。⚖️",
-        "content_en": "2026 was a year hip-hop will never forget: shocking arrests, unexpected verdicts and life-changing prison sentences. ⚖️"
-      },
-      {
-        "type": "text",
-        "content": "今年哪起 Hip-Hop 庭审案件最让你感到意外？",
-        "content_en": "Which hip-hop court case surprised you the most this year?"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137724527408807937/img/tzLUcfsIjRj1i8qt.jpg",
-        "alt": "@mymixtapez 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "My Mixtapez",
-    "likes": 98,
-    "retweets": 14,
-    "replies": 8,
-    "engagement": 126,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
-    "title_en": "2026 was a year hip-hop will never forget: shocking arrests, unexpected verdicts and life-ch...",
-    "summary_en": "2026 was a year hip-hop will never forget: shocking arrests, unexpected verdicts and life-changing prison sentences. ⚖️ Which hip-hop court case surprised you the most this year?"
   },
   {
     "id": "https://x.com/2Cool2Blog/status/2137725729093587339",
@@ -1164,7 +1045,7 @@
     "author_name": "Rap-Up",
     "likes": 11,
     "retweets": 3,
-    "replies": 1,
+    "replies": 0,
     "engagement": 17,
     "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
     "title_en": "Young Thug might be falling in love with Nigeria.",
@@ -1667,6 +1548,42 @@
     "summary_en": "Billboard Hot 100: #52(+7) take me home (4 christmas), @oliviarodrigo [7 weeks]. *peak: #32*"
   },
   {
+    "id": "https://x.com/mymixtapez/status/2137682430601351624",
+    "title": "Kodak Black亲自定制蛋糕，展现意想不到的蛋糕装饰技巧",
+    "url": "https://x.com/mymixtapez/status/2137682430601351624",
+    "source": "@mymixtapez",
+    "source_type": "x",
+    "published_at": "2026-12-28T22:49:42+00:00",
+    "summary": "Kodak Black通过亲手定制自己的蛋糕，向粉丝们展示了他出人意料的蛋糕装饰才华。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2137682201202315265/img/jA80TgcWjlx0JWnp.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Kodak Black 展示了他意想不到的蛋糕装饰技巧，亲自定制了自己的蛋糕。😂",
+        "content_en": "Kodak Black shows off his unexpected cake-decorating skills by customizing his own cake. 😂"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2137682201202315265/img/jA80TgcWjlx0JWnp.jpg",
+        "alt": "@mymixtapez 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "My Mixtapez",
+    "likes": 82,
+    "retweets": 7,
+    "replies": 7,
+    "engagement": 96,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
+    "title_en": "Kodak Black shows off his unexpected cake-decorating skills by customizing his own cake. 😂",
+    "summary_en": "Kodak Black shows off his unexpected cake-decorating skills by customizing his own cake. 😂"
+  },
+  {
     "id": "https://x.com/RedMedia_us/status/2137680725914927425",
     "title": "Billboard评选2026年度最佳说唱主歌：Jay-Z与Megan Thee Stallion分获男女说唱歌手殊荣",
     "url": "https://x.com/RedMedia_us/status/2137680725914927425",
@@ -2153,47 +2070,6 @@
     "summary_en": "Blueface’s alleged fifth child is born, but he isn’t there for it. On Dec. 26, Rela Coleman shared video on livestream showing her in labor. Notably absent from the delivery room was Blueface. Rela later commented on fak"
   },
   {
-    "id": "https://x.com/hiphopcnation/status/2137661700216389822",
-    "title": "据报道特朗普在一年内已授权对 8 个国家发动军事打击",
-    "url": "https://x.com/hiphopcnation/status/2137661700216389822",
-    "source": "@hiphopcnation",
-    "source_type": "x",
-    "published_at": "2026-12-28T21:27:19+00:00",
-    "summary": "在对古巴发动军事打击之后，据报道特朗普总统在短短一年内已授权对 8 个国家实施军事打击，这也是他自 2025 年 1 月重返白宫以来下令进行的。",
-    "image": "https://pbs.twimg.com/media/Hap_DvRWYAAFZCA.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "据报道，在对古巴发动军事打击之后，特朗普总统已在一年内授权对 8 个国家实施军事打击。",
-        "content_en": "President Trump has reportedly authorized military strikes against 8 countries within a single year, following the US attack on Cuba."
-      },
-      {
-        "type": "text",
-        "content": "自 2025 年 1 月重返办公室以来，特朗普已下令进行军事打击的国家包括：伊朗、伊拉克、尼日利亚、索马里、叙利亚、委内瑞拉、也门和古巴。",
-        "content_en": "Trump has ordered military strikes since returning to office in January 2025. Iran, Iraq, Nigeria, Somalia, Syria, Venezuela, Yemen, & Cuba."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Hap_DvRWYAAFZCA.jpg?name=orig",
-        "alt": "@hiphopcnation 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "HIPHOP CROWN NATION",
-    "likes": 21,
-    "retweets": 15,
-    "replies": 2,
-    "engagement": 51,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
-    "title_en": "President Trump has reportedly authorized military strikes against 8 countries within a sing...",
-    "summary_en": "President Trump has reportedly authorized military strikes against 8 countries within a single year, following the US attack on Cuba. Trump has ordered military strikes since returning to office in January 2025. Iran, Ir"
-  },
-  {
     "id": "https://x.com/mymixtapez/status/2137658682355941738",
     "title": "Ceddy Nash回应NBA YoungBoy团队的道歉要求",
     "url": "https://x.com/mymixtapez/status/2137658682355941738",
@@ -2538,10 +2414,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 1578,
-    "retweets": 183,
-    "replies": 835,
-    "engagement": 1944,
+    "likes": 1611,
+    "retweets": 185,
+    "replies": 844,
+    "engagement": 1981,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "JAY-Z’s Roots Picnic Freestyle has been named the BEST rap verse of 2026 by Billboard staff...",
     "summary_en": "JAY-Z’s Roots Picnic Freestyle has been named the BEST rap verse of 2026 by Billboard staff 🏆 ▫️ #1 JAY-Z — Roots Picnic Freestyle ▫️ #2 Drake — National Treasure (Verse 1) ▫️ #3 Megan Thee Stallion — Thin Ice ▫️ #4 Tyle"
@@ -2701,10 +2577,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 4214,
-    "retweets": 349,
+    "likes": 4247,
+    "retweets": 354,
     "replies": 122,
-    "engagement": 4912,
+    "engagement": 4955,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "KEN CARSON FRAZIER + NOISE (TWO PROJECTS) COMING 2027 🚨",
     "summary_en": "KEN CARSON FRAZIER + NOISE (TWO PROJECTS) COMING 2027 🚨"
@@ -2949,13 +2825,48 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 818,
+    "likes": 828,
     "retweets": 61,
     "replies": 32,
-    "engagement": 940,
+    "engagement": 950,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "The biggest first-week sales by rappers in 2026 🏆 ▫️ 463K • Drake ‘ICEMAN’ ▫️ 280K • J.",
     "summary_en": "The biggest first-week sales by rappers in 2026 🏆 ▫️ 463K • Drake ‘ICEMAN’ ▫️ 280K • J. Cole ‘The Fall-Off’ ▫️ 207K • Don Toliver ‘NITROUS’ ▫️ 162K • Don Toliver ‘OCTANE’ ▫️ 152K • Ye ‘BULLY’ ▫️ 131K • Future ‘The Real M"
+  },
+  {
+    "id": "https://x.com/chartdata/status/2137623460910395744",
+    "title": "当前美国 Apple Music 嘻哈歌曲排行榜前十名",
+    "url": "https://x.com/chartdata/status/2137623460910395744",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2026-12-28T18:55:22+00:00",
+    "summary": "公布了当前美国 Apple Music 嘻哈歌曲排行榜前十名，Lil Baby 和 Drake 等艺人的作品纷纷上榜。",
+    "image": null,
+    "image_type": "none",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "目前美国 Apple Music 嘻哈音乐榜单前十名单曲：",
+        "content_en": "Top 10 hip-hop songs on US Apple Music currently:"
+      },
+      {
+        "type": "text",
+        "content": "第一名：In A Minute - Lil Baby 第二名：Janice STFU - Drake 第三名：Freestyle - Lil Baby 第四名：VOGUE - Don Toliver, Tame Impala & FKA twigs 第五名：WAIT FOR U - Future, Drake & Tems 第六名：LIKE ME - Future, 42 Dugg & Lil Baby 第七名：Best I Ever Had - Drake 第八名：Marvins Room - Drake 第九名：Frozen - Lil Baby 第十名：Power Trip - J. Cole & Miguel",
+        "content_en": "#1 In A Minute - Lil Baby #2 Janice STFU - Drake #3 Freestyle - Lil Baby #4 VOGUE - Don Toliver, Tame Impala & FKA twigs #5 WAIT FOR U - Future, Drake & Tems #6 LIKE ME - Future, 42 Dugg & Lil Baby #7 Best I Ever Had - Drake #8 Marvins Room - Drake #9 Frozen - Lil Baby #10 Power Trip - J. Cole & Miguel"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 583,
+    "retweets": 50,
+    "replies": 23,
+    "engagement": 683,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Top 10 hip-hop songs on US Apple Music currently: #1 In A Minute - Lil Baby #2 Janice STFU -...",
+    "summary_en": "Top 10 hip-hop songs on US Apple Music currently: #1 In A Minute - Lil Baby #2 Janice STFU - Drake #3 Freestyle - Lil Baby #4 VOGUE - Don Toliver, Tame Impala & FKA twigs #5 WAIT FOR U - Future, Drake & Tems #6 LIKE ME -"
   },
   {
     "id": "https://x.com/ComplexMusic/status/2137622611995590801",
@@ -2994,66 +2905,36 @@
     "summary_en": "Ethel Cain Calls Lana Del Rey 'Quite Boring' in Rant Over Alleged “All About Ethel” Diss Track"
   },
   {
-    "id": "https://x.com/chartdata/status/2137623460910395744",
-    "title": "当前美国 Apple Music 嘻哈歌曲排行榜前十名",
-    "url": "https://x.com/chartdata/status/2137623460910395744",
-    "source": "@chartdata",
+    "id": "https://x.com/nfr_podcast/status/2137507997324861636",
+    "title": "Frank Ocean 新歌在首日斩获超 7000 万播放量",
+    "url": "https://x.com/nfr_podcast/status/2137507997324861636",
+    "source": "@NFR_Podcast",
     "source_type": "x",
-    "published_at": "2026-12-28T18:55:22+00:00",
-    "summary": "公布了当前美国 Apple Music 嘻哈歌曲排行榜前十名，Lil Baby 和 Drake 等艺人的作品纷纷上榜。",
-    "image": null,
-    "image_type": "none",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "目前美国 Apple Music 嘻哈音乐榜单前十名单曲：",
-        "content_en": "Top 10 hip-hop songs on US Apple Music currently:"
-      },
-      {
-        "type": "text",
-        "content": "第一名：In A Minute - Lil Baby 第二名：Janice STFU - Drake 第三名：Freestyle - Lil Baby 第四名：VOGUE - Don Toliver, Tame Impala & FKA twigs 第五名：WAIT FOR U - Future, Drake & Tems 第六名：LIKE ME - Future, 42 Dugg & Lil Baby 第七名：Best I Ever Had - Drake 第八名：Marvins Room - Drake 第九名：Frozen - Lil Baby 第十名：Power Trip - J. Cole & Miguel",
-        "content_en": "#1 In A Minute - Lil Baby #2 Janice STFU - Drake #3 Freestyle - Lil Baby #4 VOGUE - Don Toliver, Tame Impala & FKA twigs #5 WAIT FOR U - Future, Drake & Tems #6 LIKE ME - Future, 42 Dugg & Lil Baby #7 Best I Ever Had - Drake #8 Marvins Room - Drake #9 Frozen - Lil Baby #10 Power Trip - J. Cole & Miguel"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 583,
-    "retweets": 50,
-    "replies": 23,
-    "engagement": 683,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "Top 10 hip-hop songs on US Apple Music currently: #1 In A Minute - Lil Baby #2 Janice STFU -...",
-    "summary_en": "Top 10 hip-hop songs on US Apple Music currently: #1 In A Minute - Lil Baby #2 Janice STFU - Drake #3 Freestyle - Lil Baby #4 VOGUE - Don Toliver, Tame Impala & FKA twigs #5 WAIT FOR U - Future, Drake & Tems #6 LIKE ME -"
-  },
-  {
-    "id": "https://x.com/Rap/status/2137620067869446285",
-    "title": "Frank Ocean 新歌发布首日 Instagram 播放量突破 7000 万",
-    "url": "https://x.com/Rap/status/2137620067869446285",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-28T18:41:53+00:00",
-    "summary": "Frank Ocean 的全新单曲在 Instagram 上线首日便斩获了超过 7000 万次的惊人播放量。",
-    "image": "https://pbs.twimg.com/media/HapaH3TXkAAryjp.jpg?name=orig",
+    "published_at": "2026-12-28T11:16:34+00:00",
+    "summary": "Frank Ocean 的新歌在发布后的前 24 小时内播放量突破 7000 万次，引发粉丝强烈呼吁赶紧发专辑。",
+    "image": "https://pbs.twimg.com/media/HanzcKwXwAAgQXm.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Frank Ocean 的新歌在发布第一天就获得了超过 7000 万次的 Instagram 播放量‼️🤯",
-        "content_en": "Frank Ocean's new song earned over 70 MILLION Instagram views in its first day‼️🤯"
+        "content": "Frank Ocean 的新歌在首个 24 小时内获得了超过 7000 万次的播放量 🤯",
+        "content_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 🤯"
+      },
+      {
+        "type": "text",
+        "content": "赶紧发新专辑吧。",
+        "content_en": "DROP. THE. ALBUM."
       },
       {
         "type": "image",
-        "url": "https://pbs.twimg.com/media/HapaH3TXkAAryjp.jpg?name=orig",
-        "alt": "@Rap 推文配图",
+        "url": "https://pbs.twimg.com/media/HanzcKwXwAAgQXm.jpg?name=orig",
+        "alt": "@nfr_podcast 推文配图",
         "media_kind": "photo"
       },
       {
         "type": "image",
-        "url": "https://pbs.twimg.com/media/HapaH3YXAAA1bv4.jpg?name=orig",
-        "alt": "@Rap 推文配图",
+        "url": "https://pbs.twimg.com/media/HanzcKtXMAIFW7B.jpg?name=orig",
+        "alt": "@nfr_podcast 推文配图",
         "media_kind": "photo"
       }
     ],
@@ -3061,14 +2942,14 @@
     "tags": [
       "X快讯"
     ],
-    "author_name": "RapTV",
-    "likes": 468,
-    "retweets": 21,
-    "replies": 11,
-    "engagement": 510,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
-    "title_en": "Frank Ocean's new song earned over 70 MILLION Instagram views in its first day‼️🤯",
-    "summary_en": "Frank Ocean's new song earned over 70 MILLION Instagram views in its first day‼️🤯"
+    "author_name": "NFR Podcast",
+    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
+    "likes": 8164,
+    "retweets": 362,
+    "replies": 50,
+    "engagement": 8888,
+    "title_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 🤯 DROP. THE. ALBUM.",
+    "summary_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 🤯 DROP. THE. ALBUM."
   },
   {
     "id": "https://x.com/rapalert6/status/2137616471861932289",
@@ -3510,7 +3391,7 @@
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/HapOJiHWEAAVqSZ.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
+        "alt": "@nfr_podcast 推文配图",
         "media_kind": "photo"
       }
     ],
@@ -3519,11 +3400,11 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 1593,
-    "retweets": 214,
-    "replies": 38,
-    "engagement": 2021,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
+    "likes": 1611,
+    "retweets": 218,
+    "replies": 38,
+    "engagement": 2047,
     "title_en": "Albums Turning 10 In 2027 🎂 💿 Playboi Carti — Playboi Carti 💿 Lil Uzi Vert — Luv Is Rage 2 💿...",
     "summary_en": "Albums Turning 10 In 2027 🎂 💿 Playboi Carti — Playboi Carti 💿 Lil Uzi Vert — Luv Is Rage 2 💿 Kendrick Lamar — DAMN. 💿 Tyler, The Creator — Flower Boy 💿 Drake — More Life 💿 Future — FUTURE / HNDRXX 💿 Migos — Culture 💿 JAY"
   },
@@ -3560,10 +3441,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 329,
-    "retweets": 34,
+    "likes": 338,
+    "retweets": 35,
     "replies": 11,
-    "engagement": 397,
+    "engagement": 408,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "HURRICANE WISDOM NIL OUT NOW 🚨",
     "summary_en": "HURRICANE WISDOM NIL OUT NOW 🚨"
@@ -4363,53 +4244,6 @@
     "summary_en": "JP’s UK Culture Picks: The Best Of 2026"
   },
   {
-    "id": "https://x.com/Rap/status/2137554522448781458",
-    "title": "美国对古巴发动军事打击‼️",
-    "url": "https://x.com/Rap/status/2137554522448781458",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-28T14:21:26+00:00",
-    "summary": "美国对古巴发动了军事打击，目标直指其进攻性无人机与导弹项目，不过古巴总统此前否认了正在发展进攻性武器。",
-    "image": "https://pbs.twimg.com/media/Haoegf8WgAA-nu7.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "美国对古巴发动了军事打击‼️",
-        "content_en": "The US has launched military strikes on Cuba‼️"
-      },
-      {
-        "type": "text",
-        "content": "打击目标针对其进攻性无人机与导弹项目，尽管古巴总统此前否认了进攻性武器的发展。",
-        "content_en": "The strikes targeted its offensive drone & missile program, although the Cuban president denied the development of offensive weapons."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Haoegf8WgAA-nu7.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaoegfuWsAAOtBK.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "likes": 246,
-    "retweets": 9,
-    "replies": 1,
-    "engagement": 264,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
-    "title_en": "The US has launched military strikes on Cuba‼️ The strikes targeted its offensive drone & mi...",
-    "summary_en": "The US has launched military strikes on Cuba‼️ The strikes targeted its offensive drone & missile program, although the Cuban president denied the development of offensive weapons."
-  },
-  {
     "id": "https://x.com/XXL/status/2137549141471556088",
     "title": "悼念 Doe B 逝世 13 周年",
     "url": "https://x.com/XXL/status/2137549141471556088",
@@ -4539,10 +4373,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 3242,
-    "retweets": 178,
-    "replies": 145,
-    "engagement": 3598,
+    "likes": 3847,
+    "retweets": 227,
+    "replies": 167,
+    "engagement": 4301,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "LEAKED․CX, the biggest forum and marketplace for unreleased music has shut down for good.",
     "summary_en": "LEAKED․CX, the biggest forum and marketplace for unreleased music has shut down for good. The site's owner confirmed that a hacker stole its entire database on December 27, exposing usernames, email addresses, password h"
@@ -4616,13 +4450,13 @@
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/Han9RkIXYAA3INk.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
+        "alt": "@nfr_podcast 推文配图",
         "media_kind": "photo"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/media/Han9RkLXcAAiKdr.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
+        "alt": "@nfr_podcast 推文配图",
         "media_kind": "photo"
       }
     ],
@@ -4631,12 +4465,217 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 1108,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
+    "likes": 1111,
     "retweets": 69,
     "replies": 37,
-    "engagement": 1246,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
+    "engagement": 1249,
     "title_en": "R.I.P. LEAKED CX 🕊️ 2021 — 2026 The decision follows a major cyberattack that resulted in us...",
     "summary_en": "R.I.P. LEAKED CX 🕊️ 2021 — 2026 The decision follows a major cyberattack that resulted in usernames, email addresses, password hashes, private conversations, and other information being leaked online."
+  },
+  {
+    "id": "https://x.com/RapUp/status/2137499021589524797",
+    "title": "突发：美国对古巴实施夜间空袭",
+    "url": "https://x.com/RapUp/status/2137499021589524797",
+    "source": "@RapUp",
+    "source_type": "x",
+    "published_at": "2026-12-28T10:40:54+00:00",
+    "summary": "美国于夜间对古巴实施了空袭，打击了哈瓦那港的军事设施和海军造船厂。特朗普表示此次空袭摧毁了古巴的攻击型无人机项目，目前暂无人员伤亡报告。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2137498974965612544/img/rypUw6Ay9hpmoD0e.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "突发：美国于夜间对古巴实施空袭，打击了哈瓦那港的军事设施和海军造船厂。特朗普表示此次空袭摧毁了古巴的攻击型无人机项目。暂无人员伤亡报告。",
+        "content_en": "BREAKING: The U.S. carried out airstrikes on Cuba overnight, hitting the Port of Havana's military facility and naval shipyard. Trump says the strike destroyed Cuba's attack drone program. No deaths or injuries reported."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2137498974965612544/img/rypUw6Ay9hpmoD0e.jpg",
+        "alt": "@RapUp 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Rap-Up",
+    "likes": 7,
+    "retweets": 4,
+    "replies": 4,
+    "engagement": 15,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
+    "title_en": "BREAKING: The U.S. carried out airstrikes on Cuba overnight, hitting the Port of Havana's mi...",
+    "summary_en": "BREAKING: The U.S. carried out airstrikes on Cuba overnight, hitting the Port of Havana's military facility and naval shipyard. Trump says the strike destroyed Cuba's attack drone program. No deaths or injuries reported."
+  },
+  {
+    "id": "https://x.com/nfr_podcast/status/2137422353634296123",
+    "title": "Don Toliver 暗示 2027 年新动态",
+    "url": "https://x.com/nfr_podcast/status/2137422353634296123",
+    "source": "@NFR_Podcast",
+    "source_type": "x",
+    "published_at": "2026-12-28T05:36:15+00:00",
+    "summary": "说唱歌手 Don Toliver 通过社交媒体留下“2027”的字眼，引发粉丝对未来新动作的猜测。",
+    "image": "https://pbs.twimg.com/media/HammH20XcAAFRF8.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "“2027” 👀"
+      },
+      {
+        "type": "text",
+        "content": "— Don Toliver"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HammH20XcAAFRF8.jpg?name=orig",
+        "alt": "@nfr_podcast 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HammH2-W0AAL9Y3.jpg?name=orig",
+        "alt": "@nfr_podcast 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "NFR Podcast",
+    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
+    "likes": 3392,
+    "retweets": 122,
+    "replies": 69,
+    "engagement": 3636,
+    "title_en": "“2027” 👀 — Don Toliver",
+    "summary_en": "“2027” 👀 — Don Toliver"
+  },
+  {
+    "id": "https://x.com/nfr_podcast/status/2137413748532920607",
+    "title": "祝制作人 WondaGurl 30 岁生日快乐",
+    "url": "https://x.com/nfr_podcast/status/2137413748532920607",
+    "source": "@NFR_Podcast",
+    "source_type": "x",
+    "published_at": "2026-12-28T05:02:03+00:00",
+    "summary": "今天是知名制作人 WondaGurl 的 30 岁生日。她曾参与制作 Travis Scott、Drake、Rihanna 等众多大牌歌手的多首热门单曲。",
+    "image": "https://pbs.twimg.com/media/HamWlf8XgAETRk4.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "祝制作人 WondaGurl 30 岁生日快乐 🎂",
+        "content_en": "Happy 30th birthday to producer WondaGurl 🎂"
+      },
+      {
+        "type": "text",
+        "content": "她的代表作包括：",
+        "content_en": "Her credits:"
+      },
+      {
+        "type": "text",
+        "content": "• MY EYES — Travis Scott • 90210 — Travis Scott & Kacy Hill • Fair Trade — Drake & Travis Scott • CAN’T SAY — Travis Scott & Don Toliver • B*tch Better Have My Money — Rihanna • Used To — Drake & Lil Wayne • The Ends — Travis Scott & André 3000 • NO BYSTANDERS — Travis Scott, Sheck Wes & Juice WRLD • All Your Fault — Big Sean & Ye • Can’t Feel My Legs — Don Toliver • HYAENA — Travis Scott • DBR : The Prayer — Travis Scott • Christopher Walking — Pop Smoke • Freaky — Young Thug • Company — Drake & Travis Scott • Scott and Ramona — Lil Uzi Vert • No Favors — Big Sean & Eminem • Antidote — Travis Scott • High Fasion — Future & Travis Scott • Hasta Luego — JID • History — 070 Shake • 3.5 — ian ➕ 以及更多！",
+        "content_en": "• MY EYES — Travis Scott • 90210 — Travis Scott & Kacy Hill • Fair Trade — Drake & Travis Scott • CAN’T SAY — Travis Scott & Don Toliver • B*tch Better Have My Money — Rihanna • Used To — Drake & Lil Wayne • The Ends — Travis Scott & André 3000 • NO BYSTANDERS — Travis Scott, Sheck Wes & Juice WRLD • All Your Fault — Big Sean & Ye • Can’t Feel My Legs — Don Toliver • HYAENA — Travis Scott • DBR : The Prayer — Travis Scott • Christopher Walking — Pop Smoke • Freaky — Young Thug • Company — Drake & Travis Scott • Scott and Ramona — Lil Uzi Vert • No Favors — Big Sean & Eminem • Antidote — Travis Scott • High Fasion — Future & Travis Scott • Hasta Luego — JID • History — 070 Shake • 3.5 — ian ➕ WAY MORE!"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HamWlf8XgAETRk4.jpg?name=orig",
+        "alt": "@nfr_podcast 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HamWlgBWwAAfigG.jpg?name=orig",
+        "alt": "@nfr_podcast 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "NFR Podcast",
+    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
+    "likes": 18590,
+    "retweets": 2294,
+    "replies": 240,
+    "engagement": 23178,
+    "title_en": "Happy 30th birthday to producer WondaGurl 🎂 Her credits: • MY EYES — Travis Scott • 90210 —...",
+    "summary_en": "Happy 30th birthday to producer WondaGurl 🎂 Her credits: • MY EYES — Travis Scott • 90210 — Travis Scott & Kacy Hill • Fair Trade — Drake & Travis Scott • CAN’T SAY — Travis Scott & Don Toliver • B*tch Better Have My Mon"
+  },
+  {
+    "id": "https://x.com/nfr_podcast/status/2137377544274125287",
+    "title": "字母表 A 到 Z 中播放量最高的艺人盘点",
+    "url": "https://x.com/nfr_podcast/status/2137377544274125287",
+    "source": "@NFR_Podcast",
+    "source_type": "x",
+    "published_at": "2026-12-28T02:38:11+00:00",
+    "summary": "本文盘点了按字母表顺序（A-Z）每个字母开头的艺人中播放量最高的人选。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2137377520085237760/img/H7cKubhMdKPhIV3y.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "字母表 A 到 Z 中播放量最高的艺人盘点 (A-Z)",
+        "content_en": "The Most-Streamed Artists From Every Letter Of The Alphabet (A-Z)"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2137377520085237760/img/H7cKubhMdKPhIV3y.jpg",
+        "alt": "@nfr_podcast 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "NFR Podcast",
+    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
+    "likes": 1097,
+    "retweets": 73,
+    "replies": 36,
+    "engagement": 1243,
+    "title_en": "The Most-Streamed Artists From Every Letter Of The Alphabet (A-Z)",
+    "summary_en": "The Most-Streamed Artists From Every Letter Of The Alphabet (A-Z)"
+  },
+  {
+    "id": "https://x.com/RapUp/status/2137239157621829813",
+    "title": "Finesse2Tymes 突发健康状况被紧急送医",
+    "url": "https://x.com/RapUp/status/2137239157621829813",
+    "source": "@RapUp",
+    "source_type": "x",
+    "published_at": "2026-12-27T17:28:17+00:00",
+    "summary": "Finesse2Tymes 因健康问题被紧急送往医院，现场画面显示医护人员正用担架将其推走。目前官方尚未公布其具体身体状况。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2137239066949115904/img/-6_vgXxt6mBoXMR6.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Finesse2Tymes 因突发健康状况被紧急送往医院。现场画面显示医护人员正用担架将其推走。目前官方尚未公布其身体状况。",
+        "content_en": "Finesse2Tymes rushed to the hospital after a health scare. Footage shows medics wheeling him out on a stretcher. No official word on his condition yet."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2137239066949115904/img/-6_vgXxt6mBoXMR6.jpg",
+        "alt": "@RapUp 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Rap-Up",
+    "likes": 5,
+    "retweets": 0,
+    "replies": 0,
+    "engagement": 5,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
+    "title_en": "Finesse2Tymes rushed to the hospital after a health scare.",
+    "summary_en": "Finesse2Tymes rushed to the hospital after a health scare. Footage shows medics wheeling him out on a stretcher. No official word on his condition yet."
   }
 ]
