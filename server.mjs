@@ -234,9 +234,22 @@ const ALLOWED_IMG_DOMAINS = [
   'rollingloud.com',
   'campingworldstadium.com',
   'livenation.com',
+  's3.eu-west-1.amazonaws.com',
+  'static.pollstar.com',
+  'latfro.com',
+  'flavourmag.co.uk',
+  'fabukmagazine.com',
+  'ticketline.pt',
+  'brightonandsoutheastmusic.uk',
+  'legendofthesnowman.com',
+  'images.bubbleup.com',
+  'img.cooplive.com',
+  'fusicology.com',
+  'website-files.com',
+  'bizzle-entertainment.co.uk',
 ];
 
-const IMG_CACHE_MAX_ENTRIES = 120;
+const IMG_CACHE_MAX_ENTRIES = 180;
 const IMG_CACHE_MAX_BYTES = 32 * 1024 * 1024;
 const IMG_MAX_SINGLE_BYTES = 6 * 1024 * 1024;
 const imgCache = new Map();
@@ -369,6 +382,11 @@ function buildNativeResizedUrl(target, width) {
   if (host === 'pbs.twimg.com' && target.pathname.startsWith('/media/')) {
     const u = new URL(s);
     u.searchParams.set('name', width <= 480 ? 'small' : 'medium');
+    return u;
+  }
+  if (host.endsWith('showstart.com') && target.pathname.startsWith('/img/')) {
+    const u = new URL(`${target.origin}${target.pathname}`);
+    u.search = `imageMogr2/thumbnail/${width}x`;
     return u;
   }
   return null;

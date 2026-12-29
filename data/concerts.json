@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T05:55:19Z",
+  "updated_at": "2026-12-29T11:45:40Z",
   "sources": {
     "ticketmaster_api": false,
     "ticketmaster_api_count": 0,
@@ -34,6 +34,9 @@
       "price_range": "$95 起",
       "support": "",
       "image": "https://s1.ticketm.net/dam/a/413/19c30ff1-3683-434d-ae08-37cd167c5413_RETINA_PORTRAIT_3_2.jpg",
+      "image_kind": "artist",
+      "tour_poster": "",
+      "detail_blocks": [],
       "url": "https://www.ticketmaster.com/lil-baby-tickets/artist/2448079",
       "source": "Ticketmaster US",
       "popularity": 94,
@@ -46,7 +49,7 @@
       "title": "2026 YOUNGJACK 满舒克巡演-上海站",
       "title_en": "",
       "subtitle": "阵容：满舒克（YoungJack） · 登陆上海 瓦肆 VAS evo（虹口店），秀动官方在线售票。",
-      "venue_note": "上海人气独立音乐现场，常年承接中文说唱个人巡演与地下厂牌专场。",
+      "venue_note": "",
       "date": "2026-12-30",
       "end_date": "",
       "time": "20:00",
@@ -64,7 +67,15 @@
       "status_label": "在售",
       "price_range": "¥298起",
       "support": "",
-      "image": "https://s2.showstart.com/img/2026/0609/17/30/409d4fa1657e4fad9d51e4c9dc320e25_1880_12288_8911968.0x0.jpg",
+      "image": "https://s2.showstart.com/img/2026/1112/10/00/be29feaa061e972aa20d8e8537cb4d58_2160_3840_3026135.0x0.jpeg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/0609/17/30/409d4fa1657e4fad9d51e4c9dc320e25_1880_12288_8911968.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/315766",
       "source": "秀动 ShowStart",
       "popularity": 92,
@@ -95,7 +106,15 @@
       "status_label": "在售",
       "price_range": "$65 起",
       "support": "",
-      "image": "",
+      "image": "https://legendofthesnowman.com/assets/hero-bg-mobile-CY1yl4yB.png",
+      "image_kind": "poster",
+      "tour_poster": "https://legendofthesnowman.com/assets/hero-bg-mobile-CY1yl4yB.png",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "亚特兰大南方说唱传奇 Jeezy 拉斯维加斯《The Legend of The Snowman》限定驻场演出（PH Live at Planet Hollywood），以全编制交响与经典黑领结主题呈现二十年说唱生涯代表作。"
+        }
+      ],
       "url": "https://www.ticketmaster.com/discover/concerts?classificationId=KnvZfZ7vAv1",
       "source": "Ticketmaster US",
       "popularity": 88,
@@ -126,7 +145,51 @@
       "status_label": "在售",
       "price_range": "¥298起",
       "support": "岛屿心情 / GALA / 梅卡德尔乐队 / 马思唯",
-      "image": "https://s2.showstart.com/img/2026/1229/10/30/c36c78a2767f4fc88b483d120fa6b06c_5251_3938_2202997.0x0.jpg",
+      "image": "https://s2.showstart.com/img/2026/1211/11/00/a4beaa7b8f1d45f0be883e84d1a06fca_1200_1600_871445.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1229/10/30/c36c78a2767f4fc88b483d120fa6b06c_5251_3938_2202997.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1219/10/30/af4c00ec60da4b7c895c78385e419275_4501_3375_2702131.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1211/11/00/a11107c7e25f404e992577e2b7dd447d_1080_1215_299547.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1211/11/00/5c75a4ab06054d9887ecd34bffcd88ff_1080_1809_415478.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1211/11/00/2a16470feec048f0a44fad7b1e10c8fa_1080_3011_764775.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1211/11/00/fef695f7e38b4216a1378c53f2888e0d_1080_924_145965.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1211/11/00/eac8d6384b8747019381303a93566659_1080_2833_650294.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1211/11/00/7a6b1faa10e140c7971e23093e1721cd_1080_1241_228729.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1211/11/00/7afbb29aa806460ab31ca0d1df6f8a1b_1080_1787_206404.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1211/11/00/8fb1d2af92454134a2ce12d133f59a5f_800_7311_2196001.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/317444",
       "source": "秀动 ShowStart",
       "popularity": 92,
@@ -157,7 +220,47 @@
       "status_label": "在售",
       "price_range": "¥228起",
       "support": "于意YEE / RANZER叶润泽 / 盛宇D-SHINE / KEY.L刘聪",
-      "image": "https://s2.showstart.com/img/2026/1212/01/00/40f918a7fce98000b3dfa9c1c442653b_1700_12000_4678760.0x0.jpeg",
+      "image": "https://s2.showstart.com/img/2026/1204/16/00/70b48ddcdad47167f8456dd8b7653b44_2480_3508_4395589.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1212/01/00/40f918a7fce98000b3dfa9c1c442653b_1700_12000_4678760.0x0.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1215/19/30/61569b719c0d28379c081790bb2fa57c_2480_3508_3713644.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1204/14/30/0cd0e3b7dcab0d6c1663838792247bf7_1600_8654_9494542.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1204/14/30/0cba0e82ddd5a53ece06155cb2aa026c_1600_11136_7418708.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1204/14/30/011ca1bdf6ac27e5d2965395505ac893_1600_2210_1241026.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1204/14/30/d77f3475a0f0ab64e2247870b73fed86_1600_3710_2577612.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1204/14/30/f4d103cf7cfc41cd2ef82faf7a4d2293_1600_3374_1649881.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1204/14/30/eb0ea6a15c0c3e30009097c402e985d0_1600_1228_1018214.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1204/14/30/cf49f295e0c279ab0e8bca2930e2c465_1600_11274_6258121.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/317743",
       "source": "秀动 ShowStart",
       "popularity": 92,
@@ -189,6 +292,14 @@
       "price_range": "¥108起",
       "support": "",
       "image": "https://s2.showstart.com/img/2026/1012/16/30/bf9dcdc93645489db4344d09ff22e49f_1024_1536_3496793.0x0.png",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1012/16/30/bf9dcdc93645489db4344d09ff22e49f_1024_1536_3496793.0x0.png"
+        }
+      ],
       "url": "https://www.showstart.com/event/312569",
       "source": "秀动 ShowStart",
       "popularity": 92,
@@ -219,7 +330,19 @@
       "status_label": "在售",
       "price_range": "¥99起",
       "support": "KKECHO",
-      "image": "https://s2.showstart.com/img/2026/1224/20/30/fd5f1ef26bf144fa4c727c15459ebffa_1280_1533_294523.0x0.jpg",
+      "image": "https://s2.showstart.com/img/2026/1218/16/00/2ac45cc3d82c9eba445d3d2c2925b7d4_1200_1600_265287.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1224/20/30/fd5f1ef26bf144fa4c727c15459ebffa_1280_1533_294523.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1218/16/00/2524cf670c0fd39b076dd3fed0218b25_809_4954_1351607.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/318881",
       "source": "秀动 ShowStart",
       "popularity": 92,
@@ -250,7 +373,15 @@
       "status_label": "在售",
       "price_range": "¥128起",
       "support": "张愚歌 / JNSaint江奈生 / TangoZ钟祺 / Subs张毅成",
-      "image": "https://s2.showstart.com/img/2026/1213/15/30/7b533141b5ed28b51417266256428a0d_1200_7590_2923981.0x0.jpg",
+      "image": "https://s2.showstart.com/img/2026/1213/15/30/ac71537871808121e5069b1647eb9726_840_1158_1850382.0x0.png",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1213/15/30/7b533141b5ed28b51417266256428a0d_1200_7590_2923981.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/318445",
       "source": "秀动 ShowStart",
       "popularity": 92,
@@ -281,7 +412,35 @@
       "status_label": "在售",
       "price_range": "¥288起",
       "support": "LSGCsikoriot四口 / 罗言 / DD Ma Shawty / redpower说唱演出",
-      "image": "https://s2.showstart.com/img/2026/1114/14/30/10195ea8846fd875894e2c0a67434775_1279_1919_459799.0x0.jpg",
+      "image": "https://s2.showstart.com/img/2026/1130/10/00/135e7aca14224c1da293d5d1b72cc479_1279_1919_466015.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1114/14/30/10195ea8846fd875894e2c0a67434775_1279_1919_459799.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1114/14/30/7c6dcdeaeacfec92fcdb338b4954f696_1400_2100_583090.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1114/14/30/961ce123d5e9ea9ab2acbd928cbe44a7_1391_2087_567901.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1114/14/30/91058ece151e59a022ac8fadbf6d8999_1383_2116_599502.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1114/14/30/503089ae90a91a5c3cd2973aac149180_1280_1920_468107.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1114/14/30/a0369e99ad31bfeb73414aa81912cd5b_2841_4261_6080770.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/316018",
       "source": "秀动 ShowStart",
       "popularity": 92,
@@ -312,8 +471,131 @@
       "status_label": "在售",
       "price_range": "¥346起",
       "support": "",
-      "image": "https://s2.showstart.com/img/2026/1214/15/30/ab7ea89f7921a5d2745cd1984ce2b282_1080_1620_1243650.0x0.jpg",
+      "image": "https://s2.showstart.com/img/2026/1104/12/00/58bce415bffd414ae46f316b908596f0_3000_4000_6307860.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1214/15/30/ab7ea89f7921a5d2745cd1984ce2b282_1080_1620_1243650.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1214/15/30/b03a55f9eece08aeb1b7a4f09b20499b_1272_1472_450637.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1214/15/30/d8c4a6a38ae235888ec6e3f86c217268_1274_1236_380409.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1130/14/30/9bb8c371408dd0200985f4126830366b_1812_1320_244079.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1228/16/00/4cbb32ed922f2217756926812b20bfa0_1802_1426_266989.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1112/18/30/b7cb56c86f0a382a37ca16ff1b2d6cd2_1274_1516_498214.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1112/18/30/6460196f7613f9e9fcf9bccf8f94caf0_1274_1306_598603.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1118/20/00/01d71a9fc233c8c334b810e40bee00c2_951_2395_1144270.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1118/20/00/ad4ec9ff5f570342cbd4bdb2f3e57e48_951_677_181638.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1118/20/00/53d92c6a4614688e914d4387ee4ae758_999_3647_720518.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1118/20/00/8eaaeb2df7203defb7e453eadb63b488_1000_3836_818054.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1113/18/00/4e493f1b2de858a59e5246026067ce28_951_2354_1064282.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/314991",
+      "source": "秀动 ShowStart",
+      "popularity": 92,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_20aee4cb19ca",
+      "artist": "DLyn（大D）",
+      "title": "张方钊「蛋巡」安阳2026跨年专场",
+      "title_en": "",
+      "subtitle": "阵容：DLyn（大D）/Louis 1520/ksovii/张方钊/陷阱歌手克劳德/河北YE/Dazzle曹轩/虎哥/卡力鲨鱼/卡力小蛇/周乘羽 · 登陆安阳 安阳市文体中心多功能厅，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2026-12-31",
+      "end_date": "",
+      "time": "22:30",
+      "beijing_time": "2026-12-31 22:30 (北京时间)",
+      "city": "安阳",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "安阳市文体中心多功能厅",
+      "address": "安阳 · 安阳市文体中心多功能厅",
+      "type": "festival",
+      "type_label": "音乐节 / 拼盘",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥288",
+      "support": "Louis 1520 / ksovii / 张方钊 / 陷阱歌手克劳德",
+      "image": "https://s2.showstart.com/img/2026/1229/14/00/37fda988906190d032b92f423a4d242d_2081_2937_2914312.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1229/14/00/26a66536541934673007ad53cf5ef8e4_1080_1832_131890.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1229/14/00/e710b47dcb63acf66dd146198e6bea61_1080_1510_139206.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1229/14/00/49fab4e807d1fd02276087246f62473f_1080_1510_59040.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1229/14/00/27bd84d231ae648eccfd201927642db2_1080_1306_608954.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1229/14/00/2456da807a895535f8475d45d5d352ab_1080_1379_90897.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1229/14/00/e45b5e2fc588c50d00464a439918e54f_1080_1438_377574.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1229/14/00/6b50b8d1dece700baefb9cadc381a137_1080_2760_270322.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1229/14/00/6ff31b72ebf9cc27176111d5810c5a50_1080_1784_167331.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1229/14/00/2cd38a280eafe835ac3db00639b49b56_1080_1842_116867.0x0.png"
+        }
+      ],
+      "url": "https://www.showstart.com/event/319564",
       "source": "秀动 ShowStart",
       "popularity": 92,
       "featured": false,
@@ -325,7 +607,7 @@
       "title": "Deltron 3030 w/ Prince Paul（旧金山跨年专场）",
       "title_en": "Deltron 3030 w/ Prince Paul",
       "subtitle": "Del the Funky Homosapien、Dan the Automator 与 Kid Koala 科幻概念说唱组合携手传奇制作人 Prince Paul 跨年献演。",
-      "venue_note": "旧金山历史悠久的黄金演出剧场，西海岸 Hip-Hop 经典现场圣地。",
+      "venue_note": "",
       "date": "2026-12-31",
       "end_date": "",
       "time": "20:30",
@@ -343,7 +625,10 @@
       "status_label": "在售",
       "price_range": "$49 起",
       "support": "Prince Paul",
-      "image": "",
+      "image": "https://cdn-images.dzcdn.net/images/artist/bd8ac184828fb2cdfe18a51372d7a449/1000x1000-000000-80-0-0.jpg",
+      "image_kind": "artist",
+      "tour_poster": "",
+      "detail_blocks": [],
       "url": "https://www.ticketmaster.com/discover/concerts?classificationId=KnvZfZ7vAv1",
       "source": "Ticketmaster US",
       "popularity": 85,
@@ -375,6 +660,38 @@
       "price_range": "¥128起",
       "support": "DJLP / 蠢春 / 野毛 / 亚当魔星",
       "image": "https://s2.showstart.com/img/2026/1123/21/30/ff88f84e3ee8a5edf0b5b69e31758f5b_1920_2717_4766288.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "街头fortune说唱派对12月31日降临南宁，我们将携手亚当魔星&春&Hidoyard带来跨年特别专场\n说唱是送给所有街头孩子的礼物，感谢大家关注街头fortune说唱派对。\nfortune是财富、好运的意思，希望我们都可以在街头富起来，耍起来！\n不多说了，现场见，燥候！！！\n更多行程安排/活动详情/群聊资讯/请添加官方小助手微信：Losty1314"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1123/21/30/ff88f84e3ee8a5edf0b5b69e31758f5b_1920_2717_4766288.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1123/21/30/e69bd7552692c7d6f807ec7fdba7b6ba_1920_2717_4844782.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1123/21/30/c42c35148a3217850b0a2a2cd00ffb3d_1920_2717_5001299.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1123/21/30/779103700b85ead730023a1cf1b5f273_1920_2717_4778836.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1123/21/30/0168f4ab1adff11ccbda05581a27522d_1920_2717_4970223.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1123/21/30/9110be80cfeae97aaa816e693e7c8238_1920_2717_5462136.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/316712",
       "source": "秀动 ShowStart",
       "popularity": 82,
@@ -405,7 +722,15 @@
       "status_label": "在售",
       "price_range": "¥168起",
       "support": "1CEKary艾斯凯瑞 / Cool-Aid陈轶伦 / 5IVE5IVE / Akemen杀",
-      "image": "https://s2.showstart.com/img/2026/1204/14/30/b0c382d8c0e2f7aebd383d2eb4ded4ed_1000_8803_5175625.0x0.jpg",
+      "image": "https://s2.showstart.com/img/2026/1204/14/30/5b7358b2b90eb5e918a6a18539f7545f_1400_2000_3153501.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1204/14/30/b0c382d8c0e2f7aebd383d2eb4ded4ed_1000_8803_5175625.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/317742",
       "source": "秀动 ShowStart",
       "popularity": 82,
@@ -436,7 +761,15 @@
       "status_label": "在售",
       "price_range": "¥298起",
       "support": "THOME / 黄格雷",
-      "image": "",
+      "image": "https://s2.showstart.com/img/2026/1112/10/00/41eef99ffc7b9154932e78c02bb8ef10_1747_2711_2224533.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1117/00/30/374d0380e64251affd10969df125498a_1080_10296_1379347.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/315855",
       "source": "秀动 ShowStart",
       "popularity": 82,
@@ -467,7 +800,31 @@
       "status_label": "在售",
       "price_range": "¥47起",
       "support": "",
-      "image": "",
+      "image": "https://s2.showstart.com/img/2026/1123/11/00/6886ae7d982c40368caa35d91303ea10_1020_1360_217894.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1112/07/30/e26a352cd321f808ffcaef33982b28a0_2398_3927_1572853.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1112/07/30/9ff633ef2870fac88680a96d8570c395_2398_3927_1707583.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1112/07/30/c31cabe470f357e3ab67df2b027e6077_2398_3927_1586146.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1112/07/30/e6e9413bd3255d202b246252f6f1971a_2398_3927_1705755.0x0.jpg"
+        },
+        {
+          "type": "text",
+          "content": "本次活动场地为livehouse，文化演出场所，未成年可入场观演。未成年观众一经购票即代表取得监护人同意。"
+        }
+      ],
       "url": "https://www.showstart.com/event/315764",
       "source": "秀动 ShowStart",
       "popularity": 82,
@@ -498,7 +855,15 @@
       "status_label": "在售",
       "price_range": "¥128起",
       "support": "鲁Trap说唱派对 / ALLIN",
-      "image": "",
+      "image": "https://s2.showstart.com/img/2026/1103/00/00/610792e7533b843a7d30fa0a9c9bc6eb_1280_1785_374484.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1117/16/00/ab008ea60d5e65a84b6b36e61102d42b_1280_8880_1830894.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/314830",
       "source": "秀动 ShowStart",
       "popularity": 82,
@@ -511,7 +876,7 @@
       "title": "DiorGoFlex & 绵阳STAR-绵阳双子星新年专场出来玩ER广州站",
       "title_en": "",
       "subtitle": "阵容：陈苛铭DiorGoFlex/绵阳Star/出来玩ER · 登陆广州 MAO Livehouse广州中大店（一号馆），秀动官方在线售票。",
-      "venue_note": "国内极具代表性的连锁 Livehouse 品牌，声场与灯光配置稳定，说唱专场密集。",
+      "venue_note": "",
       "date": "2026-12-31",
       "end_date": "",
       "time": "22:00",
@@ -529,7 +894,15 @@
       "status_label": "在售",
       "price_range": "¥128起",
       "support": "绵阳Star / 出来玩ER",
-      "image": "",
+      "image": "https://s2.showstart.com/img/2026/1205/14/30/22bccabaf537610336d14ff03c3a8121_3584_4800_3546772.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "DiorGoFlex & 绵阳STAR-绵阳双子星新年专场出来玩ER广州站\n添加官方微信(微信号:chulaiwaner08)\n进入官方演出微信粉丝群\n参与抽奖活动得 VIP 门票/亲签海报/艺人专辑"
+        }
+      ],
       "url": "https://www.showstart.com/event/315967",
       "source": "秀动 ShowStart",
       "popularity": 82,
@@ -560,39 +933,24 @@
       "status_label": "在售",
       "price_range": "¥188起",
       "support": "小坠 / 郭亭序nonope / 马天宇 / AK刘彰",
-      "image": "https://s2.showstart.com/img/2026/1215/10/00/486216218c824c12ad3819e0441d6990_1600_718_96073.0x0.jpg",
+      "image": "https://s2.showstart.com/img/2026/1217/15/00/a4c3c5d795bd453c801078aea33238aa_1280_2275_572320.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1215/10/00/486216218c824c12ad3819e0441d6990_1600_718_96073.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1217/16/00/6339dd6b0d464d0a0a65bc53f34f9e78_1280_12038_1639798.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1211/18/30/9e3f247c35fe4a19b16a8ead6d3d76cf_4500_32156_6294121.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/318379",
-      "source": "秀动 ShowStart",
-      "popularity": 92,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_ad1c907585d8",
-      "artist": "沧桑CangSang",
-      "title": "[三火沧桑联合巡演]元旦专场！1.1武汉站",
-      "title_en": "",
-      "subtitle": "阵容：沧桑CangSang/三火flame/Pearbae小梨/Yugo陈纪宇 · 登陆武汉 不晚InTimeLive（汉阳造店），秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "武汉",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "不晚InTimeLive（汉阳造店）",
-      "address": "武汉 · 不晚InTimeLive（汉阳造店）",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥198起",
-      "support": "三火flame / Pearbae小梨 / Yugo陈纪宇",
-      "image": "https://s2.showstart.com/img/2026/1207/21/00/4ce2d3d71a1a7cdfe650983072f6d2c5_1332_12997_10281863.0x0.jpg",
-      "url": "https://www.showstart.com/event/314374",
       "source": "秀动 ShowStart",
       "popularity": 92,
       "featured": false,
@@ -622,8 +980,55 @@
       "status_label": "在售",
       "price_range": "¥0",
       "support": "老紫是Luckyboi / 泰格西 / DD Ma Shawty / ASH-1",
-      "image": "https://s2.showstart.com/img/2026/1209/19/30/f3263e19f9664487ad2db01b45249bb3_1200_5291_5859296.0x0.jpg",
+      "image": "https://s2.showstart.com/img/2026/1209/19/30/b910c9e435e124f0d97d3dadaf14a0f0_1200_1600_428496.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1209/19/30/f3263e19f9664487ad2db01b45249bb3_1200_5291_5859296.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/318189",
+      "source": "秀动 ShowStart",
+      "popularity": 92,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_ad1c907585d8",
+      "artist": "沧桑CangSang",
+      "title": "[三火沧桑联合巡演]元旦专场！1.1武汉站",
+      "title_en": "",
+      "subtitle": "阵容：沧桑CangSang/三火flame/Pearbae小梨/Yugo陈纪宇 · 登陆武汉 不晚InTimeLive（汉阳造店），秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-01",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-01 20:00 (北京时间)",
+      "city": "武汉",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "不晚InTimeLive（汉阳造店）",
+      "address": "武汉 · 不晚InTimeLive（汉阳造店）",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥198起",
+      "support": "三火flame / Pearbae小梨 / Yugo陈纪宇",
+      "image": "https://s2.showstart.com/img/2026/1029/03/00/e9a06c18b894f34ecc83ae50406299d5_3392_5056_10187167.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1207/21/00/4ce2d3d71a1a7cdfe650983072f6d2c5_1332_12997_10281863.0x0.jpg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/314374",
       "source": "秀动 ShowStart",
       "popularity": 92,
       "featured": false,
@@ -653,7 +1058,19 @@
       "status_label": "在售",
       "price_range": "¥68起",
       "support": "FAKE持续输出",
-      "image": "",
+      "image": "https://s2.showstart.com/img/2026/1208/18/00/93d13c546813b44c57e16654c71c237a_1080_1920_1664069.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "粉丝进群：Ohhh-979"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1208/18/00/93d13c546813b44c57e16654c71c237a_1080_1920_1664069.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/318090",
       "source": "秀动 ShowStart",
       "popularity": 82,
@@ -684,7 +1101,19 @@
       "status_label": "在售",
       "price_range": "¥47起",
       "support": "",
-      "image": "",
+      "image": "https://s2.showstart.com/img/2026/1103/17/30/04b6fa7f8d394d7327f7c116f7ae698f_1020_1360_408048.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1104/21/30/bb58d082b354e1909f6ad4797dc4e6c7_2398_15450_3779426.0x0.jpg"
+        },
+        {
+          "type": "text",
+          "content": "本次活动场地为livehouse，文化演出场所，未成年可入场观演。未成年观众一经购票即代表取得监护人同意。"
+        }
+      ],
       "url": "https://www.showstart.com/event/314938",
       "source": "秀动 ShowStart",
       "popularity": 82,
@@ -697,7 +1126,7 @@
       "title": "街头fortune说唱派对元旦特别版番茄花专场北京站(丘比特主题巡演) | 嘉宾黄格雷&尹伟泽",
       "title_en": "",
       "subtitle": "阵容：DJLP/黄格雷/尹伟泽/野毛/3anDu · 登陆北京 MAO Livehouse北京（东郎店），秀动官方在线售票。",
-      "venue_note": "国内极具代表性的连锁 Livehouse 品牌，声场与灯光配置稳定，说唱专场密集。",
+      "venue_note": "",
       "date": "2027-01-01",
       "end_date": "",
       "time": "19:30",
@@ -715,7 +1144,39 @@
       "status_label": "在售",
       "price_range": "¥98起",
       "support": "黄格雷 / 尹伟泽 / 野毛 / 3anDu",
-      "image": "",
+      "image": "https://s2.showstart.com/img/2026/1130/22/30/b36d0e97b45033215297bdae1128f6d1_1920_2717_2768554.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "街头fortune说唱派对1月1日降临北京，我们将携手黄格雷&尹伟泽带来元旦特别版番茄花专场！\n说唱是送给所有街头孩子的礼物，感谢大家关注街头fortune说唱派对。\nfortune是财富、好运的意思，希望我们都可以在街头富起来，耍起来！\n不多说了，现场见，燥候！！！\n更多行程安排/活动详情/群聊资讯/请添加官方小助手\n微信：Losty1314"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1130/22/30/b36d0e97b45033215297bdae1128f6d1_1920_2717_2768554.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1130/22/30/156d86a6cd1fdbe4202074c93b47493a_1280_1812_263692.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1130/22/30/79cdafae0ed2884d509bee0801f845ef_1280_1812_228813.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1130/22/30/c9a1fcb7b72c9a440a251c2c81a4c5eb_1280_1812_221715.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1130/22/30/1601a5b7475fd2547f1951a5454b68a4_1920_2717_2405782.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1223/00/00/bb9d2479a4453b52908cab7e93750aad_1920_2717_2509290.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/317351",
       "source": "秀动 ShowStart",
       "popularity": 82,
@@ -746,7 +1207,31 @@
       "status_label": "在售",
       "price_range": "¥58起",
       "support": "岳子鸣ZominY / 简神GUK",
-      "image": "",
+      "image": "https://s2.showstart.com/img/2026/1202/14/00/6b56fcde76dd6c2aedd0d353257cb341_519_779_917844.0x0.png",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1030/12/30/7f3ec8f577a924cd33f59d55105ceaae_1024_1536_2267560.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1030/12/30/1bba3a5de8b6f8d8d39eec87cb1787eb_1024_1536_2712415.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1030/12/30/acd39eafae8cd9d93945b287136182ab_1024_1536_380193.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1115/02/00/e3b0f020edba377edb59149602746803_1024_1536_2749874.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1030/13/30/e35c12ec317ac5bc4e82126b69c77079_1024_1536_2875458.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/314516",
       "source": "秀动 ShowStart",
       "popularity": 82,
@@ -777,7 +1262,27 @@
       "status_label": "在售",
       "price_range": "¥180起",
       "support": "",
-      "image": "",
+      "image": "https://s2.showstart.com/img/2026/1122/18/00/1c656156ccca41ac982ca2a047faa87f_1079_1344_278756.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1110/21/00/196892dec265476b3f46efb1b9ef817d_3277_4096_8991198.0x0.jpg"
+        },
+        {
+          "type": "text",
+          "content": "【票务信息】\nVIP票：260元 (提前进场+签名海报+1v1合影)\n普通票：180元\n【时间地点】\n场地: MAOLIVEHOUSE成都（二号馆）\n场址: 四川省成都市成华区仙韵四路1号量子介2号楼1层\n【进场安排】(暂定)\n19:00-19:30 VIP入场\n19:30-20:00 普票入场\n【演出安排】\n19:00-20:00 DJ SET热场\n20:00-22:00 演出\n22:00 演出结束清场\n（以上具体时间以现场执行为准）\n演出清场结束后，VIP票观众重新排队入场，持VIP票合影签售领周边。\n🎫票务信息：\n*本次演出官方购票渠道为【秀动】，请已购票的观众携带电子票二维码依次有序排队兑票 截图、共享屏幕、短信链接等方式将不予验票\n*请大家认准官方票务平台，切勿通过其他第三方渠道购票，以免遭受财产损失；\n*购票网站不支持退换 场地及主办没有任何亲属票 员工票出售 均为诈骗\n*二手票请谨慎购买 避免造成不必要的财产损失\n【艺人介绍】"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1110/21/00/ef87b562e9e2aa43d89d3fdfd65c6fa9_5584_7440_10189488.0x0.jpg"
+        },
+        {
+          "type": "text",
+          "content": "🔥 北京地下声浪：#MISTERK 强势登场\nMISTERK来自北京的地下独立音乐人、亚文化说唱歌手，同时身兼混音师、制作人，并为国家十级打击乐演奏家；亦为 Anime Slayer 厂牌主理人。代表作品包含《没关系》《我撕裂我的身体》《Soul》《Deadstar》《弃子》《Sakana》等，于网易云累积近百首 999+ 评论作品。\nMISTERK已建立鲜明且具辨识度的品牌认知，其作品常带有实验性与情绪张力，例如《我撕裂我的身体》以强烈节奏与意识流式歌词，呈现对自我认知的探索，打破主流音乐框架，吸引追求个性化表达的年轻听众。\n他也是国内较早尝试并推动「二次元说唱」的音乐人之一，将 Cloud Rap、EMO、Trap 等元素融合，塑造出带有强烈蒸汽波与动漫氛围的说唱声响。其音乐演变上，早期更偏二次元与 emo 的人声处理与伴奏质感；创立 Anime Slayer 后走向更成熟的厂牌化与风格拓展，仍以二次元为核心，并融入Pop Punk, Rage 等声响取向；部分作品（如《CIALLO WORLD》《恋爱游戏》《WITHER AND FALL》）亦尝试 Pluggnb，结合 Plugg 的 808 鼓组与 R&B 旋律，使整体更具氛围感与旋律性。"
+        }
+      ],
       "url": "https://www.showstart.com/event/315617",
       "source": "秀动 ShowStart",
       "popularity": 82,
@@ -789,8 +1294,8 @@
       "artist": "陈近南",
       "title": "陈近南广州专场·新年巴士篇",
       "title_en": "",
-      "subtitle": "阵容：陈近南/ZesT小天/叶晓粤(Ayuko)/Mc脏脏/Sammun邓森/陈峥嵘rAnking · 登陆广州 SDlivehouse(北场馆），秀动官方在线售票。",
-      "venue_note": "广州知名老牌 Livehouse，华南说唱现场与巡演核心阵地。",
+      "subtitle": "阵容：陈近南/ZesT小天/叶晓粤(Ayuko)/Sammun邓森/陈峥嵘rAnking · 登陆广州 SDlivehouse(北场馆），秀动官方在线售票。",
+      "venue_note": "",
       "date": "2027-01-01",
       "end_date": "",
       "time": "20:00",
@@ -807,40 +1312,33 @@
       "status": "onsale",
       "status_label": "在售",
       "price_range": "¥150起",
-      "support": "ZesT小天 / 叶晓粤(Ayuko) / Mc脏脏 / Sammun邓森",
-      "image": "",
+      "support": "ZesT小天 / 叶晓粤(Ayuko) / Sammun邓森 / 陈峥嵘rAnking",
+      "image": "https://s2.showstart.com/img/2026/1127/22/00/ff0ff98d081f5ebdb60528053a66a349_1467_1961_3883589.0x0.png",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "🎆\n上一站，「生活巴士」在成都慢慢晃过。\n秋风、好友、不赶时间的下午，都留在那段旅程。\n车没停，奔赴下一站。🚌\n这一站是「新年巴士」\n2027.1.1 元旦 广州发车\n-\n陈近南 2027 首场演出\n载着一整年的故事奔赴新年，音乐还在，\n这一站迎来新的朋友，在广州开启 2027 第一天。\n-\n新年巴士 驶来🚌"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1201/12/00/1bd1fa0e5887b8b88febe9c24b266427_900_1787_2916881.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1228/20/00/19c2fdaa84a5b6e0714c0ab3db38aad5_900_2227_3452011.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1201/12/00/f6a9511ec1b4f87d3c1281903f6fedce_900_2174_3485910.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1201/12/00/e6b41473b6adf6700a62a171eaabe57d_900_2627_4182028.0x0.png"
+        }
+      ],
       "url": "https://www.showstart.com/event/317122",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_da1bdaff0ca8",
-      "artist": "愚月FoolMoon",
-      "title": "愚月FoolMoon & 江上青山JasonYama 葱头新年限定特别专场",
-      "title_en": "",
-      "subtitle": "阵容：愚月FoolMoon/江上青山JasonYama · 登陆郑州 onion葱头俱乐部，秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "郑州",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "onion葱头俱乐部",
-      "address": "郑州 · onion葱头俱乐部",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥168起",
-      "support": "江上青山JasonYama",
-      "image": "",
-      "url": "https://www.showstart.com/event/317241",
       "source": "秀动 ShowStart",
       "popularity": 82,
       "featured": false,
@@ -870,8 +1368,55 @@
       "status_label": "在售",
       "price_range": "¥168起",
       "support": "delphia！ / Taco",
-      "image": "",
+      "image": "https://s2.showstart.com/img/2026/1128/18/00/35bc8dfd7ea8dedc6b592f2f92cbc551_1200_1600_5208501.0x0.png",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "in55!w! Tour\nin55!w!，是 I Miss You 的另一种写法。\n这次巡演，TACO 将带来同名专辑《in55!w!》中的作品，以及过去的经典作品和未发布的新歌。\n这四年里，生活让 TACO 变得更加敏感，也更容易感到孤独。有些情绪难以解释，有些想念也不知道该如何表达。这些经历最终成为了《in55!w!》的创作起点。\n在这张专辑里，TACO 与制作人们将真实的情绪融入歌词、旋律、节奏与音色之中。不同的声音质感与编曲层次相互交织，让情绪不只停留在文字里，也成为一种可以被听见、被感受到的音乐表达。\n这是一张很私人的专辑。TACO 只是尽可能诚实地记录自己的感受，却也希望这些音乐能够走进更多人的生活。\n因为音乐的意义，从来不只有创作者赋予它的部分。你可以在一段旋律里想起某个人，在一句歌词里找到自己的影子，也可以单纯享受节奏与声音带来的感受。它或许无法解决生活中的问题，却能在某些时刻给予陪伴，让原本难以表达的情绪找到出口。\n这一次，这些作品将从录音室走向舞台。人声、鼓点、低频与旋律将在现场交汇，让每个人都能以自己的方式感受音乐，也让原本私人的表达，成为许多人共同拥有的瞬间。\n希望在这里，你可以暂时放下生活里的伪装，好好享受音乐，享受当下。\nin55!w! Tour，我们现场见。"
+        }
+      ],
       "url": "https://www.showstart.com/event/317219",
+      "source": "秀动 ShowStart",
+      "popularity": 82,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_da1bdaff0ca8",
+      "artist": "愚月FoolMoon",
+      "title": "愚月FoolMoon & 江上青山JasonYama 葱头新年限定特别专场",
+      "title_en": "",
+      "subtitle": "阵容：愚月FoolMoon/江上青山JasonYama · 登陆郑州 onion葱头俱乐部，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-01",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-01 20:00 (北京时间)",
+      "city": "郑州",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "onion葱头俱乐部",
+      "address": "郑州 · onion葱头俱乐部",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥168起",
+      "support": "江上青山JasonYama",
+      "image": "https://s2.showstart.com/img/2026/1203/20/30/02bac2122b30e5a4d0d51507444bb980_1021_1361_2778675.0x0.png",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1203/22/30/51cab2dba7526a84b8b717ce824b910a_1206_14817_2806166.0x0.jpg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/317241",
       "source": "秀动 ShowStart",
       "popularity": 82,
       "featured": false,
@@ -901,7 +1446,15 @@
       "status_label": "在售",
       "price_range": "¥248起",
       "support": "罗言 / 出来玩ER",
-      "image": "",
+      "image": "https://s2.showstart.com/img/2026/1124/23/00/be9727b6d39f1f78c827e26600153f6f_3000_4000_5596192.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "罗言 & LSGCsikoriot四口-出来玩ER冬季专场南京站\n添加官方微信(微信号:chulaiwaner08)\n进入官方演出微信粉丝群\n参与抽奖活动得 VIP 门票/亲签海报/艺人专辑"
+        }
+      ],
       "url": "https://www.showstart.com/event/316597",
       "source": "秀动 ShowStart",
       "popularity": 82,
@@ -932,7 +1485,59 @@
       "status_label": "在售",
       "price_range": "¥88起",
       "support": "WinkoRadio / Babyrolly苏天羿 / 空虚大人 / YC Scott",
-      "image": "",
+      "image": "https://s2.showstart.com/img/2026/1202/13/30/0c6ab8f317c32ed8df18c72b04fa7a99_3114_3840_9479841.0x0.png",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1202/13/30/0c6ab8f317c32ed8df18c72b04fa7a99_3114_3840_9479841.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1204/17/00/f0d4537615f19df2eab2b625c3299882_1280_1944_245679.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1202/13/30/afaf2d358836183e43e39bc0d1d5313f_1280_1710_229133.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1202/13/30/9c5ac712e7788e5328be648a8d41542b_1280_1710_220662.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1202/13/30/c217bf636f2fe1f85134191977e8f0bd_1280_1710_232214.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1202/13/30/ea61ccedcc4cc8cddef601e6c1fb3efa_1280_1710_208471.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1202/13/30/0d90f3e3c37adf0d6777df491d556a84_1280_1710_233413.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1202/13/30/7638aec686b404e9f4ce9a7ac3bb7270_1280_1709_284090.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1202/13/30/50b6adb9a31a82251f9a02f828925da7_1280_1709_305011.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1202/13/30/65a6890ce4e66b581484e8ebbaa783d5_1280_1709_295905.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1202/13/30/efe5148461ef4beb7b9c607bca1e33c1_1280_1709_291529.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1202/13/30/1bb0f0c4964418bd62f83d3014a74dfc_1280_1710_211490.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/317505",
       "source": "秀动 ShowStart",
       "popularity": 82,
@@ -963,39 +1568,20 @@
       "status_label": "在售",
       "price_range": "¥128起",
       "support": "",
-      "image": "",
+      "image": "https://s2.showstart.com/img/2026/1112/19/30/77cd0b4d091e8e283291e83ad1097e8a_1036_1554_1375339.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "小艾斯《我不能回家》专辑全国巡演\n演出开始时间：晚上八点\nVIP进场时间19：00\n普票进场时间19：30\nVIP权益：提前进场，演出结束后合影/签海报"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1112/19/30/77cd0b4d091e8e283291e83ad1097e8a_1036_1554_1375339.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/315876",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_7772ca9ee926",
-      "artist": "舒灏Orenda",
-      "title": "舒灏Orenda 「剖开自己给你看」2026 Tour 苏州收官站",
-      "title_en": "",
-      "subtitle": "阵容：舒灏Orenda · 登陆苏州 山丘livehouse红唐店，秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "苏州",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "山丘livehouse红唐店",
-      "address": "苏州 · 山丘livehouse红唐店",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥188起",
-      "support": "",
-      "image": "",
-      "url": "https://www.showstart.com/event/318318",
       "source": "秀动 ShowStart",
       "popularity": 82,
       "featured": false,
@@ -1026,6 +1612,30 @@
       "price_range": "¥180起",
       "support": "刺猬Hedgehog / 痛仰 / 麻园诗人 / 双子座",
       "image": "https://s2.showstart.com/img/2026/1218/12/30/87fe14f673494c2af53b3ad552ca0ae2_961_1291_1157753.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1218/12/30/87fe14f673494c2af53b3ad552ca0ae2_961_1291_1157753.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1218/13/00/02dfbb78e910d4bf923e55f6d5322056_1280_7513_939976.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1221/15/00/dae0eaa2c91e42f181ab982e14d598d3_1280_3333_498837.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1218/13/00/a37d2d047e8417556a72a0e0bbbf45da_1280_3684_488856.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1218/13/00/7918b320a968c9059e20bf1f2a3f30e2_1280_2531_355371.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/318362",
       "source": "秀动 ShowStart",
       "popularity": 92,
@@ -1056,7 +1666,59 @@
       "status_label": "在售",
       "price_range": "¥399起",
       "support": "艾热 / 银河快递（GalaxyExpress） / 门尼",
-      "image": "https://s2.showstart.com/img/2026/1209/11/30/b008507451534864b77bf093e4cf03f9_674_1058_231422.0x0.png",
+      "image": "https://s2.showstart.com/img/2026/1201/10/30/44a3646eefaf50f4f9141d907fd04469_1280_1707_179831.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1209/11/30/b008507451534864b77bf093e4cf03f9_674_1058_231422.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1209/11/30/03d5c99456cc40cbbf1ee3674aa71066_620_900_217257.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1209/12/00/a0ebba106c8a407087b29d5a012ed261_2250_4000_6283302.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1209/12/00/6e179f4a06ed46ab9351d21e72539704_1125_11543_4997140.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1206/10/00/dbef4bbd8df5496ca09c63b071e774d0_1125_17996_7944197.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1201/11/00/c4058982a9808eaf26a57f88ae05eb14_1500_1564_387577.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1201/11/00/8751795298ddbbf67055699b52db3907_1500_1226_318798.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1201/11/00/376f9ab1f80f158fd50cf7ad9d7ca64e_1500_602_111000.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1201/11/00/0f2a0295599fc266498cfa0b6ff378c8_1500_1485_269181.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1201/11/00/f4200cec89275a077fbbccc9a511cbd5_1500_1464_266094.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1201/11/00/1dd9c633526340a26a852b438a41ff40_1500_1256_241187.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1201/11/00/6f72458ba5f5a9387632b41f76c249d6_1500_2219_445333.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/317367",
       "source": "秀动 ShowStart",
       "popularity": 92,
@@ -1087,7 +1749,19 @@
       "status_label": "在售",
       "price_range": "¥398起",
       "support": "DD Ma Shawty / 刀脚 / 迪诺Dinosuperfast / YoungCashJason",
-      "image": "https://s2.showstart.com/img/2026/1204/16/30/2314247e75cbc3c74116282c362730d3_738_11249_6439794.0x0.jpg",
+      "image": "https://s2.showstart.com/img/2026/1204/16/30/384808319b379370fc40d9d3bbda3525_1500_2500_6307702.0x0.png",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "连麻SWIMMING&刀脚&Youngcashjason&DDmashawty&迪诺哥\n鲁TRAP新年特别企划—《羁绊》\n五组艺人均有合作舞台\n参与转发活动得新年红包/亲签海报/艺人演出周边"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1204/16/30/2314247e75cbc3c74116282c362730d3_738_11249_6439794.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/317061",
       "source": "秀动 ShowStart",
       "popularity": 92,
@@ -1118,7 +1792,23 @@
       "status_label": "在售",
       "price_range": "¥238起",
       "support": "张方钊 / BOBBYNOPEACE",
-      "image": "https://s2.showstart.com/img/2026/1127/14/00/2425eed56a2f781552b68c19757f40d1_558_4096_3295595.0x0.jpg",
+      "image": "https://s2.showstart.com/img/2026/1127/14/30/a428050fcbe0d07df8846f30096b8754_957_1280_791060.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1127/14/00/2425eed56a2f781552b68c19757f40d1_558_4096_3295595.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1211/11/00/f72d49316e28ab4730d3bcc6011d6a51_5176_6918_7514014.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1211/11/00/0ba18c547cfdd76962fcf7e88f36f9dd_5176_6918_7523012.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/317097",
       "source": "秀动 ShowStart",
       "popularity": 92,
@@ -1150,6 +1840,30 @@
       "price_range": "¥298起",
       "support": "华云龙KLE / LSGCsikoriot四口 / 罗言 / 北星Tec9",
       "image": "https://s2.showstart.com/img/2026/1127/19/30/1330d41cdce8c60d21332a5766128ff6_1280_1920_460669.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1127/19/30/1330d41cdce8c60d21332a5766128ff6_1280_1920_460669.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1127/19/30/75ca08bd3983de15fbf8e8c3d5afd37c_1280_1920_494599.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1127/19/30/ec79d54f582365ea42f641b6fbc49ed0_1280_1920_480288.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1127/19/30/5a3172d25153b3a68cd6c8f1ec99386b_1280_1920_504213.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1127/19/30/ba4ac8e3e835d7b603396e067534376a_1280_1920_472253.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/317150",
       "source": "秀动 ShowStart",
       "popularity": 92,
@@ -1180,7 +1894,19 @@
       "status_label": "在售",
       "price_range": "¥158起",
       "support": "",
-      "image": "https://s2.showstart.com/img/2026/1210/19/00/257d51b448f44881a9f83501cee36e9a_3000_4213_6801242.0x0.jpg",
+      "image": "https://s2.showstart.com/img/2026/1110/14/30/1526177d842f8a91f4b0b86a716e1517_3000_4213_9291682.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1210/19/00/257d51b448f44881a9f83501cee36e9a_3000_4213_6801242.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1110/14/00/829982187122ef1617b71cd10e6dcfd6_1080_5793_5151980.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/315517",
       "source": "秀动 ShowStart",
       "popularity": 92,
@@ -1211,7 +1937,10 @@
       "status_label": "在售",
       "price_range": "$52 起",
       "support": "",
-      "image": "",
+      "image": "https://cdn-images.dzcdn.net/images/artist/bced5c497aa9cdb9d5fe530b7e89543b/1000x1000-000000-80-0-0.jpg",
+      "image_kind": "artist",
+      "tour_poster": "",
+      "detail_blocks": [],
       "url": "https://www.ticketmaster.com/discover/concerts?classificationId=KnvZfZ7vAv1",
       "source": "Ticketmaster US",
       "popularity": 86,
@@ -1243,6 +1972,22 @@
       "price_range": "¥158起",
       "support": "虎哥 / 周乘羽 / Saber徐天知",
       "image": "https://s2.showstart.com/img/2026/1224/18/00/58060ccbc2085c4559ff6de1adf930d9_3508_4961_2990451.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1224/18/00/58060ccbc2085c4559ff6de1adf930d9_3508_4961_2990451.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1013/17/30/cf8f03bfa62340c1a501553235bb3533_1080_2883_2400833.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1224/18/00/fa87115e7ef9ab44d6d3322d8f8ea998_2481_3508_2657813.0x0.jpg"
+        }
+      ],
       "url": "https://www.showstart.com/event/319290",
       "source": "秀动 ShowStart",
       "popularity": 92,
@@ -1255,7 +2000,7 @@
       "title": "HIERO DAY L.A. 2027",
       "title_en": "HIERO DAY L.A. 2027",
       "subtitle": "西海岸传奇厂牌 Hieroglyphics 洛杉矶年度音乐节特别场，Souls of Mischief 等核心成员齐聚好莱坞。",
-      "venue_note": "洛杉矶好莱坞日落大道传奇演出厅，西海岸说唱厂牌专场常客。",
+      "venue_note": "",
       "date": "2027-01-03",
       "end_date": "",
       "time": "18:00",
@@ -1273,7 +2018,15 @@
       "status_label": "在售",
       "price_range": "$45 起",
       "support": "Souls of Mischief & Friends",
-      "image": "",
+      "image": "https://www.fusicology.com/wp-content/uploads/2026/11/Static_Social-Instagram_1080x1080_HieroDay_L.A_Regional_HollywoodPalladium_0830.jpg",
+      "image_kind": "poster",
+      "tour_poster": "https://www.fusicology.com/wp-content/uploads/2026/11/Static_Social-Instagram_1080x1080_HieroDay_L.A_Regional_HollywoodPalladium_0830.jpg",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "西海岸地下说唱传奇厂牌 Hieroglyphics 携 Souls of Mischief 与特邀阵容（Lupe Fiasco、Goapele 等）于 2027 年 1 月 3 日在好莱坞 Hollywood Palladium 举办年度音乐节特别场 HIERO DAY L.A. 2027。"
+        }
+      ],
       "url": "https://www.ticketmaster.com/discover/los-angeles?categoryId=KZFzniwnSyZfZ7v7nJ&classificationId=KnvZfZ7vAv1",
       "source": "Ticketmaster US",
       "popularity": 82,
@@ -1304,7 +2057,23 @@
       "status_label": "火热在售",
       "price_range": "£38 起",
       "support": "",
-      "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2022/10/Isaiah-Rashad-Guide.avif",
+      "image": "https://static.pollstar.com/wp-content/uploads/2026/09/FINAL-Lil-Sunny-TST-scaled.jpg",
+      "image_kind": "poster",
+      "tour_poster": "https://static.pollstar.com/wp-content/uploads/2026/09/FINAL-Lil-Sunny-TST-scaled.jpg",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "TDE 核心成员 Isaiah Rashad 携《Lil Sunny's Awful Road Trip》世界巡演第二阶段登陆英国与欧洲，纪念白金专辑《The Sun's Tirade》十周年并献唱第三张录音室专辑《It's Been Awful》曲目。英国站含曼彻斯特 O2 Ritz（1月13日）、伦敦 O2 Forum Kentish Town（1月14日），随后转战阿姆斯特丹、巴黎、柏林等地。"
+        },
+        {
+          "type": "text",
+          "content": "TDE 实力派说唱歌手英国专场巡演（伦敦 O2 Forum Kentish Town / 曼彻斯特 O2 Ritz），献唱经典神专曲目。"
+        },
+        {
+          "type": "text",
+          "content": "Rapper Isaiah Rashad returns with leg two of his “Lil Sunny’s Awful Road Trip” World Tour, supporting his critically acclaimed third studio album, “It’s Been Awful”."
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/isaiah-rashad-tickets/artist/1746895",
       "source": "Ticketmaster UK",
       "popularity": 93,
@@ -1317,7 +2086,7 @@
       "title": "The Roots 芝加哥全编制乐队专场",
       "title_en": "The Roots",
       "subtitle": "费城殿堂级 Hip-Hop 现场乐队，Black Thought 与 Questlove 领衔登陆芝加哥人气新地标 The Salt Shed。",
-      "venue_note": "芝加哥由百年盐仓改造的人气新地标场馆，工业风空间与顶级音响配置。",
+      "venue_note": "",
       "date": "2027-01-15",
       "end_date": "",
       "time": "20:00",
@@ -1335,7 +2104,10 @@
       "status_label": "在售",
       "price_range": "$58 起",
       "support": "Full Live Band",
-      "image": "",
+      "image": "https://cdn-images.dzcdn.net/images/artist/291cb4ff470e4ecbb8dabf915f07ab9e/1000x1000-000000-80-0-0.jpg",
+      "image_kind": "artist",
+      "tour_poster": "",
+      "detail_blocks": [],
       "url": "https://www.ticketmaster.com/discover/chicago?categoryId=KZFzniwnSyZfZ7v7nJ&classificationId=KnvZfZ7vAv1",
       "source": "Ticketmaster US",
       "popularity": 92,
@@ -1366,7 +2138,23 @@
       "status_label": "在售",
       "price_range": "£36 起",
       "support": "",
-      "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2024/06/740x740_SAINT-LEVANT_1410.jpg",
+      "image": "https://images.bubbleup.com/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_saintlevant_2026_national_1783636571.jpg",
+      "image_kind": "poster",
+      "tour_poster": "https://images.bubbleup.com/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_saintlevant_2026_national_1783636571.jpg",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "多语种说唱新锐 Saint Levant 展开《AFANDI WORLD TOUR 2027》全球巡演，登陆伦敦 Eventim Apollo、曼彻斯特 O2 Victoria Warehouse 及欧美多座核心城市。"
+        },
+        {
+          "type": "text",
+          "content": "多语种跨界说唱新锐 AFANDI WORLD TOUR 登陆伦敦 Eventim Apollo 与曼彻斯特 O2 Victoria Warehouse。"
+        },
+        {
+          "type": "text",
+          "content": "Saint Levant heads out on the ‘Afandi World Tour’ next year, coming to the UK in Jan 2027."
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/saint-levant-tickets/artist/5410266",
       "source": "Ticketmaster UK",
       "popularity": 88,
@@ -1397,7 +2185,10 @@
       "status_label": "在售",
       "price_range": "$45 起",
       "support": "",
-      "image": "",
+      "image": "https://cdn-images.dzcdn.net/images/artist/5b4a7d84536a2f0edde7eca15469057d/1000x1000-000000-80-0-0.jpg",
+      "image_kind": "artist",
+      "tour_poster": "",
+      "detail_blocks": [],
       "url": "https://www.ticketmaster.com/discover/philadelphia?categoryId=KZFzniwnSyZfZ7v7nJ&classificationId=KnvZfZ7vAv1",
       "source": "Ticketmaster US",
       "popularity": 87,
@@ -1428,7 +2219,23 @@
       "status_label": "火热在售",
       "price_range": "£55 起",
       "support": "Cash Cobain",
-      "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2024/02/A-Boogie-Wit-Da-Hoodie.avif",
+      "image": "https://brightonandsoutheastmusic.uk/wp-content/uploads/2026/12/A-Boogie-Wit-Da-Hoodie-1440x810-Wembley-c2ce84b772.jpg",
+      "image_kind": "poster",
+      "tour_poster": "https://brightonandsoutheastmusic.uk/wp-content/uploads/2026/12/A-Boogie-Wit-Da-Hoodie-1440x810-Wembley-c2ce84b772.jpg",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "纽约旋律说唱代表庆祝首张经典专辑《Artist》发行十周年，携特邀嘉宾 Cash Cobain 展开英国大型体育馆巡演：1月27日伦敦 The O2、1月29日/31日曼彻斯特 Co-op Live、2月2日伦敦 OVO Arena Wembley。"
+        },
+        {
+          "type": "text",
+          "content": "纽约布朗克斯旋律说唱代表庆祝首专《Artist》十周年英国巡演，特邀 Cash Cobain 助阵伦敦 The O2 与曼彻斯特 Co-op Live。"
+        },
+        {
+          "type": "text",
+          "content": "See the NYC rapper on tour in 2027 as he celebrates 10 years of his debut album, Artist , with support from Cash Cobain."
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/a-boogie-wit-da-hoodie-tickets/artist/2282847",
       "source": "Ticketmaster UK",
       "popularity": 97,
@@ -1460,6 +2267,14 @@
       "price_range": "以票务页为准",
       "support": "",
       "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2026/11/Cash-Cobain.png",
+      "image_kind": "artist",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "The melodic drill rapper will support A Boogie Wit Da Hoodie on the UK leg of his 10 Years of Artist tour – get tickets now."
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/cash-cobain-tickets/artist/5449482",
       "source": "Ticketmaster UK",
       "popularity": 80,
@@ -1491,6 +2306,14 @@
       "price_range": "以票务页为准",
       "support": "",
       "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2026/10/Ceebo-Hip-Hop-Guide.jpg",
+      "image_kind": "artist",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "The London rapper will embark on his “Bloccstar” tour in January – tickets are on sale now."
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/ceebo-tickets/artist/5653743",
       "source": "Ticketmaster UK",
       "popularity": 80,
@@ -1521,7 +2344,23 @@
       "status_label": "火热在售",
       "price_range": "£40 起",
       "support": "Smoke DZA, Brother Tom Sos",
-      "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2026/10/Westside-Gunn.jpg",
+      "image": "https://www.latfro.com/__l5e/assets-v1/5d6fba51-58f7-44ae-a96a-90c760334c09/wsg-share.jpg",
+      "image_kind": "poster",
+      "tour_poster": "https://www.latfro.com/__l5e/assets-v1/5d6fba51-58f7-44ae-a96a-90c760334c09/wsg-share.jpg",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "Griselda 厂牌主理人携新专辑《HEELMATIC》回归欧洲与英国，开启《HEEL THE WORLD TOUR 2: STILL HEALING!》巡演，特邀 Smoke DZA、Feed The Family、Brother Tom SOS 与 DJ Relly Rell 助阵。主要站次包含布里斯托 O2 Academy（2月2日）、伯明翰 O2 Institute（2月3日）、格拉斯哥 SWG3（2月5日）、都柏林 Vicar Street（2月8日）以及苏黎世、慕尼黑、柏林、华沙、斯德哥尔摩等欧洲多城。"
+        },
+        {
+          "type": "text",
+          "content": "Griselda 厂牌核心人物携新专辑《HEELMATIC》登陆英国，特邀 Smoke DZA、Brother Tom Sos 与 DJ RellyRell 同台。"
+        },
+        {
+          "type": "text",
+          "content": "Known for his expansive catalogue of mixtapes that date back to 2005, Westside Gunn brings his raw, unfiltered brand of rap and hip hop to the UK for “Heel The World Tour 2: Still Heeling” in 2027. Tickets are on sale now."
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/westside-gunn-tickets/artist/5241422",
       "source": "Ticketmaster UK",
       "popularity": 96,
@@ -1553,6 +2392,18 @@
       "price_range": "£28 起",
       "support": "",
       "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2026/11/Sampa-The-Great.jpg",
+      "image_kind": "artist",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "赞比亚裔澳洲说唱才女领衔伦敦 Village Underground 专场，融合非洲律动与意识说唱。"
+        },
+        {
+          "type": "text",
+          "content": "The Zambian-born Australian-based rapper will headline Village Underground in February 2027 – tickets are on sale now."
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/sampa-the-great-tickets/artist/5239860",
       "source": "Ticketmaster UK",
       "popularity": 83,
@@ -1584,6 +2435,18 @@
       "price_range": "£34 起",
       "support": "",
       "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2024/07/740x740_JPEGMAFIA_0909.jpg",
+      "image_kind": "artist",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "实验说唱鬼才 JPEGMAFIA 带来 2027「Experimental Rap」英国巡演，以极致工业失真鼓点与高能现场著称。"
+        },
+        {
+          "type": "text",
+          "content": "JPEGMAFIA brings the ‘Experimental Rap Tour 2027’ to the UK in February"
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/jpegmafia-tickets/artist/5265494",
       "source": "Ticketmaster UK",
       "popularity": 94,
@@ -1615,6 +2478,18 @@
       "price_range": "£30 起",
       "support": "",
       "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2026/10/Night-Lovell.jpeg",
+      "image_kind": "artist",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "加拿大暗黑说唱代表 Night Lovell 登陆伦敦与曼彻斯特双城专场，低频暗涌现场。"
+        },
+        {
+          "type": "text",
+          "content": "Emerging as one of the premier voices in the 2010s cloud-rap era, Canadian rapper Night Lovell has made a name for himself blending horrorcore and experimental trap music. See him on his “MY BLOOD AS THE INK” tour in February 2027."
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/night-lovell-tickets/artist/2207741",
       "source": "Ticketmaster UK",
       "popularity": 85,
@@ -1645,7 +2520,23 @@
       "status_label": "在售",
       "price_range": "£48 起",
       "support": "",
-      "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2022/05/740x740_N-DUBZ_0110.jpg",
+      "image": "https://img.cooplive.com/oGE5k6ygPtdhdnOeSWN7IawTVnEE4DYBauGNNT9JFoo/c:4805:2702:fp:0.5:0.33/s:1920:1080:1/aHR0cHM6Ly93d3cuY29vcGxpdmUuY29tLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWc0MDEwX29yaWcuanBn",
+      "image_kind": "poster",
+      "tour_poster": "https://img.cooplive.com/oGE5k6ygPtdhdnOeSWN7IawTVnEE4DYBauGNNT9JFoo/c:4805:2702:fp:0.5:0.33/s:1920:1080:1/aHR0cHM6Ly93d3cuY29vcGxpdmUuY29tLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWc0MDEwX29yaWcuanBn",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "英国标志性 Hip-Hop / Grime 三人组 N-Dubz 开启《The Legacy Tour 2027》全英 360° 体育馆巡演，登陆伦敦 The O2 与曼彻斯特 Co-op Live 等万人场馆。"
+        },
+        {
+          "type": "text",
+          "content": "英国经典 Hip-Hop / Grime 组合 N-Dubz 开启 2027《The Legacy Tour》全英体育馆巡演（含伦敦 The O2、曼彻斯特 Co-op Live）。"
+        },
+        {
+          "type": "text",
+          "content": "N-Dubz announce huge UK arena tour celebrating two decades of hits with ‘The Legacy Tour’"
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/n-dubz-tickets/artist/45493",
       "source": "Ticketmaster UK",
       "popularity": 90,
@@ -1658,7 +2549,7 @@
       "title": "EVE · 2027 英国巡演",
       "title_en": "EVE UK Tour 2027",
       "subtitle": "费城传奇女说唱巨星 EVE 携《Scorpion》主题巡演登陆伦敦 O2 Forum Kentish Town。",
-      "venue_note": "伦敦北部老牌剧院式 Live 场馆，众多欧美说唱歌手英国巡演必经地。",
+      "venue_note": "",
       "date": "2027-03-01",
       "end_date": "",
       "time": "19:00",
@@ -1676,7 +2567,23 @@
       "status_label": "在售",
       "price_range": "£45 起",
       "support": "",
-      "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2026/04/eve_270426_740x740.png",
+      "image": "https://www.flavourmag.co.uk/wp-content/uploads/2026/04/EVE-anniversary-Tour.jpeg",
+      "image_kind": "poster",
+      "tour_poster": "https://www.flavourmag.co.uk/wp-content/uploads/2026/04/EVE-anniversary-Tour.jpeg",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "费城传奇女说唱巨星 EVE 庆祝白金代表作《Scorpion》发行 25 周年，开启首次个人英国与欧洲专场巡演（含伦敦站、阿姆斯特丹站等）。"
+        },
+        {
+          "type": "text",
+          "content": "费城传奇女说唱巨星 EVE 携《Scorpion》主题巡演登陆伦敦 O2 Forum Kentish Town。"
+        },
+        {
+          "type": "text",
+          "content": "EVE is bringing the Scorpion Tour to London in March 2027."
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/eve-tickets/artist/768687",
       "source": "Ticketmaster UK",
       "popularity": 89,
@@ -1707,7 +2614,23 @@
       "status_label": "在售",
       "price_range": "£50 起",
       "support": "",
-      "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2026/10/Sarkodie-Guide.jpg",
+      "image": "https://bizzle-entertainment.co.uk/wp-content/uploads/2026/03/o2-arena-announcement.jpg",
+      "image_kind": "poster",
+      "tour_poster": "https://bizzle-entertainment.co.uk/wp-content/uploads/2026/03/o2-arena-announcement.jpg",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "加纳说唱天王 Sarkodie 携招牌年度品牌演出《Rapperholic UK 2027》重返伦敦，于 2027 年 3 月 6 日（加纳独立 70 周年纪念日）历史性领衔伦敦 The O2 万人体育馆。"
+        },
+        {
+          "type": "text",
+          "content": "非洲说唱天王 Sarkodie 领衔伦敦 The O2 万人场馆「Rapperholic 2027」特别专场。"
+        },
+        {
+          "type": "text",
+          "content": "The Ghanaian rapper will headline the The O2 for the 2027 edition of Rapperholic for Ghana’s 70th Independence Day – see Sarkodie & Friends in March."
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/sarkodie-tickets/artist/1847435",
       "source": "Ticketmaster UK",
       "popularity": 85,
@@ -1739,6 +2662,18 @@
       "price_range": "£28 起",
       "support": "",
       "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2026/10/Pa-Salieu.avif",
+      "image_kind": "artist",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "英国考文垂 Afro-Swing 与硬核说唱实力新星 2027 英国多城巡演。"
+        },
+        {
+          "type": "text",
+          "content": "The British Gambian rapper – known for blending drill and Afroswing – joins Ezra Collective as support on their UK tour – get tickets."
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/pa-salieu-tickets/artist/5344738",
       "source": "Ticketmaster UK",
       "popularity": 84,
@@ -1770,6 +2705,14 @@
       "price_range": "以票务页为准",
       "support": "",
       "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2026/12/koffee_161226_740x740.png",
+      "image_kind": "artist",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "Koffee is heading on tour around the UK in March 2027."
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/koffee-tickets/artist/5298140",
       "source": "Ticketmaster UK",
       "popularity": 80,
@@ -1801,6 +2744,14 @@
       "price_range": "以票务页为准",
       "support": "",
       "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2026/10/Jelly-Roll-Pop.jpg",
+      "image_kind": "artist",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "See the boundary-breaking rapper and singer at the London edition of Country To Country Festival 2027."
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/jelly-roll-tickets/artist/5226131",
       "source": "Ticketmaster UK",
       "popularity": 80,
@@ -1813,7 +2764,7 @@
       "title": "OG Keemo 柏林专场",
       "title_en": "OG Keemo Berlin",
       "subtitle": "德语说唱口碑天花板，以电影感叙事与 Funkvater Frank 硬核制作在欧洲乐迷圈极受推崇。",
-      "venue_note": "柏林口碑极佳的中大型 Live 场馆，欧美与德语说唱热门专场聚集地。",
+      "venue_note": "",
       "date": "2027-03-20",
       "end_date": "",
       "time": "20:00",
@@ -1831,7 +2782,10 @@
       "status_label": "在售",
       "price_range": "€48 起",
       "support": "Funkvater Frank",
-      "image": "",
+      "image": "https://cdn-images.dzcdn.net/images/artist/11d422b4fd467d9c5cb666ef2505ca24/1000x1000-000000-80-0-0.jpg",
+      "image_kind": "artist",
+      "tour_poster": "",
+      "detail_blocks": [],
       "url": "https://www.ticketmaster.com/discover/concerts?classificationId=KnvZfZ7vAv1",
       "source": "Ticketmaster EU",
       "popularity": 83,
@@ -1844,7 +2798,7 @@
       "title": "The Game — Documentary III 英国巡演（伦敦站）",
       "title_en": "The Game - Documentary III",
       "subtitle": "康普顿西海岸硬核传奇携《Documentary III》登陆伦敦 Troxy（4 月 13 日接档曼彻斯特 O2 Ritz）。",
-      "venue_note": "伦敦东区 Art Deco 风格历史剧场，常举办高规格说唱与电子音乐专场。",
+      "venue_note": "",
       "date": "2027-04-02",
       "end_date": "",
       "time": "19:00",
@@ -1862,7 +2816,15 @@
       "status_label": "在售",
       "price_range": "£46 起",
       "support": "",
-      "image": "https://media.ticketmaster.co.uk/tm/en-gb/dam/a/d53/20ececc4-d92a-4477-baf1-574ff4597d53_CUSTOM.jpg",
+      "image": "https://s3.eu-west-1.amazonaws.com/blog.mixtapemadness.com/wp-content/uploads/image001-3-1.jpg",
+      "image_kind": "poster",
+      "tour_poster": "https://s3.eu-west-1.amazonaws.com/blog.mixtapemadness.com/wp-content/uploads/image001-3-1.jpg",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "康普顿西海岸硬核传奇 The Game 开启《The Documentary III》2027 英国与欧洲 27 场大规模巡演，涵盖伦敦 Troxy（4月2日）、卡迪夫 DEPOT（4月4日）、曼彻斯特 O2 Ritz（4月13日）、利物浦 Olympia（4月17日）等站。"
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/the-game-tickets/artist/945450",
       "source": "Ticketmaster UK",
       "popularity": 91,
@@ -1894,6 +2856,18 @@
       "price_range": "£32 起",
       "support": "",
       "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2025/10/Lancey-Foux_261130_740x740.png",
+      "image_kind": "artist",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "伦敦先锋迷幻 Trap 代表人物 2027 英国专场巡演，融合英式地下说唱与前卫视觉美学。"
+        },
+        {
+          "type": "text",
+          "content": "Lancey Foux has announced The time Of Our Lives tour across the UK in April 2027."
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/lancey-foux-tickets/artist/5317182",
       "source": "Ticketmaster UK",
       "popularity": 86,
@@ -1906,7 +2880,7 @@
       "title": "Rolling Loud Florida 2027（奥兰多三日说唱音乐节）",
       "title_en": "Rolling Loud Florida 2027",
       "subtitle": "全球最具影响力的 Hip-Hop 旗舰音乐节回归奥兰多 Camping World Stadium，连演三天汇聚欧美顶流与新生代说唱全明星。",
-      "venue_note": "佛罗里达奥兰多大型露天体育场，Rolling Loud Florida 2027 旗舰主场馆。",
+      "venue_note": "",
       "date": "2027-05-07",
       "end_date": "2027-05-09",
       "time": "13:00",
@@ -1924,7 +2898,15 @@
       "status_label": "阵容待公布 / 预售预约",
       "price_range": "$249+ (三日通票参考)",
       "support": "2027 完整阵容官宣中",
-      "image": "https://www.campingworldstadium.com/assets/img/RollingLoud_2027_EDP-20fdba66bb.png",
+      "image": "https://d3vhc53cl8e8km.cloudfront.net/hello-staging/wp-content/uploads/sites/134/2026/09/15083344/Mobile-Hero-1534x1428-1.png",
+      "image_kind": "poster",
+      "tour_poster": "https://d3vhc53cl8e8km.cloudfront.net/hello-staging/wp-content/uploads/sites/134/2026/09/15083344/Mobile-Hero-1534x1428-1.png",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "2027年5月7日至9日于佛罗里达奥兰多 Camping World Stadium 连续三天举办，全球最具影响力的 Hip-Hop 旗舰音乐节。完整阵容将由官方分批公布。"
+        }
+      ],
       "url": "https://florida.rollingloud.com/",
       "source": "Rolling Loud 官方",
       "popularity": 99,
@@ -1937,7 +2919,7 @@
       "title": "Morad // EU/UK TOUR 2027（柏林站）",
       "title_en": "Morad // EU/UK TOUR 2027",
       "subtitle": "西班牙街头说唱与欧陆 Drill 顶流开启 2027 欧洲体育馆巡演，登陆柏林 Velodrom。",
-      "venue_note": "柏林东区大型室内体育馆，可容纳逾万人，欧洲大型说唱巡演柏林首选。",
+      "venue_note": "",
       "date": "2027-05-21",
       "end_date": "",
       "time": "20:00",
@@ -1955,7 +2937,15 @@
       "status_label": "在售",
       "price_range": "€54 起",
       "support": "",
-      "image": "",
+      "image": "https://fabukmagazine.com/wp-content/uploads/2026/12/Morad-Announces-Record-Breaking-2027-European-Tour-Including-London-Headline-Show-at-OVO-Arena-Wembley.jpg",
+      "image_kind": "poster",
+      "tour_poster": "https://fabukmagazine.com/wp-content/uploads/2026/12/Morad-Announces-Record-Breaking-2027-European-Tour-Including-London-Headline-Show-at-OVO-Arena-Wembley.jpg",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "西班牙巴塞罗那街头说唱顶流 Morad 开启迄今最大规模《EU/UK TOUR 2027》，横跨 17 国 22 场演出，涵盖柏林 Velodrom、巴黎 Zénith、阿姆斯特丹 AFAS Live、布鲁塞尔 Forest National 与伦敦 OVO Arena Wembley。"
+        }
+      ],
       "url": "https://www.ticketmaster.com/discover/concerts?classificationId=KnvZfZ7vAv1",
       "source": "Ticketmaster EU",
       "popularity": 88,
@@ -1986,7 +2976,15 @@
       "status_label": "在售",
       "price_range": "以票务页为准",
       "support": "",
-      "image": "https://guides.ticketmaster.co.uk/wp-content/uploads/2026/10/Pa-Salieu.avif",
+      "image": "https://cdn.prod.website-files.com/68fa05ec4b2e6fa1ff78fe0f/6a96e5cfaf60f59670b17a6a_Frame%201.jpg",
+      "image_kind": "poster",
+      "tour_poster": "https://cdn.prod.website-files.com/68fa05ec4b2e6fa1ff78fe0f/6a96e5cfaf60f59670b17a6a_Frame%201.jpg",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "英国老牌大型户外音乐节 Leeds Festival 2027（8月26–29日，Bramham Park），历年汇聚欧美顶级说唱、另类与流行阵容。"
+        }
+      ],
       "url": "https://www.ticketmaster.co.uk/dizzee-rascal-tickets/artist/901377",
       "source": "Ticketmaster UK",
       "popularity": 80,
@@ -1999,7 +2997,7 @@
       "title": "Rolling Loud California 2027（加州年度压轴说唱音乐节）",
       "title_en": "Rolling Loud California 2027",
       "subtitle": "西海岸最大规模 Hip-Hop 音乐节定档 2027 年 12 月，登陆南加州圣贝纳迪诺 NOS Events Center。",
-      "venue_note": "南加州圣贝纳迪诺大型户外音乐节园区，Rolling Loud California 标志性场地。",
+      "venue_note": "",
       "date": "2027-12-10",
       "end_date": "2027-12-12",
       "time": "13:00",
@@ -2017,7 +3015,15 @@
       "status_label": "定档预约中",
       "price_range": "待开票",
       "support": "2027 阵容待公布",
-      "image": "",
+      "image": "https://d3vhc53cl8e8km.cloudfront.net/hello-staging/wp-content/uploads/sites/121/2026/09/21090525/CA_Mobile-Hero-1534x1428-1.png",
+      "image_kind": "poster",
+      "tour_poster": "https://d3vhc53cl8e8km.cloudfront.net/hello-staging/wp-content/uploads/sites/121/2026/09/21090525/CA_Mobile-Hero-1534x1428-1.png",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "2027年12月10日至12日于加州 NOS Events Center 举办 Rolling Loud California 十周年特别版，连演三天汇聚欧美一线说唱巨星。"
+        }
+      ],
       "url": "https://cali.rollingloud.com/",
       "source": "Rolling Loud 官方",
       "popularity": 96,

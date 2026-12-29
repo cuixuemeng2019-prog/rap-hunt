@@ -447,6 +447,7 @@ function sanitizeConcertMeta(raw) {
   const region = ['CN', 'US', 'UK', 'EU', 'ASIA'].includes(src.region) ? src.region : 'CN';
   const type = ['tour', 'festival', 'club'].includes(src.type) ? src.type : 'tour';
   const status = ['onsale', 'low', 'presale', 'soldout'].includes(src.status) ? src.status : 'onsale';
+  const tourPoster = sanitizeHttpsUrl(src.tour_poster || '');
   const clean = {
     artist: String(src.artist || '').trim().slice(0, 80),
     region,
@@ -459,7 +460,7 @@ function sanitizeConcertMeta(raw) {
     status,
     price_range: String(src.price_range || '').trim().slice(0, 60),
     support: String(src.support || '').trim().slice(0, 120),
-    venue_note: String(src.venue_note || '').trim().slice(0, 200),
+    tour_poster: tourPoster ? tourPoster.slice(0, 1024) : '',
   };
   const compact = {};
   for (const [k, v] of Object.entries(clean)) {
@@ -473,7 +474,7 @@ function composeConcertMetaHeader(meta) {
   if (!Object.keys(compact).length) return '';
   const json = JSON.stringify(compact);
   if (json.length > 1380) {
-    delete compact.venue_note;
+    delete compact.tour_poster;
     delete compact.support;
   }
   return `<!--cms-concert:${JSON.stringify(compact)}-->`;
@@ -501,7 +502,7 @@ function populateConcertFields(meta = {}) {
   setVal('cmsConcertStatus', ['onsale', 'low', 'presale', 'soldout'].includes(m.status) ? m.status : 'onsale');
   setVal('cmsConcertPrice', m.price_range || '');
   setVal('cmsConcertSupport', m.support || '');
-  setVal('cmsConcertVenueNote', m.venue_note || '');
+  setVal('cmsConcertTourPoster', m.tour_poster || '');
 }
 
 function readConcertFieldsFromForm() {
@@ -518,7 +519,7 @@ function readConcertFieldsFromForm() {
     status: val('cmsConcertStatus'),
     price_range: val('cmsConcertPrice'),
     support: val('cmsConcertSupport'),
-    venue_note: val('cmsConcertVenueNote'),
+    tour_poster: val('cmsConcertTourPoster'),
   });
 }
 
@@ -2931,11 +2932,32 @@ function openCmsEditorForExistingCustom(cmsDoc) {
 function openCmsEditorForScraped(channel, scrapedItem, existingOverride) {
   const isConcert = channel === 'concerts';
   const sourceUrl = existingOverride?.sourceUrl || scrapedItem?.url || '';
+  let scrapedConcertBody = '';
+  if (isConcert) {
+    if (String(scrapedItem?.notes || '').trim()) {
+      scrapedConcertBody = String(scrapedItem.notes).trim();
+    } else if (Array.isArray(scrapedItem?.detail_blocks) && scrapedItem.detail_blocks.length) {
+      scrapedConcertBody = scrapedItem.detail_blocks
+        .map((b) => {
+          if (b?.type === 'text' && b.content) return String(b.content).trim();
+          if (b?.type === 'image' && b.url) {
+            const u = sanitizeHttpsUrl(String(b.url).trim());
+            if (!u) return '';
+            const cap = String(b.caption || '').replace(/[\[\]|]/g, ' ').trim().slice(0, 80);
+            return `![${cap}](${u})`;
+          }
+          return '';
+        })
+        .filter(Boolean)
+        .join('\n\n')
+        .slice(0, 30000);
+    }
+  }
   const initialBody =
     existingOverride && existingOverride.bodyText
       ? existingOverride.bodyText
       : isConcert
-      ? String(scrapedItem?.notes || '').trim()
+      ? scrapedConcertBody
       : extractBodyTextFromScraped(scrapedItem);
   const wasDeleted = isCmsDocDeleted(existingOverride);
   const ovConcertMeta = existingOverride ? splitConcertMetaHeader(existingOverride.bodyText || '').meta : {};
@@ -2952,7 +2974,7 @@ function openCmsEditorForScraped(channel, scrapedItem, existingOverride) {
         status: ovConcertMeta.status || scrapedItem?.status || 'onsale',
         price_range: ovConcertMeta.price_range || scrapedItem?.price_range || '',
         support: ovConcertMeta.support || scrapedItem?.support || '',
-        venue_note: ovConcertMeta.venue_note || scrapedItem?.venue_note || '',
+        tour_poster: ovConcertMeta.tour_poster || scrapedItem?.tour_poster || '',
       }
     : null;
 

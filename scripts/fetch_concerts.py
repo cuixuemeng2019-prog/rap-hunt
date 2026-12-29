@@ -27,6 +27,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
@@ -199,6 +200,81 @@ REGION_UTC_OFFSET: dict[str, int] = {
 US_WEST_STATES = {"CA", "WA", "OR", "NV", "AZ"}
 US_CENTRAL_STATES = {"IL", "TX", "MN", "MO", "LA", "TN", "WI"}
 US_MOUNTAIN_STATES = {"CO", "UT", "NM"}
+
+# Curated official tour / festival promotional posters & rich Chinese detail overviews.
+# Matched by lowercase artist/festival key across baseline, Ticketmaster UK Guide, and TM API.
+KNOWN_TOUR_DETAILS: dict[str, dict[str, str]] = {
+    "rolling loud florida": {
+        "image": "https://d3vhc53cl8e8km.cloudfront.net/hello-staging/wp-content/uploads/sites/134/2026/09/15083344/Mobile-Hero-1534x1428-1.png",
+        "tour_poster": "https://d3vhc53cl8e8km.cloudfront.net/hello-staging/wp-content/uploads/sites/134/2026/09/15083344/Mobile-Hero-1534x1428-1.png",
+        "detail_zh": "2027年5月7日至9日于佛罗里达奥兰多 Camping World Stadium 连续三天举办，全球最具影响力的 Hip-Hop 旗舰音乐节。完整阵容将由官方分批公布。",
+    },
+    "rolling loud california": {
+        "image": "https://d3vhc53cl8e8km.cloudfront.net/hello-staging/wp-content/uploads/sites/121/2026/09/21090525/CA_Mobile-Hero-1534x1428-1.png",
+        "tour_poster": "https://d3vhc53cl8e8km.cloudfront.net/hello-staging/wp-content/uploads/sites/121/2026/09/21090525/CA_Mobile-Hero-1534x1428-1.png",
+        "detail_zh": "2027年12月10日至12日于加州 NOS Events Center 举办 Rolling Loud California 十周年特别版，连演三天汇聚欧美一线说唱巨星。",
+    },
+    "the game": {
+        "image": "https://s3.eu-west-1.amazonaws.com/blog.mixtapemadness.com/wp-content/uploads/image001-3-1.jpg",
+        "tour_poster": "https://s3.eu-west-1.amazonaws.com/blog.mixtapemadness.com/wp-content/uploads/image001-3-1.jpg",
+        "detail_zh": "康普顿西海岸硬核传奇 The Game 开启《The Documentary III》2027 英国与欧洲 27 场大规模巡演，涵盖伦敦 Troxy（4月2日）、卡迪夫 DEPOT（4月4日）、曼彻斯特 O2 Ritz（4月13日）、利物浦 Olympia（4月17日）等站。",
+    },
+    "westside gunn": {
+        "image": "https://www.latfro.com/__l5e/assets-v1/5d6fba51-58f7-44ae-a96a-90c760334c09/wsg-share.jpg",
+        "tour_poster": "https://www.latfro.com/__l5e/assets-v1/5d6fba51-58f7-44ae-a96a-90c760334c09/wsg-share.jpg",
+        "detail_zh": "Griselda 厂牌主理人携新专辑《HEELMATIC》回归欧洲与英国，开启《HEEL THE WORLD TOUR 2: STILL HEALING!》巡演，特邀 Smoke DZA、Feed The Family、Brother Tom SOS 与 DJ Relly Rell 助阵。主要站次包含布里斯托 O2 Academy（2月2日）、伯明翰 O2 Institute（2月3日）、格拉斯哥 SWG3（2月5日）、都柏林 Vicar Street（2月8日）以及苏黎世、慕尼黑、柏林、华沙、斯德哥尔摩等欧洲多城。",
+    },
+    "a boogie wit da hoodie": {
+        "image": "https://brightonandsoutheastmusic.uk/wp-content/uploads/2026/12/A-Boogie-Wit-Da-Hoodie-1440x810-Wembley-c2ce84b772.jpg",
+        "tour_poster": "https://brightonandsoutheastmusic.uk/wp-content/uploads/2026/12/A-Boogie-Wit-Da-Hoodie-1440x810-Wembley-c2ce84b772.jpg",
+        "detail_zh": "纽约旋律说唱代表庆祝首张经典专辑《Artist》发行十周年，携特邀嘉宾 Cash Cobain 展开英国大型体育馆巡演：1月27日伦敦 The O2、1月29日/31日曼彻斯特 Co-op Live、2月2日伦敦 OVO Arena Wembley。",
+    },
+    "isaiah rashad": {
+        "image": "https://static.pollstar.com/wp-content/uploads/2026/09/FINAL-Lil-Sunny-TST-scaled.jpg",
+        "tour_poster": "https://static.pollstar.com/wp-content/uploads/2026/09/FINAL-Lil-Sunny-TST-scaled.jpg",
+        "detail_zh": "TDE 核心成员 Isaiah Rashad 携《Lil Sunny's Awful Road Trip》世界巡演第二阶段登陆英国与欧洲，纪念白金专辑《The Sun's Tirade》十周年并献唱第三张录音室专辑《It's Been Awful》曲目。英国站含曼彻斯特 O2 Ritz（1月13日）、伦敦 O2 Forum Kentish Town（1月14日），随后转战阿姆斯特丹、巴黎、柏林等地。",
+    },
+    "saint levant": {
+        "image": "https://images.bubbleup.com/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_saintlevant_2026_national_1783636571.jpg",
+        "tour_poster": "https://images.bubbleup.com/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_saintlevant_2026_national_1783636571.jpg",
+        "detail_zh": "多语种说唱新锐 Saint Levant 展开《AFANDI WORLD TOUR 2027》全球巡演，登陆伦敦 Eventim Apollo、曼彻斯特 O2 Victoria Warehouse 及欧美多座核心城市。",
+    },
+    "eve": {
+        "image": "https://www.flavourmag.co.uk/wp-content/uploads/2026/04/EVE-anniversary-Tour.jpeg",
+        "tour_poster": "https://www.flavourmag.co.uk/wp-content/uploads/2026/04/EVE-anniversary-Tour.jpeg",
+        "detail_zh": "费城传奇女说唱巨星 EVE 庆祝白金代表作《Scorpion》发行 25 周年，开启首次个人英国与欧洲专场巡演（含伦敦站、阿姆斯特丹站等）。",
+    },
+    "n-dubz": {
+        "image": "https://img.cooplive.com/oGE5k6ygPtdhdnOeSWN7IawTVnEE4DYBauGNNT9JFoo/c:4805:2702:fp:0.5:0.33/s:1920:1080:1/aHR0cHM6Ly93d3cuY29vcGxpdmUuY29tLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWc0MDEwX29yaWcuanBn",
+        "tour_poster": "https://img.cooplive.com/oGE5k6ygPtdhdnOeSWN7IawTVnEE4DYBauGNNT9JFoo/c:4805:2702:fp:0.5:0.33/s:1920:1080:1/aHR0cHM6Ly93d3cuY29vcGxpdmUuY29tLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWc0MDEwX29yaWcuanBn",
+        "detail_zh": "英国标志性 Hip-Hop / Grime 三人组 N-Dubz 开启《The Legacy Tour 2027》全英 360° 体育馆巡演，登陆伦敦 The O2 与曼彻斯特 Co-op Live 等万人场馆。",
+    },
+    "sarkodie": {
+        "image": "https://bizzle-entertainment.co.uk/wp-content/uploads/2026/03/o2-arena-announcement.jpg",
+        "tour_poster": "https://bizzle-entertainment.co.uk/wp-content/uploads/2026/03/o2-arena-announcement.jpg",
+        "detail_zh": "加纳说唱天王 Sarkodie 携招牌年度品牌演出《Rapperholic UK 2027》重返伦敦，于 2027 年 3 月 6 日（加纳独立 70 周年纪念日）历史性领衔伦敦 The O2 万人体育馆。",
+    },
+    "morad": {
+        "image": "https://fabukmagazine.com/wp-content/uploads/2026/12/Morad-Announces-Record-Breaking-2027-European-Tour-Including-London-Headline-Show-at-OVO-Arena-Wembley.jpg",
+        "tour_poster": "https://fabukmagazine.com/wp-content/uploads/2026/12/Morad-Announces-Record-Breaking-2027-European-Tour-Including-London-Headline-Show-at-OVO-Arena-Wembley.jpg",
+        "detail_zh": "西班牙巴塞罗那街头说唱顶流 Morad 开启迄今最大规模《EU/UK TOUR 2027》，横跨 17 国 22 场演出，涵盖柏林 Velodrom、巴黎 Zénith、阿姆斯特丹 AFAS Live、布鲁塞尔 Forest National 与伦敦 OVO Arena Wembley。",
+    },
+    "jeezy": {
+        "image": "https://legendofthesnowman.com/assets/hero-bg-mobile-CY1yl4yB.png",
+        "tour_poster": "https://legendofthesnowman.com/assets/hero-bg-mobile-CY1yl4yB.png",
+        "detail_zh": "亚特兰大南方说唱传奇 Jeezy 拉斯维加斯《The Legend of The Snowman》限定驻场演出（PH Live at Planet Hollywood），以全编制交响与经典黑领结主题呈现二十年说唱生涯代表作。",
+    },
+    "hieroglyphics": {
+        "image": "https://www.fusicology.com/wp-content/uploads/2026/11/Static_Social-Instagram_1080x1080_HieroDay_L.A_Regional_HollywoodPalladium_0830.jpg",
+        "tour_poster": "https://www.fusicology.com/wp-content/uploads/2026/11/Static_Social-Instagram_1080x1080_HieroDay_L.A_Regional_HollywoodPalladium_0830.jpg",
+        "detail_zh": "西海岸地下说唱传奇厂牌 Hieroglyphics 携 Souls of Mischief 与特邀阵容（Lupe Fiasco、Goapele 等）于 2027 年 1 月 3 日在好莱坞 Hollywood Palladium 举办年度音乐节特别场 HIERO DAY L.A. 2027。",
+    },
+    "leeds festival": {
+        "image": "https://cdn.prod.website-files.com/68fa05ec4b2e6fa1ff78fe0f/6a96e5cfaf60f59670b17a6a_Frame%201.jpg",
+        "tour_poster": "https://cdn.prod.website-files.com/68fa05ec4b2e6fa1ff78fe0f/6a96e5cfaf60f59670b17a6a_Frame%201.jpg",
+        "detail_zh": "英国老牌大型户外音乐节 Leeds Festival 2027（8月26–29日，Bramham Park），历年汇聚欧美顶级说唱、另类与流行阵容。",
+    },
+}
 
 # Verified 2026-12 ~ 2027 public Ticketmaster / Rolling Loud US & EU Hip-Hop baseline.
 # Automatically deduplicated against Ticketmaster API events and expired when date < today.
@@ -566,6 +642,29 @@ def _compute_beijing_time(date_str: str, time_str: str, country: str, state_code
         return ""
 
 
+def _lookup_known_tour(artist: str, title: str = "") -> dict[str, str]:
+    a = (artist or "").strip().lower()
+    t = (title or "").strip().lower()
+    if "rolling loud" in a or "rolling loud" in t:
+        if "california" in t or "cali" in t:
+            return KNOWN_TOUR_DETAILS["rolling loud california"]
+        if "florida" in t or "orlando" in t:
+            return KNOWN_TOUR_DETAILS["rolling loud florida"]
+    for key, info in KNOWN_TOUR_DETAILS.items():
+        if key == a or key in a or key in t:
+            return info
+    return {}
+
+
+def _is_tall_scroll_image(url: str) -> bool:
+    """Detect ShowStart detail long-scroll images encoded as _W_H_ in the filename."""
+    m = re.search(r"_(\d{3,5})_(\d{3,5})_\d+", url or "")
+    if not m:
+        return False
+    w, h = int(m.group(1)), int(m.group(2))
+    return w > 0 and h > int(w * 2.4)
+
+
 def _normalize_concert(raw: dict[str, Any]) -> dict[str, Any]:
     country = str(raw.get("country") or "US").upper()
     region, country_label = COUNTRY_META.get(country, ("EU", country))
@@ -574,6 +673,8 @@ def _normalize_concert(raw: dict[str, Any]) -> dict[str, Any]:
     if raw.get("country_label"):
         country_label = str(raw["country_label"])
 
+    artist = str(raw.get("artist") or "").strip()
+    title = str(raw.get("title") or "").strip()[:200]
     city_en = str(raw.get("city_en") or "").strip()
     city = str(raw.get("city") or "").strip() or _translate_city(city_en)
     venue = str(raw.get("venue") or "").strip()
@@ -597,18 +698,52 @@ def _normalize_concert(raw: dict[str, Any]) -> dict[str, Any]:
         "soldout": "已售罄",
     }[status]
 
-    venue_note = str(raw.get("venue_note") or "").strip() or _lookup_venue_note(venue)
     beijing_time = str(raw.get("beijing_time") or "").strip() or _compute_beijing_time(
         date_str, time_str, country, state_code
     )
 
+    known = _lookup_known_tour(artist, title) if region != "CN" else {}
+    image = str(raw.get("image") or "").strip()
+    image_kind = str(raw.get("image_kind") or "").strip()
+    tour_poster = str(raw.get("tour_poster") or "").strip()
+
+    if known:
+        if not tour_poster:
+            tour_poster = known.get("tour_poster", "")
+        if known.get("image"):
+            image = known["image"]
+            image_kind = "poster"
+
+    if not image_kind:
+        image_kind = "poster" if (tour_poster or region == "CN" or ev_type == "festival") else "artist"
+
+    raw_blocks = raw.get("detail_blocks")
+    detail_blocks: list[dict[str, str]] = []
+    if isinstance(raw_blocks, list):
+        for blk in raw_blocks[:12]:
+            if not isinstance(blk, dict):
+                continue
+            btype = blk.get("type")
+            if btype == "text" and str(blk.get("content") or "").strip():
+                detail_blocks.append({"type": "text", "content": str(blk["content"]).strip()[:1200]})
+            elif btype == "image" and str(blk.get("url") or "").startswith("https://"):
+                item_blk: dict[str, str] = {"type": "image", "url": str(blk["url"]).strip()}
+                if blk.get("caption"):
+                    item_blk["caption"] = str(blk["caption"]).strip()[:120]
+                detail_blocks.append(item_blk)
+
+    if known.get("detail_zh"):
+        has_zh = any(known["detail_zh"][:18] in b.get("content", "") for b in detail_blocks if b["type"] == "text")
+        if not has_zh:
+            detail_blocks.insert(0, {"type": "text", "content": known["detail_zh"]})
+
     return {
-        "id": str(raw.get("id") or _make_id("ev", f"{raw.get('artist')}|{raw.get('title')}|{date_str}|{city}")),
-        "artist": str(raw.get("artist") or "").strip(),
-        "title": str(raw.get("title") or "").strip()[:200],
+        "id": str(raw.get("id") or _make_id("ev", f"{artist}|{title}|{date_str}|{city}")),
+        "artist": artist,
+        "title": title,
         "title_en": str(raw.get("title_en") or "").strip()[:200],
         "subtitle": str(raw.get("subtitle") or "").strip()[:360],
-        "venue_note": venue_note[:240],
+        "venue_note": "",
         "date": date_str,
         "end_date": end_date if end_date and end_date >= date_str else "",
         "time": time_str,
@@ -626,7 +761,10 @@ def _normalize_concert(raw: dict[str, Any]) -> dict[str, Any]:
         "status_label": status_label,
         "price_range": str(raw.get("price_range") or "以票务页为准").strip()[:60],
         "support": str(raw.get("support") or "").strip()[:160],
-        "image": str(raw.get("image") or "").strip(),
+        "image": image,
+        "image_kind": image_kind,
+        "tour_poster": tour_poster,
+        "detail_blocks": detail_blocks[:12],
         "url": str(raw.get("url") or "").strip(),
         "source": str(raw.get("source") or "Ticketmaster").strip()[:60],
         "popularity": int(raw.get("popularity") or 70),
@@ -728,6 +866,12 @@ def fetch_ticketmaster_discovery_api(today: date) -> list[dict[str, Any]]:
             city_display = f"{city_en}, {state_code}" if (country_code == "US" and state_code) else city_en
             city_zh = _translate_city(city_en)
 
+            tm_blocks: list[dict[str, str]] = []
+            for field_key in ("info", "pleaseNote"):
+                note_val = str(ev.get(field_key) or "").strip()
+                if note_val:
+                    tm_blocks.append({"type": "text", "content": note_val[:900]})
+
             results.append(
                 _normalize_concert(
                     {
@@ -750,6 +894,7 @@ def fetch_ticketmaster_discovery_api(today: date) -> list[dict[str, Any]]:
                         "price_range": price_str,
                         "support": ", ".join(supports),
                         "image": _pick_tm_image(ev.get("images") or []),
+                        "detail_blocks": tm_blocks,
                         "url": ev_url,
                         "source": f"Ticketmaster {country_code}",
                         "popularity": 90 if ev_type == "festival" else 84,
@@ -953,6 +1098,12 @@ def fetch_ticketmaster_uk_guide(today: date) -> list[dict[str, Any]]:
         if clean_img.endswith(".svg") or "/themes/" in clean_img:
             clean_img = ""
 
+        uk_blocks: list[dict[str, str]] = []
+        if meta and subtitle:
+            uk_blocks.append({"type": "text", "content": subtitle})
+        if desc_text:
+            uk_blocks.append({"type": "text", "content": desc_text[:800]})
+
         items.append(
             _normalize_concert(
                 {
@@ -975,6 +1126,8 @@ def fetch_ticketmaster_uk_guide(today: date) -> list[dict[str, Any]]:
                     "price_range": price_str,
                     "support": "Cash Cobain" if "boogie" in low else ("Smoke DZA, Brother Tom Sos" if "westside gunn" in low else ""),
                     "image": clean_img,
+                    "image_kind": "artist" if clean_img else "",
+                    "detail_blocks": uk_blocks,
                     "url": ticket_url,
                     "source": "Ticketmaster UK",
                     "popularity": pop,
@@ -991,19 +1144,148 @@ def fetch_ticketmaster_uk_guide(today: date) -> list[dict[str, Any]]:
 # ---------------------------------------------------------------------------
 # Source 3: ShowStart (秀动) Nationwide Chinese Hip-Hop Concerts
 # ---------------------------------------------------------------------------
-def _fetch_showstart_poster(event_url: str) -> str:
+def _clean_showstart_img(url: str) -> str:
+    u = str(url or "").replace("\\u002F", "/").replace("http://", "https://").split("\\")[0].strip()
+    if "?" in u:
+        base, q = u.split("?", 1)
+        if "imageMogr2" in q:
+            u = base
+    return u if u.startswith("https://") else ""
+
+
+class _ShowStartDetailParser(HTMLParser):
+    """Extract ordered text and image blocks inside ShowStart <div class='title-2'>演出详情</div> + <div class='content'>."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.saw_heading = False
+        self.in_title2 = False
+        self.title2_buf: list[str] = []
+        self.in_content = False
+        self.content_depth = 0
+        self.text_buf: list[str] = []
+        self.blocks: list[dict[str, str]] = []
+        self._seen_imgs: set[str] = set()
+
+    def _flush_text(self) -> None:
+        if not self.text_buf:
+            return
+        raw = "".join(self.text_buf)
+        self.text_buf.clear()
+        lines = [re.sub(r"[ \t\r\f\v]+", " ", ln).strip() for ln in raw.split("\n")]
+        cleaned = "\n".join(ln for ln in lines if ln).strip()
+        if cleaned:
+            self.blocks.append({"type": "text", "content": cleaned[:1200]})
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        adict = {k.lower(): (v or "") for k, v in attrs}
+        cls = adict.get("class", "")
+        if not self.in_content:
+            if tag == "div" and "title-2" in cls.split():
+                self.in_title2 = True
+                self.title2_buf.clear()
+            elif self.saw_heading and tag == "div" and "content" in cls.split():
+                self.in_content = True
+                self.content_depth = 1
+                self.saw_heading = False
+            return
+
+        if tag == "div":
+            self.content_depth += 1
+        elif tag in ("br", "p", "li", "h1", "h2", "h3", "h4"):
+            if self.text_buf and tag != "br":
+                self._flush_text()
+            elif tag == "br":
+                self.text_buf.append("\n")
+        elif tag == "img":
+            self._flush_text()
+            src = adict.get("src") or adict.get("data-src") or ""
+            clean_u = _clean_showstart_img(src)
+            if clean_u and clean_u not in self._seen_imgs:
+                self._seen_imgs.add(clean_u)
+                self.blocks.append({"type": "image", "url": clean_u})
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.in_title2 and tag == "div":
+            heading = "".join(self.title2_buf).strip()
+            self.in_title2 = False
+            if "演出详情" in heading:
+                self.saw_heading = True
+            return
+        if not self.in_content:
+            return
+        if tag in ("p", "li", "h1", "h2", "h3", "h4"):
+            self._flush_text()
+        elif tag == "div":
+            self.content_depth -= 1
+            if self.content_depth <= 0:
+                self._flush_text()
+                self.in_content = False
+
+    def handle_data(self, data: str) -> None:
+        if self.in_title2:
+            self.title2_buf.append(data)
+        elif self.in_content:
+            self.text_buf.append(data)
+
+
+def _fetch_showstart_detail(event_url: str) -> tuple[str, str, list[dict[str, str]]]:
+    """Return (cover_poster, artist_photo, detail_blocks) from a ShowStart event detail page."""
     try:
-        page = _http_get(event_url, timeout=10)
+        page = _http_get(event_url, timeout=12)
     except Exception:
-        return ""
-    # Prefer direct 640x thumbnail or first high-res poster from __NUXT__
-    m_direct = re.search(r'https://s\d\.showstart\.com/img/[^"\'\s<>]+\.(?:jpg|jpeg|png|webp)', page)
-    if m_direct:
-        return m_direct.group(0).split("\\")[0]
-    m_esc = re.search(r'https?:\\u002F\\u002Fs\d\.showstart\.com\\u002Fimg\\u002F[^"\'\s<>]+\.(?:jpg|jpeg|png|webp)', page)
-    if m_esc:
-        return m_esc.group(0).replace("\\u002F", "/").replace("http://", "https://")
-    return ""
+        return "", "", []
+
+    # Official cover poster in __NUXT__ detail object
+    cover_poster = ""
+    m_detail = re.search(r'detail:\{.*?poster:"(https?:[^"]+)"', page, re.S)
+    if m_detail:
+        cover_poster = _clean_showstart_img(m_detail.group(1))
+
+    # Artist portrait fallback inside performers[0]
+    artist_photo = ""
+    m_perf = re.search(r'performers:\[\{[^}]*?poster:"(https?:[^"]+)"', page, re.S)
+    if m_perf:
+        artist_photo = _clean_showstart_img(m_perf.group(1))
+    else:
+        m_av = re.search(r'performers:\[\{[^}]*?avatar:"(https?:[^"]+)"', page, re.S)
+        if m_av:
+            artist_photo = _clean_showstart_img(m_av.group(1))
+
+    parser = _ShowStartDetailParser()
+    try:
+        parser.feed(page)
+        parser.close()
+    except Exception:
+        pass
+    blocks = parser.blocks[:12]
+
+    # Merge consecutive short text blocks cleanly to reduce noise
+    merged_blocks: list[dict[str, str]] = []
+    for blk in blocks:
+        if (
+            blk["type"] == "text"
+            and merged_blocks
+            and merged_blocks[-1]["type"] == "text"
+            and len(merged_blocks[-1]["content"]) + len(blk["content"]) < 900
+        ):
+            merged_blocks[-1]["content"] = f"{merged_blocks[-1]['content']}\n{blk['content']}"
+        else:
+            merged_blocks.append(blk)
+
+    return cover_poster, artist_photo, merged_blocks[:12]
+
+
+def _extract_showstart_list_posters(page_html: str) -> dict[str, str]:
+    """Map ShowStart event ID -> official cover poster URL from listData in __NUXT__."""
+    posters: dict[str, str] = {}
+    m_list = re.search(r"listData:\[(.*)", page_html, re.S)
+    chunk = m_list.group(1) if m_list else page_html
+    for ev_id, raw_url in re.findall(r'\{id:(\d+),title:"(?:\\.|[^"\\])*",poster:"(https?:[^"]+)"', chunk):
+        clean_u = _clean_showstart_img(raw_url)
+        if clean_u:
+            posters[ev_id] = clean_u
+    return posters
 
 
 def _parse_showstart_datetime(time_str: str) -> tuple[str, str]:
@@ -1021,8 +1303,6 @@ def _parse_showstart_datetime(time_str: str) -> tuple[str, str]:
 def fetch_showstart_cn(today: date, existing_by_url: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     items: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
-    detail_fetches = 0
-    max_detail_fetches = 18
 
     for page_no in (1, 2, 3):
         list_url = f"https://www.showstart.com/event/list?pageNo={page_no}&pageSize=30&cityCode=0&showStyle=6"
@@ -1032,6 +1312,7 @@ def fetch_showstart_cn(today: date, existing_by_url: dict[str, dict[str, Any]]) 
             print(f"[ShowStart] page {page_no} failed: {exc}")
             break
 
+        list_posters = _extract_showstart_list_posters(page)
         cards = re.findall(r'<a[^>]+href="(/event/\d+)"[^>]*>(.*?)</a>', page, re.S)
         if not cards:
             break
@@ -1041,6 +1322,7 @@ def fetch_showstart_cn(today: date, existing_by_url: dict[str, dict[str, Any]]) 
             if ev_url in seen_urls:
                 continue
             seen_urls.add(ev_url)
+            ev_id = href.rsplit("/", 1)[-1]
 
             m_title = re.search(r'<div class="title">(.*?)</div>', body, re.S)
             m_artist = re.search(r'<div class="artist">(.*?)</div>', body, re.S)
@@ -1087,13 +1369,12 @@ def fetch_showstart_cn(today: date, existing_by_url: dict[str, dict[str, Any]]) 
             is_top = any(a.lower() in hay.lower() for a in CN_TOP_ARTISTS)
             pop = 92 if is_top else (82 if is_tour else 74)
 
-            # Reuse cached poster or fetch detail page cleanly (bounded)
-            cached = existing_by_url.get(ev_url)
-            poster = str(cached.get("image") or "") if cached else ""
-            if not poster and detail_fetches < max_detail_fetches and (is_top or len(items) < 16):
-                poster = _fetch_showstart_poster(ev_url)
-                detail_fetches += 1
-                time.sleep(0.2)
+            cached = existing_by_url.get(ev_url) or {}
+            cached_img = str(cached.get("image") or "")
+            if cached_img and _is_tall_scroll_image(cached_img):
+                cached_img = ""
+            poster = list_posters.get(ev_id, "") or cached_img
+            cached_blocks = cached.get("detail_blocks") if isinstance(cached.get("detail_blocks"), list) else []
 
             if artist_clean:
                 subtitle = f"阵容：{artist_clean} · 登陆{city} {venue}，秀动官方在线售票。"
@@ -1124,6 +1405,8 @@ def fetch_showstart_cn(today: date, existing_by_url: dict[str, dict[str, Any]]) 
                         "price_range": price_clean,
                         "support": support_str,
                         "image": poster,
+                        "image_kind": "poster" if poster else "",
+                        "detail_blocks": cached_blocks,
                         "url": ev_url,
                         "source": "秀动 ShowStart",
                         "popularity": pop,
@@ -1137,7 +1420,33 @@ def fetch_showstart_cn(today: date, existing_by_url: dict[str, dict[str, Any]]) 
     # Sort CN shows by popularity + date, keep top 36 freshest & highest-signal shows
     items.sort(key=lambda x: (-x["popularity"], x["date"]))
     kept = items[:36]
-    print(f"[ShowStart CN] parsed {len(items)} shows, kept top {len(kept)} (detail posters fetched: {detail_fetches}).")
+
+    # Incrementally fetch full 演出详情 + missing official cover posters for kept 36 shows
+    detail_fetches = 0
+    max_detail_fetches = 45
+    for it in kept:
+        need_poster = not it.get("image") or _is_tall_scroll_image(it.get("image", ""))
+        need_detail = not it.get("detail_blocks")
+        if (need_poster or need_detail) and detail_fetches < max_detail_fetches:
+            cover_p, artist_p, blocks = _fetch_showstart_detail(it["url"])
+            detail_fetches += 1
+            if cover_p and (need_poster or not _is_tall_scroll_image(cover_p)):
+                if need_poster:
+                    it["image"] = cover_p
+                    it["image_kind"] = "poster"
+            elif artist_p and not it.get("image"):
+                it["image"] = artist_p
+                it["image_kind"] = "artist"
+            if blocks:
+                it["detail_blocks"] = blocks
+            time.sleep(0.2)
+
+    with_detail = sum(1 for x in kept if x.get("detail_blocks"))
+    with_poster = sum(1 for x in kept if x.get("image"))
+    print(
+        f"[ShowStart CN] parsed {len(items)} shows, kept top {len(kept)} "
+        f"(posters: {with_poster}, details: {with_detail}, fetched: {detail_fetches})."
+    )
     return kept
 
 
@@ -1163,11 +1472,11 @@ def _call_gemini_enhance(batch: list[dict[str, Any]]) -> list[dict[str, Any]] | 
     ]
     sys_prompt = (
         "你是 DopeMusicCN 的资深说唱音乐演出编辑。根据输入的欧美 Hip-Hop/Rap 演出 JSON 数组，"
-        "为每场演出生成简短、地道、信息密度高的简体中文介绍，严格返回等长 JSON 数组（字段：id, title_zh, subtitle_zh, venue_note_zh）：\n"
+        "为每场演出生成简短、地道、信息密度高的简体中文介绍，严格返回等长 JSON 数组（字段：id, title_zh, subtitle_zh, detail_zh）：\n"
         "1. 艺人名、厂牌名、专辑名、场馆英文名保持原文，不要硬译。\n"
         "2. title_zh：简洁有吸引力的中文/双语场次标题（<=48字）。\n"
         "3. subtitle_zh：1~2句中文导语（<=90字），点出艺人风格、巡演主题或嘉宾看点，严禁编造事实。\n"
-        "4. venue_note_zh：1句简短场馆或观演说明（<=60字，如不确定场馆细节可简述所在城市与入场提示）。\n"
+        "4. detail_zh：2~3句中文演出详情（<=180字），简要介绍该艺人/巡演背景及看点，严禁编造具体日期或嘉宾。\n"
         "5. 仅输出合法 JSON 数组，不要 Markdown 代码块。"
     )
     body = {
@@ -1184,9 +1493,9 @@ def _call_gemini_enhance(batch: list[dict[str, Any]]) -> list[dict[str, Any]] | 
                         "id": {"type": "STRING"},
                         "title_zh": {"type": "STRING"},
                         "subtitle_zh": {"type": "STRING"},
-                        "venue_note_zh": {"type": "STRING"},
+                        "detail_zh": {"type": "STRING"},
                     },
-                    "required": ["id", "title_zh", "subtitle_zh", "venue_note_zh"],
+                    "required": ["id", "title_zh", "subtitle_zh", "detail_zh"],
                 },
             },
         },
@@ -1242,13 +1551,53 @@ def enhance_international_with_gemini(items: list[dict[str, Any]], max_items: in
                 target["title"] = str(row["title_zh"]).strip()[:200]
             if row.get("subtitle_zh"):
                 target["subtitle"] = str(row["subtitle_zh"]).strip()[:360]
-            if row.get("venue_note_zh") and not target.get("venue_note"):
-                target["venue_note"] = str(row["venue_note_zh"]).strip()[:240]
+            if row.get("detail_zh"):
+                d_txt = str(row["detail_zh"]).strip()[:600]
+                if d_txt:
+                    existing_blocks = target.get("detail_blocks") if isinstance(target.get("detail_blocks"), list) else []
+                    if not any(d_txt[:18] in b.get("content", "") for b in existing_blocks if b.get("type") == "text"):
+                        target["detail_blocks"] = [{"type": "text", "content": d_txt}] + existing_blocks[:11]
             target["zh_enhanced"] = True
             updated += 1
         time.sleep(0.7)
     print(f"[Gemini] Chinese-enhanced {updated}/{len(pending)} international concerts.")
     return updated
+
+
+def fill_missing_artist_photos(items: list[dict[str, Any]]) -> int:
+    """Resolve missing show/tour images using Deezer public artist portrait photos."""
+    cache: dict[str, str] = {}
+    filled = 0
+    for it in items:
+        if it.get("image"):
+            continue
+        artist = str(it.get("artist") or "").strip()
+        if not artist:
+            continue
+        key = artist.lower()
+        if key not in cache:
+            photo = ""
+            q = urllib.parse.quote(artist)
+            api_url = f"https://api.deezer.com/search/artist?q={q}"
+            try:
+                data = _http_get_json(api_url, timeout=8)
+                arr = data.get("data") or []
+                if isinstance(arr, list) and arr:
+                    top = arr[0]
+                    cand = str(top.get("picture_xl") or top.get("picture_big") or "").strip()
+                    if cand.startswith("https://") and "/images/artist//" not in cand:
+                        photo = cand
+            except Exception:
+                photo = ""
+            cache[key] = photo
+            time.sleep(0.15)
+        if cache[key]:
+            it["image"] = cache[key]
+            it["image_kind"] = "artist"
+            filled += 1
+    if filled:
+        print(f"[Deezer] Filled {filled} missing artist portrait photos.")
+    return filled
 
 
 def _dedupe_key(item: dict[str, Any]) -> str:
@@ -1298,15 +1647,19 @@ def main() -> None:
             if u and u in seen_urls and "classificationId=KnvZfZ7vAv1" not in u:
                 continue
 
-            # Preserve previous Gemini Chinese enhancement if same ID already enhanced
+            # Preserve previous Gemini Chinese enhancement & cached media if same ID already enhanced
             prev = existing_by_id.get(item["id"])
             if prev and prev.get("zh_enhanced") and not item.get("zh_enhanced"):
                 item["title"] = prev.get("title") or item["title"]
                 item["subtitle"] = prev.get("subtitle") or item["subtitle"]
-                item["venue_note"] = prev.get("venue_note") or item["venue_note"]
                 item["zh_enhanced"] = True
-            if prev and prev.get("image") and not item.get("image"):
+            if prev and prev.get("image") and not item.get("image") and not _is_tall_scroll_image(str(prev.get("image"))):
                 item["image"] = prev["image"]
+                item["image_kind"] = prev.get("image_kind") or item.get("image_kind") or "poster"
+            if prev and prev.get("tour_poster") and not item.get("tour_poster"):
+                item["tour_poster"] = prev["tour_poster"]
+            if prev and prev.get("detail_blocks") and not item.get("detail_blocks"):
+                item["detail_blocks"] = prev["detail_blocks"]
 
             seen_keys.add(dk)
             if u:
@@ -1315,6 +1668,9 @@ def main() -> None:
 
     # Optional Gemini Chinese enhancement for newly scraped international events
     enhance_international_with_gemini(merged)
+
+    # Fill any remaining missing cover images with primary artist portrait photos via Deezer
+    fill_missing_artist_photos(merged)
 
     # Sort chronologically (nearest upcoming first), ties broken by popularity
     merged.sort(key=lambda x: (x.get("date") or "9999-12-31", -int(x.get("popularity") or 0)))

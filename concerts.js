@@ -6,7 +6,6 @@
   const DELETED_TAG = '__deleted__';
   const CONCERT_META_RE = /^<!--cms-concert:(\{[^\n]{2,1400}\})-->\s*/;
   const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-  const MONTHS_EN = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   const REGION_LABELS = {
     CN: '中国',
     US: '北美',
@@ -28,7 +27,6 @@
     artistFilter: '',
     cityFilter: '',
     onlySaved: false,
-    view: 'list', // 'list' | 'grid'
     activeId: null,
     bookmarks: loadBookmarks(),
   };
@@ -104,28 +102,43 @@
 
   function parseDateParts(iso) {
     if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) {
-      return { year: '', month: '', day: '--', monthEn: 'TBA', weekday: '' };
+      return {
+        year: '',
+        month: '',
+        day: '',
+        monthZh: '待定',
+        dayZh: '—',
+        shortZh: '待定',
+        fullZh: '时间待定',
+        weekday: '',
+      };
     }
     const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
     const dt = new Date(y, m - 1, d);
     return {
       year: y,
       month: m,
-      day: String(d).padStart(2, '0'),
-      monthEn: MONTHS_EN[m - 1] || '',
+      day: d,
+      monthZh: `${m}月`,
+      dayZh: `${d}日`,
+      shortZh: `${m}月${d}日`,
+      fullZh: `${y}年${m}月${d}日`,
       weekday: WEEKDAYS[dt.getDay()] || '',
     };
   }
 
-  function formatUpdatedAt(iso) {
-    if (!iso) return '每日同步';
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return '每日同步';
-    const mm = String(d.getMonth() + 1).padStart(2, '0');
-    const dd = String(d.getDate()).padStart(2, '0');
-    const hh = String(d.getHours()).padStart(2, '0');
-    const mi = String(d.getMinutes()).padStart(2, '0');
-    return `${mm}-${dd} ${hh}:${mi}`;
+  function formatDateRangeZh(c) {
+    const start = parseDateParts(c?.date);
+    if (!start.year) return '时间待定';
+    if (c?.end_date && c.end_date !== c.date) {
+      const end = parseDateParts(c.end_date);
+      if (end.year) {
+        return end.year === start.year
+          ? `${start.fullZh} – ${end.shortZh}`
+          : `${start.fullZh} – ${end.fullZh}`;
+      }
+    }
+    return start.fullZh;
   }
 
   function initThemeAndChrome() {
@@ -197,7 +210,6 @@
       title: String(raw.title || '').trim() || '未命名演出',
       title_en: String(raw.title_en || '').trim(),
       subtitle: String(raw.subtitle || '').trim(),
-      venue_note: String(raw.venue_note || '').trim(),
       notes: String(raw.notes || '').trim(),
       date: String(raw.date || '').trim().slice(0, 10),
       end_date: String(raw.end_date || '').trim().slice(0, 10),
@@ -221,6 +233,9 @@
       price_range: String(raw.price_range || '以票务页为准').trim(),
       support: String(raw.support || '').trim(),
       image: sanitizeHttpUrl(raw.image || ''),
+      image_kind: raw.image_kind === 'artist' ? 'artist' : 'poster',
+      tour_poster: sanitizeHttpUrl(raw.tour_poster || ''),
+      detail_blocks: Array.isArray(raw.detail_blocks) ? raw.detail_blocks : [],
       url: sanitizeHttpUrl(raw.url || ''),
       source: String(raw.source || 'DopeMusicCN 编辑部').trim(),
       popularity: Number(raw.popularity) || 75,
@@ -254,7 +269,6 @@
             artist: meta.artist || docItem.title?.split(/[·—\-\s]/)[0] || '编辑部推荐',
             title: docItem.title || '演出专场',
             subtitle: docItem.summary || '',
-            venue_note: meta.venue_note || '',
             notes,
             date: dateVal,
             end_date: meta.end_date || '',
@@ -272,6 +286,7 @@
             price_range: meta.price_range || '以官方票务为准',
             support: meta.support || '',
             image: docItem.image || '',
+            tour_poster: meta.tour_poster || '',
             url: docItem.sourceUrl || '',
             source: docItem.source || 'DopeMusicCN 编辑部',
             popularity: docItem.pinned ? 100 : 90,
@@ -349,17 +364,9 @@
     });
   }
 
-  function updateKpisAndSaved() {
-    const totalEl = document.getElementById('kpiTotal');
-    const citiesEl = document.getElementById('kpiCities');
-    const updatedEl = document.getElementById('kpiUpdated');
+  function updateSavedCount() {
     const savedCountEl = document.getElementById('concertSavedCount');
     const savedBtn = document.getElementById('concertSavedToggle');
-
-    const cities = new Set(state.concerts.map((c) => c.city).filter(Boolean));
-    if (totalEl) totalEl.textContent = `${state.concerts.length} 场`;
-    if (citiesEl) citiesEl.textContent = `${cities.size} 城`;
-    if (updatedEl) updatedEl.textContent = formatUpdatedAt(state.updatedAt);
 
     const savedCnt = state.concerts.filter((c) => isSavedConcert(c)).length;
     if (savedCountEl) savedCountEl.textContent = String(savedCnt);
@@ -418,12 +425,12 @@
         <div class="concert-spot-content">
           <div class="concert-spot-top">
             <span class="concert-spot-tag">${main._pinned ? '置顶推荐' : escapeHtml(main.type_label)}</span>
-            <span class="concert-spot-date">${escapeHtml(main.date)}${main.end_date ? ` – ${escapeHtml(main.end_date.slice(5))}` : ''}</span>
+            <span class="concert-spot-date">${escapeHtml(formatDateRangeZh(main))}</span>
           </div>
           <div class="concert-spot-bottom">
             <div class="concert-spot-loc">${escapeHtml(main.country_label)} · ${escapeHtml(main.city)} · ${escapeHtml(main.venue)}</div>
             <h3 class="concert-spot-title">${escapeHtml(main.title)}</h3>
-            <p class="concert-spot-desc">${escapeHtml(main.subtitle || main.venue_note)}</p>
+            <p class="concert-spot-desc">${escapeHtml(main.subtitle)}</p>
           </div>
         </div>
       </article>
@@ -438,7 +445,7 @@
             <div class="concert-spot-content">
               <div class="concert-spot-top">
                 <span class="concert-spot-tag concert-spot-tag--subtle">${c.region === 'CN' ? '中国说唱焦点' : '欧美巡演精选'}</span>
-                <span class="concert-spot-date">${escapeHtml(c.date)}</span>
+                <span class="concert-spot-date">${escapeHtml(formatDateRangeZh(c))}</span>
               </div>
               <div class="concert-spot-bottom">
                 <h3 class="concert-spot-title concert-spot-title--sm">${escapeHtml(c.title)}</h3>
@@ -518,117 +525,78 @@
       return;
     }
 
-    if (state.view === 'grid') {
-      root.innerHTML = `
-        <div class="concerts-grid">
-          ${items
-            .map((c) => {
-              const dp = parseDateParts(c.date);
-              const saved = isSavedConcert(c);
-              const posterHtml = c.image
-                ? `<img src="${escapeHtml(proxifyImage(c.image, 480))}" alt="${escapeHtml(c.artist)}" class="concert-grid-img" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()" />`
-                : `<div class="concert-grid-monogram">${escapeHtml(c.artist.slice(0, 2).toUpperCase())}</div>`;
-              return `
-                <article class="panel-card concert-grid-card" data-open-concert="${escapeHtml(c.id)}">
-                  <div class="concert-grid-media">
-                    ${posterHtml}
-                    <div class="concert-grid-scrim"></div>
-                    <div class="concert-grid-badges">
-                      <span class="concert-grid-date">${escapeHtml(dp.monthEn)} ${escapeHtml(dp.day)} · ${escapeHtml(dp.weekday)}</span>
-                      <span class="concert-grid-region">${escapeHtml(c.country_label)} · ${escapeHtml(c.city)}</span>
+    // Group chronologically by YYYY-MM (pinned shows grouped cleanly at top if any)
+    const groups = new Map();
+    items.forEach((c) => {
+      const key = c._pinned ? 'PINNED' : (c.date || 'TBA').slice(0, 7);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(c);
+    });
+
+    let html = '';
+    groups.forEach((groupItems, key) => {
+      let heading = '待定时间';
+      if (key === 'PINNED') {
+        heading = '编辑部置顶推荐';
+      } else if (/^\d{4}-\d{2}$/.test(key)) {
+        const [y, m] = key.split('-').map(Number);
+        heading = `${y} 年 ${m} 月`;
+      }
+      html += `
+        <div class="concert-month-group">
+          <div class="concert-month-head">
+            <span class="concert-month-title">${escapeHtml(heading)}</span>
+            <span class="concert-month-line"></span>
+            <span class="concert-month-count">${groupItems.length} 场</span>
+          </div>
+          <div class="panel-card concert-rows-card">
+            ${groupItems
+              .map((c) => {
+                const dp = parseDateParts(c.date);
+                const endDp = c.end_date && c.end_date !== c.date ? parseDateParts(c.end_date) : null;
+                const saved = isSavedConcert(c);
+                const dateSub = endDp ? `至 ${endDp.shortZh}` : `${dp.weekday} ${c.time}`;
+                const monogram = escapeHtml((c.artist || 'LIVE').slice(0, 2).toUpperCase());
+                const thumb = c.image
+                  ? `<div class="concert-row-thumb-wrap"><img src="${escapeHtml(proxifyImage(c.image, 240))}" alt="${escapeHtml(c.artist)}" class="concert-row-thumb" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()" /><span class="concert-row-thumb-fallback" aria-hidden="true">${monogram}</span></div>`
+                  : `<div class="concert-row-thumb-wrap"><span class="concert-row-thumb-fallback" aria-hidden="true">${monogram}</span></div>`;
+                return `
+                  <article class="concert-row" data-open-concert="${escapeHtml(c.id)}">
+                    <div class="concert-date-box">
+                      <span class="concert-date-mon">${escapeHtml(dp.monthZh)}</span>
+                      <strong class="concert-date-day">${escapeHtml(dp.dayZh)}</strong>
+                      <span class="concert-date-sub">${escapeHtml(dateSub.trim())}</span>
                     </div>
-                  </div>
-                  <div class="concert-grid-body">
-                    <div class="concert-grid-artist">${escapeHtml(c.artist)}${c._pinned ? ' · 置顶' : ''}</div>
-                    <h3 class="concert-grid-title">${escapeHtml(c.title)}</h3>
-                    <p class="concert-grid-sub">${escapeHtml(c.subtitle || c.venue_note)}</p>
-                    <div class="concert-grid-venue">📍 ${escapeHtml(c.venue)}</div>
-                    <div class="concert-grid-foot">
-                      <div class="concert-grid-meta">
+                    ${thumb}
+                    <div class="concert-row-main">
+                      <div class="concert-row-title-line">
+                        <h3 class="concert-row-title">${escapeHtml(c.title)}</h3>
                         <span class="${statusClass(c.status)}">${escapeHtml(c.status_label)}</span>
-                        <span class="concert-price">${escapeHtml(c.price_range)}</span>
+                        ${c._pinned ? '<span class="concert-badge concert-badge--pin">置顶</span>' : ''}
                       </div>
+                      ${c.subtitle ? `<p class="concert-row-sub">${escapeHtml(c.subtitle)}</p>` : ''}
+                      <div class="concert-row-meta">
+                        <span class="concert-row-city">${escapeHtml(c.country_label)} · ${escapeHtml(c.city)}</span>
+                        <span>📍 ${escapeHtml(c.venue)}</span>
+                        <span class="concert-price">${escapeHtml(c.price_range)}</span>
+                        <span class="concert-source-tag">${escapeHtml(c.source)}</span>
+                      </div>
+                    </div>
+                    <div class="concert-row-actions">
                       <button type="button" class="icon-btn concert-save-mini ${saved ? 'is-saved' : ''}" data-save-concert="${escapeHtml(c.id)}">
                         ${saved ? '★ 已想看' : '☆ 想看'}
                       </button>
+                      <button type="button" class="primary-link-btn concert-detail-btn" data-open-concert="${escapeHtml(c.id)}">
+                        详情 / 购票
+                      </button>
                     </div>
-                  </div>
-                </article>`;
-            })
-            .join('')}
+                  </article>`;
+              })
+              .join('')}
+          </div>
         </div>`;
-    } else {
-      // Group chronologically by YYYY-MM (pinned shows grouped cleanly at top if any)
-      const groups = new Map();
-      items.forEach((c) => {
-        const key = c._pinned ? 'PINNED' : (c.date || 'TBA').slice(0, 7);
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key).push(c);
-      });
-
-      let html = '';
-      groups.forEach((groupItems, key) => {
-        let heading = '待定时间';
-        if (key === 'PINNED') {
-          heading = '编辑部置顶推荐';
-        } else if (/^\d{4}-\d{2}$/.test(key)) {
-          const [y, m] = key.split('-').map(Number);
-          heading = `${y} 年 ${m} 月`;
-        }
-        html += `
-          <div class="concert-month-group">
-            <div class="concert-month-head">
-              <span class="concert-month-title">${escapeHtml(heading)}</span>
-              <span class="concert-month-line"></span>
-              <span class="concert-month-count">${groupItems.length} 场</span>
-            </div>
-            <div class="panel-card concert-rows-card">
-              ${groupItems
-                .map((c) => {
-                  const dp = parseDateParts(c.date);
-                  const saved = isSavedConcert(c);
-                  const dateSub = c.end_date ? `至 ${c.end_date.slice(5)}` : `${dp.weekday} ${c.time}`;
-                  const thumb = c.image
-                    ? `<img src="${escapeHtml(proxifyImage(c.image, 120))}" alt="" class="concert-row-thumb" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'" />`
-                    : '';
-                  return `
-                    <article class="concert-row" data-open-concert="${escapeHtml(c.id)}">
-                      <div class="concert-date-box">
-                        <span class="concert-date-mon">${escapeHtml(dp.monthEn)}</span>
-                        <strong class="concert-date-day">${escapeHtml(dp.day)}</strong>
-                        <span class="concert-date-sub">${escapeHtml(dateSub.trim())}</span>
-                      </div>
-                      ${thumb}
-                      <div class="concert-row-main">
-                        <div class="concert-row-title-line">
-                          <h3 class="concert-row-title">${escapeHtml(c.title)}</h3>
-                          <span class="${statusClass(c.status)}">${escapeHtml(c.status_label)}</span>
-                          ${c._pinned ? '<span class="concert-badge concert-badge--pin">置顶</span>' : ''}
-                        </div>
-                        ${c.subtitle ? `<p class="concert-row-sub">${escapeHtml(c.subtitle)}</p>` : ''}
-                        <div class="concert-row-meta">
-                          <span class="concert-row-city">${escapeHtml(c.country_label)} · ${escapeHtml(c.city)}</span>
-                          <span>📍 ${escapeHtml(c.venue)}</span>
-                          <span class="concert-price">${escapeHtml(c.price_range)}</span>
-                          <span class="concert-source-tag">${escapeHtml(c.source)}</span>
-                        </div>
-                      </div>
-                      <div class="concert-row-actions">
-                        <button type="button" class="icon-btn concert-save-mini ${saved ? 'is-saved' : ''}" data-save-concert="${escapeHtml(c.id)}">
-                          ${saved ? '★ 已想看' : '☆ 想看'}
-                        </button>
-                        <button type="button" class="primary-link-btn concert-detail-btn" data-open-concert="${escapeHtml(c.id)}">
-                          详情 / 购票
-                        </button>
-                      </div>
-                    </article>`;
-                })
-                .join('')}
-            </div>
-          </div>`;
-      });
-      root.innerHTML = html;
-    }
+    });
+    root.innerHTML = html;
 
     root.querySelectorAll('[data-save-concert]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
@@ -636,7 +604,7 @@
         const c = state.concerts.find((x) => x.id === btn.dataset.saveConcert);
         if (!c) return;
         toggleSavedConcert(c);
-        updateKpisAndSaved();
+        updateSavedCount();
         renderConcertsList();
       });
     });
@@ -782,6 +750,78 @@
     showToast('已下载日历提醒文件 (.ics)');
   }
 
+  function renderCmsNotesHtml(rawNotes) {
+    const clean = String(rawNotes || '').trim();
+    if (!clean) return '';
+    return clean
+      .split(/\n\s*\n/)
+      .map((chunk) => chunk.trim())
+      .filter(Boolean)
+      .map((chunk) => {
+        const imgM = chunk.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+        if (imgM) {
+          const cap = imgM[1].split('|')[0].trim();
+          const url = imgM[2].trim();
+          const isData = /^data:image\/(?:webp|jpeg|png|gif);base64,/i.test(url);
+          const safeSrc = isData ? url : proxifyImage(url, 720);
+          if (!safeSrc) return '';
+          return `<figure class="concert-detail-figure"><img src="${escapeHtml(safeSrc)}" alt="${escapeHtml(cap)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" />${cap ? `<figcaption>${escapeHtml(cap)}</figcaption>` : ''}</figure>`;
+        }
+        return `<p class="concert-detail-text">${escapeHtml(chunk).replace(/\n/g, '<br/>')}</p>`;
+      })
+      .filter(Boolean)
+      .join('');
+  }
+
+  function renderConcertDetailHtml(c) {
+    const parts = [];
+    const shownUrls = new Set();
+
+    if (c.notes) {
+      const notesHtml = renderCmsNotesHtml(c.notes);
+      if (notesHtml) {
+        parts.push(notesHtml);
+        Array.from(String(c.notes).matchAll(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/g)).forEach((m) => shownUrls.add(m[1]));
+      }
+    }
+
+    if (c.tour_poster && !shownUrls.has(c.tour_poster)) {
+      const caption = c.type === 'festival' ? '官方音乐节宣传海报' : '官方巡演宣传海报';
+      parts.push(
+        `<figure class="concert-detail-figure concert-detail-figure--tour">
+          <img src="${escapeHtml(proxifyImage(c.tour_poster, 1200))}" alt="${escapeHtml(`${c.artist} ${caption}`)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" />
+          <figcaption>${caption}</figcaption>
+        </figure>`
+      );
+      shownUrls.add(c.tour_poster);
+    }
+
+    if (!(c._cmsEdited && c.notes) && Array.isArray(c.detail_blocks) && c.detail_blocks.length) {
+      c.detail_blocks.forEach((b) => {
+        if (!b || typeof b !== 'object') return;
+        if (b.type === 'text' && String(b.content || '').trim()) {
+          parts.push(`<p class="concert-detail-text">${escapeHtml(b.content).replace(/\n/g, '<br/>')}</p>`);
+        } else if (b.type === 'image' && b.url) {
+          const cleanUrl = sanitizeHttpUrl(b.url);
+          if (!cleanUrl || shownUrls.has(cleanUrl)) return;
+          shownUrls.add(cleanUrl);
+          const cap = String(b.caption || '').trim();
+          parts.push(
+            `<figure class="concert-detail-figure">
+              <img src="${escapeHtml(proxifyImage(cleanUrl, 720))}" alt="${escapeHtml(cap || c.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" />
+              ${cap ? `<figcaption>${escapeHtml(cap)}</figcaption>` : ''}
+            </figure>`
+          );
+        }
+      });
+    }
+
+    if (!parts.length) {
+      parts.push(`<p class="concert-detail-text">${escapeHtml(c.subtitle || '点击下方「官方购票」查看完整场次安排与入场须知。')}</p>`);
+    }
+    return parts.join('');
+  }
+
   function openConcertDrawer(id) {
     const c = state.concerts.find((x) => x.id === id);
     if (!c) return;
@@ -803,7 +843,7 @@
       bmBtn.classList.toggle('is-saved', saved);
       bmBtn.onclick = () => {
         toggleSavedConcert(c);
-        updateKpisAndSaved();
+        updateSavedCount();
         renderConcertsList();
         openConcertDrawer(c.id);
       };
@@ -820,7 +860,8 @@
       }
     }
 
-    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.venue} ${c.city_en || c.city}`)}`;
+    const detailHtml = renderConcertDetailHtml(c);
+    const dateLine = `${formatDateRangeZh(c)}${dp.weekday ? ` · ${dp.weekday}` : ''}${c.time ? ` ${c.time}` : ''}`;
 
     if (bodyEl) {
       bodyEl.innerHTML = `
@@ -842,7 +883,7 @@
           <div class="concert-info-grid">
             <div class="concert-info-cell">
               <span class="concert-info-label">当地时间</span>
-              <strong class="concert-info-val">${escapeHtml(c.date)}${c.end_date ? ` – ${escapeHtml(c.end_date)}` : ''} · ${escapeHtml(dp.weekday)} ${escapeHtml(c.time)}</strong>
+              <strong class="concert-info-val">${escapeHtml(dateLine)}</strong>
               ${c.beijing_time ? `<span class="concert-info-sub">${escapeHtml(c.beijing_time)}</span>` : ''}
             </div>
             <div class="concert-info-cell">
@@ -855,9 +896,7 @@
               <strong class="concert-info-val">${escapeHtml(c.venue)}</strong>
               <span class="concert-info-sub">
                 ${escapeHtml(c.country_label)} · ${escapeHtml(c.city)}${c.address ? `（${escapeHtml(c.address)}）` : ''}
-                · <a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" class="concert-map-link">地图查看 ↗</a>
               </span>
-              ${c.venue_note ? `<p class="concert-venue-note">💡 场馆说明：${escapeHtml(c.venue_note)}</p>` : ''}
             </div>
             ${
               c.support
@@ -869,14 +908,10 @@
             }
           </div>
 
-          ${
-            c.notes
-              ? `<section class="concert-drawer-section">
-                  <h3 class="concert-drawer-section-title">演出详情补充</h3>
-                  <div class="concert-drawer-notes">${escapeHtml(c.notes).replace(/\n/g, '<br/>')}</div>
-                </section>`
-              : ''
-          }
+          <section class="concert-drawer-section concert-detail-section">
+            <h3 class="concert-drawer-section-title">演出详情</h3>
+            <div class="concert-detail-body">${detailHtml}</div>
+          </section>
 
           ${
             otherStops.length
@@ -884,13 +919,14 @@
                   <h3 class="concert-drawer-section-title">${escapeHtml(c.artist)} 其他巡演场次</h3>
                   <div class="concert-stops-list">
                     ${otherStops
-                      .map(
-                        (s) => `
+                      .map((s) => {
+                        const sdp = parseDateParts(s.date);
+                        return `
                       <button type="button" class="concert-stop-btn" data-switch-concert="${escapeHtml(s.id)}">
-                        <span><strong>${escapeHtml(s.date)}</strong> · ${escapeHtml(s.country_label)} ${escapeHtml(s.city)} · ${escapeHtml(s.venue)}</span>
+                        <span><strong>${escapeHtml(sdp.fullZh)}</strong> · ${escapeHtml(s.country_label)} ${escapeHtml(s.city)} · ${escapeHtml(s.venue)}</span>
                         <span class="concert-stop-go">查看 →</span>
-                      </button>`
-                      )
+                      </button>`;
+                      })
                       .join('')}
                   </div>
                 </section>`
@@ -973,7 +1009,7 @@
   }
 
   function renderAll() {
-    updateKpisAndSaved();
+    updateSavedCount();
     renderSpotlight();
     renderConcertsList();
     renderSidebar();
@@ -1005,29 +1041,10 @@
     });
     document.getElementById('concertSavedToggle')?.addEventListener('click', () => {
       state.onlySaved = !state.onlySaved;
-      updateKpisAndSaved();
+      updateSavedCount();
       renderConcertsList();
     });
     document.getElementById('concertResetBtn')?.addEventListener('click', resetAllFilters);
-
-    const listBtn = document.getElementById('viewListBtn');
-    const gridBtn = document.getElementById('viewGridBtn');
-    listBtn?.addEventListener('click', () => {
-      state.view = 'list';
-      listBtn.classList.add('is-active');
-      listBtn.setAttribute('aria-pressed', 'true');
-      gridBtn?.classList.remove('is-active');
-      gridBtn?.setAttribute('aria-pressed', 'false');
-      renderConcertsList();
-    });
-    gridBtn?.addEventListener('click', () => {
-      state.view = 'grid';
-      gridBtn.classList.add('is-active');
-      gridBtn.setAttribute('aria-pressed', 'true');
-      listBtn?.classList.remove('is-active');
-      listBtn?.setAttribute('aria-pressed', 'false');
-      renderConcertsList();
-    });
 
     document.getElementById('closeConcertDrawer')?.addEventListener('click', closeConcertDrawer);
     document.getElementById('concertDrawerOverlay')?.addEventListener('click', closeConcertDrawer);

@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>演出信息 · DopeMusicCN · 欧美与中国说唱巡演及音乐节日历</title>
-  <meta name="description" content="DopeMusicCN 演出信息专页：每日更新北美、英国、欧洲及中国说唱歌手个人巡演、Livehouse 专场与 Rolling Loud 等大型 Hip-Hop 音乐节日程与官方购票入口。" />
+  <meta name="description" content="最新北美、英国、欧洲及中国说唱歌手个人巡演、Livehouse 专场与大型 Hip-Hop 音乐节都在这里" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="DopeMusicCN" />
   <meta property="og:title" content="演出信息 · DopeMusicCN" />
-  <meta property="og:description" content="汇聚欧美与中国说唱歌手最新巡演、专场与大型 Hip-Hop 音乐节日程，直达官方票务。" />
+  <meta property="og:description" content="最新北美、英国、欧洲及中国说唱歌手个人巡演、Livehouse 专场与大型 Hip-Hop 音乐节都在这里" />
   <meta property="og:image" content="https://dopemusiccn.cloud.run/assets/logo.png" />
   <meta property="og:url" content="https://dopemusiccn.cloud.run/concerts.html" />
   <meta name="twitter:card" content="summary" />
@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/outfit-latin-800-normal.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin-700-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=20261229e" />
+  <link rel="stylesheet" href="./styles.css?v=20261229f" />
 </head>
 <body data-page="concerts">
 
@@ -104,25 +104,11 @@
     <!-- Page Masthead -->
     <header class="concerts-masthead">
       <div class="concerts-masthead-left">
-        <p class="concerts-kicker">LIVE TOURS &amp; FESTIVALS · 24H SYNC</p>
+        <p class="concerts-kicker">LIVE TOURS &amp; FESTIVALS</p>
         <h2 class="concerts-title">演出信息</h2>
         <p class="concerts-subtitle">
-          每日同步北美、英国、欧洲及中国说唱歌手个人巡演、Livehouse 专场与大型 Hip-Hop 音乐节，支持按地区/时间检索与站内资讯联动。
+          最新北美、英国、欧洲及中国说唱歌手个人巡演、Livehouse 专场与大型 Hip-Hop 音乐节都在这里
         </p>
-      </div>
-      <div class="concerts-kpis" aria-label="演出概览统计">
-        <div class="concerts-kpi">
-          <span class="concerts-kpi-label">收录场次</span>
-          <strong id="kpiTotal" class="concerts-kpi-val">—</strong>
-        </div>
-        <div class="concerts-kpi">
-          <span class="concerts-kpi-label">覆盖城市</span>
-          <strong id="kpiCities" class="concerts-kpi-val">—</strong>
-        </div>
-        <div class="concerts-kpi concerts-kpi--wide">
-          <span class="concerts-kpi-label">最近更新</span>
-          <strong id="kpiUpdated" class="concerts-kpi-val concerts-kpi-val--sm">—</strong>
-        </div>
       </div>
     </header>
 
@@ -164,11 +150,6 @@
           <button type="button" id="concertSavedToggle" class="concerts-saved-btn" aria-pressed="false">
             ☆ 想看 (<span id="concertSavedCount">0</span>)
           </button>
-
-          <div class="concerts-view-switch" role="group" aria-label="展示视图">
-            <button type="button" id="viewListBtn" class="concerts-view-btn is-active" aria-pressed="true">列表</button>
-            <button type="button" id="viewGridBtn" class="concerts-view-btn" aria-pressed="false">卡片</button>
-          </div>
         </div>
       </div>
 
@@ -220,18 +201,6 @@
             </div>
           </div>
           <div id="concertCityHubs" class="concerts-city-hubs"></div>
-        </section>
-
-        <section class="panel-card concerts-info-card" aria-label="数据说明">
-          <div class="panel-header">
-            <div class="panel-title-wrap">
-              <h2 class="panel-title">同步与票务说明</h2>
-            </div>
-          </div>
-          <div class="concerts-info-body">
-            <p>本站每日通过自动化任务增量更新 <strong>Ticketmaster</strong>（欧美 Hip-Hop/Rap）与 <strong>秀动 ShowStart</strong>（中国说唱 Livehouse 与巡演）场次，并支持编辑部后台补录及置顶。</p>
-            <p>票价与开票状态实时变动，购票请以官方票务页面为准；已登录/本地收藏的「想看」演出会同步展示在 <a href="./bookmarks.html">我的收藏</a> 中。</p>
-          </div>
         </section>
       </aside>
 
@@ -307,7 +276,7 @@
   <div id="concertToast" class="concert-toast" role="status" aria-live="polite"></div>
 
   <script type="module" src="./firebase-client.js?v=20261228c"></script>
-  <script src="./concerts.js?v=20261229e"></script>
+  <script src="./concerts.js?v=20261229f"></script>
   <script src="./radio-player.js?v=20261228c"></script>
 </body>
 </html>
