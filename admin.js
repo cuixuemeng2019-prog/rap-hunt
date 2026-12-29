@@ -2479,16 +2479,11 @@ async function compressLocalImageToDataUrl(file, maxChars) {
   return null;
 }
 
-function renderBodyImagesManager() {
-  const wrap = document.getElementById('cmsBodyImagesWrap');
-  const ta = document.getElementById('cmsBodyText');
-  if (!wrap || !ta) return;
-
-  const text = ta.value || '';
+function findBodyImageTokens(text) {
   const re = /!\[([^\]]*)\]\(([^)\s]+)\)/g;
   const found = [];
   let m;
-  while ((m = re.exec(text)) !== null) {
+  while ((m = re.exec(String(text || ''))) !== null) {
     const rawUrl = m[2].trim();
     if (!isSafeBodyImageUrl(rawUrl)) continue;
     const meta = parseImageMeta(m[1]);
@@ -2502,12 +2497,28 @@ function renderBodyImagesManager() {
       isData: DATA_IMAGE_RE.test(rawUrl),
     });
   }
+  return found;
+}
 
+function renderBodyImagesManager() {
+  const wrap = document.getElementById('cmsBodyImagesWrap');
+  const ta = document.getElementById('cmsBodyText');
+  if (!wrap || !ta) return;
+
+  const found = findBodyImageTokens(ta.value || '');
   if (!found.length) {
+    wrap.dataset.imgSig = '';
     wrap.classList.add('is-hidden');
     wrap.innerHTML = '';
     return;
   }
+
+  const sig = found.map((img) => `${img.url}|${img.alt}|${img.size}`).join('\n');
+  if (wrap.dataset.imgSig === sig) {
+    wrap.classList.remove('is-hidden');
+    return;
+  }
+  wrap.dataset.imgSig = sig;
 
   wrap.classList.remove('is-hidden');
   wrap.innerHTML = `
@@ -2542,10 +2553,10 @@ function renderBodyImagesManager() {
   wrap.querySelectorAll('[data-body-img-size]').forEach((sel) => {
     sel.addEventListener('change', () => {
       const idx = Number(sel.dataset.bodyImgSize);
-      const target = found[idx];
-      if (!target) return;
-      const nextToken = formatImageToken(target.url, target.alt, sel.value);
-      ta.value = `${ta.value.slice(0, target.start)}${nextToken}${ta.value.slice(target.end)}`;
+      const current = findBodyImageTokens(ta.value || '')[idx];
+      if (!current) return;
+      const nextToken = formatImageToken(current.url, current.alt, sel.value);
+      ta.value = `${ta.value.slice(0, current.start)}${nextToken}${ta.value.slice(current.end)}`;
       if (state.editor?.mode === 'visual') renderBlocksIntoVisualEditor(ta.value);
       updateBodyCounter();
       renderBodyImagesManager();
@@ -2555,12 +2566,12 @@ function renderBodyImagesManager() {
   wrap.querySelectorAll('[data-body-img-cover]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.bodyImgCover);
-      const target = found[idx];
-      if (!target || target.isData) return;
+      const current = findBodyImageTokens(ta.value || '')[idx];
+      if (!current || current.isData) return;
       const coverEl = document.getElementById('cmsImage');
       if (coverEl) {
-        coverEl.value = target.url;
-        updateImagePreview(target.url);
+        coverEl.value = current.url;
+        updateImagePreview(current.url);
       }
       setBanner('已设为封面图，保存后同步前台', 'ok');
     });
@@ -2569,10 +2580,10 @@ function renderBodyImagesManager() {
   wrap.querySelectorAll('[data-body-img-del]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.bodyImgDel);
-      const target = found[idx];
-      if (!target) return;
-      const before = ta.value.slice(0, target.start).replace(/\n{2,}$/, '\n\n');
-      const after = ta.value.slice(target.end).replace(/^\n{2,}/, '');
+      const current = findBodyImageTokens(ta.value || '')[idx];
+      if (!current) return;
+      const before = ta.value.slice(0, current.start).replace(/\n{2,}$/, '\n\n');
+      const after = ta.value.slice(current.end).replace(/^\n{2,}/, '');
       ta.value = `${before}${after}`.replace(/^\n+/, '').replace(/\n{3,}/g, '\n\n');
       if (state.editor?.mode === 'visual') renderBlocksIntoVisualEditor(ta.value);
       updateBodyCounter();
@@ -2640,9 +2651,13 @@ function openCmsEditorDrawer({
   setEditorStyleControls(parsedBody.style);
   bodyEl.value = parsedBody.body;
   renderBlocksIntoVisualEditor(parsedBody.body);
+  const visualEl = document.getElementById('cmsVisualEditor');
+  if (visualEl) visualEl.scrollTop = 0;
   setEditorMode('visual');
   setImgInsertPanelOpen(false);
   setImgInsertHint('支持 https:// 外链或本地图片自动压缩（WebP）嵌入', false);
+  const imgWrap = document.getElementById('cmsBodyImagesWrap');
+  if (imgWrap) delete imgWrap.dataset.imgSig;
   renderBodyImagesManager();
 
   pubChk.checked = values.published !== false;

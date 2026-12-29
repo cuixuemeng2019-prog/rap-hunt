@@ -996,6 +996,10 @@ button, input, select, textarea {
   gap: 14px;
 }
 
+.editor-form > * {
+  flex-shrink: 0;
+}
+
 .modal-form {
   padding: 18px 22px 22px;
   display: flex;
@@ -1389,6 +1393,7 @@ button, input, select, textarea {
 }
 
 .editor-img-panel {
+  margin-top: -8px;
   padding: 10px 12px;
   border: 1px solid var(--border-strong);
   border-top: 1px dashed var(--border-strong);
@@ -1453,20 +1458,25 @@ button, input, select, textarea {
 }
 
 .editor-visual-canvas {
+  display: block;
+  flex-shrink: 0;
   margin-top: -8px;
-  min-height: 280px;
-  max-height: 480px;
+  min-height: 300px;
+  max-height: 520px;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 18px 20px;
   border: 1px solid var(--border-strong);
   border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   background: var(--bg);
-  color: var(--ink);
+  color: var(--ink-secondary);
+  font-family: var(--font-serif);
+  font-size: 15.5px;
   font-weight: 400;
+  line-height: 1.82;
+  word-break: break-word;
+  overflow-wrap: break-word;
   outline: none;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
   transition: border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
@@ -1491,8 +1501,28 @@ button, input, select, textarea {
   pointer-events: none;
 }
 
+.editor-visual-canvas > * {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.editor-visual-canvas > *:last-child {
+  margin-bottom: 0;
+}
+
+.editor-visual-canvas p,
+.editor-visual-canvas div,
+.editor-visual-canvas .article-paragraph {
+  margin: 0 0 14px;
+  min-height: 1.5em;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 1.82;
+  color: var(--ink-secondary);
+}
+
 .editor-visual-canvas .article-heading {
-  margin: 10px 0 2px;
+  margin: 18px 0 8px;
   padding-left: 10px;
   border-left: 3px solid var(--accent);
   font-family: var(--font-sans);
@@ -1503,7 +1533,7 @@ button, input, select, textarea {
 }
 
 .editor-visual-canvas .article-subheading {
-  margin: 6px 0 2px;
+  margin: 14px 0 6px;
   font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 700;
@@ -1511,17 +1541,8 @@ button, input, select, textarea {
   color: var(--ink);
 }
 
-.editor-visual-canvas .article-paragraph {
-  margin: 0;
-  min-height: 1.5em;
-  font-family: var(--font-serif);
-  font-size: 15.5px;
-  line-height: 1.82;
-  color: var(--ink-secondary);
-}
-
 .editor-visual-canvas .article-quote {
-  margin: 4px 0;
+  margin: 14px 0;
   padding: 10px 14px;
   border-left: 3px solid var(--border-strong);
   background: var(--surface-subtle);
@@ -1535,7 +1556,7 @@ button, input, select, textarea {
 .editor-visual-canvas .article-divider {
   border: 0;
   border-top: 1px solid var(--border-strong);
-  margin: 8px 0;
+  margin: 18px 0;
   cursor: default;
 }
 
@@ -1546,11 +1567,14 @@ button, input, select, textarea {
 }
 
 .editor-visual-canvas .article-figure {
-  margin: 4px 0;
-  padding: 4px;
+  display: block;
+  margin: 16px auto;
+  padding: 6px;
   border-radius: calc(var(--radius-sm) + 2px);
-  border: 1px dashed transparent;
+  border: 1px dashed var(--border);
+  background: var(--surface-subtle);
   cursor: default;
+  clear: both;
   transition: border-color 0.14s ease;
 }
 
@@ -1559,9 +1583,14 @@ button, input, select, textarea {
 }
 
 .editor-visual-canvas .article-figure img {
-  width: 100%;
-  border-radius: var(--radius-sm);
   display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 340px;
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+  object-fit: contain;
 }
 
 .editor-visual-canvas .article-figure--medium {
@@ -1583,7 +1612,10 @@ button, input, select, textarea {
   text-align: center;
 }
 
+.editor-visual-canvas.has-cms-style p,
+.editor-visual-canvas.has-cms-style div,
 .editor-visual-canvas.has-cms-style .article-paragraph,
+.editor-visual-canvas.has-cms-style blockquote,
 .editor-visual-canvas.has-cms-style .article-quote {
   font-family: var(--cms-font-family, var(--font-serif));
   font-size: var(--cms-font-size, 15.5px);
@@ -1591,6 +1623,10 @@ button, input, select, textarea {
   text-align: var(--cms-text-align, left);
 }
 
+.editor-visual-canvas.has-cms-style h2,
+.editor-visual-canvas.has-cms-style h3,
+.editor-visual-canvas.has-cms-style h4,
+.editor-visual-canvas.has-cms-style h5,
 .editor-visual-canvas.has-cms-style .article-heading,
 .editor-visual-canvas.has-cms-style .article-subheading {
   font-family: var(--cms-font-family, var(--font-sans));
