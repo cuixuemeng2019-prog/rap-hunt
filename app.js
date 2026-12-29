@@ -2569,7 +2569,7 @@ function renderDrawerContent() {
         }
       }
       score += hits * 2;
-      scored.push({ cand, score, ts: parseDateMs(cand.published_at) });
+      scored.push({ cand, score, ts: Date.parse(cand.published_at || '') || 0 });
     }
     scored.sort((a, b) => b.score - a.score || b.ts - a.ts);
     return scored.slice(0, limit).map((x) => x.cand);
