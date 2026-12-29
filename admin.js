@@ -228,11 +228,11 @@ function extractBodyTextFromScraped(item) {
    ========================================== */
 const CMS_FONT_MAP = {
   default: '',
-  serif: '"Newsreader", "Songti SC", "STSong", Georgia, serif',
-  sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif',
-  song: '"Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif',
-  kai: '"Kaiti SC", "STKaiti", "KaiTi", "FangSong", serif',
-  mono: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+  serif: "'Newsreader', 'Songti SC', 'STSong', Georgia, serif",
+  sans: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+  song: "'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', Georgia, serif",
+  kai: "'Kaiti SC', 'STKaiti', 'KaiTi', 'FangSong', serif",
+  mono: "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
 };
 const CMS_ALIGN_SET = new Set(['left', 'justify', 'center']);
 const CMS_STYLE_RE = /^<!--cms-style:(\{[^\n]{2,300}\})-->\s*/;
@@ -348,18 +348,38 @@ function parseCmsBodyBlocks(rawBody) {
   return { style, blocks };
 }
 
-function renderCmsInlineRichText(text) {
-  let s = escapeHtml(text || '');
-  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (match, label, url) => {
-    return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="article-inline-link">${label}</a>`;
-  });
-  s = s.replace(/\[size=(\d{2})\]([\s\S]*?)\[\/size\]/g, (match, szStr, inner) => {
-    const px = Math.max(12, Math.min(28, Number(szStr) || 16));
-    return `<span style="font-size:${px}px">${inner}</span>`;
-  });
+function renderCmsInlineCore(escapedText) {
+  let s = escapedText;
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   s = s.replace(/\+\+([^+]+)\+\+/g, '<u>$1</u>');
   s = s.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+  for (let pass = 0; pass < 4; pass += 1) {
+    const prev = s;
+    s = s.replace(/\[font=(serif|sans|song|kai|mono)\]((?:(?!\[font=)[\s\S])*?)\[\/font\]/g, (m, fam, inner) => {
+      const stack = CMS_FONT_MAP[fam];
+      return stack ? `<span data-cms-font="${fam}" style="font-family:${stack}">${inner}</span>` : inner;
+    });
+    s = s.replace(/\[size=(\d{2})\]((?:(?!\[size=)[\s\S])*?)\[\/size\]/g, (m, szStr, inner) => {
+      const px = Math.max(12, Math.min(28, Number(szStr) || 16));
+      return `<span data-cms-size="${px}" style="font-size:${px}px">${inner}</span>`;
+    });
+    if (s === prev) break;
+  }
+  return s;
+}
+
+function renderCmsInlineRichText(text) {
+  const links = [];
+  let s = escapeHtml(text || '');
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (match, label, url) => {
+    const idx =
+      links.push(
+        `<a href="${url}" target="_blank" rel="noopener noreferrer" class="article-inline-link">${renderCmsInlineCore(label)}</a>`
+      ) - 1;
+    return `\u0000CMSLINK${idx}\u0000`;
+  });
+  s = renderCmsInlineCore(s);
+  s = s.replace(/\u0000CMSLINK(\d+)\u0000/g, (m, i) => links[Number(i)] || '');
   s = s.replace(/\n/g, '<br/>');
   return s;
 }
@@ -1305,13 +1325,10 @@ function updateImagePreview(urlStr) {
   }
 }
 
+const VISUAL_BLOCK_TAGS = new Set(['P', 'DIV', 'H2', 'H3', 'H4', 'H5', 'BLOCKQUOTE']);
+
 function getCurrentEditorStyle() {
-  return sanitizeCmsStyle({
-    fontFamily: document.getElementById('cmsFontFamily')?.value || 'default',
-    fontSize: document.getElementById('cmsFontSize')?.value || 0,
-    lineHeight: document.getElementById('cmsLineHeight')?.value || 0,
-    textAlign: document.getElementById('cmsTextAlign')?.value || 'left',
-  });
+  return sanitizeCmsStyle(state.editor?.docStyle);
 }
 
 function setEditorStyleControls(style) {
@@ -1326,6 +1343,25 @@ function setEditorStyleControls(style) {
   if (alEl) alEl.value = s.textAlign;
 }
 
+function pruneEmptyInlineElements(root) {
+  if (!root || !root.querySelectorAll) return;
+  const els = root.querySelectorAll('span,strong,b,em,i,u,a');
+  for (let i = els.length - 1; i >= 0; i -= 1) {
+    const el = els[i];
+    if (!el.textContent && !el.querySelector('br,img')) {
+      el.remove();
+    }
+  }
+}
+
+function syncVisualEmptyState() {
+  const editorEl = document.getElementById('cmsVisualEditor');
+  if (!editorEl) return;
+  const hasMedia = Boolean(editorEl.querySelector('figure,hr'));
+  const txt = (editorEl.textContent || '').replace(/[\u200B\u00A0\s]/g, '');
+  editorEl.classList.toggle('is-empty', !hasMedia && !txt);
+}
+
 function updateBodyCounter() {
   const bodyEl = document.getElementById('cmsBodyText');
   const counterEl = document.getElementById('cmsBodyCounter');
@@ -1335,22 +1371,807 @@ function updateBodyCounter() {
   counterEl.style.color = serialized.length > 30000 ? 'var(--danger)' : '';
 }
 
-function setEditorPreviewMode(isPreview) {
-  const editBtn = document.getElementById('cmsModeEditBtn');
-  const prevBtn = document.getElementById('cmsModePreviewBtn');
+function applyDocStyleToVisualCanvas() {
+  const s = getCurrentEditorStyle();
+  const editorEl = document.getElementById('cmsVisualEditor');
   const bodyEl = document.getElementById('cmsBodyText');
-  const prevEl = document.getElementById('cmsBodyPreview');
-  if (editBtn) {
-    editBtn.classList.toggle('is-active', !isPreview);
-    editBtn.setAttribute('aria-selected', isPreview ? 'false' : 'true');
+
+  if (editorEl) {
+    const vars = [
+      ['--cms-font-family', s.fontFamily !== 'default' ? CMS_FONT_MAP[s.fontFamily] : ''],
+      ['--cms-font-size', s.fontSize > 0 ? `${s.fontSize}px` : ''],
+      ['--cms-line-height', s.lineHeight > 0 ? String(s.lineHeight) : ''],
+      ['--cms-text-align', s.textAlign !== 'left' ? s.textAlign : ''],
+    ];
+    let hasStyle = false;
+    vars.forEach(([k, v]) => {
+      if (v) {
+        editorEl.style.setProperty(k, v);
+        hasStyle = true;
+      } else {
+        editorEl.style.removeProperty(k);
+      }
+    });
+    editorEl.classList.toggle('has-cms-style', hasStyle);
   }
-  if (prevBtn) {
-    prevBtn.classList.toggle('is-active', isPreview);
-    prevBtn.setAttribute('aria-selected', isPreview ? 'true' : 'false');
+
+  if (bodyEl) {
+    bodyEl.style.fontFamily = s.fontFamily !== 'default' ? CMS_FONT_MAP[s.fontFamily] : '';
+    bodyEl.style.fontSize = s.fontSize > 0 ? `${s.fontSize}px` : '';
+    bodyEl.style.lineHeight = s.lineHeight > 0 ? String(s.lineHeight) : '';
+    bodyEl.style.textAlign = s.textAlign !== 'left' ? s.textAlign : '';
   }
-  if (bodyEl) bodyEl.classList.toggle('is-hidden', isPreview);
-  if (prevEl) prevEl.classList.toggle('is-hidden', !isPreview);
-  if (isPreview) renderBodyPreview();
+}
+
+function serializeInlineNodes(node) {
+  if (!node) return '';
+  if (node.nodeType === Node.TEXT_NODE) {
+    return (node.nodeValue || '').replace(/\u200B/g, '').replace(/\u00A0/g, ' ');
+  }
+  if (node.nodeType !== Node.ELEMENT_NODE) return '';
+  const tag = node.tagName;
+  if (tag === 'BR') return '\n';
+  if (tag === 'IMG' || tag === 'FIGURE' || tag === 'HR') return '';
+
+  let inner = '';
+  node.childNodes.forEach((child) => {
+    inner += serializeInlineNodes(child);
+  });
+
+  if (tag === 'STRONG' || tag === 'B') {
+    return inner.trim() ? `**${inner}**` : inner;
+  }
+  if (tag === 'U') {
+    return inner.trim() ? `++${inner}++` : inner;
+  }
+  if (tag === 'EM' || tag === 'I') {
+    return inner
+      .split('\n')
+      .map((part) => (part.trim() ? `*${part}*` : part))
+      .join('\n');
+  }
+  if (tag === 'A') {
+    const href = sanitizeSourceUrl(node.getAttribute('href') || '');
+    return href && inner.trim() ? `[${inner}](${href})` : inner;
+  }
+  if (tag === 'SPAN') {
+    let out = inner;
+    const szAttr = Number(node.getAttribute('data-cms-size'));
+    if (Number.isFinite(szAttr) && szAttr >= 12 && szAttr <= 28 && out.trim()) {
+      out = `[size=${Math.round(szAttr)}]${out}[/size]`;
+    }
+    const famAttr = String(node.getAttribute('data-cms-font') || '').trim();
+    if (famAttr && famAttr !== 'default' && Object.prototype.hasOwnProperty.call(CMS_FONT_MAP, famAttr) && out.trim()) {
+      out = `[font=${famAttr}]${out}[/font]`;
+    }
+    return out;
+  }
+  if (VISUAL_BLOCK_TAGS.has(tag)) {
+    return `\n${inner}`;
+  }
+  return inner;
+}
+
+function serializeVisualEditorToBodyText(editorEl) {
+  if (!editorEl) return '';
+  const blocks = [];
+  let inlineBuf = '';
+
+  const flushInline = () => {
+    const cleaned = inlineBuf.replace(/^\n+|\n+$/g, '');
+    if (cleaned.trim()) blocks.push(cleaned);
+    inlineBuf = '';
+  };
+
+  const hasChildBlock = (el) => {
+    for (let i = 0; i < el.childNodes.length; i += 1) {
+      const ch = el.childNodes[i];
+      if (ch.nodeType === Node.ELEMENT_NODE && (VISUAL_BLOCK_TAGS.has(ch.tagName) || ch.tagName === 'FIGURE' || ch.tagName === 'HR')) {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  const walk = (parent) => {
+    parent.childNodes.forEach((node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        inlineBuf += (node.nodeValue || '').replace(/\u200B/g, '').replace(/\u00A0/g, ' ');
+        return;
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) return;
+      const tag = node.tagName;
+
+      if (tag === 'HR') {
+        flushInline();
+        blocks.push('---');
+        return;
+      }
+      if (tag === 'FIGURE') {
+        flushInline();
+        const rawUrl = node.getAttribute('data-img-url') || node.querySelector('img')?.getAttribute('src') || '';
+        if (isSafeBodyImageUrl(rawUrl)) {
+          const alt = node.getAttribute('data-img-alt') ?? node.querySelector('figcaption')?.textContent ?? '';
+          const sz =
+            node.getAttribute('data-img-size') ||
+            (node.classList.contains('article-figure--medium')
+              ? 'medium'
+              : node.classList.contains('article-figure--small')
+              ? 'small'
+              : 'full');
+          blocks.push(formatImageToken(rawUrl, alt, sz));
+        }
+        return;
+      }
+      if (tag === 'H4' || tag === 'H2') {
+        flushInline();
+        const t = serializeInlineNodes(node).replace(/\n+/g, ' ').trim();
+        if (t) blocks.push(`## ${t}`);
+        return;
+      }
+      if (tag === 'H5' || tag === 'H3') {
+        flushInline();
+        const t = serializeInlineNodes(node).replace(/\n+/g, ' ').trim();
+        if (t) blocks.push(`### ${t}`);
+        return;
+      }
+      if (tag === 'BLOCKQUOTE') {
+        flushInline();
+        const raw = serializeInlineNodes(node).replace(/^\n+|\n+$/g, '');
+        if (raw.trim()) {
+          blocks.push(
+            raw
+              .split('\n')
+              .map((line) => `> ${line}`)
+              .join('\n')
+          );
+        }
+        return;
+      }
+      if (tag === 'P' || tag === 'DIV') {
+        flushInline();
+        if (hasChildBlock(node)) {
+          walk(node);
+          flushInline();
+        } else {
+          const raw = serializeInlineNodes(node).replace(/^\n+|\n+$/g, '');
+          if (raw.trim()) blocks.push(raw);
+        }
+        return;
+      }
+
+      inlineBuf += serializeInlineNodes(node);
+    });
+  };
+
+  walk(editorEl);
+  flushInline();
+  return blocks.join('\n\n');
+}
+
+function renderBlocksIntoVisualEditor(rawBodyWithoutHeader) {
+  const editorEl = document.getElementById('cmsVisualEditor');
+  if (!editorEl) return;
+  const { blocks } = parseCmsBodyBlocks(rawBodyWithoutHeader);
+  if (!blocks.length) {
+    editorEl.innerHTML = '<p class="article-paragraph"><br></p>';
+  } else {
+    const html = blocks
+      .map((b) => {
+        if (b.type === 'divider') return '<hr class="article-divider" contenteditable="false" />';
+        if (b.type === 'image') {
+          const sizeCls =
+            b.size === 'medium'
+              ? ' article-figure--medium'
+              : b.size === 'small'
+              ? ' article-figure--small'
+              : '';
+          const cap = b.alt ? `<figcaption>${escapeHtml(b.alt)}</figcaption>` : '';
+          return `<figure class="article-figure${sizeCls}" contenteditable="false" data-img-url="${escapeHtml(b.url)}" data-img-alt="${escapeHtml(b.alt || '')}" data-img-size="${escapeHtml(b.size || 'full')}"><img src="${escapeHtml(b.url)}" alt="${escapeHtml(b.alt || '')}" referrerpolicy="no-referrer" loading="lazy" />${cap}</figure>`;
+        }
+        if (b.type === 'subheading') {
+          return `<h5 class="article-subheading">${renderCmsInlineRichText(b.content)}</h5>`;
+        }
+        if (b.type === 'heading') {
+          return `<h4 class="article-heading">${renderCmsInlineRichText(b.content)}</h4>`;
+        }
+        if (b.type === 'quote') {
+          return `<blockquote class="article-quote">${renderCmsInlineRichText(b.content)}</blockquote>`;
+        }
+        return `<p class="article-paragraph">${renderCmsInlineRichText(b.content)}</p>`;
+      })
+      .join('');
+    const lastType = blocks[blocks.length - 1].type;
+    const tail = lastType === 'image' || lastType === 'divider' ? '<p class="article-paragraph"><br></p>' : '';
+    editorEl.innerHTML = `${html}${tail}`;
+  }
+  syncVisualEmptyState();
+  applyDocStyleToVisualCanvas();
+}
+
+function syncVisualToTextarea() {
+  if (!state.editor || state.editor.mode !== 'visual') return;
+  const editorEl = document.getElementById('cmsVisualEditor');
+  const bodyEl = document.getElementById('cmsBodyText');
+  if (!editorEl || !bodyEl) return;
+  bodyEl.value = serializeVisualEditorToBodyText(editorEl);
+  syncVisualEmptyState();
+  updateBodyCounter();
+  renderBodyImagesManager();
+}
+
+function hasActiveVisualSelection() {
+  const editorEl = document.getElementById('cmsVisualEditor');
+  const r = state.editor?.savedVisualRange;
+  if (!editorEl || !r || r.collapsed) return false;
+  if (!r.startContainer?.isConnected || !r.endContainer?.isConnected) return false;
+  return editorEl.contains(r.commonAncestorContainer);
+}
+
+function hasActiveSourceSelection() {
+  const s = state.editor?.savedSourceSel;
+  return Boolean(s && s.end > s.start);
+}
+
+function saveVisualSelection() {
+  if (!state.editor || state.editor.mode !== 'visual') return;
+  const editorEl = document.getElementById('cmsVisualEditor');
+  if (!editorEl) return;
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0) return;
+  const range = sel.getRangeAt(0);
+  if (!editorEl.contains(range.commonAncestorContainer)) return;
+  if (document.activeElement !== editorEl && range.collapsed) return;
+  state.editor.savedVisualRange = range.cloneRange();
+  updateToolbarScopeUI();
+}
+
+function saveSourceSelection() {
+  if (!state.editor || state.editor.mode !== 'source') return;
+  const ta = document.getElementById('cmsBodyText');
+  if (!ta) return;
+  const start = ta.selectionStart ?? 0;
+  const end = ta.selectionEnd ?? 0;
+  if (document.activeElement !== ta && start === end) return;
+  state.editor.savedSourceSel = { start, end };
+  updateToolbarScopeUI();
+}
+
+function getRangeFocusElement(range) {
+  let node = range.startContainer;
+  if (node.nodeType === Node.ELEMENT_NODE && node.childNodes[range.startOffset]) {
+    node = node.childNodes[range.startOffset];
+  }
+  return node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+}
+
+function updateToolbarScopeUI() {
+  const pill = document.getElementById('cmsToolbarScope');
+  const famEl = document.getElementById('cmsFontFamily');
+  const fsEl = document.getElementById('cmsFontSize');
+  const lhEl = document.getElementById('cmsLineHeight');
+  const alEl = document.getElementById('cmsTextAlign');
+
+  const isVisual = (state.editor?.mode || 'visual') === 'visual';
+  const hasSel = isVisual ? hasActiveVisualSelection() : hasActiveSourceSelection();
+  const docStyle = getCurrentEditorStyle();
+
+  if (pill) {
+    pill.textContent = hasSel ? '作用范围：选中文字' : '作用范围：全文';
+    pill.classList.toggle('is-selection', hasSel);
+  }
+  if (lhEl) lhEl.value = docStyle.lineHeight > 0 ? String(docStyle.lineHeight) : 'default';
+  if (alEl) alEl.value = docStyle.textAlign;
+
+  if (isVisual && hasSel && state.editor?.savedVisualRange) {
+    const el = getRangeFocusElement(state.editor.savedVisualRange);
+    const fontSpan = el?.closest?.('[data-cms-font]');
+    const sizeSpan = el?.closest?.('[data-cms-size]');
+    if (famEl) {
+      const fVal = fontSpan?.getAttribute('data-cms-font') || docStyle.fontFamily;
+      famEl.value = Object.prototype.hasOwnProperty.call(CMS_FONT_MAP, fVal) ? fVal : 'default';
+    }
+    if (fsEl) {
+      const sVal = sizeSpan?.getAttribute('data-cms-size') || (docStyle.fontSize > 0 ? String(docStyle.fontSize) : 'default');
+      const hasOption = Array.from(fsEl.options).some((opt) => opt.value === String(sVal));
+      fsEl.value = hasOption ? String(sVal) : 'default';
+    }
+  } else {
+    if (famEl) famEl.value = docStyle.fontFamily;
+    if (fsEl) fsEl.value = docStyle.fontSize > 0 ? String(docStyle.fontSize) : 'default';
+  }
+}
+
+function collectSplitTextNodesInRange(editorEl, rawRange) {
+  let startNode = rawRange.startContainer;
+  let startOff = rawRange.startOffset;
+  let endNode = rawRange.endContainer;
+  let endOff = rawRange.endOffset;
+
+  if (endNode.nodeType === Node.TEXT_NODE && endOff > 0 && endOff < endNode.nodeValue.length) {
+    endNode.splitText(endOff);
+  }
+  if (startNode.nodeType === Node.TEXT_NODE && startOff > 0 && startOff < startNode.nodeValue.length) {
+    const after = startNode.splitText(startOff);
+    if (endNode === startNode) {
+      endNode = after;
+      endOff -= startOff;
+    }
+    startNode = after;
+    startOff = 0;
+  }
+
+  const normRange = document.createRange();
+  normRange.setStart(startNode, startOff);
+  normRange.setEnd(endNode, endOff);
+
+  const walker = document.createTreeWalker(editorEl, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  let current = walker.nextNode();
+  while (current) {
+    const len = current.nodeValue ? current.nodeValue.length : 0;
+    if (
+      len > 0 &&
+      !current.parentElement?.closest('[contenteditable="false"]') &&
+      normRange.comparePoint(current, 0) === 0 &&
+      normRange.comparePoint(current, len) === 0
+    ) {
+      textNodes.push(current);
+    }
+    current = walker.nextNode();
+  }
+  return textNodes;
+}
+
+function splitAncestorAroundMarkers(editorEl, matchFn) {
+  const findTargetForMark = () => {
+    const marks = editorEl.querySelectorAll('[data-cms-sel="1"]');
+    for (let i = 0; i < marks.length; i += 1) {
+      const mark = marks[i];
+      let cur = mark.parentNode;
+      while (cur && cur !== editorEl) {
+        if (cur.nodeType === Node.ELEMENT_NODE && VISUAL_BLOCK_TAGS.has(cur.tagName)) break;
+        if (cur.nodeType === Node.ELEMENT_NODE && matchFn(cur)) {
+          return { mark, target: cur };
+        }
+        cur = cur.parentNode;
+      }
+    }
+    return null;
+  };
+
+  let guard = 0;
+  while (guard < 240) {
+    guard += 1;
+    const hit = findTargetForMark();
+    if (!hit) break;
+    const { mark, target } = hit;
+    const parentOfTarget = target.parentNode;
+    if (!parentOfTarget) break;
+
+    const chain = [];
+    let walk = mark;
+    while (walk && walk !== target) {
+      chain.push(walk);
+      walk = walk.parentNode;
+    }
+
+    const rBefore = document.createRange();
+    rBefore.setStartBefore(target);
+    rBefore.setEndBefore(mark);
+    const beforeFrag = rBefore.cloneContents();
+    pruneEmptyInlineElements(beforeFrag);
+
+    const rAfter = document.createRange();
+    rAfter.setStartAfter(mark);
+    rAfter.setEndAfter(target);
+    const afterFrag = rAfter.cloneContents();
+    pruneEmptyInlineElements(afterFrag);
+
+    let middleNode = mark;
+    for (let i = 1; i < chain.length; i += 1) {
+      const wrapperClone = chain[i].cloneNode(false);
+      wrapperClone.appendChild(middleNode);
+      middleNode = wrapperClone;
+    }
+
+    if (beforeFrag.textContent.length > 0 || beforeFrag.querySelector?.('br,img')) {
+      parentOfTarget.insertBefore(beforeFrag, target);
+    }
+    parentOfTarget.insertBefore(middleNode, target);
+    if (afterFrag.textContent.length > 0 || afterFrag.querySelector?.('br,img')) {
+      parentOfTarget.insertBefore(afterFrag, target);
+    }
+    parentOfTarget.removeChild(target);
+  }
+}
+
+function selectReplacedNodes(editorEl, replacedNodes) {
+  if (!replacedNodes.length) return;
+  const first = replacedNodes[0];
+  const last = replacedNodes[replacedNodes.length - 1];
+  const r = document.createRange();
+  r.setStartBefore(first);
+  r.setEndAfter(last);
+  const sel = window.getSelection();
+  if (sel) {
+    sel.removeAllRanges();
+    sel.addRange(r);
+  }
+  if (state.editor) state.editor.savedVisualRange = r.cloneRange();
+  editorEl.focus();
+}
+
+function applyInlineSpanToRange(rawRange, { attr, val, cssProp, cssVal }) {
+  const editorEl = document.getElementById('cmsVisualEditor');
+  if (!editorEl || !rawRange || rawRange.collapsed) return;
+  const textNodes = collectSplitTextNodesInRange(editorEl, rawRange);
+  if (!textNodes.length) return;
+
+  textNodes.forEach((tn) => {
+    const mark = document.createElement('span');
+    mark.setAttribute('data-cms-sel', '1');
+    tn.parentNode.insertBefore(mark, tn);
+    mark.appendChild(tn);
+  });
+
+  splitAncestorAroundMarkers(editorEl, (el) => el.tagName === 'SPAN' && el.hasAttribute(attr));
+
+  const marks = Array.from(editorEl.querySelectorAll('[data-cms-sel="1"]'));
+  const replaced = [];
+  marks.forEach((mark) => {
+    if (val) {
+      const span = document.createElement('span');
+      span.setAttribute(attr, val);
+      span.style[cssProp] = cssVal;
+      while (mark.firstChild) span.appendChild(mark.firstChild);
+      mark.parentNode.replaceChild(span, mark);
+      replaced.push(span);
+    } else {
+      const txt = document.createTextNode(mark.textContent || '');
+      mark.parentNode.replaceChild(txt, mark);
+      replaced.push(txt);
+    }
+  });
+
+  selectReplacedNodes(editorEl, replaced);
+}
+
+function applyInlineTagToRange(rawRange, kind) {
+  const editorEl = document.getElementById('cmsVisualEditor');
+  if (!editorEl || !rawRange || rawRange.collapsed) return;
+  const tagMap = {
+    bold: { tag: 'strong', match: (el) => el.tagName === 'STRONG' || el.tagName === 'B' },
+    italic: { tag: 'em', match: (el) => el.tagName === 'EM' || el.tagName === 'I' },
+    underline: { tag: 'u', match: (el) => el.tagName === 'U' },
+  };
+  const cfg = tagMap[kind];
+  if (!cfg) return;
+
+  const textNodes = collectSplitTextNodesInRange(editorEl, rawRange);
+  if (!textNodes.length) return;
+
+  const allWrapped = textNodes.every((tn) => {
+    let cur = tn.parentNode;
+    while (cur && cur !== editorEl) {
+      if (cur.nodeType === Node.ELEMENT_NODE && VISUAL_BLOCK_TAGS.has(cur.tagName)) break;
+      if (cur.nodeType === Node.ELEMENT_NODE && cfg.match(cur)) return true;
+      cur = cur.parentNode;
+    }
+    return false;
+  });
+
+  textNodes.forEach((tn) => {
+    const mark = document.createElement('span');
+    mark.setAttribute('data-cms-sel', '1');
+    tn.parentNode.insertBefore(mark, tn);
+    mark.appendChild(tn);
+  });
+
+  splitAncestorAroundMarkers(editorEl, cfg.match);
+
+  const marks = Array.from(editorEl.querySelectorAll('[data-cms-sel="1"]'));
+  const replaced = [];
+  marks.forEach((mark) => {
+    if (!allWrapped) {
+      const wrap = document.createElement(cfg.tag);
+      while (mark.firstChild) wrap.appendChild(mark.firstChild);
+      mark.parentNode.replaceChild(wrap, mark);
+      replaced.push(wrap);
+    } else {
+      const txt = document.createTextNode(mark.textContent || '');
+      mark.parentNode.replaceChild(txt, mark);
+      replaced.push(txt);
+    }
+  });
+
+  selectReplacedNodes(editorEl, replaced);
+}
+
+function clearSelectionFormatting() {
+  if (!state.editor) return;
+  if (state.editor.mode !== 'visual') {
+    const ta = document.getElementById('cmsBodyText');
+    if (!ta) return;
+    const start = state.editor.savedSourceSel?.start ?? ta.selectionStart ?? 0;
+    const end = state.editor.savedSourceSel?.end ?? ta.selectionEnd ?? 0;
+    if (end <= start) return;
+    const cleaned = ta.value
+      .slice(start, end)
+      .replace(/\[font=(?:serif|sans|song|kai|mono)\]/g, '')
+      .replace(/\[\/font\]/g, '')
+      .replace(/\[size=\d{2}\]/g, '')
+      .replace(/\[\/size\]/g, '')
+      .replace(/\*\*/g, '')
+      .replace(/\+\+/g, '')
+      .replace(/\*/g, '');
+    replaceTextareaSelection(ta, cleaned, 0, cleaned.length);
+    return;
+  }
+
+  const editorEl = document.getElementById('cmsVisualEditor');
+  if (!editorEl || !hasActiveVisualSelection()) return;
+  const textNodes = collectSplitTextNodesInRange(editorEl, state.editor.savedVisualRange);
+  if (!textNodes.length) return;
+
+  textNodes.forEach((tn) => {
+    const mark = document.createElement('span');
+    mark.setAttribute('data-cms-sel', '1');
+    tn.parentNode.insertBefore(mark, tn);
+    mark.appendChild(tn);
+  });
+
+  const isFormatNode = (el) =>
+    (el.tagName === 'SPAN' && (el.hasAttribute('data-cms-font') || el.hasAttribute('data-cms-size'))) ||
+    el.tagName === 'STRONG' ||
+    el.tagName === 'B' ||
+    el.tagName === 'EM' ||
+    el.tagName === 'I' ||
+    el.tagName === 'U';
+
+  splitAncestorAroundMarkers(editorEl, isFormatNode);
+
+  const marks = Array.from(editorEl.querySelectorAll('[data-cms-sel="1"]'));
+  const replaced = [];
+  marks.forEach((mark) => {
+    const txt = document.createTextNode(mark.textContent || '');
+    mark.parentNode.replaceChild(txt, mark);
+    replaced.push(txt);
+  });
+
+  selectReplacedNodes(editorEl, replaced);
+  syncVisualToTextarea();
+  updateToolbarScopeUI();
+}
+
+function getTopLevelBlockOfNode(editorEl, node) {
+  let cur = node;
+  while (cur && cur.parentNode !== editorEl) {
+    cur = cur.parentNode;
+  }
+  return cur && cur.parentNode === editorEl ? cur : null;
+}
+
+function insertNodeInVisualSelection(node, selectAfterNode = null) {
+  const editorEl = document.getElementById('cmsVisualEditor');
+  if (!editorEl) return;
+  const range =
+    state.editor?.savedVisualRange && editorEl.contains(state.editor.savedVisualRange.commonAncestorContainer)
+      ? state.editor.savedVisualRange.cloneRange()
+      : null;
+
+  if (range) {
+    range.deleteContents();
+    range.insertNode(node);
+    const nextRange = document.createRange();
+    if (selectAfterNode) {
+      nextRange.selectNodeContents(selectAfterNode);
+    } else {
+      nextRange.setStartAfter(node);
+      nextRange.collapse(true);
+    }
+    const sel = window.getSelection();
+    if (sel) {
+      sel.removeAllRanges();
+      sel.addRange(nextRange);
+    }
+    if (state.editor) state.editor.savedVisualRange = nextRange.cloneRange();
+  } else {
+    let lastP = editorEl.lastElementChild;
+    if (!lastP || lastP.tagName !== 'P') {
+      lastP = document.createElement('p');
+      lastP.className = 'article-paragraph';
+      editorEl.appendChild(lastP);
+    }
+    lastP.appendChild(node);
+  }
+  editorEl.focus();
+}
+
+function applyVisualFormat(kind) {
+  if (!state.editor || state.editor.mode !== 'visual') {
+    applyTextareaFormat(kind);
+    return;
+  }
+  const editorEl = document.getElementById('cmsVisualEditor');
+  if (!editorEl) return;
+
+  if (kind === 'clear') {
+    clearSelectionFormatting();
+    return;
+  }
+
+  if (kind === 'bold' || kind === 'italic' || kind === 'underline') {
+    if (hasActiveVisualSelection()) {
+      applyInlineTagToRange(state.editor.savedVisualRange, kind);
+    } else {
+      const labelMap = { bold: '加粗文字', italic: '斜体文字', underline: '下划线文字' };
+      const tagMap = { bold: 'strong', italic: 'em', underline: 'u' };
+      const el = document.createElement(tagMap[kind]);
+      el.textContent = labelMap[kind];
+      insertNodeInVisualSelection(el, el);
+    }
+    syncVisualToTextarea();
+    updateToolbarScopeUI();
+    return;
+  }
+
+  if (kind === 'link') {
+    const rawUrl = window.prompt('请输入跳转链接（仅支持 http:// 或 https://）：', 'https://');
+    if (!rawUrl) return;
+    const cleanUrl = sanitizeSourceUrl(rawUrl.trim());
+    if (!cleanUrl) {
+      setEditorAlert('请输入合法的 http:// 或 https:// 链接地址。');
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = cleanUrl;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.className = 'article-inline-link';
+    if (hasActiveVisualSelection()) {
+      const txt = state.editor.savedVisualRange.toString() || '链接文字';
+      a.textContent = txt;
+      insertNodeInVisualSelection(a, a);
+    } else {
+      a.textContent = '链接文字';
+      insertNodeInVisualSelection(a, a);
+    }
+    syncVisualToTextarea();
+    updateToolbarScopeUI();
+    return;
+  }
+
+  const r =
+    state.editor.savedVisualRange && editorEl.contains(state.editor.savedVisualRange.commonAncestorContainer)
+      ? state.editor.savedVisualRange
+      : null;
+
+  if (kind === 'divider') {
+    const hr = document.createElement('hr');
+    hr.className = 'article-divider';
+    hr.setAttribute('contenteditable', 'false');
+    const anchorBlock = r ? getTopLevelBlockOfNode(editorEl, r.endContainer) : editorEl.lastElementChild;
+    if (anchorBlock && anchorBlock.parentNode === editorEl) {
+      anchorBlock.after(hr);
+    } else {
+      editorEl.appendChild(hr);
+    }
+    let nextP = hr.nextElementSibling;
+    if (!nextP || nextP.tagName !== 'P') {
+      nextP = document.createElement('p');
+      nextP.className = 'article-paragraph';
+      nextP.innerHTML = '<br>';
+      hr.after(nextP);
+    }
+    const caret = document.createRange();
+    caret.setStart(nextP, 0);
+    caret.collapse(true);
+    const sel = window.getSelection();
+    if (sel) {
+      sel.removeAllRanges();
+      sel.addRange(caret);
+    }
+    state.editor.savedVisualRange = caret.cloneRange();
+    editorEl.focus();
+    syncVisualToTextarea();
+    updateToolbarScopeUI();
+    return;
+  }
+
+  if (kind === 'p' || kind === 'h2' || kind === 'h3' || kind === 'quote') {
+    const blockCfg = {
+      p: { tag: 'p', cls: 'article-paragraph' },
+      h2: { tag: 'h4', cls: 'article-heading' },
+      h3: { tag: 'h5', cls: 'article-subheading' },
+      quote: { tag: 'blockquote', cls: 'article-quote' },
+    }[kind];
+
+    const targets = [];
+    if (r) {
+      Array.from(editorEl.children).forEach((child) => {
+        if (child.tagName === 'HR' || child.tagName === 'FIGURE') return;
+        if (r.intersectsNode(child)) targets.push(child);
+      });
+      if (!targets.length) {
+        const blk = getTopLevelBlockOfNode(editorEl, r.startContainer);
+        if (blk && blk.tagName !== 'HR' && blk.tagName !== 'FIGURE') targets.push(blk);
+      }
+    }
+    if (!targets.length && editorEl.lastElementChild && editorEl.lastElementChild.tagName !== 'HR' && editorEl.lastElementChild.tagName !== 'FIGURE') {
+      targets.push(editorEl.lastElementChild);
+    }
+    if (!targets.length) {
+      const p = document.createElement(blockCfg.tag);
+      p.className = blockCfg.cls;
+      p.innerHTML = '<br>';
+      editorEl.appendChild(p);
+      targets.push(p);
+    }
+
+    const created = targets.map((oldEl) => {
+      const nextEl = document.createElement(blockCfg.tag);
+      nextEl.className = blockCfg.cls;
+      nextEl.innerHTML = oldEl.innerHTML || '<br>';
+      oldEl.replaceWith(nextEl);
+      return nextEl;
+    });
+
+    const nextRange = document.createRange();
+    nextRange.selectNodeContents(created[0]);
+    if (created.length > 1) {
+      nextRange.setEndAfter(created[created.length - 1]);
+    } else if (!created[0].textContent.trim()) {
+      nextRange.collapse(true);
+    }
+    const sel = window.getSelection();
+    if (sel) {
+      sel.removeAllRanges();
+      sel.addRange(nextRange);
+    }
+    state.editor.savedVisualRange = nextRange.cloneRange();
+    editorEl.focus();
+    syncVisualToTextarea();
+    updateToolbarScopeUI();
+  }
+}
+
+function setEditorMode(mode) {
+  const nextMode = mode === 'source' ? 'source' : 'visual';
+  const prevMode = state.editor?.mode || 'visual';
+  const visualBtn = document.getElementById('cmsModeVisualBtn');
+  const sourceBtn = document.getElementById('cmsModeSourceBtn');
+  const editorEl = document.getElementById('cmsVisualEditor');
+  const bodyEl = document.getElementById('cmsBodyText');
+
+  if (prevMode === 'visual' && nextMode === 'source') {
+    syncVisualToTextarea();
+  } else if (prevMode === 'source' && nextMode === 'visual' && bodyEl) {
+    renderBlocksIntoVisualEditor(bodyEl.value);
+  }
+
+  if (state.editor) {
+    state.editor.mode = nextMode;
+    state.editor.savedVisualRange = null;
+    state.editor.savedSourceSel = null;
+  }
+
+  const isVisual = nextMode === 'visual';
+  if (visualBtn) {
+    visualBtn.classList.toggle('is-active', isVisual);
+    visualBtn.setAttribute('aria-selected', isVisual ? 'true' : 'false');
+  }
+  if (sourceBtn) {
+    sourceBtn.classList.toggle('is-active', !isVisual);
+    sourceBtn.setAttribute('aria-selected', !isVisual ? 'true' : 'false');
+  }
+  if (editorEl) editorEl.classList.toggle('is-hidden', !isVisual);
+  if (bodyEl) bodyEl.classList.toggle('is-hidden', isVisual);
+
+  applyDocStyleToVisualCanvas();
+  updateBodyCounter();
+  renderBodyImagesManager();
+  updateToolbarScopeUI();
 }
 
 function setImgInsertPanelOpen(open) {
@@ -1370,74 +2191,81 @@ function setImgInsertHint(msg, isError = false) {
   hint.style.color = isError ? 'var(--danger)' : '';
 }
 
-function applyEditorTextareaStyle() {
-  const bodyEl = document.getElementById('cmsBodyText');
-  if (!bodyEl) return;
-  const s = getCurrentEditorStyle();
-  bodyEl.style.fontFamily = s.fontFamily !== 'default' ? CMS_FONT_MAP[s.fontFamily] : '';
-  bodyEl.style.fontSize = s.fontSize > 0 ? `${s.fontSize}px` : '';
-  bodyEl.style.lineHeight = s.lineHeight > 0 ? String(s.lineHeight) : '';
-  bodyEl.style.textAlign = s.textAlign !== 'left' ? s.textAlign : '';
-  updateBodyCounter();
-  const prevEl = document.getElementById('cmsBodyPreview');
-  if (prevEl && !prevEl.classList.contains('is-hidden')) {
-    renderBodyPreview();
-  }
-}
-
-function renderBodyPreview() {
-  const bodyEl = document.getElementById('cmsBodyText');
-  const prevEl = document.getElementById('cmsBodyPreview');
-  if (!bodyEl || !prevEl) return;
-  const serialized = composeCmsBodyText(getCurrentEditorStyle(), bodyEl.value);
-  const { style, blocks } = parseCmsBodyBlocks(serialized);
-  if (!blocks.length) {
-    prevEl.innerHTML = `<div class="preview-empty">暂无正文内容，切回「编辑」模式开始输入。</div>`;
+function handleFontFamilyChange(val) {
+  if (!state.editor) return;
+  const fam = Object.prototype.hasOwnProperty.call(CMS_FONT_MAP, val) ? val : 'default';
+  if (state.editor.mode === 'visual' && hasActiveVisualSelection()) {
+    applyInlineSpanToRange(state.editor.savedVisualRange, {
+      attr: 'data-cms-font',
+      val: fam === 'default' ? '' : fam,
+      cssProp: 'fontFamily',
+      cssVal: fam === 'default' ? '' : CMS_FONT_MAP[fam],
+    });
+    syncVisualToTextarea();
+    updateToolbarScopeUI();
     return;
   }
-
-  const vars = [];
-  if (style.fontFamily !== 'default' && CMS_FONT_MAP[style.fontFamily]) {
-    vars.push(`--cms-font-family:${CMS_FONT_MAP[style.fontFamily]}`);
+  if (state.editor.mode === 'source' && hasActiveSourceSelection()) {
+    const ta = document.getElementById('cmsBodyText');
+    if (ta) {
+      const { start, end } = state.editor.savedSourceSel;
+      const inner = ta.value.slice(start, end);
+      const stripped = inner.replace(/\[font=(?:serif|sans|song|kai|mono)\]/g, '').replace(/\[\/font\]/g, '');
+      const rep = fam === 'default' ? stripped : `[font=${fam}]${stripped}[/font]`;
+      replaceTextareaSelection(ta, rep, 0, rep.length);
+      state.editor.savedSourceSel = { start, end: start + rep.length };
+      updateToolbarScopeUI();
+    }
+    return;
   }
-  if (style.fontSize > 0) vars.push(`--cms-font-size:${style.fontSize}px`);
-  if (style.lineHeight > 0) vars.push(`--cms-line-height:${style.lineHeight}`);
-  if (style.textAlign !== 'left') vars.push(`--cms-text-align:${style.textAlign}`);
-  const hasStyle = vars.length > 0;
-  const styleAttr = hasStyle ? ` style="${escapeHtml(vars.join(';'))}"` : '';
+  state.editor.docStyle = sanitizeCmsStyle({ ...getCurrentEditorStyle(), fontFamily: fam });
+  applyDocStyleToVisualCanvas();
+  updateBodyCounter();
+  updateToolbarScopeUI();
+}
 
-  const html = blocks
-    .map((b) => {
-      if (b.type === 'divider') return '<hr class="article-divider" />';
-      if (b.type === 'image') {
-        const sizeCls =
-          b.size === 'medium'
-            ? ' article-figure--medium'
-            : b.size === 'small'
-            ? ' article-figure--small'
-            : '';
-        const cap = b.alt ? `<figcaption>${escapeHtml(b.alt)}</figcaption>` : '';
-        return `<figure class="article-figure${sizeCls}"><img src="${escapeHtml(b.url)}" alt="${escapeHtml(b.alt || '')}" referrerpolicy="no-referrer" loading="lazy" />${cap}</figure>`;
-      }
-      if (b.type === 'subheading') {
-        return `<h5 class="article-subheading">${renderCmsInlineRichText(b.content)}</h5>`;
-      }
-      if (b.type === 'heading') {
-        return `<h4 class="article-heading">${renderCmsInlineRichText(b.content)}</h4>`;
-      }
-      if (b.type === 'quote') {
-        return `<blockquote class="article-quote">${renderCmsInlineRichText(b.content)}</blockquote>`;
-      }
-      return `<p class="article-paragraph">${renderCmsInlineRichText(b.content)}</p>`;
-    })
-    .join('');
-
-  prevEl.innerHTML = `<div class="article-content${hasStyle ? ' has-cms-style' : ''}"${styleAttr}>${html}</div>`;
+function handleFontSizeChange(val) {
+  if (!state.editor) return;
+  const isDef = val === 'default';
+  const num = Number(val);
+  if (state.editor.mode === 'visual' && hasActiveVisualSelection()) {
+    const px = !isDef && Number.isFinite(num) ? Math.max(12, Math.min(28, Math.round(num))) : 0;
+    applyInlineSpanToRange(state.editor.savedVisualRange, {
+      attr: 'data-cms-size',
+      val: px > 0 ? String(px) : '',
+      cssProp: 'fontSize',
+      cssVal: px > 0 ? `${px}px` : '',
+    });
+    syncVisualToTextarea();
+    updateToolbarScopeUI();
+    return;
+  }
+  if (state.editor.mode === 'source' && hasActiveSourceSelection()) {
+    const ta = document.getElementById('cmsBodyText');
+    if (ta) {
+      const { start, end } = state.editor.savedSourceSel;
+      const inner = ta.value.slice(start, end);
+      const stripped = inner.replace(/\[size=\d{2}\]/g, '').replace(/\[\/size\]/g, '');
+      const px = !isDef && Number.isFinite(num) ? Math.max(12, Math.min(28, Math.round(num))) : 0;
+      const rep = px > 0 ? `[size=${px}]${stripped}[/size]` : stripped;
+      replaceTextareaSelection(ta, rep, 0, rep.length);
+      state.editor.savedSourceSel = { start, end: start + rep.length };
+      updateToolbarScopeUI();
+    }
+    return;
+  }
+  state.editor.docStyle = sanitizeCmsStyle({
+    ...getCurrentEditorStyle(),
+    fontSize: isDef ? 0 : num,
+  });
+  applyDocStyleToVisualCanvas();
+  updateBodyCounter();
+  updateToolbarScopeUI();
 }
 
 function replaceTextareaSelection(textarea, replacement, selectStartOffset = 0, selectEndOffset = 0) {
-  const start = textarea.selectionStart ?? textarea.value.length;
-  const end = textarea.selectionEnd ?? textarea.value.length;
+  const start = state.editor?.savedSourceSel?.start ?? textarea.selectionStart ?? textarea.value.length;
+  const end = state.editor?.savedSourceSel?.end ?? textarea.selectionEnd ?? textarea.value.length;
   const before = textarea.value.slice(0, start);
   const after = textarea.value.slice(end);
   textarea.value = `${before}${replacement}${after}`;
@@ -1449,27 +2277,31 @@ function replaceTextareaSelection(textarea, replacement, selectStartOffset = 0, 
   } catch {
     // ignore selection errors
   }
+  if (state.editor) state.editor.savedSourceSel = { start: nextStart, end: nextEnd };
   updateBodyCounter();
   renderBodyImagesManager();
-  const prevEl = document.getElementById('cmsBodyPreview');
-  if (prevEl && !prevEl.classList.contains('is-hidden')) {
-    renderBodyPreview();
-  }
 }
 
 function applyTextareaFormat(kind) {
   const ta = document.getElementById('cmsBodyText');
   if (!ta) return;
-  if (ta.classList.contains('is-hidden')) setEditorPreviewMode(false);
-  const start = ta.selectionStart ?? ta.value.length;
-  const end = ta.selectionEnd ?? ta.value.length;
+  const start = state.editor?.savedSourceSel?.start ?? ta.selectionStart ?? ta.value.length;
+  const end = state.editor?.savedSourceSel?.end ?? ta.selectionEnd ?? ta.value.length;
   const sel = ta.value.slice(start, end);
   const beforeChar = start > 0 ? ta.value[start - 1] : '\n';
   const leadBreak = start === 0 ? '' : beforeChar === '\n' ? '\n' : '\n\n';
   const afterChar = end < ta.value.length ? ta.value[end] : '\n';
   const trailBreak = end === ta.value.length ? '' : afterChar === '\n' ? '\n' : '\n\n';
 
-  if (kind === 'bold') {
+  if (kind === 'clear') {
+    clearSelectionFormatting();
+  } else if (kind === 'p') {
+    const cleaned = (sel || '')
+      .split('\n')
+      .map((l) => l.replace(/^(#{2,3}|>)\s?/, ''))
+      .join('\n');
+    if (cleaned) replaceTextareaSelection(ta, cleaned, 0, cleaned.length);
+  } else if (kind === 'bold') {
     const inner = sel || '加粗文字';
     replaceTextareaSelection(ta, `**${inner}**`, 2, 2 + inner.length);
   } else if (kind === 'italic') {
@@ -1511,42 +2343,84 @@ function applyTextareaFormat(kind) {
   }
 }
 
-function wrapInlineSize(pxVal) {
-  const px = Number(pxVal);
-  if (!Number.isFinite(px) || px < 12 || px > 28) return;
-  const ta = document.getElementById('cmsBodyText');
-  if (!ta) return;
-  if (ta.classList.contains('is-hidden')) setEditorPreviewMode(false);
-  const start = ta.selectionStart ?? ta.value.length;
-  const end = ta.selectionEnd ?? ta.value.length;
-  const inner = ta.value.slice(start, end) || '放大或缩小文字';
-  const openTag = `[size=${Math.round(px)}]`;
-  replaceTextareaSelection(ta, `${openTag}${inner}[/size]`, openTag.length, openTag.length + inner.length);
-}
-
 function insertBodyImage(url, alt, size = 'full') {
   const ta = document.getElementById('cmsBodyText');
+  const editorEl = document.getElementById('cmsVisualEditor');
   if (!ta) return false;
   const cleanUrl = String(url || '').trim();
   if (!isSafeBodyImageUrl(cleanUrl)) {
     setImgInsertHint('请输入合法的 https:// 图片链接（或点击本地选图压缩插入）', true);
     return false;
   }
+  if (state.editor?.mode === 'visual') syncVisualToTextarea();
+
   const token = formatImageToken(cleanUrl, alt, size);
   const projected = composeCmsBodyText(getCurrentEditorStyle(), `${ta.value}\n\n${token}`);
   if (projected.length > 30000) {
     setImgInsertHint(`超出 30000 字符上限（当前预计 ${projected.length} 字符），请改用 https:// 外链图片。`, true);
     return false;
   }
-  if (ta.classList.contains('is-hidden')) setEditorPreviewMode(false);
-  const start = ta.selectionStart ?? ta.value.length;
-  const end = ta.selectionEnd ?? ta.value.length;
-  const beforeChar = start > 0 ? ta.value[start - 1] : '\n';
-  const leadBreak = start === 0 ? '' : beforeChar === '\n' ? '\n' : '\n\n';
-  const afterChar = end < ta.value.length ? ta.value[end] : '\n';
-  const trailBreak = end === ta.value.length ? '\n\n' : afterChar === '\n' ? '\n' : '\n\n';
-  const rep = `${leadBreak}${token}${trailBreak}`;
-  replaceTextareaSelection(ta, rep, rep.length, rep.length);
+
+  if (state.editor?.mode === 'visual' && editorEl) {
+    const cleanAlt = String(alt || '').replace(/[\[\]|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+    const cleanSize = size === 'medium' || size === 'small' ? size : 'full';
+    const fig = document.createElement('figure');
+    fig.className = `article-figure${cleanSize === 'medium' ? ' article-figure--medium' : cleanSize === 'small' ? ' article-figure--small' : ''}`;
+    fig.setAttribute('contenteditable', 'false');
+    fig.setAttribute('data-img-url', cleanUrl);
+    fig.setAttribute('data-img-alt', cleanAlt);
+    fig.setAttribute('data-img-size', cleanSize);
+    const img = document.createElement('img');
+    img.src = cleanUrl;
+    img.alt = cleanAlt;
+    img.setAttribute('referrerpolicy', 'no-referrer');
+    img.setAttribute('loading', 'lazy');
+    fig.appendChild(img);
+    if (cleanAlt) {
+      const cap = document.createElement('figcaption');
+      cap.textContent = cleanAlt;
+      fig.appendChild(cap);
+    }
+
+    const r =
+      state.editor?.savedVisualRange && editorEl.contains(state.editor.savedVisualRange.commonAncestorContainer)
+        ? state.editor.savedVisualRange
+        : null;
+    const anchorBlock = r ? getTopLevelBlockOfNode(editorEl, r.endContainer) : editorEl.lastElementChild;
+    if (anchorBlock && anchorBlock.parentNode === editorEl) {
+      anchorBlock.after(fig);
+    } else {
+      editorEl.appendChild(fig);
+    }
+
+    let nextP = fig.nextElementSibling;
+    if (!nextP || nextP.tagName !== 'P') {
+      nextP = document.createElement('p');
+      nextP.className = 'article-paragraph';
+      nextP.innerHTML = '<br>';
+      fig.after(nextP);
+    }
+    const caret = document.createRange();
+    caret.setStart(nextP, 0);
+    caret.collapse(true);
+    const sel = window.getSelection();
+    if (sel) {
+      sel.removeAllRanges();
+      sel.addRange(caret);
+    }
+    state.editor.savedVisualRange = caret.cloneRange();
+    editorEl.focus();
+    syncVisualToTextarea();
+  } else {
+    const start = state.editor?.savedSourceSel?.start ?? ta.selectionStart ?? ta.value.length;
+    const end = state.editor?.savedSourceSel?.end ?? ta.selectionEnd ?? ta.value.length;
+    const beforeChar = start > 0 ? ta.value[start - 1] : '\n';
+    const leadBreak = start === 0 ? '' : beforeChar === '\n' ? '\n' : '\n\n';
+    const afterChar = end < ta.value.length ? ta.value[end] : '\n';
+    const trailBreak = end === ta.value.length ? '\n\n' : afterChar === '\n' ? '\n' : '\n\n';
+    const rep = `${leadBreak}${token}${trailBreak}`;
+    replaceTextareaSelection(ta, rep, rep.length, rep.length);
+  }
 
   const urlInput = document.getElementById('cmsInlineImgUrl');
   const altInput = document.getElementById('cmsInlineImgAlt');
@@ -1672,10 +2546,9 @@ function renderBodyImagesManager() {
       if (!target) return;
       const nextToken = formatImageToken(target.url, target.alt, sel.value);
       ta.value = `${ta.value.slice(0, target.start)}${nextToken}${ta.value.slice(target.end)}`;
+      if (state.editor?.mode === 'visual') renderBlocksIntoVisualEditor(ta.value);
       updateBodyCounter();
       renderBodyImagesManager();
-      const prevEl = document.getElementById('cmsBodyPreview');
-      if (prevEl && !prevEl.classList.contains('is-hidden')) renderBodyPreview();
     });
   });
 
@@ -1701,10 +2574,9 @@ function renderBodyImagesManager() {
       const before = ta.value.slice(0, target.start).replace(/\n{2,}$/, '\n\n');
       const after = ta.value.slice(target.end).replace(/^\n{2,}/, '');
       ta.value = `${before}${after}`.replace(/^\n+/, '').replace(/\n{3,}/g, '\n\n');
+      if (state.editor?.mode === 'visual') renderBlocksIntoVisualEditor(ta.value);
       updateBodyCounter();
       renderBodyImagesManager();
-      const prevEl = document.getElementById('cmsBodyPreview');
-      if (prevEl && !prevEl.classList.contains('is-hidden')) renderBodyPreview();
     });
   });
 }
@@ -1722,7 +2594,18 @@ function openCmsEditorDrawer({
   revertBtnLabel,
   canDelete,
 }) {
-  state.editor = { kind, docId, existingDoc, scrapedItem, channel: values.channel || 'news' };
+  const parsedBody = splitCmsStyleHeader(values.bodyText || '');
+  state.editor = {
+    kind,
+    docId,
+    existingDoc,
+    scrapedItem,
+    channel: values.channel || 'news',
+    docStyle: parsedBody.style,
+    mode: 'visual',
+    savedVisualRange: null,
+    savedSourceSel: null,
+  };
   setEditorAlert('');
 
   document.getElementById('cmsEditorModeTag').textContent = modeTag;
@@ -1754,13 +2637,12 @@ function openCmsEditorDrawer({
   srcUrlEl.value = values.sourceUrl || '';
   srcUrlEl.readOnly = Boolean(sourceUrlLocked);
 
-  const parsedBody = splitCmsStyleHeader(values.bodyText || '');
   setEditorStyleControls(parsedBody.style);
   bodyEl.value = parsedBody.body;
-  setEditorPreviewMode(false);
+  renderBlocksIntoVisualEditor(parsedBody.body);
+  setEditorMode('visual');
   setImgInsertPanelOpen(false);
   setImgInsertHint('支持 https:// 外链或本地图片自动压缩（WebP）嵌入', false);
-  applyEditorTextareaStyle();
   renderBodyImagesManager();
 
   pubChk.checked = values.published !== false;
@@ -1920,6 +2802,9 @@ async function handleCmsEditorSubmit(e) {
   const tags = parseTagsInput(document.getElementById('cmsTags').value);
   const publishedAt = fromDatetimeLocalValue(document.getElementById('cmsPublishedAt').value);
   const rawSourceUrl = document.getElementById('cmsSourceUrl').value.trim();
+  if (state.editor.mode === 'visual') {
+    syncVisualToTextarea();
+  }
   const bodyText = composeCmsBodyText(getCurrentEditorStyle(), document.getElementById('cmsBodyText').value);
   const published = document.getElementById('cmsPublished').checked;
   const pinned = document.getElementById('cmsPinned').checked;
@@ -2504,30 +3389,76 @@ function bindStaticEvents() {
       updateImagePreview('');
     }
   });
-  document.getElementById('cmsBodyText')?.addEventListener('input', () => {
+  const visualEl = document.getElementById('cmsVisualEditor');
+  visualEl?.addEventListener('input', () => {
+    syncVisualToTextarea();
+  });
+  visualEl?.addEventListener('paste', (e) => {
+    e.preventDefault();
+    const plain = (e.clipboardData || window.clipboardData)?.getData('text/plain') || '';
+    if (!plain) return;
+    const inserted = document.execCommand && document.execCommand('insertText', false, plain);
+    if (!inserted) {
+      const txtNode = document.createTextNode(plain);
+      insertNodeInVisualSelection(txtNode);
+    }
+    syncVisualToTextarea();
+  });
+  ['mouseup', 'keyup', 'focus'].forEach((evtName) => {
+    visualEl?.addEventListener(evtName, saveVisualSelection);
+  });
+  document.addEventListener('selectionchange', () => {
+    if (!state.editor || state.editor.mode !== 'visual') return;
+    saveVisualSelection();
+  });
+
+  const bodyTa = document.getElementById('cmsBodyText');
+  bodyTa?.addEventListener('input', () => {
+    saveSourceSelection();
     updateBodyCounter();
     renderBodyImagesManager();
-    const prevEl = document.getElementById('cmsBodyPreview');
-    if (prevEl && !prevEl.classList.contains('is-hidden')) {
-      renderBodyPreview();
-    }
   });
-  ['cmsFontFamily', 'cmsFontSize', 'cmsLineHeight', 'cmsTextAlign'].forEach((id) => {
-    document.getElementById(id)?.addEventListener('change', applyEditorTextareaStyle);
+  ['select', 'mouseup', 'keyup'].forEach((evtName) => {
+    bodyTa?.addEventListener(evtName, saveSourceSelection);
+  });
+
+  document.getElementById('cmsFontFamily')?.addEventListener('change', (e) => {
+    handleFontFamilyChange(e.target.value);
+  });
+  document.getElementById('cmsFontSize')?.addEventListener('change', (e) => {
+    handleFontSizeChange(e.target.value);
+  });
+  ['cmsLineHeight', 'cmsTextAlign'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('change', () => {
+      if (!state.editor) return;
+      state.editor.docStyle = sanitizeCmsStyle({
+        ...getCurrentEditorStyle(),
+        lineHeight: document.getElementById('cmsLineHeight')?.value || 0,
+        textAlign: document.getElementById('cmsTextAlign')?.value || 'left',
+      });
+      applyDocStyleToVisualCanvas();
+      updateBodyCounter();
+      updateToolbarScopeUI();
+    });
   });
   document.getElementById('cmsStyleResetBtn')?.addEventListener('click', () => {
+    if (!state.editor) return;
+    state.editor.docStyle = sanitizeCmsStyle(null);
     setEditorStyleControls(null);
-    applyEditorTextareaStyle();
+    applyDocStyleToVisualCanvas();
+    updateBodyCounter();
+    updateToolbarScopeUI();
   });
-  document.getElementById('cmsModeEditBtn')?.addEventListener('click', () => setEditorPreviewMode(false));
-  document.getElementById('cmsModePreviewBtn')?.addEventListener('click', () => setEditorPreviewMode(true));
+  document.getElementById('cmsModeVisualBtn')?.addEventListener('click', () => setEditorMode('visual'));
+  document.getElementById('cmsModeSourceBtn')?.addEventListener('click', () => setEditorMode('source'));
   document.querySelectorAll('[data-fmt]').forEach((btn) => {
-    btn.addEventListener('click', () => applyTextareaFormat(btn.dataset.fmt));
+    btn.addEventListener('mousedown', (e) => {
+      if (state.editor?.mode === 'visual') e.preventDefault();
+    });
+    btn.addEventListener('click', () => applyVisualFormat(btn.dataset.fmt));
   });
-  document.getElementById('cmsInlineSizeSelect')?.addEventListener('change', (e) => {
-    const val = e.target.value;
-    if (val) wrapInlineSize(val);
-    e.target.value = '';
+  document.getElementById('cmsToggleImgPanelBtn')?.addEventListener('mousedown', (e) => {
+    if (state.editor?.mode === 'visual') e.preventDefault();
   });
   document.getElementById('cmsToggleImgPanelBtn')?.addEventListener('click', () => {
     const panel = document.getElementById('cmsImgInsertPanel');
@@ -2556,6 +3487,7 @@ function bindStaticEvents() {
       setImgInsertHint('请选择有效的图片文件（JPG / PNG / WebP / GIF）。', true);
       return;
     }
+    if (state.editor?.mode === 'visual') syncVisualToTextarea();
     const ta = document.getElementById('cmsBodyText');
     const currentLen = composeCmsBodyText(getCurrentEditorStyle(), ta?.value || '').length;
     const remaining = 30000 - currentLen - 200;

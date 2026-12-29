@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin-700-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="./admin.css?v=20261229a" />
+  <link rel="stylesheet" href="./admin.css?v=20261229b" />
 </head>
 <body>
   <!-- Sticky Admin Topbar -->
@@ -203,8 +203,8 @@
           <div class="rich-editor-head-left">
             <span>正文内容与排版</span>
             <div class="editor-mode-tabs" role="tablist" aria-label="编辑模式">
-              <button type="button" id="cmsModeEditBtn" class="editor-mode-tab is-active" role="tab" aria-selected="true">编辑</button>
-              <button type="button" id="cmsModePreviewBtn" class="editor-mode-tab" role="tab" aria-selected="false">实时预览</button>
+              <button type="button" id="cmsModeVisualBtn" class="editor-mode-tab is-active" role="tab" aria-selected="true">可视化编辑</button>
+              <button type="button" id="cmsModeSourceBtn" class="editor-mode-tab" role="tab" aria-selected="false">源码</button>
             </div>
           </div>
           <span id="cmsBodyCounter" class="meta-mono">0 / 30000</span>
@@ -212,7 +212,8 @@
 
         <div class="editor-toolbar" role="toolbar" aria-label="正文排版工具栏">
           <div class="editor-toolbar-row">
-            <select id="cmsFontFamily" class="toolbar-select" aria-label="正文字体" title="正文字体">
+            <span id="cmsToolbarScope" class="toolbar-scope-pill" aria-live="polite">作用范围：全文</span>
+            <select id="cmsFontFamily" class="toolbar-select" aria-label="字体" title="未选中文字时改全文，选中文字时仅改选中片段">
               <option value="default">默认字体</option>
               <option value="serif">杂志衬线</option>
               <option value="sans">现代黑体</option>
@@ -220,7 +221,7 @@
               <option value="kai">书卷楷体</option>
               <option value="mono">等宽字体</option>
             </select>
-            <select id="cmsFontSize" class="toolbar-select" aria-label="正文字号" title="正文字号">
+            <select id="cmsFontSize" class="toolbar-select" aria-label="字号" title="未选中文字时改全文，选中文字时仅改选中片段">
               <option value="default">默认字号</option>
               <option value="14">14px</option>
               <option value="15">15px</option>
@@ -229,6 +230,7 @@
               <option value="18">18px</option>
               <option value="20">20px</option>
               <option value="22">22px</option>
+              <option value="24">24px</option>
             </select>
             <select id="cmsLineHeight" class="toolbar-select" aria-label="正文行间距" title="正文行间距">
               <option value="default">默认行距</option>
@@ -244,27 +246,20 @@
               <option value="justify">两端对齐</option>
               <option value="center">居中</option>
             </select>
-            <button type="button" id="cmsStyleResetBtn" class="toolbar-btn toolbar-btn--ghost" title="重置全文排版样式">重置样式</button>
+            <button type="button" id="cmsStyleResetBtn" class="toolbar-btn toolbar-btn--ghost" title="重置全文默认字体、字号与行距">重置全文样式</button>
           </div>
 
           <div class="editor-toolbar-row">
-            <button type="button" class="toolbar-btn" data-fmt="h2" title="插入二级标题">H2</button>
-            <button type="button" class="toolbar-btn" data-fmt="h3" title="插入三级标题">H3</button>
+            <button type="button" class="toolbar-btn" data-fmt="p" title="转为普通正文段落">正文</button>
+            <button type="button" class="toolbar-btn" data-fmt="h2" title="转为二级标题">H2</button>
+            <button type="button" class="toolbar-btn" data-fmt="h3" title="转为三级标题">H3</button>
             <button type="button" class="toolbar-btn toolbar-btn--b" data-fmt="bold" title="加粗选中文本">B</button>
             <button type="button" class="toolbar-btn toolbar-btn--i" data-fmt="italic" title="斜体选中文本">I</button>
             <button type="button" class="toolbar-btn toolbar-btn--u" data-fmt="underline" title="下划线选中文本">U</button>
-            <button type="button" class="toolbar-btn" data-fmt="quote" title="插入引用块">引用</button>
+            <button type="button" class="toolbar-btn" data-fmt="quote" title="转为引用块">引用</button>
             <button type="button" class="toolbar-btn" data-fmt="divider" title="插入分割线">分割线</button>
             <button type="button" class="toolbar-btn" data-fmt="link" title="插入超链接">链接</button>
-            <select id="cmsInlineSizeSelect" class="toolbar-select toolbar-select--compact" aria-label="局部字号" title="为选中文本设置局部字号">
-              <option value="">局部字号</option>
-              <option value="14">14px</option>
-              <option value="16">16px</option>
-              <option value="18">18px</option>
-              <option value="20">20px</option>
-              <option value="22">22px</option>
-              <option value="24">24px</option>
-            </select>
+            <button type="button" class="toolbar-btn" data-fmt="clear" title="清除选中文字的局部字体/字号/加粗等格式">清除格式</button>
             <button type="button" id="cmsToggleImgPanelBtn" class="toolbar-btn toolbar-btn--accent" aria-expanded="false">＋ 插入图片</button>
           </div>
         </div>
@@ -287,8 +282,8 @@
           </div>
         </div>
 
-        <textarea id="cmsBodyText" name="bodyText" rows="12" maxlength="30000" class="editor-input editor-textarea editor-textarea--body" placeholder="输入或修订正文内容… 支持上方工具栏调整字体、字号、行距、加粗/斜体/下划线、引用与插入图片"></textarea>
-        <div id="cmsBodyPreview" class="editor-body-preview is-hidden" aria-live="polite"></div>
+        <div id="cmsVisualEditor" class="editor-visual-canvas" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="正文可视化编辑器" data-placeholder="在此直接输入或选中任意文字修改字体、字号、加粗、引用与插入图片…"></div>
+        <textarea id="cmsBodyText" name="bodyText" rows="12" maxlength="30000" class="editor-input editor-textarea editor-textarea--body is-hidden" placeholder="源码模式：支持 [font=kai]…[/font]、[size=18]…[/size]、## 小标题、> 引用与 ![图注](https://…)"></textarea>
 
         <div id="cmsBodyImagesWrap" class="editor-body-images is-hidden" aria-label="正文图片管理"></div>
       </div>
@@ -377,6 +372,6 @@
     </form>
   </div>
 
-  <script type="module" src="./admin.js?v=20261229a"></script>
+  <script type="module" src="./admin.js?v=20261229b"></script>
 </body>
 </html>

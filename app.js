@@ -604,11 +604,11 @@ function dedupeByUrl(items) {
 
 const CMS_FONT_MAP = {
   default: '',
-  serif: '"Newsreader", "Songti SC", "STSong", Georgia, serif',
-  sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif',
-  song: '"Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif',
-  kai: '"Kaiti SC", "STKaiti", "KaiTi", "FangSong", serif',
-  mono: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+  serif: "'Newsreader', 'Songti SC', 'STSong', Georgia, serif",
+  sans: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+  song: "'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', Georgia, serif",
+  kai: "'Kaiti SC', 'STKaiti', 'KaiTi', 'FangSong', serif",
+  mono: "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
 };
 const CMS_ALIGN_SET = new Set(['left', 'justify', 'center']);
 const CMS_STYLE_RE = /^<!--cms-style:(\{[^\n]{2,300}\})-->\s*/;
@@ -659,18 +659,35 @@ function buildCmsStyleMeta(cmsStyle) {
   };
 }
 
-function renderCmsInlineText(text) {
-  let s = escapeHtml(text || '');
-  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (match, label, url) => {
-    return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="article-inline-link">${label}</a>`;
-  });
-  s = s.replace(/\[size=(\d{2})\]([\s\S]*?)\[\/size\]/g, (match, szStr, inner) => {
-    const px = Math.max(12, Math.min(28, Number(szStr) || 16));
-    return `<span style="font-size:${px}px">${inner}</span>`;
-  });
+function renderCmsInlineCore(escapedText) {
+  let s = escapedText;
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   s = s.replace(/\+\+([^+]+)\+\+/g, '<u>$1</u>');
   s = s.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+  for (let pass = 0; pass < 4; pass += 1) {
+    const prev = s;
+    s = s.replace(/\[font=(serif|sans|song|kai|mono)\]((?:(?!\[font=)[\s\S])*?)\[\/font\]/g, (m, fam, inner) => {
+      const stack = CMS_FONT_MAP[fam];
+      return stack ? `<span data-cms-font="${fam}" style="font-family:${stack}">${inner}</span>` : inner;
+    });
+    s = s.replace(/\[size=(\d{2})\]((?:(?!\[size=)[\s\S])*?)\[\/size\]/g, (m, szStr, inner) => {
+      const px = Math.max(12, Math.min(28, Number(szStr) || 16));
+      return `<span data-cms-size="${px}" style="font-size:${px}px">${inner}</span>`;
+    });
+    if (s === prev) break;
+  }
+  return s;
+}
+
+function renderCmsInlineText(text) {
+  const links = [];
+  let s = escapeHtml(text || '');
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (match, label, url) => {
+    const idx = links.push(`<a href="${url}" target="_blank" rel="noopener noreferrer" class="article-inline-link">${renderCmsInlineCore(label)}</a>`) - 1;
+    return `\u0000CMSLINK${idx}\u0000`;
+  });
+  s = renderCmsInlineCore(s);
+  s = s.replace(/\u0000CMSLINK(\d+)\u0000/g, (m, i) => links[Number(i)] || '');
   s = s.replace(/\n/g, '<br/>');
   return s;
 }
