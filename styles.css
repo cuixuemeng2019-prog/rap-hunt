@@ -876,18 +876,34 @@ button:active:not(:disabled),
 .ticker-top {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
+  gap: 6px;
+  margin-bottom: 3px;
+  min-width: 0;
 }
 
 .ticker-type {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
-  padding: 0 4px;
+  line-height: 1.5;
+  padding: 0 5px;
   border-radius: var(--radius-xs);
   background: var(--accent-soft);
   color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ticker-artist {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
 }
 
 .ticker-time {
@@ -904,7 +920,7 @@ button:active:not(:disabled),
   font-family: var(--font-serif);
   font-size: 14px;
   font-weight: 700;
-  line-height: 1.38;
+  line-height: 1.35;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
@@ -2347,13 +2363,15 @@ button:active:not(:disabled),
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   padding: 12px 20px;
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
 
 .drawer-meta {
+  flex: 1 1 0;
+  min-width: 0;
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 400;
@@ -2370,6 +2388,27 @@ button:active:not(:disabled),
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+}
+
+@media (max-width: 520px) {
+  .drawer-header {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .drawer-header-tools {
+    gap: 4px;
+  }
+
+  .drawer-header-tools .lang-btn {
+    padding: 0 7px;
+    font-size: 11.5px;
+  }
+
+  .drawer-header-tools .drawer-close-btn {
+    padding: 0 8px;
+    font-size: 12px;
+  }
 }
 
 .lang-switch {
@@ -2415,12 +2454,29 @@ button:active:not(:disabled),
   line-height: 1.85;
 }
 
+.drawer-hero-figure {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 360px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-subtle);
+}
+
 .drawer-hero-img {
   width: 100%;
   max-height: 360px;
   object-fit: cover;
+  object-position: center 20%;
   border-radius: var(--radius-md);
   display: block;
+}
+
+.drawer-hero-figure .drawer-hero-img {
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
 }
 
 .drawer-title {
@@ -2726,9 +2782,12 @@ button:active:not(:disabled),
 .drawer-x-brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: 0;
@@ -2741,13 +2800,14 @@ button:active:not(:disabled),
 }
 
 .x-platform-logo {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
   display: inline-block;
 }
 
 .drawer-x-handle {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -3293,12 +3353,30 @@ button:active:not(:disabled),
   }
 
   .ticker-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
   }
 
-  .ticker-card:nth-child(3),
-  .ticker-more-btn {
+  .ticker-strip::-webkit-scrollbar {
     display: none;
+  }
+
+  .ticker-card {
+    flex: 0 0 220px;
+    padding: 10px 12px;
+    scroll-snap-align: start;
+  }
+
+  .ticker-more-btn {
+    flex: 0 0 auto;
+    min-height: 60px;
+    padding: 8px 14px;
+    scroll-snap-align: start;
   }
 
   .hero-card--lead {
@@ -5486,21 +5564,61 @@ html.dark .radio-now-tag.is-live-track {
 }
 
 .radio-station-panel.is-minimized {
-  width: 248px;
-  padding: 9px 11px;
-  gap: 7px;
+  width: auto;
+  max-width: 244px;
+  padding: 5px 8px 5px 6px;
+  border-radius: 999px;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 6px;
+  bottom: 14px;
+  right: 16px;
+}
+
+.radio-station-panel.is-minimized .radio-panel-head {
+  padding: 0;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.radio-station-panel.is-minimized .radio-live-pill {
+  display: none;
+}
+
+.radio-station-panel.is-minimized .radio-panel-min,
+.radio-station-panel.is-minimized .radio-panel-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
 }
 
 .radio-station-panel.is-minimized .radio-player-bar {
-  padding: 7px 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   gap: 8px;
+  min-width: 0;
+  flex: 1;
 }
 
 .radio-station-panel.is-minimized .radio-play-btn {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
 }
 
+.radio-station-panel.is-minimized .radio-now-text {
+  max-width: 112px;
+}
+
+.radio-station-panel.is-minimized .radio-now-name {
+  font-size: 12px;
+}
+
+.radio-station-panel.is-minimized .radio-now-tag {
+  font-size: 10.5px;
+}
+
+.radio-station-panel.is-minimized .radio-eq-bars,
 .radio-station-panel.is-minimized .radio-volume-row,
 .radio-station-panel.is-minimized .radio-station-list {
   display: none;
@@ -5528,9 +5646,11 @@ body.is-drawer-open .radio-station-panel {
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     width: 48px;
     height: 48px;
+    max-width: 48px;
     padding: 0;
     border-radius: 999px;
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
     gap: 0;
@@ -5639,6 +5759,12 @@ body.is-drawer-open .radio-station-panel {
   border-top: 1px solid var(--border);
   background: var(--surface);
   padding: 24px 0 36px;
+}
+
+@media (min-width: 640px) {
+  .site-footer {
+    padding-bottom: 72px;
+  }
 }
 
 .site-footer-inner {

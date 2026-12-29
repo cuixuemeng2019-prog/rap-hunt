@@ -1115,23 +1115,38 @@ function renderTickerStrip() {
 
   const cardsHtml = drops
     .map((item, idx) => {
+      const displayTitle = formatReleaseDisplayTitle(item);
+      const [splitArtist, splitAlbum] = splitReleaseTitleParts(item);
+      const artistLabel = String(item?.release_details?.artist || item?.artist || splitArtist || '').trim();
+      let albumTitle = String(item?.album || item?.release_details?.name || splitAlbum || '').trim();
+      if (!albumTitle) {
+        const m = displayTitle.match(/《([^》]+)》/);
+        albumTitle = m ? m[1].trim() : displayTitle;
+      } else {
+        albumTitle = albumTitle.replace(/^《|》$/g, '').trim();
+        if (artistLabel) {
+          const escA = artistLabel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const stripped = albumTitle.replace(new RegExp(`^${escA}\\s*[-–—:]\\s*`, 'i'), '').replace(/^《|》$/g, '').trim();
+          if (stripped) albumTitle = stripped;
+        }
+      }
+      const cleanAlbum = albumTitle || displayTitle;
       const mono = `<div class="vinyl-monogram"><span class="vinyl-initials">${escapeHtml(
-        getInitials(item.artist || item.title)
+        getInitials(artistLabel || cleanAlbum)
       )}</span></div>`;
       const cover = item.image
-        ? `<img src="${escapeHtml(proxifyImageUrl(item.image, 120))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
+        ? `<img src="${escapeHtml(proxifyImageUrl(item.image, 120))}" alt="${escapeHtml(displayTitle)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
         : mono;
-      const displayTitle = formatReleaseDisplayTitle(item);
       const yearInfo = getReleaseYearInfo(item);
       return `
         <article class="ticker-card" data-ticker-idx="${idx}" title="${escapeHtml(displayTitle)}">
           <div class="ticker-cover">${cover}</div>
           <div class="ticker-info">
             <div class="ticker-top">
-              <span class="ticker-type">${yearInfo.isClassic ? '经典回顾' : '新发行'}</span>
-              <span class="ticker-time">${escapeHtml(yearInfo.yearText)}</span>
+              <span class="ticker-type">${yearInfo.isClassic ? '经典' : '新发行'}</span>
+              <span class="ticker-artist">${escapeHtml(artistLabel || yearInfo.yearText)}</span>
             </div>
-            <div class="ticker-title">${escapeHtml(displayTitle)}</div>
+            <div class="ticker-title">${escapeHtml(cleanAlbum)}</div>
           </div>
         </article>
       `;
@@ -2430,7 +2445,7 @@ function renderDrawerContent() {
     const embedCardHtml = hasTweetUrl ? renderXEmbedCard(item, handleNoAt) : '';
     const customHeroImg =
       !hasTweetUrl && item.image
-        ? `<figure class="article-figure" style="margin:0"><img src="${escapeHtml(proxifyImageUrl(item.image, 720))}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" /></figure>`
+        ? `<figure class="article-figure drawer-hero-figure" style="margin:0"><img src="${escapeHtml(proxifyImageUrl(item.image, 720))}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" /></figure>`
         : '';
     const heatCount = formatCompactCount(item.engagement || item.likes || 0);
 
@@ -2718,7 +2733,7 @@ function renderDrawerContent() {
 
   const isReviewArticle = item.category === 'reviews' || item.category === 'review' || state.tab === 'reviews';
   const heroSection = !isReviewArticle && item.image
-    ? `<figure class="article-figure" style="margin:0">
+    ? `<figure class="article-figure drawer-hero-figure" style="margin:0">
          <img src="${escapeHtml(proxifyImageUrl(item.image, 720))}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" />
        </figure>`
     : '';
@@ -3045,6 +3060,7 @@ function resetFilters() {
   state.releasesVisiblePages = 1;
   const searchEl = document.getElementById('searchInput');
   if (searchEl) searchEl.value = '';
+  closeAllNavDropdowns();
   render();
   if (isReleasesTab()) {
     scheduleReleasesServerSearch();
@@ -3069,7 +3085,11 @@ function syncTabFromHash() {
    EVENT BINDINGS
    ================================================== */
 document.querySelectorAll('.nav-link[data-tab], .nav-dropdown-item[data-tab]').forEach((btn) => {
-  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeAllNavDropdowns();
+    switchTab(btn.dataset.tab);
+  });
 });
 
 document.querySelectorAll('.nav-dropdown').forEach((dropdown) => {
