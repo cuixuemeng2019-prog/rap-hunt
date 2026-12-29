@@ -240,28 +240,6 @@ function redirectToNext() {
   window.location.href = safeNextUrl();
 }
 
-function openWechatModal() {
-  document.getElementById('wechatModalOverlay')?.classList.add('is-open');
-  document.getElementById('wechatModalOverlay')?.setAttribute('aria-hidden', 'false');
-  const modal = document.getElementById('wechatQrModal');
-  if (modal) {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    modal.removeAttribute('inert');
-  }
-}
-
-function closeWechatModal() {
-  document.getElementById('wechatModalOverlay')?.classList.remove('is-open');
-  document.getElementById('wechatModalOverlay')?.setAttribute('aria-hidden', 'true');
-  const modal = document.getElementById('wechatQrModal');
-  if (modal) {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    modal.setAttribute('inert', '');
-  }
-}
-
 async function handleGoogleLogin() {
   if (!normalizeLocalhostForAuth()) return;
   try {
@@ -331,20 +309,6 @@ function bindEvents() {
 
   // Social buttons
   document.getElementById('googleLoginBtn')?.addEventListener('click', handleGoogleLogin);
-  document.getElementById('wechatLoginBtn')?.addEventListener('click', openWechatModal);
-  document.getElementById('closeWechatModal')?.addEventListener('click', closeWechatModal);
-  document.getElementById('wechatCancelBtn')?.addEventListener('click', closeWechatModal);
-  document.getElementById('wechatModalOverlay')?.addEventListener('click', closeWechatModal);
-  document.getElementById('wechatSwitchGoogleBtn')?.addEventListener('click', () => {
-    closeWechatModal();
-    handleGoogleLogin();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.getElementById('wechatQrModal')?.classList.contains('is-open')) {
-      closeWechatModal();
-    }
-  });
 
   // Login submit
   document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
