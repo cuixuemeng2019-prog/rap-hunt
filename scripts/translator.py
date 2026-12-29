@@ -459,6 +459,10 @@ def _build_model_candidates(primary_model: str) -> list[str]:
     return candidates
 
 
+_LAST_GEMINI_CALL_TS = 0.0
+_MIN_GEMINI_CALL_INTERVAL = 0.6
+
+
 def _post_gemini_json(
     client: httpx.Client,
     model_candidates: list[str],
@@ -468,6 +472,7 @@ def _post_gemini_json(
     response_schema: dict,
     max_retries: int = 3,
 ):
+    global _LAST_GEMINI_CALL_TS
     body = {
         "system_instruction": {"parts": [{"text": system_prompt}]},
         "contents": [
@@ -482,12 +487,21 @@ def _post_gemini_json(
         },
     }
 
-    while model_candidates:
-        current_model = model_candidates[0]
+    # Iterate through all candidate models; permanently drop only 404 models,
+    # while falling back to the next model on persistent 429 / 5xx / timeout.
+    idx = 0
+    while idx < len(model_candidates):
+        current_model = model_candidates[idx]
         url = _build_model_url(current_model)
         model_not_found = False
+        should_fallback = False
 
         for attempt in range(1, max_retries + 1):
+            elapsed = time.monotonic() - _LAST_GEMINI_CALL_TS
+            if elapsed < _MIN_GEMINI_CALL_INTERVAL:
+                time.sleep(_MIN_GEMINI_CALL_INTERVAL - elapsed)
+            _LAST_GEMINI_CALL_TS = time.monotonic()
+
             try:
                 resp = client.post(
                     url,
@@ -498,13 +512,28 @@ def _post_gemini_json(
                 if resp.status_code == 404:
                     model_not_found = True
                     break
-                if resp.status_code in (429, 500, 502, 503, 504) and attempt < max_retries:
-                    wait = 2.0 * attempt
+                if resp.status_code in (429, 500, 502, 503, 504):
+                    if attempt < max_retries:
+                        retry_after = 0.0
+                        try:
+                            retry_after = float(resp.headers.get("retry-after") or 0)
+                        except ValueError:
+                            retry_after = 0.0
+                        if resp.status_code == 429:
+                            wait = max(retry_after, 5.0 * attempt)
+                            wait = min(wait, 20.0)
+                        else:
+                            wait = 2.0 * attempt
+                        print(
+                            f"  [Translator] HTTP {resp.status_code} ({current_model})，{wait:.0f}s 后重试 ({attempt}/{max_retries})"
+                        )
+                        time.sleep(wait)
+                        continue
                     print(
-                        f"  [Translator] HTTP {resp.status_code} ({current_model})，{wait:.0f}s 后重试 ({attempt}/{max_retries})"
+                        f"  [Translator] HTTP {resp.status_code} ({current_model}) 重试耗尽，尝试切换备用模型"
                     )
-                    time.sleep(wait)
-                    continue
+                    should_fallback = True
+                    break
                 resp.raise_for_status()
                 data = resp.json()
                 candidates = data.get("candidates") or []
@@ -522,20 +551,28 @@ def _post_gemini_json(
                     )
                     time.sleep(wait)
                     continue
-                print(f"  [Translator] 请求多次超时 ({current_model})，跳过当前批次")
-                return None
+                print(f"  [Translator] 请求多次超时 ({current_model})，尝试切换备用模型")
+                should_fallback = True
+                break
             except Exception as e:
                 print(f"  [Translator] 请求异常 ({current_model}): {e}")
                 return None
 
         if model_not_found:
-            model_candidates.pop(0)
-            if model_candidates:
+            model_candidates.pop(idx)
+            if idx < len(model_candidates):
                 print(
-                    f"  [Translator] 模型 {current_model} 返回 HTTP 404，自动回退到 {model_candidates[0]}"
+                    f"  [Translator] 模型 {current_model} 返回 HTTP 404，自动回退到 {model_candidates[idx]}"
                 )
                 continue
             print(f"  [Translator] 模型 {current_model} 返回 HTTP 404，已无可用回退模型")
+            return None
+
+        if should_fallback:
+            idx += 1
+            if idx < len(model_candidates):
+                print(f"  [Translator] 临时回退至备用模型 {model_candidates[idx]}")
+                continue
             return None
 
         return None
