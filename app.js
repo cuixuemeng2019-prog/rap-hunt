@@ -436,14 +436,14 @@ const PROXY_IMG_DOMAINS = [
 window.addEventListener('error', (e) => {
   const img = e.target;
   if (!(img instanceof HTMLImageElement) || img.dataset.proxyRetried) return;
-  const m = (img.getAttribute('src') || '').match(/^\/api\/img\?url=(.+)$/);
+  const m = (img.getAttribute('src') || '').match(/^\/api\/img\?url=([^&]+)/);
   if (!m) return;
   img.dataset.proxyRetried = '1';
   e.stopImmediatePropagation();
   try { img.src = decodeURIComponent(m[1]); } catch { /* ignore */ }
 }, true);
 
-function proxifyImageUrl(rawUrl) {
+function proxifyImageUrl(rawUrl, width = 0) {
   const u = String(rawUrl || '').trim();
   if (!u || !USE_SAME_ORIGIN_IMG_PROXY || !/^https?:\/\//i.test(u)) return u;
   try {
@@ -451,7 +451,8 @@ function proxifyImageUrl(rawUrl) {
     if (parsed.origin === window.location.origin) return u;
     const h = parsed.hostname.toLowerCase();
     if (PROXY_IMG_DOMAINS.some((dom) => h === dom || h.endsWith(`.${dom}`))) {
-      return `/api/img?url=${encodeURIComponent(u)}`;
+      const wParam = width > 0 ? `&w=${Math.round(width)}` : '';
+      return `/api/img?url=${encodeURIComponent(u)}${wParam}`;
     }
   } catch {
     return u;
@@ -981,7 +982,7 @@ function renderTickerStrip() {
         getInitials(item.artist || item.title)
       )}</span></div>`;
       const cover = item.image
-        ? `<img src="${escapeHtml(proxifyImageUrl(item.image))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
+        ? `<img src="${escapeHtml(proxifyImageUrl(item.image, 120))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
         : mono;
       const displayTitle = formatReleaseDisplayTitle(item);
       const yearInfo = getReleaseYearInfo(item);
@@ -1047,7 +1048,7 @@ function renderHeroMosaic(officialNews) {
       <article class="hero-card ${isLead ? 'hero-card--lead' : ''} ${hasImg ? '' : 'is-text-only'}" data-hero-idx="${idx}">
         ${
           hasImg
-            ? `<img src="${escapeHtml(proxifyImageUrl(item.image))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="${
+            ? `<img src="${escapeHtml(proxifyImageUrl(item.image, 720))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="${
                 isLead ? 'eager' : 'lazy'
               }" onerror="this.closest('.hero-card').classList.add('is-text-only'); this.remove();" />`
             : ''
@@ -1095,7 +1096,7 @@ function renderHomeSidebar() {
           const handle = item.source || '@X';
           const thumb = item.image
             ? `<div class="flash-rail-thumb">
-                 <img src="${escapeHtml(proxifyImageUrl(item.image))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.classList.add('is-img-failed'); this.remove();" />
+                 <img src="${escapeHtml(proxifyImageUrl(item.image, 480))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.classList.add('is-img-failed'); this.remove();" />
                  <span class="x-handle-badge-overlay">${escapeHtml(handle)}</span>
                </div>`
             : `<div class="flash-rail-foot">
@@ -1143,7 +1144,7 @@ function renderHomeSidebar() {
                 getInitials(item.artist || item.title)
               )}</span></div>`;
               const cover = item.image
-                ? `<img src="${escapeHtml(proxifyImageUrl(item.image))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
+                ? `<img src="${escapeHtml(proxifyImageUrl(item.image, 120))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
                 : mono;
               return `
                 <article class="side-review-item" data-side-review="${idx}">
@@ -1182,7 +1183,7 @@ function renderHomeSidebar() {
                 getInitials(item.artist || item.title)
               )}</span></div>`;
               const cover = item.image
-                ? `<img src="${escapeHtml(proxifyImageUrl(item.image))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
+                ? `<img src="${escapeHtml(proxifyImageUrl(item.image, 120))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='${mono.replace(/"/g, '&quot;')}'" />`
                 : mono;
               return `
                 <article class="side-review-item" data-side-release="${idx}">
@@ -1358,7 +1359,7 @@ function renderFeedRow(item, idx, activeKey) {
       getInitials(artistLabel || item.title)
     )}</span><span class="vinyl-type">${escapeHtml((item.release_type || 'ALBUM').slice(0, 8))}</span></div>`;
     const cover = item.image
-      ? `<img src="${escapeHtml(proxifyImageUrl(item.image))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(displayTitle)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
+      ? `<img src="${escapeHtml(proxifyImageUrl(item.image, 480))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(displayTitle)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
       : fallbackHtml;
 
     return `
@@ -1383,7 +1384,7 @@ function renderFeedRow(item, idx, activeKey) {
       getInitials(item.artist || item.title)
     )}</span><span class="vinyl-type">REVIEW</span></div>`;
     const coverImg = item.image
-      ? `<img src="${escapeHtml(proxifyImageUrl(item.image))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(item.title)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
+      ? `<img src="${escapeHtml(proxifyImageUrl(item.image, 480))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(item.title)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
       : fallbackHtml;
     const reviewMetaLine = `
       <div class="row-meta">
@@ -1411,7 +1412,7 @@ function renderFeedRow(item, idx, activeKey) {
   // 官方媒体新闻：华尔街见闻经典左图右文卡片（不展示标签和大约阅读时间）
   const thumb = item.image
     ? `<div class="news-thumb">
-         <img src="${escapeHtml(proxifyImageUrl(item.image))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(item.title)}" onerror="this.parentElement.remove()" />
+         <img src="${escapeHtml(proxifyImageUrl(item.image, 480))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(item.title)}" onerror="this.parentElement.remove()" />
        </div>`
     : '';
   const newsMetaLine = `
@@ -1849,7 +1850,7 @@ function renderContentBlocks(item) {
             <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="streaming-banner-card streaming-banner-card--netease" aria-label="在网易云音乐收听 ${escapeHtml(displayLabel)}">
               <div class="streaming-banner-art">
                 ${heroUrl
-                  ? `<img src="${escapeHtml(proxifyImageUrl(heroUrl))}" alt="${escapeHtml(trackTitle)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'" />`
+                  ? `<img src="${escapeHtml(proxifyImageUrl(heroUrl, 480))}" alt="${escapeHtml(trackTitle)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'" />`
                   : neteaseSvg}
               </div>
               <div class="streaming-banner-body">
@@ -1893,7 +1894,7 @@ function renderContentBlocks(item) {
       }
       return `
         <figure class="article-figure">
-          <img src="${escapeHtml(proxifyImageUrl(b.url))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(b.alt || '')}" onerror="this.parentElement.style.display='none'" />
+          <img src="${escapeHtml(proxifyImageUrl(b.url, 720))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(b.alt || '')}" onerror="this.parentElement.style.display='none'" />
         </figure>
       `;
     }
@@ -2089,7 +2090,7 @@ function renderXEmbedCard(item, handleNoAt) {
           .map(
             (m) => `
               <span class="x-embed-media-tile">
-                <img src="${escapeHtml(proxifyImageUrl(m.url))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(m.alt)}" onerror="this.parentElement.style.display='none'" />
+                <img src="${escapeHtml(proxifyImageUrl(m.url, 720))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(m.alt)}" onerror="this.parentElement.style.display='none'" />
                 ${m.isVideo ? `<span class="x-embed-play-badge" aria-hidden="true">${X_PLAY_SVG}</span>` : ''}
               </span>
             `
@@ -2113,7 +2114,7 @@ function renderXEmbedCard(item, handleNoAt) {
 
   const avatarHtml = item.author_avatar
     ? `<span class="x-embed-avatar">
-         <img src="${escapeHtml(proxifyImageUrl(item.author_avatar))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()" />
+         <img src="${escapeHtml(proxifyImageUrl(item.author_avatar, 120))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()" />
          <span class="x-embed-avatar-fallback" aria-hidden="true">${escapeHtml(initials)}</span>
        </span>`
     : `<span class="x-embed-avatar" aria-hidden="true">
@@ -2239,7 +2240,7 @@ function renderDrawerContent() {
     const embedCardHtml = hasTweetUrl ? renderXEmbedCard(item, handleNoAt) : '';
     const customHeroImg =
       !hasTweetUrl && item.image
-        ? `<figure class="article-figure" style="margin:0"><img src="${escapeHtml(proxifyImageUrl(item.image))}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" /></figure>`
+        ? `<figure class="article-figure" style="margin:0"><img src="${escapeHtml(proxifyImageUrl(item.image, 720))}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" /></figure>`
         : '';
     const heatCount = formatCompactCount(item.engagement || item.likes || 0);
 
@@ -2288,7 +2289,7 @@ function renderDrawerContent() {
 
     const coverHtml = item.image
       ? `<div class="release-detail-cover">
-           <img src="${escapeHtml(proxifyImageUrl(item.image))}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.innerHTML='${coverFallback.replace(/"/g, '&quot;')}'" />
+           <img src="${escapeHtml(proxifyImageUrl(item.image, 480))}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.innerHTML='${coverFallback.replace(/"/g, '&quot;')}'" />
          </div>`
       : `<div class="release-detail-cover">${coverFallback}</div>`;
 
@@ -2381,7 +2382,7 @@ function renderDrawerContent() {
         <div class="streaming-banner-art">
           ${
             item.image
-              ? `<img src="${escapeHtml(proxifyImageUrl(item.image))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(albumOnlyName)}" onerror="this.remove()" />`
+              ? `<img src="${escapeHtml(proxifyImageUrl(item.image, 120))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(albumOnlyName)}" onerror="this.remove()" />`
               : iconSvg
           }
         </div>
@@ -2528,8 +2529,80 @@ function renderDrawerContent() {
   const isReviewArticle = item.category === 'reviews' || item.category === 'review' || state.tab === 'reviews';
   const heroSection = !isReviewArticle && item.image
     ? `<figure class="article-figure" style="margin:0">
-         <img src="${escapeHtml(proxifyImageUrl(item.image))}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" />
+         <img src="${escapeHtml(proxifyImageUrl(item.image, 720))}" referrerpolicy="no-referrer" alt="${escapeHtml(primaryTitle)}" onerror="this.parentElement.style.display='none'" class="drawer-hero-img" />
        </figure>`
+    : '';
+
+  const getRelatedItems = (cur, limit = 4) => {
+    const curUrl = cur?.url || '';
+    const pool = isReviewArticle
+      ? [...(state.data.reviews || []), ...(state.data.news || [])]
+      : [...(state.data.news || []), ...(state.data.reviews || [])];
+    const curTags = new Set((Array.isArray(cur?.tags) ? cur.tags : []).map((t) => String(t).toLowerCase()));
+    const curTokens = new Set(
+      `${cur?.title_en || ''} ${cur?.title || ''} ${cur?.artist || ''}`
+        .toLowerCase()
+        .replace(/[^a-z0-9\u4e00-\u9fff]+/g, ' ')
+        .split(' ')
+        .filter((w) => w.length >= 3)
+    );
+    const seen = new Set([curUrl]);
+    const scored = [];
+    for (const cand of pool) {
+      if (!cand || !cand.url || seen.has(cand.url)) continue;
+      seen.add(cand.url);
+      let score = 0;
+      if (cand.category === cur.category) score += 2;
+      if (cand.source && cand.source === cur.source) score += 1;
+      for (const t of Array.isArray(cand.tags) ? cand.tags : []) {
+        if (curTags.has(String(t).toLowerCase())) score += 3;
+      }
+      const cWords = `${cand.title_en || ''} ${cand.title || ''} ${cand.artist || ''}`
+        .toLowerCase()
+        .replace(/[^a-z0-9\u4e00-\u9fff]+/g, ' ')
+        .split(' ');
+      let hits = 0;
+      for (const w of cWords) {
+        if (w.length >= 3 && curTokens.has(w)) {
+          hits += 1;
+          if (hits >= 4) break;
+        }
+      }
+      score += hits * 2;
+      scored.push({ cand, score, ts: parseDateMs(cand.published_at) });
+    }
+    scored.sort((a, b) => b.score - a.score || b.ts - a.ts);
+    return scored.slice(0, limit).map((x) => x.cand);
+  };
+
+  const relatedItems = getRelatedItems(item, 4);
+  const relatedHtml = relatedItems.length
+    ? `
+      <section class="drawer-related" aria-label="相关阅读推荐">
+        <div class="drawer-related-head">
+          <h3 class="drawer-related-title">相关阅读</h3>
+        </div>
+        <div class="drawer-related-list">
+          ${relatedItems
+            .map(
+              (rel, rIdx) => `
+            <button type="button" class="drawer-related-card" data-related-idx="${rIdx}">
+              ${
+                rel.image
+                  ? `<span class="drawer-related-thumb"><img src="${escapeHtml(proxifyImageUrl(rel.image, 120))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.style.display='none'" /></span>`
+                  : ''
+              }
+              <span class="drawer-related-body">
+                <span class="drawer-related-card-title">${escapeHtml(rel.title || '')}</span>
+                <span class="drawer-related-card-meta">${escapeHtml(rel.source || '')} · ${escapeHtml(formatRelative(rel.published_at))}</span>
+              </span>
+            </button>
+          `
+            )
+            .join('')}
+        </div>
+      </section>
+    `
     : '';
 
   drawerBody.innerHTML = `
@@ -2542,9 +2615,18 @@ function renderDrawerContent() {
       </div>
       ${badges.length ? `<div class="drawer-badges">${badges.join('')}</div>` : ''}
       ${blocksHtml || fallbackBodyHtml}
+      ${relatedHtml}
       ${commentsMountHtml}
     </div>
   `;
+  drawerBody.querySelectorAll('[data-related-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const rIdx = Number(btn.dataset.relatedIdx);
+      if (Number.isInteger(rIdx) && relatedItems[rIdx]) {
+        openDrawerWithList(relatedItems, rIdx);
+      }
+    });
+  });
   mountCurrentDrawerComments(item, primaryTitle);
   drawerBody.scrollTop = 0;
   document.getElementById('drawerProgressBar').style.transform = 'scaleX(0)';
@@ -2576,6 +2658,7 @@ function openDrawerWithList(list, idx) {
   drawer.removeAttribute('inert');
   drawer.style.transform = '';
   document.body.style.overflow = 'hidden';
+  document.body.classList.add('is-drawer-open');
   if (!wasOpen) {
     try {
       history.pushState({ dopeDrawer: true }, '', window.location.href);
@@ -2599,6 +2682,7 @@ function closeDrawer(opts = {}) {
   drawer.setAttribute('inert', '');
   drawer.style.transform = '';
   document.body.style.overflow = '';
+  document.body.classList.remove('is-drawer-open');
   if (fromPopstate) {
     drawerHistoryPushed = false;
   } else if (drawerHistoryPushed) {

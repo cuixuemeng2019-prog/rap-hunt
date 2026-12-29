@@ -262,7 +262,9 @@ OFFTOPIC_POLITICS_SOCIAL_EN_RE = re.compile(
     r"police\s+chase|high-?speed\s+chase|semi-?truck|highway\s+patrol|state\s+trooper|"
     r"little\s+caesars|fast\s+food\s+worker|food\s+prep\s+counter|health\s+inspector|"
     r"florida\s+police|dallas\s+church|single\s+mom|olympic\s+sprinter|200m\s+record|"
-    r"avengers:\s*(?:secret\s+wars|doomsday)|russo\s+brothers|spider-?man|macaulay\s+culkin|home\s+alone)\b"
+    r"avengers:\s*(?:secret\s+wars|doomsday)|russo\s+brothers|spider-?man|macaulay\s+culkin|home\s+alone|"
+    r"bing\s+crosby|ultimate\s+christmas|(?:black\s+)?christmas\s+movies?|holiday\s+movies?|"
+    r"movies?\s+to\s+watch|tv\s+shows?\s+to\s+watch|gift\s+guide|holiday\s+recipes?)\b"
     r")",
     re.I,
 )
@@ -275,7 +277,8 @@ OFFTOPIC_POLITICS_SOCIAL_ZH_RE = re.compile(
     r"外交政策|外交部|外交关系|地缘政治|美古关系|中美关系|美俄关系|俄乌|中东局势|关税|贸易战|经济制裁|禁运|"
     r"北约|联合国|移民政策|驱逐出境|美联储|通货膨胀|行政命令|弹劾|首相|议会|州长|时政"
     r"|美联航|达美航空|航班副驾驶|乘务员|驾驶舱|紧急迫降|安全降落|半挂车|追逐战|高速追捕|"
-    r"食品准备台|光脚坐|单亲妈妈|佛罗里达州警察|教堂.*礼物|隔着监狱|复仇者联盟|蜘蛛侠|小鬼当家"
+    r"食品准备台|光脚坐|单亲妈妈|佛罗里达州警察|教堂.*礼物|隔着监狱|复仇者联盟|蜘蛛侠|小鬼当家|"
+    r"圣诞电影|圣诞片单|节日电影|必看电影|送礼指南|平·克劳斯贝|Bing\s*Crosby"
     r")"
 )
 
@@ -1560,6 +1563,77 @@ def merge_with_existing(
     return unique_items[:max_items]
 
 
+_DEDUPE_STOPWORDS = frozenset({
+    "the", "a", "an", "to", "of", "in", "on", "for", "with", "and", "or", "is", "are", "was", "were",
+    "has", "have", "had", "his", "her", "its", "their", "our", "your", "my", "after", "from", "over",
+    "about", "into", "since", "this", "that", "these", "those", "just", "all", "by", "at", "as", "be",
+    "been", "being", "will", "would", "can", "could", "out", "up", "off", "more", "than", "not", "no",
+    "who", "what", "when", "where", "why", "how", "says", "said", "gets", "got", "new", "first", "one",
+    "two", "day", "hours", "years", "ago", "today", "now", "via", "exclusive", "official", "report",
+    "reports", "video", "watch", "listen", "check", "drop", "drops", "dropped", "release", "releases",
+    "released", "shares", "shared", "reveals", "revealed", "announces", "announced", "s", "t", "it",
+})
+
+
+def _story_tokens(item: dict) -> set[str]:
+    raw = str(item.get("title_en") or item.get("title") or "").lower()
+    raw = re.sub(r"['’`]", "", raw)
+    raw = re.sub(r"\bgirl\s+junk\b", "girljunk", raw)
+    raw = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", " ", raw)
+    return {t for t in raw.split() if len(t) >= 2 and t not in _DEDUPE_STOPWORDS}
+
+
+def _story_quality_score(item: dict) -> tuple[int, int, int, float]:
+    has_img = 1 if item.get("image") else 0
+    blocks = len(item.get("content_blocks") or [])
+    summary_len = len(str(item.get("summary") or ""))
+    try:
+        ts = parse_iso_dt(item.get("published_at")).timestamp()
+    except Exception:
+        ts = 0.0
+    return (has_img, min(blocks, 10), min(summary_len, 400), ts)
+
+
+def dedupe_near_duplicate_stories(items: list[dict], window_hours: int = 72) -> list[dict]:
+    """Deduplicate near-identical stories/tweets within window_hours, keeping the richest version."""
+    kept: list[tuple[dict, set[str], float]] = []
+    window_sec = window_hours * 3600
+
+    for item in items:
+        toks = _story_tokens(item)
+        if len(toks) < 3:
+            kept.append((item, toks, 0.0))
+            continue
+        try:
+            ts = parse_iso_dt(item.get("published_at")).timestamp()
+        except Exception:
+            ts = 0.0
+
+        dup_idx = -1
+        for idx, (k_item, k_toks, k_ts) in enumerate(kept):
+            if len(k_toks) < 3:
+                continue
+            if ts and k_ts and abs(ts - k_ts) > window_sec:
+                continue
+            inter = toks & k_toks
+            if len(inter) < 3:
+                continue
+            union = toks | k_toks
+            jaccard = len(inter) / len(union)
+            overlap = len(inter) / min(len(toks), len(k_toks))
+            if jaccard >= 0.45 or (overlap >= 0.62 and len(inter) >= 3):
+                dup_idx = idx
+                break
+
+        if dup_idx >= 0:
+            if _story_quality_score(item) > _story_quality_score(kept[dup_idx][0]):
+                kept[dup_idx] = (item, toks, ts)
+        else:
+            kept.append((item, toks, ts))
+
+    return [k[0] for k in kept]
+
+
 def dedupe_sort_translate(
     filename: str,
     items: list[dict],
@@ -1586,6 +1660,8 @@ def dedupe_sort_translate(
         exclude_x=exclude_x,
         legacy_fallback_path=legacy_fallback_path,
     )
+    if filename in ("news.json", "flash.json"):
+        unique_items = dedupe_near_duplicate_stories(unique_items, window_hours=72)[:max_items]
     if not unique_items:
         if out_path.exists():
             print(f"  [WARN] 本次未抓取到 {filename} 新条目，保留历史数据")

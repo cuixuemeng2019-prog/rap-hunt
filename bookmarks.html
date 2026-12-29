@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的收藏 · DopeMusicCN · 汇聚欧美HipHop音乐最新资讯</title>
+  <meta name="description" content="查看和管理你在 DopeMusicCN 收藏的 Hip-Hop 资讯、实时X、音乐分享与乐评解析。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DopeMusicCN" />
+  <meta property="og:title" content="我的收藏 · DopeMusicCN" />
+  <meta property="og:description" content="查看和管理你在 DopeMusicCN 收藏的 Hip-Hop 资讯、实时X、音乐分享与乐评解析。" />
+  <meta property="og:image" content="https://dopemusiccn.cloud.run/assets/logo.png" />
+  <meta property="og:url" content="https://dopemusiccn.cloud.run/bookmarks.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/outfit-latin-800-normal.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin-700-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="./styles.css?v=20261228c" />
+</head>
+<body data-page="bookmarks">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="./index.html" class="brand-link" aria-label="返回 DopeMusicCN 首页">
+          <span class="brand-logo-wrap" aria-hidden="true">
+            <img src="./assets/logo.png" alt="" class="brand-logo" width="42" height="33" />
+          </span>
+          <span class="brand-text">
+            <h1 class="brand-title">DopeMusicCN</h1>
+            <span class="brand-sub">汇聚欧美HipHop音乐最新资讯，追踪街头最新声音。</span>
+          </span>
+        </a>
+
+        <nav class="nav-tabs nav-tabs--desktop" aria-label="主导航">
+          <a href="./index.html" class="nav-link">首页</a>
+          <a href="./flash.html" class="nav-link">
+            <span class="nav-live-dot" aria-hidden="true"></span>
+            实时X
+          </a>
+          <a href="./index.html#releases" class="nav-link">音乐分享</a>
+          <a href="./index.html#reviews" class="nav-link">乐评解析</a>
+          <a href="./bookmarks.html" class="nav-link is-active" aria-current="page">我的收藏</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <button type="button" id="themeToggle" class="icon-btn" title="切换深浅色" aria-label="切换深浅色">◐</button>
+        <a href="./index.html" class="icon-btn" style="padding:0 12px;text-decoration:none;font-size:13px;">返回首页</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container bookmarks-main">
+    <header class="bookmarks-header">
+      <div>
+        <p class="bookmarks-kicker">SAVED READING LIST</p>
+        <h2 class="bookmarks-title">我的收藏 <span id="bmTotalBadge" class="bookmarks-count-pill">0</span></h2>
+        <p class="bookmarks-sub">收藏记录保存在当前浏览器本地，支持按栏目筛选与一键管理。</p>
+      </div>
+      <div class="bookmarks-actions">
+        <button type="button" id="bmClearAllBtn" class="icon-btn bookmarks-clear-btn is-hidden">清空收藏</button>
+      </div>
+    </header>
+
+    <div class="bookmarks-filters" role="tablist" aria-label="按栏目筛选收藏">
+      <button type="button" class="filter-pill is-active" data-bm-ch="all">全部</button>
+      <button type="button" class="filter-pill" data-bm-ch="news">官方资讯</button>
+      <button type="button" class="filter-pill" data-bm-ch="flash">实时X</button>
+      <button type="button" class="filter-pill" data-bm-ch="releases">音乐分享</button>
+      <button type="button" class="filter-pill" data-bm-ch="reviews">乐评解析</button>
+    </div>
+
+    <section id="bmList" class="bookmarks-list" aria-live="polite">
+      <div class="bookmarks-empty">正在加载收藏内容…</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div class="site-footer-brand">
+        <strong>DopeMusicCN</strong>
+        <span>汇聚欧美 Hip-Hop 音乐最新资讯，追踪街头最新声音。</span>
+      </div>
+      <nav class="site-footer-links" aria-label="页脚导航">
+        <a href="./index.html">首页</a>
+        <a href="./flash.html">实时X</a>
+        <a href="./index.html#releases">音乐分享</a>
+        <a href="./index.html#reviews">乐评解析</a>
+        <a href="./bookmarks.html">我的收藏</a>
+        <a href="./auth.html">登录 / 注册</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function initBookmarksPage() {
+      const savedTheme = localStorage.getItem('raphunt_theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+      document.getElementById('themeToggle')?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('raphunt_theme', next);
+      });
+
+      const CHANNEL_LABELS = { news: '官方资讯', flash: '实时X', releases: '音乐分享', reviews: '乐评解析' };
+      let activeChannel = 'all';
+      let bookmarkUrls = [];
+      let allItemsByUrl = new Map();
+
+      function loadBookmarkUrls() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem('raphunt_bookmarks') || '[]');
+          return Array.isArray(parsed) ? parsed.filter((u) => typeof u === 'string' && u.trim()) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveBookmarkUrls(urls) {
+        bookmarkUrls = urls;
+        try {
+          localStorage.setItem('raphunt_bookmarks', JSON.stringify(urls));
+        } catch {
+          // ignore
+        }
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function proxifyThumb(url) {
+        const u = String(url || '').trim();
+        if (!u || !/^https?:\/\//i.test(u)) return '';
+        return `/api/img?url=${encodeURIComponent(u)}&w=120`;
+      }
+
+      function formatDate(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return '';
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function render() {
+        const listEl = document.getElementById('bmList');
+        const badgeEl = document.getElementById('bmTotalBadge');
+        const clearBtn = document.getElementById('bmClearAllBtn');
+        if (!listEl) return;
+
+        const entries = bookmarkUrls
+          .slice()
+          .reverse()
+          .map((url) => allItemsByUrl.get(url) || { url, title: url, source: '已归档链接', channel: 'news', summary: '', image: '', published_at: '' });
+
+        const filtered = activeChannel === 'all' ? entries : entries.filter((e) => e.channel === activeChannel);
+        if (badgeEl) badgeEl.textContent = String(entries.length);
+        if (clearBtn) clearBtn.classList.toggle('is-hidden', entries.length === 0);
+
+        if (!filtered.length) {
+          listEl.innerHTML = `
+            <div class="bookmarks-empty">
+              <p>${entries.length ? '当前栏目下暂无收藏内容。' : '还没有收藏任何内容。在阅读资讯、实时X或音乐分享时点击「☆ 收藏」即可保存到这里。'}</p>
+              <a href="./index.html" class="primary-link-btn" style="display:inline-flex;margin-top:12px;">去浏览最新内容</a>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map((item) => {
+            const thumb = item.image
+              ? `<div class="bm-card-thumb"><img src="${escapeHtml(proxifyThumb(item.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.style.display='none'" /></div>`
+              : '';
+            const chLabel = CHANNEL_LABELS[item.channel] || '资讯';
+            const dateStr = formatDate(item.published_at);
+            return `
+              <article class="bm-card">
+                ${thumb}
+                <div class="bm-card-body">
+                  <div class="bm-card-meta">
+                    <span class="bm-channel-tag">${escapeHtml(chLabel)}</span>
+                    <span>${escapeHtml(item.source || '')}</span>
+                    ${dateStr ? `<span>·</span><span>${escapeHtml(dateStr)}</span>` : ''}
+                  </div>
+                  <h3 class="bm-card-title">
+                    <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
+                  </h3>
+                  ${item.summary ? `<p class="bm-card-summary">${escapeHtml(item.summary)}</p>` : ''}
+                </div>
+                <div class="bm-card-actions">
+                  <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="icon-btn bm-action-btn">原文 ↗</a>
+                  <button type="button" class="icon-btn bm-action-btn bm-remove-btn" data-remove-url="${escapeHtml(item.url)}">取消收藏</button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        listEl.querySelectorAll('[data-remove-url]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetUrl = btn.dataset.removeUrl;
+            saveBookmarkUrls(bookmarkUrls.filter((u) => u !== targetUrl));
+            render();
+          });
+        });
+      }
+
+      document.querySelectorAll('[data-bm-ch]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeChannel = btn.dataset.bmCh || 'all';
+          document.querySelectorAll('[data-bm-ch]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          render();
+        });
+      });
+
+      document.getElementById('bmClearAllBtn')?.addEventListener('click', () => {
+        if (!bookmarkUrls.length) return;
+        if (!confirm(`确认清空全部 ${bookmarkUrls.length} 条收藏记录吗？`)) return;
+        saveBookmarkUrls([]);
+        render();
+      });
+
+      async function boot() {
+        bookmarkUrls = loadBookmarkUrls();
+        const sources = [
+          ['news', './data/news.json'],
+          ['flash', './data/flash.json'],
+          ['releases', './data/releases.json'],
+          ['reviews', './data/reviews.json'],
+        ];
+        const results = await Promise.all(
+          sources.map(async ([ch, path]) => {
+            try {
+              const r = await fetch(path, { cache: 'no-cache' });
+              if (!r.ok) return [ch, []];
+              const d = await r.json();
+              return [ch, Array.isArray(d) ? d : []];
+            } catch {
+              return [ch, []];
+            }
+          })
+        );
+        for (const [ch, arr] of results) {
+          for (const item of arr) {
+            if (item && item.url && !allItemsByUrl.has(item.url)) {
+              allItemsByUrl.set(item.url, { ...item, channel: ch });
+            }
+          }
+        }
+        render();
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

@@ -48,9 +48,11 @@ const MIME_TYPES = {
   '.woff': 'font/woff',
   '.ttf': 'font/ttf',
   '.wsz': 'application/zip',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
-const COMPRESSIBLE_EXTS = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg']);
+const COMPRESSIBLE_EXTS = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg', '.txt', '.xml']);
 
 function buildCompressedEntry(rawBuf, compressible) {
   const etag = `"${crypto.createHash('sha1').update(rawBuf).digest('hex').slice(0, 16)}"`;
@@ -333,8 +335,38 @@ async function _fetchSingleImageUrl(urlObj, { allowRedirectCheck = true, extraAl
 }
 
 const PHOTON_FIRST_HOSTS = ['hiphopa.net'];
+const IMG_WIDTH_BUCKETS = [120, 240, 480, 720, 1200];
 
-async function fetchAllowlistedImage(rawUrl) {
+function normalizeImageWidth(rawW) {
+  const n = Number(rawW);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  for (const b of IMG_WIDTH_BUCKETS) {
+    if (n <= b) return b;
+  }
+  return IMG_WIDTH_BUCKETS[IMG_WIDTH_BUCKETS.length - 1];
+}
+
+function buildNativeResizedUrl(target, width) {
+  if (!width) return null;
+  const host = target.hostname.toLowerCase();
+  const s = target.toString();
+  if (host.endsWith('dzcdn.net') && /\/\d+x\d+-/.test(target.pathname)) {
+    const sz = width <= 250 ? 250 : width <= 500 ? 500 : 1000;
+    if (sz < 1000) return new URL(s.replace(/\/\d+x\d+-/, `/${sz}x${sz}-`));
+  }
+  if (host.endsWith('mzstatic.com') && /\/\d+x\d+bb\./i.test(target.pathname)) {
+    const sz = Math.min(width, 720);
+    return new URL(s.replace(/\/\d+x\d+bb\./i, `/${sz}x${sz}bb.`));
+  }
+  if (host === 'pbs.twimg.com' && target.pathname.startsWith('/media/')) {
+    const u = new URL(s);
+    u.searchParams.set('name', width <= 480 ? 'small' : 'medium');
+    return u;
+  }
+  return null;
+}
+
+async function fetchAllowlistedImage(rawUrl, { width = 0 } = {}) {
   let target;
   try {
     target = new URL(rawUrl);
@@ -347,6 +379,43 @@ async function fetchAllowlistedImage(rawUrl) {
 
   const hostLower = target.hostname.toLowerCase();
   const preferCdnFirst = PHOTON_FIRST_HOSTS.some((dom) => hostLower === dom || hostLower.endsWith(`.${dom}`));
+
+  if (width > 0) {
+    // 1) Fast native CDN resize when supported (dzcdn, mzstatic, pbs.twimg)
+    const nativeResized = buildNativeResizedUrl(target, width);
+    if (nativeResized && !preferCdnFirst) {
+      const viaNative = await _fetchSingleImageUrl(nativeResized, { allowRedirectCheck: true });
+      if (viaNative) return viaNative;
+    }
+
+    // 2) On-the-fly resize + WebP compression via wsrv.nl (never enlarges smaller images)
+    try {
+      const wsrvResizeUrl = new URL(
+        `https://wsrv.nl/?url=${encodeURIComponent(`${target.host}${target.pathname}${target.search}`)}&w=${width}&output=webp&q=80&we`
+      );
+      const viaWsrvResize = await _fetchSingleImageUrl(wsrvResizeUrl, {
+        allowRedirectCheck: true,
+        extraAllowedHost: 'wsrv.nl',
+      });
+      if (viaWsrvResize) return viaWsrvResize;
+    } catch {
+      // Ignore fallback error
+    }
+
+    // 3) Photon CDN resize fallback
+    if (!hostLower.endsWith('wp.com')) {
+      try {
+        const sep = target.search ? '&' : '?';
+        const photonResizeUrl = new URL(
+          `https://i0.wp.com/${target.host}${target.pathname}${target.search}${sep}w=${width}&quality=80`
+        );
+        const viaPhotonResize = await _fetchSingleImageUrl(photonResizeUrl, { allowRedirectCheck: true });
+        if (viaPhotonResize) return viaPhotonResize;
+      } catch {
+        // Ignore fallback error
+      }
+    }
+  }
 
   if (!preferCdnFirst) {
     const direct = await _fetchSingleImageUrl(target, { allowRedirectCheck: true });
@@ -405,11 +474,12 @@ async function handleImageProxy(req, res, reqUrl) {
     return;
   }
 
-  const cacheKey = parsed.toString();
+  const width = normalizeImageWidth(reqUrl.searchParams.get('w'));
+  const cacheKey = width ? `${parsed.toString()}|w=${width}` : parsed.toString();
   let img = getCachedImage(cacheKey);
   if (!img) {
     try {
-      img = await fetchAllowlistedImage(cacheKey);
+      img = await fetchAllowlistedImage(parsed.toString(), { width });
     } catch {
       img = null;
     }

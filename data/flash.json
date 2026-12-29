@@ -230,36 +230,6 @@
     "summary_en": "Coi Leray teases a new song off her upcoming album ‘MULTI’ (out 2/26/27) 🔥"
   },
   {
-    "id": "https://x.com/chartdata/status/2137685799365996979",
-    "title": "Billboard Hot 100：Olivia Rodrigo单曲《miss this christmas》上升9位至第68位",
-    "url": "https://x.com/chartdata/status/2137685799365996979",
-    "source": "@chartdata",
-    "source_type": "x",
-    "published_at": "2026-12-28T23:03:05+00:00",
-    "summary": "Olivia Rodrigo的单曲《miss this christmas》在Billboard Hot 100榜单上停留两周后，上升9位来到第68位，创下全新最高排名。",
-    "image": "https://cdn-images.dzcdn.net/images/artist/a4bb37d57962c1270f5d31ebc2637981/1000x1000-000000-80-0-0.jpg",
-    "image_type": "artist_photo",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "公告牌百大单曲榜：第 68 位（上升 9 位），miss this christmas，@oliviarodrigo（在榜 2 周）。*创下排名新高*",
-        "content_en": "Billboard Hot 100: #68(+9) miss this christmas, @oliviarodrigo [2 weeks]. *new peak*"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 16,
-    "retweets": 4,
-    "replies": 1,
-    "engagement": 24,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "Billboard Hot 100: #68(+9) miss this christmas, @oliviarodrigo [2 weeks]. *new peak*",
-    "summary_en": "Billboard Hot 100: #68(+9) miss this christmas, @oliviarodrigo [2 weeks]. *new peak*"
-  },
-  {
     "id": "https://x.com/chartdata/status/2137685634089435535",
     "title": "Billboard Hot 100：Olivia Rodrigo单曲《take me home (4 christmas)》上升7位至第52位",
     "url": "https://x.com/chartdata/status/2137685634089435535",
@@ -445,25 +415,41 @@
     "summary_en": "Rich The Kid teases new music with Migos coming in 2027 👀 Are you looking forward to new music from them?"
   },
   {
-    "id": "https://x.com/mymixtapez/status/2137676985954455638",
-    "title": "Jay-Z 正在为 2027 年超级碗中场秀招募现场表演者",
-    "url": "https://x.com/mymixtapez/status/2137676985954455638",
-    "source": "@mymixtapez",
+    "id": "https://x.com/Kurrco/status/2137633247697789322",
+    "title": "JAY-Z 正在为超级碗中场秀招募场地方阵表演者",
+    "url": "https://x.com/Kurrco/status/2137633247697789322",
+    "source": "@Kurrco",
     "source_type": "x",
-    "published_at": "2026-12-28T22:28:04+00:00",
-    "summary": "Jay-Z 正在为其时长 15 分钟的 2027 年超级碗中场秀招募现场表演者，时薪开出 18.47 美元。",
-    "image": "https://pbs.twimg.com/media/HaqN4nSXsAEhD3r.jpg?name=orig",
+    "published_at": "2026-12-28T19:34:16+00:00",
+    "summary": "JAY-Z 的超级碗中场秀正在招募现场表演者，时薪为 18.47 美元，要求身高至少 5尺9寸（约 175cm），且需自理差旅与食宿。",
+    "image": "https://pbs.twimg.com/media/HapkYw2XMAArunP.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Jay-Z 正在为他时长 15 分钟的 2027 年超级碗中场秀招募现场表演者，时薪为 18.47 美元！！ 👀🏈💸",
-        "content_en": "Jay-Z is recruiting field performers for his 15-minute 2027 Super Bowl halftime show, offering $18.47 an hour!! 👀🏈💸"
+        "content": "JAY-Z 的超级碗中场秀正在招募场地方阵表演者 🏈",
+        "content_en": "JAY-Z’s Super Bowl halftime show is casting field performers 🏈"
+      },
+      {
+        "type": "text",
+        "content": "▫️ 时薪 18.47 美元 ▫️ 身高必须至少达到 5尺9寸 ▫️ 差旅与食宿费用需自理 ▫️ 无需舞蹈功底 ▫️ 计划进行 9 天的彩排与服装试穿 ▫️ 有行进乐队、仪仗队或操练队经验者优先 ▫️ 能够长时间负重达 10 磅 ▫️ 不包含比赛门票",
+        "content_en": "▫️ Paid $18.47 an hour ▫️ Must be at least 5’9” tall ▫️ Must pay for their own travel & lodging ▫️ No dancing skills required ▫️ 9 days of rehearsals & wardrobe fittings planned ▫️ Marching band, color guard or drill team experience preferred ▫️ Must be able to carry up to 10 lbs for extended periods ▫️ No tickets to the game included"
+      },
+      {
+        "type": "text",
+        "content": "(通过 TMZ 获取的选角通知)",
+        "content_en": "(via a casting notice obtained by TMZ)"
       },
       {
         "type": "image",
-        "url": "https://pbs.twimg.com/media/HaqN4nSXsAEhD3r.jpg?name=orig",
-        "alt": "@mymixtapez 推文配图",
+        "url": "https://pbs.twimg.com/media/HapkYw2XMAArunP.jpg?name=orig",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HapkZTEXkAA7y5U.jpg?name=orig",
+        "alt": "@Kurrco 推文配图",
         "media_kind": "photo"
       }
     ],
@@ -471,14 +457,14 @@
     "tags": [
       "X快讯"
     ],
-    "author_name": "My Mixtapez",
-    "likes": 53,
-    "retweets": 3,
-    "replies": 3,
-    "engagement": 59,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
-    "title_en": "Jay-Z is recruiting field performers for his 15-minute 2027 Super Bowl halftime show, offeri...",
-    "summary_en": "Jay-Z is recruiting field performers for his 15-minute 2027 Super Bowl halftime show, offering $18.47 an hour!! 👀🏈💸"
+    "author_name": "Kurrco",
+    "likes": 5563,
+    "retweets": 217,
+    "replies": 442,
+    "engagement": 5997,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
+    "title_en": "JAY-Z’s Super Bowl halftime show is casting field performers 🏈 ▫️ Paid $18.",
+    "summary_en": "JAY-Z’s Super Bowl halftime show is casting field performers 🏈 ▫️ Paid $18.47 an hour ▫️ Must be at least 5’9” tall ▫️ Must pay for their own travel & lodging ▫️ No dancing skills required ▫️ 9 days of rehearsals & wardr"
   },
   {
     "id": "https://x.com/Kurrco/status/2137674702864764969",
@@ -935,53 +921,6 @@
     "summary_en": "ELDERS REACT TO PLAYBOI CARTI‼️ Episode 1 of Generation Gap premieres tomorrow on our YouTube 👀"
   },
   {
-    "id": "https://x.com/chartdata/status/2137653139776196812",
-    "title": "圣诞音乐自1958年以来首次同时登顶 Billboard 200 和 Hot 100",
-    "url": "https://x.com/chartdata/status/2137653139776196812",
-    "source": "@chartdata",
-    "source_type": "x",
-    "published_at": "2026-12-28T20:53:18+00:00",
-    "summary": "圣诞音乐自1958年假日季以来首次同时制霸 Billboard 200 专辑榜和 Hot 100 单曲榜。本周 Bing Crosby 夺得专辑榜冠军，Mariah Carey 拿下单曲榜头名。",
-    "image": "https://pbs.twimg.com/media/Hap31jRbgAAiUDK.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "圣诞音乐自 1958 年假日季以来首次同时登顶 Billboard 200 和 Hot 100。",
-        "content_en": "Christmas music simultaneously tops the Billboard 200 and Hot 100 for the first time since the Holiday season of 1958."
-      },
-      {
-        "type": "text",
-        "content": "本周 Bing Crosby 拥有冠军专辑，Mariah Carey 则拿下冠军单曲。",
-        "content_en": "Bing Crosby has the #1 album and Mariah Carey has the #1 single this week."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Hap31jRbgAAiUDK.jpg?name=orig",
-        "alt": "@chartdata 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Hap4BYQbgAAj7pQ.jpg?name=orig",
-        "alt": "@chartdata 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 667,
-    "retweets": 81,
-    "replies": 12,
-    "engagement": 829,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "Christmas music simultaneously tops the Billboard 200 and Hot 100 for the first time since t...",
-    "summary_en": "Christmas music simultaneously tops the Billboard 200 and Hot 100 for the first time since the Holiday season of 1958. Bing Crosby has the #1 album and Mariah Carey has the #1 single this week."
-  },
-  {
     "id": "https://x.com/XXL/status/2137652170128265431",
     "title": "Jaÿ-Z 负责的超级碗 LXI 中场秀正以时薪18美元招募场地表演者",
     "url": "https://x.com/XXL/status/2137652170128265431",
@@ -1075,25 +1014,25 @@
     "summary_en": "SZA's \"Normal Girl\" debuts at #177 on the US Spotify chart with 250K streams, nearly 10 years after release."
   },
   {
-    "id": "https://x.com/ComplexMusic/status/2137650499033653458",
-    "title": "Yaya Mayweather 在 Coi Leray 与 Karrahbooo 的网络骂战中称 Coi Leray“奇怪”",
-    "url": "https://x.com/ComplexMusic/status/2137650499033653458",
-    "source": "@ComplexMusic",
+    "id": "https://x.com/RapUp/status/2137393295068447104",
+    "title": "Coi Leray 与 Karrahbooo 在 X 上爆发口水战",
+    "url": "https://x.com/RapUp/status/2137393295068447104",
+    "source": "@RapUp",
     "source_type": "x",
-    "published_at": "2026-12-28T20:42:49+00:00",
-    "summary": "在 Coi Leray 与 Karrahbooo 发生网络口角之际，Yaya Mayweather 称 Coi Leray 的行为“奇怪”。",
-    "image": "https://pbs.twimg.com/media/Hap1zL4XcAAbnKL.jpg?name=orig",
+    "published_at": "2026-12-28T03:40:47+00:00",
+    "summary": "Coi Leray 与 Karrahbooo 在社交平台 X 上展开激烈交锋。Coi 指责对方表面一套背后一套，而 Karrahbooo 则回应称自己与此事无关并建议 Coi 去看医生。",
+    "image": "https://pbs.twimg.com/media/HamL30GWsAAKQ4_.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Yaya Mayweather 在 Coi Leray 与 Karrahbooo 的网络骂战中称 Coi Leray 为“奇怪”",
-        "content_en": "Yaya Mayweather Calls Coi Leray ‘Weird’ Amid Rapper’s Online Feud With Karrahbooo"
+        "content": "Coi Leray 和 Karrahbooo 正在 X 上互撕。Coi 表示 Karrahbooo 在评论区和私信里表现得虚伪假好心，背地里却飞去找她男人并腻在一起。Karrahbooo 则声称自己跟他毫无关系，并让 Coi 去寻求心理帮助。你更相信谁？",
+        "content_en": "Coi Leray and Karrahbooo are going at it on X. Coi says Karrahbooo was fake friendly in her comments and DMs while flying out to be cuddled up with her man. Karrahbooo says she has nothing to do with him and told Coi to seek help. Who are you believing here?"
       },
       {
         "type": "image",
-        "url": "https://pbs.twimg.com/media/Hap1zL4XcAAbnKL.jpg?name=orig",
-        "alt": "Yaya Mayweather Calls Coi Leray ‘Weird’ Amid Rapper’s Online Feud With Karrahbooo",
+        "url": "https://pbs.twimg.com/media/HamL30GWsAAKQ4_.jpg?name=orig",
+        "alt": "@RapUp 推文配图",
         "media_kind": "photo"
       }
     ],
@@ -1101,14 +1040,14 @@
     "tags": [
       "X快讯"
     ],
-    "author_name": "Complex Music",
-    "likes": 13,
-    "retweets": 2,
+    "author_name": "Rap-Up",
+    "likes": 4,
+    "retweets": 1,
     "replies": 0,
-    "engagement": 17,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "Yaya Mayweather Calls Coi Leray ‘Weird’ Amid Rapper’s Online Feud With Karrahbooo",
-    "summary_en": "Yaya Mayweather Calls Coi Leray ‘Weird’ Amid Rapper’s Online Feud With Karrahbooo"
+    "engagement": 6,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
+    "title_en": "Coi Leray and Karrahbooo are going at it on X.",
+    "summary_en": "Coi Leray and Karrahbooo are going at it on X. Coi says Karrahbooo was fake friendly in her comments and DMs while flying out to be cuddled up with her man. Karrahbooo says she has nothing to do with him and told Coi to "
   },
   {
     "id": "https://x.com/mymixtapez/status/2137650241012949468",
@@ -1339,78 +1278,6 @@
     "summary_en": "JAY-Z’s Roots Picnic Freestyle has been named the BEST rap verse of 2026 by Billboard staff 🏆 ▫️ #1 JAY-Z — Roots Picnic Freestyle ▫️ #2 Drake — National Treasure (Verse 1) ▫️ #3 Megan Thee Stallion — Thin Ice ▫️ #4 Tyle"
   },
   {
-    "id": "https://x.com/RapUp/status/2137638973841502313",
-    "title": "JAY-Z 的超级碗中场秀正在招募场地表演者",
-    "url": "https://x.com/RapUp/status/2137638973841502313",
-    "source": "@RapUp",
-    "source_type": "x",
-    "published_at": "2026-12-28T19:57:01+00:00",
-    "summary": "JAY-Z 的超级碗中场秀正以每小时 18.47 美元的价格招募现场表演者，要求身高不低于 5 英尺 9 英寸、自理食宿且不包含比赛门票。你会去申请吗？",
-    "image": "https://pbs.twimg.com/media/HaprUT-XsAA5WKJ.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "JAY-Z 的超级碗中场秀正在招募场地表演者：时薪 18.47 美元，身高必须在 5 英尺 9 英寸或以上，差旅和住宿自理，不包含比赛门票。你会申请吗？",
-        "content_en": "JAY-Z's Super Bowl halftime show is casting field performers: $18.47 an hour, must be 5'9\" or taller, own travel and lodging, no game tickets included. Would you apply?"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaprUT-XsAA5WKJ.jpg?name=orig",
-        "alt": "@RapUp 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Rap-Up",
-    "likes": 0,
-    "retweets": 0,
-    "replies": 1,
-    "engagement": 0,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
-    "title_en": "JAY-Z's Super Bowl halftime show is casting field performers: $18.",
-    "summary_en": "JAY-Z's Super Bowl halftime show is casting field performers: $18.47 an hour, must be 5'9\" or taller, own travel and lodging, no game tickets included. Would you apply?"
-  },
-  {
-    "id": "https://x.com/rapalert6/status/2137638556189495403",
-    "title": "Billboard 评选 JAY-Z 在 Roots Picnic 上的 Freestyle 为 2026 年最佳主歌",
-    "url": "https://x.com/rapalert6/status/2137638556189495403",
-    "source": "@rapalert6",
-    "source_type": "x",
-    "published_at": "2026-12-28T19:55:21+00:00",
-    "summary": "Billboard 官方评选出 JAY-Z 在 Roots Picnic 上的 Freestyle 表演为 2026 年度最佳说唱主歌。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137637493751336960/img/szwMh2O5Of8biaSi.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Billboard 评选 JAY-Z 在 Roots Picnic 上的 Freestyle 为 2026 年最佳主歌。",
-        "content_en": "Billboard crowns JAY-Z’s Roots Picnic freestyle as the best verse of 2026."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137637493751336960/img/szwMh2O5Of8biaSi.jpg",
-        "alt": "@rapalert6 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Rap Alert",
-    "likes": 117,
-    "retweets": 27,
-    "replies": 3,
-    "engagement": 171,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
-    "title_en": "Billboard crowns JAY-Z’s Roots Picnic freestyle as the best verse of 2026.",
-    "summary_en": "Billboard crowns JAY-Z’s Roots Picnic freestyle as the best verse of 2026."
-  },
-  {
     "id": "https://x.com/2Cool2Blog/status/2137638142207263038",
     "title": "GloRilla 回应与 Sexy Redd 合作引发的批评",
     "url": "https://x.com/2Cool2Blog/status/2137638142207263038",
@@ -1528,47 +1395,6 @@
     "summary_en": "GloRilla says rap isn't in a healthy place right now because fans got too sensitive and judgmental. Do you agree?"
   },
   {
-    "id": "https://x.com/OnThinlce/status/2137636338837098589",
-    "title": "Ken Carson 宣布将于 2027 年发布两个全新音乐项目《FRAZIER》与《NOISE》",
-    "url": "https://x.com/OnThinlce/status/2137636338837098589",
-    "source": "@OnThinlce",
-    "source_type": "x",
-    "published_at": "2026-12-28T19:46:33+00:00",
-    "summary": "Ken Carson 在社交媒体上透露，他计划在 2027 年推出《FRAZIER》和《NOISE》两张全新音乐作品。",
-    "image": "https://pbs.twimg.com/media/Hapo6NSXoAAMvif.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "KEN CARSON 将推出《FRAZIER》与《NOISE》（两个音乐项目）",
-        "content_en": "KEN CARSON FRAZIER + NOISE (TWO PROJECTS)"
-      },
-      {
-        "type": "text",
-        "content": "将于 2027 年发布 🚨",
-        "content_en": "COMING 2027 🚨"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Hapo6NSXoAAMvif.jpg?name=orig",
-        "alt": "@OnThinlce 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "OnThinIce",
-    "likes": 114,
-    "retweets": 2,
-    "replies": 1,
-    "engagement": 118,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
-    "title_en": "KEN CARSON FRAZIER + NOISE (TWO PROJECTS) COMING 2027 🚨",
-    "summary_en": "KEN CARSON FRAZIER + NOISE (TWO PROJECTS) COMING 2027 🚨"
-  },
-  {
     "id": "https://x.com/Kurrco/status/2137635229233820148",
     "title": "Ken Carson 确认将在 2027 年带来两部全新企划《FRAZIER》与《NOISE》",
     "url": "https://x.com/Kurrco/status/2137635229233820148",
@@ -1654,58 +1480,6 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Doja Cat's 'GIRLJUNK MIXTAPE' earned 5.",
     "summary_en": "Doja Cat's 'GIRLJUNK MIXTAPE' earned 5.72 million streams in its first full day of release on Spotify. It previously earned 2.56 million streams in its first seven hours of release."
-  },
-  {
-    "id": "https://x.com/Kurrco/status/2137633247697789322",
-    "title": "JAY-Z 正在为超级碗中场秀招募场地方阵表演者",
-    "url": "https://x.com/Kurrco/status/2137633247697789322",
-    "source": "@Kurrco",
-    "source_type": "x",
-    "published_at": "2026-12-28T19:34:16+00:00",
-    "summary": "JAY-Z 的超级碗中场秀正在招募现场表演者，时薪为 18.47 美元，要求身高至少 5尺9寸（约 175cm），且需自理差旅与食宿。",
-    "image": "https://pbs.twimg.com/media/HapkYw2XMAArunP.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "JAY-Z 的超级碗中场秀正在招募场地方阵表演者 🏈",
-        "content_en": "JAY-Z’s Super Bowl halftime show is casting field performers 🏈"
-      },
-      {
-        "type": "text",
-        "content": "▫️ 时薪 18.47 美元 ▫️ 身高必须至少达到 5尺9寸 ▫️ 差旅与食宿费用需自理 ▫️ 无需舞蹈功底 ▫️ 计划进行 9 天的彩排与服装试穿 ▫️ 有行进乐队、仪仗队或操练队经验者优先 ▫️ 能够长时间负重达 10 磅 ▫️ 不包含比赛门票",
-        "content_en": "▫️ Paid $18.47 an hour ▫️ Must be at least 5’9” tall ▫️ Must pay for their own travel & lodging ▫️ No dancing skills required ▫️ 9 days of rehearsals & wardrobe fittings planned ▫️ Marching band, color guard or drill team experience preferred ▫️ Must be able to carry up to 10 lbs for extended periods ▫️ No tickets to the game included"
-      },
-      {
-        "type": "text",
-        "content": "(通过 TMZ 获取的选角通知)",
-        "content_en": "(via a casting notice obtained by TMZ)"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HapkYw2XMAArunP.jpg?name=orig",
-        "alt": "@Kurrco 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HapkZTEXkAA7y5U.jpg?name=orig",
-        "alt": "@Kurrco 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Kurrco",
-    "likes": 5563,
-    "retweets": 217,
-    "replies": 442,
-    "engagement": 5997,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
-    "title_en": "JAY-Z’s Super Bowl halftime show is casting field performers 🏈 ▫️ Paid $18.",
-    "summary_en": "JAY-Z’s Super Bowl halftime show is casting field performers 🏈 ▫️ Paid $18.47 an hour ▫️ Must be at least 5’9” tall ▫️ Must pay for their own travel & lodging ▫️ No dancing skills required ▫️ 9 days of rehearsals & wardr"
   },
   {
     "id": "https://x.com/XXL/status/2137633185416798533",
@@ -1915,34 +1689,40 @@
     "summary_en": "The biggest first-week sales by rappers in 2026 🏆 ▫️ 463K • Drake ‘ICEMAN’ ▫️ 280K • J. Cole ‘The Fall-Off’ ▫️ 207K • Don Toliver ‘NITROUS’ ▫️ 162K • Don Toliver ‘OCTANE’ ▫️ 152K • Ye ‘BULLY’ ▫️ 131K • Future ‘The Real M"
   },
   {
-    "id": "https://x.com/RollingStone/status/2137627627880095808",
-    "title": "Ethel Cain 回应疑似 Lana Del Rey 的 Diss 曲：‘我将永远留在你的音乐生涯里’",
-    "url": "https://x.com/RollingStone/status/2137627627880095808",
-    "source": "@RollingStone",
+    "id": "https://x.com/ComplexMusic/status/2137622611995590801",
+    "title": "Ethel Cain 在炮轰疑似针对自己的 Diss 单曲“All About Ethel”时称 Lana Del Rey “相当无聊”",
+    "url": "https://x.com/ComplexMusic/status/2137622611995590801",
+    "source": "@ComplexMusic",
     "source_type": "x",
-    "published_at": "2026-12-28T19:11:56+00:00",
-    "summary": "针对网传疑似 Lana Del Rey 的 Diss 曲，Ethel Cain 强势回应，调侃自己将永远留在对方的音乐作品中。",
-    "image": null,
-    "image_type": "none",
+    "published_at": "2026-12-28T18:52:00+00:00",
+    "summary": "Ethel Cain 在长篇大论中称 Lana Del Rey “相当无聊”，起因是涉嫌出现了名为“All About Ethel”的 Diss 单曲。",
+    "image": "https://pbs.twimg.com/media/HapccANXQAAcKBt.jpg?name=orig",
+    "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Ethel Cain 回应疑似 Lana Del Rey 的 Diss 单曲：‘我现在将永远活在你的音乐作品里’ https://www.rollingstone.com/music/music-news/ethel-cain-lana-del-rey-leaked-song-drama-1235684046/",
-        "content_en": "Ethel Cain Claps Back at Alleged Lana Del Rey Diss Track: ‘I Will Now Live Forever in Your Discography’ https://www.rollingstone.com/music/music-news/ethel-cain-lana-del-rey-leaked-song-drama-1235684046/"
+        "content": "Ethel Cain 在炮轰疑似针对自己的 Diss 单曲“All About Ethel”时称 Lana Del Rey “相当无聊”",
+        "content_en": "Ethel Cain Calls Lana Del Rey 'Quite Boring' in Rant Over Alleged “All About Ethel” Diss Track"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HapccANXQAAcKBt.jpg?name=orig",
+        "alt": "Ethel Cain Calls Lana Del Rey 'Quite Boring' in Rant Over Alleged “All About Ethel” Diss Track",
+        "media_kind": "photo"
       }
     ],
     "category": "flash",
     "tags": [
       "X快讯"
     ],
-    "author_name": "Rolling Stone",
-    "likes": 85,
-    "retweets": 4,
-    "replies": 7,
-    "engagement": 93,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
-    "title_en": "Ethel Cain Claps Back at Alleged Lana Del Rey Diss Track: ‘I Will Now Live Forever in Your D...",
-    "summary_en": "Ethel Cain Claps Back at Alleged Lana Del Rey Diss Track: ‘I Will Now Live Forever in Your Discography’ https://www.rollingstone.com/music/music-news/ethel-cain-lana-del-rey-leaked-song-drama-1235684046/"
+    "author_name": "Complex Music",
+    "likes": 5,
+    "retweets": 2,
+    "replies": 0,
+    "engagement": 9,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
+    "title_en": "Ethel Cain Calls Lana Del Rey 'Quite Boring' in Rant Over Alleged “All About Ethel” Diss Track",
+    "summary_en": "Ethel Cain Calls Lana Del Rey 'Quite Boring' in Rant Over Alleged “All About Ethel” Diss Track"
   },
   {
     "id": "https://x.com/nfr_podcast/status/2137625292646883577",
@@ -2075,25 +1855,36 @@
     "summary_en": "Top 10 hip-hop songs on US Apple Music currently: #1 In A Minute - Lil Baby #2 Janice STFU - Drake #3 Freestyle - Lil Baby #4 VOGUE - Don Toliver, Tame Impala & FKA twigs #5 WAIT FOR U - Future, Drake & Tems #6 LIKE ME -"
   },
   {
-    "id": "https://x.com/ComplexMusic/status/2137622611995590801",
-    "title": "Ethel Cain 在炮轰疑似针对自己的 Diss 单曲“All About Ethel”时称 Lana Del Rey “相当无聊”",
-    "url": "https://x.com/ComplexMusic/status/2137622611995590801",
-    "source": "@ComplexMusic",
+    "id": "https://x.com/nfr_podcast/status/2137507997324861636",
+    "title": "Frank Ocean 新歌首日播放量突破 7000 万次",
+    "url": "https://x.com/nfr_podcast/status/2137507997324861636",
+    "source": "@NFR_Podcast",
     "source_type": "x",
-    "published_at": "2026-12-28T18:52:00+00:00",
-    "summary": "Ethel Cain 在长篇大论中称 Lana Del Rey “相当无聊”，起因是涉嫌出现了名为“All About Ethel”的 Diss 单曲。",
-    "image": "https://pbs.twimg.com/media/HapccANXQAAcKBt.jpg?name=orig",
+    "published_at": "2026-12-28T11:16:34+00:00",
+    "summary": "Frank Ocean 发布的新歌在短短 24 小时内斩获超过 7000 万次播放量，引发粉丝强烈呼吁其尽快发行新专辑。",
+    "image": "https://pbs.twimg.com/media/HanzcKwXwAAgQXm.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Ethel Cain 在炮轰疑似针对自己的 Diss 单曲“All About Ethel”时称 Lana Del Rey “相当无聊”",
-        "content_en": "Ethel Cain Calls Lana Del Rey 'Quite Boring' in Rant Over Alleged “All About Ethel” Diss Track"
+        "content": "Frank Ocean 的新歌在发布后的前 24 小时内获得了超过 7000 万次的播放量 🤯",
+        "content_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 🤯"
+      },
+      {
+        "type": "text",
+        "content": "快出新专辑吧。",
+        "content_en": "DROP. THE. ALBUM."
       },
       {
         "type": "image",
-        "url": "https://pbs.twimg.com/media/HapccANXQAAcKBt.jpg?name=orig",
-        "alt": "Ethel Cain Calls Lana Del Rey 'Quite Boring' in Rant Over Alleged “All About Ethel” Diss Track",
+        "url": "https://pbs.twimg.com/media/HanzcKwXwAAgQXm.jpg?name=orig",
+        "alt": "@NFR_Podcast 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HanzcKtXMAIFW7B.jpg?name=orig",
+        "alt": "@NFR_Podcast 推文配图",
         "media_kind": "photo"
       }
     ],
@@ -2101,56 +1892,14 @@
     "tags": [
       "X快讯"
     ],
-    "author_name": "Complex Music",
-    "likes": 5,
-    "retweets": 2,
-    "replies": 0,
-    "engagement": 9,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "Ethel Cain Calls Lana Del Rey 'Quite Boring' in Rant Over Alleged “All About Ethel” Diss Track",
-    "summary_en": "Ethel Cain Calls Lana Del Rey 'Quite Boring' in Rant Over Alleged “All About Ethel” Diss Track"
-  },
-  {
-    "id": "https://x.com/Rap/status/2137620067869446285",
-    "title": "Frank Ocean 新歌首日在 Instagram 上获得超过 7000 万次观看量",
-    "url": "https://x.com/Rap/status/2137620067869446285",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-28T18:41:53+00:00",
-    "summary": "Frank Ocean 的新歌在发布首日便在 Instagram 斩获了超过 7000 万次的惊人浏览量。",
-    "image": "https://pbs.twimg.com/media/HapaH3TXkAAryjp.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Frank Ocean 新歌首日在 Instagram 上获得超过 7000 万次观看量‼️🤯",
-        "content_en": "Frank Ocean's new song earned over 70 MILLION Instagram views in its first day‼️🤯"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HapaH3TXkAAryjp.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HapaH3YXAAA1bv4.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "likes": 322,
-    "retweets": 14,
-    "replies": 10,
-    "engagement": 350,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
-    "title_en": "Frank Ocean's new song earned over 70 MILLION Instagram views in its first day‼️🤯",
-    "summary_en": "Frank Ocean's new song earned over 70 MILLION Instagram views in its first day‼️🤯"
+    "author_name": "NFR Podcast",
+    "likes": 7589,
+    "retweets": 332,
+    "replies": 48,
+    "engagement": 8253,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
+    "title_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 🤯 DROP. THE. ALBUM.",
+    "summary_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 🤯 DROP. THE. ALBUM."
   },
   {
     "id": "https://x.com/rapalert6/status/2137616471861932289",
@@ -2327,20 +2076,20 @@
     "summary_en": "Billboard Hot 100: #10(=) Feliz Navidad, José Feliciano [49 weeks]. *peak: #6*"
   },
   {
-    "id": "https://x.com/chartdata/status/2137612251150639203",
-    "title": "Nat King Cole单曲《The Christmas Song (Merry Christmas To You)》维持Billboard Hot 100榜单第9位",
-    "url": "https://x.com/chartdata/status/2137612251150639203",
+    "id": "https://x.com/chartdata/status/2137609576589746254",
+    "title": "Billboard Hot 100：Mariah Carey 单曲蝉联冠军",
+    "url": "https://x.com/chartdata/status/2137609576589746254",
     "source": "@chartdata",
     "source_type": "x",
-    "published_at": "2026-12-28T18:10:50+00:00",
-    "summary": "Nat King Cole的经典之作《The Christmas Song (Merry Christmas To You)》在Billboard Hot 100榜单上保持第9位，累计上榜62周，最高排名曾达到第6位。",
+    "published_at": "2026-12-28T18:00:12+00:00",
+    "summary": "在最新 Billboard Hot 100 榜单中，Mariah Carey 的经典单曲 All I Want For Christmas Is You 保持第 1 位不变，累计上榜 87 周，这也是其第 26 次登顶榜首。",
     "image": "https://cdn-images.dzcdn.net/images/artist/a4bb37d57962c1270f5d31ebc2637981/1000x1000-000000-80-0-0.jpg",
     "image_type": "artist_photo",
     "content_blocks": [
       {
         "type": "text",
-        "content": "公告牌百大单曲榜: 第9名(=) 《The Christmas Song (Merry Christmas To You)》, Nat King Cole [62周]. *最高排名: 第6名*",
-        "content_en": "Billboard Hot 100: #9(=) The Christmas Song (Merry Christmas To You), Nat King Cole [62 weeks]. *peak: #6*"
+        "content": "Billboard Hot 100：#1(=) All I Want For Christmas Is You, @MariahCarey [87 weeks]. *第26周蝉联冠军*",
+        "content_en": "Billboard Hot 100: #1(=) All I Want For Christmas Is You, @MariahCarey [87 weeks]. *twenty-sixth week at #1*"
       }
     ],
     "category": "flash",
@@ -2348,13 +2097,13 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 40,
-    "retweets": 1,
-    "replies": 0,
-    "engagement": 42,
+    "likes": 26,
+    "retweets": 4,
+    "replies": 3,
+    "engagement": 34,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "Billboard Hot 100: #9(=) The Christmas Song (Merry Christmas To You), Nat King Cole [62 weeks].",
-    "summary_en": "Billboard Hot 100: #9(=) The Christmas Song (Merry Christmas To You), Nat King Cole [62 weeks]. *peak: #6*"
+    "title_en": "Billboard Hot 100: #1(=) All I Want For Christmas Is You, @MariahCarey [87 weeks].",
+    "summary_en": "Billboard Hot 100: #1(=) All I Want For Christmas Is You, @MariahCarey [87 weeks]. *twenty-sixth week at #1*"
   },
   {
     "id": "https://x.com/chartdata/status/2137611942122700911",
@@ -2387,55 +2136,25 @@
     "summary_en": "Billboard Hot 100: #8(=) Sleigh Ride, The Ronettes [45 weeks]. *fourth week at peak*"
   },
   {
-    "id": "https://x.com/chartdata/status/2137611700086128984",
-    "title": "Kelly Clarkson单曲《Underneath The Tree》位列Billboard Hot 100榜单第7位",
-    "url": "https://x.com/chartdata/status/2137611700086128984",
-    "source": "@chartdata",
+    "id": "https://x.com/hiphopcnation/status/2137598938186129591",
+    "title": "Lil Wayne 与未婚妻 Madi 在体育评论员 Skip Bayless 家中共度节日",
+    "url": "https://x.com/hiphopcnation/status/2137598938186129591",
+    "source": "@hiphopcnation",
     "source_type": "x",
-    "published_at": "2026-12-28T18:08:38+00:00",
-    "summary": "Kelly Clarkson的《Underneath The Tree》在Billboard Hot 100榜单上保持第7位，累计上榜46周，迎来了其排名的第四周巅峰。",
-    "image": "https://cdn-images.dzcdn.net/images/artist/a4bb37d57962c1270f5d31ebc2637981/1000x1000-000000-80-0-0.jpg",
-    "image_type": "artist_photo",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "公告牌百大单曲榜：#7(=) Underneath The Tree，@KellyClarkson [46周]。*第四周保持巅峰排名*",
-        "content_en": "Billboard Hot 100: #7(=) Underneath The Tree, @KellyClarkson [46 weeks]. *fourth week at peak*"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 108,
-    "retweets": 8,
-    "replies": 3,
-    "engagement": 124,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "Billboard Hot 100: #7(=) Underneath The Tree, @KellyClarkson [46 weeks]. *fourth week at peak*",
-    "summary_en": "Billboard Hot 100: #7(=) Underneath The Tree, @KellyClarkson [46 weeks]. *fourth week at peak*"
-  },
-  {
-    "id": "https://x.com/2Cool2Blog/status/2137610966481437139",
-    "title": "Skip Bayless与妻子拜访Lil Wayne及其未婚妻",
-    "url": "https://x.com/2Cool2Blog/status/2137610966481437139",
-    "source": "@2Cool2Blog",
-    "source_type": "x",
-    "published_at": "2026-12-28T18:05:43+00:00",
-    "summary": "体育评论员Skip Bayless携妻子一同拜访了Lil Wayne及其未婚妻，展现了两人私下的友好交往。",
-    "image": "https://pbs.twimg.com/media/HapR1_1XMAA13Aj.jpg?name=orig",
+    "published_at": "2026-12-28T17:17:56+00:00",
+    "summary": "Lil Wayne 和未婚妻 Madi 与体育分析师 Skip Bayless 及其妻子一起在家里共度了假期。",
+    "image": "https://pbs.twimg.com/media/HapG3RsXUAAvjf4.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Skip Bayless 与妻子造访 Lil Wayne 及其未婚妻",
-        "content_en": "Skip Bayless & his wife visit Lil Wayne & his fiancé"
+        "content": "Lil Wayne 与他的未婚妻 Madi 和体育分析师 Skip Bayless 夫妇一起在家里度过了节日。📸",
+        "content_en": "Lil Wayne & his fiancée, Madi, spent the holiday at sports analyst Skip Bayless’ home with his wife. 📸"
       },
       {
         "type": "image",
-        "url": "https://pbs.twimg.com/media/HapR1_1XMAA13Aj.jpg?name=orig",
-        "alt": "@2Cool2Blog 推文配图",
+        "url": "https://pbs.twimg.com/media/HapG3RsXUAAvjf4.jpg?name=orig",
+        "alt": "@hiphopcnation 推文配图",
         "media_kind": "photo"
       }
     ],
@@ -2443,44 +2162,14 @@
     "tags": [
       "X快讯"
     ],
-    "author_name": "2Cool2Blog",
-    "likes": 20,
-    "retweets": 0,
-    "replies": 0,
-    "engagement": 20,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
-    "title_en": "Skip Bayless & his wife visit Lil Wayne & his fiancé",
-    "summary_en": "Skip Bayless & his wife visit Lil Wayne & his fiancé"
-  },
-  {
-    "id": "https://x.com/chartdata/status/2137609576589746254",
-    "title": "Billboard Hot 100：Mariah Carey 单曲蝉联冠军",
-    "url": "https://x.com/chartdata/status/2137609576589746254",
-    "source": "@chartdata",
-    "source_type": "x",
-    "published_at": "2026-12-28T18:00:12+00:00",
-    "summary": "在最新 Billboard Hot 100 榜单中，Mariah Carey 的经典单曲 All I Want For Christmas Is You 保持第 1 位不变，累计上榜 87 周，这也是其第 26 次登顶榜首。",
-    "image": "https://cdn-images.dzcdn.net/images/artist/a4bb37d57962c1270f5d31ebc2637981/1000x1000-000000-80-0-0.jpg",
-    "image_type": "artist_photo",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Billboard Hot 100：#1(=) All I Want For Christmas Is You, @MariahCarey [87 weeks]. *第26周蝉联冠军*",
-        "content_en": "Billboard Hot 100: #1(=) All I Want For Christmas Is You, @MariahCarey [87 weeks]. *twenty-sixth week at #1*"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 26,
-    "retweets": 4,
-    "replies": 3,
-    "engagement": 34,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "Billboard Hot 100: #1(=) All I Want For Christmas Is You, @MariahCarey [87 weeks].",
-    "summary_en": "Billboard Hot 100: #1(=) All I Want For Christmas Is You, @MariahCarey [87 weeks]. *twenty-sixth week at #1*"
+    "author_name": "HIPHOP CROWN NATION",
+    "likes": 18,
+    "retweets": 15,
+    "replies": 1,
+    "engagement": 48,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
+    "title_en": "Lil Wayne & his fiancée, Madi, spent the holiday at sports analyst Skip Bayless’ home with h...",
+    "summary_en": "Lil Wayne & his fiancée, Madi, spent the holiday at sports analyst Skip Bayless’ home with his wife. 📸"
   },
   {
     "id": "https://x.com/XXL/status/2137609164977291692",
@@ -2706,30 +2395,30 @@
     "summary_en": "Albums Turning 10 In 2027 🎂 💿 Playboi Carti — Playboi Carti 💿 Lil Uzi Vert — Luv Is Rage 2 💿 Kendrick Lamar — DAMN. 💿 Tyler, The Creator — Flower Boy 💿 Drake — More Life 💿 Future — FUTURE / HNDRXX 💿 Migos — Culture 💿 JAY"
   },
   {
-    "id": "https://x.com/Kurrco/status/2137603602180898990",
-    "title": "Young Thug 与 Future 身穿 Dior 释出全新未发布片段",
-    "url": "https://x.com/Kurrco/status/2137603602180898990",
-    "source": "@Kurrco",
+    "id": "https://x.com/OnThinlce/status/2137599455469986065",
+    "title": "网传 YOUNG THUG 与 FUTURE 在新片段中身着 DIOR",
+    "url": "https://x.com/OnThinlce/status/2137599455469986065",
+    "source": "@OnThinlce",
     "source_type": "x",
-    "published_at": "2026-12-28T17:36:28+00:00",
-    "summary": "Young Thug 与 Future 身穿 Dior 品牌服装亮相，并释出了全新的音乐片段。",
+    "published_at": "2026-12-28T17:19:59+00:00",
+    "summary": "一段全新的视频片段释出，展示了 YOUNG THUG 和 FUTURE 身着 DIOR 的动态。",
     "image": "https://pbs.twimg.com/amplify_video_thumb/2137598136784703488/img/DvF3tibu82RrDW9i.jpg",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "YOUNG THUG 与 FUTURE 在 DIOR 秀场乱成一团",
-        "content_en": "YOUNG THUG x FUTURE MESS IN DIOR"
+        "content": "YOUNG THUG 与 FUTURE 在 DIOR 联动中亮相",
+        "content_en": "YOUNG THUG X FUTURE MESS IN DIOR"
       },
       {
         "type": "text",
-        "content": "全新未发布片段 🚨",
-        "content_en": "NEW SNIPPET 🚨"
+        "content": "全新音乐片段曝光！🚨",
+        "content_en": "NEW SNIPPET! 🚨"
       },
       {
         "type": "image",
         "url": "https://pbs.twimg.com/amplify_video_thumb/2137598136784703488/img/DvF3tibu82RrDW9i.jpg",
-        "alt": "@Kurrco 视频封面",
+        "alt": "@OnThinlce 视频封面",
         "media_kind": "video"
       }
     ],
@@ -2737,14 +2426,14 @@
     "tags": [
       "X快讯"
     ],
-    "author_name": "Kurrco",
-    "likes": 4505,
-    "retweets": 324,
-    "replies": 112,
-    "engagement": 5153,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
-    "title_en": "YOUNG THUG x FUTURE MESS IN DIOR NEW SNIPPET 🚨",
-    "summary_en": "YOUNG THUG x FUTURE MESS IN DIOR NEW SNIPPET 🚨"
+    "author_name": "OnThinIce",
+    "likes": 250,
+    "retweets": 22,
+    "replies": 2,
+    "engagement": 294,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
+    "title_en": "YOUNG THUG X FUTURE MESS IN DIOR NEW SNIPPET! 🚨",
+    "summary_en": "YOUNG THUG X FUTURE MESS IN DIOR NEW SNIPPET! 🚨"
   },
   {
     "id": "https://x.com/Kurrco/status/2137601617155543247",
@@ -2879,47 +2568,6 @@
     "summary_en": "Remi Wolf on The @Womacksisters: \"I actually found out about them through the Grammy nom, and they’re really incredible. I had never heard their music before, but I listened that day. They’re just so talented, really goo"
   },
   {
-    "id": "https://x.com/OnThinlce/status/2137599455469986065",
-    "title": "网传 YOUNG THUG 与 FUTURE 在新片段中身着 DIOR",
-    "url": "https://x.com/OnThinlce/status/2137599455469986065",
-    "source": "@OnThinlce",
-    "source_type": "x",
-    "published_at": "2026-12-28T17:19:59+00:00",
-    "summary": "一段全新的视频片段释出，展示了 YOUNG THUG 和 FUTURE 身着 DIOR 的动态。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137598136784703488/img/DvF3tibu82RrDW9i.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "YOUNG THUG 与 FUTURE 在 DIOR 联动中亮相",
-        "content_en": "YOUNG THUG X FUTURE MESS IN DIOR"
-      },
-      {
-        "type": "text",
-        "content": "全新音乐片段曝光！🚨",
-        "content_en": "NEW SNIPPET! 🚨"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137598136784703488/img/DvF3tibu82RrDW9i.jpg",
-        "alt": "@OnThinlce 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "OnThinIce",
-    "likes": 250,
-    "retweets": 22,
-    "replies": 2,
-    "engagement": 294,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
-    "title_en": "YOUNG THUG X FUTURE MESS IN DIOR NEW SNIPPET! 🚨",
-    "summary_en": "YOUNG THUG X FUTURE MESS IN DIOR NEW SNIPPET! 🚨"
-  },
-  {
     "id": "https://x.com/chartdata/status/2137598963822010842",
     "title": "圣诞节后 Spotify 全球榜单上排名最高的重回单曲盘点",
     "url": "https://x.com/chartdata/status/2137598963822010842",
@@ -2952,42 +2600,6 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Highest re-entries on the global Spotify chart following Christmas: Who Knows - Daniel Caesa...",
     "summary_en": "Highest re-entries on the global Spotify chart following Christmas: Who Knows - Daniel Caesar honeybee - Olivia Rodrigo Duvet - bôa No Scrubs - TLC Perfect - Ed Sheeran Dracula - Tame Impala, JENNIE Purple Rain - Prince "
-  },
-  {
-    "id": "https://x.com/hiphopcnation/status/2137598938186129591",
-    "title": "Lil Wayne 与未婚妻 Madi 在体育评论员 Skip Bayless 家中共度节日",
-    "url": "https://x.com/hiphopcnation/status/2137598938186129591",
-    "source": "@hiphopcnation",
-    "source_type": "x",
-    "published_at": "2026-12-28T17:17:56+00:00",
-    "summary": "Lil Wayne 和未婚妻 Madi 与体育分析师 Skip Bayless 及其妻子一起在家里共度了假期。",
-    "image": "https://pbs.twimg.com/media/HapG3RsXUAAvjf4.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Lil Wayne 与他的未婚妻 Madi 和体育分析师 Skip Bayless 夫妇一起在家里度过了节日。📸",
-        "content_en": "Lil Wayne & his fiancée, Madi, spent the holiday at sports analyst Skip Bayless’ home with his wife. 📸"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HapG3RsXUAAvjf4.jpg?name=orig",
-        "alt": "@hiphopcnation 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "HIPHOP CROWN NATION",
-    "likes": 18,
-    "retweets": 15,
-    "replies": 1,
-    "engagement": 48,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
-    "title_en": "Lil Wayne & his fiancée, Madi, spent the holiday at sports analyst Skip Bayless’ home with h...",
-    "summary_en": "Lil Wayne & his fiancée, Madi, spent the holiday at sports analyst Skip Bayless’ home with his wife. 📸"
   },
   {
     "id": "https://x.com/chartdata/status/2137597971676254354",
@@ -3032,48 +2644,6 @@
     "summary_en": "Katy Perry's \"Legendary Lovers\" reaches a new peak of #115 on the global Spotify chart with 1.223 million streams, 13 years after release."
   },
   {
-    "id": "https://x.com/chartdata/status/2137596910886367632",
-    "title": "The 1975 热门单曲 \"About You\" 在发行四年后冲上全球 Spotify 排行榜第 85 位",
-    "url": "https://x.com/chartdata/status/2137596910886367632",
-    "source": "@chartdata",
-    "source_type": "x",
-    "published_at": "2026-12-28T17:09:52+00:00",
-    "summary": "在发行四年之后，The 1975 的 \"About You\" 凭借 135 万次的播放量，在 Spotify 全球排行榜上创下了第 85 名的全新最高纪录。",
-    "image": "https://pbs.twimg.com/media/HapE1V-aUAA2KU-.png?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "在发行四年之后，The 1975 的 \"About You\" 凭借 135 万次的播放量，在 Spotify 全球排行榜上创下了第 85 名的全新最高纪录。",
-        "content_en": "The 1975's \"About You\" reaches a new peak of #85 on the global Spotify chart with 1.35 million streams, four years after release."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HapE1V-aUAA2KU-.png?name=orig",
-        "alt": "@chartdata 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HapFC45aEAAD0Nt.jpg?name=orig",
-        "alt": "@chartdata 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 697,
-    "retweets": 57,
-    "replies": 7,
-    "engagement": 811,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "The 1975's \"About You\" reaches a new peak of #85 on the global Spotify chart with 1.",
-    "summary_en": "The 1975's \"About You\" reaches a new peak of #85 on the global Spotify chart with 1.35 million streams, four years after release."
-  },
-  {
     "id": "https://x.com/chartdata/status/2137595456545009936",
     "title": "BESTie 单曲《Love Options》成 Spotify 全球榜单最大赢家",
     "url": "https://x.com/chartdata/status/2137595456545009936",
@@ -3108,42 +2678,6 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "BESTie's \"Love Options\" is the greatest gainer on the global Spotify chart, up 76 spots to a...",
     "summary_en": "BESTie's \"Love Options\" is the greatest gainer on the global Spotify chart, up 76 spots to a new peak of #73 with 1.427 million streams."
-  },
-  {
-    "id": "https://x.com/chartdata/status/2137595184905146496",
-    "title": "Faouzia 单曲《UNETHICAL》冲上 Spotify 全球榜单第 46 名",
-    "url": "https://x.com/chartdata/status/2137595184905146496",
-    "source": "@chartdata",
-    "source_type": "x",
-    "published_at": "2026-12-28T17:03:01+00:00",
-    "summary": "Faouzia 的《UNETHICAL》在 Spotify 全球榜单上斩获 167.7 万次播放量，创下第 46 名的新高。",
-    "image": "https://pbs.twimg.com/media/HapDfhibgAAlK2b.png?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Faouzia 的《UNETHICAL》在 Spotify 全球榜单上斩获 167.7 万次播放量，刷新了第 46 名的最高排名纪录。",
-        "content_en": "Faouzia's \"UNETHICAL\" reaches a new peak of #46 on the global Spotify chart with 1.677 million streams."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HapDfhibgAAlK2b.png?name=orig",
-        "alt": "@chartdata 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 618,
-    "retweets": 114,
-    "replies": 30,
-    "engagement": 846,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "Faouzia's \"UNETHICAL\" reaches a new peak of #46 on the global Spotify chart with 1.",
-    "summary_en": "Faouzia's \"UNETHICAL\" reaches a new peak of #46 on the global Spotify chart with 1.677 million streams."
   },
   {
     "id": "https://x.com/chartdata/status/2137594927693615512",
@@ -3354,42 +2888,6 @@
     "summary_en": "There is a 53% chance Frank Ocean will drop a new album next year‼️🙏"
   },
   {
-    "id": "https://x.com/chartdata/status/2137580257360392614",
-    "title": "Doja Cat 的 'GIRLJUNK MIXTAPE' 登顶美国 Apple Music 榜首",
-    "url": "https://x.com/chartdata/status/2137580257360392614",
-    "source": "@chartdata",
-    "source_type": "x",
-    "published_at": "2026-12-28T16:03:42+00:00",
-    "summary": "Doja Cat 的 Mixtape 作品 'GIRLJUNK MIXTAPE' 成功冲上了美国 Apple Music 榜单的第一名。",
-    "image": "https://pbs.twimg.com/media/Hao16mnacAEvSUg.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Doja Cat 的 'GIRLJUNK MIXTAPE' 已成功登顶美国 Apple Music。",
-        "content_en": "Doja Cat's 'GIRLJUNK MIXTAPE' has reached #1 on US Apple Music."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Hao16mnacAEvSUg.jpg?name=orig",
-        "alt": "@chartdata 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 2263,
-    "retweets": 228,
-    "replies": 30,
-    "engagement": 2719,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "Doja Cat's 'GIRLJUNK MIXTAPE' has reached #1 on US Apple Music.",
-    "summary_en": "Doja Cat's 'GIRLJUNK MIXTAPE' has reached #1 on US Apple Music."
-  },
-  {
     "id": "https://x.com/chartdata/status/2137578677756121163",
     "title": "Lady Gaga 的专辑 《The Fame》 在 Billboard 200 榜单上停留时间已达 500 周",
     "url": "https://x.com/chartdata/status/2137578677756121163",
@@ -3564,48 +3062,6 @@
     "summary_en": "Coi Leray Accuses Karrahbooo of Flying Out to Meet Her 'Man': 'Fake Friendly'"
   },
   {
-    "id": "https://x.com/ComplexMusic/status/2137572781235814549",
-    "title": "Frank Ocean 的新歌在首日斩获超过 7000 万次观看",
-    "url": "https://x.com/ComplexMusic/status/2137572781235814549",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-28T15:33:59+00:00",
-    "summary": "Frank Ocean 的全新单曲在发布后的前 24 小时内便获得了超过 7000 万次的惊人观看量 😳。",
-    "image": "https://pbs.twimg.com/media/HaovHXFXIAAX8Cx.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Frank Ocean 的新歌在发布后的头 24 小时内获得了超过 7000 万次的观看量 😳",
-        "content_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 😳"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaovHXFXIAAX8Cx.jpg?name=orig",
-        "alt": "@ComplexMusic 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaovHXIXAAExvKb.jpg?name=orig",
-        "alt": "@ComplexMusic 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 401,
-    "retweets": 26,
-    "replies": 3,
-    "engagement": 453,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 😳",
-    "summary_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 😳"
-  },
-  {
     "id": "https://x.com/ComplexMusic/status/2137566167955054747",
     "title": "Ye 与 Bianca Censori 的婚礼纪录片堪称一件艺术品",
     "url": "https://x.com/ComplexMusic/status/2137566167955054747",
@@ -3660,31 +3116,34 @@
     "summary_en": "Ye and Bianca Censori’s wedding film was truly a work of art 🫂"
   },
   {
-    "id": "https://x.com/ComplexMusic/status/2137566061763396053",
-    "title": "Don Toliver 暗示 2027 年将有大动作 👀",
-    "url": "https://x.com/ComplexMusic/status/2137566061763396053",
-    "source": "@ComplexMusic",
+    "id": "https://x.com/nfr_podcast/status/2137422353634296123",
+    "title": "Don Toliver 发文神秘预告 “2027” 👀",
+    "url": "https://x.com/nfr_podcast/status/2137422353634296123",
+    "source": "@NFR_Podcast",
     "source_type": "x",
-    "published_at": "2026-12-28T15:07:17+00:00",
-    "summary": "Don Toliver 近日在社交媒体上发布动态，神秘预告了 2027 年的相关计划，引发歌迷广泛猜测。",
-    "image": "https://pbs.twimg.com/media/HaopAQfWYAErKtU.jpg?name=orig",
+    "published_at": "2026-12-28T05:36:15+00:00",
+    "summary": "Don Toliver 发布了关于 2027 年的最新动态。",
+    "image": "https://pbs.twimg.com/media/HammH20XcAAFRF8.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Don Toliver 暗示 2027 年将有大动作 👀",
-        "content_en": "Don Toliver teasing something for 2027 👀"
+        "content": "“2027” 👀"
+      },
+      {
+        "type": "text",
+        "content": "— Don Toliver"
       },
       {
         "type": "image",
-        "url": "https://pbs.twimg.com/media/HaopAQfWYAErKtU.jpg?name=orig",
-        "alt": "Photo taken by Brandon Lee / @brandonarchives",
+        "url": "https://pbs.twimg.com/media/HammH20XcAAFRF8.jpg?name=orig",
+        "alt": "@NFR_Podcast 推文配图",
         "media_kind": "photo"
       },
       {
         "type": "image",
-        "url": "https://pbs.twimg.com/media/HaopAQeWEAAYGRh.jpg?name=orig",
-        "alt": "@ComplexMusic 推文配图",
+        "url": "https://pbs.twimg.com/media/HammH2-W0AAL9Y3.jpg?name=orig",
+        "alt": "@NFR_Podcast 推文配图",
         "media_kind": "photo"
       }
     ],
@@ -3692,14 +3151,14 @@
     "tags": [
       "X快讯"
     ],
-    "author_name": "Complex Music",
-    "likes": 373,
-    "retweets": 30,
-    "replies": 6,
-    "engagement": 433,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "Don Toliver teasing something for 2027 👀",
-    "summary_en": "Don Toliver teasing something for 2027 👀"
+    "author_name": "NFR Podcast",
+    "likes": 3162,
+    "retweets": 112,
+    "replies": 65,
+    "engagement": 3386,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
+    "title_en": "“2027” 👀 — Don Toliver",
+    "summary_en": "“2027” 👀 — Don Toliver"
   },
   {
     "id": "https://x.com/XXL/status/2137564241221603619",
@@ -3736,48 +3195,6 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "17 years ago today, Lil Wayne and Eminem released “Drop the World” 🔊",
     "summary_en": "17 years ago today, Lil Wayne and Eminem released “Drop the World” 🔊"
-  },
-  {
-    "id": "https://x.com/Kurrco/status/2137563035883438493",
-    "title": "Frank Ocean 新歌首日播放量突破 7000 万",
-    "url": "https://x.com/Kurrco/status/2137563035883438493",
-    "source": "@Kurrco",
-    "source_type": "x",
-    "published_at": "2026-12-28T14:55:16+00:00",
-    "summary": "Frank Ocean 在 Instagram 上发布的新歌在短短一天内斩获了超过 7000 万次的惊人浏览量。",
-    "image": "https://pbs.twimg.com/media/Haole7hXwAAeiIo.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Frank Ocean 的新歌在 Instagram 发布的头一天就获得了超过 7000 万次的播放量 🤯",
-        "content_en": "Frank Ocean's new song earned over 70 MILLION views in its first day on Instagram 🤯"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Haole7hXwAAeiIo.jpg?name=orig",
-        "alt": "@Kurrco 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HaomHBzXQAAKOiu.jpg?name=orig",
-        "alt": "@Kurrco 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Kurrco",
-    "likes": 3301,
-    "retweets": 131,
-    "replies": 25,
-    "engagement": 3563,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
-    "title_en": "Frank Ocean's new song earned over 70 MILLION views in its first day on Instagram 🤯",
-    "summary_en": "Frank Ocean's new song earned over 70 MILLION views in its first day on Instagram 🤯"
   },
   {
     "id": "https://x.com/RedMedia_us/status/2137559666074726787",
@@ -4140,53 +3557,6 @@
     "summary_en": "R.I.P. LEAKED CX 🕊️ 2021 — 2026 The decision follows a major cyberattack that resulted in usernames, email addresses, password hashes, private conversations, and other information being leaked online."
   },
   {
-    "id": "https://x.com/nfr_podcast/status/2137507997324861636",
-    "title": "Frank Ocean 新歌首日播放量突破 7000 万次",
-    "url": "https://x.com/nfr_podcast/status/2137507997324861636",
-    "source": "@NFR_Podcast",
-    "source_type": "x",
-    "published_at": "2026-12-28T11:16:34+00:00",
-    "summary": "Frank Ocean 发布的新歌在短短 24 小时内斩获超过 7000 万次播放量，引发粉丝强烈呼吁其尽快发行新专辑。",
-    "image": "https://pbs.twimg.com/media/HanzcKwXwAAgQXm.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Frank Ocean 的新歌在发布后的前 24 小时内获得了超过 7000 万次的播放量 🤯",
-        "content_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 🤯"
-      },
-      {
-        "type": "text",
-        "content": "快出新专辑吧。",
-        "content_en": "DROP. THE. ALBUM."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HanzcKwXwAAgQXm.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HanzcKtXMAIFW7B.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "NFR Podcast",
-    "likes": 7589,
-    "retweets": 332,
-    "replies": 48,
-    "engagement": 8253,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
-    "title_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 🤯 DROP. THE. ALBUM.",
-    "summary_en": "Frank Ocean’s new song received over 70 MILLION views in its first 24 hours 🤯 DROP. THE. ALBUM."
-  },
-  {
     "id": "https://x.com/RapUp/status/2137499021589524797",
     "title": "突发：美国对古巴发动夜间空袭，哈瓦那港军事设施受损",
     "url": "https://x.com/RapUp/status/2137499021589524797",
@@ -4221,129 +3591,6 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
     "title_en": "BREAKING: The U.S. carried out airstrikes on Cuba overnight, hitting the Port of Havana's mi...",
     "summary_en": "BREAKING: The U.S. carried out airstrikes on Cuba overnight, hitting the Port of Havana's military facility and naval shipyard. Trump says the strike destroyed Cuba's attack drone program. No deaths or injuries reported."
-  },
-  {
-    "id": "https://x.com/RedMedia_us/status/2137487466588237834",
-    "title": "Doja Cat 的 “GIRL JUNK MIXTAPE” 登顶美国 Apple Music 榜首",
-    "url": "https://x.com/RedMedia_us/status/2137487466588237834",
-    "source": "@RedMedia_us",
-    "source_type": "x",
-    "published_at": "2026-12-28T09:54:59+00:00",
-    "summary": "Doja Cat 的新专辑 “GIRL JUNK MIXTAPE” 成功登顶美国 Apple Music，成为继 Cardi B 的 “AM I THE DRAMA?” 之后首张达成此成就的女性说唱专辑。",
-    "image": "https://pbs.twimg.com/media/HanhgpfXMAAwUfb.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Doja Cat 的 “GIRL JUNK MIXTAPE” 成为自 Cardi B 的 “AM I THE DRAMA?” 之后，首张登顶美国 Apple Music 的女性说唱专辑。",
-        "content_en": "Doja Cat's \"GIRL JUNK MIXTAPE\" becomes the first female rap album to reach #1 on U.S Apple Music since Cardi B's \"AM I THE DRAMA?\"."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HanhgpfXMAAwUfb.jpg?name=orig",
-        "alt": "@RedMedia_us 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Red Media",
-    "likes": 768,
-    "retweets": 75,
-    "replies": 24,
-    "engagement": 918,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
-    "title_en": "Doja Cat's \"GIRL JUNK MIXTAPE\" becomes the first female rap album to reach #1 on U.",
-    "summary_en": "Doja Cat's \"GIRL JUNK MIXTAPE\" becomes the first female rap album to reach #1 on U.S Apple Music since Cardi B's \"AM I THE DRAMA?\"."
-  },
-  {
-    "id": "https://x.com/Kurrco/status/2137422980556955860",
-    "title": "Don Toliver 似乎在预告 2027 年的神秘大动作 👀",
-    "url": "https://x.com/Kurrco/status/2137422980556955860",
-    "source": "@Kurrco",
-    "source_type": "x",
-    "published_at": "2026-12-28T05:38:44+00:00",
-    "summary": "Don Toliver 似乎在社交媒体上暗示 2027 年将有大动作。",
-    "image": "https://pbs.twimg.com/media/Hamm3poWgAAIkSQ.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Don Toliver 似乎在预告 2027 年的神秘大动作 👀",
-        "content_en": "Don Toliver appears to be teasing something for 2027 👀"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Hamm3poWgAAIkSQ.jpg?name=orig",
-        "alt": "@Kurrco 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Hamm3poXoAArovr.jpg?name=orig",
-        "alt": "@Kurrco 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Kurrco",
-    "likes": 2893,
-    "retweets": 119,
-    "replies": 99,
-    "engagement": 3131,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
-    "title_en": "Don Toliver appears to be teasing something for 2027 👀",
-    "summary_en": "Don Toliver appears to be teasing something for 2027 👀"
-  },
-  {
-    "id": "https://x.com/nfr_podcast/status/2137422353634296123",
-    "title": "Don Toliver 发文神秘预告 “2027” 👀",
-    "url": "https://x.com/nfr_podcast/status/2137422353634296123",
-    "source": "@NFR_Podcast",
-    "source_type": "x",
-    "published_at": "2026-12-28T05:36:15+00:00",
-    "summary": "Don Toliver 发布了关于 2027 年的最新动态。",
-    "image": "https://pbs.twimg.com/media/HammH20XcAAFRF8.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "“2027” 👀"
-      },
-      {
-        "type": "text",
-        "content": "— Don Toliver"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HammH20XcAAFRF8.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HammH2-W0AAL9Y3.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "NFR Podcast",
-    "likes": 3162,
-    "retweets": 112,
-    "replies": 65,
-    "engagement": 3386,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
-    "title_en": "“2027” 👀 — Don Toliver",
-    "summary_en": "“2027” 👀 — Don Toliver"
   },
   {
     "id": "https://x.com/ComplexMusic/status/2137420273741611180",
@@ -4583,42 +3830,6 @@
     "summary_en": "Billboard 200: #10(-4) Grand Theft Auto VI, Soundtrack 66,000 (488,000 units since release). *peak: #1 for 2 weeks*"
   },
   {
-    "id": "https://x.com/chartdata/status/2137408084410875920",
-    "title": "Frank Sinatra 专辑 'Ultimate Christmas' 重回 Billboard 200 榜单第九位",
-    "url": "https://x.com/chartdata/status/2137408084410875920",
-    "source": "@chartdata",
-    "source_type": "x",
-    "published_at": "2026-12-28T04:39:33+00:00",
-    "summary": "Frank Sinatra 的专辑 'Ultimate Christmas' 本周销量大涨 43% 至 6,8000 张，重回 Billboard 200 专辑榜第九位的巅峰。",
-    "image": "https://pbs.twimg.com/media/HamZS0mbsAAdD1t.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Frank Sinatra 的专辑 'Ultimate Christmas' 本周销量达到 68,000 张（环比增长 43%），重回本周 Billboard 200 榜单的第九位巅峰。",
-        "content_en": "Frank Sinatra's 'Ultimate Christmas' returns to its peak of #9 on this week's Billboard 200 with 68,000 sold, up 43%."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HamZS0mbsAAdD1t.jpg?name=orig",
-        "alt": "@chartdata 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 138,
-    "retweets": 20,
-    "replies": 5,
-    "engagement": 178,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "Frank Sinatra's 'Ultimate Christmas' returns to its peak of #9 on this week's Billboard 200...",
-    "summary_en": "Frank Sinatra's 'Ultimate Christmas' returns to its peak of #9 on this week's Billboard 200 with 68,000 sold, up 43%."
-  },
-  {
     "id": "https://x.com/chartdata/status/2137407723197415863",
     "title": "Andy Williams 经典圣诞专辑打入 Billboard 200 前十",
     "url": "https://x.com/chartdata/status/2137407723197415863",
@@ -4732,120 +3943,6 @@
     "summary_en": "Which rapper deserves their own video game? 🎮"
   },
   {
-    "id": "https://x.com/RapUp/status/2137393295068447104",
-    "title": "Coi Leray 与 Karrahbooo 在 X 上爆发口水战",
-    "url": "https://x.com/RapUp/status/2137393295068447104",
-    "source": "@RapUp",
-    "source_type": "x",
-    "published_at": "2026-12-28T03:40:47+00:00",
-    "summary": "Coi Leray 与 Karrahbooo 在社交平台 X 上展开激烈交锋。Coi 指责对方表面一套背后一套，而 Karrahbooo 则回应称自己与此事无关并建议 Coi 去看医生。",
-    "image": "https://pbs.twimg.com/media/HamL30GWsAAKQ4_.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Coi Leray 和 Karrahbooo 正在 X 上互撕。Coi 表示 Karrahbooo 在评论区和私信里表现得虚伪假好心，背地里却飞去找她男人并腻在一起。Karrahbooo 则声称自己跟他毫无关系，并让 Coi 去寻求心理帮助。你更相信谁？",
-        "content_en": "Coi Leray and Karrahbooo are going at it on X. Coi says Karrahbooo was fake friendly in her comments and DMs while flying out to be cuddled up with her man. Karrahbooo says she has nothing to do with him and told Coi to seek help. Who are you believing here?"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HamL30GWsAAKQ4_.jpg?name=orig",
-        "alt": "@RapUp 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Rap-Up",
-    "likes": 4,
-    "retweets": 1,
-    "replies": 0,
-    "engagement": 6,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
-    "title_en": "Coi Leray and Karrahbooo are going at it on X.",
-    "summary_en": "Coi Leray and Karrahbooo are going at it on X. Coi says Karrahbooo was fake friendly in her comments and DMs while flying out to be cuddled up with her man. Karrahbooo says she has nothing to do with him and told Coi to "
-  },
-  {
-    "id": "https://x.com/Rap/status/2137391057864392834",
-    "title": "Frank Ocean 发布新歌后在 Instagram 上涨粉百万",
-    "url": "https://x.com/Rap/status/2137391057864392834",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-28T03:31:53+00:00",
-    "summary": "在发布新歌后的短短 16 小时内，Frank Ocean 的 Instagram 账号暴增了 100 万粉丝。",
-    "image": "https://pbs.twimg.com/media/HamJxe7aUAAIp8n.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Frank Ocean 在发布新歌后的 16 小时内，Instagram 粉丝暴增了 100 万‼️🤯",
-        "content_en": "Frank Ocean has gained 1 million Instagram followers in the 16 hours since he posted his new song‼️🤯"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HamJxe7aUAAIp8n.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HamJy07bEAAMnyU.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "likes": 1984,
-    "retweets": 49,
-    "replies": 11,
-    "engagement": 2082,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
-    "title_en": "Frank Ocean has gained 1 million Instagram followers in the 16 hours since he posted his new...",
-    "summary_en": "Frank Ocean has gained 1 million Instagram followers in the 16 hours since he posted his new song‼️🤯"
-  },
-  {
-    "id": "https://x.com/2Cool2Blog/status/2137389233396662776",
-    "title": "Tylil 在 Popcaan 演唱会后台看到 DJ Akademiks 与 BenDaDonnn 在一起后喊话让其别动",
-    "url": "https://x.com/2Cool2Blog/status/2137389233396662776",
-    "source": "@2Cool2Blog",
-    "source_type": "x",
-    "published_at": "2026-12-28T03:24:38+00:00",
-    "summary": "Tylil 在 Popcaan 于 Barclays center 的演唱会后台偶遇 DJ Akademiks 和 BenDaDonnn，随即对其喊话让其呆在原地。",
-    "image": "https://pbs.twimg.com/media/HamH6GaWcAE8yNL.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Tylil 在 Popcaan 于 Barclays center 的演唱会后台看到 DJ Akademiks 与 BenDaDonnn 在一起后，喊话让其呆在原地。",
-        "content_en": "Tylil tells DJ Akademiks to stay right there after seeing him backstage with BenDaDonnn at Popcaan’s Barclays center concert"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HamH6GaWcAE8yNL.jpg",
-        "alt": "@2Cool2Blog 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "2Cool2Blog",
-    "likes": 1745,
-    "retweets": 62,
-    "replies": 57,
-    "engagement": 1869,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
-    "title_en": "Tylil tells DJ Akademiks to stay right there after seeing him backstage with BenDaDonnn at P...",
-    "summary_en": "Tylil tells DJ Akademiks to stay right there after seeing him backstage with BenDaDonnn at Popcaan’s Barclays center concert"
-  },
-  {
     "id": "https://x.com/ComplexMusic/status/2137388322737541284",
     "title": "Frank Ocean 分享新歌试听后在 Instagram 16 小时内涨粉百万",
     "url": "https://x.com/ComplexMusic/status/2137388322737541284",
@@ -4891,6 +3988,42 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Frank Ocean has gained 1 million Instagram followers in just 16 hours after sharing a previe...",
     "summary_en": "Frank Ocean has gained 1 million Instagram followers in just 16 hours after sharing a preview of his new song. The video has already surpassed 60 million views on Instagram alone."
+  },
+  {
+    "id": "https://x.com/2Cool2Blog/status/2137389233396662776",
+    "title": "Tylil 在 Popcaan 演唱会后台看到 DJ Akademiks 与 BenDaDonnn 在一起后喊话让其别动",
+    "url": "https://x.com/2Cool2Blog/status/2137389233396662776",
+    "source": "@2Cool2Blog",
+    "source_type": "x",
+    "published_at": "2026-12-28T03:24:38+00:00",
+    "summary": "Tylil 在 Popcaan 于 Barclays center 的演唱会后台偶遇 DJ Akademiks 和 BenDaDonnn，随即对其喊话让其呆在原地。",
+    "image": "https://pbs.twimg.com/media/HamH6GaWcAE8yNL.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Tylil 在 Popcaan 于 Barclays center 的演唱会后台看到 DJ Akademiks 与 BenDaDonnn 在一起后，喊话让其呆在原地。",
+        "content_en": "Tylil tells DJ Akademiks to stay right there after seeing him backstage with BenDaDonnn at Popcaan’s Barclays center concert"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HamH6GaWcAE8yNL.jpg",
+        "alt": "@2Cool2Blog 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "2Cool2Blog",
+    "likes": 1745,
+    "retweets": 62,
+    "replies": 57,
+    "engagement": 1869,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
+    "title_en": "Tylil tells DJ Akademiks to stay right there after seeing him backstage with BenDaDonnn at P...",
+    "summary_en": "Tylil tells DJ Akademiks to stay right there after seeing him backstage with BenDaDonnn at Popcaan’s Barclays center concert"
   },
   {
     "id": "https://x.com/ComplexMusic/status/2137385112048115953",
