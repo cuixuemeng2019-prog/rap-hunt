@@ -1,5 +1,1169 @@
 [
   {
+    "id": "https://hiphopa.net/2026/12/29/j-stone-freejstone/",
+    "title": "J. Stone - #FreeJStone",
+    "artist": "J. Stone",
+    "url": "https://hiphopa.net/2026/12/29/j-stone-freejstone/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T11:09:18+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/4bab65e609045d9d2e4ca28173e5b359/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "J. Stone – #FreeJStone",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "J. Stone",
+      "duration": "00:46:48"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. J. Stone – BOYZ N DA HOOD"
+      },
+      {
+        "type": "track",
+        "text": "02. J. Stone – I WONDER"
+      },
+      {
+        "type": "track",
+        "text": "03. J. Stone feat. Dave East – AMEN"
+      },
+      {
+        "type": "track",
+        "text": "04. J. Stone – #FreeJStone"
+      },
+      {
+        "type": "track",
+        "text": "05. J. Stone – 4 MY CITY"
+      },
+      {
+        "type": "track",
+        "text": "06. J. Stone – HOOD TROPHY"
+      },
+      {
+        "type": "track",
+        "text": "07. J. Stone – THE LONG WAY"
+      },
+      {
+        "type": "track",
+        "text": "08. J. Stone – MVP"
+      },
+      {
+        "type": "track",
+        "text": "09. J. Stone – CAN’T TAKE U BAC"
+      },
+      {
+        "type": "track",
+        "text": "10. J. Stone – I’M HIM"
+      },
+      {
+        "type": "track",
+        "text": "11. J. Stone – FOR CERTAIN"
+      },
+      {
+        "type": "track",
+        "text": "12. J. Stone – ENEMY"
+      },
+      {
+        "type": "track",
+        "text": "13. J. Stone – SPORTS ILLUSTRATED"
+      },
+      {
+        "type": "track",
+        "text": "14. J. Stone – EZ CALL"
+      },
+      {
+        "type": "track",
+        "text": "15. J. Stone – 1ST PLACE"
+      },
+      {
+        "type": "track",
+        "text": "16. J. Stone – NO ORDINARY RAPPER"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/5n2NhPM7xKmzj6GDrrHE0Q",
+    "spotify_id": "5n2NhPM7xKmzj6GDrrHE0Q",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=411766459",
+    "netease_id": "411766459",
+    "netease_checked": true,
+    "overseas_reviews_checked": true,
+    "fan_reviews": [
+      {
+        "author": "MAKAVELIIIIIIII",
+        "content": "Hell yeah song gives me chills best song on the album can just imagine Nip on this record man🏁🏁 wow what a song",
+        "likes": 3,
+        "source": "YouTube",
+        "content_zh": "太顶了，这首歌听得我鸡皮疙瘩都起来了，绝对是这张专辑里最好的一首，我简直能想象出 Nip 驾驭这首歌的样子，🏁🏁 哇，这什么神仙单曲"
+      },
+      {
+        "author": "brentdudarko",
+        "content": "Stone is dope but I wish he would explore some different production. That ‘Slide Bacc’ joint is super hard, with some soul samples and drums that slap is what i need 😂🫡",
+        "likes": 12,
+        "source": "YouTube",
+        "content_zh": "Stone 这张很赞，但我希望他能尝试一下不同的制作。那首《Slide Bacc》是真的硬，我就好带点 soul 采样和带劲鼓点这一口 😂🫡"
+      }
+    ],
+    "cover_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/the-musalini-x-suahv-majestic-moneyyyyy/",
+    "title": "The Musalini x Suahv - Majestic Moneyyyyy",
+    "artist": "The Musalini x Suahv",
+    "url": "https://hiphopa.net/2026/12/29/the-musalini-x-suahv-majestic-moneyyyyy/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T11:08:34+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/1642a699514d4bf2f5d7651a6d40c67a/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "The Musalini x Suahv – Majestic Moneyyyyy",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "The Musalini x Suahv",
+      "featuring": "Seattle’s Key, Silent Snipers, John Dutch",
+      "duration": "00:21:34"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. The Musalini x Suahv – Mo Chicken"
+      },
+      {
+        "type": "track",
+        "text": "02. The Musalini x Suahv – Majistic"
+      },
+      {
+        "type": "track",
+        "text": "03. The Musalini x Suahv – Hustlers (feat. Seattle’s Key)"
+      },
+      {
+        "type": "track",
+        "text": "04. The Musalini x Suahv – Rewards (feat. Silent Snipers)"
+      },
+      {
+        "type": "track",
+        "text": "05. The Musalini x Suahv – Taste Buds (feat. John Dutch)"
+      },
+      {
+        "type": "track",
+        "text": "06. The Musalini x Suahv – Breeze"
+      },
+      {
+        "type": "track",
+        "text": "07. The Musalini x Suahv – Want You (feat. Silent Snipers)"
+      },
+      {
+        "type": "track",
+        "text": "08. The Musalini x Suahv – Moon"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/1hIq1zjTE7cDqwUJIac8xy",
+    "spotify_id": "1hIq1zjTE7cDqwUJIac8xy",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=413505339",
+    "netease_id": "413505339",
+    "netease_checked": true,
+    "overseas_reviews_checked": true,
+    "cover_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/the-game-x-dj-vlad-x-nu-jerzey-devil-a-devils-advocate/",
+    "title": "The Game x DJ Vlad x Nu Jerzey Devil - A Devil’s Advocate",
+    "artist": "The Game x DJ Vlad x Nu Jerzey Devil",
+    "url": "https://hiphopa.net/2026/12/29/the-game-x-dj-vlad-x-nu-jerzey-devil-a-devils-advocate/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T11:07:36+00:00",
+    "summary": "经典回顾 · 2005年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/12-e1797962904925.webp",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "The Game x DJ Vlad x Nu Jerzey Devil – A Devil’s Advocate",
+      "genre": "Rap | Hip-Hop",
+      "year": "2005",
+      "artist": "The Game x DJ Vlad x Nu Jerzey Devil",
+      "featuring": "2Pac & Anthony Hamilton, Kanye West, 50 Cent & Dr. Dre, Cory Gunz etc…",
+      "duration": "01:09:43"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Game – Intro"
+      },
+      {
+        "type": "track",
+        "text": "02. Game – Westside Story (Butcher blend #1)"
+      },
+      {
+        "type": "track",
+        "text": "03. Game – Westside Story (Butcher blend #2)"
+      },
+      {
+        "type": "track",
+        "text": "04. Game – Westside Story (Butcher blend #3)"
+      },
+      {
+        "type": "track",
+        "text": "05. Tego Calderon ft. Game (prod. by Red Spyder) – Love Dem Ho’s"
+      },
+      {
+        "type": "track",
+        "text": "06. DJ Vlad ft. Eazy E & Game (prod. by J.R.) – Gangstaz"
+      },
+      {
+        "type": "track",
+        "text": "07. Game – Drop It Like It’s Hot freestyle"
+      },
+      {
+        "type": "track",
+        "text": "08. DJ Vlad ft. 2Pac & Anthony Hamilton (prod. by Frank Nitty) – Dear Mama"
+      },
+      {
+        "type": "track",
+        "text": "09. 2Pac – All About You (Part 2)"
+      },
+      {
+        "type": "track",
+        "text": "10. Kanye West – Freestyle"
+      },
+      {
+        "type": "track",
+        "text": "11. Game ft. 50 Cent & Dr. Dre – How We Do (Butcher blend)"
+      },
+      {
+        "type": "track",
+        "text": "12. Game ft. Spider Loc & Glasses Malone – Westsydaz"
+      },
+      {
+        "type": "track",
+        "text": "13. Game – Interlude"
+      },
+      {
+        "type": "track",
+        "text": "14. Young Buck & Game – Stomp (Butcher blend)"
+      },
+      {
+        "type": "track",
+        "text": "15. Game – Interlude"
+      },
+      {
+        "type": "track",
+        "text": "16. Game ft. Cory Gunz & Heat (prod. by Nu Jerzey Devil) – You Ain’t A Gangsta"
+      },
+      {
+        "type": "track",
+        "text": "17. 2Pac (prod. by Scott Storch) – Uppercut"
+      },
+      {
+        "type": "track",
+        "text": "18. Game – New York"
+      },
+      {
+        "type": "track",
+        "text": "19. DJ Vlad ft. 2Pac & Akon (prod. by Hi-Tek) – Street Life"
+      },
+      {
+        "type": "track",
+        "text": "20. Game & Brooklyn – The Hit"
+      },
+      {
+        "type": "track",
+        "text": "21. Game – Where I’m From"
+      },
+      {
+        "type": "track",
+        "text": "22. Game ft. 50 Cent (prod. by Dr. Dre) – Count on Me"
+      },
+      {
+        "type": "track",
+        "text": "23. Jae Hood ft. Heat (prod. by Jerzey Devil) – Gun Specialist"
+      },
+      {
+        "type": "track",
+        "text": "24. Game – Interlude"
+      },
+      {
+        "type": "track",
+        "text": "25. Game (prod. by Nu Jerzey Devil) – Put Me Unda"
+      },
+      {
+        "type": "track",
+        "text": "26. Game ft. Yukmouth – Peace"
+      },
+      {
+        "type": "track",
+        "text": "27. Game ft. Jim Jones & Crooked I (prod. by Nu Jerzey Devil) – Get Gunned Down"
+      },
+      {
+        "type": "track",
+        "text": "28. Busta Rhymes – Interlude"
+      },
+      {
+        "type": "track",
+        "text": "29. Busta Rhymes – 10 Gun Commandments"
+      },
+      {
+        "type": "track",
+        "text": "30. DJ Vlad ft. Xzibit & Sly Boogy (prod. by DJ Khalil) – Draw Down"
+      },
+      {
+        "type": "track",
+        "text": "31. Young Life – Freestyle"
+      },
+      {
+        "type": "track",
+        "text": "34. Gangsta Granny – Outro"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "roberthoward5374",
+        "content": "This song hits me different this is Danny's song lost him in 08 I qas a mess after lucky 🍀 enough I still had some good mates that took care of me coz 8 was drowning my self I'm the 🍾 even after all these years it's still hots me😊",
+        "likes": 6,
+        "source": "YouTube",
+        "content_zh": "这首歌对我感触太深了，这是属于 Danny 的歌。我在 08 年失去了他，当时我整个人都垮了。幸运的是我还有几个好兄弟照顾我，因为那时我借酒浇愁，整天泡在酒精里。这么多年过去了，这首歌依然让我破防"
+      },
+      {
+        "author": "darcochristian4781",
+        "content": "The Game is not to be played with. Real rap, straight up!",
+        "likes": 4,
+        "source": "YouTube",
+        "content_zh": "The Game 可不是好惹的。纯正说唱，绝对硬核！"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/big-tuck-tha-absolute-truth/",
+    "title": "Big Tuck - Tha Absolute Truth",
+    "artist": "Big Tuck",
+    "url": "https://hiphopa.net/2026/12/29/big-tuck-tha-absolute-truth/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T11:06:05+00:00",
+    "summary": "经典回顾 · 2006年",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/ef/3c/33/ef3c3330-c865-40c0-79f0-5158ecacad18/00602517057937.rgb.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Big Tuck – Tha Absolute Truth",
+      "genre": "Rap | Hip-Hop",
+      "year": "2006",
+      "artist": "Big Tuck",
+      "featuring": "Bun B, Fat B., Tum Tum, Dre, Chamillionaire, Erykah Badu etc…",
+      "duration": "01:10:25"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Big Tuck – Monsta (Main)"
+      },
+      {
+        "type": "track",
+        "text": "02. Big Tuck – Welcome To Dallas (Album Version)"
+      },
+      {
+        "type": "track",
+        "text": "03. Big Tuck, Fat B., Tum Tum – In Da Hood (Album Version)"
+      },
+      {
+        "type": "track",
+        "text": "04. Big Tuck – We The Truth (Album Version)"
+      },
+      {
+        "type": "track",
+        "text": "05. Big Tuck, Tum Tum, Chamillionaire – I Know U Want That (Main)"
+      },
+      {
+        "type": "track",
+        "text": "06. Big Tuck, Dre – That What’s Up (Album Version)"
+      },
+      {
+        "type": "track",
+        "text": "07. Big Tuck, Sleepy Lee – Bottom Bitch (Album Version)"
+      },
+      {
+        "type": "track",
+        "text": "08. Big Tuck, Bun B – Texas Takeova (Album Version)"
+      },
+      {
+        "type": "track",
+        "text": "09. Big Tuck – Tussle (Album Version)"
+      },
+      {
+        "type": "track",
+        "text": "10. Big Tuck, Double T, Lil Ronnie – U Can’t See Me (Main)"
+      },
+      {
+        "type": "track",
+        "text": "11. Big Tuck, Erykah Badu – Ain’t No Mistaken (Danger Part II) (Album Version)"
+      },
+      {
+        "type": "track",
+        "text": "12. Big Tuck – Stop At The Light (Album Version)"
+      },
+      {
+        "type": "track",
+        "text": "13. Big Tuck – I’m A Ridah (Album Version)"
+      },
+      {
+        "type": "track",
+        "text": "14. Big Tuck, Paul Wall – Dippin In Da Lac (Album Version)"
+      },
+      {
+        "type": "track",
+        "text": "15. Big Tuck, Addiction, Tite – Meet Me On The Floor (Album Version)"
+      },
+      {
+        "type": "track",
+        "text": "16. Big Tuck – Rush (Album Version)"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/7E8uLSUEWkEv7PfnXmq34i",
+    "spotify_id": "7E8uLSUEWkEv7PfnXmq34i",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=1523710",
+    "netease_id": "1523710",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/michael-jackson-the-essential-michael-jackson/",
+    "title": "Michael Jackson - The Essential Michael Jackson",
+    "artist": "Michael Jackson",
+    "url": "https://hiphopa.net/2026/12/29/michael-jackson-the-essential-michael-jackson/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T11:05:40+00:00",
+    "summary": "经典回顾 · 2005年",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/3d/9d/38/3d9d3811-71f0-3a0e-1ada-3004e56ff852/827969428726.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Michael Jackson – The Essential Michael Jackson",
+      "genre": "Pop",
+      "year": "2005",
+      "artist": "Michael Jackson",
+      "duration": "02:37:48"
+    },
+    "tracklist": [
+      {
+        "type": "section",
+        "text": "CD1",
+        "text_zh": "CD 1"
+      },
+      {
+        "type": "track",
+        "text": "01. Jackson 5 – I Want You Back"
+      },
+      {
+        "type": "track",
+        "text": "02. Jackson 5 – ABC"
+      },
+      {
+        "type": "track",
+        "text": "03. Jackson 5 – The Love You Save"
+      },
+      {
+        "type": "track",
+        "text": "04. Michael Jackson – Got to Be There (Single Version)"
+      },
+      {
+        "type": "track",
+        "text": "05. Michael Jackson – Rockin’ Robin"
+      },
+      {
+        "type": "track",
+        "text": "06. Michael Jackson – Ben (Single Version)"
+      },
+      {
+        "type": "track",
+        "text": "07. The Jacksons – Enjoy Yourself"
+      },
+      {
+        "type": "track",
+        "text": "08. The Jacksons – Blame It on the Boogie"
+      },
+      {
+        "type": "track",
+        "text": "09. The Jacksons – Shake Your Body (Down to the Ground) (Single Edit)"
+      },
+      {
+        "type": "track",
+        "text": "10. Michael Jackson – Don’t Stop ‘Til You Get Enough"
+      },
+      {
+        "type": "track",
+        "text": "11. Michael Jackson – Rock with You (Single Version)"
+      },
+      {
+        "type": "track",
+        "text": "12. Michael Jackson – Off the Wall"
+      },
+      {
+        "type": "track",
+        "text": "13. Michael Jackson – She’s Out of My Life (Single Version)"
+      },
+      {
+        "type": "track",
+        "text": "14. The Jacksons – Can You Feel It (7′ Version)"
+      },
+      {
+        "type": "track",
+        "text": "15. Michael Jackson – The Girl Is Mine (with Paul McCartney)"
+      },
+      {
+        "type": "track",
+        "text": "16. Michael Jackson – Billie Jean"
+      },
+      {
+        "type": "track",
+        "text": "17. Michael Jackson – Beat It"
+      },
+      {
+        "type": "track",
+        "text": "18. Michael Jackson – Wanna Be Startin’ Somethin’ (Single Version)"
+      },
+      {
+        "type": "track",
+        "text": "19. Michael Jackson – Human Nature 7′"
+      },
+      {
+        "type": "track",
+        "text": "20. Michael Jackson – P.Y.T. (Pretty Young Thing)"
+      },
+      {
+        "type": "track",
+        "text": "21. Michael Jackson – Thriller (Single Version)"
+      },
+      {
+        "type": "section",
+        "text": "CD2",
+        "text_zh": "CD 2"
+      },
+      {
+        "type": "track",
+        "text": "01. Michael Jackson – Bad"
+      },
+      {
+        "type": "track",
+        "text": "02. Michael Jackson, Siedah Garrett – I Just Can’t Stop Loving You (feat. Siedah Garrett)"
+      },
+      {
+        "type": "track",
+        "text": "03. Michael Jackson – Leave Me Alone"
+      },
+      {
+        "type": "track",
+        "text": "04. Michael Jackson – The Way You Make Me Feel (Single Version)"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/77dNyQA0z8dV33M4so4eRY",
+    "spotify_id": "77dNyQA0z8dV33M4so4eRY",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=369123751",
+    "netease_id": "369123751",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "Chris Jones",
+        "content": "It's the year's most inevitable release. Sony have begun the uphill struggle of resuscitating Michael Jackson's post-trial career with a compilation that finally gives people what they want - a proper career overview of Bubble's best…",
+        "likes": 0,
+        "source": "CritiqueBrainz",
+        "content_zh": "这是今年最无可避免的一张专辑。索尼开始了一场艰难的战役，试图通过一张精选集来重振迈克尔·杰克逊在庭审之后的职业生涯，这张专辑终于给人们带来了他们真正想要的——对这位流行之王最佳生涯的全面回顾……"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/kehlani-kehlani/",
+    "title": "Kehlani - Kehlani (Uncut Edition)",
+    "artist": "Kehlani",
+    "url": "https://hiphopa.net/2026/12/29/kehlani-kehlani/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T11:04:15+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/a9/73/eea973e3-0b43-973a-9a60-12f2a7d50c8f/075679591555.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "release_type": "Deluxe",
+    "tags": [
+      "Deluxe"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Kehlani – Kehlani (Uncut Edition)",
+      "genre": "R&B | Hip-Hop",
+      "year": "2026",
+      "artist": "Kehlani",
+      "featuring": "Lil Wayne, Clipse, Missy Elliott, USHER, T-Pain & Lil Jon etc…",
+      "duration": "01:33:43"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Kehlani – Intro"
+      },
+      {
+        "type": "track",
+        "text": "02. Kehlani – Anotha Luva (feat. Lil Wayne)"
+      },
+      {
+        "type": "track",
+        "text": "03. Kehlani – No Such Thing (feat. Clipse)"
+      },
+      {
+        "type": "track",
+        "text": "04. Kehlani – Folded"
+      },
+      {
+        "type": "track",
+        "text": "05. Kehlani – I Need You (feat. Brandy)"
+      },
+      {
+        "type": "track",
+        "text": "06. Kehlani – Oooh"
+      },
+      {
+        "type": "track",
+        "text": "07. Kehlani – Back and Forth (feat. Missy Elliott)"
+      },
+      {
+        "type": "track",
+        "text": "08. Kehlani – Shoulda Never (feat. USHER)"
+      },
+      {
+        "type": "track",
+        "text": "09. Kehlani – You Got It"
+      },
+      {
+        "type": "track",
+        "text": "10. Kehlani – Out The Window"
+      },
+      {
+        "type": "track",
+        "text": "11. Kehlani – Still"
+      },
+      {
+        "type": "track",
+        "text": "12. Kehlani – Call Me Back (feat. T-Pain & Lil Jon)"
+      },
+      {
+        "type": "track",
+        "text": "13. Kehlani – Pocket (feat. Cardi B)"
+      },
+      {
+        "type": "track",
+        "text": "14. Kehlani – Lights On (feat. Big Sean)"
+      },
+      {
+        "type": "track",
+        "text": "15. Kehlani – Sweet Nuthins (feat. Leon Thomas)"
+      },
+      {
+        "type": "track",
+        "text": "16. Kehlani – Cruise Control"
+      },
+      {
+        "type": "track",
+        "text": "17. Kehlani – Unlearn"
+      },
+      {
+        "type": "track",
+        "text": "18. Kehlani – I Need You (Unfolded Version)"
+      },
+      {
+        "type": "track",
+        "text": "19. Kehlani – I Need You (Demo)"
+      },
+      {
+        "type": "track",
+        "text": "20. Kehlani – Sweet Nuthins (Demo)"
+      },
+      {
+        "type": "track",
+        "text": "21. Kehlani – Still (Demo)"
+      },
+      {
+        "type": "track",
+        "text": "22. Kehlani – Lights On (Demo)"
+      },
+      {
+        "type": "track",
+        "text": "23. Kehlani – Cruise Control (Acapella)"
+      },
+      {
+        "type": "track",
+        "text": "24. Kehlani – I Need You (Acapella)"
+      },
+      {
+        "type": "track",
+        "text": "25. Kehlani – Oooh (Acapella)"
+      },
+      {
+        "type": "track",
+        "text": "26. Kehlani – Unlearn (Acapella)"
+      },
+      {
+        "type": "track",
+        "text": "27. Kehlani – Still (Acapella)"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/5IAfvzdgSu25KAnerb6YsJ",
+    "spotify_id": "5IAfvzdgSu25KAnerb6YsJ",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=375760554",
+    "netease_id": "375760554",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "Antoni_a",
+        "content": "It has to be illegal for this song to be so short :(",
+        "likes": 5300,
+        "source": "YouTube",
+        "content_zh": "这首歌这么短，简直犯规了吧 :("
+      },
+      {
+        "author": "malyvang3164",
+        "content": "Who's else's fav part is when and how she says \"BUST DOWN ON YOUR FUTURE BABY MOMMY\" Edit: yooo we got 470 likes hehe 😁 hank u so much but yo, kehlani just posted on her IG captioning the same lyrics 😊 ah yes, this is the life",
+        "likes": 2300,
+        "source": "YouTube",
+        "content_zh": "谁的最爱也是她唱“BUST DOWN ON YOUR FUTURE BABY MOMMY”那个部分和语气？修改：哇哦，我们居然有 470 个赞嘿嘿 😁 太感谢啦，而且哦，Kehlani 刚刚在她的 IG 发文也用了这句歌词作为配文 😊 啊对了，这才是生活"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/onyx-x-snowgoons-snowmads/",
+    "title": "Onyx x Snowgoons - Snowmads (Anniversary Edition)",
+    "artist": "Onyx x Snowgoons",
+    "url": "https://hiphopa.net/2026/12/29/onyx-x-snowgoons-snowmads/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T11:03:35+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/05baf3f72f20cfcad968d4335ef45e3b/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Deluxe",
+    "tags": [
+      "Deluxe"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Onyx x Snowgoons – Snowmads (Anniversary Edition)",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Onyx x Snowgoons",
+      "featuring": "Bumpy Knuckles & NEMS, Sickflo, Dope D.O.D. etc…",
+      "duration": "00:52:01"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Onyx & Snowgoons – Snowmads Intro"
+      },
+      {
+        "type": "track",
+        "text": "02. Onyx & Snowgoons – Who Da Fuc"
+      },
+      {
+        "type": "track",
+        "text": "03. Onyx & Snowgoons feat. Bumpy Knuckles & NEMS – Robbing Hip Hop"
+      },
+      {
+        "type": "track",
+        "text": "04. Onyx & Snowgoons feat. V Knuckles – Monsters Gorillas"
+      },
+      {
+        "type": "track",
+        "text": "05. Onyx & Snowgoons feat. Ufo Fev – Rat Tat Tat"
+      },
+      {
+        "type": "track",
+        "text": "06. Onyx & Snowgoons – Hoodies Down"
+      },
+      {
+        "type": "track",
+        "text": "07. Onyx & Snowgoons – Kill Da Mic"
+      },
+      {
+        "type": "track",
+        "text": "08. Onyx & Snowgoons feat. Sickflo – Street Art"
+      },
+      {
+        "type": "track",
+        "text": "09. Onyx & Snowgoons feat. V Knuckles – Trolling"
+      },
+      {
+        "type": "track",
+        "text": "10. Onyx & Snowgoons – Ringolevio"
+      },
+      {
+        "type": "track",
+        "text": "11. Onyx & Snowgoons – Built Like That"
+      },
+      {
+        "type": "track",
+        "text": "12. Onyx & Snowgoons feat. Flee Lord – Mad Shoot Outs"
+      },
+      {
+        "type": "track",
+        "text": "13. Onyx & Snowgoons feat. DJ Danetic – I Got The Tec-9"
+      },
+      {
+        "type": "track",
+        "text": "14. Onyx & Snowgoons feat. Dope D.O.D. – Ain’t No Time To Rest"
+      },
+      {
+        "type": "track",
+        "text": "15. Onyx & Snowgoons – Good Fight"
+      },
+      {
+        "type": "track",
+        "text": "16. Onyx & Snowgoons – Corona Freestyle"
+      },
+      {
+        "type": "track",
+        "text": "17. Onyx & Snowgoons feat. Ali (45 Scientific) – Kill Da Mic (Remix)"
+      },
+      {
+        "type": "track",
+        "text": "18. Onyx & Snowgoons feat. V Knuckles – Monsters Gorillas (Remix)"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/3B1D2my9CPH3PTLedEbrbw",
+    "spotify_id": "3B1D2my9CPH3PTLedEbrbw",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=416037474",
+    "netease_id": "416037474",
+    "netease_checked": true,
+    "overseas_reviews_checked": true,
+    "fan_reviews": [
+      {
+        "author": "Dom95g",
+        "content": "Onyx true hip hop for ever, much love and respect from Chile",
+        "likes": 20,
+        "source": "YouTube",
+        "content_zh": "Onyx 永远是真正的嘻哈，来自智利的无限爱意与敬意"
+      },
+      {
+        "author": "bersoerretez2157",
+        "content": "REAL HIPHOP HARCORE UNDERGROUND THE ONYX",
+        "likes": 9,
+        "source": "YouTube",
+        "content_zh": "真正的硬核地下嘻哈，就是 ONYX"
+      }
+    ],
+    "cover_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/mike-hang-in-there-it-gets-worse/",
+    "title": "Mike - hang in there, it gets worse",
+    "artist": "Mike",
+    "url": "https://hiphopa.net/2026/12/29/mike-hang-in-there-it-gets-worse/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T11:02:40+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/d18d6e6355529a17b0d422f212a86e72/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Mike – hang in there, it gets worse",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Mike",
+      "featuring": "Max B, Sideshow, Baby Angel etc…",
+      "duration": "00:52:59"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Mike – (Intro) It Gets Worse"
+      },
+      {
+        "type": "track",
+        "text": "02. Mike – Path to Nowhere (Zombie pt.3)"
+      },
+      {
+        "type": "track",
+        "text": "03. Mike & Baby Angel – Sighing Star (feat. baby angel)"
+      },
+      {
+        "type": "track",
+        "text": "04. Mike – the miserable"
+      },
+      {
+        "type": "track",
+        "text": "05. Mike – Sleazy Business"
+      },
+      {
+        "type": "track",
+        "text": "06. Mike – Truth or Consequences, NM"
+      },
+      {
+        "type": "track",
+        "text": "07. Mike – Too Much"
+      },
+      {
+        "type": "track",
+        "text": "08. Mike – Prince of the County"
+      },
+      {
+        "type": "track",
+        "text": "09. Mike – Ballpark"
+      },
+      {
+        "type": "track",
+        "text": "10. Mike – Hang in There"
+      },
+      {
+        "type": "track",
+        "text": "11. Mike & Max B – A Little More (feat. Max B)"
+      },
+      {
+        "type": "track",
+        "text": "12. Mike – Hard 2 Sleep"
+      },
+      {
+        "type": "track",
+        "text": "13. Mike & Jespfur – Brand New Day (feat. Jespfur)"
+      },
+      {
+        "type": "track",
+        "text": "14. Mike – Folklore"
+      },
+      {
+        "type": "track",
+        "text": "15. Mike & Cletus Strap – LochNess (feat. Cletus Strap)"
+      },
+      {
+        "type": "track",
+        "text": "16. Mike & Sideshow – Pop Rocks (feat. Sideshow)"
+      },
+      {
+        "type": "track",
+        "text": "17. Mike – Love Drug"
+      },
+      {
+        "type": "track",
+        "text": "18. Mike – Mt. Misery"
+      },
+      {
+        "type": "track",
+        "text": "19. Mike – World Maker!"
+      },
+      {
+        "type": "track",
+        "text": "20. Mike & Milehin – (Outro) Storyteller (feat. Milehin)"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/4JIJGl7mnXQqLxf2KaZIcU",
+    "spotify_id": "4JIJGl7mnXQqLxf2KaZIcU",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=616317763",
+    "netease_id": "616317763",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "PompeiiUtilityGlazer",
+        "content": "“i’m a symbol in new york like i’m zohran” 😭 it’s the FIRST song",
+        "likes": 102,
+        "source": "YouTube",
+        "content_zh": "“我在纽约就像个象征，就像 Zohran 一样” 😭 这居然是第一首歌"
+      },
+      {
+        "author": "daydayrogers8647",
+        "content": "The intro is actually the first song",
+        "likes": 72,
+        "source": "YouTube",
+        "content_zh": "其实前奏就是第一首歌"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/centurydeath-x-stu-bangas-o-r-i-g-i-n-s/",
+    "title": "CenturyDeath x Stu Bangas - O.R.I.G.I.N.S",
+    "artist": "CenturyDeath x Stu Bangas",
+    "url": "https://hiphopa.net/2026/12/29/centurydeath-x-stu-bangas-o-r-i-g-i-n-s/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T11:01:51+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/7515c79fb28b29f00dc9ef23a3670b43/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "CenturyDeath x Stu Bangas – O.R.I.G.I.N.S",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "CenturyDeath x Stu Bangas",
+      "featuring": "Young Buck & Demrick, G-Mo Skee",
+      "duration": "00:35:27"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. CenturyDeath x Stu Bangas – King Shxt"
+      },
+      {
+        "type": "track",
+        "text": "02. CenturyDeath x Stu Bangas – Maintain"
+      },
+      {
+        "type": "track",
+        "text": "03. CenturyDeath x Stu Bangas – Talkin’ Nonsense (feat. G-Mo Skee)"
+      },
+      {
+        "type": "track",
+        "text": "04. CenturyDeath x Stu Bangas – Nothin’ But Trouble"
+      },
+      {
+        "type": "track",
+        "text": "05. CenturyDeath x Stu Bangas – Open Your Eyez"
+      },
+      {
+        "type": "track",
+        "text": "06. CenturyDeath x Stu Bangas – Another Creature"
+      },
+      {
+        "type": "track",
+        "text": "07. CenturyDeath x Stu Bangas – Hands In The Air"
+      },
+      {
+        "type": "track",
+        "text": "08. CenturyDeath x Stu Bangas – Love H.E.R."
+      },
+      {
+        "type": "track",
+        "text": "09. CenturyDeath x Stu Bangas – I.V. Drip"
+      },
+      {
+        "type": "track",
+        "text": "10. CenturyDeath x Stu Bangas – Still In The Streets (feat. Young Buck & Demrick)"
+      },
+      {
+        "type": "track",
+        "text": "11. CenturyDeath x Stu Bangas – Raise The Flag"
+      },
+      {
+        "type": "track",
+        "text": "12. CenturyDeath x Stu Bangas – Touch The Sky"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/0my566igSeo8vid6JMicPC",
+    "spotify_id": "0my566igSeo8vid6JMicPC",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=410512457",
+    "netease_id": "410512457",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/doc-gyneco-bb-label/",
+    "title": "Doc Gynéco - BB Label",
+    "artist": "Doc Gynéco",
+    "url": "https://hiphopa.net/2026/12/29/doc-gyneco-bb-label/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T11:00:23+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/56/d5/29/56d5299c-f86f-1744-8d70-f5c9cc8a1c20/artwork.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Doc Gynéco – BB Label",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Doc Gynéco",
+      "duration": "00:13:22"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Doc Gynéco – Affaire interne"
+      },
+      {
+        "type": "track",
+        "text": "02. Doc Gynéco – Le syndicat"
+      },
+      {
+        "type": "track",
+        "text": "03. Doc Gynéco – Le secret"
+      },
+      {
+        "type": "track",
+        "text": "04. Doc Gynéco – Humeur d’amoureuse"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/6YbOxAcSgZwPqNY8KBiMmx",
+    "spotify_id": "6YbOxAcSgZwPqNY8KBiMmx",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=415028654",
+    "netease_id": "415028654",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
     "id": "https://hiphopa.net/2026/12/26/ruh-x-jay-nice-famili-8/",
     "title": "RU$H x Jay NiCE - FAMILI 8",
     "artist": "RU$H x Jay NiCE",
@@ -2407,198 +3571,6 @@
     "overseas_reviews_checked": true
   },
   {
-    "id": "https://respecta.is/albums/144088-j-stone-freejstone.html",
-    "title": "J. Stone - #FreeJStone",
-    "artist": "J. Stone",
-    "url": "https://respecta.is/albums/144088-j-stone-freejstone.html",
-    "source": "Respecta",
-    "published_at": "2026-12-25T01:55:23.332054+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/4bab65e609045d9d2e4ca28173e5b359/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "J. Stone - #FreeJStone",
-      "genre": "Rap | West Coast Hip-Hop",
-      "year": "2026",
-      "artist": "J. Stone",
-      "label": "25/8 No Breaks / All Money In No Money Out",
-      "featuring": "Dave East",
-      "producers": "AC3Beats, Corey P, Kacey Khaliel, Randy Green, Vision & others",
-      "duration": "00:46:48",
-      "description": "New",
-      "description_zh": "新音乐"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "[02:36] 01. Boyz N Da Hood"
-      },
-      {
-        "type": "track",
-        "text": "[02:45] 02. I Wonder"
-      },
-      {
-        "type": "track",
-        "text": "[03:06] 03. Amen feat. Dave East"
-      },
-      {
-        "type": "track",
-        "text": "[02:57] 04. #FreeJStone"
-      },
-      {
-        "type": "track",
-        "text": "[02:24] 05. 4 My City"
-      },
-      {
-        "type": "track",
-        "text": "[03:06] 06. Hood Trophy"
-      },
-      {
-        "type": "track",
-        "text": "[02:43] 07. The Long Way"
-      },
-      {
-        "type": "track",
-        "text": "[02:34] 08. MVP"
-      },
-      {
-        "type": "track",
-        "text": "[02:47] 09. Can’t Take U Bac"
-      },
-      {
-        "type": "track",
-        "text": "[03:28] 10. I’m Him"
-      },
-      {
-        "type": "track",
-        "text": "[03:41] 11. For Certain"
-      },
-      {
-        "type": "track",
-        "text": "[02:54] 12. Enemy"
-      },
-      {
-        "type": "track",
-        "text": "[03:24] 13. Sports Illustrated"
-      },
-      {
-        "type": "track",
-        "text": "[02:58] 14. Ez Call"
-      },
-      {
-        "type": "track",
-        "text": "[02:18] 15. 1st Place"
-      },
-      {
-        "type": "track",
-        "text": "[03:15] 16. No Ordinary Rapper"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/5n2NhPM7xKmzj6GDrrHE0Q",
-    "spotify_id": "5n2NhPM7xKmzj6GDrrHE0Q",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=411766459",
-    "netease_id": "411766459",
-    "netease_checked": true,
-    "fan_reviews": [
-      {
-        "author": "MAKAVELIIIIIIII",
-        "content": "Hell yeah song gives me chills best song on the album can just imagine Nip on this record man🏁🏁 wow what a song",
-        "likes": 3,
-        "source": "YouTube",
-        "content_zh": "太顶了，这首歌听得我鸡皮疙瘩都起来了，绝对是这张专辑里最好的一首，我简直能想象出 Nip 驾驭这首歌的样子，🏁🏁 哇，这什么神仙单曲"
-      },
-      {
-        "author": "brentdudarko",
-        "content": "Stone is dope but I wish he would explore some different production. That ‘Slide Bacc’ joint is super hard, with some soul samples and drums that slap is what i need 😂🫡",
-        "likes": 12,
-        "source": "YouTube",
-        "content_zh": "Stone 这张很赞，但我希望他能尝试一下不同的制作。那首《Slide Bacc》是真的硬，我就好带点 soul 采样和带劲鼓点这一口 😂🫡"
-      }
-    ],
-    "overseas_reviews_checked": true,
-    "cover_checked": true
-  },
-  {
-    "id": "https://respecta.is/albums/144089-the-musalini-suahv-majestic-moneyyyyy.html",
-    "title": "The Musalini & Suahv - Majestic Moneyyyyy",
-    "artist": "The Musalini & Suahv",
-    "url": "https://respecta.is/albums/144089-the-musalini-suahv-majestic-moneyyyyy.html",
-    "source": "Respecta",
-    "published_at": "2026-12-25T01:55:23.331926+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/1642a699514d4bf2f5d7651a6d40c67a/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "The Musalini & Suahv - Majestic Moneyyyyy",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "The Musalini & Suahv",
-      "label": "Suave & The Don",
-      "featuring": "Seattle's Key, Silent Snipers, John Dutch",
-      "producers": "Suahv",
-      "duration": "00:21:34",
-      "description": "New EP",
-      "description_zh": "新EP"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "[03:00] 01. Mo Chicken"
-      },
-      {
-        "type": "track",
-        "text": "[02:47] 02. Majistic"
-      },
-      {
-        "type": "track",
-        "text": "[03:13] 03. Hustlers feat. Seattle's Key"
-      },
-      {
-        "type": "track",
-        "text": "[01:41] 04. Rewards feat. Silent Snipers"
-      },
-      {
-        "type": "track",
-        "text": "[02:54] 05. Taste Buds feat. John Dutch"
-      },
-      {
-        "type": "track",
-        "text": "[02:45] 06. Breeze"
-      },
-      {
-        "type": "track",
-        "text": "[03:06] 07. Want You feat. Silent Snipers"
-      },
-      {
-        "type": "track",
-        "text": "[02:14] 08. Moon"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/1hIq1zjTE7cDqwUJIac8xy",
-    "spotify_id": "1hIq1zjTE7cDqwUJIac8xy",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=413505339",
-    "netease_id": "413505339",
-    "netease_checked": true,
-    "overseas_reviews_checked": true,
-    "cover_checked": true
-  },
-  {
     "id": "https://respecta.is/albums/144087-hot-boy-turk-christmas-thuggin.html",
     "title": "Hot Boy Turk - Christmas Thuggin",
     "artist": "Hot Boy Turk",
@@ -2668,139 +3640,6 @@
     "netease_id": "616955660",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
-  },
-  {
-    "id": "https://respecta.is/albums/129003-onyx-snowgoons-snowmads-anniversary-edition.html",
-    "title": "ONYX & Snowgoons - Snowmads (Anniversary Edition)",
-    "artist": "ONYX & Snowgoons",
-    "url": "https://respecta.is/albums/129003-onyx-snowgoons-snowmads-anniversary-edition.html",
-    "source": "Respecta",
-    "published_at": "2026-12-24T21:03:35.168639+00:00",
-    "summary": "经典回顾 · 2019 / 2026",
-    "image": "https://cdn-images.dzcdn.net/images/cover/05baf3f72f20cfcad968d4335ef45e3b/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Deluxe",
-    "tags": [
-      "Deluxe"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "ONYX & Snowgoons - Snowmads (Anniversary Edition)",
-      "genre": "Rap | Hip-Hop",
-      "year": "2019 / 2026",
-      "artist": "ONYX & Snowgoons",
-      "label": "Goon MuSick",
-      "featuring": "Bumpy Knuckles, Nems, Dope D.O.D., Flee Lord, V Knuckles, Quadro, UFO Fev, SickFlo",
-      "producers": "Snowgoons",
-      "duration": "00:52:01",
-      "description": "New / Deluxe (Remastered + Bonus Tracks)",
-      "description_zh": "新音乐 / 豪华版（重制+附赠曲目）"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "[00:42] 01. Snowmads Intro"
-      },
-      {
-        "type": "track",
-        "text": "[02:32] 02. Who da Fuc"
-      },
-      {
-        "type": "track",
-        "text": "[04:14] 03. Robbing Hip Hop feat. Bumpy Knuckles & Nems"
-      },
-      {
-        "type": "track",
-        "text": "[03:43] 04. Monsters Gorillas feat. V Knuckles"
-      },
-      {
-        "type": "track",
-        "text": "[03:14] 05. Rat Tat Tat feat. Quadro & UFO Fev"
-      },
-      {
-        "type": "track",
-        "text": "[02:48] 06. Hoodies Down"
-      },
-      {
-        "type": "track",
-        "text": "[02:57] 07. Kill da Mic"
-      },
-      {
-        "type": "track",
-        "text": "[03:10] 08. Street Art feat. SickFlo"
-      },
-      {
-        "type": "track",
-        "text": "[02:27] 09. Trolling feat. V Knuckles"
-      },
-      {
-        "type": "track",
-        "text": "[03:06] 10. Ringolevio"
-      },
-      {
-        "type": "track",
-        "text": "[02:50] 11. Built Like That"
-      },
-      {
-        "type": "track",
-        "text": "[03:27] 12. Mad Shoot Outs feat. Flee Lord"
-      },
-      {
-        "type": "track",
-        "text": "[02:33] 13. I Got the Tec-9 feat. DJ Danetic"
-      },
-      {
-        "type": "track",
-        "text": "[03:51] 14. Ain't No Time to Rest feat. Dope D.O.D."
-      },
-      {
-        "type": "track",
-        "text": "[02:38] 15. Good Fight"
-      },
-      {
-        "type": "section",
-        "text": "Deluxe:",
-        "text_zh": "豪华版："
-      },
-      {
-        "type": "track",
-        "text": "[01:26] 16. Corona Freestyle"
-      },
-      {
-        "type": "track",
-        "text": "[03:36] 17. Kill da Mic (Remix) feat. Ali (45 Scientific)"
-      },
-      {
-        "type": "track",
-        "text": "[02:54] 18. Monsters Gorillas (Halloween Remix) feat. V Knuckles"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/3B1D2my9CPH3PTLedEbrbw",
-    "spotify_id": "3B1D2my9CPH3PTLedEbrbw",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "fan_reviews": [
-      {
-        "author": "Dom95g",
-        "content": "Onyx true hip hop for ever, much love and respect from Chile",
-        "likes": 20,
-        "source": "YouTube",
-        "content_zh": "Onyx 永远是真正的嘻哈，来自智利的无限爱意与敬意"
-      },
-      {
-        "author": "bersoerretez2157",
-        "content": "REAL HIPHOP HARCORE UNDERGROUND THE ONYX",
-        "likes": 9,
-        "source": "YouTube",
-        "content_zh": "真正的硬核地下嘻哈，就是 ONYX"
-      }
-    ],
-    "overseas_reviews_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=416037474",
-    "netease_id": "416037474",
-    "netease_checked": true,
     "cover_checked": true
   },
   {
