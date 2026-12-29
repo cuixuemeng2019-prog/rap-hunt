@@ -1,99 +1,204 @@
 [
   {
-    "id": "https://respecta.is/albums/144094-iyrus-young-stoner-deluxe.html",
-    "title": "Iyrus - Young Stoner (Deluxe)",
-    "artist": "Iyrus",
-    "url": "https://respecta.is/albums/144094-iyrus-young-stoner-deluxe.html",
-    "source": "Respecta",
-    "published_at": "2026-12-29T16:09:27.222850+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/f527dbff073ca648150cc16f768a9608/1000x1000-000000-80-0-0.jpg",
+    "id": "https://hiphopa.net/2026/12/29/2pac-makaveli-returns-bootleg-set-vol-2/",
+    "title": "2Pac - Makaveli Returns: Bootleg Set Vol. 2",
+    "artist": "2Pac",
+    "url": "https://hiphopa.net/2026/12/29/2pac-makaveli-returns-bootleg-set-vol-2/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T17:00:01+00:00",
+    "summary": "经典回顾 · 2004年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/08/2-e1785779481337.jpg",
     "image_type": "cover",
-    "release_type": "Deluxe",
+    "release_type": "Album",
     "tags": [
-      "Deluxe"
+      "Album"
     ],
     "category": "releases",
     "release_details": {
-      "name": "Iyrus - Young Stoner (Deluxe)",
+      "name": "2Pac – Makaveli Returns: Bootleg Set Vol. 2",
       "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Iyrus",
-      "label": "Young Stoner Life Records",
-      "featuring": "Young Thug, Tezzus, 1300Saint",
-      "producers": "02andres, 1300Saint, Boy Red, Gillz, iyrus, Nova, prod.ivi, PROJECT4PLAY, Velour, Wheezy & yoev3r",
-      "duration": "00:27:03",
-      "description": "New",
-      "description_zh": "新音乐"
+      "year": "2004",
+      "artist": "2Pac",
+      "featuring": "Big L, MC Breed, Richie Rich, Ras Kass, Digital Underground etc…",
+      "duration": "01:15:28"
     },
     "tracklist": [
       {
         "type": "track",
-        "text": "[02:02] 01. Rags2Riches"
+        "text": "01. 2Pac – My lil’ Homies"
       },
       {
         "type": "track",
-        "text": "[01:45] 02. I'm Up"
+        "text": "02. 2Pac – I wonda if Heaven got a Ghetto"
       },
       {
         "type": "track",
-        "text": "[02:30] 03. Kamp Rokk"
+        "text": "03. 2Pac – Can’t turn back ft. Spice 1"
       },
       {
         "type": "track",
-        "text": "[01:58] 04. Sin City"
+        "text": "04. 2Pac – Catching Feelings (Original)"
       },
       {
         "type": "track",
-        "text": "[02:14] 05. Kotton Eye Joe"
+        "text": "05. 2Pac – Comin’ real ft. MC Breed"
       },
       {
         "type": "track",
-        "text": "[02:49] 06. Keep on Running feat. Tezzus"
+        "text": "06. 2Pac – Days fo a Criminal"
       },
       {
         "type": "track",
-        "text": "[01:56] 07. In da Hood"
+        "text": "07. 2Pac – Deadly Combination ft. Big L"
       },
       {
         "type": "track",
-        "text": "[01:53] 08. Slime"
+        "text": "08. 2Pac – Dedication ft. DPG (2Pac Tribute)"
       },
       {
         "type": "track",
-        "text": "[02:34] 09. Im Ssss feat. 1300Saint"
+        "text": "09. 2Pac – Don’t go 2 sleep (Soul G Remix)"
       },
       {
         "type": "track",
-        "text": "[01:36] 10. So Sexy"
+        "text": "10. 2Pac – Don’t stop ft. DPG"
       },
       {
         "type": "track",
-        "text": "[03:41] 11. When U Fly feat. Young Thug"
+        "text": "11. 2Pac – Respect 4 2Pac ft. DJ Quick (2Pac Tribute)"
       },
       {
         "type": "track",
-        "text": "[02:11] 12. Do U Want Sum"
+        "text": "12. 2Pac – Do Gs get to go to Heaven ft. Richie Rich (Tribute)"
+      },
+      {
+        "type": "track",
+        "text": "13. 2Pac – Sophisticated Thugs ft. Ras Kass (2Pac Tribute)"
+      },
+      {
+        "type": "track",
+        "text": "14. 2Pac – The Humpty Dance Awards ft. Digital Underground"
+      },
+      {
+        "type": "track",
+        "text": "15. 2Pac – Cause I had 2"
+      },
+      {
+        "type": "track",
+        "text": "16. 2Pac – Can’t turn back (Original full intro version)"
+      },
+      {
+        "type": "track",
+        "text": "17. 2Pac – Black Jesus (Version 2)"
+      },
+      {
+        "type": "track",
+        "text": "18. 2Pac – Danger Time ft. Stretch"
+      },
+      {
+        "type": "track",
+        "text": "19. 2Pac – Bury me a G (Original)"
       }
     ],
     "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/4TpRTZDVlu80SskvW69vc5",
-    "spotify_id": "4TpRTZDVlu80SskvW69vc5",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_checked": true,
+    "overseas_reviews_checked": true,
+    "cover_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/snoop-dogg-smokefest-world-tour/",
+    "title": "Snoop Dogg - SmokeFest World Tour",
+    "artist": "Snoop Dogg",
+    "url": "https://hiphopa.net/2026/12/29/snoop-dogg-smokefest-world-tour/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T16:54:20+00:00",
+    "summary": "经典回顾 · 1998年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-832-e1798563226596.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Snoop Dogg – SmokeFest World Tour",
+      "genre": "Rap | Hip-Hop",
+      "year": "1998",
+      "artist": "Snoop Dogg",
+      "featuring": "Technic, Daz, Luke & D.P.G., Kurupt",
+      "duration": "00:50:41"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Snoop Doggy Dogg – I Will Survive (feat. Technic)"
+      },
+      {
+        "type": "track",
+        "text": "02. Snoop Doggy Dogg – Tommy (feat. Daz)"
+      },
+      {
+        "type": "track",
+        "text": "03. Snoop Doggy Dogg – Hoez (feat. Luke & D.P.G.)"
+      },
+      {
+        "type": "track",
+        "text": "04. Snoop Doggy Dogg – Cee Walkin’"
+      },
+      {
+        "type": "track",
+        "text": "05. Snoop Doggy Dogg – Don’t Do The Crime"
+      },
+      {
+        "type": "track",
+        "text": "06. Snoop Doggy Dogg – Too Blacc"
+      },
+      {
+        "type": "track",
+        "text": "07. Snoop Doggy Dogg – Goldrush (feat. LBC & Kurupt)"
+      },
+      {
+        "type": "track",
+        "text": "08. Snoop Doggy Dogg – Change Gone Come"
+      },
+      {
+        "type": "track",
+        "text": "09. Snoop Doggy Dogg – Hit Roccs"
+      },
+      {
+        "type": "track",
+        "text": "10. Snoop Doggy Dogg – Last Meal"
+      },
+      {
+        "type": "track",
+        "text": "11. Snoop Doggy Dogg – Ride On (Remix) (feat. Kurupt)"
+      }
+    ],
+    "detail_fetched": true,
     "spotify_checked": true,
     "spotify_api_checked": true,
     "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=617032115",
-    "netease_id": "617032115",
     "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "stanleywashington9716",
+        "content": "This Big Jeffrey shiz Snoop did is so damn funny,been looking for this since like 04",
+        "likes": 1,
+        "source": "YouTube",
+        "content_zh": "Snoop搞的这个Big Jeffrey整活太搞笑了吧，我从04年左右就开始找这个了"
+      }
+    ],
     "overseas_reviews_checked": true
   },
   {
-    "id": "https://respecta.is/albums/144095-blizz-from-juice-fiveeight-fever-ultraviolence.html",
-    "title": "Blizz from Juice & FiveEight Fever - Ultraviolence",
-    "artist": "Blizz from Juice & FiveEight Fever",
-    "url": "https://respecta.is/albums/144095-blizz-from-juice-fiveeight-fever-ultraviolence.html",
-    "source": "Respecta",
-    "published_at": "2026-12-29T16:09:27.222713+00:00",
+    "id": "https://hiphopa.net/2026/12/29/blizz-from-juice-x-fiveeight-fever-ultraviolence/",
+    "title": "Blizz From Juice x FiveEight Fever - ULTRAVIOLENCE",
+    "artist": "Blizz From Juice x FiveEight Fever",
+    "url": "https://hiphopa.net/2026/12/29/blizz-from-juice-x-fiveeight-fever-ultraviolence/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T16:51:55+00:00",
     "summary": "新发行专辑 · 2026年",
     "image": "https://cdn-images.dzcdn.net/images/cover/f3bbd27d1f5187cc38cfc21de868e51e/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
@@ -103,69 +208,65 @@
     ],
     "category": "releases",
     "release_details": {
-      "name": "Blizz from Juice & FiveEight Fever - Ultraviolence",
+      "name": "Blizz From Juice x FiveEight Fever – ULTRAVIOLENCE",
       "genre": "Rap | Hip-Hop",
       "year": "2026",
-      "artist": "Blizz from Juice & FiveEight Fever",
-      "label": "Nostalgic Noize / New Crack Era",
-      "featuring": "Eto, Lord Goat, 448 Brad, Chubs, Boob Bronx",
-      "producers": "FiveEight Fever",
-      "duration": "00:37:44",
-      "description": "New",
-      "description_zh": "新音乐"
+      "artist": "Blizz From Juice x FiveEight Fever",
+      "featuring": "448 Brad, Chubs, ETO, Boob Bronx, Lord Goat",
+      "duration": "00:37:44"
     },
     "tracklist": [
       {
         "type": "track",
-        "text": "[01:31] 01. Understand War"
+        "text": "01. Blizz From Juice x FiveEight Fever – UNDERSTAND WAR"
       },
       {
         "type": "track",
-        "text": "[04:03] 02. Jack Shit 4 Jesus (New Verse)"
+        "text": "02. Blizz From Juice x FiveEight Fever – JACK SHIT 4 JESUS (New Verse)"
       },
       {
         "type": "track",
-        "text": "[02:50] 03. Xenon (Xemix) feat. 448 Brad"
+        "text": "03. Blizz From Juice x FiveEight Fever – XENON (XEMIX) (feat. 448 Brad)"
       },
       {
         "type": "track",
-        "text": "[03:12] 04. Pupzuzu"
+        "text": "04. Blizz From Juice x FiveEight Fever – PUPZUZU"
       },
       {
         "type": "track",
-        "text": "[02:24] 05. Ghost Chairs feat. Chubs"
+        "text": "05. Blizz From Juice x FiveEight Fever – GHOST CHAIRS (feat. Chubs)"
       },
       {
         "type": "track",
-        "text": "[03:40] 06. Cazzata Malanga"
+        "text": "06. Blizz From Juice x FiveEight Fever – CAZZATA MALANGA"
       },
       {
         "type": "track",
-        "text": "[02:03] 07. Blood Drunk 33"
+        "text": "07. Blizz From Juice x FiveEight Fever – BLOOD DRUNK 33"
       },
       {
         "type": "track",
-        "text": "[04:03] 08. Remix and Kill"
+        "text": "08. Blizz From Juice x FiveEight Fever – REMIX AND KILL"
       },
       {
         "type": "track",
-        "text": "[02:29] 09. Durand Beach Plus a Gun"
+        "text": "09. Blizz From Juice x FiveEight Fever – DURAND BEACH PLUS A GUN"
       },
       {
         "type": "track",
-        "text": "[03:15] 10. Even Closer 2 God feat. Eto"
+        "text": "10. Blizz From Juice x FiveEight Fever – EVEN CLOSER 2 GOD (feat. ETO)"
       },
       {
         "type": "track",
-        "text": "[03:43] 11. Woodstock ’99 feat. Boob Bronx"
+        "text": "11. Blizz From Juice x FiveEight Fever – WOODSTOCK 99 (feat. Boob Bronx)"
       },
       {
         "type": "track",
-        "text": "[02:41] 12. Poltergeist II feat. Lord Goat"
+        "text": "12. Blizz From Juice x FiveEight Fever – POLTERGEIST II (feat. Lord Goat)"
       },
       {
         "type": "track",
-        "text": "[01:55] 13. I Have WiFi"
+        "text": "13. Blizz From Juice x FiveEight Fever – I HAVE WiFi (Bonus Track)"
       }
     ],
     "detail_fetched": true,
@@ -173,10 +274,1109 @@
     "spotify_id": "4gGvD0si11kwnqsyKFDFXv",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=616914543",
     "netease_id": "616914543",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
+    "cover_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/doja-cat-girljunk-mixtape/",
+    "title": "Doja Cat - GIRLJUNK MIXTAPE",
+    "artist": "Doja Cat",
+    "url": "https://hiphopa.net/2026/12/29/doja-cat-girljunk-mixtape/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T16:50:00+00:00",
+    "summary": "新发行 Mixtape · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/28337939e23677846107ef93cb31af22/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Mixtape",
+    "tags": [
+      "Mixtape"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Doja Cat – GIRLJUNK MIXTAPE",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Doja Cat",
+      "duration": "00:58:57"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Doja Cat – 09"
+      },
+      {
+        "type": "track",
+        "text": "02. Doja Cat – uni"
+      },
+      {
+        "type": "track",
+        "text": "03. Doja Cat – slide"
+      },
+      {
+        "type": "track",
+        "text": "04. Doja Cat – kink (anything)"
+      },
+      {
+        "type": "track",
+        "text": "05. Doja Cat – turn the lights ooon"
+      },
+      {
+        "type": "track",
+        "text": "06. Doja Cat – chrome hearts (feat. Sully10x)"
+      },
+      {
+        "type": "track",
+        "text": "07. Doja Cat – thru my head"
+      },
+      {
+        "type": "track",
+        "text": "08. Doja Cat – i don’t mind"
+      },
+      {
+        "type": "track",
+        "text": "09. Doja Cat – did i lie"
+      },
+      {
+        "type": "track",
+        "text": "10. Doja Cat – sweet n salty"
+      },
+      {
+        "type": "track",
+        "text": "11. Doja Cat – toot it"
+      },
+      {
+        "type": "track",
+        "text": "12. Doja Cat – what you wanting"
+      },
+      {
+        "type": "track",
+        "text": "13. Doja Cat – shampoo"
+      },
+      {
+        "type": "track",
+        "text": "14. Doja Cat – day dream"
+      },
+      {
+        "type": "track",
+        "text": "15. Doja Cat – solace"
+      },
+      {
+        "type": "track",
+        "text": "16. Doja Cat – appreciation"
+      },
+      {
+        "type": "track",
+        "text": "17. Doja Cat – gang"
+      },
+      {
+        "type": "track",
+        "text": "18. Doja Cat – wood holly"
+      },
+      {
+        "type": "track",
+        "text": "19. Doja Cat – bitch i might be"
+      },
+      {
+        "type": "track",
+        "text": "20. Doja Cat – dick rider"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/7GPdsqrWGj2mVC5BOBxspd",
+    "spotify_id": "7GPdsqrWGj2mVC5BOBxspd",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=617433298",
+    "netease_id": "617433298",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "gumballanddarwin3",
+        "content": "fun fact: lots of the most planet her/hot pink sounding songs on this ep are vie scraps",
+        "likes": 45,
+        "source": "YouTube",
+        "content_zh": "冷知识：这张EP里很多听起来像Planet Her/Hot Pink风格的歌其实都是废弃曲目精选"
+      },
+      {
+        "author": "Roséay",
+        "content": "WHEN I TELL YOU I'VE BEEN LISTENING TO THIS MIXTAPE ON REPEAT NONSTOP I'VE BEEN WAITING FOR HER TO DROP WHAT U WANTING FOR SOO LONNGGGG 😩💕",
+        "likes": 3,
+        "source": "YouTube",
+        "content_zh": "不瞒你说这盘mixtape我真的是单曲循环停不下来，等她发《What U Wanting For》这首真的等太久了啦 😩💕"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/roc-marciano-x-the-alchemist-the-elephant-mans-bones-pimpire-edition/",
+    "title": "Roc Marciano x The Alchemist - The Elephant Man’s Bones (Pimpire Edition)",
+    "artist": "Roc Marciano x The Alchemist",
+    "url": "https://hiphopa.net/2026/12/29/roc-marciano-x-the-alchemist-the-elephant-mans-bones-pimpire-edition/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T16:48:17+00:00",
+    "summary": "经典回顾 · 2022年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/0dacb84818e8d83b7f21485e98f32d7c/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Deluxe",
+    "tags": [
+      "Deluxe"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Roc Marciano x The Alchemist – The Elephant Man’s Bones (Pimpire Edition)",
+      "genre": "Rap | Hip-Hop",
+      "year": "2022",
+      "artist": "Roc Marciano x The Alchemist",
+      "featuring": "Action Bronson, Boldy James, Ice-T, Knowledge The Pirate",
+      "duration": "00:44:40"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Roc Marciano x The Alchemist – Rubber Hand Grip"
+      },
+      {
+        "type": "track",
+        "text": "02. Roc Marciano x The Alchemist – Daddy Kane feat. Action Bronson"
+      },
+      {
+        "type": "track",
+        "text": "03. Roc Marciano x The Alchemist – Deja Vu"
+      },
+      {
+        "type": "track",
+        "text": "04. Roc Marciano x The Alchemist – Quantum Leap"
+      },
+      {
+        "type": "track",
+        "text": "05. Roc Marciano x The Alchemist – The Elephant Man’s Bones"
+      },
+      {
+        "type": "track",
+        "text": "06. Roc Marciano x The Alchemist – Bubble Bath"
+      },
+      {
+        "type": "track",
+        "text": "07. Roc Marciano x The Alchemist – Liquid Coke"
+      },
+      {
+        "type": "track",
+        "text": "08. Roc Marciano x The Alchemist – Trillion Cut feat. Boldy James"
+      },
+      {
+        "type": "track",
+        "text": "09. Roc Marciano x The Alchemist – The Horns Of Abraxas feat. Ice-T"
+      },
+      {
+        "type": "track",
+        "text": "10. Roc Marciano x The Alchemist – JJ Flash"
+      },
+      {
+        "type": "track",
+        "text": "11. Roc Marciano x The Alchemist – Zig Zag Zig"
+      },
+      {
+        "type": "track",
+        "text": "12. Roc Marciano x The Alchemist – Stigmata"
+      },
+      {
+        "type": "track",
+        "text": "13. Roc Marciano x The Alchemist – Zip Guns feat. Knowledge The Pirate"
+      },
+      {
+        "type": "track",
+        "text": "14. Roc Marciano x The Alchemist – Think Big"
+      },
+      {
+        "type": "track",
+        "text": "15. Roc Marciano x The Alchemist – Macaroni"
+      },
+      {
+        "type": "track",
+        "text": "16. Roc Marciano x The Alchemist – Momma Love"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/3Kkrsa5dgEgl2fYyO51EEf",
+    "spotify_id": "3Kkrsa5dgEgl2fYyO51EEf",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=149536947",
+    "netease_id": "149536947",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "TheSugarbear76",
+        "content": "In my opinion, Roc Marciano consistently has the most entertaining lyrics. I felt like this album was very solid off the verses alone. I do wish that more beats mirrored the one on the track \"Daddy ken\". That beat had such a steady rhythm…",
+        "likes": 170,
+        "source": "YouTube",
+        "content_zh": "在我看来，Roc Marciano的歌词一直是最有娱乐性和巧思的。我觉得光凭这些主歌，这张专辑就非常硬核扎实。我只是希望更多的beat能像《Daddy ken》那首一样。那个beat的节奏感太稳了……"
+      },
+      {
+        "author": "Typicalmusicsnob",
+        "content": "My brother in Christ, this album is insane. What are you talking about. Beat on JJ flash made my grandmas ashes start steaming",
+        "likes": 456,
+        "source": "YouTube",
+        "content_zh": "我的老天爷，这专辑简直疯了你在瞎扯啥。JJ flash那首的beat听得我奶奶的骨灰都快冒烟了"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/method-man-tical-deluxe-edition/",
+    "title": "Method Man - Tical (Deluxe Edition)",
+    "artist": "Method Man",
+    "url": "https://hiphopa.net/2026/12/29/method-man-tical-deluxe-edition/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T16:45:41+00:00",
+    "summary": "经典回顾 · 1994年",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/08/1b/e3/081be353-2fce-c00f-efa0-23fb5183ea34/00731455892321.rgb.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "release_type": "Deluxe",
+    "tags": [
+      "Deluxe"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Method Man – Tical (Deluxe Edition)",
+      "genre": "Rap | Hip-Hop | Instrumentals",
+      "year": "Orig. 1994",
+      "artist": "Method Man",
+      "featuring": "RZA, Inspectah Deck, Carlton Fisk, Y-Kim, Raekwon etc…",
+      "duration": "01:41:53"
+    },
+    "tracklist": [
+      {
+        "type": "section",
+        "text": "CD1",
+        "text_zh": "CD 1"
+      },
+      {
+        "type": "track",
+        "text": "01. Method Man – Tical"
+      },
+      {
+        "type": "track",
+        "text": "02. Method Man – Biscuits"
+      },
+      {
+        "type": "track",
+        "text": "03. Method Man – Bring The Pain"
+      },
+      {
+        "type": "track",
+        "text": "04. Method Man, Street Life – All I Need"
+      },
+      {
+        "type": "track",
+        "text": "05. Method Man, RZA, Y-Kim – What The Blood Clot"
+      },
+      {
+        "type": "track",
+        "text": "06. Method Man, Raekwon – Meth Vs. Chef"
+      },
+      {
+        "type": "track",
+        "text": "07. Method Man – Sub Crazy"
+      },
+      {
+        "type": "track",
+        "text": "08. Method Man – Release Yo’ Delf"
+      },
+      {
+        "type": "track",
+        "text": "09. Method Man, Carlton Fisk – P.L.O. Style"
+      },
+      {
+        "type": "track",
+        "text": "10. Method Man – I Get My Thang In Action"
+      },
+      {
+        "type": "track",
+        "text": "11. Method Man, RZA, Inspectah Deck, Carlton Fisk – Mr. Sandman"
+      },
+      {
+        "type": "track",
+        "text": "12. Method Man – Stimulation"
+      },
+      {
+        "type": "track",
+        "text": "13. Method Man – Method Man (Remix)"
+      },
+      {
+        "type": "section",
+        "text": "CD2",
+        "text_zh": "CD 2"
+      },
+      {
+        "type": "track",
+        "text": "01. Method Man – Release Yo’ Delf (Prodigy Mix)"
+      },
+      {
+        "type": "track",
+        "text": "02. Method Man – Release Yo’ Delf (New Blood Mix)"
+      },
+      {
+        "type": "track",
+        "text": "03. Method Man, Mary J. Blige – I’ll Be There For You , You’re All I Need To Get By"
+      },
+      {
+        "type": "track",
+        "text": "04. Method Man, Mary J. Blige – I’ll Be There For You, You’re All I Need To Get By (Razor Sharp Mix,Instrumental)"
+      },
+      {
+        "type": "track",
+        "text": "05. Method Man, Mary J. Blige – I’ll Be There For You,You’re All I Need To Get By (Puff Daddy Mix)"
+      },
+      {
+        "type": "track",
+        "text": "06. Method Man, Mary J. Blige – I’ll Be There For You,You’re All I Need To Get By (Puff Daddy Instrumental)"
+      },
+      {
+        "type": "track",
+        "text": "07. Method Man, Mary J. Blige – I’ll Be There For You,You’re All I Need To Get By (Soul Inside Edit)"
+      },
+      {
+        "type": "track",
+        "text": "08. Method Man, Mary J. Blige – I’ll Be There For You,You’re All I Need To Get By (Keep It Tight Mix)"
+      },
+      {
+        "type": "track",
+        "text": "09. Method Man – Bring The Pain (Chemical Brothers Remix)"
+      },
+      {
+        "type": "track",
+        "text": "10. Method Man – Bring The Pain (Remix)"
+      },
+      {
+        "type": "track",
+        "text": "11. Method Man – Bring The Pain (Instrumental)"
+      },
+      {
+        "type": "track",
+        "text": "12. Method Man – The Riddler"
+      },
+      {
+        "type": "track",
+        "text": "13. Capleton, Method Man – Wings Of The Morning (Dynamik Duo Mix)"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/7DyAbrlPQTi2v6DAmgC8Qa",
+    "spotify_id": "7DyAbrlPQTi2v6DAmgC8Qa",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=1583057",
+    "netease_id": "1583057",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "Gandhi_Physique",
+        "content": "I heard this randomly on my discord yesterday when I typed ~play method man album, glad I did too. This awesome stuff, never heard method man outside of a song or two from Limp Bizkit",
+        "likes": 2,
+        "source": "YouTube",
+        "content_zh": "昨天在Discord里随手输入~play method man album听到的，太庆幸了。这音乐太棒了，以前除了Limp Bizkit里的那一两首歌，我都没听过Method Man的其他作品"
+      },
+      {
+        "author": "44LCH",
+        "content": "Nice, let’s see how long this can stay up before they come take it. Over 25 years old classic",
+        "likes": 4,
+        "source": "YouTube",
+        "content_zh": "不错，让我们看看这首能挂多久才被版权狗拿下。25年以上的绝对经典"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/method-man-meth-lab-season-3-the-rehab/",
+    "title": "Method Man - Meth Lab Season 3 : The Rehab",
+    "artist": "Method Man",
+    "url": "https://hiphopa.net/2026/12/29/method-man-meth-lab-season-3-the-rehab/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T16:42:19+00:00",
+    "summary": "经典回顾 · 2022年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/a4d58b7065188991ace244dc35e731fc/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Method Man – Meth Lab Season 3 : The Rehab",
+      "genre": "Rap | Hip-Hop",
+      "year": "2022",
+      "artist": "Method Man",
+      "featuring": "Rj Payne, Cappadonna & Elaine Krista, Redman, Krs-One & Jojo Pellegrino etc…",
+      "duration": "00:33:58"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Method Man – Stop Crying (Feat. Cappadonna & Elaine Krista)"
+      },
+      {
+        "type": "track",
+        "text": "02. Method Man – Butterfly Effect (Feat. Rj Payne)"
+      },
+      {
+        "type": "track",
+        "text": "03. Method Man – Black Ops (Feat. Hanz On)"
+      },
+      {
+        "type": "track",
+        "text": "04. Method Man – Guillotine"
+      },
+      {
+        "type": "track",
+        "text": "05. Method Man – Live from the Meth Lab (Feat. Redman, Krs-One & Jojo Pellegrino)"
+      },
+      {
+        "type": "track",
+        "text": "06. Method Man – Switch Sides (Feat. Jadakiss, Eddie I, 5Th Pxwer)"
+      },
+      {
+        "type": "track",
+        "text": "07. Method Man – Act up (Feat. 5Th Pxwer)"
+      },
+      {
+        "type": "track",
+        "text": "08. Method Man – Training Day (Feat. Cortez)"
+      },
+      {
+        "type": "track",
+        "text": "09. Method Man – King of New York (Feat. Carlton Fisk & Chunk Bizza)"
+      },
+      {
+        "type": "track",
+        "text": "10. Method Man – Find God (Feat. Intell & Iron Mic)"
+      },
+      {
+        "type": "track",
+        "text": "11. Method Man – Last 2 Minutes (Feat. Iron Mic)"
+      },
+      {
+        "type": "track",
+        "text": "12. Method Man – K.A.S.E. (Feat. Hanz on & Carlton Fisk)"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/3KdYXyQFMJcVztymJP5ELB",
+    "spotify_id": "3KdYXyQFMJcVztymJP5ELB",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=163695937",
+    "netease_id": "163695937",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "PACNYY",
+        "content": "Method Man js an absolute LEGEND in Hip Hop. His smooth flow, delivery and lyrical content is still on point after all these years. Give this man the love and respect he deserves 😤.",
+        "likes": 76,
+        "source": "YouTube",
+        "content_zh": "Method Man绝对是Hip Hop界的传奇。这么多年过去了，他那丝滑的flow、唱腔和歌词内容依然在线。给这位老哥应得的爱与尊重吧 😤。"
+      },
+      {
+        "author": "BenCenac",
+        "content": "Hip-Hop still lives and Boom Bap is it's life blood. Dr. Meth supplying the transfusion! Best Hip-Hop album I have heard in a LOOOOOOONG time!",
+        "likes": 32,
+        "source": "YouTube",
+        "content_zh": "Hip-Hop还没死，Boom Bap就是它的命脉。Dr. Meth正在输血！这是我好久好久以来听过最棒的Hip-Hop专辑了！"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/1900rugrat-rugrat-and-rudolph/",
+    "title": "1900Rugrat - Rugrat and Rudolph",
+    "artist": "1900Rugrat",
+    "url": "https://hiphopa.net/2026/12/29/1900rugrat-rugrat-and-rudolph/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T16:41:34+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-828-scaled-e1798562443570.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "1900Rugrat – Rugrat and Rudolph",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "1900Rugrat",
+      "featuring": "RXKNephew, Fadess, Matt Teap",
+      "duration": "00:15:05"
+    },
+    "detail_fetched": true,
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/sickboyrari-field-musik/",
+    "title": "Sickboyrari - Field Musik",
+    "artist": "Sickboyrari",
+    "url": "https://hiphopa.net/2026/12/29/sickboyrari-field-musik/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T16:39:24+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/38429fb75aee0fbc08fbf0f687913edc/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Sickboyrari – Field Musik",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Sickboyrari",
+      "duration": "00:10:30"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Sickboyrari – Dont Make Me Pop Out Wit My Twin"
+      },
+      {
+        "type": "track",
+        "text": "02. Sickboyrari – Top"
+      },
+      {
+        "type": "track",
+        "text": "03. Sickboyrari – Move"
+      },
+      {
+        "type": "track",
+        "text": "04. Sickboyrari – Put On (Tali)"
+      },
+      {
+        "type": "track",
+        "text": "05. Sickboyrari – World Wide Shooters"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/5LfWy9NUzfClMukooJup0I",
+    "spotify_id": "5LfWy9NUzfClMukooJup0I",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=618075947",
+    "netease_id": "618075947",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "halosinthehills808",
+        "content": "Kray surviving through tha pandemic like tha yung soulja he is 🕊💚😷",
+        "likes": 325,
+        "source": "YouTube",
+        "content_zh": "Kray像个年轻战士一样熬过了大流行 🕊💚😷"
+      },
+      {
+        "author": "unknownc00",
+        "content": "Black Kray music take me to another dimension where there ain’t nothing but white doves around me 😌🖤🕊",
+        "likes": 136,
+        "source": "YouTube",
+        "content_zh": "Black Kray的音乐带我去了另一个维度，那里除了身边的白鸽什么都没有 😌🖤🕊"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/mac-dre-young-black-brotha/",
+    "title": "Mac Dre - Young Black Brotha",
+    "artist": "Mac Dre",
+    "url": "https://hiphopa.net/2026/12/29/mac-dre-young-black-brotha/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T16:37:27+00:00",
+    "summary": "经典回顾 · 1993年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/41ba40731cdc2cedd4fe5fb77df50946/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Mac Dre – Young Black Brotha",
+      "genre": "Rap | Hip-Hop",
+      "year": "1993",
+      "artist": "Mac Dre",
+      "featuring": "Ray Luv, Mac Mall, The Mac",
+      "duration": "01:14:35"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Mac Dre – 2 Hard 4 the Fuckin’ Radio"
+      },
+      {
+        "type": "track",
+        "text": "02. Mac Dre – All Damn Day"
+      },
+      {
+        "type": "track",
+        "text": "03. Mac Dre – 2 the Double R ‘Wit Coolio’"
+      },
+      {
+        "type": "track",
+        "text": "04. Mac Dre – On My Toes"
+      },
+      {
+        "type": "track",
+        "text": "05. Mac Dre – Get Some Get Right"
+      },
+      {
+        "type": "track",
+        "text": "06. Mac Dre – Young Playah"
+      },
+      {
+        "type": "track",
+        "text": "07. Mac Dre – California Livin’"
+      },
+      {
+        "type": "track",
+        "text": "08. Mac Dre – This Is the Mac"
+      },
+      {
+        "type": "track",
+        "text": "09. Mac Dre – I’m n Motion"
+      },
+      {
+        "type": "track",
+        "text": "10. Mac Dre – Nothin’ Correctable – Interlude"
+      },
+      {
+        "type": "track",
+        "text": "11. Mac Dre – They Don’t Understand (feat. Ray Luv)"
+      },
+      {
+        "type": "track",
+        "text": "12. Mac Dre – Young Black Brotha"
+      },
+      {
+        "type": "track",
+        "text": "13. Mac Dre – The Romp Y’all"
+      },
+      {
+        "type": "track",
+        "text": "14. Mac Dre – My Chevy (feat. Mac Mall)"
+      },
+      {
+        "type": "track",
+        "text": "15. Mac Dre – The M.A.C. & Mac Dre (feat. The Mac)"
+      },
+      {
+        "type": "track",
+        "text": "16. Mac Dre – Young Mac Dre"
+      },
+      {
+        "type": "track",
+        "text": "17. Mac Dre – Much Love 4 the Mac"
+      },
+      {
+        "type": "track",
+        "text": "18. Mac Dre – Gift 2 Gab"
+      },
+      {
+        "type": "track",
+        "text": "19. Mac Dre – A Piece from Khayree"
+      },
+      {
+        "type": "track",
+        "text": "20. Mac Dre – You Still Punk Police"
+      },
+      {
+        "type": "track",
+        "text": "21. Mac Dre – Out the Water – Interlude"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/5hmltrWFcExTmq2rx8j0C9",
+    "spotify_id": "5hmltrWFcExTmq2rx8j0C9",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=162943064",
+    "netease_id": "162943064",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/51-june-never-ending-run/",
+    "title": "51 June - Never Ending Run",
+    "artist": "51 June",
+    "url": "https://hiphopa.net/2026/12/29/51-june-never-ending-run/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T16:36:29+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/ef0d92c8ee3e585e6e7f24a5e818ca5e/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "51 June – Never Ending Run",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "51 June",
+      "duration": "00:46:07"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. 51 June – Intro"
+      },
+      {
+        "type": "track",
+        "text": "02. 51 June – Like Scripture"
+      },
+      {
+        "type": "track",
+        "text": "03. 51 June – ON YOU BAD"
+      },
+      {
+        "type": "track",
+        "text": "04. 51 June – Have You Ever"
+      },
+      {
+        "type": "track",
+        "text": "05. 51 June – Dream Won’t Die"
+      },
+      {
+        "type": "track",
+        "text": "06. 51 June – Kuwait"
+      },
+      {
+        "type": "track",
+        "text": "07. 51 June – Magic"
+      },
+      {
+        "type": "track",
+        "text": "08. 51 June – Pretty & Paid"
+      },
+      {
+        "type": "track",
+        "text": "09. 51 June – Personal"
+      },
+      {
+        "type": "track",
+        "text": "10. 51 June – AT MY LOWEST"
+      },
+      {
+        "type": "track",
+        "text": "11. 51 June – Call from Juan"
+      },
+      {
+        "type": "track",
+        "text": "12. 51 June – Rack$ Out"
+      },
+      {
+        "type": "track",
+        "text": "13. 51 June – Soft Notes"
+      },
+      {
+        "type": "track",
+        "text": "14. 51 June – Word 2 Wayne"
+      },
+      {
+        "type": "track",
+        "text": "15. 51 June – Your Song"
+      },
+      {
+        "type": "track",
+        "text": "16. 51 June – What Happened"
+      },
+      {
+        "type": "track",
+        "text": "17. 51 June – Paper Got Different"
+      },
+      {
+        "type": "track",
+        "text": "18. 51 June – Frank Nitty (Outro)"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/26iFVVDnJV2vDSqKC9qEQm",
+    "spotify_id": "26iFVVDnJV2vDSqKC9qEQm",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=415690568",
+    "netease_id": "415690568",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "Currybetterthanlebron30",
+        "content": "The Gainer Way is the only way. Dropping off your flowers early 💐another masterpiece We gotta give June his flowers for real the consistency is crazy 💐🐐🏁",
+        "likes": 26,
+        "source": "YouTube",
+        "content_zh": "The Gainer Way 才是唯一的出路。提前送上你们的赞誉吧 💐又是一部杰作，我们真的得好好给 June 点赞，这持续发力的状态太疯狂了 💐🐐🏁"
+      },
+      {
+        "author": "MrMakeItPassGo",
+        "content": "Bruh you give me that 90’s energy and early 2000’s flow. You pure as gold ,respect 💪🏾🤞🏾💪🏾",
+        "likes": 14,
+        "source": "YouTube",
+        "content_zh": "兄弟，你这首给我的感觉太像 90 年代和 2000 年代初的 flow 了。你太纯粹了，respect 💪🏾🤞🏾💪🏾"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/iyrus-young-stoner/",
+    "title": "Iyrus - Young Stoner [+Deluxe]",
+    "artist": "Iyrus",
+    "url": "https://hiphopa.net/2026/12/29/iyrus-young-stoner/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T16:35:21+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/f527dbff073ca648150cc16f768a9608/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Deluxe",
+    "tags": [
+      "Deluxe"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Iyrus – Young Stoner",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Iyrus",
+      "featuring": "Young Thug, Pz’ & Tezzus, Diamond etc…",
+      "duration": "00:36:02"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Iyrus – Blikk Em"
+      },
+      {
+        "type": "track",
+        "text": "02. Iyrus – Starborn"
+      },
+      {
+        "type": "track",
+        "text": "03. Iyrus – Paris"
+      },
+      {
+        "type": "track",
+        "text": "04. Iyrus & Sk8star – New Wave"
+      },
+      {
+        "type": "track",
+        "text": "05. Iyrus – Water"
+      },
+      {
+        "type": "track",
+        "text": "06. Iyrus – ILY"
+      },
+      {
+        "type": "track",
+        "text": "07. Iyrus, Pz’ & Tezzus – Best Friend"
+      },
+      {
+        "type": "track",
+        "text": "08. Iyrus – Risk2GetRich"
+      },
+      {
+        "type": "track",
+        "text": "09. Iyrus & Diamond- – Blood Sweat n Tears"
+      },
+      {
+        "type": "track",
+        "text": "10. Iyrus – Higher"
+      },
+      {
+        "type": "track",
+        "text": "11. Iyrus – Heartbroken Story"
+      },
+      {
+        "type": "track",
+        "text": "12. Iyrus & Pz’ – Try"
+      },
+      {
+        "type": "track",
+        "text": "13. Iyrus – Show Off"
+      },
+      {
+        "type": "track",
+        "text": "14. Iyrus & Young Thug – Live Yo Dreams"
+      },
+      {
+        "type": "track",
+        "text": "15. Iyrus – Thot in Summer"
+      },
+      {
+        "type": "track",
+        "text": "16. Iyrus – Hermes Sandal"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/4TpRTZDVlu80SskvW69vc5",
+    "spotify_id": "4TpRTZDVlu80SskvW69vc5",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=617032115",
+    "netease_id": "617032115",
+    "netease_checked": true,
+    "overseas_reviews_checked": true,
+    "cover_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/nine-vicious-merry-christmas/",
+    "title": "Nine Vicious - Merry Christmas",
+    "artist": "Nine Vicious",
+    "url": "https://hiphopa.net/2026/12/29/nine-vicious-merry-christmas/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T16:32:53+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/911f1642774fc9312228afc342dee875/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Nine Vicious – Merry Christmas",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Nine Vicious",
+      "duration": "00:08:19"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Nine Vicious – In Love With Quagen"
+      },
+      {
+        "type": "track",
+        "text": "02. Nine Vicious – Malitia"
+      },
+      {
+        "type": "track",
+        "text": "03. Nine Vicious – 7.62"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/70Uvjgh2LS25NhhbMesEZg",
+    "spotify_id": "70Uvjgh2LS25NhhbMesEZg",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=618036481",
+    "netease_id": "618036481",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "VulKaaz",
+        "content": "Now to get this to play everywhere instead of that insufferable Mariah Carey song",
+        "likes": 34,
+        "source": "YouTube",
+        "content_zh": "现在要想办法让这首歌到处播放，而不是那首烦人的玛丽·凯莉歌曲"
+      },
+      {
+        "author": "PowersofHorror",
+        "content": "I haven't stopped listening to the album, it's on repeat",
+        "likes": 2,
+        "source": "YouTube",
+        "content_zh": "这张专辑我一直听个不停，开启了单曲循环"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/29/krayzie-bone-thug-without-a-cause/",
+    "title": "Krayzie Bone - Thug Without A Cause",
+    "artist": "Krayzie Bone",
+    "url": "https://hiphopa.net/2026/12/29/krayzie-bone-thug-without-a-cause/",
+    "source": "HipHopa",
+    "published_at": "2026-12-29T16:31:11+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/43ecad7b36f059e35bd1f7f59590706f/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Krayzie Bone – Thug Without A Cause",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Krayzie Bone",
+      "featuring": "Wishbone, Thin C & Keef G, Layzie Bone & Big Caz etc…",
+      "duration": "00:21:32"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Krayzie Bone – Murder Murder"
+      },
+      {
+        "type": "track",
+        "text": "02. Krayzie Bone – Say My Name (feat. Thugline Soldiers)"
+      },
+      {
+        "type": "track",
+        "text": "03. Krayzie Bone – Let It Burn (feat. Wishbone, Thin C & Keef G)"
+      },
+      {
+        "type": "track",
+        "text": "04. Krayzie Bone – Smoke One More"
+      },
+      {
+        "type": "track",
+        "text": "05. Krayzie Bone – Fly The Coup (feat. Layzie Bone & Big Caz)"
+      },
+      {
+        "type": "track",
+        "text": "06. Krayzie Bone – Chedda (feat. Big Caz & LV)"
+      },
+      {
+        "type": "track",
+        "text": "07. Krayzie Bone – My Crew"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/6osZ2YPpkZrsF66ytAJnhL",
+    "spotify_id": "6osZ2YPpkZrsF66ytAJnhL",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=617899986",
+    "netease_id": "617899986",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "jerrydandridgefalcon2932",
+        "content": "I was 14 when i first listen to this Album its definitely Unrated 🤐 im 34 now i still get them chills from this song😱 😂😂",
+        "likes": 118,
+        "source": "YouTube",
+        "content_zh": "我第一次听这张专辑时才 14 岁，它绝对被低估了 🤐 现在我 34 岁了，听这首歌还是会起鸡皮疙瘩😱 😂😂"
+      },
+      {
+        "author": "chadeee",
+        "content": "This shits so hard, even 20+ years later. Listening today made me wonder if Kendrick was a fan of this album/song.... He does some of this stacking vocals type stuff some times.... This album is so underrated",
+        "likes": 8,
+        "source": "YouTube",
+        "content_zh": "这首太炸了，二十多年后听依然如此。今天听的时候我在想 Kendrick 是不是也是这张专辑/这首歌的粉丝……他有时也会搞这种人声堆叠的技巧……这张专辑真的被严重低估了"
+      }
+    ],
     "overseas_reviews_checked": true
   },
   {
@@ -10866,108 +12066,6 @@
       }
     ],
     "overseas_reviews_checked": true,
-    "cover_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/23/2pac-makaveli-returns-bootleg-set-vol-1/",
-    "title": "2Pac - Makaveli Returns: Bootleg Set Vol. 1",
-    "artist": "2Pac",
-    "url": "https://hiphopa.net/2026/12/23/2pac-makaveli-returns-bootleg-set-vol-1/",
-    "source": "HipHopa",
-    "published_at": "2026-12-23T12:05:15+00:00",
-    "summary": "经典回顾 · 2004年",
-    "image": "https://hiphopa.net/wp-content/uploads/2026/08/2-e1785779481337.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "2Pac – Makaveli Returns: Bootleg Set Vol. 1",
-      "genre": "Rap | Hip-Hop",
-      "year": "2004",
-      "artist": "2Pac",
-      "featuring": "Too Short, Ant Banks, Snoop and Greg Nyce, Buckshot etc…",
-      "duration": "01:15:01"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Makaveli – Intro ft. Daz"
-      },
-      {
-        "type": "track",
-        "text": "02. Makaveli – The Realest Killas (Street)"
-      },
-      {
-        "type": "track",
-        "text": "03. Makaveli – Big Time"
-      },
-      {
-        "type": "track",
-        "text": "04. Makaveli – 2 live and die in LA (Radio -"
-      },
-      {
-        "type": "track",
-        "text": "05. Makaveli – I ain’t mad at cha (Radio – Different Lyrics)"
-      },
-      {
-        "type": "track",
-        "text": "06. Makaveli – 4 my Niggaz"
-      },
-      {
-        "type": "track",
-        "text": "07. Makaveli – 4 the Hustlaz ft. Too Short, Ant Banks"
-      },
-      {
-        "type": "track",
-        "text": "08. Makaveli – Ain’t died in Vain ft. Outlawz (2pac Tribute)"
-      },
-      {
-        "type": "track",
-        "text": "09. Makaveli – All out"
-      },
-      {
-        "type": "track",
-        "text": "10. Makaveli – Are you still down ft. Jon B"
-      },
-      {
-        "type": "track",
-        "text": "11. Makaveli – Be the Realist ft. BIG, Trapp"
-      },
-      {
-        "type": "track",
-        "text": "12. Makaveli – Big bad Lady ft. Lady of Rage"
-      },
-      {
-        "type": "track",
-        "text": "13. Makaveli – Bitches ft. Snoop and Greg Nyce"
-      },
-      {
-        "type": "track",
-        "text": "14. Makaveli – Borthers at Arms ft. Buckshot"
-      },
-      {
-        "type": "track",
-        "text": "15. Makaveli – Call it what you want ft. Above The Law"
-      },
-      {
-        "type": "track",
-        "text": "16. Makaveli – Dedication (2Pac Tribute)"
-      },
-      {
-        "type": "track",
-        "text": "17. Makaveli – Playaz Dedication ft. Rappin’ 4 Tay"
-      }
-    ],
-    "detail_fetched": true,
-    "apple_music_checked": true,
-    "apple_music_checked_v2": true,
-    "overseas_reviews_checked": true,
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_checked": true,
     "cover_checked": true
   },
   {
