@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin-700-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="./admin.css?v=20261229c" />
+  <link rel="stylesheet" href="./admin.css?v=20261229e" />
 </head>
 <body>
   <!-- Sticky Admin Topbar -->
@@ -148,6 +148,7 @@
             <option value="flash">实时X</option>
             <option value="releases">音乐分享</option>
             <option value="reviews">乐评解析</option>
+            <option value="concerts">演出信息（巡演/音乐节）</option>
           </select>
         </label>
 
@@ -194,9 +195,92 @@
       </div>
 
       <label class="editor-field">
-        <span>原文 / 参考链接（编辑抓取文章时不可修改；原创内容可选填）</span>
+        <span>原文 / 购票链接（编辑抓取条目时不可修改；原创或补录演出请填官方票务页）</span>
         <input id="cmsSourceUrl" name="sourceUrl" type="url" maxlength="1024" class="editor-input" placeholder="https://..." />
       </label>
+
+      <div id="cmsConcertFields" class="editor-concert-box is-hidden" aria-label="演出专属信息">
+        <div class="editor-concert-head">
+          <span>演出专属信息（仅「演出信息」频道生效）</span>
+          <span class="editor-concert-hint">自动同步至演出列表与详情抽屉</span>
+        </div>
+
+        <div class="editor-concert-grid-3">
+          <label class="editor-field">
+            <span>领衔艺人 / 组合</span>
+            <input id="cmsConcertArtist" type="text" maxlength="80" class="editor-input" placeholder="如：满舒克 / Kendrick Lamar" />
+          </label>
+          <label class="editor-field">
+            <span>所属区域</span>
+            <select id="cmsConcertRegion" class="editor-input">
+              <option value="CN">中国（CN）</option>
+              <option value="ASIA">亚太 / 其他（ASIA）</option>
+              <option value="US">北美（US）</option>
+              <option value="UK">英国（UK）</option>
+              <option value="EU">欧洲大陆（EU）</option>
+            </select>
+          </label>
+          <label class="editor-field">
+            <span>城市</span>
+            <input id="cmsConcertCity" type="text" maxlength="60" class="editor-input" placeholder="如：上海 / 北京 / 东京 / 洛杉矶" />
+          </label>
+        </div>
+
+        <div class="editor-concert-grid-3">
+          <label class="editor-field">
+            <span>演出日期</span>
+            <input id="cmsConcertDate" type="date" class="editor-input" />
+          </label>
+          <label class="editor-field">
+            <span>结束日期（多日音乐节选填）</span>
+            <input id="cmsConcertEndDate" type="date" class="editor-input" />
+          </label>
+          <label class="editor-field">
+            <span>开演时间（当地时间）</span>
+            <input id="cmsConcertTime" type="time" class="editor-input" value="19:30" />
+          </label>
+        </div>
+
+        <div class="editor-concert-grid-3">
+          <label class="editor-field">
+            <span>演出场馆</span>
+            <input id="cmsConcertVenue" type="text" maxlength="100" class="editor-input" placeholder="如：MAO Livehouse / 梅赛德斯奔驰文化中心" />
+          </label>
+          <label class="editor-field">
+            <span>演出类型</span>
+            <select id="cmsConcertType" class="editor-input">
+              <option value="tour">巡演 / 专场</option>
+              <option value="festival">大型音乐节</option>
+              <option value="club">Livehouse / Club</option>
+            </select>
+          </label>
+          <label class="editor-field">
+            <span>售票状态</span>
+            <select id="cmsConcertStatus" class="editor-input">
+              <option value="onsale">在售</option>
+              <option value="low">余票紧张</option>
+              <option value="presale">即将开票</option>
+              <option value="soldout">已售罄</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="editor-row-2">
+          <label class="editor-field">
+            <span>参考票价（选填）</span>
+            <input id="cmsConcertPrice" type="text" maxlength="60" class="editor-input" placeholder="如：¥280–¥680 或 $89–$249" />
+          </label>
+          <label class="editor-field">
+            <span>特邀嘉宾 / 阵容补充（选填）</span>
+            <input id="cmsConcertSupport" type="text" maxlength="120" class="editor-input" placeholder="如：法老、艾热、小精灵 等" />
+          </label>
+        </div>
+
+        <label class="editor-field">
+          <span>场馆说明与交通建议（选填）</span>
+          <input id="cmsConcertVenueNote" type="text" maxlength="200" class="editor-input" placeholder="如：地铁 8 号线中华艺术宫站直达，建议提前 45 分钟检票入场" />
+        </label>
+      </div>
 
       <div class="editor-field rich-editor-box">
         <div class="editor-label-row rich-editor-head">
@@ -372,6 +456,6 @@
     </form>
   </div>
 
-  <script type="module" src="./admin.js?v=20261229c"></script>
+  <script type="module" src="./admin.js?v=20261229e"></script>
 </body>
 </html>

@@ -25,6 +25,7 @@ const CHANNELS = {
   flash: { label: '实时X', commentType: 'flash' },
   releases: { label: '音乐分享', commentType: 'release' },
   reviews: { label: '乐评解析', commentType: 'review' },
+  concerts: { label: '演出信息', commentType: 'news' },
 };
 const COMMENT_CHANNEL_LABELS = {
   news: '官方资讯',
@@ -52,7 +53,7 @@ const state = {
   isAdmin: false,
   loading: true,
   activeView: 'overview', // 'overview' | 'content' | 'users' | 'comments'
-  scraped: { news: [], flash: [], releases: [], reviews: [] },
+  scraped: { news: [], flash: [], releases: [], reviews: [], concerts: [] },
   cmsItems: [],
   users: [],
   comments: [],
@@ -385,20 +386,147 @@ function renderCmsInlineRichText(text) {
 }
 
 const DELETED_TAG = '__deleted__';
+const CONCERT_TAG = '__concert__';
+const CONCERT_META_RE = /^<!--cms-concert:(\{[^\n]{2,1400}\})-->\s*/;
 
 function isCmsDocDeleted(docItem) {
   return Boolean(docItem && docItem.hidden === true && Array.isArray(docItem.tags) && docItem.tags.includes(DELETED_TAG));
 }
 
+function isCmsDocConcert(docItem) {
+  return Boolean(docItem && Array.isArray(docItem.tags) && docItem.tags.includes(CONCERT_TAG));
+}
+
+function logicalChannelOf(docItem) {
+  if (isCmsDocConcert(docItem)) return 'concerts';
+  return docItem?.channel || 'news';
+}
+
+function storageChannelOf(ch) {
+  return ch === 'concerts' ? 'news' : ch;
+}
+
 function visibleTagsOf(tags) {
-  return (Array.isArray(tags) ? tags : []).filter((t) => t && t !== DELETED_TAG);
+  return (Array.isArray(tags) ? tags : []).filter((t) => t && t !== DELETED_TAG && t !== CONCERT_TAG);
+}
+
+function buildFirestoreTags(logicalCh, userTags = [], { deleted = false } = {}) {
+  const out = [];
+  if (logicalCh === 'concerts') out.push(CONCERT_TAG);
+  if (deleted) {
+    out.push(DELETED_TAG);
+    return out;
+  }
+  const seen = new Set(out);
+  for (const raw of Array.isArray(userTags) ? userTags : []) {
+    const clean = String(raw || '').trim().slice(0, 32);
+    if (!clean || clean === DELETED_TAG || clean === CONCERT_TAG || seen.has(clean)) continue;
+    seen.add(clean);
+    out.push(clean);
+    if (out.length >= 10) break;
+  }
+  return out;
+}
+
+function splitConcertMetaHeader(rawBody) {
+  const s = String(rawBody || '');
+  const m = s.match(CONCERT_META_RE);
+  if (!m) return { meta: {}, rest: s };
+  let parsed = {};
+  try {
+    const obj = JSON.parse(m[1]);
+    if (obj && typeof obj === 'object') parsed = obj;
+  } catch {
+    parsed = {};
+  }
+  return { meta: parsed, rest: s.slice(m[0].length) };
+}
+
+function sanitizeConcertMeta(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {};
+  const region = ['CN', 'US', 'UK', 'EU', 'ASIA'].includes(src.region) ? src.region : 'CN';
+  const type = ['tour', 'festival', 'club'].includes(src.type) ? src.type : 'tour';
+  const status = ['onsale', 'low', 'presale', 'soldout'].includes(src.status) ? src.status : 'onsale';
+  const clean = {
+    artist: String(src.artist || '').trim().slice(0, 80),
+    region,
+    city: String(src.city || '').trim().slice(0, 60),
+    date: /^\d{4}-\d{2}-\d{2}$/.test(String(src.date || '').trim()) ? String(src.date).trim() : '',
+    end_date: /^\d{4}-\d{2}-\d{2}$/.test(String(src.end_date || '').trim()) ? String(src.end_date).trim() : '',
+    time: /^\d{2}:\d{2}$/.test(String(src.time || '').trim()) ? String(src.time).trim() : '',
+    venue: String(src.venue || '').trim().slice(0, 100),
+    type,
+    status,
+    price_range: String(src.price_range || '').trim().slice(0, 60),
+    support: String(src.support || '').trim().slice(0, 120),
+    venue_note: String(src.venue_note || '').trim().slice(0, 200),
+  };
+  const compact = {};
+  for (const [k, v] of Object.entries(clean)) {
+    if (v) compact[k] = v;
+  }
+  return compact;
+}
+
+function composeConcertMetaHeader(meta) {
+  const compact = sanitizeConcertMeta(meta);
+  if (!Object.keys(compact).length) return '';
+  const json = JSON.stringify(compact);
+  if (json.length > 1380) {
+    delete compact.venue_note;
+    delete compact.support;
+  }
+  return `<!--cms-concert:${JSON.stringify(compact)}-->`;
+}
+
+function setConcertFieldsVisible(visible) {
+  const box = document.getElementById('cmsConcertFields');
+  if (box) box.classList.toggle('is-hidden', !visible);
+}
+
+function populateConcertFields(meta = {}) {
+  const m = meta && typeof meta === 'object' ? meta : {};
+  const setVal = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.value = val ?? '';
+  };
+  setVal('cmsConcertArtist', m.artist || '');
+  setVal('cmsConcertRegion', ['CN', 'US', 'UK', 'EU', 'ASIA'].includes(m.region) ? m.region : 'CN');
+  setVal('cmsConcertCity', m.city || '');
+  setVal('cmsConcertDate', /^\d{4}-\d{2}-\d{2}$/.test(m.date || '') ? m.date : '');
+  setVal('cmsConcertEndDate', /^\d{4}-\d{2}-\d{2}$/.test(m.end_date || '') ? m.end_date : '');
+  setVal('cmsConcertTime', /^\d{2}:\d{2}$/.test(m.time || '') ? m.time : '19:30');
+  setVal('cmsConcertVenue', m.venue || '');
+  setVal('cmsConcertType', ['tour', 'festival', 'club'].includes(m.type) ? m.type : 'tour');
+  setVal('cmsConcertStatus', ['onsale', 'low', 'presale', 'soldout'].includes(m.status) ? m.status : 'onsale');
+  setVal('cmsConcertPrice', m.price_range || '');
+  setVal('cmsConcertSupport', m.support || '');
+  setVal('cmsConcertVenueNote', m.venue_note || '');
+}
+
+function readConcertFieldsFromForm() {
+  const val = (id) => String(document.getElementById(id)?.value || '').trim();
+  return sanitizeConcertMeta({
+    artist: val('cmsConcertArtist'),
+    region: val('cmsConcertRegion'),
+    city: val('cmsConcertCity'),
+    date: val('cmsConcertDate'),
+    end_date: val('cmsConcertEndDate'),
+    time: val('cmsConcertTime'),
+    venue: val('cmsConcertVenue'),
+    type: val('cmsConcertType'),
+    status: val('cmsConcertStatus'),
+    price_range: val('cmsConcertPrice'),
+    support: val('cmsConcertSupport'),
+    venue_note: val('cmsConcertVenueNote'),
+  });
 }
 
 function getDeletedKeySet() {
   const set = new Set();
   for (const c of state.cmsItems) {
     if (c.mode === 'override' && c.sourceUrl && isCmsDocDeleted(c)) {
-      set.add(`${c.channel}::${c.sourceUrl}`);
+      set.add(`${logicalChannelOf(c)}::${c.sourceUrl}`);
     }
   }
   return set;
@@ -417,7 +545,7 @@ function parseTagsInput(raw) {
   return String(raw || '')
     .split(/[,，、#]+/)
     .map((t) => t.trim().slice(0, 32))
-    .filter((t) => t && t !== DELETED_TAG)
+    .filter((t) => t && t !== DELETED_TAG && t !== CONCERT_TAG)
     .slice(0, 10);
 }
 
@@ -482,6 +610,25 @@ async function loadJsonSafe(path) {
   }
 }
 
+async function loadConcertsJsonSafe(path) {
+  try {
+    const resp = await fetch(`${path}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!resp.ok) return [];
+    const data = await resp.json();
+    const list = Array.isArray(data?.items) ? data.items : Array.isArray(data) ? data : [];
+    return list
+      .filter((i) => i && i.url)
+      .map((item) => ({
+        ...item,
+        summary: item.subtitle || [item.city, item.venue, item.date].filter(Boolean).join(' · '),
+        published_at: item.date ? `${item.date}T${item.time || '19:30'}:00` : '',
+        tags: [item.region, item.city, item.type_label].filter(Boolean),
+      }));
+  } catch {
+    return [];
+  }
+}
+
 async function loadAllAdminData({ silent = false } = {}) {
   if (!state.isAdmin || !db) return;
   const syncBtn = document.getElementById('adminSyncBtn');
@@ -491,11 +638,12 @@ async function loadAllAdminData({ silent = false } = {}) {
   }
 
   try {
-    const [news, flash, releases, reviews, cmsSnap, usersSnap, privSnap, commentsSnap] = await Promise.all([
+    const [news, flash, releases, reviews, concerts, cmsSnap, usersSnap, privSnap, commentsSnap] = await Promise.all([
       loadJsonSafe('./data/news.json'),
       loadJsonSafe('./data/flash.json'),
       loadJsonSafe('./data/releases.json'),
       loadJsonSafe('./data/reviews.json'),
+      loadConcertsJsonSafe('./data/concerts.json'),
       getDocs(query(collection(db, 'cms_items'), limit(500))),
       getDocs(query(collection(db, 'users'), limit(200))),
       getDocs(query(collection(db, 'users_private'), limit(200))),
@@ -507,6 +655,7 @@ async function loadAllAdminData({ silent = false } = {}) {
       flash: flash.filter((i) => i && i.url),
       releases: releases.filter((i) => i && i.url),
       reviews: reviews.filter((i) => i && i.url),
+      concerts,
     };
 
     const cmsItems = cmsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -547,6 +696,7 @@ function updateSidebarBadges() {
     countActiveScraped('flash', deletedKeys) +
     countActiveScraped('releases', deletedKeys) +
     countActiveScraped('reviews', deletedKeys) +
+    countActiveScraped('concerts', deletedKeys) +
     state.cmsItems.filter((x) => x.mode === 'custom' && !isCmsDocDeleted(x)).length;
   const cEl = document.getElementById('navBadgeContent');
   const uEl = document.getElementById('navBadgeUsers');
@@ -625,7 +775,8 @@ function renderOverviewView(root) {
   const activeFlash = countActiveScraped('flash', deletedKeys);
   const activeReleases = countActiveScraped('releases', deletedKeys);
   const activeReviews = countActiveScraped('reviews', deletedKeys);
-  const scrapedTotal = activeNews + activeFlash + activeReleases + activeReviews;
+  const activeConcerts = countActiveScraped('concerts', deletedKeys);
+  const scrapedTotal = activeNews + activeFlash + activeReleases + activeReviews + activeConcerts;
   const customCount = state.cmsItems.filter((c) => c.mode === 'custom' && c.published && !isCmsDocDeleted(c)).length;
   const draftCount = state.cmsItems.filter((c) => !c.published && !isCmsDocDeleted(c)).length;
   const overrideCount = state.cmsItems.filter((c) => c.mode === 'override' && !c.hidden && !isCmsDocDeleted(c)).length;
@@ -661,7 +812,7 @@ function renderOverviewView(root) {
       <article class="kpi-card">
         <div class="kpi-label">抓取源全站条目</div>
         <div class="kpi-value">${scrapedTotal}</div>
-        <div class="kpi-sub">资讯 ${activeNews} · X推 ${activeFlash} · 音乐 ${activeReleases} · 乐评 ${activeReviews}</div>
+        <div class="kpi-sub">资讯 ${activeNews} · X推 ${activeFlash} · 音乐 ${activeReleases} · 乐评 ${activeReviews} · 演出 ${activeConcerts}</div>
       </article>
       <article class="kpi-card">
         <div class="kpi-label">后台编辑与原创</div>
@@ -780,7 +931,7 @@ function buildMergedContentRows(channelFilter) {
   const overrideMap = new Map();
   for (const docItem of state.cmsItems) {
     if (docItem.mode === 'override' && docItem.sourceUrl) {
-      overrideMap.set(`${docItem.channel}::${docItem.sourceUrl}`, docItem);
+      overrideMap.set(`${logicalChannelOf(docItem)}::${docItem.sourceUrl}`, docItem);
     }
   }
 
@@ -791,7 +942,7 @@ function buildMergedContentRows(channelFilter) {
       rows.push({
         rowKey: c.id,
         kind: c.mode,
-        channel: c.channel,
+        channel: logicalChannelOf(c),
         cmsDoc: c,
         scrapedItem: null,
         title: c.title || '(无标题)',
@@ -817,8 +968,13 @@ function buildMergedContentRows(channelFilter) {
   for (const ch of channelsToInclude) {
     // 1) Custom CMS posts for this channel
     for (const c of state.cmsItems) {
-      if (c.mode !== 'custom' || c.channel !== ch) continue;
+      if (c.mode !== 'custom' || logicalChannelOf(c) !== ch) continue;
       const deleted = isCmsDocDeleted(c);
+      const concertMeta = ch === 'concerts' ? splitConcertMetaHeader(c.bodyText).meta : null;
+      const effectivePubAt =
+        ch === 'concerts' && concertMeta?.date
+          ? `${concertMeta.date}T${concertMeta.time || '19:30'}:00`
+          : c.publishedAt || '';
       rows.push({
         rowKey: c.id,
         kind: 'custom',
@@ -826,13 +982,15 @@ function buildMergedContentRows(channelFilter) {
         cmsDoc: c,
         scrapedItem: null,
         title: c.title || '(无标题)',
-        summary: c.summary || '',
+        summary:
+          c.summary ||
+          (concertMeta ? [concertMeta.artist, concertMeta.city, concertMeta.venue, concertMeta.date].filter(Boolean).join(' · ') : ''),
         source: c.source || 'DopeMusicCN 编辑部',
         image: c.image || '',
         tags: visibleTagsOf(c.tags),
         sourceUrl: c.sourceUrl || '',
-        publishedAt: c.publishedAt || '',
-        sortMs: timestampToMs(c.publishedAt || c.createdAt),
+        publishedAt: effectivePubAt,
+        sortMs: timestampToMs(effectivePubAt || c.createdAt),
         pinned: Boolean(c.pinned),
         hidden: Boolean(c.hidden),
         deleted,
@@ -875,7 +1033,11 @@ function buildMergedContentRows(channelFilter) {
     }
   }
 
-  rows.sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.sortMs - a.sortMs);
+  if (channelFilter === 'concerts') {
+    rows.sort((a, b) => Number(b.pinned) - Number(a.pinned) || (a.sortMs || Infinity) - (b.sortMs || Infinity));
+  } else {
+    rows.sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.sortMs - a.sortMs);
+  }
   return rows;
 }
 
@@ -896,7 +1058,8 @@ function renderContentView(root) {
       if (f.status === 'draft' && r.published !== false) return false;
     }
     if (qLow) {
-      const hay = `${r.title} ${r.summary} ${r.source} ${(r.tags || []).join(' ')} ${r.sourceUrl}`.toLowerCase();
+      const extra = r.scrapedItem ? `${r.scrapedItem.artist || ''} ${r.scrapedItem.city || ''} ${r.scrapedItem.venue || ''}` : '';
+      const hay = `${r.title} ${r.summary} ${r.source} ${extra} ${(r.tags || []).join(' ')} ${r.sourceUrl}`.toLowerCase();
       if (!hay.includes(qLow)) return false;
     }
     return true;
@@ -915,6 +1078,7 @@ function renderContentView(root) {
     { key: 'flash', label: `实时X (${countActiveScraped('flash', deletedKeys)})` },
     { key: 'releases', label: `音乐分享 (${countActiveScraped('releases', deletedKeys)})` },
     { key: 'reviews', label: `乐评解析 (${countActiveScraped('reviews', deletedKeys)})` },
+    { key: 'concerts', label: `演出信息 (${countActiveScraped('concerts', deletedKeys)})` },
     { key: 'cms_only', label: `仅看后台编辑 / 原创 (${activeCmsCount})` },
   ];
 
@@ -922,10 +1086,10 @@ function renderContentView(root) {
     <div class="view-header">
       <div>
         <h1 class="view-title">内容与新闻管理</h1>
-        <p class="view-subtitle">支持发布原创文章，以及对抓取的资讯、实时X与音乐条目进行编辑、置顶、隐藏、删除或还原</p>
+        <p class="view-subtitle">支持发布原创文章与补录亚洲/中国站演出，以及对抓取条目进行编辑、置顶、隐藏、删除或还原</p>
       </div>
       <div class="view-actions">
-        <button type="button" id="contentNewPostBtn" class="admin-primary-btn">＋ 发布原创内容</button>
+        <button type="button" id="contentNewPostBtn" class="admin-primary-btn">${f.channel === 'concerts' ? '＋ 补录 / 发布演出' : '＋ 发布原创内容'}</button>
       </div>
     </div>
 
@@ -1139,14 +1303,14 @@ async function quickToggleRowFlag(row, field) {
         return;
       }
       const payload = {
-        channel: row.channel,
+        channel: storageChannelOf(row.channel),
         mode: 'override',
         sourceUrl: srcUrl,
         title: String(row.title || '无标题').trim().slice(0, 220) || '无标题',
         summary: String(row.summary || '').trim().slice(0, 600),
         source: String(row.source || '').trim().slice(0, 80),
         image: sanitizeHttpsUrl(row.image || ''),
-        tags: (Array.isArray(row.tags) ? row.tags : []).map((t) => String(t).trim().slice(0, 32)).filter(Boolean).slice(0, 10),
+        tags: buildFirestoreTags(row.channel, row.tags),
         bodyText: '',
         hidden: field === 'hidden' ? nextVal : false,
         pinned: field === 'pinned' ? nextVal : false,
@@ -1194,7 +1358,7 @@ async function deleteCmsDoc(docId, confirmText, successText = '已删除后台�
 async function deleteContentRow(row) {
   if (!state.isAdmin || !db || !state.user || !row) return;
   if (row.kind === 'custom' && row.cmsDoc) {
-    await deleteCmsDoc(row.cmsDoc.id, '确认永久删除这篇原创文章吗？删除后无法恢复。', '已永久删除原创文章并同步至前台');
+    await deleteCmsDoc(row.cmsDoc.id, '确认永久删除这篇原创内容吗？删除后无法恢复。', '已永久删除原创内容并同步至前台');
     return;
   }
 
@@ -1203,12 +1367,13 @@ async function deleteContentRow(row) {
   }
 
   try {
+    const logicalCh = row.channel || logicalChannelOf(row.cmsDoc);
     if (row.cmsDoc) {
       const updates = {
         hidden: true,
         pinned: false,
         published: true,
-        tags: [DELETED_TAG],
+        tags: buildFirestoreTags(logicalCh, [], { deleted: true }),
         updatedBy: state.user.uid,
         updatedAt: serverTimestamp(),
       };
@@ -1220,16 +1385,16 @@ async function deleteContentRow(row) {
         setBanner('该条目缺少有效原始链接，无法执行删除。', 'error');
         return;
       }
-      const docId = makeOverrideDocId(row.channel, srcUrl);
+      const docId = makeOverrideDocId(logicalCh, srcUrl);
       const payload = {
-        channel: row.channel,
+        channel: storageChannelOf(logicalCh),
         mode: 'override',
         sourceUrl: srcUrl,
         title: String(row.title || row.scrapedItem?.title || '无标题').trim().slice(0, 220) || '无标题',
         summary: String(row.summary || row.scrapedItem?.summary || '').trim().slice(0, 600),
         source: String(row.source || row.scrapedItem?.source || '').trim().slice(0, 80),
         image: sanitizeHttpsUrl(row.image || row.scrapedItem?.image || ''),
-        tags: [DELETED_TAG],
+        tags: buildFirestoreTags(logicalCh, [], { deleted: true }),
         bodyText: '',
         hidden: true,
         pinned: false,
@@ -1259,7 +1424,8 @@ async function restoreDeletedRow(row) {
       await deleteDoc(doc(db, 'cms_items', row.cmsDoc.id));
       state.cmsItems = state.cmsItems.filter((c) => c.id !== row.cmsDoc.id);
     } else {
-      const cleanTags = visibleTagsOf(row.cmsDoc.tags);
+      const logicalCh = logicalChannelOf(row.cmsDoc);
+      const cleanTags = buildFirestoreTags(logicalCh, visibleTagsOf(row.cmsDoc.tags), { deleted: false });
       await updateDoc(doc(db, 'cms_items', row.cmsDoc.id), {
         hidden: false,
         tags: cleanTags,
@@ -2605,13 +2771,15 @@ function openCmsEditorDrawer({
   revertBtnLabel,
   canDelete,
 }) {
-  const parsedBody = splitCmsStyleHeader(values.bodyText || '');
+  const concertParsed = splitConcertMetaHeader(values.bodyText || '');
+  const parsedBody = splitCmsStyleHeader(concertParsed.rest);
+  const logicalChannel = values.channel || 'news';
   state.editor = {
     kind,
     docId,
     existingDoc,
     scrapedItem,
-    channel: values.channel || 'news',
+    channel: logicalChannel,
     docStyle: parsedBody.style,
     mode: 'visual',
     savedVisualRange: null,
@@ -2637,7 +2805,7 @@ function openCmsEditorDrawer({
   const delBtn = document.getElementById('cmsDeleteBtn');
   const revertBtn = document.getElementById('cmsDeleteOrRevertBtn');
 
-  chEl.value = values.channel || 'news';
+  chEl.value = logicalChannel;
   chEl.disabled = Boolean(channelLocked);
   srcEl.value = values.source || '';
   titleEl.value = values.title || '';
@@ -2647,6 +2815,10 @@ function openCmsEditorDrawer({
   pubAtEl.value = toDatetimeLocalValue(values.publishedAt || Date.now());
   srcUrlEl.value = values.sourceUrl || '';
   srcUrlEl.readOnly = Boolean(sourceUrlLocked);
+
+  const isConcert = logicalChannel === 'concerts';
+  setConcertFieldsVisible(isConcert);
+  populateConcertFields(values.concertMeta || concertParsed.meta || {});
 
   setEditorStyleControls(parsedBody.style);
   bodyEl.value = parsedBody.body;
@@ -2695,13 +2867,14 @@ function openCmsEditorDrawer({
 }
 
 function openCmsEditorForCustom(defaultChannel = 'news') {
+  const isConcert = defaultChannel === 'concerts';
   openCmsEditorDrawer({
     kind: 'custom',
     docId: null,
     existingDoc: null,
     scrapedItem: null,
-    modeTag: '原创发布',
-    heading: '发布原创内容',
+    modeTag: isConcert ? '演出补录' : '原创发布',
+    heading: isConcert ? '补录 / 发布演出信息' : '发布原创内容',
     channelLocked: false,
     sourceUrlLocked: false,
     revertBtnLabel: '',
@@ -2716,6 +2889,7 @@ function openCmsEditorForCustom(defaultChannel = 'news') {
       publishedAt: new Date().toISOString(),
       sourceUrl: '',
       bodyText: '',
+      concertMeta: isConcert ? { region: 'CN', type: 'tour', status: 'onsale', time: '19:30' } : {},
       published: true,
       pinned: false,
       hidden: false,
@@ -2724,19 +2898,21 @@ function openCmsEditorForCustom(defaultChannel = 'news') {
 }
 
 function openCmsEditorForExistingCustom(cmsDoc) {
+  const logicalCh = logicalChannelOf(cmsDoc);
+  const isConcert = logicalCh === 'concerts';
   openCmsEditorDrawer({
     kind: 'custom',
     docId: cmsDoc.id,
     existingDoc: cmsDoc,
     scrapedItem: null,
-    modeTag: '原创编辑',
-    heading: '编辑原创内容',
+    modeTag: isConcert ? '演出编辑' : '原创编辑',
+    heading: isConcert ? '编辑补录演出信息' : '编辑原创内容',
     channelLocked: true,
     sourceUrlLocked: true,
     revertBtnLabel: '',
     canDelete: true,
     values: {
-      channel: cmsDoc.channel,
+      channel: logicalCh,
       source: cmsDoc.source || '',
       title: cmsDoc.title || '',
       summary: cmsDoc.summary || '',
@@ -2753,12 +2929,32 @@ function openCmsEditorForExistingCustom(cmsDoc) {
 }
 
 function openCmsEditorForScraped(channel, scrapedItem, existingOverride) {
+  const isConcert = channel === 'concerts';
   const sourceUrl = existingOverride?.sourceUrl || scrapedItem?.url || '';
   const initialBody =
     existingOverride && existingOverride.bodyText
       ? existingOverride.bodyText
+      : isConcert
+      ? String(scrapedItem?.notes || '').trim()
       : extractBodyTextFromScraped(scrapedItem);
   const wasDeleted = isCmsDocDeleted(existingOverride);
+  const ovConcertMeta = existingOverride ? splitConcertMetaHeader(existingOverride.bodyText || '').meta : {};
+  const concertMeta = isConcert
+    ? {
+        artist: ovConcertMeta.artist || scrapedItem?.artist || '',
+        region: ovConcertMeta.region || scrapedItem?.region || 'CN',
+        city: ovConcertMeta.city || scrapedItem?.city || '',
+        date: ovConcertMeta.date || scrapedItem?.date || '',
+        end_date: ovConcertMeta.end_date || scrapedItem?.end_date || '',
+        time: ovConcertMeta.time || scrapedItem?.time || '19:30',
+        venue: ovConcertMeta.venue || scrapedItem?.venue || '',
+        type: ovConcertMeta.type || scrapedItem?.type || 'tour',
+        status: ovConcertMeta.status || scrapedItem?.status || 'onsale',
+        price_range: ovConcertMeta.price_range || scrapedItem?.price_range || '',
+        support: ovConcertMeta.support || scrapedItem?.support || '',
+        venue_note: ovConcertMeta.venue_note || scrapedItem?.venue_note || '',
+      }
+    : null;
 
   openCmsEditorDrawer({
     kind: 'override',
@@ -2766,7 +2962,7 @@ function openCmsEditorForScraped(channel, scrapedItem, existingOverride) {
     existingDoc: existingOverride || null,
     scrapedItem,
     modeTag: wasDeleted ? '已删除条目（保存即可恢复）' : existingOverride ? '修订抓取内容（已有覆盖）' : '修订抓取内容',
-    heading: '编辑新闻 / 资讯条目',
+    heading: isConcert ? '编辑演出信息' : '编辑新闻 / 资讯条目',
     channelLocked: true,
     sourceUrlLocked: true,
     revertBtnLabel: existingOverride ? '还原为原始抓取内容' : '',
@@ -2784,6 +2980,7 @@ function openCmsEditorForScraped(channel, scrapedItem, existingOverride) {
       publishedAt: existingOverride?.publishedAt || scrapedItem?.published_at || new Date().toISOString(),
       sourceUrl,
       bodyText: initialBody,
+      concertMeta,
       published: existingOverride ? existingOverride.published !== false : true,
       pinned: Boolean(existingOverride?.pinned),
       hidden: wasDeleted ? false : Boolean(existingOverride?.hidden),
@@ -2810,24 +3007,43 @@ async function handleCmsEditorSubmit(e) {
 
   const { kind, existingDoc } = state.editor;
   const channel = document.getElementById('cmsChannel').value;
+  const isConcert = channel === 'concerts';
   const source = document.getElementById('cmsSource').value.trim();
   const title = document.getElementById('cmsTitle').value.trim();
   const summary = document.getElementById('cmsSummary').value.trim();
   const rawImage = document.getElementById('cmsImage').value.trim();
-  const tags = parseTagsInput(document.getElementById('cmsTags').value);
+  const userTags = parseTagsInput(document.getElementById('cmsTags').value);
+  const tags = buildFirestoreTags(channel, userTags, { deleted: false });
   const publishedAt = fromDatetimeLocalValue(document.getElementById('cmsPublishedAt').value);
   const rawSourceUrl = document.getElementById('cmsSourceUrl').value.trim();
   if (state.editor.mode === 'visual') {
     syncVisualToTextarea();
   }
-  const bodyText = composeCmsBodyText(getCurrentEditorStyle(), document.getElementById('cmsBodyText').value);
+  const styledBody = composeCmsBodyText(getCurrentEditorStyle(), document.getElementById('cmsBodyText').value);
+  let bodyText = styledBody;
+  let concertMeta = null;
+  if (isConcert) {
+    concertMeta = readConcertFieldsFromForm();
+    const header = composeConcertMetaHeader(concertMeta);
+    bodyText = header ? (styledBody ? `${header}\n\n${styledBody}` : header) : styledBody;
+  }
   const published = document.getElementById('cmsPublished').checked;
   const pinned = document.getElementById('cmsPinned').checked;
   const hidden = document.getElementById('cmsHidden').checked;
 
   if (!hidden && (!title || title.length > 220)) {
-    setEditorAlert('请输入 1–220 字的有效文章标题。');
+    setEditorAlert(isConcert ? '请输入 1–220 字的有效演出标题。' : '请输入 1–220 字的有效文章标题。');
     return;
+  }
+  if (isConcert && kind === 'custom' && !hidden) {
+    if (!concertMeta?.artist) {
+      setEditorAlert('补录演出信息时请填写领衔艺人或组合名称。');
+      return;
+    }
+    if (!concertMeta?.date) {
+      setEditorAlert('补录演出信息时请选择演出日期。');
+      return;
+    }
   }
   if (summary.length > 600) {
     setEditorAlert('列表摘要最多 600 字。');
@@ -2842,7 +3058,7 @@ async function handleCmsEditorSubmit(e) {
     return;
   }
   if (rawSourceUrl && !sanitizeSourceUrl(rawSourceUrl)) {
-    setEditorAlert('原文参考链接必须是合法的 http:// 或 https:// 地址（或留空）。');
+    setEditorAlert('原文参考 / 购票链接必须是合法的 http:// 或 https:// 地址（或留空）。');
     return;
   }
   if (kind === 'override' && rawSourceUrl.length < 8) {
@@ -2885,7 +3101,7 @@ async function handleCmsEditorSubmit(e) {
       setBanner(published ? '已保存修改并实时同步至前台' : '已保存为后台草稿', 'ok');
     } else {
       const payload = {
-        channel,
+        channel: storageChannelOf(channel),
         mode: kind,
         sourceUrl: rawSourceUrl ? sanitizeSourceUrl(rawSourceUrl) : '',
         title,
@@ -2907,8 +3123,12 @@ async function handleCmsEditorSubmit(e) {
       setBanner(
         kind === 'custom'
           ? published
-            ? '原创内容已发布至前台站点'
-            : '原创内容已存入草稿箱'
+            ? isConcert
+              ? '演出信息已发布至前台「演出信息」页'
+              : '原创内容已发布至前台站点'
+            : '内容已存入草稿箱'
+          : isConcert
+          ? '演出修订已保存并实时同步至前台'
           : '文章修订已保存并实时同步至前台',
         'ok'
       );
@@ -3396,6 +3616,18 @@ function bindStaticEvents() {
   document.getElementById('cmsCancelBtn')?.addEventListener('click', closeCmsEditor);
   document.getElementById('cmsEditorOverlay')?.addEventListener('click', closeCmsEditor);
   document.getElementById('cmsEditorForm')?.addEventListener('submit', handleCmsEditorSubmit);
+  document.getElementById('cmsChannel')?.addEventListener('change', (e) => {
+    const ch = e.target.value;
+    if (state.editor) state.editor.channel = ch;
+    const isConcert = ch === 'concerts';
+    setConcertFieldsVisible(isConcert);
+    if (state.editor?.kind === 'custom' && !state.editor.existingDoc) {
+      const tagEl = document.getElementById('cmsEditorModeTag');
+      const titleEl = document.getElementById('cmsEditorTitle');
+      if (tagEl) tagEl.textContent = isConcert ? '演出补录' : '原创发布';
+      if (titleEl) titleEl.textContent = isConcert ? '补录 / 发布演出信息' : '发布原创内容';
+    }
+  });
   document.getElementById('cmsImage')?.addEventListener('input', (e) => updateImagePreview(e.target.value));
   document.getElementById('cmsClearCoverBtn')?.addEventListener('click', () => {
     const imgEl = document.getElementById('cmsImage');
@@ -3536,7 +3768,7 @@ function bindStaticEvents() {
     deleteContentRow({
       rowKey: docId,
       kind,
-      channel: channel || existingDoc?.channel || document.getElementById('cmsChannel')?.value || 'news',
+      channel: channel || (existingDoc ? logicalChannelOf(existingDoc) : '') || document.getElementById('cmsChannel')?.value || 'news',
       cmsDoc: existingDoc || null,
       scrapedItem: scrapedItem || null,
       sourceUrl: existingDoc?.sourceUrl || scrapedItem?.url || document.getElementById('cmsSourceUrl')?.value || '',

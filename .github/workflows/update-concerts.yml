@@ -1,0 +1,54 @@
+name: Update Concerts Data (24h)
+
+on:
+  schedule:
+    # Run once every 24 hours at 04:23 UTC (12:23 Beijing Time)
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-concerts-data
+  cancel-in-progress: false
+
+jobs:
+  fetch-concerts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch concerts & tour dates
+        env:
+          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+        run: python3 scripts/fetch_concerts.py
+
+      - name: Commit updated concerts.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/concerts.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto update concerts data"
+            if ! git pull --rebase -X theirs origin main; then
+              git rebase --abort || true
+              git fetch origin main
+              git reset --soft origin/main
+              git add data/concerts.json
+              if ! git diff --cached --quiet; then
+                git commit -m "chore: auto update concerts data"
+              fi
+            fi
+            git push
+          fi

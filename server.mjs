@@ -11,7 +11,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname);
 const PORT = Number(process.env.PORT || 8080);
 
-const LIVE_DATA_FILES = new Set(['news.json', 'flash.json', 'releases.json', 'reviews.json']);
+const LIVE_DATA_FILES = new Set(['news.json', 'flash.json', 'releases.json', 'reviews.json', 'concerts.json']);
 const RAW_DATA_BASE = 'https://raw.githubusercontent.com/cuixuemeng2019-prog/rap-hunt/main/data/';
 const DATA_CACHE_TTL_MS = 3 * 60 * 1000;
 const dataCache = new Map();
@@ -226,6 +226,14 @@ const ALLOWED_IMG_DOMAINS = [
   'revolt.tv',
   'aem.live',
   'hnhh.co',
+  'ticketm.net',
+  'ticketmaster.co.uk',
+  'ticketmaster.com',
+  'ticketmaster.eu',
+  'showstart.com',
+  'rollingloud.com',
+  'campingworldstadium.com',
+  'livenation.com',
 ];
 
 const IMG_CACHE_MAX_ENTRIES = 120;
@@ -936,6 +944,7 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/') pathname = '/index.html';
     if (pathname === '/auth' || pathname === '/login') pathname = '/auth.html';
     if (pathname === '/admin') pathname = '/admin.html';
+    if (pathname === '/concerts') pathname = '/concerts.html';
 
     const cleanRel = path.normalize(pathname).replace(/^(\.\.(\/|\\|$))+/, '').replace(/^[/\\]+/, '');
     if (!cleanRel || cleanRel.includes('\0')) {

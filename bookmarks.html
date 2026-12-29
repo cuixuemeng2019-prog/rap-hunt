@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/outfit-latin-800-normal.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin-700-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=20261229a" />
+  <link rel="stylesheet" href="./styles.css?v=20261229e" />
 </head>
 <body data-page="bookmarks">
   <header class="site-header">
@@ -40,6 +40,7 @@
           </a>
           <a href="./index.html#releases" class="nav-link">音乐分享</a>
           <a href="./index.html#reviews" class="nav-link">乐评解析</a>
+          <a href="./concerts.html" class="nav-link">演出信息</a>
           <a href="./bookmarks.html" class="nav-link is-active" aria-current="page">我的收藏</a>
         </nav>
       </div>
@@ -69,6 +70,7 @@
       <button type="button" class="filter-pill" data-bm-ch="flash">实时X</button>
       <button type="button" class="filter-pill" data-bm-ch="releases">音乐分享</button>
       <button type="button" class="filter-pill" data-bm-ch="reviews">乐评解析</button>
+      <button type="button" class="filter-pill" data-bm-ch="concerts">演出信息</button>
     </div>
 
     <section id="bmList" class="bookmarks-list" aria-live="polite">
@@ -87,6 +89,7 @@
         <a href="./flash.html">实时X</a>
         <a href="./index.html#releases">音乐分享</a>
         <a href="./index.html#reviews">乐评解析</a>
+        <a href="./concerts.html">演出信息</a>
         <a href="./bookmarks.html">我的收藏</a>
         <a href="./auth.html">登录 / 注册</a>
       </nav>
@@ -105,7 +108,7 @@
         localStorage.setItem('raphunt_theme', next);
       });
 
-      const CHANNEL_LABELS = { news: '官方资讯', flash: '实时X', releases: '音乐分享', reviews: '乐评解析' };
+      const CHANNEL_LABELS = { news: '官方资讯', flash: '实时X', releases: '音乐分享', reviews: '乐评解析', concerts: '演出信息' };
       let activeChannel = 'all';
       let bookmarkUrls = [];
       let allItemsByUrl = new Map();
@@ -235,6 +238,7 @@
           ['flash', './data/flash.json'],
           ['releases', './data/releases.json'],
           ['reviews', './data/reviews.json'],
+          ['concerts', './data/concerts.json'],
         ];
         const results = await Promise.all(
           sources.map(async ([ch, path]) => {
@@ -242,7 +246,8 @@
               const r = await fetch(path, { cache: 'no-cache' });
               if (!r.ok) return [ch, []];
               const d = await r.json();
-              return [ch, Array.isArray(d) ? d : []];
+              const arr = Array.isArray(d) ? d : Array.isArray(d?.items) ? d.items : [];
+              return [ch, arr];
             } catch {
               return [ch, []];
             }
@@ -250,7 +255,21 @@
         );
         for (const [ch, arr] of results) {
           for (const item of arr) {
-            if (item && item.url && !allItemsByUrl.has(item.url)) {
+            if (!item) continue;
+            if (ch === 'concerts') {
+              const key = item.url || (item.id ? `concert://${item.id}` : '');
+              if (key && !allItemsByUrl.has(key)) {
+                allItemsByUrl.set(key, {
+                  url: item.url || `./concerts.html#concert=${encodeURIComponent(item.id || '')}`,
+                  title: item.title || item.artist || '演出专场',
+                  source: `${item.country_label || ''} ${item.city || ''} · ${item.venue || ''}`.trim(),
+                  summary: item.subtitle || '',
+                  image: item.image || '',
+                  published_at: item.date || '',
+                  channel: 'concerts',
+                });
+              }
+            } else if (item.url && !allItemsByUrl.has(item.url)) {
               allItemsByUrl.set(item.url, { ...item, channel: ch });
             }
           }

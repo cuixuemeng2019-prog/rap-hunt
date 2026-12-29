@@ -775,6 +775,7 @@ function applyCmsOverlay() {
 
   for (const docItem of cmsList) {
     if (!docItem || docItem.published !== true) continue;
+    if (Array.isArray(docItem.tags) && docItem.tags.includes('__concert__')) continue;
     const ch = docItem.channel;
     if (!customByChannel[ch]) continue;
     if (docItem.mode === 'override' && docItem.sourceUrl) {
