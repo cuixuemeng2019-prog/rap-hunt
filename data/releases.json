@@ -179,8 +179,8 @@
     "detail_fetched": true,
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "stanleywashington9716",
@@ -190,7 +190,7 @@
         "content_zh": "Snoop搞的这个Big Jeffrey整活太搞笑了吧，我从04年左右就开始找这个了"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/blizz-from-juice-x-fiveeight-fever-ultraviolence/",
@@ -389,10 +389,10 @@
     "spotify_id": "7GPdsqrWGj2mVC5BOBxspd",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617433298",
     "netease_id": "617433298",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "gumballanddarwin3",
@@ -409,7 +409,7 @@
         "content_zh": "不瞒你说这盘mixtape我真的是单曲循环停不下来，等她发《What U Wanting For》这首真的等太久了啦 😩💕"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/roc-marciano-x-the-alchemist-the-elephant-mans-bones-pimpire-edition/",
@@ -505,10 +505,10 @@
     "spotify_id": "3Kkrsa5dgEgl2fYyO51EEf",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=149536947",
     "netease_id": "149536947",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "TheSugarbear76",
@@ -525,7 +525,7 @@
         "content_zh": "我的老天爷，这专辑简直疯了你在瞎扯啥。JJ flash那首的beat听得我奶奶的骨灰都快冒烟了"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/method-man-tical-deluxe-edition/",
@@ -671,10 +671,10 @@
     "spotify_id": "7DyAbrlPQTi2v6DAmgC8Qa",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=1583057",
     "netease_id": "1583057",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "Gandhi_Physique",
@@ -691,7 +691,7 @@
         "content_zh": "不错，让我们看看这首能挂多久才被版权狗拿下。25年以上的绝对经典"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/method-man-meth-lab-season-3-the-rehab/",
@@ -771,10 +771,10 @@
     "spotify_id": "3KdYXyQFMJcVztymJP5ELB",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=163695937",
     "netease_id": "163695937",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "PACNYY",
@@ -791,7 +791,7 @@
         "content_zh": "Hip-Hop还没死，Boom Bap就是它的命脉。Dr. Meth正在输血！这是我好久好久以来听过最棒的Hip-Hop专辑了！"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/1900rugrat-rugrat-and-rudolph/",
@@ -819,8 +819,9 @@
     "detail_fetched": true,
     "spotify_checked": true,
     "spotify_api_checked": true,
+    "netease_checked": true,
     "cover_checked": true,
-    "netease_checked": true
+    "overseas_reviews_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/sickboyrari-field-musik/",
@@ -871,10 +872,10 @@
     "spotify_id": "5LfWy9NUzfClMukooJup0I",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=618075947",
     "netease_id": "618075947",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "halosinthehills808",
@@ -891,7 +892,7 @@
         "content_zh": "Black Kray的音乐带我去了另一个维度，那里除了身边的白鸽什么都没有 😌🖤🕊"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/mac-dre-young-black-brotha/",
@@ -1007,11 +1008,11 @@
     "spotify_id": "5hmltrWFcExTmq2rx8j0C9",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=162943064",
     "netease_id": "162943064",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/51-june-never-ending-run/",
@@ -1114,10 +1115,10 @@
     "spotify_id": "26iFVVDnJV2vDSqKC9qEQm",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=415690568",
     "netease_id": "415690568",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "Currybetterthanlebron30",
@@ -1134,7 +1135,7 @@
         "content_zh": "兄弟，你这首给我的感觉太像 90 年代和 2000 年代初的 flow 了。你太纯粹了，respect 💪🏾🤞🏾💪🏾"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/iyrus-young-stoner/",
@@ -1277,10 +1278,10 @@
     "spotify_id": "70Uvjgh2LS25NhhbMesEZg",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=618036481",
     "netease_id": "618036481",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "VulKaaz",
@@ -1297,7 +1298,7 @@
         "content_zh": "这张专辑我一直听个不停，开启了单曲循环"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/krayzie-bone-thug-without-a-cause/",
@@ -1357,10 +1358,10 @@
     "spotify_id": "6osZ2YPpkZrsF66ytAJnhL",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617899986",
     "netease_id": "617899986",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "jerrydandridgefalcon2932",
@@ -1377,7 +1378,7 @@
         "content_zh": "这首太炸了，二十多年后听依然如此。今天听的时候我在想 Kendrick 是不是也是这张专辑/这首歌的粉丝……他有时也会搞这种人声堆叠的技巧……这张专辑真的被严重低估了"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://respecta.is/albums/144096-le-tavaras-jordan-365.html",
