@@ -1482,6 +1482,21 @@ function renderFeedRow(item, idx, activeKey) {
 
   if (activeKey === 'releases') {
     const displayTitle = formatReleaseDisplayTitle(item);
+    const [splitArtist, splitAlbum] = splitReleaseTitleParts(item);
+    const artistLabel = String(item?.release_details?.artist || item?.artist || splitArtist || '').trim();
+    let albumTitle = String(item?.album || item?.release_details?.name || splitAlbum || '').trim();
+    if (!albumTitle) {
+      const m = displayTitle.match(/《([^》]+)》/);
+      albumTitle = m ? m[1].trim() : displayTitle;
+    } else {
+      albumTitle = albumTitle.replace(/^《|》$/g, '').trim();
+      if (artistLabel) {
+        const escA = artistLabel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const stripped = albumTitle.replace(new RegExp(`^${escA}\\s*[-–—:]\\s*`, 'i'), '').replace(/^《|》$/g, '').trim();
+        if (stripped) albumTitle = stripped;
+      }
+    }
+    const cardTitle = albumTitle || displayTitle;
     const yearInfo = getReleaseYearInfo(item);
     const yearLabel = yearInfo.yearText.replace(/年$/, '');
     const rawGenre = String(item?.release_details?.genre || '').trim();
@@ -1491,9 +1506,8 @@ function renderFeedRow(item, idx, activeKey) {
       const preferred = parts.find((p) => /hip-?hop|r&b|trap|drill|soul|boom/i.test(p)) || parts[0];
       if (preferred) genreLabel = preferred.toUpperCase();
     }
-    const artistLabel = String(item?.release_details?.artist || item?.artist || splitReleaseTitleParts(item)[0] || '').trim();
     const fallbackHtml = `<div class="vinyl-monogram"><span class="vinyl-initials">${escapeHtml(
-      getInitials(artistLabel || item.title)
+      getInitials(artistLabel || cardTitle)
     )}</span><span class="vinyl-type">${escapeHtml((item.release_type || 'ALBUM').slice(0, 8))}</span></div>`;
     const cover = item.image
       ? `<img src="${escapeHtml(proxifyImageUrl(item.image, 480))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(displayTitle)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
@@ -1510,8 +1524,8 @@ function renderFeedRow(item, idx, activeKey) {
           <span class="release-card-year">${escapeHtml(yearLabel)}</span>
           <span class="release-card-genre">${escapeHtml(genreLabel)}</span>
         </div>
-        <h3 class="release-card-title">${escapeHtml(displayTitle)}</h3>
-        ${artistLabel ? `<p class="release-card-artist">${escapeHtml(artistLabel)}</p>` : ''}
+        <h3 class="release-card-title" title="${escapeHtml(cardTitle)}">${escapeHtml(cardTitle)}</h3>
+        <p class="release-card-artist" title="${escapeHtml(artistLabel || 'Various Artists')}">${escapeHtml(artistLabel || 'Various Artists')}</p>
       </article>
     `;
   }
@@ -1523,24 +1537,28 @@ function renderFeedRow(item, idx, activeKey) {
     const coverImg = item.image
       ? `<img src="${escapeHtml(proxifyImageUrl(item.image, 480))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(item.title)}" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/"/g, '&quot;')}'" />`
       : fallbackHtml;
-    const reviewMetaLine = `
-      <div class="row-meta">
-        <span class="row-source">${escapeHtml(item.source || '')}</span>
-        <span>·</span>
-        <span>${formatRelative(item.published_at)}</span>
-        ${saved ? '<span class="row-bookmark-star" title="已收藏">★</span>' : ''}
-      </div>
-    `;
 
     return `
-      <article data-idx="${idx}" class="feed-row feed-row-trigger">
-        <div class="review-cover">
-          ${coverImg}
+      <article data-idx="${idx}" class="review-card feed-row-trigger">
+        <div class="review-card-top">
+          <span class="review-kicker-badge">${pinBadge ? '置顶乐评' : '深度乐评'}</span>
+          <span class="review-card-source">${escapeHtml(item.source || '编辑部')}</span>
+          <span class="review-card-dot">·</span>
+          <span class="review-card-time">${formatRelative(item.published_at)}</span>
+          ${saved ? '<span class="row-bookmark-star" title="已收藏">★</span>' : ''}
         </div>
-        <div class="row-body">
-          <h3 class="row-title">${pinBadge}${escapeHtml(item.title)}</h3>
-          ${item.summary ? `<p class="row-summary">${escapeHtml(item.summary)}</p>` : ''}
-          ${reviewMetaLine}
+        <div class="review-card-body">
+          <div class="review-card-cover">
+            ${coverImg}
+          </div>
+          <div class="review-card-copy">
+            <h3 class="review-card-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</h3>
+            ${item.summary ? `<p class="review-card-summary">${escapeHtml(item.summary)}</p>` : ''}
+          </div>
+        </div>
+        <div class="review-card-foot">
+          <span class="review-card-read">${readMins ? `约 ${readMins} 分钟阅读` : '深度解析'}</span>
+          <span class="review-card-cta">阅读全文 →</span>
         </div>
       </article>
     `;
@@ -1714,7 +1732,7 @@ function renderHomePage() {
       drawerIdx: fullForDrawer.findIndex((x) => x.url === item.url),
     }));
     html = `
-      <div>
+      <div class="reviews-magazine-grid">
         ${reviewEntries.map((e) => renderFeedRow(e.item, e.drawerIdx, activeKey)).join('')}
       </div>
     `;

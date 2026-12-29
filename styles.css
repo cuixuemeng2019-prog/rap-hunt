@@ -1012,6 +1012,7 @@ button:active:not(:disabled),
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
 }
 
 .hero-card.is-text-only {
@@ -1021,13 +1022,19 @@ button:active:not(:disabled),
 .hero-scrim {
   position: relative;
   z-index: 2;
-  padding: 44px 16px 16px;
-  background: linear-gradient(180deg, transparent 0%, var(--hero-scrim-mid) 48%, var(--hero-scrim-end) 100%);
+  padding: 52px 15px 14px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(14, 12, 18, 0.28) 26%,
+    rgba(14, 12, 18, 0.72) 60%,
+    rgba(14, 12, 18, 0.94) 100%
+  );
   color: var(--hero-ink);
 }
 
 .hero-card--lead .hero-scrim {
-  padding: 36px 18px 16px;
+  padding: 64px 18px 18px;
 }
 
 .hero-kicker {
@@ -1038,6 +1045,7 @@ button:active:not(:disabled),
   font-size: 11px;
   color: var(--hero-ink-muted);
   margin-bottom: 6px;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
 }
 
 .hero-source-badge {
@@ -1053,15 +1061,16 @@ button:active:not(:disabled),
 .hero-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
-  line-height: 1.38;
+  line-height: 1.36;
   letter-spacing: 0;
   color: var(--hero-ink);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.52);
   overflow-wrap: break-word;
   min-width: 0;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -1446,6 +1455,7 @@ button:active:not(:disabled),
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   display: block;
 }
 
@@ -3291,8 +3301,28 @@ button:active:not(:disabled),
     display: none;
   }
 
+  .hero-card--lead {
+    min-height: 224px;
+  }
+
   .hero-subgrid {
-    grid-template-columns: 1fr;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .hero-subgrid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-subgrid .hero-card {
+    flex: 0 0 76%;
+    min-height: 146px;
+    scroll-snap-align: start;
   }
 
   .feed-row {
@@ -3752,11 +3782,9 @@ button:active:not(:disabled),
   font-weight: 700;
   line-height: 1.38;
   color: var(--ink);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
   overflow: hidden;
-  word-break: break-word;
+  text-overflow: ellipsis;
   transition: color 0.14s ease;
 }
 
@@ -3773,6 +3801,169 @@ button:active:not(:disabled),
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* ================================
+   Editorial Magazine Reviews Grid
+   ================================ */
+.reviews-magazine-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+}
+
+.review-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-1px);
+}
+
+.review-card-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.review-kicker-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.review-card-source {
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.review-card-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1;
+}
+
+.review-card-cover {
+  width: 92px;
+  height: 92px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.review-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.review-card-cover .vinyl-monogram {
+  width: 100%;
+  height: 100%;
+}
+
+.review-card-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.review-card-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.14s ease;
+}
+
+.review-card:hover .review-card-title {
+  color: var(--accent);
+}
+
+.review-card-summary {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.review-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.review-card-read {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.review-card-cta {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .reviews-magazine-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .review-card {
+    padding: 14px;
+  }
+
+  .review-card-cover {
+    width: 78px;
+    height: 78px;
+  }
 }
 
 @media (max-width: 1040px) {
@@ -5948,18 +6139,57 @@ body[data-page="bookmarks"] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.44;
+  object-position: center 20%;
+  opacity: 0.54;
   transition: transform 0.35s ease;
+}
+
+.concert-spot-card--portrait .concert-spot-bg {
+  inset: -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 28px);
+  object-position: center center;
+  opacity: 0.58;
+  filter: blur(16px) saturate(1.15);
+  transform: scale(1.06);
 }
 
 .concert-spot-card:hover .concert-spot-bg {
   transform: scale(1.03);
 }
 
+.concert-spot-card--portrait:hover .concert-spot-bg {
+  transform: scale(1.1);
+}
+
 .concert-spot-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(16, 14, 20, 0.35) 0%, rgba(14, 12, 18, 0.72) 55%, rgba(14, 12, 18, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(16, 14, 20, 0.24) 0%, rgba(14, 12, 18, 0.64) 52%, rgba(14, 12, 18, 0.9) 100%);
+}
+
+.concert-spot-bottom--with-thumb {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.concert-spot-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.concert-spot-mini-poster {
+  width: 54px;
+  height: 72px;
+  border-radius: 6px;
+  object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  display: block;
 }
 
 .concert-spot-content {
@@ -6549,18 +6779,39 @@ body[data-page="bookmarks"] {
 
 /* Concert Detail Drawer */
 .concert-drawer-poster-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  max-height: 360px;
+  padding: 14px;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border);
-  background: var(--surface-subtle);
-  max-height: 340px;
+  background: var(--hero-surface);
+}
+
+.concert-drawer-poster-bg {
+  position: absolute;
+  inset: -18px;
+  width: calc(100% + 36px);
+  height: calc(100% + 36px);
+  object-fit: cover;
+  filter: blur(22px) saturate(1.15) brightness(0.54);
+  transform: scale(1.08);
+  pointer-events: none;
 }
 
 .concert-drawer-poster {
-  width: 100%;
-  max-height: 340px;
-  object-fit: cover;
-  object-position: center top;
+  position: relative;
+  z-index: 1;
+  width: auto;
+  max-width: 100%;
+  max-height: 332px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
   display: block;
 }
 
@@ -6799,40 +7050,110 @@ body[data-page="bookmarks"] {
     font-size: 24px;
   }
 
-  .concert-spot-side,
+  .concerts-spotlight {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .concerts-spotlight::-webkit-scrollbar {
+    display: none;
+  }
+
+  .concert-spot-side {
+    display: contents;
+  }
+
+  .concert-spot-card,
+  .concert-spot-card--sub {
+    flex: 0 0 85%;
+    min-height: 184px;
+    scroll-snap-align: start;
+  }
+
+  .concert-spot-title {
+    font-size: 17px;
+  }
+
+  .concert-spot-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
   .concert-info-grid {
     grid-template-columns: 1fr;
   }
 
   .concert-row {
-    flex-wrap: wrap;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-areas:
+      "thumb date"
+      "thumb main"
+      "actions actions";
+    align-items: start;
+    gap: 6px 12px;
+    padding: 12px 14px;
   }
 
   .concert-date-box {
-    width: auto;
+    grid-area: date;
+    width: fit-content;
     flex-direction: row;
-    gap: 6px;
-    padding: 5px 10px;
+    align-items: baseline;
+    gap: 5px;
+    padding: 3px 9px;
   }
 
   .concert-date-day {
-    font-size: 14px;
+    font-size: 13.5px;
     margin: 0;
   }
 
   .concert-row-thumb-wrap {
-    width: 46px;
-    height: 60px;
+    grid-area: thumb;
+    width: 56px;
+    height: 76px;
   }
 
   .concert-row-main {
-    flex-basis: 100%;
+    grid-area: main;
+    gap: 4px;
+  }
+
+  .concert-row-title {
+    font-size: 15px;
+    line-height: 1.32;
+  }
+
+  .concert-row-sub {
+    display: none;
+  }
+
+  .concert-row-meta {
+    gap: 6px 8px;
+    font-size: 11.5px;
   }
 
   .concert-row-actions {
+    grid-area: actions;
     width: 100%;
-    justify-content: flex-end;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  .concert-save-mini,
+  .concert-detail-btn {
+    width: 100%;
+    justify-content: center;
   }
 
   .concerts-select,

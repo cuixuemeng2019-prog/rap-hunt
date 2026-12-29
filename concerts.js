@@ -437,23 +437,31 @@
       <div class="concert-spot-side">
         ${[sec1, sec2]
           .filter(Boolean)
-          .map(
-            (c, idx) => `
-          <article class="concert-spot-card concert-spot-card--sub ${idx === 1 ? 'concert-spot-card--alt' : ''}" data-open-concert="${escapeHtml(c.id)}" tabindex="0">
-            ${renderPosterBg(c, 480)}
+          .map((c, idx) => {
+            const isPortraitPoster = c.region === 'CN' && c.image_kind === 'poster' && Boolean(c.image);
+            return `
+          <article class="concert-spot-card concert-spot-card--sub ${idx === 1 ? 'concert-spot-card--alt' : ''} ${isPortraitPoster ? 'concert-spot-card--portrait' : ''}" data-open-concert="${escapeHtml(c.id)}" tabindex="0">
+            ${renderPosterBg(c, isPortraitPoster ? 180 : 480)}
             <div class="concert-spot-scrim"></div>
             <div class="concert-spot-content">
               <div class="concert-spot-top">
                 <span class="concert-spot-tag concert-spot-tag--subtle">${c.region === 'CN' ? '中国说唱焦点' : '欧美巡演精选'}</span>
                 <span class="concert-spot-date">${escapeHtml(formatDateRangeZh(c))}</span>
               </div>
-              <div class="concert-spot-bottom">
-                <h3 class="concert-spot-title concert-spot-title--sm">${escapeHtml(c.title)}</h3>
-                <div class="concert-spot-loc">${escapeHtml(c.country_label)} · ${escapeHtml(c.city)} · ${escapeHtml(c.venue)}</div>
+              <div class="concert-spot-bottom ${isPortraitPoster ? 'concert-spot-bottom--with-thumb' : ''}">
+                <div class="concert-spot-text">
+                  <h3 class="concert-spot-title concert-spot-title--sm">${escapeHtml(c.title)}</h3>
+                  <div class="concert-spot-loc">${escapeHtml(c.country_label)} · ${escapeHtml(c.city)} · ${escapeHtml(c.venue)}</div>
+                </div>
+                ${
+                  isPortraitPoster
+                    ? `<img src="${escapeHtml(proxifyImage(c.image, 240))}" alt="" class="concert-spot-mini-poster" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()" />`
+                    : ''
+                }
               </div>
             </div>
-          </article>`
-          )
+          </article>`;
+          })
           .join('')}
       </div>
     `;
@@ -868,7 +876,10 @@
         <article class="drawer-article concert-drawer-article">
           ${
             c.image
-              ? `<div class="concert-drawer-poster-wrap"><img src="${escapeHtml(proxifyImage(c.image, 720))}" alt="${escapeHtml(c.title)}" class="concert-drawer-poster" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></div>`
+              ? `<div class="concert-drawer-poster-wrap">
+                  <img src="${escapeHtml(proxifyImage(c.image, 120))}" alt="" aria-hidden="true" class="concert-drawer-poster-bg" referrerpolicy="no-referrer" onerror="this.remove()" />
+                  <img src="${escapeHtml(proxifyImage(c.image, 720))}" alt="${escapeHtml(c.title)}" class="concert-drawer-poster" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" />
+                </div>`
               : ''
           }
           <div class="concert-drawer-kicker">
