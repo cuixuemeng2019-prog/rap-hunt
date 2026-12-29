@@ -1,54 +1,65 @@
 [
   {
-    "id": "https://x.com/rapalert6/status/2137982420871967157",
-    "title": "Cee Chyna 即将携全新音乐作品强势回归",
-    "url": "https://x.com/rapalert6/status/2137982420871967157",
-    "source": "@rapalert6",
+    "id": "https://x.com/Rap/status/2137987880928854249",
+    "title": "Juice WRLD 连续八年多来首次有专辑跌出 Billboard 200 排行榜",
+    "url": "https://x.com/Rap/status/2137987880928854249",
+    "source": "@Rap",
     "source_type": "x",
-    "published_at": "2026-12-29T18:41:45+00:00",
-    "summary": "说唱歌手 Cee Chyna 宣布即将带来全新音乐作品，宣告回归。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137978425470005248/img/ct2eiTDarKT1WYdq.jpg",
+    "published_at": "2026-12-29T19:03:27+00:00",
+    "summary": "Juice WRLD 的专辑《Goodbye & Good Riddance》本周首次跌出 Billboard 200 榜单，这是他八年多来首次没有专辑在榜。",
+    "image": "https://pbs.twimg.com/media/HauKYmQX0AAVxTr.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Cee Chyna 即将携全新音乐作品强势回归。",
-        "content_en": "Cee Chyna is back with new music coming soon."
+        "content": "这是 Juice WRLD 连续八年多来首次没有专辑在 Billboard 200 排行榜上留名‼️",
+        "content_en": "This is the first time in over 8 years that Juice WRLD does not have an album charting on the Billboard 200‼️"
+      },
+      {
+        "type": "text",
+        "content": "自 2018 年发行以来，《Goodbye & Good Riddance》于本周首次跌出排行榜 🤯",
+        "content_en": "'Goodbye & Good Riddance' left the charts this week for the first time since it dropped in 2018 🤯"
       },
       {
         "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137978425470005248/img/ct2eiTDarKT1WYdq.jpg",
-        "alt": "@rapalert6 视频封面",
-        "media_kind": "video"
+        "url": "https://pbs.twimg.com/media/HauKYmQX0AAVxTr.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HauKYmNXYAEGYIj.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
       }
     ],
     "category": "flash",
     "tags": [
       "X快讯"
     ],
-    "author_name": "Rap Alert",
-    "likes": 12,
-    "retweets": 1,
-    "replies": 0,
-    "engagement": 14,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
-    "title_en": "Cee Chyna is back with new music coming soon.",
-    "summary_en": "Cee Chyna is back with new music coming soon."
+    "author_name": "RapTV",
+    "likes": 9,
+    "retweets": 0,
+    "replies": 1,
+    "engagement": 9,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
+    "title_en": "This is the first time in over 8 years that Juice WRLD does not have an album charting on th...",
+    "summary_en": "This is the first time in over 8 years that Juice WRLD does not have an album charting on the Billboard 200‼️ 'Goodbye & Good Riddance' left the charts this week for the first time since it dropped in 2018 🤯"
   },
   {
     "id": "https://x.com/Kurrco/status/2137980520214491447",
-    "title": "年度最佳地下说唱专辑会是哪一张？",
+    "title": "你认为今年最棒的地下音乐企划是什么？",
     "url": "https://x.com/Kurrco/status/2137980520214491447",
     "source": "@Kurrco",
     "source_type": "x",
     "published_at": "2026-12-29T18:34:12+00:00",
-    "summary": "乐迷和业内人士开始讨论并猜测今年最出色的地下说唱音乐企划究竟花落谁家。",
+    "summary": "乐迷热议今年最佳地下音乐企划究竟花落谁家。",
     "image": null,
     "image_type": "none",
     "content_blocks": [
       {
         "type": "text",
-        "content": "年度最佳地下音乐企划究竟是哪一个？",
+        "content": "你认为今年最棒的地下音乐企划是什么？ 🤔",
         "content_en": "What is the underground project of the year? 🤔"
       }
     ],
@@ -57,28 +68,28 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 228,
+    "likes": 241,
     "retweets": 6,
-    "replies": 108,
-    "engagement": 240,
+    "replies": 115,
+    "engagement": 253,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "What is the underground project of the year? 🤔",
     "summary_en": "What is the underground project of the year? 🤔"
   },
   {
     "id": "https://x.com/chartdata/status/2137979774329143779",
-    "title": "Victony、Don Toliver 与 Summer Walker 合作曲目 \"Slick\" 登顶公告牌",
+    "title": "Victony、Don Toliver 与 Summer Walker 合作的《Slick》登顶 Billboard 美国非洲舞曲榜",
     "url": "https://x.com/chartdata/status/2137979774329143779",
     "source": "@chartdata",
     "source_type": "x",
     "published_at": "2026-12-29T18:31:14+00:00",
-    "summary": "由 Victony、Don Toliver 与 Summer Walker 联手打造的单曲 \"Slick\" 首次夺得 Billboard 美国 Afrobeats 歌曲榜冠军。",
+    "summary": "Victony、Don Toliver 和 Summer Walker 的热门单曲《Slick》首次夺得 Billboard 美国 Afrobeats 歌曲榜冠军。",
     "image": "https://pbs.twimg.com/media/HauhLxyawAEORJE.png?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Victony、Don Toliver 与 Summer Walker 合作的 \"Slick\" 首次登上 Billboard 美国 Afrobeats 歌曲榜榜首。",
+        "content": "Victony、Don Toliver 和 Summer Walker 的《Slick》首次升至 Billboard 美国 Afrobeats 歌曲榜第一名。",
         "content_en": "Victony, Don Toliver and Summer Walker's \"Slick\" rises to #1 on the Billboard US Afrobeats Songs chart for the first time."
       },
       {
@@ -99,28 +110,28 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 159,
-    "retweets": 32,
+    "likes": 193,
+    "retweets": 37,
     "replies": 8,
-    "engagement": 223,
+    "engagement": 267,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Victony, Don Toliver and Summer Walker's \"Slick\" rises to #1 on the Billboard US Afrobeats S...",
     "summary_en": "Victony, Don Toliver and Summer Walker's \"Slick\" rises to #1 on the Billboard US Afrobeats Songs chart for the first time."
   },
   {
     "id": "https://x.com/pitchfork/status/2137976949461135788",
-    "title": "SZA 的 2022 年专辑 SOS 持续释出全新音乐录影带",
+    "title": "SZA 的 2022 年专辑《SOS》仍在持续推出全新音乐录影带",
     "url": "https://x.com/pitchfork/status/2137976949461135788",
     "source": "@pitchfork",
     "source_type": "x",
     "published_at": "2026-12-29T18:20:01+00:00",
-    "summary": "SZA 2022 年发行的热门专辑 SOS 热度不减，至今仍在为其中的曲目拍摄并推出全新的音乐录影带。",
+    "summary": "SZA 的 2022 年热门专辑《SOS》近期释出了全新音乐录影带，持续为专辑带来热度。",
     "image": "https://cdn-images.dzcdn.net/images/artist/8ced041da2bed70d5715f0860956169b/1000x1000-000000-80-0-0.jpg",
     "image_type": "artist_photo",
     "content_blocks": [
       {
         "type": "text",
-        "content": "SZA 的 2022 年专辑 SOS 依然在不断推出全新的音乐录影带 https://pitchfork.com/story/watch-sza-drag-race-through-a-new-low-video?utm_source=twitter&utm_medium=social&utm_campaign=dhtwitter&utm_content=null",
+        "content": "SZA 的 2022 年专辑《SOS》仍在持续推出全新的音乐录影带 https://pitchfork.com/story/watch-sza-drag-race-through-a-new-low-video?utm_source=twitter&utm_medium=social&utm_campaign=dhtwitter&utm_content=null",
         "content_en": "SZA’s 2022 album SOS is still spawning new music videos https://pitchfork.com/story/watch-sza-drag-race-through-a-new-low-video?utm_source=twitter&utm_medium=social&utm_campaign=dhtwitter&utm_content=null"
       }
     ],
@@ -139,18 +150,18 @@
   },
   {
     "id": "https://x.com/chartdata/status/2137976431997251716",
-    "title": "Burna Boy 单曲 \"Gbona\" 在 Spotify 播放量突破 3 亿",
+    "title": "Burna Boy 的《Gbona》在 Spotify 上的播放量已突破 3 万万次",
     "url": "https://x.com/chartdata/status/2137976431997251716",
     "source": "@chartdata",
     "source_type": "x",
     "published_at": "2026-12-29T18:17:57+00:00",
-    "summary": "Burna Boy 的热门单曲 \"Gbona\" 在 Spotify 平台上的总播放量已经正式突破 3 亿次。",
+    "summary": "Burna Boy 的热门单曲《Gbona》在 Spotify 平台的流媒体播放量正式突破 3 亿次。",
     "image": "https://pbs.twimg.com/media/HaueM4nasAADw1z.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Burna Boy 的 \"Gbona\" 在 Spotify 上的播放量现已突破 3 亿次。",
+        "content": "Burna Boy 的《Gbona》在 Spotify 上的播放量现已突破 3 亿次。",
         "content_en": "Burna Boy's \"Gbona\" has now surpassed 300 million streams on Spotify."
       },
       {
@@ -165,33 +176,33 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 670,
-    "retweets": 134,
-    "replies": 40,
-    "engagement": 938,
+    "likes": 709,
+    "retweets": 138,
+    "replies": 42,
+    "engagement": 985,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Burna Boy's \"Gbona\" has now surpassed 300 million streams on Spotify.",
     "summary_en": "Burna Boy's \"Gbona\" has now surpassed 300 million streams on Spotify."
   },
   {
     "id": "https://x.com/Rap/status/2137975662082171299",
-    "title": "Diddy 的预计释放日期再次提前",
+    "title": "Diddy 的刑满释放日期再次提前",
     "url": "https://x.com/Rap/status/2137975662082171299",
     "source": "@Rap",
     "source_type": "x",
     "published_at": "2026-12-29T18:14:54+00:00",
-    "summary": "联邦监狱局显示 Diddy 的预计释放日期已提前至 2028 年 1 月 7 日，比原定的 2028 年 5 月 8 日提前了 4 个月。",
+    "summary": "联邦监狱管理局最新显示，Diddy 的预计释放日期已提前至 2028 年 1 月 7 日。这比他最初的 2028 年 5 月 8 日释放日提前了 4 个月。",
     "image": "https://pbs.twimg.com/media/HaudiK_W8AEMR6U.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Diddy 的释放日期再次提前了‼️👀",
+        "content": "Diddy 的刑满释放日期再次提前‼️👀",
         "content_en": "Diddy's release date has been moved up again‼️👀"
       },
       {
         "type": "text",
-        "content": "联邦监狱局显示他的预计释放日期为 2028 年 1 月 7 日——比他原本的 2028 年 5 月 8 日释放日期提前了 4 个月。",
+        "content": "联邦监狱管理局显示他的预计释放日期为 2028 年 1 月 7 日——比他最初的 2028 年 5 月 8 日释放日提前了 4 个月。",
         "content_en": "The Bureau of Prisons shows his projected release date as January 7, 2028—4 months earlier than his original release date of May 8, 2028."
       },
       {
@@ -206,10 +217,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 83,
+    "likes": 90,
     "retweets": 9,
     "replies": 6,
-    "engagement": 101,
+    "engagement": 108,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Diddy's release date has been moved up again‼️👀 The Bureau of Prisons shows his projected re...",
     "summary_en": "Diddy's release date has been moved up again‼️👀 The Bureau of Prisons shows his projected release date as January 7, 2028—4 months earlier than his original release date of May 8, 2028."
@@ -221,13 +232,13 @@
     "source": "@RapUp",
     "source_type": "x",
     "published_at": "2026-12-29T18:04:15+00:00",
-    "summary": "一段名为《Piece of Me》的 Drake 新歌片段正在流传，歌词包含深情吟唱与说唱段落，目前尚未确定这首歌的归属。",
+    "summary": "网络上流传出 Drake 的一段全新单曲片段《Piece of Me》，其中包含他动情的演唱与一段说唱主歌。目前这首歌的归属尚不明确，引发了歌迷对新专辑的期待。",
     "image": "https://pbs.twimg.com/amplify_video_thumb/2137972945582452736/img/-RoXc59Iqra-UBJz.jpg",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "一段新的 Drake 片段正在网络上流传。《Piece of Me》中他唱道：“I’ll let you take a piece of me, I hope you get the peace you need”，随后切入了一段说唱。目前还没有关于这首歌最终收录在哪里的消息。你希望这首歌出现在下一张专辑里吗？",
+        "content": "网络上正在流传一段全新的 Drake 音乐片段。《Piece of Me》中他唱道：“I’ll let you take a piece of me, I hope you get the peace you need”，随后切入了一段说唱主歌。目前尚未有消息透露这首歌最终会收录在哪里。你希望下一张专辑里听到它吗？",
         "content_en": "A new Drake snippet is floating around. “Piece of Me” has him singing “I’ll let you take a piece of me, I hope you get the peace you need” before sliding into a verse. No word on where this lands yet. Do you need this on the next album?"
       },
       {
@@ -288,10 +299,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 118,
+    "likes": 122,
     "retweets": 17,
     "replies": 8,
-    "engagement": 152,
+    "engagement": 156,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "👥 SZA FEATURING TRAVIS SCOTT 🎥 \"LOW\" (MUSIC VIDEO) 🚨 OUT NOW",
     "summary_en": "👥 SZA FEATURING TRAVIS SCOTT 🎥 \"LOW\" (MUSIC VIDEO) 🚨 OUT NOW"
@@ -335,10 +346,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 128,
+    "likes": 134,
     "retweets": 8,
     "replies": 5,
-    "engagement": 144,
+    "engagement": 150,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Ye's 'Graduation' has now surpassed 10 BILLION Spotify streams‼️🔥 It remains his most-stream...",
     "summary_en": "Ye's 'Graduation' has now surpassed 10 BILLION Spotify streams‼️🔥 It remains his most-streamed album 💿"
@@ -418,10 +429,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 19,
+    "likes": 21,
     "retweets": 2,
     "replies": 0,
-    "engagement": 23,
+    "engagement": 25,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Meek Mill Likes AlBee Al’s post saying he’s ducking getting on a song with him",
     "summary_en": "Meek Mill Likes AlBee Al’s post saying he’s ducking getting on a song with him"
@@ -454,10 +465,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 244,
+    "likes": 252,
     "retweets": 17,
     "replies": 6,
-    "engagement": 278,
+    "engagement": 286,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "A clip of Sexyy Red hanging out with late Chicago rapper FBG Duck before fame resurfaces aft...",
     "summary_en": "A clip of Sexyy Red hanging out with late Chicago rapper FBG Duck before fame resurfaces after reports he gave her the name “Sexyy Red.” 👀🕊"
@@ -499,10 +510,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 6504,
-    "retweets": 524,
-    "replies": 150,
-    "engagement": 7552,
+    "likes": 6534,
+    "retweets": 525,
+    "replies": 151,
+    "engagement": 7584,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "DRAKE 🚨 PIECE OF ME (NEW HQ SNIPPET) • Previewed by Adin Ross",
     "summary_en": "DRAKE 🚨 PIECE OF ME (NEW HQ SNIPPET) • Previewed by Adin Ross"
@@ -533,10 +544,10 @@
       "X快讯"
     ],
     "author_name": "Rolling Stone",
-    "likes": 197,
+    "likes": 199,
     "retweets": 22,
     "replies": 2,
-    "engagement": 241,
+    "engagement": 243,
     "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
     "title_en": "Slayyyter sat down with Rolling Stone for the latest episode of 'The Breakdown' to detail he...",
     "summary_en": "Slayyyter sat down with Rolling Stone for the latest episode of 'The Breakdown' to detail her Grammy-nominated track “Crank,” which she likens to the “cacophony … sounds of hell.” Watch ↓ https://www.rollingstone.com/mus"
@@ -602,10 +613,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 32,
+    "likes": 33,
     "retweets": 8,
     "replies": 13,
-    "engagement": 48,
+    "engagement": 49,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "GloRilla says rap isn’t in a healthy place right now and believes people have become too sen...",
     "summary_en": "GloRilla says rap isn’t in a healthy place right now and believes people have become too sensitive and judgmental. 👀 During an interview on Boardroom Talks (Dec. 28), the Memphis rapper pointed to the lack of new music d"
@@ -632,10 +643,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 168,
-    "retweets": 18,
-    "replies": 145,
-    "engagement": 204,
+    "likes": 173,
+    "retweets": 19,
+    "replies": 151,
+    "engagement": 211,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Your life depends on you rapping a full Eminem song, which song are you choosing?",
     "summary_en": "Your life depends on you rapping a full Eminem song, which song are you choosing?"
@@ -674,10 +685,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 1949,
+    "likes": 1963,
     "retweets": 332,
     "replies": 60,
-    "engagement": 2613,
+    "engagement": 2627,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Katy Perry's \"Legendary Lovers\" enters the top 100 on the global Spotify chart for the first...",
     "summary_en": "Katy Perry's \"Legendary Lovers\" enters the top 100 on the global Spotify chart for the first time ever at #91 with 1.39 million streams."
@@ -710,10 +721,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 677,
-    "retweets": 69,
+    "likes": 685,
+    "retweets": 70,
     "replies": 9,
-    "engagement": 815,
+    "engagement": 825,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "BESTie's \"Love Options\" reaches a new peak of #60 on the global Spotify chart with 1.",
     "summary_en": "BESTie's \"Love Options\" reaches a new peak of #60 on the global Spotify chart with 1.6 million streams."
@@ -1047,53 +1058,6 @@
     "summary_en": "Tiakola Cancels Remaining Dates of African Tour After Deadly Crowd Crush Outside Cameroon Concert"
   },
   {
-    "id": "https://x.com/Kurrco/status/2137640750393237623",
-    "title": "JAY-Z 的 Roots Picnic Freestyle 被 Billboard 评为 2026 年最佳说唱主歌",
-    "url": "https://x.com/Kurrco/status/2137640750393237623",
-    "source": "@Kurrco",
-    "source_type": "x",
-    "published_at": "2026-12-28T20:04:04+00:00",
-    "summary": "Billboard 员工评选出了 2026 年最佳说唱主歌榜单，其中 JAY-Z 的 Roots Picnic Freestyle 荣登榜首，Drake、Megan Thee Stallion 和 Tyler, The Creator 等知名艺人的作品也纷纷入选。",
-    "image": "https://pbs.twimg.com/media/Haps7FYW4AAqbv4.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "JAY-Z 的 Roots Picnic Freestyle 被 Billboard 员工评选为 2026 年最佳说唱主歌 🏆",
-        "content_en": "JAY-Z’s Roots Picnic Freestyle has been named the BEST rap verse of 2026 by Billboard staff 🏆"
-      },
-      {
-        "type": "text",
-        "content": "▫️ #1 JAY-Z — Roots Picnic Freestyle ▫️ #2 Drake — National Treasure（主歌 1） ▫️ #3 Megan Thee Stallion — Thin Ice ▫️ #4 Tyler, The Creator — Look Like My Mama ▫️ #5 Jadakiss — The Aroma ▫️ #6 Malice — Black Love ▫️ #7 Stove God Cooks — SOCK A KNEE ▫️ #8 G Herbo — Wanna Be Free ▫️ #9 Tierra Whack — WIGGIDY WHACK（主歌 1） ▫️ #10 Navy Blue — Reflections ▫️ #11 Nas — MARTIN 4SESE ▫️ #12 Doechii — Babygirl ▫️ #13 Roc Marciano & Q-Tip — Taxidermy ▫️ #14 Errol Holden — Trapeze ▫️ #15 Sideshow — LIFES AS VIOLENT AS YOU MAKE IT ▫️ #16 Ab-Soul — King Taco ▫️ #17 Retch & Sha Hef — DAYSHIFT/NIGHTSHIFT ▫️ #18 Kendrick Lamar — Good Flirts ▫️ #19 Juvenile — B.B.B.（主歌 1） ▫️ #20 J. Cole — Drum n Bass（主歌 2）",
-        "content_en": "▫️ #1 JAY-Z — Roots Picnic Freestyle ▫️ #2 Drake — National Treasure (Verse 1) ▫️ #3 Megan Thee Stallion — Thin Ice ▫️ #4 Tyler, The Creator — Look Like My Mama ▫️ #5 Jadakiss — The Aroma ▫️ #6 Malice — Black Love ▫️ #7 Stove God Cooks — SOCK A KNEE ▫️ #8 G Herbo — Wanna Be Free ▫️ #9 Tierra Whack — WIGGIDY WHACK (Verse 1) ▫️ #10 Navy Blue — Reflections ▫️ #11 Nas — MARTIN 4SESE ▫️ #12 Doechii — Babygirl ▫️ #13 Roc Marciano & Q-Tip — Taxidermy ▫️ #14 Errol Holden — Trapeze ▫️ #15 Sideshow — LIFES AS VIOLENT AS YOU MAKE IT ▫️ #16 Ab-Soul — King Taco ▫️ #17 Retch & Sha Hef — DAYSHIFT/NIGHTSHIFT ▫️ #18 Kendrick Lamar — Good Flirts ▫️ #19 Juvenile — B.B.B. (Verse 1) ▫️ #20 J. Cole — Drum n Bass (Verse 2)"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Haps7FYW4AAqbv4.jpg?name=orig",
-        "alt": "@Kurrco 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Haps7FUXcAApUAN.jpg?name=orig",
-        "alt": "@Kurrco 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Kurrco",
-    "likes": 1803,
-    "retweets": 209,
-    "replies": 938,
-    "engagement": 2221,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
-    "title_en": "JAY-Z’s Roots Picnic Freestyle has been named the BEST rap verse of 2026 by Billboard staff...",
-    "summary_en": "JAY-Z’s Roots Picnic Freestyle has been named the BEST rap verse of 2026 by Billboard staff 🏆 ▫️ #1 JAY-Z — Roots Picnic Freestyle ▫️ #2 Drake — National Treasure (Verse 1) ▫️ #3 Megan Thee Stallion — Thin Ice ▫️ #4 Tyle"
-  },
-  {
     "id": "https://x.com/XXL/status/2137926631712854477",
     "title": "祝 @SlimJxmmi 生日快乐！",
     "url": "https://x.com/XXL/status/2137926631712854477",
@@ -1254,34 +1218,38 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 82,
+    "likes": 83,
     "retweets": 12,
     "replies": 19,
-    "engagement": 106,
+    "engagement": 107,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Papoose and Claressa Shields are being sued by battle rapper Eazy The Block Captain, Remy Ma...",
     "summary_en": "Papoose and Claressa Shields are being sued by battle rapper Eazy The Block Captain, Remy Ma’s former boyfriend, over leaking a private nude video of him. Eazy claims Papoose posted the video without his permission and t"
   },
   {
-    "id": "https://x.com/DailyLoud/status/2137913043271266786",
-    "title": "Young Thug 在拉各斯演出时将眼镜送给粉丝",
-    "url": "https://x.com/DailyLoud/status/2137913043271266786",
-    "source": "@DailyLoud",
+    "id": "https://x.com/2Cool2Blog/status/2137901167481094349",
+    "title": "Young Thug 首次在拉各斯演出并携旗下新新人登台",
+    "url": "https://x.com/2Cool2Blog/status/2137901167481094349",
+    "source": "@2Cool2Blog",
     "source_type": "x",
-    "published_at": "2026-12-29T14:06:04+00:00",
-    "summary": "在拉各斯的演出中，一位粉丝能唱出 Young Thug 的每首歌词，为此他将自己的眼镜作为礼物送给了她。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137905373709299712/img/Zb1y0D-I1u6i2sGS.jpg",
+    "published_at": "2026-12-29T13:18:53+00:00",
+    "summary": "Young Thug 首次来到拉各斯（Lagos）进行演出，并在舞台上携手他旗下的新晋艺人一同亮相。",
+    "image": "https://pbs.twimg.com/media/HatZcowWIAAlFC4.jpg",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "在拉各斯演出时，一位粉丝完整合唱了每一句歌词，Young Thug 便将自己的眼镜作为礼物送给了她。",
-        "content_en": "Young Thug gifted a fan his glasses after she sang along to every word at his Lagos show."
+        "content": "Young Thug 首次在拉各斯演出，并携手他旗下的新艺人一同登台",
+        "content_en": "Young Thug performing in Lagos for the first time & Brings out his new artists"
+      },
+      {
+        "type": "text",
+        "content": "(Via @dettydecfest)"
       },
       {
         "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137905373709299712/img/Zb1y0D-I1u6i2sGS.jpg",
-        "alt": "@DailyLoud 视频封面",
+        "url": "https://pbs.twimg.com/media/HatZcowWIAAlFC4.jpg",
+        "alt": "@2Cool2Blog 视频封面",
         "media_kind": "video"
       }
     ],
@@ -1289,14 +1257,14 @@
     "tags": [
       "X快讯"
     ],
-    "author_name": "Daily Loud",
-    "likes": 6063,
-    "retweets": 510,
-    "replies": 65,
-    "engagement": 7083,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
-    "title_en": "Young Thug gifted a fan his glasses after she sang along to every word at his Lagos show.",
-    "summary_en": "Young Thug gifted a fan his glasses after she sang along to every word at his Lagos show."
+    "author_name": "2Cool2Blog",
+    "likes": 3,
+    "retweets": 1,
+    "replies": 0,
+    "engagement": 5,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
+    "title_en": "Young Thug performing in Lagos for the first time & Brings out his new artists (Via @dettyde...",
+    "summary_en": "Young Thug performing in Lagos for the first time & Brings out his new artists (Via @dettydecfest)"
   },
   {
     "id": "https://x.com/HotNewHipHop/status/2137921641741213919",
@@ -1378,10 +1346,10 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 1350,
-    "retweets": 130,
-    "replies": 130,
-    "engagement": 1610,
+    "likes": 1387,
+    "retweets": 135,
+    "replies": 134,
+    "engagement": 1657,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "UPDATE: Nick Cannon is reportedly in debt to the IRS for more than $6.",
     "summary_en": "UPDATE: Nick Cannon is reportedly in debt to the IRS for more than $6.6 MILLION after failing to pay his taxes over several years. The IRS has now placed a tax lien against him to collect the money."
@@ -1414,53 +1382,13 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "likes": 1727,
-    "retweets": 222,
-    "replies": 48,
-    "engagement": 2171,
+    "likes": 2054,
+    "retweets": 283,
+    "replies": 50,
+    "engagement": 2620,
     "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "T.I. might have just come up with the perfect response for when a woman you’re dating asks,...",
     "summary_en": "T.I. might have just come up with the perfect response for when a woman you’re dating asks, “What are we?” 😂"
-  },
-  {
-    "id": "https://x.com/2Cool2Blog/status/2137901167481094349",
-    "title": "Young Thug 首次在拉各斯演出并携旗下新新人登台",
-    "url": "https://x.com/2Cool2Blog/status/2137901167481094349",
-    "source": "@2Cool2Blog",
-    "source_type": "x",
-    "published_at": "2026-12-29T13:18:53+00:00",
-    "summary": "Young Thug 首次来到拉各斯（Lagos）进行演出，并在舞台上携手他旗下的新晋艺人一同亮相。",
-    "image": "https://pbs.twimg.com/media/HatZcowWIAAlFC4.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Young Thug 首次在拉各斯演出，并携手他旗下的新艺人一同登台",
-        "content_en": "Young Thug performing in Lagos for the first time & Brings out his new artists"
-      },
-      {
-        "type": "text",
-        "content": "(Via @dettydecfest)"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HatZcowWIAAlFC4.jpg",
-        "alt": "@2Cool2Blog 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "2Cool2Blog",
-    "likes": 3,
-    "retweets": 1,
-    "replies": 0,
-    "engagement": 5,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
-    "title_en": "Young Thug performing in Lagos for the first time & Brings out his new artists (Via @dettyde...",
-    "summary_en": "Young Thug performing in Lagos for the first time & Brings out his new artists (Via @dettydecfest)"
   },
   {
     "id": "https://x.com/RedMedia_us/status/2137899301435035669",
@@ -1536,10 +1464,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 1788,
-    "retweets": 520,
-    "replies": 34,
-    "engagement": 2828,
+    "likes": 1809,
+    "retweets": 523,
+    "replies": 35,
+    "engagement": 2855,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Pimp C would’ve turned 53 today. R.I.P. 🕊️",
     "summary_en": "Pimp C would’ve turned 53 today. R.I.P. 🕊️"
@@ -1655,10 +1583,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 511,
+    "likes": 514,
     "retweets": 69,
     "replies": 8,
-    "engagement": 649,
+    "engagement": 652,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Cardi B's \"AM I THE DRAMA?\" Survives Christmas album bomb and remains in the Billboard 200 c...",
     "summary_en": "Cardi B's \"AM I THE DRAMA?\" Survives Christmas album bomb and remains in the Billboard 200 chart despite the re-entry of 25 more more albums. It is now on pace to become the longest charting female rap album released thi"
@@ -1685,10 +1613,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 1030,
+    "likes": 1034,
     "retweets": 77,
-    "replies": 25,
-    "engagement": 1184,
+    "replies": 26,
+    "engagement": 1188,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Billboard Bubbling Under Hot 100: #3(new) Exit, YoungBoy Never Broke Again.",
     "summary_en": "Billboard Bubbling Under Hot 100: #3(new) Exit, YoungBoy Never Broke Again."
@@ -1715,10 +1643,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 708,
-    "retweets": 49,
+    "likes": 713,
+    "retweets": 50,
     "replies": 13,
-    "engagement": 806,
+    "engagement": 813,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Billboard Hot 100: #69(new) The End Of The World, SIENNA SPIRO.",
     "summary_en": "Billboard Hot 100: #69(new) The End Of The World, SIENNA SPIRO."
@@ -1791,10 +1719,10 @@
       "X快讯"
     ],
     "author_name": "Rolling Stone",
-    "likes": 786,
+    "likes": 790,
     "retweets": 58,
     "replies": 7,
-    "engagement": 902,
+    "engagement": 906,
     "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
     "title_en": "Olivia Rodrigo‘s “Take Me Home (4 Christmas)” became the first holiday track to top both the...",
     "summary_en": "Olivia Rodrigo‘s “Take Me Home (4 Christmas)” became the first holiday track to top both the Hot Rock & Alternative Songs and Hot Alternative Songs charts on Billboard. More: https://www.rollingstone.com/music/music-news"
@@ -1910,10 +1838,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 163,
+    "likes": 164,
     "retweets": 12,
     "replies": 7,
-    "engagement": 187,
+    "engagement": 188,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Doja Cat Declares She Gets 'F*cked Down 6 Times a Week' in Spat With Online Troll",
     "summary_en": "Doja Cat Declares She Gets 'F*cked Down 6 Times a Week' in Spat With Online Troll"
@@ -2137,10 +2065,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 84,
-    "retweets": 15,
+    "likes": 88,
+    "retweets": 16,
     "replies": 1,
-    "engagement": 114,
+    "engagement": 120,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Security had to create a wall for Rick Ross after causing pandemonium in Sierra Leone",
     "summary_en": "Security had to create a wall for Rick Ross after causing pandemonium in Sierra Leone"
@@ -2173,10 +2101,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 1450,
+    "likes": 1452,
     "retweets": 149,
     "replies": 24,
-    "engagement": 1748,
+    "engagement": 1750,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Mariah the Scientist teases a new song.",
     "summary_en": "Mariah the Scientist teases a new song."
@@ -2517,10 +2445,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 793,
+    "likes": 794,
     "retweets": 46,
     "replies": 29,
-    "engagement": 885,
+    "engagement": 886,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "New Young Thug x Iyrus snippet 🔊",
     "summary_en": "New Young Thug x Iyrus snippet 🔊"
@@ -2950,10 +2878,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 3424,
+    "likes": 3443,
     "retweets": 147,
     "replies": 57,
-    "engagement": 3718,
+    "engagement": 3737,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Chicago rapper JillaOff1500 shows how easy it is to catch someone lacking in 2026 as he take...",
     "summary_en": "Chicago rapper JillaOff1500 shows how easy it is to catch someone lacking in 2026 as he takes all his homie’s jewelry while he’s sleeping 😭"
@@ -2986,10 +2914,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 466,
-    "retweets": 24,
+    "likes": 467,
+    "retweets": 25,
     "replies": 44,
-    "engagement": 514,
+    "engagement": 517,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Go Yayo says he’s quitting rap at age 30 and has no plans to continue his rap career in 2027. 👀",
     "summary_en": "Go Yayo says he’s quitting rap at age 30 and has no plans to continue his rap career in 2027. 👀"
@@ -3246,10 +3174,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 96,
-    "retweets": 10,
+    "likes": 99,
+    "retweets": 11,
     "replies": 8,
-    "engagement": 116,
+    "engagement": 121,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Kodak Black shows off his unexpected cake-decorating skills by customizing his own cake. 😂",
     "summary_en": "Kodak Black shows off his unexpected cake-decorating skills by customizing his own cake. 😂"
@@ -3288,10 +3216,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 6778,
+    "likes": 6791,
     "retweets": 852,
     "replies": 47,
-    "engagement": 8482,
+    "engagement": 8495,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Billboard names Jay-Z, “Roots Picnic Freestyle” and Megan Thee Stallion, “Thin Ice” the best...",
     "summary_en": "Billboard names Jay-Z, “Roots Picnic Freestyle” and Megan Thee Stallion, “Thin Ice” the best rap verse of 2026 by a male and female rapper respectively."
@@ -3324,10 +3252,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 1630,
-    "retweets": 156,
-    "replies": 101,
-    "engagement": 1942,
+    "likes": 1891,
+    "retweets": 177,
+    "replies": 116,
+    "engagement": 2245,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "RIP to all the rappers we lost in 2026. Gone but never forgotten. 🕊️💔",
     "summary_en": "RIP to all the rappers we lost in 2026. Gone but never forgotten. 🕊️💔"
@@ -3855,10 +3783,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 4,
-    "retweets": 0,
-    "replies": 0,
-    "engagement": 4,
+    "likes": 862,
+    "retweets": 61,
+    "replies": 14,
+    "engagement": 984,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "ELDERS REACT TO PLAYBOI CARTI‼️ Episode 1 of Generation Gap premieres tomorrow on our YouTube 👀",
     "summary_en": "ELDERS REACT TO PLAYBOI CARTI‼️ Episode 1 of Generation Gap premieres tomorrow on our YouTube 👀"
@@ -4088,6 +4016,53 @@
     "summary_en": "GloRilla says she doesn't make music for the numbers or the awards: \"I just wanna make music that people resonate with, I don't wanna make music just for the awards or numbers\""
   },
   {
+    "id": "https://x.com/Kurrco/status/2137640750393237623",
+    "title": "JAY-Z 的 Roots Picnic Freestyle 被 Billboard 评为 2026 年最佳说唱主歌",
+    "url": "https://x.com/Kurrco/status/2137640750393237623",
+    "source": "@Kurrco",
+    "source_type": "x",
+    "published_at": "2026-12-28T20:04:04+00:00",
+    "summary": "Billboard 员工评选出了 2026 年最佳说唱主歌榜单，其中 JAY-Z 的 Roots Picnic Freestyle 荣登榜首，Drake、Megan Thee Stallion 和 Tyler, The Creator 等知名艺人的作品也纷纷入选。",
+    "image": "https://pbs.twimg.com/media/Haps7FYW4AAqbv4.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "JAY-Z 的 Roots Picnic Freestyle 被 Billboard 员工评选为 2026 年最佳说唱主歌 🏆",
+        "content_en": "JAY-Z’s Roots Picnic Freestyle has been named the BEST rap verse of 2026 by Billboard staff 🏆"
+      },
+      {
+        "type": "text",
+        "content": "▫️ #1 JAY-Z — Roots Picnic Freestyle ▫️ #2 Drake — National Treasure（主歌 1） ▫️ #3 Megan Thee Stallion — Thin Ice ▫️ #4 Tyler, The Creator — Look Like My Mama ▫️ #5 Jadakiss — The Aroma ▫️ #6 Malice — Black Love ▫️ #7 Stove God Cooks — SOCK A KNEE ▫️ #8 G Herbo — Wanna Be Free ▫️ #9 Tierra Whack — WIGGIDY WHACK（主歌 1） ▫️ #10 Navy Blue — Reflections ▫️ #11 Nas — MARTIN 4SESE ▫️ #12 Doechii — Babygirl ▫️ #13 Roc Marciano & Q-Tip — Taxidermy ▫️ #14 Errol Holden — Trapeze ▫️ #15 Sideshow — LIFES AS VIOLENT AS YOU MAKE IT ▫️ #16 Ab-Soul — King Taco ▫️ #17 Retch & Sha Hef — DAYSHIFT/NIGHTSHIFT ▫️ #18 Kendrick Lamar — Good Flirts ▫️ #19 Juvenile — B.B.B.（主歌 1） ▫️ #20 J. Cole — Drum n Bass（主歌 2）",
+        "content_en": "▫️ #1 JAY-Z — Roots Picnic Freestyle ▫️ #2 Drake — National Treasure (Verse 1) ▫️ #3 Megan Thee Stallion — Thin Ice ▫️ #4 Tyler, The Creator — Look Like My Mama ▫️ #5 Jadakiss — The Aroma ▫️ #6 Malice — Black Love ▫️ #7 Stove God Cooks — SOCK A KNEE ▫️ #8 G Herbo — Wanna Be Free ▫️ #9 Tierra Whack — WIGGIDY WHACK (Verse 1) ▫️ #10 Navy Blue — Reflections ▫️ #11 Nas — MARTIN 4SESE ▫️ #12 Doechii — Babygirl ▫️ #13 Roc Marciano & Q-Tip — Taxidermy ▫️ #14 Errol Holden — Trapeze ▫️ #15 Sideshow — LIFES AS VIOLENT AS YOU MAKE IT ▫️ #16 Ab-Soul — King Taco ▫️ #17 Retch & Sha Hef — DAYSHIFT/NIGHTSHIFT ▫️ #18 Kendrick Lamar — Good Flirts ▫️ #19 Juvenile — B.B.B. (Verse 1) ▫️ #20 J. Cole — Drum n Bass (Verse 2)"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Haps7FYW4AAqbv4.jpg?name=orig",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Haps7FUXcAApUAN.jpg?name=orig",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Kurrco",
+    "likes": 1803,
+    "retweets": 209,
+    "replies": 938,
+    "engagement": 2221,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
+    "title_en": "JAY-Z’s Roots Picnic Freestyle has been named the BEST rap verse of 2026 by Billboard staff...",
+    "summary_en": "JAY-Z’s Roots Picnic Freestyle has been named the BEST rap verse of 2026 by Billboard staff 🏆 ▫️ #1 JAY-Z — Roots Picnic Freestyle ▫️ #2 Drake — National Treasure (Verse 1) ▫️ #3 Megan Thee Stallion — Thin Ice ▫️ #4 Tyle"
+  },
+  {
     "id": "https://x.com/2Cool2Blog/status/2137638142207263038",
     "title": "GloRilla 回应与 Sexy Redd 合作引发的批评",
     "url": "https://x.com/2Cool2Blog/status/2137638142207263038",
@@ -4119,12 +4094,53 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 61,
+    "likes": 64,
     "retweets": 4,
-    "replies": 13,
-    "engagement": 69,
+    "replies": 14,
+    "engagement": 72,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Glorilla speaks on getting criticism for making “Jiggly Bow Bow” with Sexy Redd & not seeing...",
     "summary_en": "Glorilla speaks on getting criticism for making “Jiggly Bow Bow” with Sexy Redd & not seeing the fans support her records with her rapping compared to turn up songs (Via @boardroom)"
+  },
+  {
+    "id": "https://x.com/chartdata/status/2137637933092164042",
+    "title": "Frank Ocean 成为 12 月 27 日全球 Spotify 艺人榜上升最快的音乐人",
+    "url": "https://x.com/chartdata/status/2137637933092164042",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2026-12-28T19:52:53+00:00",
+    "summary": "尽管没有在平台上发布任何新音乐，Frank Ocean 仍在 12 月 27 日的全球 Spotify 热门艺人榜上飙升 31 位，来到了第 66 位。",
+    "image": "https://pbs.twimg.com/media/HapqTLlb0AELNym.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Frank Ocean 是 12 月 27 日全球 Spotify 热门艺人榜上排名上升最快的音乐人，飙升 31 位来到第 66 名。",
+        "content_en": "Frank Ocean was the greatest gainer on the global Spotify Top Artists chart on December 27, up 31 spots to #66."
+      },
+      {
+        "type": "text",
+        "content": "他并没有在该平台上发布任何新音乐。",
+        "content_en": "He did not release any new music to the platform."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HapqTLlb0AELNym.jpg?name=orig",
+        "alt": "@chartdata 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 3527,
+    "retweets": 213,
+    "replies": 20,
+    "engagement": 3953,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Frank Ocean was the greatest gainer on the global Spotify Top Artists chart on December 27,...",
+    "summary_en": "Frank Ocean was the greatest gainer on the global Spotify Top Artists chart on December 27, up 31 spots to #66. He did not release any new music to the platform."
   }
 ]
