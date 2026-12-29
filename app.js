@@ -561,6 +561,7 @@ async function hydrateReleaseDetailIfNeeded(item) {
     published_at: item._cmsEdited && item.published_at ? item.published_at : full.published_at,
     content_blocks: item._cmsEdited && item.editorial_mode === 'cms_v1' ? item.content_blocks : full.content_blocks,
     editorial_mode: item._cmsEdited && item.editorial_mode === 'cms_v1' ? item.editorial_mode : full.editorial_mode,
+    _cmsStyle: item._cmsEdited && item._cmsStyle ? item._cmsStyle : undefined,
     _pinned: item._pinned,
     _cmsEdited: item._cmsEdited,
     _cmsCustom: item._cmsCustom,
@@ -601,19 +602,134 @@ function dedupeByUrl(items) {
   return out;
 }
 
-function parseCmsBodyToBlocks(bodyText) {
-  const raw = String(bodyText || '').trim();
-  if (!raw) return [];
-  return raw
+const CMS_FONT_MAP = {
+  default: '',
+  serif: '"Newsreader", "Songti SC", "STSong", Georgia, serif',
+  sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif',
+  song: '"Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif',
+  kai: '"Kaiti SC", "STKaiti", "KaiTi", "FangSong", serif',
+  mono: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+};
+const CMS_ALIGN_SET = new Set(['left', 'justify', 'center']);
+const CMS_STYLE_RE = /^<!--cms-style:(\{[^\n]{2,300}\})-->\s*/;
+const CMS_HTTPS_URL_RE = /^https:\/\/[A-Za-z0-9_-]+([.][A-Za-z0-9_-]+)*(:[0-9]{1,5})?([/?#][^\s"'<>]*)?$/;
+const CMS_DATA_IMAGE_RE = /^data:image\/(?:webp|jpeg|png|gif);base64,[A-Za-z0-9+/=]+$/i;
+const CMS_BODY_IMG_TOKEN_RE = /^!\[([^\]]*)\]\(([^)\s]+)\)$/;
+
+function isSafeCmsImageUrl(rawUrl) {
+  const s = String(rawUrl || '').trim();
+  if (!s) return false;
+  return CMS_DATA_IMAGE_RE.test(s) || CMS_HTTPS_URL_RE.test(s);
+}
+
+function sanitizeCmsStyle(raw) {
+  const out = { fontFamily: 'default', fontSize: 0, lineHeight: 0, textAlign: 'left' };
+  if (!raw || typeof raw !== 'object') return out;
+  const fam = String(raw.fontFamily || '').trim();
+  if (fam && fam !== 'default' && Object.prototype.hasOwnProperty.call(CMS_FONT_MAP, fam)) {
+    out.fontFamily = fam;
+  }
+  const fs = Number(raw.fontSize);
+  if (Number.isFinite(fs) && fs >= 13 && fs <= 24) {
+    out.fontSize = Math.round(fs);
+  }
+  const lh = Number(raw.lineHeight);
+  if (Number.isFinite(lh) && lh >= 1.2 && lh <= 2.6) {
+    out.lineHeight = Math.round(lh * 10) / 10;
+  }
+  const al = String(raw.textAlign || '').trim();
+  if (CMS_ALIGN_SET.has(al)) {
+    out.textAlign = al;
+  }
+  return out;
+}
+
+function buildCmsStyleMeta(cmsStyle) {
+  const s = sanitizeCmsStyle(cmsStyle);
+  const vars = [];
+  if (s.fontFamily !== 'default' && CMS_FONT_MAP[s.fontFamily]) {
+    vars.push(`--cms-font-family:${CMS_FONT_MAP[s.fontFamily]}`);
+  }
+  if (s.fontSize > 0) vars.push(`--cms-font-size:${s.fontSize}px`);
+  if (s.lineHeight > 0) vars.push(`--cms-line-height:${s.lineHeight}`);
+  if (s.textAlign !== 'left') vars.push(`--cms-text-align:${s.textAlign}`);
+  return {
+    hasStyle: vars.length > 0,
+    attr: vars.length > 0 ? ` style="${escapeHtml(vars.join(';'))}"` : '',
+  };
+}
+
+function renderCmsInlineText(text) {
+  let s = escapeHtml(text || '');
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (match, label, url) => {
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="article-inline-link">${label}</a>`;
+  });
+  s = s.replace(/\[size=(\d{2})\]([\s\S]*?)\[\/size\]/g, (match, szStr, inner) => {
+    const px = Math.max(12, Math.min(28, Number(szStr) || 16));
+    return `<span style="font-size:${px}px">${inner}</span>`;
+  });
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/\+\+([^+]+)\+\+/g, '<u>$1</u>');
+  s = s.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+  s = s.replace(/\n/g, '<br/>');
+  return s;
+}
+
+function parseCmsBody(bodyText) {
+  const s = String(bodyText || '');
+  let style = sanitizeCmsStyle(null);
+  let body = s;
+  const m = s.match(CMS_STYLE_RE);
+  if (m) {
+    try {
+      style = sanitizeCmsStyle(JSON.parse(m[1]));
+    } catch {
+      style = sanitizeCmsStyle(null);
+    }
+    body = s.slice(m[0].length);
+  }
+  const raw = body.trim();
+  if (!raw) return { style, blocks: [] };
+  const blocks = raw
     .split(/\n\s*\n/)
     .map((chunk) => chunk.trim())
     .filter(Boolean)
     .map((chunk) => {
+      if (chunk === '---' || chunk === '***') {
+        return { type: 'divider' };
+      }
+      const imgMatch = chunk.match(CMS_BODY_IMG_TOKEN_RE);
+      if (imgMatch && isSafeCmsImageUrl(imgMatch[2])) {
+        const metaTxt = String(imgMatch[1] || '').trim();
+        const szMatch = metaTxt.match(/^(.*?)\|(full|medium|small)$/i);
+        return {
+          type: 'image',
+          url: imgMatch[2].trim(),
+          alt: szMatch ? szMatch[1].trim() : metaTxt,
+          size: szMatch ? szMatch[2].toLowerCase() : 'full',
+        };
+      }
+      if (chunk.startsWith('### ')) {
+        return { type: 'subheading', content: chunk.slice(4).trim() };
+      }
       if (chunk.startsWith('## ')) {
         return { type: 'heading', content: chunk.slice(3).trim() };
       }
+      if (chunk.startsWith('> ')) {
+        const qText = chunk
+          .split('\n')
+          .map((line) => line.replace(/^>\s?/, ''))
+          .join('\n')
+          .trim();
+        return { type: 'quote', content: qText };
+      }
       return { type: 'text', content: chunk };
     });
+  return { style, blocks };
+}
+
+function parseCmsBodyToBlocks(bodyText) {
+  return parseCmsBody(bodyText).blocks;
 }
 
 function cmsTimestampToIso(val, fallback = '') {
@@ -651,7 +767,7 @@ function applyCmsOverlay() {
       !docItem.hidden &&
       !(Array.isArray(docItem.tags) && docItem.tags.includes('__deleted__'))
     ) {
-      const blocks = parseCmsBodyToBlocks(docItem.bodyText);
+      const parsedBody = parseCmsBody(docItem.bodyText);
       const itemObj = {
         id: docItem.id,
         url: docItem.sourceUrl || `#cms-${docItem.id}`,
@@ -662,7 +778,8 @@ function applyCmsOverlay() {
         category: ch === 'reviews' ? 'reviews' : ch,
         image: docItem.image || '',
         tags: Array.isArray(docItem.tags) ? docItem.tags.filter((t) => t && t !== '__deleted__') : [],
-        content_blocks: blocks,
+        content_blocks: parsedBody.blocks,
+        _cmsStyle: parsedBody.style,
         editorial_mode: 'cms_v1',
         published_at: cmsTimestampToIso(docItem.publishedAt || docItem.createdAt),
         _pinned: Boolean(docItem.pinned),
@@ -694,7 +811,9 @@ function applyCmsOverlay() {
         merged.published_at = cmsTimestampToIso(ov.publishedAt, orig.published_at);
       }
       if (ov.bodyText && String(ov.bodyText).trim()) {
-        merged.content_blocks = parseCmsBodyToBlocks(ov.bodyText);
+        const parsedBody = parseCmsBody(ov.bodyText);
+        merged.content_blocks = parsedBody.blocks;
+        merged._cmsStyle = parsedBody.style;
         merged.editorial_mode = 'cms_v1';
       }
       out.push(merged);
@@ -1886,24 +2005,53 @@ function renderContentBlocks(item) {
       return '';
     }
 
+    if (b.type === 'divider') {
+      return '<hr class="article-divider" />';
+    }
+
     if (b.type === 'image') {
-      if (!b.url || isJunkArticleImage(b.url, b.alt)) return '';
-      if (!skippedHeroDup && heroUrl && b.url === heroUrl) {
+      const isDataImg = CMS_DATA_IMAGE_RE.test(String(b.url || '').trim());
+      if (!b.url || (!isDataImg && isJunkArticleImage(b.url, b.alt))) return '';
+      if (!isDataImg && !skippedHeroDup && heroUrl && b.url === heroUrl) {
         skippedHeroDup = true;
         return '';
       }
+      const sizeCls =
+        b.size === 'medium'
+          ? ' article-figure--medium'
+          : b.size === 'small'
+          ? ' article-figure--small'
+          : '';
+      const imgSrc = isDataImg ? b.url : proxifyImageUrl(b.url, 720);
+      const captionHtml =
+        item.editorial_mode === 'cms_v1' && b.alt
+          ? `<figcaption>${escapeHtml(b.alt)}</figcaption>`
+          : '';
       return `
-        <figure class="article-figure">
-          <img src="${escapeHtml(proxifyImageUrl(b.url, 720))}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(b.alt || '')}" onerror="this.parentElement.style.display='none'" />
+        <figure class="article-figure${sizeCls}">
+          <img src="${escapeHtml(imgSrc)}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(b.alt || '')}" onerror="this.parentElement.style.display='none'" />
+          ${captionHtml}
         </figure>
       `;
     }
 
     const zhText = b.content || '';
     const enText = b.content_en || '';
+    const isCms = item.editorial_mode === 'cms_v1';
+    const formatText = (txt) => (isCms ? renderCmsInlineText(txt) : escapeHtml(txt));
+
+    if (b.type === 'quote') {
+      return `<blockquote class="article-quote">${formatText(zhText)}</blockquote>`;
+    }
+
+    const isSubheading = b.type === 'subheading';
     const isHeading = b.type === 'heading';
-    const tag = isHeading ? 'h4' : 'p';
-    const cls = isHeading ? 'article-heading' : 'article-paragraph';
+    const tag = isSubheading ? 'h5' : isHeading ? 'h4' : 'p';
+    const cls = isSubheading
+      ? 'article-subheading'
+      : isHeading
+      ? 'article-heading'
+      : 'article-paragraph';
 
     if (mode === 'en' && enText) {
       return `<${tag} class="${cls}">${escapeHtml(enText)}</${tag}>`;
@@ -1911,16 +2059,19 @@ function renderContentBlocks(item) {
     if (mode === 'bi' && enText && enText !== zhText) {
       return `
         <div>
-          <${tag} class="${cls}">${escapeHtml(zhText)}</${tag}>
+          <${tag} class="${cls}">${formatText(zhText)}</${tag}>
           <p class="article-paragraph-en">${escapeHtml(enText)}</p>
         </div>
       `;
     }
-    return `<${tag} class="${cls}">${escapeHtml(zhText)}</${tag}>`;
+    return `<${tag} class="${cls}">${formatText(zhText)}</${tag}>`;
   });
 
   const content = htmlParts.filter(Boolean).join('');
-  return content ? `<div class="article-content">${content}</div>` : '';
+  const styleMeta = buildCmsStyleMeta(item._cmsStyle);
+  return content
+    ? `<div class="article-content${styleMeta.hasStyle ? ' has-cms-style' : ''}"${styleMeta.attr}>${content}</div>`
+    : '';
 }
 
 const X_LOGO_SVG = `<svg class="x-platform-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`;
@@ -1972,6 +2123,9 @@ function formatTweetRichText(text) {
 }
 
 function buildXTranslatedBodyHtml(item, mode) {
+  if (item?.editorial_mode === 'cms_v1' && Array.isArray(item.content_blocks) && item.content_blocks.length) {
+    return renderContentBlocks(item);
+  }
   const blocks = Array.isArray(item.content_blocks) ? item.content_blocks : [];
   const textBlocks = blocks
     .filter((b) => b && (b.type === 'text' || b.type === 'heading'))

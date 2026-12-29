@@ -199,12 +199,169 @@ function extractBodyTextFromScraped(item) {
     if (!b || typeof b !== 'object') continue;
     if (b.type === 'heading' && b.content) {
       parts.push(`## ${String(b.content).trim()}`);
+    } else if (b.type === 'subheading' && b.content) {
+      parts.push(`### ${String(b.content).trim()}`);
+    } else if (b.type === 'quote' && b.content) {
+      parts.push(`> ${String(b.content).trim()}`);
+    } else if (b.type === 'divider') {
+      parts.push('---');
+    } else if (b.type === 'image' && b.url) {
+      const cleanUrl = sanitizeHttpsUrl(String(b.url).trim());
+      if (cleanUrl) {
+        const cleanAlt = String(b.alt || '')
+          .replace(/[\[\]|]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 80);
+        parts.push(`![${cleanAlt}](${cleanUrl})`);
+      }
     } else if (b.type === 'text' && b.content) {
       parts.push(String(b.content).trim());
     }
   }
   if (parts.length) return parts.join('\n\n').slice(0, 30000);
   return String(item.summary || '').trim().slice(0, 30000);
+}
+
+/* ==========================================
+   CMS TYPOGRAPHY, RICH TEXT & IMAGE HELPERS
+   ========================================== */
+const CMS_FONT_MAP = {
+  default: '',
+  serif: '"Newsreader", "Songti SC", "STSong", Georgia, serif',
+  sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif',
+  song: '"Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif',
+  kai: '"Kaiti SC", "STKaiti", "KaiTi", "FangSong", serif',
+  mono: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+};
+const CMS_ALIGN_SET = new Set(['left', 'justify', 'center']);
+const CMS_STYLE_RE = /^<!--cms-style:(\{[^\n]{2,300}\})-->\s*/;
+const DATA_IMAGE_RE = /^data:image\/(?:webp|jpeg|png|gif);base64,[A-Za-z0-9+/=]+$/i;
+const BODY_IMG_TOKEN_RE = /^!\[([^\]]*)\]\(([^)\s]+)\)$/;
+
+function isSafeBodyImageUrl(rawUrl) {
+  const s = String(rawUrl || '').trim();
+  if (!s) return false;
+  if (DATA_IMAGE_RE.test(s)) return true;
+  return Boolean(sanitizeHttpsUrl(s));
+}
+
+function sanitizeCmsStyle(raw) {
+  const out = { fontFamily: 'default', fontSize: 0, lineHeight: 0, textAlign: 'left' };
+  if (!raw || typeof raw !== 'object') return out;
+  const fam = String(raw.fontFamily || '').trim();
+  if (fam && fam !== 'default' && Object.prototype.hasOwnProperty.call(CMS_FONT_MAP, fam)) {
+    out.fontFamily = fam;
+  }
+  const fs = Number(raw.fontSize);
+  if (Number.isFinite(fs) && fs >= 13 && fs <= 24) {
+    out.fontSize = Math.round(fs);
+  }
+  const lh = Number(raw.lineHeight);
+  if (Number.isFinite(lh) && lh >= 1.2 && lh <= 2.6) {
+    out.lineHeight = Math.round(lh * 10) / 10;
+  }
+  const al = String(raw.textAlign || '').trim();
+  if (CMS_ALIGN_SET.has(al)) {
+    out.textAlign = al;
+  }
+  return out;
+}
+
+function splitCmsStyleHeader(rawBody) {
+  const s = String(rawBody || '');
+  const m = s.match(CMS_STYLE_RE);
+  if (!m) {
+    return { style: sanitizeCmsStyle(null), body: s };
+  }
+  let parsed = null;
+  try {
+    parsed = JSON.parse(m[1]);
+  } catch {
+    parsed = null;
+  }
+  return { style: sanitizeCmsStyle(parsed), body: s.slice(m[0].length) };
+}
+
+function composeCmsBodyText(style, body) {
+  const cleanBody = String(body || '').replace(CMS_STYLE_RE, '').trim();
+  const s = sanitizeCmsStyle(style);
+  const compact = {};
+  if (s.fontFamily !== 'default') compact.fontFamily = s.fontFamily;
+  if (s.fontSize > 0) compact.fontSize = s.fontSize;
+  if (s.lineHeight > 0) compact.lineHeight = s.lineHeight;
+  if (s.textAlign !== 'left') compact.textAlign = s.textAlign;
+  if (!Object.keys(compact).length) return cleanBody;
+  const header = `<!--cms-style:${JSON.stringify(compact)}-->`;
+  return cleanBody ? `${header}\n\n${cleanBody}` : header;
+}
+
+function parseImageMeta(rawAlt) {
+  const txt = String(rawAlt || '').trim();
+  const m = txt.match(/^(.*?)\|(full|medium|small)$/i);
+  if (m) {
+    return { alt: m[1].trim(), size: m[2].toLowerCase() };
+  }
+  return { alt: txt, size: 'full' };
+}
+
+function formatImageToken(url, alt, size) {
+  const cleanAlt = String(alt || '').replace(/[\[\]|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+  const cleanSize = size === 'medium' || size === 'small' ? size : 'full';
+  const label = cleanSize === 'full' ? cleanAlt : `${cleanAlt}|${cleanSize}`;
+  return `![${label}](${String(url || '').trim()})`;
+}
+
+function parseCmsBodyBlocks(rawBody) {
+  const { style, body } = splitCmsStyleHeader(rawBody);
+  const clean = body.trim();
+  if (!clean) return { style, blocks: [] };
+  const blocks = clean
+    .split(/\n\s*\n/)
+    .map((chunk) => chunk.trim())
+    .filter(Boolean)
+    .map((chunk) => {
+      if (chunk === '---' || chunk === '***') {
+        return { type: 'divider' };
+      }
+      const imgMatch = chunk.match(BODY_IMG_TOKEN_RE);
+      if (imgMatch && isSafeBodyImageUrl(imgMatch[2])) {
+        const meta = parseImageMeta(imgMatch[1]);
+        return { type: 'image', url: imgMatch[2].trim(), alt: meta.alt, size: meta.size };
+      }
+      if (chunk.startsWith('### ')) {
+        return { type: 'subheading', content: chunk.slice(4).trim() };
+      }
+      if (chunk.startsWith('## ')) {
+        return { type: 'heading', content: chunk.slice(3).trim() };
+      }
+      if (chunk.startsWith('> ')) {
+        const qText = chunk
+          .split('\n')
+          .map((line) => line.replace(/^>\s?/, ''))
+          .join('\n')
+          .trim();
+        return { type: 'quote', content: qText };
+      }
+      return { type: 'text', content: chunk };
+    });
+  return { style, blocks };
+}
+
+function renderCmsInlineRichText(text) {
+  let s = escapeHtml(text || '');
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (match, label, url) => {
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="article-inline-link">${label}</a>`;
+  });
+  s = s.replace(/\[size=(\d{2})\]([\s\S]*?)\[\/size\]/g, (match, szStr, inner) => {
+    const px = Math.max(12, Math.min(28, Number(szStr) || 16));
+    return `<span style="font-size:${px}px">${inner}</span>`;
+  });
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/\+\+([^+]+)\+\+/g, '<u>$1</u>');
+  s = s.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+  s = s.replace(/\n/g, '<br/>');
+  return s;
 }
 
 const DELETED_TAG = '__deleted__';
@@ -1119,15 +1276,437 @@ function setEditorAlert(msg = '') {
 function updateImagePreview(urlStr) {
   const wrap = document.getElementById('cmsImagePreviewWrap');
   const img = document.getElementById('cmsImagePreview');
+  const errEl = document.getElementById('cmsImagePreviewError');
+  const clearBtn = document.getElementById('cmsClearCoverBtn');
   if (!wrap || !img) return;
-  const clean = sanitizeHttpsUrl(urlStr);
+  const raw = String(urlStr || '').trim();
+  if (clearBtn) clearBtn.classList.toggle('is-hidden', !raw);
+  const clean = sanitizeHttpsUrl(raw);
   if (clean) {
+    if (errEl) errEl.classList.add('is-hidden');
+    img.classList.remove('is-hidden');
+    img.onerror = () => {
+      img.classList.add('is-hidden');
+      if (errEl) errEl.classList.remove('is-hidden');
+    };
+    img.onload = () => {
+      img.classList.remove('is-hidden');
+      if (errEl) errEl.classList.add('is-hidden');
+    };
     img.src = clean;
     wrap.classList.remove('is-hidden');
   } else {
+    img.onerror = null;
+    img.onload = null;
     img.src = '';
+    img.classList.remove('is-hidden');
+    if (errEl) errEl.classList.add('is-hidden');
     wrap.classList.add('is-hidden');
   }
+}
+
+function getCurrentEditorStyle() {
+  return sanitizeCmsStyle({
+    fontFamily: document.getElementById('cmsFontFamily')?.value || 'default',
+    fontSize: document.getElementById('cmsFontSize')?.value || 0,
+    lineHeight: document.getElementById('cmsLineHeight')?.value || 0,
+    textAlign: document.getElementById('cmsTextAlign')?.value || 'left',
+  });
+}
+
+function setEditorStyleControls(style) {
+  const s = sanitizeCmsStyle(style);
+  const famEl = document.getElementById('cmsFontFamily');
+  const fsEl = document.getElementById('cmsFontSize');
+  const lhEl = document.getElementById('cmsLineHeight');
+  const alEl = document.getElementById('cmsTextAlign');
+  if (famEl) famEl.value = s.fontFamily;
+  if (fsEl) fsEl.value = s.fontSize > 0 ? String(s.fontSize) : 'default';
+  if (lhEl) lhEl.value = s.lineHeight > 0 ? String(s.lineHeight) : 'default';
+  if (alEl) alEl.value = s.textAlign;
+}
+
+function updateBodyCounter() {
+  const bodyEl = document.getElementById('cmsBodyText');
+  const counterEl = document.getElementById('cmsBodyCounter');
+  if (!bodyEl || !counterEl) return;
+  const serialized = composeCmsBodyText(getCurrentEditorStyle(), bodyEl.value);
+  counterEl.textContent = `${serialized.length} / 30000`;
+  counterEl.style.color = serialized.length > 30000 ? 'var(--danger)' : '';
+}
+
+function setEditorPreviewMode(isPreview) {
+  const editBtn = document.getElementById('cmsModeEditBtn');
+  const prevBtn = document.getElementById('cmsModePreviewBtn');
+  const bodyEl = document.getElementById('cmsBodyText');
+  const prevEl = document.getElementById('cmsBodyPreview');
+  if (editBtn) {
+    editBtn.classList.toggle('is-active', !isPreview);
+    editBtn.setAttribute('aria-selected', isPreview ? 'false' : 'true');
+  }
+  if (prevBtn) {
+    prevBtn.classList.toggle('is-active', isPreview);
+    prevBtn.setAttribute('aria-selected', isPreview ? 'true' : 'false');
+  }
+  if (bodyEl) bodyEl.classList.toggle('is-hidden', isPreview);
+  if (prevEl) prevEl.classList.toggle('is-hidden', !isPreview);
+  if (isPreview) renderBodyPreview();
+}
+
+function setImgInsertPanelOpen(open) {
+  const panel = document.getElementById('cmsImgInsertPanel');
+  const btn = document.getElementById('cmsToggleImgPanelBtn');
+  if (panel) panel.classList.toggle('is-hidden', !open);
+  if (btn) {
+    btn.classList.toggle('is-active', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+}
+
+function setImgInsertHint(msg, isError = false) {
+  const hint = document.getElementById('cmsImgInsertHint');
+  if (!hint) return;
+  hint.textContent = msg;
+  hint.style.color = isError ? 'var(--danger)' : '';
+}
+
+function applyEditorTextareaStyle() {
+  const bodyEl = document.getElementById('cmsBodyText');
+  if (!bodyEl) return;
+  const s = getCurrentEditorStyle();
+  bodyEl.style.fontFamily = s.fontFamily !== 'default' ? CMS_FONT_MAP[s.fontFamily] : '';
+  bodyEl.style.fontSize = s.fontSize > 0 ? `${s.fontSize}px` : '';
+  bodyEl.style.lineHeight = s.lineHeight > 0 ? String(s.lineHeight) : '';
+  bodyEl.style.textAlign = s.textAlign !== 'left' ? s.textAlign : '';
+  updateBodyCounter();
+  const prevEl = document.getElementById('cmsBodyPreview');
+  if (prevEl && !prevEl.classList.contains('is-hidden')) {
+    renderBodyPreview();
+  }
+}
+
+function renderBodyPreview() {
+  const bodyEl = document.getElementById('cmsBodyText');
+  const prevEl = document.getElementById('cmsBodyPreview');
+  if (!bodyEl || !prevEl) return;
+  const serialized = composeCmsBodyText(getCurrentEditorStyle(), bodyEl.value);
+  const { style, blocks } = parseCmsBodyBlocks(serialized);
+  if (!blocks.length) {
+    prevEl.innerHTML = `<div class="preview-empty">暂无正文内容，切回「编辑」模式开始输入。</div>`;
+    return;
+  }
+
+  const vars = [];
+  if (style.fontFamily !== 'default' && CMS_FONT_MAP[style.fontFamily]) {
+    vars.push(`--cms-font-family:${CMS_FONT_MAP[style.fontFamily]}`);
+  }
+  if (style.fontSize > 0) vars.push(`--cms-font-size:${style.fontSize}px`);
+  if (style.lineHeight > 0) vars.push(`--cms-line-height:${style.lineHeight}`);
+  if (style.textAlign !== 'left') vars.push(`--cms-text-align:${style.textAlign}`);
+  const hasStyle = vars.length > 0;
+  const styleAttr = hasStyle ? ` style="${escapeHtml(vars.join(';'))}"` : '';
+
+  const html = blocks
+    .map((b) => {
+      if (b.type === 'divider') return '<hr class="article-divider" />';
+      if (b.type === 'image') {
+        const sizeCls =
+          b.size === 'medium'
+            ? ' article-figure--medium'
+            : b.size === 'small'
+            ? ' article-figure--small'
+            : '';
+        const cap = b.alt ? `<figcaption>${escapeHtml(b.alt)}</figcaption>` : '';
+        return `<figure class="article-figure${sizeCls}"><img src="${escapeHtml(b.url)}" alt="${escapeHtml(b.alt || '')}" referrerpolicy="no-referrer" loading="lazy" />${cap}</figure>`;
+      }
+      if (b.type === 'subheading') {
+        return `<h5 class="article-subheading">${renderCmsInlineRichText(b.content)}</h5>`;
+      }
+      if (b.type === 'heading') {
+        return `<h4 class="article-heading">${renderCmsInlineRichText(b.content)}</h4>`;
+      }
+      if (b.type === 'quote') {
+        return `<blockquote class="article-quote">${renderCmsInlineRichText(b.content)}</blockquote>`;
+      }
+      return `<p class="article-paragraph">${renderCmsInlineRichText(b.content)}</p>`;
+    })
+    .join('');
+
+  prevEl.innerHTML = `<div class="article-content${hasStyle ? ' has-cms-style' : ''}"${styleAttr}>${html}</div>`;
+}
+
+function replaceTextareaSelection(textarea, replacement, selectStartOffset = 0, selectEndOffset = 0) {
+  const start = textarea.selectionStart ?? textarea.value.length;
+  const end = textarea.selectionEnd ?? textarea.value.length;
+  const before = textarea.value.slice(0, start);
+  const after = textarea.value.slice(end);
+  textarea.value = `${before}${replacement}${after}`;
+  textarea.focus();
+  const nextStart = start + selectStartOffset;
+  const nextEnd = selectEndOffset ? start + selectEndOffset : start + replacement.length;
+  try {
+    textarea.setSelectionRange(nextStart, nextEnd);
+  } catch {
+    // ignore selection errors
+  }
+  updateBodyCounter();
+  renderBodyImagesManager();
+  const prevEl = document.getElementById('cmsBodyPreview');
+  if (prevEl && !prevEl.classList.contains('is-hidden')) {
+    renderBodyPreview();
+  }
+}
+
+function applyTextareaFormat(kind) {
+  const ta = document.getElementById('cmsBodyText');
+  if (!ta) return;
+  if (ta.classList.contains('is-hidden')) setEditorPreviewMode(false);
+  const start = ta.selectionStart ?? ta.value.length;
+  const end = ta.selectionEnd ?? ta.value.length;
+  const sel = ta.value.slice(start, end);
+  const beforeChar = start > 0 ? ta.value[start - 1] : '\n';
+  const leadBreak = start === 0 ? '' : beforeChar === '\n' ? '\n' : '\n\n';
+  const afterChar = end < ta.value.length ? ta.value[end] : '\n';
+  const trailBreak = end === ta.value.length ? '' : afterChar === '\n' ? '\n' : '\n\n';
+
+  if (kind === 'bold') {
+    const inner = sel || '加粗文字';
+    replaceTextareaSelection(ta, `**${inner}**`, 2, 2 + inner.length);
+  } else if (kind === 'italic') {
+    const inner = sel || '斜体文字';
+    replaceTextareaSelection(ta, `*${inner}*`, 1, 1 + inner.length);
+  } else if (kind === 'underline') {
+    const inner = sel || '下划线文字';
+    replaceTextareaSelection(ta, `++${inner}++`, 2, 2 + inner.length);
+  } else if (kind === 'h2') {
+    const inner = sel || '小标题';
+    const rep = `${leadBreak}## ${inner}${trailBreak}`;
+    replaceTextareaSelection(ta, rep, leadBreak.length + 3, leadBreak.length + 3 + inner.length);
+  } else if (kind === 'h3') {
+    const inner = sel || '三级标题';
+    const rep = `${leadBreak}### ${inner}${trailBreak}`;
+    replaceTextareaSelection(ta, rep, leadBreak.length + 4, leadBreak.length + 4 + inner.length);
+  } else if (kind === 'quote') {
+    const raw = sel || '引用文字';
+    const quoted = raw
+      .split('\n')
+      .map((l) => `> ${l}`)
+      .join('\n');
+    const rep = `${leadBreak}${quoted}${trailBreak}`;
+    replaceTextareaSelection(ta, rep, leadBreak.length + 2, leadBreak.length + quoted.length);
+  } else if (kind === 'divider') {
+    const rep = `${leadBreak}---${trailBreak || '\n\n'}`;
+    replaceTextareaSelection(ta, rep, rep.length, rep.length);
+  } else if (kind === 'link') {
+    const rawUrl = window.prompt('请输入跳转链接（仅支持 http:// 或 https://）：', 'https://');
+    if (!rawUrl) return;
+    const cleanUrl = sanitizeSourceUrl(rawUrl.trim());
+    if (!cleanUrl) {
+      setEditorAlert('请输入合法的 http:// 或 https:// 链接地址。');
+      return;
+    }
+    const label = sel || '链接文字';
+    const rep = `[${label}](${cleanUrl})`;
+    replaceTextareaSelection(ta, rep, 1, 1 + label.length);
+  }
+}
+
+function wrapInlineSize(pxVal) {
+  const px = Number(pxVal);
+  if (!Number.isFinite(px) || px < 12 || px > 28) return;
+  const ta = document.getElementById('cmsBodyText');
+  if (!ta) return;
+  if (ta.classList.contains('is-hidden')) setEditorPreviewMode(false);
+  const start = ta.selectionStart ?? ta.value.length;
+  const end = ta.selectionEnd ?? ta.value.length;
+  const inner = ta.value.slice(start, end) || '放大或缩小文字';
+  const openTag = `[size=${Math.round(px)}]`;
+  replaceTextareaSelection(ta, `${openTag}${inner}[/size]`, openTag.length, openTag.length + inner.length);
+}
+
+function insertBodyImage(url, alt, size = 'full') {
+  const ta = document.getElementById('cmsBodyText');
+  if (!ta) return false;
+  const cleanUrl = String(url || '').trim();
+  if (!isSafeBodyImageUrl(cleanUrl)) {
+    setImgInsertHint('请输入合法的 https:// 图片链接（或点击本地选图压缩插入）', true);
+    return false;
+  }
+  const token = formatImageToken(cleanUrl, alt, size);
+  const projected = composeCmsBodyText(getCurrentEditorStyle(), `${ta.value}\n\n${token}`);
+  if (projected.length > 30000) {
+    setImgInsertHint(`超出 30000 字符上限（当前预计 ${projected.length} 字符），请改用 https:// 外链图片。`, true);
+    return false;
+  }
+  if (ta.classList.contains('is-hidden')) setEditorPreviewMode(false);
+  const start = ta.selectionStart ?? ta.value.length;
+  const end = ta.selectionEnd ?? ta.value.length;
+  const beforeChar = start > 0 ? ta.value[start - 1] : '\n';
+  const leadBreak = start === 0 ? '' : beforeChar === '\n' ? '\n' : '\n\n';
+  const afterChar = end < ta.value.length ? ta.value[end] : '\n';
+  const trailBreak = end === ta.value.length ? '\n\n' : afterChar === '\n' ? '\n' : '\n\n';
+  const rep = `${leadBreak}${token}${trailBreak}`;
+  replaceTextareaSelection(ta, rep, rep.length, rep.length);
+
+  const urlInput = document.getElementById('cmsInlineImgUrl');
+  const altInput = document.getElementById('cmsInlineImgAlt');
+  if (urlInput) urlInput.value = '';
+  if (altInput) altInput.value = '';
+  setImgInsertHint('支持 https:// 外链或本地图片自动压缩（WebP）嵌入', false);
+  setImgInsertPanelOpen(false);
+  return true;
+}
+
+function loadImageElementFromFile(file) {
+  return new Promise((resolve, reject) => {
+    const objUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(objUrl);
+      resolve(img);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objUrl);
+      reject(new Error('无法读取该图片文件'));
+    };
+    img.src = objUrl;
+  });
+}
+
+async function compressLocalImageToDataUrl(file, maxChars) {
+  const img = await loadImageElementFromFile(file);
+  const natW = img.naturalWidth || img.width || 640;
+  const natH = img.naturalHeight || img.height || 480;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('浏览器不支持图片压缩');
+
+  const widths = [640, 480, 360];
+  const qualities = [0.74, 0.58, 0.45];
+  const formats = ['image/webp', 'image/jpeg'];
+
+  for (const maxW of widths) {
+    const scale = Math.min(1, maxW / natW);
+    const w = Math.max(1, Math.round(natW * scale));
+    const h = Math.max(1, Math.round(natH * scale));
+    canvas.width = w;
+    canvas.height = h;
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+    for (const mime of formats) {
+      for (const q of qualities) {
+        const dataUrl = canvas.toDataURL(mime, q);
+        if (dataUrl.startsWith('data:image/') && dataUrl.length <= maxChars) {
+          return dataUrl;
+        }
+      }
+    }
+  }
+  return null;
+}
+
+function renderBodyImagesManager() {
+  const wrap = document.getElementById('cmsBodyImagesWrap');
+  const ta = document.getElementById('cmsBodyText');
+  if (!wrap || !ta) return;
+
+  const text = ta.value || '';
+  const re = /!\[([^\]]*)\]\(([^)\s]+)\)/g;
+  const found = [];
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    const rawUrl = m[2].trim();
+    if (!isSafeBodyImageUrl(rawUrl)) continue;
+    const meta = parseImageMeta(m[1]);
+    found.push({
+      start: m.index,
+      end: m.index + m[0].length,
+      rawToken: m[0],
+      url: rawUrl,
+      alt: meta.alt,
+      size: meta.size,
+      isData: DATA_IMAGE_RE.test(rawUrl),
+    });
+  }
+
+  if (!found.length) {
+    wrap.classList.add('is-hidden');
+    wrap.innerHTML = '';
+    return;
+  }
+
+  wrap.classList.remove('is-hidden');
+  wrap.innerHTML = `
+    <div class="body-images-head">正文已包含图片（${found.length} 张）</div>
+    ${found
+      .map(
+        (img, i) => `
+      <div class="body-img-chip" data-img-idx="${i}">
+        <img src="${escapeHtml(img.url)}" alt="${escapeHtml(img.alt || '')}" class="body-img-thumb" referrerpolicy="no-referrer" />
+        <div class="body-img-meta">
+          <span class="body-img-caption">${escapeHtml(img.alt || '未填写图注')}</span>
+          <span class="body-img-src">${img.isData ? `本地压缩图 · 约 ${Math.round(img.url.length / 1024)} KB` : escapeHtml(img.url)}</span>
+        </div>
+        <div class="body-img-actions">
+          <select class="toolbar-select" data-body-img-size="${i}" aria-label="图片宽度">
+            <option value="full" ${img.size === 'full' ? 'selected' : ''}>通栏 100%</option>
+            <option value="medium" ${img.size === 'medium' ? 'selected' : ''}>居中 75%</option>
+            <option value="small" ${img.size === 'small' ? 'selected' : ''}>小图 50%</option>
+          </select>
+          ${
+            !img.isData
+              ? `<button type="button" class="admin-btn admin-btn--sm" data-body-img-cover="${i}">设为封面</button>`
+              : ''
+          }
+          <button type="button" class="admin-btn admin-btn--sm admin-btn--danger" data-body-img-del="${i}">删除</button>
+        </div>
+      </div>`
+      )
+      .join('')}
+  `;
+
+  wrap.querySelectorAll('[data-body-img-size]').forEach((sel) => {
+    sel.addEventListener('change', () => {
+      const idx = Number(sel.dataset.bodyImgSize);
+      const target = found[idx];
+      if (!target) return;
+      const nextToken = formatImageToken(target.url, target.alt, sel.value);
+      ta.value = `${ta.value.slice(0, target.start)}${nextToken}${ta.value.slice(target.end)}`;
+      updateBodyCounter();
+      renderBodyImagesManager();
+      const prevEl = document.getElementById('cmsBodyPreview');
+      if (prevEl && !prevEl.classList.contains('is-hidden')) renderBodyPreview();
+    });
+  });
+
+  wrap.querySelectorAll('[data-body-img-cover]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.bodyImgCover);
+      const target = found[idx];
+      if (!target || target.isData) return;
+      const coverEl = document.getElementById('cmsImage');
+      if (coverEl) {
+        coverEl.value = target.url;
+        updateImagePreview(target.url);
+      }
+      setBanner('已设为封面图，保存后同步前台', 'ok');
+    });
+  });
+
+  wrap.querySelectorAll('[data-body-img-del]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.bodyImgDel);
+      const target = found[idx];
+      if (!target) return;
+      const before = ta.value.slice(0, target.start).replace(/\n{2,}$/, '\n\n');
+      const after = ta.value.slice(target.end).replace(/^\n{2,}/, '');
+      ta.value = `${before}${after}`.replace(/^\n+/, '').replace(/\n{3,}/g, '\n\n');
+      updateBodyCounter();
+      renderBodyImagesManager();
+      const prevEl = document.getElementById('cmsBodyPreview');
+      if (prevEl && !prevEl.classList.contains('is-hidden')) renderBodyPreview();
+    });
+  });
 }
 
 function openCmsEditorDrawer({
@@ -1174,12 +1753,20 @@ function openCmsEditorDrawer({
   pubAtEl.value = toDatetimeLocalValue(values.publishedAt || Date.now());
   srcUrlEl.value = values.sourceUrl || '';
   srcUrlEl.readOnly = Boolean(sourceUrlLocked);
-  bodyEl.value = values.bodyText || '';
+
+  const parsedBody = splitCmsStyleHeader(values.bodyText || '');
+  setEditorStyleControls(parsedBody.style);
+  bodyEl.value = parsedBody.body;
+  setEditorPreviewMode(false);
+  setImgInsertPanelOpen(false);
+  setImgInsertHint('支持 https:// 外链或本地图片自动压缩（WebP）嵌入', false);
+  applyEditorTextareaStyle();
+  renderBodyImagesManager();
+
   pubChk.checked = values.published !== false;
   pinChk.checked = Boolean(values.pinned);
   hidChk.checked = Boolean(values.hidden);
 
-  document.getElementById('cmsBodyCounter').textContent = `${bodyEl.value.length} / 30000`;
   updateImagePreview(imgEl.value);
 
   if (delBtn) {
@@ -1333,7 +1920,7 @@ async function handleCmsEditorSubmit(e) {
   const tags = parseTagsInput(document.getElementById('cmsTags').value);
   const publishedAt = fromDatetimeLocalValue(document.getElementById('cmsPublishedAt').value);
   const rawSourceUrl = document.getElementById('cmsSourceUrl').value.trim();
-  const bodyText = document.getElementById('cmsBodyText').value.trim();
+  const bodyText = composeCmsBodyText(getCurrentEditorStyle(), document.getElementById('cmsBodyText').value);
   const published = document.getElementById('cmsPublished').checked;
   const pinned = document.getElementById('cmsPinned').checked;
   const hidden = document.getElementById('cmsHidden').checked;
@@ -1363,7 +1950,7 @@ async function handleCmsEditorSubmit(e) {
     return;
   }
   if (bodyText.length > 30000) {
-    setEditorAlert('正文内容不能超过 30000 字。');
+    setEditorAlert(`正文与排版数据共 ${bodyText.length} 字符，超过 30000 上限；请精简文字或改用 https:// 外链图片。`);
     return;
   }
 
@@ -1910,9 +2497,91 @@ function bindStaticEvents() {
   document.getElementById('cmsEditorOverlay')?.addEventListener('click', closeCmsEditor);
   document.getElementById('cmsEditorForm')?.addEventListener('submit', handleCmsEditorSubmit);
   document.getElementById('cmsImage')?.addEventListener('input', (e) => updateImagePreview(e.target.value));
-  document.getElementById('cmsBodyText')?.addEventListener('input', (e) => {
-    const c = document.getElementById('cmsBodyCounter');
-    if (c) c.textContent = `${e.target.value.length} / 30000`;
+  document.getElementById('cmsClearCoverBtn')?.addEventListener('click', () => {
+    const imgEl = document.getElementById('cmsImage');
+    if (imgEl) {
+      imgEl.value = '';
+      updateImagePreview('');
+    }
+  });
+  document.getElementById('cmsBodyText')?.addEventListener('input', () => {
+    updateBodyCounter();
+    renderBodyImagesManager();
+    const prevEl = document.getElementById('cmsBodyPreview');
+    if (prevEl && !prevEl.classList.contains('is-hidden')) {
+      renderBodyPreview();
+    }
+  });
+  ['cmsFontFamily', 'cmsFontSize', 'cmsLineHeight', 'cmsTextAlign'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('change', applyEditorTextareaStyle);
+  });
+  document.getElementById('cmsStyleResetBtn')?.addEventListener('click', () => {
+    setEditorStyleControls(null);
+    applyEditorTextareaStyle();
+  });
+  document.getElementById('cmsModeEditBtn')?.addEventListener('click', () => setEditorPreviewMode(false));
+  document.getElementById('cmsModePreviewBtn')?.addEventListener('click', () => setEditorPreviewMode(true));
+  document.querySelectorAll('[data-fmt]').forEach((btn) => {
+    btn.addEventListener('click', () => applyTextareaFormat(btn.dataset.fmt));
+  });
+  document.getElementById('cmsInlineSizeSelect')?.addEventListener('change', (e) => {
+    const val = e.target.value;
+    if (val) wrapInlineSize(val);
+    e.target.value = '';
+  });
+  document.getElementById('cmsToggleImgPanelBtn')?.addEventListener('click', () => {
+    const panel = document.getElementById('cmsImgInsertPanel');
+    const isHidden = panel ? panel.classList.contains('is-hidden') : true;
+    setImgInsertPanelOpen(isHidden);
+    if (isHidden) {
+      setImgInsertHint('支持 https:// 外链或本地图片自动压缩（WebP）嵌入', false);
+      document.getElementById('cmsInlineImgUrl')?.focus();
+    }
+  });
+  document.getElementById('cmsInsertImgConfirmBtn')?.addEventListener('click', () => {
+    const url = document.getElementById('cmsInlineImgUrl')?.value || '';
+    const alt = document.getElementById('cmsInlineImgAlt')?.value || '';
+    const size = document.getElementById('cmsInlineImgSize')?.value || 'full';
+    insertBodyImage(url, alt, size);
+  });
+  document.getElementById('cmsLocalImgBtn')?.addEventListener('click', () => {
+    document.getElementById('cmsLocalImgInput')?.click();
+  });
+  document.getElementById('cmsLocalImgInput')?.addEventListener('change', async (e) => {
+    const input = e.target;
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+    if (!String(file.type || '').startsWith('image/')) {
+      setImgInsertHint('请选择有效的图片文件（JPG / PNG / WebP / GIF）。', true);
+      return;
+    }
+    const ta = document.getElementById('cmsBodyText');
+    const currentLen = composeCmsBodyText(getCurrentEditorStyle(), ta?.value || '').length;
+    const remaining = 30000 - currentLen - 200;
+    const maxChars = Math.min(14000, remaining);
+    if (maxChars < 1200) {
+      setImgInsertHint('正文剩余字符空间不足（上限 30000），请改用 https:// 外链图片。', true);
+      return;
+    }
+    const localBtn = document.getElementById('cmsLocalImgBtn');
+    if (localBtn) localBtn.disabled = true;
+    setImgInsertHint('正在压缩图片…', false);
+    try {
+      const dataUrl = await compressLocalImageToDataUrl(file, maxChars);
+      if (!dataUrl) {
+        setImgInsertHint('图片压缩后仍超出剩余字符上限，请裁剪或改用 https:// 外链图片。', true);
+        return;
+      }
+      const alt = document.getElementById('cmsInlineImgAlt')?.value || file.name.replace(/\.[^.]+$/, '');
+      const size = document.getElementById('cmsInlineImgSize')?.value || 'full';
+      insertBodyImage(dataUrl, alt, size);
+      setBanner(`已压缩并插入本地图片（约 ${Math.round(dataUrl.length / 1024)} KB）`, 'ok');
+    } catch (err) {
+      setImgInsertHint(err instanceof Error ? err.message : '图片压缩失败，请改用 https:// 外链图片。', true);
+    } finally {
+      if (localBtn) localBtn.disabled = false;
+    }
   });
   document.getElementById('cmsDeleteBtn')?.addEventListener('click', () => {
     if (!state.editor) return;

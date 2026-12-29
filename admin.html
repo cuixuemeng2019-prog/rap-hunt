@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin-700-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="./admin.css" />
+  <link rel="stylesheet" href="./admin.css?v=20261229a" />
 </head>
 <body>
   <!-- Sticky Admin Topbar -->
@@ -169,11 +169,15 @@
 
       <div class="editor-image-block">
         <label class="editor-field">
-          <span>封面 / 配图地址（选填，仅支持 https:// 链接；留空保持原图或无图）</span>
+          <span class="editor-label-row">
+            <span>封面 / 配图地址（选填，仅支持 https:// 链接；留空保持原图或无图）</span>
+            <button type="button" id="cmsClearCoverBtn" class="toolbar-link-btn is-hidden">清除封面</button>
+          </span>
           <input id="cmsImage" name="image" type="url" maxlength="2048" class="editor-input" placeholder="https://..." />
         </label>
         <div id="cmsImagePreviewWrap" class="editor-img-preview is-hidden">
           <img id="cmsImagePreview" src="" alt="封面预览" referrerpolicy="no-referrer" />
+          <div id="cmsImagePreviewError" class="editor-img-preview-error is-hidden">图片地址无法加载，请检查链接是否为有效的 https:// 图片</div>
         </div>
       </div>
 
@@ -194,13 +198,100 @@
         <input id="cmsSourceUrl" name="sourceUrl" type="url" maxlength="1024" class="editor-input" placeholder="https://..." />
       </label>
 
-      <label class="editor-field">
-        <span class="editor-label-row">
-          <span>正文内容（支持用 <code>## 小标题</code> 分段，空行隔开段落）</span>
+      <div class="editor-field rich-editor-box">
+        <div class="editor-label-row rich-editor-head">
+          <div class="rich-editor-head-left">
+            <span>正文内容与排版</span>
+            <div class="editor-mode-tabs" role="tablist" aria-label="编辑模式">
+              <button type="button" id="cmsModeEditBtn" class="editor-mode-tab is-active" role="tab" aria-selected="true">编辑</button>
+              <button type="button" id="cmsModePreviewBtn" class="editor-mode-tab" role="tab" aria-selected="false">实时预览</button>
+            </div>
+          </div>
           <span id="cmsBodyCounter" class="meta-mono">0 / 30000</span>
-        </span>
-        <textarea id="cmsBodyText" name="bodyText" rows="11" maxlength="30000" class="editor-input editor-textarea editor-textarea--body" placeholder="输入或修订正文内容…"></textarea>
-      </label>
+        </div>
+
+        <div class="editor-toolbar" role="toolbar" aria-label="正文排版工具栏">
+          <div class="editor-toolbar-row">
+            <select id="cmsFontFamily" class="toolbar-select" aria-label="正文字体" title="正文字体">
+              <option value="default">默认字体</option>
+              <option value="serif">杂志衬线</option>
+              <option value="sans">现代黑体</option>
+              <option value="song">报刊宋体</option>
+              <option value="kai">书卷楷体</option>
+              <option value="mono">等宽字体</option>
+            </select>
+            <select id="cmsFontSize" class="toolbar-select" aria-label="正文字号" title="正文字号">
+              <option value="default">默认字号</option>
+              <option value="14">14px</option>
+              <option value="15">15px</option>
+              <option value="16">16px</option>
+              <option value="17">17px</option>
+              <option value="18">18px</option>
+              <option value="20">20px</option>
+              <option value="22">22px</option>
+            </select>
+            <select id="cmsLineHeight" class="toolbar-select" aria-label="正文行间距" title="正文行间距">
+              <option value="default">默认行距</option>
+              <option value="1.4">1.4 紧凑</option>
+              <option value="1.6">1.6 适中</option>
+              <option value="1.8">1.8 标准</option>
+              <option value="2">2.0 宽松</option>
+              <option value="2.2">2.2 超宽</option>
+              <option value="2.5">2.5 极宽</option>
+            </select>
+            <select id="cmsTextAlign" class="toolbar-select" aria-label="对齐方式" title="对齐方式">
+              <option value="left">左对齐</option>
+              <option value="justify">两端对齐</option>
+              <option value="center">居中</option>
+            </select>
+            <button type="button" id="cmsStyleResetBtn" class="toolbar-btn toolbar-btn--ghost" title="重置全文排版样式">重置样式</button>
+          </div>
+
+          <div class="editor-toolbar-row">
+            <button type="button" class="toolbar-btn" data-fmt="h2" title="插入二级标题">H2</button>
+            <button type="button" class="toolbar-btn" data-fmt="h3" title="插入三级标题">H3</button>
+            <button type="button" class="toolbar-btn toolbar-btn--b" data-fmt="bold" title="加粗选中文本">B</button>
+            <button type="button" class="toolbar-btn toolbar-btn--i" data-fmt="italic" title="斜体选中文本">I</button>
+            <button type="button" class="toolbar-btn toolbar-btn--u" data-fmt="underline" title="下划线选中文本">U</button>
+            <button type="button" class="toolbar-btn" data-fmt="quote" title="插入引用块">引用</button>
+            <button type="button" class="toolbar-btn" data-fmt="divider" title="插入分割线">分割线</button>
+            <button type="button" class="toolbar-btn" data-fmt="link" title="插入超链接">链接</button>
+            <select id="cmsInlineSizeSelect" class="toolbar-select toolbar-select--compact" aria-label="局部字号" title="为选中文本设置局部字号">
+              <option value="">局部字号</option>
+              <option value="14">14px</option>
+              <option value="16">16px</option>
+              <option value="18">18px</option>
+              <option value="20">20px</option>
+              <option value="22">22px</option>
+              <option value="24">24px</option>
+            </select>
+            <button type="button" id="cmsToggleImgPanelBtn" class="toolbar-btn toolbar-btn--accent" aria-expanded="false">＋ 插入图片</button>
+          </div>
+        </div>
+
+        <div id="cmsImgInsertPanel" class="editor-img-panel is-hidden">
+          <div class="editor-img-panel-grid">
+            <input id="cmsInlineImgUrl" type="url" class="editor-input editor-input--sm" placeholder="输入图片链接 https://..." maxlength="2048" />
+            <input id="cmsInlineImgAlt" type="text" class="editor-input editor-input--sm" placeholder="图片说明 / 图注（选填）" maxlength="80" />
+            <select id="cmsInlineImgSize" class="toolbar-select" aria-label="图片宽度">
+              <option value="full">通栏 100%</option>
+              <option value="medium">居中 75%</option>
+              <option value="small">小图 50%</option>
+            </select>
+          </div>
+          <div class="editor-img-panel-actions">
+            <button type="button" id="cmsInsertImgConfirmBtn" class="admin-btn admin-btn--sm admin-btn--accent">插入图片</button>
+            <button type="button" id="cmsLocalImgBtn" class="admin-btn admin-btn--sm">本地选图压缩插入</button>
+            <input type="file" id="cmsLocalImgInput" accept="image/*" class="is-hidden" />
+            <span id="cmsImgInsertHint" class="editor-img-hint">支持 https:// 外链或本地图片自动压缩（WebP）嵌入</span>
+          </div>
+        </div>
+
+        <textarea id="cmsBodyText" name="bodyText" rows="12" maxlength="30000" class="editor-input editor-textarea editor-textarea--body" placeholder="输入或修订正文内容… 支持上方工具栏调整字体、字号、行距、加粗/斜体/下划线、引用与插入图片"></textarea>
+        <div id="cmsBodyPreview" class="editor-body-preview is-hidden" aria-live="polite"></div>
+
+        <div id="cmsBodyImagesWrap" class="editor-body-images is-hidden" aria-label="正文图片管理"></div>
+      </div>
 
       <div class="editor-switches">
         <label class="switch-card">
@@ -286,6 +377,6 @@
     </form>
   </div>
 
-  <script type="module" src="./admin.js?v=20261228b"></script>
+  <script type="module" src="./admin.js?v=20261229a"></script>
 </body>
 </html>
