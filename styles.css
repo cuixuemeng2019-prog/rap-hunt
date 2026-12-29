@@ -5384,6 +5384,21 @@ body.is-drawer-open .radio-station-panel {
   }
 }
 
+@media (max-width: 480px) {
+  .nav-tabs--mobile {
+    padding: 6px 8px;
+    gap: 2px;
+    justify-content: space-between;
+  }
+
+  .nav-tabs--mobile .nav-link,
+  .nav-tabs--mobile .nav-dropdown-trigger {
+    padding: 6px 8px;
+    gap: 4px;
+    font-size: 12.5px;
+  }
+}
+
 /* ================================
    Concise Editorial Site Footer
    ================================ */
