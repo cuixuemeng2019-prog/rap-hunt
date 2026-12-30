@@ -64,11 +64,11 @@
     "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=616579357",
     "netease_id": "616579357",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/30/sankofa-x-blonju-ten-ton-tentacle-tongue/",
@@ -151,9 +151,9 @@
     "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/30/gibby-stites-x-gamblez-tha-lucky-bastard-gibblez-unleashed/",
@@ -244,10 +244,10 @@
     "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=410730897",
     "netease_id": "410730897",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "po1008",
@@ -264,7 +264,7 @@
         "content_zh": "很棒的歌，MV也很酷 🔥🔥🔥 真正的狠角色 🥷🔪"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/30/od-the-antihero-complex/",
@@ -353,10 +353,10 @@
     "spotify_id": "6qkb1dy7zbhBU540bISo7N",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=618398321",
     "netease_id": "618398321",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "yokomixrapz",
@@ -366,7 +366,7 @@
         "content_zh": "这太酷了，来自 YO? Komix Rapz 的问候"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/30/yo-gotti-white-friday-cm9/",
@@ -443,10 +443,10 @@
     "spotify_id": "2NLkWfzw3YmRGBhqPqtAvW",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=35051378",
     "netease_id": "35051378",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "CertifiedOutside",
@@ -463,7 +463,7 @@
         "content_zh": "“我只是在说出我的心声，他们就把它录了下来”"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/30/benny-the-butcher-17-bullets/",
@@ -519,10 +519,10 @@
     "spotify_id": "2WCNnYkTQJkTbesYjJYcEk",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=71889645",
     "netease_id": "71889645",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "andresvargas1634",
@@ -539,7 +539,7 @@
         "content_zh": "听起来真的很像 50 的风格，Benny 这回把这些说唱段落直接屠杀殆尽了！！"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/30/dj-scream-x-crime-mob-mob-shit/",
@@ -662,8 +662,8 @@
     "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "musiqmark",
@@ -680,7 +680,7 @@
         "content_zh": "当年我的收音机就是放着这张 mixtape 叫醒我上学的！"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/30/public-enemy-apocalypse-91-the-enemy-strikes-black-deluxe-edition/",
@@ -821,10 +821,10 @@
     "spotify_id": "6aPHo5VSauYyD0OUjJGUdh",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=134070163",
     "netease_id": "134070163",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "kevindeforest6489",
@@ -841,7 +841,7 @@
         "content_zh": "谢啦 Rich —— 这首歌简直就是我大学大四生活的背景音乐……"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/30/rome-streetz-x-thelonious-coltrane-saint-pusherburg/",
@@ -940,9 +940,9 @@
     "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/30/rome-streetz-i-been-thru-mad-shit/",
@@ -1018,10 +1018,10 @@
     "spotify_id": "6K5CQuyyMz0uriHbd0pHks",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=86444955",
     "netease_id": "86444955",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "LEGIN27",
@@ -1038,7 +1038,7 @@
         "content_zh": "这首歌播放量绝对该再多点，我发誓。论故事性，这简直就是现代版的 Nas。说真的兄弟，你就是神，你现在风头正劲啊 Rome。👑👑👑👑👑"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/30/craig-mack-project-funk-da-world/",
@@ -1114,11 +1114,11 @@
     "spotify_id": "6BtFnL80q39q0OcSBroqwy",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=1565757",
     "netease_id": "1565757",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/30/big-sad-1900-living-with-purpose/",
