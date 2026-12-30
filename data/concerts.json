@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T11:45:40Z",
+  "updated_at": "2026-12-30T12:03:13Z",
   "sources": {
     "ticketmaster_api": false,
     "ticketmaster_api_count": 0,
@@ -1345,45 +1345,6 @@
       "zh_enhanced": true
     },
     {
-      "id": "ss_ef689ad4efcc",
-      "artist": "龙飘飘 skiboyvv",
-      "title": "TACO in55!w! 个人巡演北京站",
-      "title_en": "",
-      "subtitle": "阵容：龙飘飘 skiboyvv/delphia！/ Taco · 登陆北京 魅现场，秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "北京",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "魅现场",
-      "address": "北京 · 魅现场",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥168起",
-      "support": "delphia！ / Taco",
-      "image": "https://s2.showstart.com/img/2026/1128/18/00/35bc8dfd7ea8dedc6b592f2f92cbc551_1200_1600_5208501.0x0.png",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "text",
-          "content": "in55!w! Tour\nin55!w!，是 I Miss You 的另一种写法。\n这次巡演，TACO 将带来同名专辑《in55!w!》中的作品，以及过去的经典作品和未发布的新歌。\n这四年里，生活让 TACO 变得更加敏感，也更容易感到孤独。有些情绪难以解释，有些想念也不知道该如何表达。这些经历最终成为了《in55!w!》的创作起点。\n在这张专辑里，TACO 与制作人们将真实的情绪融入歌词、旋律、节奏与音色之中。不同的声音质感与编曲层次相互交织，让情绪不只停留在文字里，也成为一种可以被听见、被感受到的音乐表达。\n这是一张很私人的专辑。TACO 只是尽可能诚实地记录自己的感受，却也希望这些音乐能够走进更多人的生活。\n因为音乐的意义，从来不只有创作者赋予它的部分。你可以在一段旋律里想起某个人，在一句歌词里找到自己的影子，也可以单纯享受节奏与声音带来的感受。它或许无法解决生活中的问题，却能在某些时刻给予陪伴，让原本难以表达的情绪找到出口。\n这一次，这些作品将从录音室走向舞台。人声、鼓点、低频与旋律将在现场交汇，让每个人都能以自己的方式感受音乐，也让原本私人的表达，成为许多人共同拥有的瞬间。\n希望在这里，你可以暂时放下生活里的伪装，好好享受音乐，享受当下。\nin55!w! Tour，我们现场见。"
-        }
-      ],
-      "url": "https://www.showstart.com/event/317219",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
       "id": "ss_da1bdaff0ca8",
       "artist": "愚月FoolMoon",
       "title": "愚月FoolMoon & 江上青山JasonYama 葱头新年限定特别专场",
@@ -1417,6 +1378,45 @@
         }
       ],
       "url": "https://www.showstart.com/event/317241",
+      "source": "秀动 ShowStart",
+      "popularity": 82,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_ef689ad4efcc",
+      "artist": "龙飘飘 skiboyvv",
+      "title": "TACO in55!w! 个人巡演北京站",
+      "title_en": "",
+      "subtitle": "阵容：龙飘飘 skiboyvv/delphia！/ Taco · 登陆北京 魅现场，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-01",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-01 20:00 (北京时间)",
+      "city": "北京",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "魅现场",
+      "address": "北京 · 魅现场",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥168起",
+      "support": "delphia！ / Taco",
+      "image": "https://s2.showstart.com/img/2026/1128/18/00/35bc8dfd7ea8dedc6b592f2f92cbc551_1200_1600_5208501.0x0.png",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "in55!w! Tour\nin55!w!，是 I Miss You 的另一种写法。\n这次巡演，TACO 将带来同名专辑《in55!w!》中的作品，以及过去的经典作品和未发布的新歌。\n这四年里，生活让 TACO 变得更加敏感，也更容易感到孤独。有些情绪难以解释，有些想念也不知道该如何表达。这些经历最终成为了《in55!w!》的创作起点。\n在这张专辑里，TACO 与制作人们将真实的情绪融入歌词、旋律、节奏与音色之中。不同的声音质感与编曲层次相互交织，让情绪不只停留在文字里，也成为一种可以被听见、被感受到的音乐表达。\n这是一张很私人的专辑。TACO 只是尽可能诚实地记录自己的感受，却也希望这些音乐能够走进更多人的生活。\n因为音乐的意义，从来不只有创作者赋予它的部分。你可以在一段旋律里想起某个人，在一句歌词里找到自己的影子，也可以单纯享受节奏与声音带来的感受。它或许无法解决生活中的问题，却能在某些时刻给予陪伴，让原本难以表达的情绪找到出口。\n这一次，这些作品将从录音室走向舞台。人声、鼓点、低频与旋律将在现场交汇，让每个人都能以自己的方式感受音乐，也让原本私人的表达，成为许多人共同拥有的瞬间。\n希望在这里，你可以暂时放下生活里的伪装，好好享受音乐，享受当下。\nin55!w! Tour，我们现场见。"
+        }
+      ],
+      "url": "https://www.showstart.com/event/317219",
       "source": "秀动 ShowStart",
       "popularity": 82,
       "featured": false,
@@ -1545,43 +1545,59 @@
       "zh_enhanced": true
     },
     {
-      "id": "ss_93902874f0c7",
-      "artist": "Juniorxx小艾斯",
-      "title": "小艾斯《我不能回家》巡演·广州站",
+      "id": "ss_7772ca9ee926",
+      "artist": "舒灏Orenda",
+      "title": "舒灏Orenda 「剖开自己给你看」2026 Tour 苏州收官站",
       "title_en": "",
-      "subtitle": "阵容：Juniorxx小艾斯 · 登陆广州 MAOLivehouse广州（永庆坊店CLUB厅），秀动官方在线售票。",
+      "subtitle": "阵容：舒灏Orenda · 登陆苏州 山丘livehouse红唐店，秀动官方在线售票。",
       "venue_note": "",
       "date": "2027-01-01",
       "end_date": "",
       "time": "20:00",
       "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "广州",
+      "city": "苏州",
       "city_en": "",
       "country": "CN",
       "region": "CN",
       "country_label": "中国",
-      "venue": "MAOLivehouse广州（永庆坊店CLUB厅）",
-      "address": "广州 · MAOLivehouse广州（永庆坊店CLUB厅）",
+      "venue": "山丘livehouse红唐店",
+      "address": "苏州 · 山丘livehouse红唐店",
       "type": "tour",
       "type_label": "巡演 / 专场",
       "status": "onsale",
       "status_label": "在售",
-      "price_range": "¥128起",
+      "price_range": "¥188起",
       "support": "",
-      "image": "https://s2.showstart.com/img/2026/1112/19/30/77cd0b4d091e8e283291e83ad1097e8a_1036_1554_1375339.0x0.jpg",
+      "image": "https://s2.showstart.com/img/2026/1210/23/30/1ea8a4130146705e87cb29147f20b32f_2357_3508_6617879.0x0.jpg",
       "image_kind": "poster",
       "tour_poster": "",
       "detail_blocks": [
         {
           "type": "text",
-          "content": "小艾斯《我不能回家》专辑全国巡演\n演出开始时间：晚上八点\nVIP进场时间19：00\n普票进场时间19：30\nVIP权益：提前进场，演出结束后合影/签海报"
+          "content": "剖开自己给你看 —— 跨越旧岁，舒灏Orenda 2026 Tour正式收官！"
         },
         {
           "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1112/19/30/77cd0b4d091e8e283291e83ad1097e8a_1036_1554_1375339.0x0.jpg"
+          "url": "https://s2.showstart.com/img/2026/1210/23/30/1ea8a4130146705e87cb29147f20b32f_2357_3508_6617879.0x0.jpg"
+        },
+        {
+          "type": "text",
+          "content": "他是舞台上撕裂空气的暴风眼，以凶猛punchline和炸裂flow刻下属于硬核说唱的姓名；他也是夜色深处独自游走的吟唱者，在聚光灯照不到的角落，将刀锋向内——剖开自己，展示那颗跳动着的、滚烫的，却又布满裂痕的心。\n舒灏Orenda，这一次，不再只有烈火与宣言。他将携全新旋律EP，开启一场名为 「剖开自己给你看」 的巡演。这次的新作，保留了hip-hop的基底，却用旋律作画，描绘出城市夜幕下每一颗受伤心灵共同的质感：疏离、潮湿、疼痛。\n「剖开自己给你看」不仅是一次巡演，更是一场交付——交付那些从未示人的柔软、自卑、破碎，以及走不出来的、被眼泪浸透的夜晚。\n然而，剖开自己，并不意味着丢掉坚守着的锋芒。这次巡演的舞台上，你依然会听见那些让你肾上腺素飙升的经典曲目，它们与哀伤的夜色叙事交织成一场完整的对话：暴烈与温柔，强硬与脆弱，坚守与放弃，共同组构出舒灏Orenda的精神世界。"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1211/00/00/50134c5b9784911e32bb4519270c38a6_2162_3215_377899.0x0.jpg"
+        },
+        {
+          "type": "text",
+          "content": "更值得期待的是，每一座城市，都将迎来一次独一无二的“剖开”。舒灏将为巡演的每一站准备专属的舞台设计，在每一座城市剖开自己的一块碎片，拼凑成只属于那个时刻的夜晚，塑造未来回忆中新的记忆碎片。每一次相见，都是一次从未示人的袒露。\n这是一场需要勇气赴约的演出。因为剖开之后，可能是答案，也可能是更深的沉默。但舒灏Orenda选择相信，在这个充满隔阂的时代，总有人愿意倾听一颗心脏破碎又重聚的声音。\n夜色已深，爱的手术灯亮起。\n洞见他者，剖析自己。"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1211/00/00/5b22484bf6a33f5eb9a3d43a5af827bd_2159_6728_1869794.0x0.jpg"
         }
       ],
-      "url": "https://www.showstart.com/event/315876",
+      "url": "https://www.showstart.com/event/318318",
       "source": "秀动 ShowStart",
       "popularity": 82,
       "featured": false,
@@ -1637,6 +1653,61 @@
         }
       ],
       "url": "https://www.showstart.com/event/318362",
+      "source": "秀动 ShowStart",
+      "popularity": 92,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_cb5008969760",
+      "artist": "CashTrippy",
+      "title": "[redpower元旦专场]1.2武汉站",
+      "title_en": "",
+      "subtitle": "阵容：CashTrippy /华云龙KLE/LSGCsikoriot四口/罗言/北星Tec9/redpower说唱演出 · 登陆武汉 青山·沙丁音乐秀场，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-02",
+      "end_date": "",
+      "time": "18:00",
+      "beijing_time": "2027-01-02 18:00 (北京时间)",
+      "city": "武汉",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "青山·沙丁音乐秀场",
+      "address": "武汉 · 青山·沙丁音乐秀场",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥298起",
+      "support": "华云龙KLE / LSGCsikoriot四口 / 罗言 / 北星Tec9",
+      "image": "https://s2.showstart.com/img/2026/1127/19/30/1330d41cdce8c60d21332a5766128ff6_1280_1920_460669.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1127/19/30/1330d41cdce8c60d21332a5766128ff6_1280_1920_460669.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1127/19/30/75ca08bd3983de15fbf8e8c3d5afd37c_1280_1920_494599.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1127/19/30/ec79d54f582365ea42f641b6fbc49ed0_1280_1920_480288.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1127/19/30/5a3172d25153b3a68cd6c8f1ec99386b_1280_1920_504213.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1127/19/30/ba4ac8e3e835d7b603396e067534376a_1280_1920_472253.0x0.jpg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/317150",
       "source": "秀动 ShowStart",
       "popularity": 92,
       "featured": false,
@@ -1810,61 +1881,6 @@
         }
       ],
       "url": "https://www.showstart.com/event/317097",
-      "source": "秀动 ShowStart",
-      "popularity": 92,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_cb5008969760",
-      "artist": "CashTrippy",
-      "title": "[redpower元旦专场]1.2武汉站",
-      "title_en": "",
-      "subtitle": "阵容：CashTrippy /华云龙KLE/LSGCsikoriot四口/罗言/北星Tec9/redpower说唱演出 · 登陆武汉 青山·沙丁音乐秀场，秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-02",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-02 20:00 (北京时间)",
-      "city": "武汉",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "青山·沙丁音乐秀场",
-      "address": "武汉 · 青山·沙丁音乐秀场",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥298起",
-      "support": "华云龙KLE / LSGCsikoriot四口 / 罗言 / 北星Tec9",
-      "image": "https://s2.showstart.com/img/2026/1127/19/30/1330d41cdce8c60d21332a5766128ff6_1280_1920_460669.0x0.jpg",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1127/19/30/1330d41cdce8c60d21332a5766128ff6_1280_1920_460669.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1127/19/30/75ca08bd3983de15fbf8e8c3d5afd37c_1280_1920_494599.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1127/19/30/ec79d54f582365ea42f641b6fbc49ed0_1280_1920_480288.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1127/19/30/5a3172d25153b3a68cd6c8f1ec99386b_1280_1920_504213.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1127/19/30/ba4ac8e3e835d7b603396e067534376a_1280_1920_472253.0x0.jpg"
-        }
-      ],
-      "url": "https://www.showstart.com/event/317150",
       "source": "秀动 ShowStart",
       "popularity": 92,
       "featured": false,
@@ -2245,9 +2261,9 @@
     {
       "id": "tmuk_10bad0907ef5",
       "artist": "Cash Cobain",
-      "title": "Cash Cobain · 2027 英国巡演",
+      "title": "Cash Cobain 助阵 A Boogie 英国巡演：Melodic Drill 强力加盟",
       "title_en": "Cash Cobain UK Tour 2027",
-      "subtitle": "Cash Cobain 2027 英国巡演（Various venues, UK）。The melodic drill rapper will support A Boogie Wit Da Hoodie on the UK leg of his 10 Years of Artist tour – get tickets",
+      "subtitle": "纽约 Melodic Drill 代表人物 Cash Cobain 正式加盟 A Boogie Wit Da Hoodie 的 10 Years of Artist 英国巡演。",
       "venue_note": "",
       "date": "2027-01-27",
       "end_date": "2027-02-02",
@@ -2272,6 +2288,10 @@
       "detail_blocks": [
         {
           "type": "text",
+          "content": "作为当下备受瞩目的 Melodic Drill 饶舌歌手兼制作人，Cash Cobain 将作为特别嘉宾助阵 A Boogie Wit Da Hoodie 纪念专辑十周年的 10 Years of Artist 英国巡演。现场将带来极具个人特色的旋律钻头音浪，为英国乐迷呈现前沿的纽约 Hip-Hop 现场。"
+        },
+        {
+          "type": "text",
           "content": "The melodic drill rapper will support A Boogie Wit Da Hoodie on the UK leg of his 10 Years of Artist tour – get tickets now."
         }
       ],
@@ -2279,14 +2299,14 @@
       "source": "Ticketmaster UK",
       "popularity": 80,
       "featured": false,
-      "zh_enhanced": false
+      "zh_enhanced": true
     },
     {
       "id": "tmuk_c130ee79024f",
       "artist": "Ceebo",
-      "title": "Ceebo · 2027 英国巡演",
+      "title": "Ceebo “Bloccstar” 英国巡演：伦敦说唱新势力震撼来袭",
       "title_en": "Ceebo UK Tour 2027",
-      "subtitle": "Ceebo 2027 英国巡演（Various venues, UK）。The London rapper will embark on his “Bloccstar” tour in January – tickets are on sale now.",
+      "subtitle": "伦敦新锐说唱歌手 Ceebo 宣布开启 “Bloccstar” 主题巡演，门票现已公开发售。",
       "venue_note": "",
       "date": "2027-01-28",
       "end_date": "2027-01-30",
@@ -2311,6 +2331,10 @@
       "detail_blocks": [
         {
           "type": "text",
+          "content": "来自伦敦的潜力 Rapper Ceebo 将携其全新巡演 “Bloccstar” 强势登陆英国多城。作为本土街头说唱的先锋力量之一，Ceebo 将在各大场馆带来极具爆发力的现场演出，向乐迷展现独特的街头韵律与硬核气场。"
+        },
+        {
+          "type": "text",
           "content": "The London rapper will embark on his “Bloccstar” tour in January – tickets are on sale now."
         }
       ],
@@ -2318,7 +2342,7 @@
       "source": "Ticketmaster UK",
       "popularity": 80,
       "featured": false,
-      "zh_enhanced": false
+      "zh_enhanced": true
     },
     {
       "id": "tmuk_52dce204bb9c",
@@ -2683,9 +2707,9 @@
     {
       "id": "tmuk_8d7ab5d29b51",
       "artist": "Koffee",
-      "title": "Koffee · 2027 英国巡演",
+      "title": "Koffee 2027 英国巡演：雷鬼说唱领军人炸裂开唱",
       "title_en": "Koffee UK Tour 2027",
-      "subtitle": "Koffee 2027 英国巡演（Multiple Locations）。Koffee is heading on tour around the UK in March 2027.",
+      "subtitle": "雷鬼融合说唱先锋 Koffee 正式宣布将于英国开启全新巡演，掀起最地道的牙买加律动狂潮。",
       "venue_note": "",
       "date": "2027-03-11",
       "end_date": "2027-03-16",
@@ -2710,6 +2734,10 @@
       "detail_blocks": [
         {
           "type": "text",
+          "content": "曾斩获格莱美奖的牙买加新世代音乐人 Koffee 将于英国多地展开巡演。她将标志性的 Reggae 律动与 Modern Dancehall、Hip-Hop 完美结合，为现场观众呈现能量爆棚的跨界说唱盛宴。"
+        },
+        {
+          "type": "text",
           "content": "Koffee is heading on tour around the UK in March 2027."
         }
       ],
@@ -2717,14 +2745,14 @@
       "source": "Ticketmaster UK",
       "popularity": 80,
       "featured": false,
-      "zh_enhanced": false
+      "zh_enhanced": true
     },
     {
       "id": "tmuk_401c5cc813e0",
       "artist": "Jelly Roll",
-      "title": "Jelly Roll · 2027 英国巡演",
+      "title": "Jelly Roll 登录 Country To Country Festival 伦敦站现场",
       "title_en": "Jelly Roll UK Tour 2027",
-      "subtitle": "Jelly Roll 2027 英国巡演（London, UK）。See the boundary-breaking rapper and singer at the London edition of Country To Country Festival 2027.",
+      "subtitle": "打破流派界限的说唱歌手兼歌手 Jelly Roll 将亮相 Country To Country Festival 2027 伦敦站。",
       "venue_note": "",
       "date": "2027-03-12",
       "end_date": "2027-03-14",
@@ -2749,6 +2777,10 @@
       "detail_blocks": [
         {
           "type": "text",
+          "content": "跨界音乐先锋 Jelly Roll 将在 Country To Country Festival 2027 伦敦站带来精彩绝伦的演出。他将硬核说唱的叙事深度与乡村摇滚的灵魂感染力融为一体，打造一场充满真情实感与跨界魅力的舞台秀。"
+        },
+        {
+          "type": "text",
           "content": "See the boundary-breaking rapper and singer at the London edition of Country To Country Festival 2027."
         }
       ],
@@ -2756,7 +2788,7 @@
       "source": "Ticketmaster UK",
       "popularity": 80,
       "featured": false,
-      "zh_enhanced": false
+      "zh_enhanced": true
     },
     {
       "id": "tm-ogkeemo-ber-20270320",
@@ -2955,9 +2987,9 @@
     {
       "id": "tmuk_f916464ea147",
       "artist": "Leeds Festival",
-      "title": "Leeds Festival · 2027 英国巡演",
+      "title": "Leeds Festival 2027 英国巡演盛典",
       "title_en": "Leeds Festival UK Tour 2027",
-      "subtitle": "Leeds Festival 2027 英国巡演（英国多城）。",
+      "subtitle": "英国标志性音乐节 Leeds Festival 2027 重磅回归，多城联动开启音乐狂欢。",
       "venue_note": "",
       "date": "2027-08-26",
       "end_date": "2027-08-29",
@@ -2982,6 +3014,10 @@
       "detail_blocks": [
         {
           "type": "text",
+          "content": "作为英国最负盛名的音乐节之一，Leeds Festival 2027 汇聚了全球顶尖的 Hip-Hop、摇滚及流行艺人。本次活动将在英国多地场馆联动展开，为现场乐迷带来高能无极限的现场音乐体验。"
+        },
+        {
+          "type": "text",
           "content": "英国老牌大型户外音乐节 Leeds Festival 2027（8月26–29日，Bramham Park），历年汇聚欧美顶级说唱、另类与流行阵容。"
         }
       ],
@@ -2989,7 +3025,7 @@
       "source": "Ticketmaster UK",
       "popularity": 80,
       "featured": false,
-      "zh_enhanced": false
+      "zh_enhanced": true
     },
     {
       "id": "rl-california-2027",
