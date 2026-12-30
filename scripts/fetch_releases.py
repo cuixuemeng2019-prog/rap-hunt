@@ -1,7 +1,8 @@
 import json
 import os
 import re
-from datetime import datetime, timezone
+import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -15,13 +16,177 @@ from media_finder import (
     find_overseas_album_comments,
     find_spotify_album,
 )
-from translator import translate_items
+from translator import (
+    DEFAULT_GEMINI_MODEL,
+    _build_model_candidates,
+    _extract_json_array,
+    _post_gemini_json,
+    translate_items,
+)
 
 DATA_DIR = Path("data")
 DATA_DIR.mkdir(exist_ok=True)
 
 # 音乐分享不设上限（None = 永久累积去重保留，配合服务端分页秒开）
 MAX_SAVED_RELEASES = None
+
+# 仅保留美/英/加/中国说唱歌手专辑，排除德/日/法/俄及其他地区
+ALLOWED_ARTIST_REGIONS = {"US", "UK", "CA", "CN"}
+BLOCKED_ARTIST_REGIONS = {"DE", "FR", "JP", "RU", "OTHER"}
+
+# 常见非目标地区说唱/舞厅艺人精确匹配黑名单（按艺人名或合作分段规范化后匹配）
+BLOCKED_NON_TARGET_ARTISTS = {
+    # German (DE / AT / CH)
+    "kontra k", "bantu nation", "nu51", "g-mac", "lucio101", "nizi19", "1019",
+    "toujour", "einseinsfuenf", "consent2k", "absent", "ramo", "danju", "mieze",
+    "arkan", "herr kuchen", "en6o", "lokimitdermaske", "mc bomber",
+    "mc kneipenkrieger", "erzin", "gzuz", "bonez mc", "187 strassenbande",
+    "raf camora", "capital bra", "bushido", "shindy", "apache 207", "luciano",
+    "reezy", "jazeek", "samra", "ufo361", "kollegah", "farid bang", "sido",
+    "kool savas", "fler", "ssio", "haftbefehl", "xatar", "bausa", "pashanim",
+    "symba", "makko", "ski aggu", "nina chuba", "badmomzjay", "shirin david",
+    "t-low", "k.i.z", "trettmann", "samy deluxe", "marteria", "dardan", "mero",
+    "kc rebell", "summer cem", "18 karat", "ak ausserkontrolle", "loredana",
+    "azet", "zuna", "kmn gang", "nimo", "kurdo", "pa sports", "kianush",
+    "og keemo", "disarstar", "crystal f", "morlockk dilemma", "audio88",
+    "taktloss", "frauenarzt", "gringo", "kaisa natron",
+    # French (FR / BE-FR)
+    "doc gyneco", "doc gynéco", "alkpote", "gazo", "freeze corleone",
+    "mauvais djo", "da uzi", "booba", "ninho", "pnl", "nekfeu", "orelsan",
+    "damso", "vald", "kaaris", "lacrim", "rohff", "kery james", "mc solaar",
+    "maitre gims", "gims", "dadju", "aya nakamura", "niska", "plk",
+    "koba lad", "maes", "tiakola", "sdm", "hamza", "laylow", "lomepal",
+    "romeo elvis", "alpha wann", "jazzy bazz", "dinos", "josman", "luidji",
+    "ziak", "kerchak", "la feve", "la fève", "so la lune", "guy2bezbar",
+    "heuss l enfoire", "heuss l'enfoiré", "13 block", "kalash criminel",
+    "rim'k", "rimk", "gradur", "alonzo", "fianso", "sofiane", "sadek",
+    "dosseh", "hayce lemsi", "youssoupha", "medine", "médine", "oxmo puccino",
+    "sinik", "seth gueko", "bosh", "naps", "kofs", "soso maness", "werenoi",
+    "werenoï", "nono la grinta", "jok'air", "disiz", "georgio", "bigflo oli",
+    "caballero jeanjass",
+    # Japanese (JP)
+    "kohh", "yuki chiba", "awich", "bad hop", "yzerr", "t-pablow", "zorn",
+    "ak-69", "zeebra", "k dub shine", "rhymester", "creepy nuts", "r-shitei",
+    "jp the wavy", "tohji", "kzm", "yentown", "jin dogg", "jindogg", "ozworld",
+    "elle teresa", "chanmina", "yurufuwa gang", "ryugo ishida", "norikiyo",
+    "punpee", "5lack", "issugi", "kid fresino", "daichi yamamoto", "kandytown",
+    "keiju", "ryohu", "gottz", "yellow bucks", "bonbero", "eyden", "jumadiba",
+    "kvi baba", "guca owl", "ozrosaurus", "maccho", "shingo nishinari",
+    "hannya", "tokona-x", "nitro microphone underground", "buddha brand",
+    # Russian / Eastern European (RU / UA / RS)
+    "tony santana", "oxxxymiron", "scriptonite", "skriptonit", "basta",
+    "kasta", "miyagi", "andy panda", "morgenshtern", "kizaru", "big baby tape",
+    "friendly thug 52 ngg", "alblak 52", "og buda", "mayot", "soda luv",
+    "feduk", "eldzhey", "krovostok", "guf", "noize mc", "jah khalib",
+    "markul", "obladaet", "thrill pill", "gone.fludd", "boulevard depo",
+    "saluki", "truwer", "macan", "yanix", "platina", "lil krystalll",
+    "scally milano", "bushido zho", "aarne", "toxis", "lovv66", "heronwater",
+    "hoodmafia", "roland jones", "mg gost", "avenuepluggg",
+    # Other non-US/UK/CA/CN (Latin / Jamaican Dancehall / Afrobeats etc.)
+    "estilo fino", "moler vidal", "tornillo", "neto pena", "neto peña",
+    "feloni19", "vybz kartel", "popcaan", "masicka", "skillibeng", "shenseea",
+    "buju banton", "beenie man", "bounty killer", "chronixx", "bad bunny",
+    "anuel aa", "eladio carrion", "eladio carrión", "duki", "bizarrap",
+    "peso pluma", "natanael cano", "santa fe klan", "gera mx", "quevedo",
+    "morad", "burna boy", "wizkid", "davido", "asake",
+}
+
+NON_TARGET_SCRIPT_RE = re.compile(
+    r"[\u0400-\u04FF"  # Cyrillic (Russian/Ukrainian/Serbian)
+    r"\u3040-\u309F\u30A0-\u30FF\uFF66-\uFF9F"  # Japanese Hiragana/Katakana
+    r"\uAC00-\uD7AF"  # Korean Hangul
+    r"\u0600-\u06FF\u0590-\u05FF\u0E00-\u0E7F\u0370-\u03FF]"  # Arabic/Hebrew/Thai/Greek
+)
+
+GERMAN_STRONG_CHAR_RE = re.compile(r"ß")
+GERMAN_CUE_RE = re.compile(
+    r"\b(?:nicht|mich|dich|selbst|heute|nacht|asozial|leerer|stuhl|wölfe|wolfe|"
+    r"klassik|kämpft|kampft|schlimmer|deutsche|deutschen|partisanen|widerstand|"
+    r"ernstfall|letzte|sendung|schwindelfrei|uninteressant|katertage|porzellan|"
+    r"laterne|liebe|meine|deine|seine|keine|alles|nichts|immer|wieder|jeden|"
+    r"wieso|lesen|lerne|freizeitkämpfer|geschichten|straße|straßen|träume|"
+    r"zwilling|nachtisch|sextherapie|mit\s+der|das\s+letzte|auf\s+sendung|"
+    r"ich\s+bin|für\s+dich|und\s+die|und\s+der|an\s+mich)\b",
+    re.I,
+)
+
+FRENCH_CUE_RE = re.compile(
+    r"(?:\b(?:affaire|interne|syndicat|sodome|gomorrhe|buraliste|pauvre|rustre|"
+    r"comme\s+une?|dans\s+la|dans\s+le|sur\s+la|sur\s+le|pour\s+la|pour\s+le|"
+    r"avec\s+la|avec\s+le|toujours|jamais|demain|aujourd|frère|frères|quartier|"
+    r"banlieue|billets|oseille|vérité|liberté|famille|soleil|étoile|larmes|"
+    r"sombre|nouveau|dernier|premier|ensemble|encore|personne|pilé|abeille|"
+    r"coeur|cœur|nuit|rêve|rêves|vie|mort|rien|monde|tout\s+le|sans\s+toi|"
+    r"code\s+noir|le\s+syndicat|le\s+rustre)\b|"
+    r"\b(?:l|d|c|j|n|qu)['’](?:undertaker|argent|amour|histoire|homme|ombre|enfant|est|ai|on|il|un|une)\b)",
+    re.I,
+)
+
+SPANISH_CUE_RE = re.compile(
+    r"\b(?:cartas\s+de|barrio|banqueta|navajas|orino|corazón|corazon|calles|"
+    r"noche|siempre|nunca|dinero|muerte|sangre|fuego|hermanos|contigo|conmigo|"
+    r"mi\s+gente|la\s+calle|el\s+mundo|del\s+barrio|sin\s+ti|por\s+ti|para\s+ti|"
+    r"sueños|lluvia|dolor|vida\s+loca|tus\s+ojos|en\s+la\s+calle)\b",
+    re.I,
+)
+
+# 精选活跃中文说唱歌手 Apple Music Artist IDs（用于增量抓取中国说唱专辑，无重名污染）
+CN_RAP_APPLE_ARTISTS: list[tuple[int, str]] = [
+    (1095181798, "马思唯 Masiwei"),
+    (1149096753, "Higher Brothers"),
+    (1435562780, "KnowKnow"),
+    (1373552959, "Psy.P"),
+    (1522410451, "GAI周延"),
+    (1663437158, "揽佬 SKAI ISYOURGOD"),
+    (1449028292, "法老 Pharaoh"),
+    (1574279636, "Capper"),
+    (151611994, "MC HotDog 热狗"),
+    (1640856786, "KEY.L刘聪"),
+    (1699190695, "盛宇 DamnShine"),
+    (1347778392, "功夫胖 Kungfu-Pen"),
+    (1440715265, "杨和苏 KeyNG"),
+    (1233590583, "艾热 AIR"),
+    (1062071776, "谢帝"),
+    (1439648179, "派克特 PACT"),
+    (1589765978, "沙一汀 Yiting Sha"),
+    (1185461302, "万妮达 Vinida Weng"),
+    (1459429029, "AR刘夫阳"),
+    (1322388883, "Tizzy T"),
+    (1636240804, "艾志恒 Asen"),
+]
+
+REGION_CLASSIFY_SYSTEM_PROMPT = """你是资深全球 Hip-Hop / 说唱音乐档案编辑。请判断输入 JSON 数组中每张专辑/EP/Mixtape 的**主要领衔说唱艺人（lead artist）**所属国家或地区，仅输出以下标准代码之一：
+- US：美国
+- UK：英国（英格兰/苏格兰/威尔士/北爱尔兰）
+- CA：加拿大
+- CN：中国（含中国大陆、香港、台湾、澳门华语说唱）
+- DE：德国（含奥地利、瑞士德语说唱）
+- FR：法国（含比利时、瑞士法语说唱）
+- JP：日本
+- RU：俄罗斯（含白俄罗斯、哈萨克斯坦等俄语说唱）
+- OTHER：其他国家或地区（如牙买加舞厅/雷鬼、墨西哥/西班牙语拉丁说唱、塞尔维亚、乌克兰、波兰、意大利、荷兰、尼日利亚、韩国、澳大利亚等）
+- UNKNOWN：仅限极冷门英语/中文地下新人且确实无法判断国籍时使用
+
+判断规则：
+1. 若为跨国合作，以**第一领衔说唱艺人/主唱组合**为准（例如 Onyx x Snowgoons 中主唱组合 Onyx 为美国，应判为 US；YG Hootie x Jay Worthy 为美加合作，应判为 US 或 CA）。
+2. 结合艺人名、专辑名、曲目语言与厂牌综合判断：德语/法语/日语/俄语/西班牙语歌名或欧洲/牙买加艺人必须如实标为 DE / FR / JP / RU / OTHER，不要误标为 US。
+3. 仅返回合法 JSON 数组，长度与顺序必须与输入完全一致。
+"""
+
+REGION_CLASSIFY_SCHEMA = {
+    "type": "ARRAY",
+    "items": {
+        "type": "OBJECT",
+        "properties": {
+            "idx": {"type": "INTEGER"},
+            "region": {
+                "type": "STRING",
+                "enum": ["US", "UK", "CA", "CN", "DE", "FR", "JP", "RU", "OTHER", "UNKNOWN"],
+            },
+        },
+        "required": ["idx", "region"],
+    },
+}
 
 HEADERS = {
     "User-Agent": (
@@ -141,10 +306,104 @@ def clean_text(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "")).strip()
 
 
+def _normalize_artist_segment(text: str) -> str:
+    s = (text or "").strip().lower()
+    s = s.replace("’", "'").replace("`", "'")
+    s = re.sub(r"\s+", " ", s)
+    return s
+
+
+def _extract_artist_segments(artist: str) -> list[str]:
+    """拆分艺人名及括号内成员（如 '1019 (Lucio101 x Nizi19)' -> ['1019 (lucio101 x nizi19)', '1019', 'lucio101', 'nizi19']）。"""
+    raw = _normalize_artist_segment(artist)
+    if not raw:
+        return []
+    out: list[str] = [raw]
+    # 提取括号内外文本
+    no_paren = re.sub(r"\([^)]*\)", " ", raw).strip()
+    if no_paren and no_paren not in out:
+        out.append(no_paren)
+    for m in re.findall(r"\(([^)]+)\)", raw):
+        inner = m.strip()
+        if inner and inner not in out:
+            out.append(inner)
+    expanded: list[str] = []
+    for seg in out:
+        expanded.append(seg)
+        parts = re.split(r"\s+(?:x|&|and|feat\.?|ft\.?|featuring|vs\.?)\s+|\s*[,/+]\s*", seg)
+        for p in parts:
+            p = p.strip()
+            if p and p not in expanded:
+                expanded.append(p)
+    return expanded
+
+
+def detect_non_target_region(
+    title: str = "",
+    artist: str = "",
+    tracklist: Optional[list] = None,
+    label: str = "",
+) -> Optional[str]:
+    """规则快筛：识别明确属于德/法/日/俄及其他非美英加中地区的专辑，返回原因代码或 None。"""
+    artist_str = clean_text(artist)
+    title_str = clean_text(title)
+    if not artist_str and title_str:
+        for sep in (" - ", " – ", " — "):
+            if sep in title_str:
+                artist_str = title_str.split(sep, 1)[0].strip()
+                break
+
+    # 1) 艺人精确/分段黑名单匹配（兼容重音符号规范化）
+    import unicodedata
+
+    for seg in _extract_artist_segments(artist_str):
+        seg_ascii = "".join(
+            ch for ch in unicodedata.normalize("NFKD", seg) if not unicodedata.combining(ch)
+        ).strip()
+        if seg in BLOCKED_NON_TARGET_ARTISTS or seg_ascii in BLOCKED_NON_TARGET_ARTISTS:
+            return "BLOCKED_ARTIST"
+
+    # 合并标题与曲目文本用于脚本与语种识别
+    track_texts: list[str] = []
+    for trk in tracklist or []:
+        if isinstance(trk, dict) and trk.get("text"):
+            track_texts.append(str(trk["text"]))
+        elif isinstance(trk, str):
+            track_texts.append(trk)
+    full_blob = " ".join([artist_str, title_str, label or "", *track_texts[:24]])
+
+    # 2) 非目标文字系统（西里尔俄文/日文假名/韩文/阿拉伯/希伯来/泰文/希腊文）
+    if NON_TARGET_SCRIPT_RE.search(full_blob):
+        return "NON_TARGET_SCRIPT"
+
+    # 3) 德语特征（ß 直接命中，或至少 2 个独立德语词汇）
+    if GERMAN_STRONG_CHAR_RE.search(full_blob):
+        return "DE"
+    de_hits = {m.group(0).lower() for m in GERMAN_CUE_RE.finditer(full_blob)}
+    if len(de_hits) >= 2:
+        return "DE"
+
+    # 4) 法语特征（至少 2 个独立法语词汇/缩合，排除英语借词 Deja Vu / Séance 等）
+    fr_hits = {m.group(0).lower() for m in FRENCH_CUE_RE.finditer(full_blob)}
+    if len(fr_hits) >= 2:
+        return "FR"
+
+    # 5) 西班牙语拉丁说唱特征（至少 2 个独立西语词）
+    es_hits = {m.group(0).lower() for m in SPANISH_CUE_RE.finditer(full_blob)}
+    if len(es_hits) >= 2:
+        return "OTHER"
+
+    return None
+
+
 def is_excluded_release(title: str = "", artist: str = "", url: str = "") -> bool:
-    """过滤无需抓取的合辑推广条目（如 HipHopaNet Presents）。"""
+    """过滤无需抓取的合辑推广条目（如 HipHopaNet Presents）及明确非美英加中地区艺人。"""
     blob = f"{title} {artist} {url}"
-    return bool(EXCLUDED_RELEASE_RE.search(blob))
+    if EXCLUDED_RELEASE_RE.search(blob):
+        return True
+    if detect_non_target_region(title=title, artist=artist):
+        return True
+    return False
 
 
 def clean_track_title(text: str) -> str:
@@ -918,6 +1177,7 @@ def _merge_release_fields(winner: dict, loser: dict) -> dict:
         winner["image"] = loser["image"]
         winner["image_type"] = "cover"
     for key in (
+        "artist_region",
         "spotify_url",
         "spotify_id",
         "spotify_checked",
@@ -954,7 +1214,13 @@ def dedupe_releases(items: list[dict]) -> list[dict]:
             continue
         if not normalize_key(item.get("title", "")):
             continue
-        if is_excluded_release(item.get("title", ""), item.get("artist", ""), url):
+        rd = item.get("release_details") if isinstance(item.get("release_details"), dict) else {}
+        if is_excluded_release(item.get("title", ""), item.get("artist", ""), url) or detect_non_target_region(
+            title=item.get("title", ""),
+            artist=item.get("artist", ""),
+            tracklist=item.get("tracklist"),
+            label=rd.get("label", ""),
+        ):
             continue
 
         if url in url_to_idx:
@@ -987,6 +1253,227 @@ def dedupe_releases(items: list[dict]) -> list[dict]:
 
     kept.sort(key=lambda x: x.get("published_at", ""), reverse=True)
     return kept[:MAX_SAVED_RELEASES] if MAX_SAVED_RELEASES else kept
+
+
+def filter_releases_by_region(client: httpx.Client, items: list[dict]) -> list[dict]:
+    """仅保留美(US)/英(UK)/加(CA)/中国(CN)说唱歌手专辑：先走规则快筛，再对未标注地区的新条目批量调用 Gemini 判定并缓存。"""
+    passed_rule: list[dict] = []
+    rule_dropped = 0
+    for item in items:
+        rd = item.get("release_details") if isinstance(item.get("release_details"), dict) else {}
+        cached_region = str(item.get("artist_region") or "").upper()
+        if cached_region in BLOCKED_ARTIST_REGIONS:
+            rule_dropped += 1
+            continue
+        reason = detect_non_target_region(
+            title=item.get("title", ""),
+            artist=item.get("artist", ""),
+            tracklist=item.get("tracklist"),
+            label=rd.get("label", ""),
+        )
+        if reason:
+            rule_dropped += 1
+            print(f"  [Region-Drop:{reason}] {item.get('title', '')}")
+            continue
+        passed_rule.append(item)
+
+    if rule_dropped:
+        print(f"  [Region] 规则快筛已剔除 {rule_dropped} 条非美英加中专辑")
+
+    pending = [
+        item
+        for item in passed_rule
+        if str(item.get("artist_region") or "").upper() not in ALLOWED_ARTIST_REGIONS
+        and str(item.get("artist_region") or "").upper() != "UNKNOWN"
+    ]
+
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    primary_model = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
+    if pending and api_key:
+        model_candidates = _build_model_candidates(primary_model)
+        batch_size = 25
+        for start in range(0, len(pending), batch_size):
+            batch = pending[start : start + batch_size]
+            payload = []
+            for idx, it in enumerate(batch):
+                rd = it.get("release_details") if isinstance(it.get("release_details"), dict) else {}
+                sample_tracks = [
+                    str(t.get("text") or "")
+                    for t in (it.get("tracklist") or [])
+                    if isinstance(t, dict) and t.get("type") == "track" and t.get("text")
+                ][:6]
+                payload.append(
+                    {
+                        "idx": idx,
+                        "artist": it.get("artist") or "",
+                        "title": it.get("title") or "",
+                        "label": rd.get("label") or "",
+                        "tracks": sample_tracks,
+                    }
+                )
+            raw_text = _post_gemini_json(
+                client=client,
+                model_candidates=model_candidates,
+                api_key=api_key,
+                system_prompt=REGION_CLASSIFY_SYSTEM_PROMPT,
+                user_payload=payload,
+                response_schema=REGION_CLASSIFY_SCHEMA,
+                max_retries=2,
+            )
+            parsed = _extract_json_array(raw_text) if raw_text else None
+            if isinstance(parsed, list):
+                region_map = {}
+                for row in parsed:
+                    if isinstance(row, dict) and isinstance(row.get("idx"), int):
+                        reg = str(row.get("region") or "").upper()
+                        if reg in ALLOWED_ARTIST_REGIONS | BLOCKED_ARTIST_REGIONS | {"UNKNOWN"}:
+                            region_map[row["idx"]] = reg
+                for idx, it in enumerate(batch):
+                    reg = region_map.get(idx)
+                    if reg:
+                        it["artist_region"] = reg
+    elif pending:
+        print(f"  [Region] 未配置 GEMINI_API_KEY，跳过 {len(pending)} 条新专辑的 AI 地区细分校验（已通过规则快筛）")
+
+    final_items: list[dict] = []
+    ai_dropped = 0
+    for item in passed_rule:
+        reg = str(item.get("artist_region") or "").upper()
+        if reg in BLOCKED_ARTIST_REGIONS:
+            ai_dropped += 1
+            print(f"  [Region-Drop:AI-{reg}] {item.get('title', '')}")
+            continue
+        final_items.append(item)
+
+    if ai_dropped:
+        print(f"  [Region] AI 地区校验已剔除 {ai_dropped} 条非美英加中专辑")
+
+    return final_items
+
+
+def fetch_cn_rap_releases(client: httpx.Client, existing_urls: set[str], max_new_tracklists: int = 12) -> list[dict]:
+    """通过 Apple Music iTunes Lookup 批量增量抓取活跃中国说唱歌手近期专辑/EP（>=4 曲，仅限 Hip-Hop/Rap）。"""
+    id_to_display = {aid: disp for aid, disp in CN_RAP_APPLE_ARTISTS}
+    artist_ids = [aid for aid, _ in CN_RAP_APPLE_ARTISTS]
+    cutoff_date = (datetime.now(timezone.utc) - timedelta(days=370)).strftime("%Y-%m-%d")
+
+    candidates: dict[int, dict] = {}
+    for start in range(0, len(artist_ids), 7):
+        chunk = ",".join(str(x) for x in artist_ids[start : start + 7])
+        url = f"https://itunes.apple.com/lookup?id={chunk}&entity=album&sort=recent&limit=6&country=us"
+        try:
+            resp = client.get(url, timeout=12.0)
+            if resp.status_code != 200:
+                print(f"  [CN-Skip] iTunes lookup HTTP {resp.status_code}")
+                continue
+            data = resp.json()
+        except Exception as e:
+            print(f"  [CN-Skip] iTunes lookup failed: {e}")
+            continue
+
+        for row in data.get("results") or []:
+            if not isinstance(row, dict) or row.get("wrapperType") != "collection":
+                continue
+            cid = row.get("collectionId")
+            if not cid or cid in candidates:
+                continue
+            rdate = str(row.get("releaseDate") or "")[:10]
+            if not rdate or rdate < cutoff_date:
+                continue
+            track_count = int(row.get("trackCount") or 0)
+            if track_count < 4:
+                continue
+            genre = str(row.get("primaryGenreName") or "")
+            if not re.search(r"hip-hop|rap", genre, re.I):
+                continue
+            coll_name = clean_text(row.get("collectionName") or "")
+            if not coll_name or re.search(r"\b(?:live|soundtrack|ost|instrumental|karaoke)\b", coll_name, re.I):
+                continue
+            candidates[cid] = row
+
+        time.sleep(0.35)
+
+    items: list[dict] = []
+    tracklist_lookups = 0
+    for cid, row in sorted(candidates.items(), key=lambda kv: str(kv[1].get("releaseDate") or ""), reverse=True):
+        aid = int(row.get("artistId") or 0)
+        raw_artist = clean_text(row.get("artistName") or "")
+        # 若为单人英文/易歧义艺名（如 Pharaoh），使用更清晰的中英显示名
+        if aid in id_to_display and "&" not in raw_artist and "," not in raw_artist:
+            artist_display = id_to_display[aid]
+        else:
+            artist_display = raw_artist or id_to_display.get(aid, "")
+        album_name = clean_text(row.get("collectionName") or "")
+        album_name_clean = re.sub(r"\s*-\s*(?:EP|Single)\s*$", "", album_name, flags=re.I).strip() or album_name
+        display_title = f"{artist_display} - {album_name_clean}"
+        item_url = (row.get("collectionViewUrl") or f"https://music.apple.com/us/album/id{cid}").split("?")[0]
+        pub_iso = _parse_iso_datetime(str(row.get("releaseDate") or ""))
+        pub_year = str(row.get("releaseDate") or "")[:4]
+        art100 = str(row.get("artworkUrl100") or "")
+        cover_url = re.sub(r"/\d+x\d+bb\.", "/600x600bb.", art100) if art100 else None
+        rtype = "EP" if re.search(r"\bep\b", album_name, re.I) or int(row.get("trackCount") or 0) <= 6 else "Album"
+        if re.search(r"\bmixtape\b", album_name, re.I):
+            rtype = "Mixtape"
+
+        copyright_str = clean_text(row.get("copyright") or "")
+        label_clean = re.sub(r"^[℗©]\s*\d{4}\s*", "", copyright_str).strip()
+
+        item: dict = {
+            "id": item_url,
+            "title": display_title,
+            "artist": artist_display,
+            "url": item_url,
+            "source": "Apple Music CN",
+            "published_at": pub_iso,
+            "summary": format_release_summary(rtype, pub_iso, pub_year),
+            "image": cover_url,
+            "image_type": "cover" if cover_url else "none",
+            "cover_checked": bool(cover_url),
+            "release_type": rtype,
+            "tags": [rtype, "中文说唱"],
+            "category": "releases",
+            "artist_region": "CN",
+            "release_details": {
+                "name": display_title,
+                "genre": str(row.get("primaryGenreName") or "Chinese Hip-Hop"),
+                "year": pub_year,
+                "artist": artist_display,
+                **({"label": label_clean} if label_clean else {}),
+            },
+            "detail_fetched": True,
+        }
+
+        # 仅对首次出现的新专辑拉取曲目列表（已缓存的由历史合并保留）
+        if item_url not in existing_urls and tracklist_lookups < max_new_tracklists:
+            tracklist_lookups += 1
+            for attempt in range(2):
+                try:
+                    t_resp = client.get(f"https://itunes.apple.com/lookup?id={cid}&entity=song&country=us", timeout=10.0)
+                    if t_resp.status_code == 200:
+                        tracks: list[dict] = []
+                        for tr in (t_resp.json().get("results") or []):
+                            if not isinstance(tr, dict) or tr.get("wrapperType") != "track":
+                                continue
+                            tnum = tr.get("trackNumber") or (len(tracks) + 1)
+                            tname = clean_track_title(tr.get("trackName") or "")
+                            if tname:
+                                tracks.append({"type": "track", "text": f"{int(tnum):02d}. {tname}"})
+                        if tracks:
+                            item["tracklist"] = tracks[:80]
+                        break
+                    if t_resp.status_code in (403, 429) and attempt == 0:
+                        time.sleep(1.5)
+                        continue
+                    break
+                except Exception:
+                    break
+            time.sleep(0.55)
+
+        items.append(item)
+
+    if items:
+        print(f"  [OK] Apple Music CN: {len(items)} items (中国说唱)")
+    return items
 
 
 def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -> None:
@@ -1027,12 +1514,22 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
             except Exception as e:
                 print(f"  [Detail-Skip] {source} {url}: {e}")
 
+        # 若新抓取的曲目表/厂牌暴露出非美英加中语种，标记待剔除并跳过后续媒体请求
+        rd = item.get("release_details") if isinstance(item.get("release_details"), dict) else {}
+        if detect_non_target_region(
+            title=item.get("title", ""),
+            artist=item.get("artist", ""),
+            tracklist=item.get("tracklist"),
+            label=rd.get("label", ""),
+        ):
+            item["_drop_non_target_region"] = True
+            continue
+
         # 2) 清理曲目列表中的 Explicit / Clean / mp3 等后缀，并按详情页发行年份刷新卡片副标题
         for trk in item.get("tracklist") or []:
             if isinstance(trk, dict) and trk.get("type") == "track" and trk.get("text"):
                 trk["text"] = clean_track_title(trk["text"])
 
-        rd = item.get("release_details") if isinstance(item.get("release_details"), dict) else {}
         item["summary"] = format_release_summary(
             item.get("release_type") or "Album",
             item.get("published_at") or "",
@@ -1100,6 +1597,7 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
         if (
             not item.get("fan_reviews")
             and not item.get("overseas_reviews_checked")
+            and item.get("artist_region") != "CN"
             and overseas_lookups < max_overseas_lookups
         ):
             overseas_lookups += 1
@@ -1120,6 +1618,34 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
 
 def main():
     all_items = []
+    out_path = DATA_DIR / "releases.json"
+    existing_items: list[dict] = []
+    existing_urls: set[str] = set()
+    if out_path.exists():
+        try:
+            old = json.loads(out_path.read_text(encoding="utf-8"))
+            if isinstance(old, list):
+                for it in old:
+                    if not isinstance(it, dict):
+                        continue
+                    if it.get("source") in REMOVED_SOURCES:
+                        continue
+                    rd = it.get("release_details") if isinstance(it.get("release_details"), dict) else {}
+                    if is_excluded_release(it.get("title", ""), it.get("artist", ""), it.get("url", "")):
+                        continue
+                    if detect_non_target_region(
+                        title=it.get("title", ""),
+                        artist=it.get("artist", ""),
+                        tracklist=it.get("tracklist"),
+                        label=rd.get("label", ""),
+                    ):
+                        continue
+                    existing_items.append(it)
+                    if it.get("url"):
+                        existing_urls.add(it["url"])
+        except Exception:
+            pass
+
     with httpx.Client(headers=HEADERS, follow_redirects=True) as client:
         for src in SOURCES:
             print(f"Fetching [releases] {src['name']} -> {src['url']}")
@@ -1142,27 +1668,23 @@ def main():
         have_sources = {it["source"] for it in all_items}
         all_items.extend(fetch_rss_releases(client, have_sources))
 
-        out_path = DATA_DIR / "releases.json"
-        if not all_items and out_path.exists():
+        # 增量抓取活跃中国说唱歌手专辑（Apple Music CN）
+        try:
+            all_items.extend(fetch_cn_rap_releases(client, existing_urls))
+        except Exception as e:
+            print(f"  [SKIP] Apple Music CN failed: {e}")
+
+        if not all_items and existing_items:
             print("  [WARN] 本次未抓取到新音乐条目，保留历史数据")
             return
 
-        # 合并历史有效条目（排除已下线的旧信源与推广合辑，保留已抓取的详情/翻译缓存）
-        if out_path.exists():
-            try:
-                old = json.loads(out_path.read_text(encoding="utf-8"))
-                if isinstance(old, list):
-                    all_items.extend(
-                        it for it in old
-                        if isinstance(it, dict)
-                        and it.get("source") not in REMOVED_SOURCES
-                        and not is_excluded_release(it.get("title", ""), it.get("artist", ""), it.get("url", ""))
-                    )
-            except Exception:
-                pass
+        # 合并历史有效条目（保留已抓取的详情/地区标注/翻译缓存）
+        all_items.extend(existing_items)
 
         deduped = dedupe_releases(all_items)
+        deduped = filter_releases_by_region(client, deduped)
         enrich_release_details_and_covers(client, deduped)
+        deduped = [it for it in deduped if not it.pop("_drop_non_target_region", False)]
         deduped.sort(key=lambda x: x.get("published_at", ""), reverse=True)
 
     translate_items(deduped, cache_path=out_path)

@@ -105,7 +105,8 @@
     "spotify_api_checked": true,
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/snoop-dogg-smokefest-world-tour/",
@@ -190,7 +191,8 @@
         "content_zh": "Snoop搞的这个Big Jeffrey整活太搞笑了吧，我从04年左右就开始找这个了"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/blizz-from-juice-x-fiveeight-fever-ultraviolence/",
@@ -278,7 +280,8 @@
     "netease_id": "616914543",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/doja-cat-girljunk-mixtape/",
@@ -409,7 +412,8 @@
         "content_zh": "不瞒你说这盘mixtape我真的是单曲循环停不下来，等她发《What U Wanting For》这首真的等太久了啦 😩💕"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/roc-marciano-x-the-alchemist-the-elephant-mans-bones-pimpire-edition/",
@@ -525,7 +529,8 @@
         "content_zh": "我的老天爷，这专辑简直疯了你在瞎扯啥。JJ flash那首的beat听得我奶奶的骨灰都快冒烟了"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/method-man-tical-deluxe-edition/",
@@ -691,7 +696,8 @@
         "content_zh": "不错，让我们看看这首能挂多久才被版权狗拿下。25年以上的绝对经典"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/method-man-meth-lab-season-3-the-rehab/",
@@ -791,7 +797,8 @@
         "content_zh": "Hip-Hop还没死，Boom Bap就是它的命脉。Dr. Meth正在输血！这是我好久好久以来听过最棒的Hip-Hop专辑了！"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/1900rugrat-rugrat-and-rudolph/",
@@ -821,7 +828,8 @@
     "spotify_api_checked": true,
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/sickboyrari-field-musik/",
@@ -892,7 +900,8 @@
         "content_zh": "Black Kray的音乐带我去了另一个维度，那里除了身边的白鸽什么都没有 😌🖤🕊"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/mac-dre-young-black-brotha/",
@@ -1012,7 +1021,8 @@
     "netease_id": "162943064",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/51-june-never-ending-run/",
@@ -1135,7 +1145,8 @@
         "content_zh": "兄弟，你这首给我的感觉太像 90 年代和 2000 年代初的 flow 了。你太纯粹了，respect 💪🏾🤞🏾💪🏾"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/iyrus-young-stoner/",
@@ -1235,7 +1246,8 @@
     "netease_id": "617032115",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/nine-vicious-merry-christmas/",
@@ -1298,7 +1310,8 @@
         "content_zh": "这张专辑我一直听个不停，开启了单曲循环"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/krayzie-bone-thug-without-a-cause/",
@@ -1378,7 +1391,8 @@
         "content_zh": "这首太炸了，二十多年后听依然如此。今天听的时候我在想 Kendrick 是不是也是这张专辑/这首歌的粉丝……他有时也会搞这种人声堆叠的技巧……这张专辑真的被严重低估了"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://respecta.is/albums/144096-le-tavaras-jordan-365.html",
@@ -1457,7 +1471,8 @@
     "netease_url": "https://music.163.com/#/album?id=616929003",
     "netease_id": "616929003",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/esham-kkkill-the-fetus/",
@@ -1582,7 +1597,8 @@
     "netease_url": "https://music.163.com/#/album?id=1621541",
     "netease_id": "1621541",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/jay-christopher-city-on-a-hill/",
@@ -1635,7 +1651,8 @@
     "spotify_api_checked": true,
     "cover_checked": true,
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/doseone-x-wino-willy-x-zetroc-sighting/",
@@ -1719,7 +1736,8 @@
     "netease_url": "https://music.163.com/#/album?id=395814949",
     "netease_id": "395814949",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/ciel-fear-clothing/",
@@ -1851,7 +1869,8 @@
     "netease_url": "https://music.163.com/#/album?id=616604200",
     "netease_id": "616604200",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "UK"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/skinny-t-studio-59-pt-2/",
@@ -1906,7 +1925,8 @@
     "netease_url": "https://music.163.com/#/album?id=411315932",
     "netease_id": "411315932",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/stacc-styles-stacc-of-spades-black-deluxe/",
@@ -2026,7 +2046,8 @@
     "netease_url": "https://music.163.com/#/album?id=410167077",
     "netease_id": "410167077",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/new-villain-x-fugudawg-x-528ron-ill-minded/",
@@ -2093,7 +2114,8 @@
     "netease_url": "https://music.163.com/#/album?id=414640571",
     "netease_id": "414640571",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "CA"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/chose-money-prestigious/",
@@ -2193,7 +2215,8 @@
     "netease_url": "https://music.163.com/#/album?id=617244691",
     "netease_id": "617244691",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/nookie-g-2/",
@@ -2273,7 +2296,8 @@
     "spotify_api_checked": true,
     "cover_checked": true,
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/moe-hendrix-x-koba-dera-breakfast-with-monsters/",
@@ -2339,7 +2363,8 @@
     "spotify_api_checked": true,
     "cover_checked": true,
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/young-reese-dude-x-dimaggio-heel-backlund-2/",
@@ -2415,7 +2440,8 @@
     "netease_url": "https://music.163.com/#/album?id=616535900",
     "netease_id": "616535900",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/elemxnt-snow-on-the-wolf/",
@@ -2470,7 +2496,8 @@
     "netease_url": "https://music.163.com/#/album?id=616519539",
     "netease_id": "616519539",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/elemxnt-x-kxng-charisma-x-trxstworthy-all-hollows-eve/",
@@ -2533,7 +2560,8 @@
     "netease_url": "https://music.163.com/#/album?id=405081093",
     "netease_id": "405081093",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/woer-x-teve-generals-authority-pt-3/",
@@ -2605,7 +2633,8 @@
     "netease_url": "https://music.163.com/#/album?id=616943906",
     "netease_id": "616943906",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/nenjah-nycist-i-hope-these-gems-stay-with-you/",
@@ -2689,7 +2718,8 @@
     "netease_url": "https://music.163.com/#/album?id=618136713",
     "netease_id": "618136713",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/wulverine-xcelsior/",
@@ -2745,7 +2775,8 @@
     "netease_url": "https://music.163.com/#/album?id=415775386",
     "netease_id": "415775386",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/gorillaz-d-sides-special-edition/",
@@ -2899,7 +2930,8 @@
         "content_zh": "太棒的一张神专了。简直是天才，我超爱 ❤。感谢上传。 😊"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "UK"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/rachel-chinouriri-what-a-devastating-turn-of-events/",
@@ -3006,1034 +3038,8 @@
         "content_zh": "天呐我刚才超级害怕会给个什么……谦虚的 4 分 😂😂😂😂😂 太谢谢啦！！ ❤️❤️"
       }
     ],
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/29/estilo-fino-x-moler-vidal-x-tornillo-cartas-de-barrio/",
-    "title": "Estilo Fino x Moler Vidal x Tornillo - Cartas De Barrio",
-    "artist": "Estilo Fino x Moler Vidal x Tornillo",
-    "url": "https://hiphopa.net/2026/12/29/estilo-fino-x-moler-vidal-x-tornillo-cartas-de-barrio/",
-    "source": "HipHopa",
-    "published_at": "2026-12-29T15:04:09+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/257e9ae3a2e3ce744cad5708196fe21a/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Estilo Fino x Moler Vidal x Tornillo – Cartas De Barrio",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Estilo Fino x Moler Vidal x Tornillo",
-      "featuring": "King Lil G, Zaramay etc…",
-      "duration": "00:47:58"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Estilo Fino, Moler Vidal & tornillo – Orino Tu Banqueta"
-      },
-      {
-        "type": "track",
-        "text": "02. Estilo Fino, Moler Vidal, Neto Peña & tornillo – Pedro Navajas"
-      },
-      {
-        "type": "track",
-        "text": "03. Estilo Fino, Moler Vidal & tornillo – Dispara"
-      },
-      {
-        "type": "track",
-        "text": "04. Estilo Fino, Moler Vidal, El Pinche Brujo, Sid MSC & tornillo – Pecados"
-      },
-      {
-        "type": "track",
-        "text": "05. Estilo Fino, Moler Vidal, King Lil G, Zaramay & tornillo – Vida Criminal"
-      },
-      {
-        "type": "track",
-        "text": "06. Estilo Fino, Moler Vidal, Chikis RA & tornillo – Bailando La Gota"
-      },
-      {
-        "type": "track",
-        "text": "07. Estilo Fino, Moler Vidal, Kacha Ks & tornillo – Por Si Quieres Volver"
-      },
-      {
-        "type": "track",
-        "text": "08. Estilo Fino, Moler Vidal, Millonario & tornillo – Con La Beretta"
-      },
-      {
-        "type": "track",
-        "text": "09. Estilo Fino, Moler Vidal & tornillo – Pa Que Mueva La Cabeza"
-      },
-      {
-        "type": "track",
-        "text": "10. Estilo Fino, Moler Vidal, Zxmyr & tornillo – Ven Pa Acá"
-      },
-      {
-        "type": "track",
-        "text": "11. Estilo Fino, Moler Vidal & tornillo – Mi Sirena"
-      },
-      {
-        "type": "track",
-        "text": "12. Estilo Fino, Moler Vidal & tornillo – Entre Perico"
-      },
-      {
-        "type": "track",
-        "text": "13. Estilo Fino, Moler Vidal & tornillo – Yo Me Perdí En Aquellos Ojos"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/7IaZo1NCLkvnQVP6zBRwcw",
-    "spotify_id": "7IaZo1NCLkvnQVP6zBRwcw",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=416136359",
-    "netease_id": "416136359",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/29/bantu-nation-nu51-x-g-mac-x-des-mund-kampft-nicht/",
-    "title": "Bantu Nation (Nu51 x G-Mac x Des) - MUND KÄMPFT NICHT",
-    "artist": "Bantu Nation (Nu51 x G-Mac x Des)",
-    "url": "https://hiphopa.net/2026/12/29/bantu-nation-nu51-x-g-mac-x-des-mund-kampft-nicht/",
-    "source": "HipHopa",
-    "published_at": "2026-12-29T15:02:16+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/41eb7bff6ce2743e5efaa53407eefaf2/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Bantu Nation (Nu51 x G-Mac x Des) – MUND KÄMPFT NICHT",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Bantu Nation (Nu51 x G-Mac x Des)",
-      "duration": "00:14:39"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Bantu Nation, Nu51, G-Mac, Des, Jazeek, Luciano, reezy & THIZZY52 – BLACK"
-      },
-      {
-        "type": "track",
-        "text": "02. Bantu Nation, Nu51, G-Mac, Des, Mucco & Gzuz – International"
-      },
-      {
-        "type": "track",
-        "text": "03. Bantu Nation, Nu51, G-Mac & Des – Bantus sind da"
-      },
-      {
-        "type": "track",
-        "text": "04. Bantu Nation, Nu51, G-Mac, Des & Xatar – wo wohnst du!"
-      },
-      {
-        "type": "track",
-        "text": "05. Bantu Nation, Nu51, G-Mac, Des, Mucco & Pa Sports – Mama sagte"
-      },
-      {
-        "type": "track",
-        "text": "06. Bantu Nation, Nu51, G-Mac & Des – BANTU NATION"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/7JOnRbicWygdV0HiiZNEWi",
-    "spotify_id": "7JOnRbicWygdV0HiiZNEWi",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=413667553",
-    "netease_id": "413667553",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/29/1019-lucio101-x-nizi19-1019-vol-2/",
-    "title": "1019 (Lucio101 x Nizi19) - 1019 Vol. 2",
-    "artist": "1019 (Lucio101 x Nizi19)",
-    "url": "https://hiphopa.net/2026/12/29/1019-lucio101-x-nizi19-1019-vol-2/",
-    "source": "HipHopa",
-    "published_at": "2026-12-29T15:00:49+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/3f6071efc6d04189741f481289db80ed/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "1019 (Lucio101 x Nizi19) – 1019 Vol. 2",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "1019 (Lucio101 x Nizi19)",
-      "duration": "00:29:16"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Lucio101, Nizi19 & 1019 – Uninteressant"
-      },
-      {
-        "type": "track",
-        "text": "02. Lucio101, Nizi19, Karamel19 & 1019 – Capri Sonne"
-      },
-      {
-        "type": "track",
-        "text": "03. Lucio101, Nizi19 & 1019 – Superstar"
-      },
-      {
-        "type": "track",
-        "text": "04. Lucio101, Nizi19 & 1019 – Totalschaden"
-      },
-      {
-        "type": "track",
-        "text": "05. Lucio101, Nizi19 & 1019 – Full"
-      },
-      {
-        "type": "track",
-        "text": "06. Lucio101, Nizi19 & 1019 – Original"
-      },
-      {
-        "type": "track",
-        "text": "07. Lucio101, Nizi19 & 1019 – Silvester"
-      },
-      {
-        "type": "track",
-        "text": "08. Lucio101, Nizi19 & 1019 – Pulp Fiction"
-      },
-      {
-        "type": "track",
-        "text": "09. Lucio101, Nizi19 & 1019 – Feuermelder"
-      },
-      {
-        "type": "track",
-        "text": "10. Lucio101, Nizi19 & 1019 – Damenrad"
-      },
-      {
-        "type": "track",
-        "text": "11. Lucio101, Nizi19 & 1019 – Stell dir vor"
-      },
-      {
-        "type": "track",
-        "text": "12. Lucio101, Nizi19 & 1019 – Was weißt du von!"
-      },
-      {
-        "type": "track",
-        "text": "13. Lucio101, Nizi19, Yuyu19, Karamel19, Omar101 & 1019 – Viel Geld Kein Schlaf"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/28uPezA1UAlqjKLnfZxQo1",
-    "spotify_id": "28uPezA1UAlqjKLnfZxQo1",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=414944154",
-    "netease_id": "414944154",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/29/kontra-k-porzellan-the-classic/",
-    "title": "Kontra K - Porzellan – THE CLASSIC",
-    "artist": "Kontra K",
-    "url": "https://hiphopa.net/2026/12/29/kontra-k-porzellan-the-classic/",
-    "source": "HipHopa",
-    "published_at": "2026-12-29T14:59:14+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/e7d1f62eadf30eed079a68a3a49c178f/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Kontra K – Porzellan – THE CLASSIC",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Kontra K",
-      "duration": "00:25:20"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Kontra K – Leerer Stuhl"
-      },
-      {
-        "type": "track",
-        "text": "02. Kontra K – Wölfe (Klassik Version)"
-      },
-      {
-        "type": "track",
-        "text": "03. Kontra K – Ohne Dich"
-      },
-      {
-        "type": "track",
-        "text": "04. Kontra K & Santos – Die Sonne (Klassik Version)"
-      },
-      {
-        "type": "track",
-        "text": "05. Kontra K – Der Teufel und das Licht"
-      },
-      {
-        "type": "track",
-        "text": "06. Kontra K & NESS – Porzellan"
-      },
-      {
-        "type": "track",
-        "text": "07. Kontra K – Oder nicht (Klassik Version)"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/4kk1IBurutgOjNQeL37LTN",
-    "spotify_id": "4kk1IBurutgOjNQeL37LTN",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=616323862",
-    "netease_id": "616323862",
-    "netease_checked": true,
-    "fan_reviews": [
-      {
-        "author": "BalooZweiDrei",
-        "content": "❤🙌🏻💪🏻🙏🏻 mein Vater ist leider auch viel zu Früh von mir gegangen und ich konnte mich leider nicht verabschieden und ihm sagen das ich auch Papa geworden bin.... 😔 Sehr emotional der Track 💯",
-        "likes": 41,
-        "source": "YouTube",
-        "content_zh": "❤🙌🏻💪🏻🙏🏻 我父亲也是不幸过世得太早，当时我都来不及告别，也没能告诉他我也当爸爸了.... 😔 这首歌太戳人了 💯"
-      },
-      {
-        "author": "saskia510",
-        "content": "Ganz starke Zeilen. Genießt die Zeit mit euren Lieben, solange sie in eurem Leben sind. ❤️",
-        "likes": 38,
-        "source": "YouTube",
-        "content_zh": "歌词写得太有力量了。珍惜和所爱之人在一起的时光吧，趁他们还在你生命里。 ❤️"
-      }
-    ],
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/29/toujour-rip-mientus/",
-    "title": "Toujour - rip mientus",
-    "artist": "Toujour",
-    "url": "https://hiphopa.net/2026/12/29/toujour-rip-mientus/",
-    "source": "HipHopa",
-    "published_at": "2026-12-29T14:57:59+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/803b3e0edcd1b26c2ed289bd9d39adf7/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Toujour – rip mientus",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Toujour",
-      "duration": "00:04:50"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Toujour – Samsung S2 Freestyle"
-      },
-      {
-        "type": "track",
-        "text": "02. Toujour – Boston George"
-      },
-      {
-        "type": "track",
-        "text": "03. Toujour – Schneewittchen"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/0P92rCl1Kar72dGPqYZGXz",
-    "spotify_id": "0P92rCl1Kar72dGPqYZGXz",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=414943086",
-    "netease_id": "414943086",
-    "netease_checked": true,
-    "fan_reviews": [
-      {
-        "author": "ethereaaal18",
-        "content": "meinem rechten ohr hat dieses musikalische meisterwerk sehr gefallen",
-        "likes": 218,
-        "source": "YouTube",
-        "content_zh": "我右耳对这个音乐杰作表示非常喜欢"
-      },
-      {
-        "author": "blackvalk13",
-        "content": "Wenn ihr einen Producer braucht der auf beiden Ohren gut hören kann gebt Bescheid, kenn da wen.",
-        "likes": 33,
-        "source": "YouTube",
-        "content_zh": "如果你们需要一个双耳听力正常的制作人，随时联系我，我认识一个。"
-      }
-    ],
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/29/einseinsfuenf-venti-x-ceevon-x-sizzo-gift/",
-    "title": "Einseinsfuenf (Venti x ceevon x Sizzo) - GIFT",
-    "artist": "Einseinsfuenf (Venti x ceevon x Sizzo)",
-    "url": "https://hiphopa.net/2026/12/29/einseinsfuenf-venti-x-ceevon-x-sizzo-gift/",
-    "source": "HipHopa",
-    "published_at": "2026-12-29T14:56:43+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/b101bd2192665e8d3faf66a505074cb5/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Einseinsfuenf (Venti x ceevon x Sizzo) – GIFT",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Einseinsfuenf (Venti x ceevon x Sizzo)",
-      "duration": "00:18:52"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Einseinsfuenf, Venti, ceevon & Sizzo – 96 (feat. Gringo)"
-      },
-      {
-        "type": "track",
-        "text": "02. Einseinsfuenf, Kaisa Natron, ceevon & Sizzo – COSMOPOLITAN"
-      },
-      {
-        "type": "track",
-        "text": "03. Einseinsfuenf, ceevon, Icy & Sizzo – SANTA CLAUS (feat. Venti)"
-      },
-      {
-        "type": "track",
-        "text": "04. Einseinsfuenf, Venti, ceevon & Sizzo – LOVE ME"
-      },
-      {
-        "type": "track",
-        "text": "05. Einseinsfuenf, Venti, ceevon & Sizzo – GIFT"
-      },
-      {
-        "type": "track",
-        "text": "06. Einseinsfuenf, Venti, Sizzo & Shero – STACHELDRAHT (feat. ceevon)"
-      },
-      {
-        "type": "track",
-        "text": "07. Einseinsfuenf, Venti, Kaisa Natron & ceevon – BILD"
-      },
-      {
-        "type": "track",
-        "text": "08. Einseinsfuenf, Venti & ceevon – NEW YORK"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/79C8Kkmzmkd2b721IggNeO",
-    "spotify_id": "79C8Kkmzmkd2b721IggNeO",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=410483385",
-    "netease_id": "410483385",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/29/absent-x-consent2k-prey/",
-    "title": "Absent x consent2k - PREY",
-    "artist": "Absent x consent2k",
-    "url": "https://hiphopa.net/2026/12/29/absent-x-consent2k-prey/",
-    "source": "HipHopa",
-    "published_at": "2026-12-29T14:55:05+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/067b8179da56119b46c9a8f2c6105d57/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Absent x consent2k – PREY",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Absent x consent2k",
-      "duration": "00:17:08"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Absent & Consent2k – schwindelfrei"
-      },
-      {
-        "type": "track",
-        "text": "02. Absent & Consent2k – pharma"
-      },
-      {
-        "type": "track",
-        "text": "03. Absent & Consent2k – himmelreich"
-      },
-      {
-        "type": "track",
-        "text": "04. Absent & Consent2k – money right"
-      },
-      {
-        "type": "track",
-        "text": "05. Absent & Consent2k – savage"
-      },
-      {
-        "type": "track",
-        "text": "06. Absent & Consent2k – man down"
-      },
-      {
-        "type": "track",
-        "text": "07. Absent, Consent2k & T-low – treibsand"
-      },
-      {
-        "type": "track",
-        "text": "08. Absent & Consent2k – gottseidank"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/10wA29w6eN9dJCZJHD34AC",
-    "spotify_id": "10wA29w6eN9dJCZJHD34AC",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=413882721",
-    "netease_id": "413882721",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/29/ramo-laterne/",
-    "title": "Ramo - LATERNE",
-    "artist": "Ramo",
-    "url": "https://hiphopa.net/2026/12/29/ramo-laterne/",
-    "source": "HipHopa",
-    "published_at": "2026-12-29T14:53:07+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/a8509ff906ddd38e9d4c87a5048074de/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Ramo – LATERNE",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Ramo",
-      "duration": "00:09:38"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Ramo – LATERNE"
-      },
-      {
-        "type": "track",
-        "text": "02. Ramo – HEUTE NACHT"
-      },
-      {
-        "type": "track",
-        "text": "03. Ramo – FREESTYLE"
-      },
-      {
-        "type": "track",
-        "text": "04. Ramo – SPRACHEN"
-      },
-      {
-        "type": "track",
-        "text": "05. Ramo – WARUM"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/0aOYnyLWqRCNOIQUVeWPV3",
-    "spotify_id": "0aOYnyLWqRCNOIQUVeWPV3",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=413813421",
-    "netease_id": "413813421",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/29/danju-memo-an-mich-selbst/",
-    "title": "Danju - Memo an mich selbst",
-    "artist": "Danju",
-    "url": "https://hiphopa.net/2026/12/29/danju-memo-an-mich-selbst/",
-    "source": "HipHopa",
-    "published_at": "2026-12-29T14:51:49+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/e5218ec6b8ad01475b9883057988119c/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Danju – Memo an mich selbst",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Danju",
-      "duration": "00:08:57"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Danju – So grau"
-      },
-      {
-        "type": "track",
-        "text": "02. Danju & Polarise – Memo an mich selbst"
-      },
-      {
-        "type": "track",
-        "text": "03. Danju – Cinderella kush"
-      },
-      {
-        "type": "track",
-        "text": "04. Danju – Odyssee"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/5r3sh7hPYfXnqU3itTsaMl",
-    "spotify_id": "5r3sh7hPYfXnqU3itTsaMl",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=411604052",
-    "netease_id": "411604052",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/29/mieze-katertage-ep/",
-    "title": "Mieze - Katertage EP",
-    "artist": "Mieze",
-    "url": "https://hiphopa.net/2026/12/29/mieze-katertage-ep/",
-    "source": "HipHopa",
-    "published_at": "2026-12-29T14:50:31+00:00",
-    "summary": "新发行 EP · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/1b08190dc5db39b4c7a7fa6754aa4297/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "EP",
-    "tags": [
-      "EP"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Mieze – Katertage EP",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Mieze",
-      "duration": "00:16:03"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Mieze – Asozial"
-      },
-      {
-        "type": "track",
-        "text": "02. Mieze – Appetit"
-      },
-      {
-        "type": "track",
-        "text": "03. Mieze – Katertag"
-      },
-      {
-        "type": "track",
-        "text": "04. Mieze – Mit die Weiberz"
-      },
-      {
-        "type": "track",
-        "text": "05. Mieze – Stockbesoffen"
-      },
-      {
-        "type": "track",
-        "text": "06. Mieze – Dicke Lippen"
-      },
-      {
-        "type": "track",
-        "text": "07. Mieze – Leere Gläser"
-      },
-      {
-        "type": "track",
-        "text": "08. Mieze – Schwester"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/2b77hVwbBH7YW4E4jV4Jyh",
-    "spotify_id": "2b77hVwbBH7YW4E4jV4Jyh",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=413597615",
-    "netease_id": "413597615",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/29/arkan-jung-asozial-vol-1/",
-    "title": "Arkan - Jung & Asozial Vol. 1",
-    "artist": "Arkan",
-    "url": "https://hiphopa.net/2026/12/29/arkan-jung-asozial-vol-1/",
-    "source": "HipHopa",
-    "published_at": "2026-12-29T14:49:14+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/e6feaad19f9ac2ad15661f3f78c97944/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Arkan – Jung & Asozial Vol. 1",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Arkan",
-      "duration": "00:31:40"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Arkan – Zwilling"
-      },
-      {
-        "type": "track",
-        "text": "02. Arkan – Jung & Asozial"
-      },
-      {
-        "type": "track",
-        "text": "03. Arkan – Catcall"
-      },
-      {
-        "type": "track",
-        "text": "04. Arkan – Squirty & Tango Teil 1"
-      },
-      {
-        "type": "track",
-        "text": "05. Arkan – A-R-K-A-N"
-      },
-      {
-        "type": "track",
-        "text": "06. Arkan – 18+"
-      },
-      {
-        "type": "track",
-        "text": "07. Arkan – Böse Jungs"
-      },
-      {
-        "type": "track",
-        "text": "08. Arkan – Baby"
-      },
-      {
-        "type": "track",
-        "text": "09. Arkan – Ey Puppe"
-      },
-      {
-        "type": "track",
-        "text": "10. Arkan – Canim"
-      },
-      {
-        "type": "track",
-        "text": "11. Arkan – Squirty & Tango Teil 2"
-      },
-      {
-        "type": "track",
-        "text": "12. Arkan – Aszendent B"
-      },
-      {
-        "type": "track",
-        "text": "13. Arkan – Schock"
-      },
-      {
-        "type": "track",
-        "text": "14. Arkan – Sensibel"
-      },
-      {
-        "type": "track",
-        "text": "15. Arkan – Superman"
-      },
-      {
-        "type": "track",
-        "text": "16. Arkan – City"
-      },
-      {
-        "type": "track",
-        "text": "17. Arkan – Tut mir leid"
-      },
-      {
-        "type": "track",
-        "text": "18. Arkan – Squirty & Tango Teil 3"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/0LRNqWHOmE4jyEe6gkRRnC",
-    "spotify_id": "0LRNqWHOmE4jyEe6gkRRnC",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=414944234",
-    "netease_id": "414944234",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/29/herr-kuchen-das-letzte-tape/",
-    "title": "Herr Kuchen - Das Letzte Tape",
-    "artist": "Herr Kuchen",
-    "url": "https://hiphopa.net/2026/12/29/herr-kuchen-das-letzte-tape/",
-    "source": "HipHopa",
-    "published_at": "2026-12-29T14:47:39+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/dc41c19c94c643dc4748efc6f6299c91/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Herr Kuchen – Das Letzte Tape",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Herr Kuchen",
-      "duration": "00:45:14"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Herr Kuchen – Sheytan"
-      },
-      {
-        "type": "track",
-        "text": "02. Herr Kuchen – Auf Sendung mit der Maus"
-      },
-      {
-        "type": "track",
-        "text": "03. Herr Kuchen – Moralische Instanz"
-      },
-      {
-        "type": "track",
-        "text": "04. Herr Kuchen – Teppichmesser"
-      },
-      {
-        "type": "track",
-        "text": "05. Herr Kuchen & Antifuchs – 3 Tage Reich"
-      },
-      {
-        "type": "track",
-        "text": "06. Herr Kuchen – Aber nur eigentlich"
-      },
-      {
-        "type": "track",
-        "text": "07. Herr Kuchen – Ich zieh das Pep"
-      },
-      {
-        "type": "track",
-        "text": "08. Herr Kuchen – Blutige Popel"
-      },
-      {
-        "type": "track",
-        "text": "09. Herr Kuchen & Punjizz – Keinen Spaß mehr"
-      },
-      {
-        "type": "track",
-        "text": "10. Herr Kuchen – Silvester"
-      },
-      {
-        "type": "track",
-        "text": "11. Herr Kuchen – Purple Punch"
-      },
-      {
-        "type": "track",
-        "text": "12. Herr Kuchen – Koksbrocken"
-      },
-      {
-        "type": "track",
-        "text": "13. Herr Kuchen & Jeystone – Hundesohn"
-      },
-      {
-        "type": "track",
-        "text": "14. Herr Kuchen – Trauma kickt"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/1YKCzxrveCV9FMaCSHq5QU",
-    "spotify_id": "1YKCzxrveCV9FMaCSHq5QU",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=413108258",
-    "netease_id": "413108258",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/29/en6o-old-school-rap/",
-    "title": "EN6O - Old School Rap",
-    "artist": "EN6O",
-    "url": "https://hiphopa.net/2026/12/29/en6o-old-school-rap/",
-    "source": "HipHopa",
-    "published_at": "2026-12-29T14:46:12+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/a7e2da0fb96e591a3dd1c40404be4f19/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "EN6O – Old School Rap",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "EN6O",
-      "duration": "00:23:11"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. EN6O – SOSA FLOW INTRO"
-      },
-      {
-        "type": "track",
-        "text": "02. EN6O – ENO"
-      },
-      {
-        "type": "track",
-        "text": "03. EN6O – Baby"
-      },
-      {
-        "type": "track",
-        "text": "04. EN6O – Love Song"
-      },
-      {
-        "type": "track",
-        "text": "05. EN6O & Ketacat – Jeden Tag"
-      },
-      {
-        "type": "track",
-        "text": "06. EN6O – Ich bin der beste Rapper"
-      },
-      {
-        "type": "track",
-        "text": "07. EN6O – Wieso"
-      },
-      {
-        "type": "track",
-        "text": "08. EN6O & Skrt Cobain – für dich lerne ich lesen"
-      },
-      {
-        "type": "track",
-        "text": "09. EN6O – Ich liebe meine Fans"
-      },
-      {
-        "type": "track",
-        "text": "10. EN6O – Ich Liebe Dich"
-      },
-      {
-        "type": "track",
-        "text": "11. EN6O & Blumengarten – 100"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/4ePFmK2oqYrJECYpdeJ0Qa",
-    "spotify_id": "4ePFmK2oqYrJECYpdeJ0Qa",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=406609389",
-    "netease_id": "406609389",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/29/da-uzi-wlr/",
-    "title": "Da Uzi - WLR, Vol. 1",
-    "artist": "Da Uzi",
-    "url": "https://hiphopa.net/2026/12/29/da-uzi-wlr/",
-    "source": "HipHopa",
-    "published_at": "2026-12-29T14:44:01+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/3025b949e2edcfa13f1058f355de0256/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Da Uzi – WLR, Vol. 1",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Da Uzi",
-      "duration": "00:23:35"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Da Uzi – LEFRIC9"
-      },
-      {
-        "type": "track",
-        "text": "02. Da Uzi – WESTEROS"
-      },
-      {
-        "type": "track",
-        "text": "03. Da Uzi – COMME EN ITALIE"
-      },
-      {
-        "type": "track",
-        "text": "04. Da Uzi – L’HUMAIN"
-      },
-      {
-        "type": "track",
-        "text": "05. Da Uzi – MORT VIVANT"
-      },
-      {
-        "type": "track",
-        "text": "06. Da Uzi – On dort pas"
-      },
-      {
-        "type": "track",
-        "text": "07. Da Uzi – Papier & Famille"
-      },
-      {
-        "type": "track",
-        "text": "08. Da Uzi – Vrai négro"
-      },
-      {
-        "type": "track",
-        "text": "09. Da Uzi – Nindo"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "UK"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/j-stone-freejstone/",
@@ -4148,7 +3154,8 @@
         "content_zh": "Stone 这张很赞，但我希望他能尝试一下不同的制作。那首《Slide Bacc》是真的硬，我就好带点 soul 采样和带劲鼓点这一口 😂🫡"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/the-musalini-x-suahv-majestic-moneyyyyy/",
@@ -4216,7 +3223,8 @@
     "netease_id": "413505339",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/the-game-x-dj-vlad-x-nu-jerzey-devil-a-devils-advocate/",
@@ -4392,7 +3400,8 @@
         "content_zh": "The Game 可不是好惹的。纯正说唱，绝对硬核！"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/big-tuck-tha-absolute-truth/",
@@ -4492,7 +3501,8 @@
     "netease_id": "1523710",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/michael-jackson-the-essential-michael-jackson/",
@@ -4646,7 +3656,8 @@
         "content_zh": "这是今年最无可避免的一张专辑。索尼开始了一场艰难的战役，试图通过一张精选集来重振迈克尔·杰克逊在庭审之后的职业生涯，这张专辑终于给人们带来了他们真正想要的——对这位流行之王最佳生涯的全面回顾……"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/kehlani-kehlani/",
@@ -4806,7 +3817,8 @@
         "content_zh": "谁的最爱也是她唱“BUST DOWN ON YOUR FUTURE BABY MOMMY”那个部分和语气？修改：哇哦，我们居然有 470 个赞嘿嘿 😁 太感谢啦，而且哦，Kehlani 刚刚在她的 IG 发文也用了这句歌词作为配文 😊 啊对了，这才是生活"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/onyx-x-snowgoons-snowmads/",
@@ -4930,7 +3942,8 @@
         "content_zh": "真正的硬核地下嘻哈，就是 ONYX"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/mike-hang-in-there-it-gets-worse/",
@@ -5062,7 +4075,8 @@
         "content_zh": "其实前奏就是第一首歌"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/centurydeath-x-stu-bangas-o-r-i-g-i-n-s/",
@@ -5146,58 +4160,8 @@
     "netease_id": "410512457",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/29/doc-gyneco-bb-label/",
-    "title": "Doc Gynéco - BB Label",
-    "artist": "Doc Gynéco",
-    "url": "https://hiphopa.net/2026/12/29/doc-gyneco-bb-label/",
-    "source": "HipHopa",
-    "published_at": "2026-12-29T11:00:23+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/56/d5/29/56d5299c-f86f-1744-8d70-f5c9cc8a1c20/artwork.jpg/600x600bb.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Doc Gynéco – BB Label",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Doc Gynéco",
-      "duration": "00:13:22"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Doc Gynéco – Affaire interne"
-      },
-      {
-        "type": "track",
-        "text": "02. Doc Gynéco – Le syndicat"
-      },
-      {
-        "type": "track",
-        "text": "03. Doc Gynéco – Le secret"
-      },
-      {
-        "type": "track",
-        "text": "04. Doc Gynéco – Humeur d’amoureuse"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/6YbOxAcSgZwPqNY8KBiMmx",
-    "spotify_id": "6YbOxAcSgZwPqNY8KBiMmx",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=415028654",
-    "netease_id": "415028654",
-    "netease_checked": true,
-    "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/ruh-x-jay-nice-famili-8/",
@@ -5276,83 +4240,8 @@
         "content_zh": "这专辑的封面艺术一直都火得不行，太逗了，这帮混蛋之前还在开飞行汽车，现在直接飙上快艇了，“极度震撼”哈哈大笑。"
       }
     ],
-    "cover_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/26/mg-gost-jazzbap-sessions-volume-1/",
-    "title": "MG Gost - Jazzbap Sessions Volume 1",
-    "artist": "MG Gost",
-    "url": "https://hiphopa.net/2026/12/26/mg-gost-jazzbap-sessions-volume-1/",
-    "source": "HipHopa",
-    "published_at": "2026-12-26T14:30:54+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/5fee58370d7fbf95402d54de4b1ec359/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "MG Gost – Jazzbap Sessions Volume 1",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "MG Gost",
-      "featuring": "Uzee The Bovvaking, Cav Johnson & DJ Jonny Jazz, BoomBaptist, Melodiq etc…",
-      "duration": "00:33:43"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. MG Gost – Lunar Flip (feat. Uzee The Bovvaking)"
-      },
-      {
-        "type": "track",
-        "text": "02. MG Gost – Keep It Movin’ (feat. V’Zion)"
-      },
-      {
-        "type": "track",
-        "text": "03. MG Gost – Pas De Doutes (feat. Mickoner)"
-      },
-      {
-        "type": "track",
-        "text": "04. MG Gost – Do It For Days (feat. Baba Israel)"
-      },
-      {
-        "type": "track",
-        "text": "05. MG Gost – That’s The Way We Rollin’ (feat. Cav Johnson & DJ Jonny Jazz)"
-      },
-      {
-        "type": "track",
-        "text": "06. MG Gost – Level Check (feat. V’Zion, Chapee & DJ Jonny Jazz)"
-      },
-      {
-        "type": "track",
-        "text": "07. MG Gost – All That Jazz (feat. BoomBaptist)"
-      },
-      {
-        "type": "track",
-        "text": "08. MG Gost – MOVINONIT (feat. Stan Smith)"
-      },
-      {
-        "type": "track",
-        "text": "09. MG Gost – Day Late Dollar Short (feat. Skahlah & Zdenko Ivanusic)"
-      },
-      {
-        "type": "track",
-        "text": "10. MG Gost – Swing It (feat. Melodiq)"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/2iP1TQDDSQ5DVF47pJaV4u",
-    "spotify_id": "2iP1TQDDSQ5DVF47pJaV4u",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=616733806",
-    "netease_id": "616733806",
-    "netease_checked": true,
-    "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/shordie-shordie-blurry-nights/",
@@ -5423,7 +4312,8 @@
         "content_zh": "他的这种风格让几乎每首歌都非常耐听。"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/zukenee-slaymas/",
@@ -5452,7 +4342,8 @@
     "spotify_api_checked": true,
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/yhapojj-out-of-control/",
@@ -5519,7 +4410,8 @@
     "netease_id": "416212312",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/mdot-59-59-mistakes/",
@@ -5611,87 +4503,8 @@
     "netease_id": "416260132",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/26/hoodmafia-x-roland-jones-iced-out/",
-    "title": "HOODMAFIA x Roland Jones - ICED OUT",
-    "artist": "HOODMAFIA x Roland Jones",
-    "url": "https://hiphopa.net/2026/12/26/hoodmafia-x-roland-jones-iced-out/",
-    "source": "HipHopa",
-    "published_at": "2026-12-26T14:22:58+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/16/2d/82162ded-7923-55c2-1514-75fdedde95c1/1543413.jpg/600x600bb.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "HOODMAFIA x Roland Jones – ICED OUT",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "HOODMAFIA x Roland Jones",
-      "featuring": "Jetson, Smkie Smk",
-      "duration": "00:13:51"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. HOODMAFIA, ROLAND JONES – INTROLUDE"
-      },
-      {
-        "type": "track",
-        "text": "02. HOODMAFIA, ROLAND JONES – ANTIDOTE (SCREWED)"
-      },
-      {
-        "type": "track",
-        "text": "03. HOODMAFIA, ROLAND JONES – ERRYBODY"
-      },
-      {
-        "type": "track",
-        "text": "04. HOODMAFIA, ROLAND JONES, Jetson – SIPPIN’"
-      },
-      {
-        "type": "track",
-        "text": "05. HOODMAFIA, ROLAND JONES – OUTRO"
-      },
-      {
-        "type": "track",
-        "text": "06. HOODMAFIA, ROLAND JONES – FAST BRICKS CUT (SCREWED)"
-      },
-      {
-        "type": "track",
-        "text": "07. HOODMAFIA, ROLAND JONES – INDEPENDENT BABY"
-      },
-      {
-        "type": "track",
-        "text": "08. HOODMAFIA, ROLAND JONES – AWWW MAN"
-      },
-      {
-        "type": "track",
-        "text": "09. HOODMAFIA, ROLAND JONES, Smkie Smk – STACKIN’ WEIGHT"
-      },
-      {
-        "type": "track",
-        "text": "10. HOODMAFIA, ROLAND JONES – GEEKED UP"
-      },
-      {
-        "type": "track",
-        "text": "11. HOODMAFIA, ROLAND JONES – AWWW MAN CUT (SCREWED)"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/58OYf9UfTRkHjNx79NQjj1",
-    "spotify_id": "58OYf9UfTRkHjNx79NQjj1",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=617806539",
-    "netease_id": "617806539",
-    "netease_checked": true,
-    "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/rocket-rese-nightmare/",
@@ -5750,7 +4563,8 @@
     "netease_id": "617042321",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/showjoe-woke-up-neon-2/",
@@ -5833,7 +4647,8 @@
         "content_zh": "Avicii 在天堂对你微笑。"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/showjoe-2-neon-2-die/",
@@ -5920,7 +4735,8 @@
         "content_zh": "Avicii 在天堂对你微笑。"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/bani-load-trip/",
@@ -6024,7 +4840,8 @@
     "netease_id": "415250876",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/overpade-x/",
@@ -6164,7 +4981,8 @@
     "spotify_api_checked": true,
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/junkie-radio-x-slime-dollaz-x-dtm-life-blood-on-the-throne-pt-2/",
@@ -6212,7 +5030,8 @@
     "netease_id": "616710285",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/bishop-lamont-just-dont-die-part-1-lost-in-the-in-betweentheatrical-cut/",
@@ -6292,7 +5111,8 @@
         "content_zh": "很高兴再次看到 Lamont。自从混音带时代以来就没见过他了。"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/joe-banga-x-krook-keez-4-ever-us-never-them-pt-2/",
@@ -6348,7 +5168,8 @@
     "netease_url": "https://music.163.com/#/album?id=412049917",
     "netease_id": "412049917",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/aktual-they-dont-love-us-deluxe/",
@@ -6464,7 +5285,8 @@
     "netease_url": "https://music.163.com/#/album?id=617343923",
     "netease_id": "617343923",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/royal-priesthood-something-for-your-troubles/",
@@ -6552,7 +5374,8 @@
     "netease_url": "https://music.163.com/#/album?id=415965359",
     "netease_id": "415965359",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/shill-macc-retro-rock-up-4-limited-edition/",
@@ -6624,7 +5447,8 @@
     "netease_url": "https://music.163.com/#/album?id=516304358",
     "netease_id": "516304358",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/ak-9ine-more-work/",
@@ -6688,7 +5512,8 @@
     "netease_url": "https://music.163.com/#/album?id=616540272",
     "netease_id": "616540272",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/jazzy-lion-man-4-eggnog/",
@@ -6840,7 +5665,8 @@
     "netease_url": "https://music.163.com/#/album?id=617490024",
     "netease_id": "617490024",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/chris-jamal-drugs-stocks-and-parlays/",
@@ -6944,7 +5770,8 @@
     "netease_url": "https://music.163.com/#/album?id=617114818",
     "netease_id": "617114818",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/dear-derrick-lucky-lucifer/",
@@ -7024,587 +5851,8 @@
     "netease_url": "https://music.163.com/#/album?id=415858368",
     "netease_id": "415858368",
     "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/26/feloni19-duppy-dont-sleep/",
-    "title": "Feloni19 - Duppy Don’t Sleep",
-    "artist": "Feloni19",
-    "url": "https://hiphopa.net/2026/12/26/feloni19-duppy-dont-sleep/",
-    "source": "HipHopa",
-    "published_at": "2026-12-26T13:41:37+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/08372d19ea83092c138bd28e21e3f350/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Feloni19 – Duppy Don’t Sleep",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Feloni19",
-      "featuring": "Popcaan, Tommy Lee Sparta etc…",
-      "duration": "00:35:42"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Feloni19 – Mr. Don’t Sleep"
-      },
-      {
-        "type": "track",
-        "text": "02. Feloni19 – Burn"
-      },
-      {
-        "type": "track",
-        "text": "03. Feloni19 – Money On My Brain (feat. Tommy Lee Sparta)"
-      },
-      {
-        "type": "track",
-        "text": "04. Feloni19 – Yellow Diamonds"
-      },
-      {
-        "type": "track",
-        "text": "05. Feloni19 – Richer"
-      },
-      {
-        "type": "track",
-        "text": "06. Feloni19 – Radar"
-      },
-      {
-        "type": "track",
-        "text": "07. Feloni19 – Shadows"
-      },
-      {
-        "type": "track",
-        "text": "08. Feloni19 – Chant (feat. Valiant)"
-      },
-      {
-        "type": "track",
-        "text": "09. Feloni19 & Popcaan – Big Dreams"
-      },
-      {
-        "type": "track",
-        "text": "10. Feloni19 – Rolex"
-      },
-      {
-        "type": "track",
-        "text": "11. Feloni19 – Rich Tears"
-      },
-      {
-        "type": "track",
-        "text": "12. Feloni19 – Contract Killa"
-      },
-      {
-        "type": "track",
-        "text": "13. Feloni19 – Change Me Eye"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/4sduACnaf788QpXktCjSdy",
-    "spotify_id": "4sduACnaf788QpXktCjSdy",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=411633972",
-    "netease_id": "411633972",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/26/tony-santana-painkiller/",
-    "title": "Tony Santana - PAINKILLER",
-    "artist": "Tony Santana",
-    "url": "https://hiphopa.net/2026/12/26/tony-santana-painkiller/",
-    "source": "HipHopa",
-    "published_at": "2026-12-26T13:38:19+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/9a2e2d5bd04e0585d8b37b1991e2d1e6/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Tony Santana – PAINKILLER",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Tony Santana",
-      "duration": "00:38:20"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Tony Santana – VSOP"
-      },
-      {
-        "type": "track",
-        "text": "02. Tony Santana & Avenuepluggg – КОРРИДА"
-      },
-      {
-        "type": "track",
-        "text": "03. Tony Santana – UNCHARTED"
-      },
-      {
-        "type": "track",
-        "text": "04. Tony Santana – RAT RACE"
-      },
-      {
-        "type": "track",
-        "text": "05. Tony Santana – 5 AM"
-      },
-      {
-        "type": "track",
-        "text": "06. Tony Santana & EAST MULA SANTANA – MOB"
-      },
-      {
-        "type": "track",
-        "text": "07. Tony Santana – OUTSIDE II"
-      },
-      {
-        "type": "track",
-        "text": "08. Tony Santana – PAINKILLER"
-      },
-      {
-        "type": "track",
-        "text": "09. Tony Santana – ПОРЯДОК"
-      },
-      {
-        "type": "track",
-        "text": "10. Tony Santana – EGO"
-      },
-      {
-        "type": "track",
-        "text": "11. Tony Santana & Brick Bazuka – НСМ"
-      },
-      {
-        "type": "track",
-        "text": "12. Tony Santana – STREET"
-      },
-      {
-        "type": "track",
-        "text": "13. Tony Santana – WAVES"
-      },
-      {
-        "type": "track",
-        "text": "14. Tony Santana – RAP"
-      },
-      {
-        "type": "track",
-        "text": "15. Tony Santana & FRIENDLY THUG 52 NGG – MALOY"
-      },
-      {
-        "type": "track",
-        "text": "16. Tony Santana – ZAGON"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=617641822",
-    "netease_id": "617641822",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/26/lokimitdermaske-doktor-mit-der-maske/",
-    "title": "LOKIMITDERMASKE - DOKTOR MIT DER MASKE",
-    "artist": "LOKIMITDERMASKE",
-    "url": "https://hiphopa.net/2026/12/26/lokimitdermaske-doktor-mit-der-maske/",
-    "source": "HipHopa",
-    "published_at": "2026-12-26T13:36:49+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/27dc89bc022b0e5edcd718197ddad38a/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "LOKIMITDERMASKE – DOKTOR MIT DER MASKE",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "LOKIMITDERMASKE",
-      "duration": "00:27:06"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. LOKIMITDERMASKE – Sextherapie"
-      },
-      {
-        "type": "track",
-        "text": "02. LOKIMITDERMASKE – Nachtisch"
-      },
-      {
-        "type": "track",
-        "text": "03. LOKIMITDERMASKE – Kanacks und Deutsche"
-      },
-      {
-        "type": "track",
-        "text": "04. LOKIMITDERMASKE – Aperol Spritz"
-      },
-      {
-        "type": "track",
-        "text": "05. LOKIMITDERMASKE – Fußfetischist"
-      },
-      {
-        "type": "track",
-        "text": "06. LOKIMITDERMASKE – Packung Gummis"
-      },
-      {
-        "type": "track",
-        "text": "07. LOKIMITDERMASKE – Alarmstufe Rot"
-      },
-      {
-        "type": "track",
-        "text": "08. LOKIMITDERMASKE – Berliner Clubkultur"
-      },
-      {
-        "type": "track",
-        "text": "09. LOKIMITDERMASKE – Bitches ohne Limit"
-      },
-      {
-        "type": "track",
-        "text": "10. LOKIMITDERMASKE – Jägermeister"
-      },
-      {
-        "type": "track",
-        "text": "11. LOKIMITDERMASKE – 20 Uhr"
-      },
-      {
-        "type": "track",
-        "text": "12. LOKIMITDERMASKE – Spätschicht"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/1p86gsVwZ8AvxJEHEodaUN",
-    "spotify_id": "1p86gsVwZ8AvxJEHEodaUN",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=394847921",
-    "netease_id": "394847921",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/26/mc-bomber-x-mc-kneipenkrieger-ernstfall/",
-    "title": "MC Bomber x MC Kneipenkrieger - Ernstfall",
-    "artist": "MC Bomber x MC Kneipenkrieger",
-    "url": "https://hiphopa.net/2026/12/26/mc-bomber-x-mc-kneipenkrieger-ernstfall/",
-    "source": "HipHopa",
-    "published_at": "2026-12-26T13:35:22+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/f1bf671924973f80353382a752b96b17/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "MC Bomber x MC Kneipenkrieger – Ernstfall",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "MC Bomber x MC Kneipenkrieger",
-      "duration": "00:13:47"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. MC Bomber x MC Kneipenkrieger – Ernstfall"
-      },
-      {
-        "type": "track",
-        "text": "02. MC Bomber x MC Kneipenkrieger – Rocknroller"
-      },
-      {
-        "type": "track",
-        "text": "03. MC Bomber x MC Kneipenkrieger – Rinn in Kopp"
-      },
-      {
-        "type": "track",
-        "text": "04. MC Bomber x MC Kneipenkrieger – Freizeitkämpfer"
-      },
-      {
-        "type": "track",
-        "text": "05. MC Bomber x MC Kneipenkrieger – Widerstand"
-      },
-      {
-        "type": "track",
-        "text": "06. MC Bomber x MC Kneipenkrieger – Gammler mit Grips"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/2Se3dQlSJ8g9JwoeLLpKJ3",
-    "spotify_id": "2Se3dQlSJ8g9JwoeLLpKJ3",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=412220002",
-    "netease_id": "412220002",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/26/erzin-radikal/",
-    "title": "Erzin - Radikal",
-    "artist": "Erzin",
-    "url": "https://hiphopa.net/2026/12/26/erzin-radikal/",
-    "source": "HipHopa",
-    "published_at": "2026-12-26T13:33:58+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/6bb91b1d0a0d7b181993012dff00c4fe/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Erzin – Radikal",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Erzin",
-      "duration": "00:19:01"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Erzin – Radikal 1972"
-      },
-      {
-        "type": "track",
-        "text": "02. Erzin – Schlimmer Finger"
-      },
-      {
-        "type": "track",
-        "text": "03. Erzin & Dahabflex – Deutsche Partisanen"
-      },
-      {
-        "type": "track",
-        "text": "04. Erzin, Dahabflex & Union 1850 – Martin S."
-      },
-      {
-        "type": "track",
-        "text": "05. Erzin & PTK – No Go Area"
-      },
-      {
-        "type": "track",
-        "text": "06. Erzin & Crystal F – Backrooms"
-      },
-      {
-        "type": "track",
-        "text": "07. Erzin, Dietrich, YGT & 42 – Schwarz"
-      },
-      {
-        "type": "track",
-        "text": "08. Erzin – Follow Your Leader"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/3FoWlOTKN0myNCca7O5skp",
-    "spotify_id": "3FoWlOTKN0myNCca7O5skp",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=401216959",
-    "netease_id": "401216959",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/26/mauvais-djo-lundertaker-deluxe/",
-    "title": "Mauvais Djo - L’undertaker (Deluxe)",
-    "artist": "Mauvais Djo",
-    "url": "https://hiphopa.net/2026/12/26/mauvais-djo-lundertaker-deluxe/",
-    "source": "HipHopa",
-    "published_at": "2026-12-26T13:32:39+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/10b71b178c844d63099064213b9a9fbb/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Deluxe",
-    "tags": [
-      "Deluxe"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Mauvais Djo – L’undertaker (Deluxe)",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Mauvais Djo",
-      "duration": "00:46:16"
-    },
-    "tracklist": [
-      {
-        "type": "section",
-        "text": "CD1",
-        "text_zh": "CD 1"
-      },
-      {
-        "type": "track",
-        "text": "01. Mauvais Djo – Every Day"
-      },
-      {
-        "type": "track",
-        "text": "02. Mauvais Djo – Elena"
-      },
-      {
-        "type": "track",
-        "text": "03. Mauvais Djo – Usman (feat. Kokosvoice)"
-      },
-      {
-        "type": "track",
-        "text": "04. Mauvais Djo – Comme une abeille"
-      },
-      {
-        "type": "track",
-        "text": "05. Mauvais Djo – Pilé"
-      },
-      {
-        "type": "track",
-        "text": "06. Mauvais Djo – Maladie"
-      },
-      {
-        "type": "section",
-        "text": "CD2",
-        "text_zh": "CD 2"
-      },
-      {
-        "type": "track",
-        "text": "01. Mauvais Djo – KK Yo"
-      },
-      {
-        "type": "track",
-        "text": "02. Mauvais Djo – Louis"
-      },
-      {
-        "type": "track",
-        "text": "03. Mauvais Djo & Chily – Ah Dje Dje"
-      },
-      {
-        "type": "track",
-        "text": "04. Mauvais Djo – Big Ass"
-      },
-      {
-        "type": "track",
-        "text": "05. Mauvais Djo – Mamase"
-      },
-      {
-        "type": "track",
-        "text": "06. Mauvais Djo – 12"
-      },
-      {
-        "type": "track",
-        "text": "07. Mauvais Djo, Armageddon & Anderson – Bandela"
-      },
-      {
-        "type": "track",
-        "text": "08. Mauvais Djo – Dingari"
-      },
-      {
-        "type": "track",
-        "text": "09. Mauvais Djo – Wagyu"
-      },
-      {
-        "type": "track",
-        "text": "10. Mauvais Djo – 4"
-      },
-      {
-        "type": "track",
-        "text": "11. Mauvais Djo & iDS – Papa Noël (4 Pt. 2)"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/3uJXPzUaPBIxyZgn8suLD2",
-    "spotify_id": "3uJXPzUaPBIxyZgn8suLD2",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=617498234",
-    "netease_id": "617498234",
-    "netease_checked": true,
-    "overseas_reviews_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/26/gazo-x-freeze-corleone-code-noir/",
-    "title": "Gazo x Freeze Corleone - CODE NOIR",
-    "artist": "Gazo x Freeze Corleone",
-    "url": "https://hiphopa.net/2026/12/26/gazo-x-freeze-corleone-code-noir/",
-    "source": "HipHopa",
-    "published_at": "2026-12-26T13:30:21+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/c0a95ff1d9db9b976d1925055c710e6c/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Gazo x Freeze Corleone – CODE NOIR",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Gazo x Freeze Corleone",
-      "duration": "00:31:02"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Gazo x Freeze Corleone – NWORD"
-      },
-      {
-        "type": "track",
-        "text": "02. Gazo x Freeze Corleone – FDP"
-      },
-      {
-        "type": "track",
-        "text": "03. Gazo x Freeze Corleone – PALANTIR"
-      },
-      {
-        "type": "track",
-        "text": "04. Gazo x Freeze Corleone – COMME UN PAUVRE"
-      },
-      {
-        "type": "track",
-        "text": "05. Gazo x Freeze Corleone – BURALISTE"
-      },
-      {
-        "type": "track",
-        "text": "06. Gazo x Freeze Corleone – WARZONE"
-      },
-      {
-        "type": "track",
-        "text": "07. Gazo x Freeze Corleone – PÔLE SUD"
-      },
-      {
-        "type": "track",
-        "text": "08. Gazo x Freeze Corleone – PREMIÈRE PRESSE"
-      },
-      {
-        "type": "track",
-        "text": "09. Gazo x Freeze Corleone – AVALANCHE"
-      },
-      {
-        "type": "track",
-        "text": "10. Gazo x Freeze Corleone – SELECT"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/2b3OF4HMvEiRPna1wIhEro",
-    "spotify_id": "2b3OF4HMvEiRPna1wIhEro",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "cover_checked": true,
-    "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://respecta.is/albums/144087-hot-boy-turk-christmas-thuggin.html",
@@ -7676,7 +5924,8 @@
     "netease_id": "616955660",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/the-alchemist-museum-of-sound/",
@@ -7760,7 +6009,8 @@
         "content_zh": "这些都是他用 ASR-10 做出老 beat。从鼓点的摇摆感和音色就能听出来。这家伙绝对是个传奇，基本上拥有三种不同的风格，而且是全世界最会挖采样的人。"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/local-astronauts-syzygy-vol-1/",
@@ -7852,7 +6102,8 @@
     "netease_id": "617371830",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/tezzus-x-dj-drama-the-resurrection-2/",
@@ -7936,7 +6187,8 @@
         "content_zh": "duties 这小子真是个好学生，我很喜欢他听歌时总爱打听制作人的态度"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/tana-fg5/",
@@ -7999,7 +6251,8 @@
         "content_zh": "dave blunts 的左口袋，slayr 的右口袋😭🔥🔥"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/lil-flip-fan-appreciation/",
@@ -8091,7 +6344,8 @@
     "netease_id": "616312837",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/yg-hootie-x-jay-worthy-of-lndn-drgs-seance/",
@@ -8158,7 +6412,8 @@
     "netease_id": "416111862",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/sada-baby-eight-brazy-nites/",
@@ -8240,7 +6495,8 @@
         "content_zh": "SADA BABY 真的进入状态了，一首接一首地输出狠货 💪💪💪🔥🔥🔥"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/sha-hef-x-nicholas-craven-shark-tank-2/",
@@ -8340,7 +6596,8 @@
     "netease_id": "407394621",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/sonnyjim-x-rillflyninja-heavy-marinara/",
@@ -8420,7 +6677,8 @@
     "netease_id": "407030997",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "UK"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/mr-green-holiday-special-extravaganza-shalom-vs-santa/",
@@ -8488,7 +6746,8 @@
     "netease_id": "617144165",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/448-brad-x-38-spesh-stuck-in-traffic/",
@@ -8556,7 +6815,8 @@
     "netease_id": "414353068",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/slimesito-slimester/",
@@ -8644,7 +6904,8 @@
         "content_zh": "你在 Dolan 的伴奏里展现的那个 groove 就是你独特的标志，没人能做出这味道。"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/drego-the-red-print-2-2/",
@@ -8764,7 +7025,8 @@
         "content_zh": "Veeze 在这首 beat 上绝对能杀疯 😂"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/2sdxrt3all-2s-takeover/",
@@ -8884,7 +7146,8 @@
         "content_zh": "这小子把 DIRTBALL 那种脏痞 flow 给带回来了，这回玩真的了。"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/flee-h4ppy-bd4y-flee/",
@@ -8971,7 +7234,8 @@
     "netease_id": "617189647",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://respecta.is/albums/144084-aj-snow-mr-2-seater.html",
@@ -9042,7 +7306,8 @@
     "netease_url": "https://music.163.com/#/album?id=414572296",
     "netease_id": "414572296",
     "netease_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/lloyd-banks-money-in-the-bank-pt-6/",
@@ -9145,7 +7410,8 @@
     "netease_url": "https://music.163.com/#/album?id=616534540",
     "netease_id": "616534540",
     "netease_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/yfn-lucci-everything-i-said-i-am-everything-she-said-she-is/",
@@ -9303,7 +7569,8 @@
     "netease_id": "616358747",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/fredo-bang-fredo-badazz/",
@@ -9363,7 +7630,8 @@
     "netease_id": "414828689",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/yungeen-ace-the-last-one/",
@@ -9466,7 +7734,8 @@
     "netease_id": "409530338",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/pardison-fontaine-here-damn/",
@@ -9550,7 +7819,8 @@
     "netease_id": "416261237",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/don-trip-roosevelt/",
@@ -9645,7 +7915,8 @@
     "netease_id": "414955637",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/bishop-lamont-the-night-before-christmas-when-that-crazy-sht-happened/",
@@ -9717,7 +7988,8 @@
     "netease_url": "https://music.163.com/#/album?id=414602833",
     "netease_id": "414602833",
     "netease_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/j-dawg-hollygrove-hero/",
@@ -9809,120 +8081,8 @@
     "netease_id": "413143522",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/24/alkpote-sodome-gomorrhe/",
-    "title": "Alkpote - Sodome & Gomorrhe",
-    "artist": "Alkpote",
-    "url": "https://hiphopa.net/2026/12/24/alkpote-sodome-gomorrhe/",
-    "source": "HipHopa",
-    "published_at": "2026-12-24T12:09:49+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/414bc408348fd5dd0b8298d369592a9d/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Alkpote – Sodome & Gomorrhe",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Alkpote",
-      "duration": "00:53:31"
-    },
-    "tracklist": [
-      {
-        "type": "section",
-        "text": "CD1",
-        "text_zh": "CD 1"
-      },
-      {
-        "type": "track",
-        "text": "01. Alkpote – Introduction"
-      },
-      {
-        "type": "track",
-        "text": "02. Alkpote – Wang Yu"
-      },
-      {
-        "type": "track",
-        "text": "03. Alkpote – Guggenheim"
-      },
-      {
-        "type": "track",
-        "text": "04. Alkpote – Le rustre"
-      },
-      {
-        "type": "track",
-        "text": "05. Alkpote – Occasion"
-      },
-      {
-        "type": "track",
-        "text": "06. Alkpote – Dernier souffle"
-      },
-      {
-        "type": "track",
-        "text": "07. Alkpote – Temps additionnel"
-      },
-      {
-        "type": "track",
-        "text": "08. Alkpote – Constantin"
-      },
-      {
-        "type": "track",
-        "text": "09. Alkpote – Pêle-Mêle"
-      },
-      {
-        "type": "section",
-        "text": "CD2",
-        "text_zh": "CD 2"
-      },
-      {
-        "type": "track",
-        "text": "01. Alkpote, Vladimir Cauchemar – Guerre moderne"
-      },
-      {
-        "type": "track",
-        "text": "02. Alkpote, Ouss Wayne – Avatar Aang"
-      },
-      {
-        "type": "track",
-        "text": "03. Alkpote, Kodes – Confiance"
-      },
-      {
-        "type": "track",
-        "text": "04. Alkpote, Tmax – Dracula"
-      },
-      {
-        "type": "track",
-        "text": "05. Alkpote, Infinit’ – Damoclès"
-      },
-      {
-        "type": "track",
-        "text": "06. Alkpote, Rich The Kid – Fins stratèges"
-      },
-      {
-        "type": "track",
-        "text": "08. Alkpote, J Lord – Corps à corps"
-      },
-      {
-        "type": "track",
-        "text": "09. Alkpote, Veust, Maleekith – Polystyrène"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/3GTQLyetjpaUaIYa0Q3Y0d",
-    "spotify_id": "3GTQLyetjpaUaIYa0Q3Y0d",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "netease_url": "https://music.163.com/#/album?id=416257165",
-    "netease_id": "416257165",
-    "netease_checked": true,
-    "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/jeezy-x-metro-boomin-abominable/",
@@ -10013,7 +8173,8 @@
         "content_zh": "总算有人说出了我多年来的心里话！Recession 绝对是他无可争议的最佳专辑"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/death-row-records-oh-christmas-trees/",
@@ -10097,7 +8258,8 @@
     "spotify_checked": true,
     "spotify_api_checked": true,
     "netease_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/jeremih-jeremih-the-5-senses-of-rhythm/",
@@ -10189,114 +8351,8 @@
         "content_zh": "为什么这首歌火不起来？这绝对他所有专辑里最炸的狠货！！！"
       }
     ],
-    "cover_checked": true
-  },
-  {
-    "id": "https://hiphopa.net/2026/12/24/vybz-kartel-the-sun/",
-    "title": "Vybz Kartel - The Sun",
-    "artist": "Vybz Kartel",
-    "url": "https://hiphopa.net/2026/12/24/vybz-kartel-the-sun/",
-    "source": "HipHopa",
-    "published_at": "2026-12-24T12:05:49+00:00",
-    "summary": "新发行专辑 · 2026年",
-    "image": "https://cdn-images.dzcdn.net/images/cover/d7f9d7d8310e14b981e8b1332dba9abe/1000x1000-000000-80-0-0.jpg",
-    "image_type": "cover",
-    "release_type": "Album",
-    "tags": [
-      "Album"
-    ],
-    "category": "releases",
-    "release_details": {
-      "name": "Vybz Kartel – The Sun",
-      "genre": "Rap | Hip-Hop",
-      "year": "2026",
-      "artist": "Vybz Kartel",
-      "featuring": "Fixaveli, Likkle Vybz etc…",
-      "duration": "00:46:34"
-    },
-    "tracklist": [
-      {
-        "type": "track",
-        "text": "01. Vybz Kartel – The Sun"
-      },
-      {
-        "type": "track",
-        "text": "02. Vybz Kartel – Winning"
-      },
-      {
-        "type": "track",
-        "text": "03. Vybz Kartel – Rich Lifestyle"
-      },
-      {
-        "type": "track",
-        "text": "04. Vybz Kartel – Hard Work"
-      },
-      {
-        "type": "track",
-        "text": "05. Vybz Kartel & Fixaveli – Zelle"
-      },
-      {
-        "type": "track",
-        "text": "06. Vybz Kartel & Likkle Addi – Trip To The Moon"
-      },
-      {
-        "type": "track",
-        "text": "07. Vybz Kartel & Likkle Vybz – Every Season"
-      },
-      {
-        "type": "track",
-        "text": "08. Vybz Kartel – Wild Horse"
-      },
-      {
-        "type": "track",
-        "text": "09. Vybz Kartel – You’re Important"
-      },
-      {
-        "type": "track",
-        "text": "10. Vybz Kartel – Sign Up"
-      },
-      {
-        "type": "track",
-        "text": "11. Vybz Kartel – Hold It With You"
-      },
-      {
-        "type": "track",
-        "text": "12. Vybz Kartel & Pablo YG – Live It Up"
-      },
-      {
-        "type": "track",
-        "text": "13. Vybz Kartel – They Surrender"
-      },
-      {
-        "type": "track",
-        "text": "14. Vybz Kartel – Spouse"
-      },
-      {
-        "type": "track",
-        "text": "15. Vybz Kartel – Pray To God"
-      },
-      {
-        "type": "track",
-        "text": "16. Vybz Kartel & Jafrass – I Don’t Wanna Go"
-      }
-    ],
-    "detail_fetched": true,
-    "spotify_url": "https://open.spotify.com/album/2cBNHFQqBjSUYB9pwQ2taU",
-    "spotify_id": "2cBNHFQqBjSUYB9pwQ2taU",
-    "spotify_checked": true,
-    "spotify_api_checked": true,
-    "overseas_reviews_checked": true,
-    "fan_reviews": [
-      {
-        "author": "Yaadman876NYC",
-        "content": "As a Gaza man my expectations were really low, but I was surprised by the production. Better album than god and time",
-        "likes": 31,
-        "source": "YouTube",
-        "content_zh": "作为一个加沙人，我本来对这张专辑期待不高，但制作水准确实惊艳到我了。比《god and time》还要好听"
-      }
-    ],
-    "netease_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/big30-for-entertainment-purposes-only/",
@@ -10360,7 +8416,8 @@
     "netease_id": "410755851",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/2dead-boyz-meechy-darko-x-zombie-juice-no1livesforever/",
@@ -10468,7 +8525,8 @@
         "content_zh": "操操操！这个 beat 搭配 Meech，简直绝了。太炸了"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/24/the-underachievers-issa-gold-x-akthesavior-the-lords-of-flatbush-4/",
@@ -10556,7 +8614,8 @@
         "content_zh": "“elevated but you know that i be flexin”这句话完美概括了整张EP。这真是一张炸裂的作品，比《Indigoism》强多了。"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/kurupt-x-hus-kingpin-kingpins-theory/",
@@ -10676,7 +8735,8 @@
       }
     ],
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/troy-ave-white-christmas-14/",
@@ -10760,7 +8820,8 @@
       }
     ],
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/black-soprano-family-bf-cypher/",
@@ -10817,7 +8878,8 @@
     "spotify_api_checked": true,
     "overseas_reviews_checked": true,
     "netease_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/akthesavior-beneath-the-surface/",
@@ -10892,7 +8954,8 @@
     "netease_id": "413829191",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/kurious-x-cut-beetlez-monkeyman-2/",
@@ -11004,7 +9067,8 @@
       }
     ],
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/cambatta-x-nino-bless-3rd-floor-apt1a-the-house-that-abandoned-itself/",
@@ -11108,7 +9172,8 @@
       }
     ],
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/lil-wayne-tha-block-is-hot/",
@@ -11221,7 +9286,8 @@
       }
     ],
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/t-i-us-or-else-letter-to-the-system/",
@@ -11333,7 +9399,8 @@
       }
     ],
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/juicy-j-hustle-till-i-die/",
@@ -11465,7 +9532,8 @@
       }
     ],
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/chance-the-rapper-gloria-in-excelsis-deo/",
@@ -11537,7 +9605,8 @@
       }
     ],
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/on-the-radar-x-elcalvador-on-the-radar-christmas-cypher-2026-edition/",
@@ -11661,7 +9730,8 @@
       }
     ],
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/jim-jones-a-dipset-christmas/",
@@ -11753,7 +9823,8 @@
       }
     ],
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/the-lox-filthy-americaits-beautiful/",
@@ -11853,7 +9924,8 @@
       }
     ],
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/planet-asia-egyptian-merchandise/",
@@ -11953,7 +10025,8 @@
       }
     ],
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/the-lords-of-the-underground-when-the-smoke-clears/",
@@ -12067,7 +10140,8 @@
       }
     ],
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/coolio-the-very-best/",
@@ -12188,7 +10262,8 @@
     "spotify_checked": true,
     "spotify_api_checked": true,
     "netease_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/boosie-badazz-x-kt-blingz-badazz-afrobeat/",
@@ -12290,7 +10365,8 @@
     "spotify_id": "1HzeHaTlU5fY7YfjSPcpf8",
     "spotify_api_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/trick-daddy-back-by-thug-demand/",
@@ -12401,7 +10477,8 @@
     "spotify_id": "5f9VbdZXw9dJYVaLCHu00m",
     "spotify_api_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://hiphopa.net/2026/12/23/slum-village-fan-tas-tic-vol-2-2023-remastered/",
@@ -12523,7 +10600,81 @@
     "spotify_id": "1EykgOV8vI7Ta7ZncEHZzT",
     "spotify_api_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
+  },
+  {
+    "id": "https://music.apple.com/us/album/%E8%A2%AB%E6%95%91%E8%B4%96/6847020271",
+    "title": "Psy.P - 被救贖",
+    "artist": "Psy.P",
+    "url": "https://music.apple.com/us/album/%E8%A2%AB%E6%95%91%E8%B4%96/6847020271",
+    "source": "Apple Music CN",
+    "published_at": "2026-12-18T08:00:00+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b7/c1/2a/b7c12a1f-fbdf-dfee-7dbc-d407b8475b5a/193017219517.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "cover_checked": true,
+    "release_type": "Album",
+    "tags": [
+      "Album",
+      "中文说唱"
+    ],
+    "category": "releases",
+    "artist_region": "CN",
+    "release_details": {
+      "name": "Psy.P - 被救贖",
+      "genre": "Chinese Hip-Hop",
+      "year": "2026",
+      "artist": "Psy.P",
+      "label": "PSYLIFE Vision"
+    },
+    "detail_fetched": true,
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Intro Who Am I"
+      },
+      {
+        "type": "track",
+        "text": "02. Is This Growing Up?"
+      },
+      {
+        "type": "track",
+        "text": "03. Always"
+      },
+      {
+        "type": "track",
+        "text": "04. 32 Freestyle"
+      },
+      {
+        "type": "track",
+        "text": "05. Just Begin"
+      },
+      {
+        "type": "track",
+        "text": "06. Me&Her"
+      },
+      {
+        "type": "track",
+        "text": "07. Lost Myself"
+      },
+      {
+        "type": "track",
+        "text": "08. Moon Memory (feat. KnowKnow)"
+      },
+      {
+        "type": "track",
+        "text": "09. Messy"
+      },
+      {
+        "type": "track",
+        "text": "10. The Last Time"
+      },
+      {
+        "type": "track",
+        "text": "11. Let It Out"
+      }
+    ]
   },
   {
     "id": "https://respecta.is/albums/128183-kokane-westcoast-stone-finger-roll-music-for-the-soul.html",
@@ -12651,7 +10802,8 @@
         "content_zh": "刚订了一张 CD！！！很喜欢新专辑里放出的这些视频！"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://respecta.is/albums/121676-j-cole-4-your-eyez-only-10th-anniversary-edition.html",
@@ -12772,7 +10924,8 @@
         "content_zh": "还有谁哭了？听着这样的杰作，这没什么好丢脸的。"
       }
     ],
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://respecta.is/albums/118488-chance-the-rapper-coloring-book-10-year-anniversary-deluxe.html",
@@ -12884,7 +11037,8 @@
     "netease_id": "413658345",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://respecta.is/albums/142826-d12-d12-forever-vol-1-deluxe.html",
@@ -13016,7 +11170,8 @@
     "netease_id": "409787859",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://respecta.is/albums/27331-queen-latifah-all-hail-the-queen-deluxe.html",
@@ -13124,7 +11279,8 @@
     "netease_id": "400355855",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "artist_region": "US"
   },
   {
     "id": "https://respecta.is/albums/124947-dj-jazzy-jeff-the-fresh-prince-hes-the-dj-im-the-rapper-expanded-edition.html",
@@ -13289,6 +11445,398 @@
     "netease_url": "https://music.163.com/#/album?id=245523",
     "netease_id": "245523",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "artist_region": "US"
+  },
+  {
+    "id": "https://music.apple.com/us/album/%E5%B9%B4%E8%BD%BB%E4%BA%BA%E7%9A%84%E4%B8%80%E7%94%9F/6839820696",
+    "title": "法老 Pharaoh - 年轻人的一生",
+    "artist": "法老 Pharaoh",
+    "url": "https://music.apple.com/us/album/%E5%B9%B4%E8%BD%BB%E4%BA%BA%E7%9A%84%E4%B8%80%E7%94%9F/6839820696",
+    "source": "Apple Music CN",
+    "published_at": "2026-11-30T08:00:00+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a2/57/1e/a2571ef8-852d-735f-b315-e948d28fc47c/cover.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "cover_checked": true,
+    "release_type": "Album",
+    "tags": [
+      "Album",
+      "中文说唱"
+    ],
+    "category": "releases",
+    "artist_region": "CN",
+    "release_details": {
+      "name": "法老 Pharaoh - 年轻人的一生",
+      "genre": "Alternative Rap",
+      "year": "2026",
+      "artist": "法老 Pharaoh",
+      "label": "BEIJING STAGE ART GROUPS（S.A.G）"
+    },
+    "detail_fetched": true
+  },
+  {
+    "id": "https://music.apple.com/us/album/%E4%BC%8A%E5%8A%9B%E7%89%B9/6809426907",
+    "title": "Psy.P - 伊力特",
+    "artist": "Psy.P",
+    "url": "https://music.apple.com/us/album/%E4%BC%8A%E5%8A%9B%E7%89%B9/6809426907",
+    "source": "Apple Music CN",
+    "published_at": "2026-09-13T07:00:00+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/66/85/ba/6685bac3-3123-8afb-628e-3efe7a5c6a2c/193017212945.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "cover_checked": true,
+    "release_type": "Album",
+    "tags": [
+      "Album",
+      "中文说唱"
+    ],
+    "category": "releases",
+    "artist_region": "CN",
+    "release_details": {
+      "name": "Psy.P - 伊力特",
+      "genre": "Chinese Hip-Hop",
+      "year": "2026",
+      "artist": "Psy.P",
+      "label": "PSYLIFE Vision"
+    },
+    "detail_fetched": true,
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Chrome Hearts Flex"
+      },
+      {
+        "type": "track",
+        "text": "02. BB"
+      },
+      {
+        "type": "track",
+        "text": "03. The Essence of a Hero"
+      },
+      {
+        "type": "track",
+        "text": "04. All by Me (feat. KnowKnow)"
+      },
+      {
+        "type": "track",
+        "text": "05. Vince Carter"
+      },
+      {
+        "type": "track",
+        "text": "06. Street Fighter (feat. DengDianGuo DDG)"
+      },
+      {
+        "type": "track",
+        "text": "07. Gentle Monster"
+      }
+    ]
+  },
+  {
+    "id": "https://music.apple.com/us/album/%E5%A4%AA%E7%83%AD%E7%88%B1-ep/6789059723",
+    "title": "Yitai Wang & AIR - 太热爱",
+    "artist": "Yitai Wang & AIR",
+    "url": "https://music.apple.com/us/album/%E5%A4%AA%E7%83%AD%E7%88%B1-ep/6789059723",
+    "source": "Apple Music CN",
+    "published_at": "2026-07-12T07:00:00+00:00",
+    "summary": "新发行 EP · 2026年",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f4/b0/ef/f4b0efda-743b-85b3-89e9-71719d4b2a83/26UMGIM91142.rgb.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "cover_checked": true,
+    "release_type": "EP",
+    "tags": [
+      "EP",
+      "中文说唱"
+    ],
+    "category": "releases",
+    "artist_region": "CN",
+    "release_details": {
+      "name": "Yitai Wang & AIR - 太热爱",
+      "genre": "Hip-Hop/Rap",
+      "year": "2026",
+      "artist": "Yitai Wang & AIR",
+      "label": "1520Vandal Music/Dream Music Group"
+    },
+    "detail_fetched": true
+  },
+  {
+    "id": "https://music.apple.com/us/album/%E5%AD%90%E5%BC%B9%E4%B8%8E%E8%8A%B1%E6%9C%9F-bullet-bloom/6797466085",
+    "title": "Capper & 周震南 - 子弹与花期 Bullet&Bloom",
+    "artist": "Capper & 周震南",
+    "url": "https://music.apple.com/us/album/%E5%AD%90%E5%BC%B9%E4%B8%8E%E8%8A%B1%E6%9C%9F-bullet-bloom/6797466085",
+    "source": "Apple Music CN",
+    "published_at": "2026-06-21T07:00:00+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d6/6f/fc/d66ffcdf-3525-0957-fdac-9830cbd39c0d/1200214756710.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "cover_checked": true,
+    "release_type": "Album",
+    "tags": [
+      "Album",
+      "中文说唱"
+    ],
+    "category": "releases",
+    "artist_region": "CN",
+    "release_details": {
+      "name": "Capper & 周震南 - 子弹与花期 Bullet&Bloom",
+      "genre": "Hip-Hop/Rap",
+      "year": "2026",
+      "artist": "Capper & 周震南",
+      "label": "Hangzhou Hu Tao Wang Guan Culture Media Co., Ltd. & Wajijiwa（Beijing）Culture Co., Ltd."
+    },
+    "detail_fetched": true,
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. 臭显摆: Bloody Show Off"
+      },
+      {
+        "type": "track",
+        "text": "02. 地头蛇: Flexing Lokal"
+      },
+      {
+        "type": "track",
+        "text": "03. 奢品先生: Sir Luxury"
+      },
+      {
+        "type": "track",
+        "text": "04. 冰糖爪: Diamond Ungues"
+      },
+      {
+        "type": "track",
+        "text": "05. 暮日流浪: Twilight Drifters"
+      },
+      {
+        "type": "track",
+        "text": "06. 阿普挫仑: Pain Killer"
+      },
+      {
+        "type": "track",
+        "text": "07. 镜中人: Mirror to me"
+      }
+    ]
+  },
+  {
+    "id": "https://music.apple.com/us/album/real-g/6769134770",
+    "title": "GAI周延 - REAL G",
+    "artist": "GAI周延",
+    "url": "https://music.apple.com/us/album/real-g/6769134770",
+    "source": "Apple Music CN",
+    "published_at": "2026-05-15T07:00:00+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/64/e4/11/64e411fc-5085-fd77-a9fb-f69aa797c067/4896016380252.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "cover_checked": true,
+    "release_type": "Album",
+    "tags": [
+      "Album",
+      "中文说唱"
+    ],
+    "category": "releases",
+    "artist_region": "CN",
+    "release_details": {
+      "name": "GAI周延 - REAL G",
+      "genre": "Hip-Hop/Rap",
+      "year": "2026",
+      "artist": "GAI周延",
+      "label": "种梦音乐"
+    },
+    "detail_fetched": true,
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Prelude"
+      },
+      {
+        "type": "track",
+        "text": "02. 宾士-Benz"
+      },
+      {
+        "type": "track",
+        "text": "03. 牌子货-Luxury"
+      },
+      {
+        "type": "track",
+        "text": "04. 冰红茶-Ice Tea"
+      },
+      {
+        "type": "track",
+        "text": "05. Interlude"
+      },
+      {
+        "type": "track",
+        "text": "06. 家和万事兴-Happy wife,Happy life"
+      },
+      {
+        "type": "track",
+        "text": "07. 钱-Power"
+      },
+      {
+        "type": "track",
+        "text": "08. 我的小芳- Sarah"
+      },
+      {
+        "type": "track",
+        "text": "09. Break"
+      },
+      {
+        "type": "track",
+        "text": "10. 赢-I always win"
+      },
+      {
+        "type": "track",
+        "text": "11. 我的哥-Bro Being Bro"
+      },
+      {
+        "type": "track",
+        "text": "12. 星梦-XingMeng"
+      },
+      {
+        "type": "track",
+        "text": "13. 华佗-Hua Tuo"
+      },
+      {
+        "type": "track",
+        "text": "14. 不换-Stay"
+      },
+      {
+        "type": "track",
+        "text": "15. 梦话-Murmur"
+      },
+      {
+        "type": "track",
+        "text": "16. 安安-Good Trip"
+      }
+    ]
+  },
+  {
+    "id": "https://music.apple.com/us/album/%E6%9C%80%E9%AB%98-ep/1880263837",
+    "title": "Higher Brothers - 最高",
+    "artist": "Higher Brothers",
+    "url": "https://music.apple.com/us/album/%E6%9C%80%E9%AB%98-ep/1880263837",
+    "source": "Apple Music CN",
+    "published_at": "2026-03-03T08:00:00+00:00",
+    "summary": "新发行 EP · 2026年",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6d/3a/96/6d3a9603-3172-3b33-bef6-04fc90662f07/193017200355.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "cover_checked": true,
+    "release_type": "EP",
+    "tags": [
+      "EP",
+      "中文说唱"
+    ],
+    "category": "releases",
+    "artist_region": "CN",
+    "release_details": {
+      "name": "Higher Brothers - 最高",
+      "genre": "Chinese Hip-Hop",
+      "year": "2026",
+      "artist": "Higher Brothers",
+      "label": "A Few Good Kids Records, MR.ENJOYDAMONEY, PSYLIFE Vision, Team Xie"
+    },
+    "detail_fetched": true,
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Highest"
+      },
+      {
+        "type": "track",
+        "text": "02. 1 On 1"
+      },
+      {
+        "type": "track",
+        "text": "03. Pop Out"
+      },
+      {
+        "type": "track",
+        "text": "04. How High Can We Reach"
+      }
+    ]
+  },
+  {
+    "id": "https://music.apple.com/us/album/%E5%85%A8%E5%AE%B6%E7%A6%8F-my-family-picture/1877193410",
+    "title": "功夫胖 Kungfu-Pen - 全家福 (My Family Picture)",
+    "artist": "功夫胖 Kungfu-Pen",
+    "url": "https://music.apple.com/us/album/%E5%85%A8%E5%AE%B6%E7%A6%8F-my-family-picture/1877193410",
+    "source": "Apple Music CN",
+    "published_at": "2026-02-26T08:00:00+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/42/6f/9a/426f9a35-e51a-2e1c-3881-2abb72b71770/4896016081593.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "cover_checked": true,
+    "release_type": "Album",
+    "tags": [
+      "Album",
+      "中文说唱"
+    ],
+    "category": "releases",
+    "artist_region": "CN",
+    "release_details": {
+      "name": "功夫胖 Kungfu-Pen - 全家福 (My Family Picture)",
+      "genre": "Hip-Hop/Rap",
+      "year": "2026",
+      "artist": "功夫胖 Kungfu-Pen",
+      "label": "Sup Music（萨谱音乐）"
+    },
+    "detail_fetched": true,
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. 游子吟 (Traveler's Poetry)"
+      },
+      {
+        "type": "track",
+        "text": "02. 三脚猫功夫 (Three Feet KungFu Cat)"
+      },
+      {
+        "type": "track",
+        "text": "03. 回家吧,孩子. (Go home, kid.)"
+      },
+      {
+        "type": "track",
+        "text": "04. 山歌王 (The KING Of Mountains)"
+      },
+      {
+        "type": "track",
+        "text": "05. 兜风 (Take a Ride)"
+      },
+      {
+        "type": "track",
+        "text": "06. 烟圈 (Smoke Ring)"
+      },
+      {
+        "type": "track",
+        "text": "07. 娭毑说 (Grandma's Words) [Skit.]"
+      },
+      {
+        "type": "track",
+        "text": "08. 玉兰 (Love In Three Lifetimes)"
+      },
+      {
+        "type": "track",
+        "text": "09. VINTAGE"
+      },
+      {
+        "type": "track",
+        "text": "10. 老兄 (Big Bro)"
+      },
+      {
+        "type": "track",
+        "text": "11. 孩子 (The Kid)"
+      },
+      {
+        "type": "track",
+        "text": "12. 全家福 (My Family Picture)"
+      },
+      {
+        "type": "track",
+        "text": "13. 天空之城 (My Laputa)"
+      },
+      {
+        "type": "track",
+        "text": "14. 终身自由 (Freedom In Our Lifetime) [Outro.]"
+      }
+    ]
   }
 ]
