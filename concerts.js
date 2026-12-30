@@ -324,7 +324,8 @@
       );
     }
 
-    const all = [...customConcerts, ...merged];
+    const now = new Date();
+    const all = [...customConcerts, ...merged].filter((c) => !isPastConcert(c, now));
     all.sort((a, b) => {
       if (a._pinned !== b._pinned) return a._pinned ? -1 : 1;
       const d = (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31');
@@ -332,6 +333,39 @@
       return b.popularity - a.popularity;
     });
     state.concerts = all;
+  }
+
+  function getLocalIsoDate(dt = new Date()) {
+    const y = dt.getFullYear();
+    const m = String(dt.getMonth() + 1).padStart(2, '0');
+    const d = String(dt.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function isPastConcert(concert, now = new Date()) {
+    const effDate = String(concert?.end_date || concert?.date || '').trim().slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(effDate)) return false;
+
+    const todayIso = getLocalIsoDate(now);
+    if (effDate < todayIso) return true;
+
+    if (effDate === todayIso && !concert?.end_date) {
+      const bj = String(concert?.beijing_time || '').match(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}):(\d{2})/);
+      if (bj) {
+        const startMs = Date.parse(`${bj[1]}T${bj[2]}:${bj[3]}:00+08:00`);
+        if (Number.isFinite(startMs) && now.getTime() > startMs + 3 * 3600 * 1000) {
+          return true;
+        }
+      } else if (/^\d{2}:\d{2}$/.test(concert?.time || '')) {
+        const [y, m, d] = effDate.split('-').map(Number);
+        const [hh, mm] = concert.time.split(':').map(Number);
+        const startMs = new Date(y, m - 1, d, hh, mm, 0).getTime();
+        if (Number.isFinite(startMs) && now.getTime() > startMs + 3 * 3600 * 1000) {
+          return true;
+        }
+      }
+    }
+    return false;
   }
 
   function statusClass(status) {
@@ -344,10 +378,11 @@
   function getFilteredConcerts() {
     const q = state.query.trim().toLowerCase();
     const today = new Date();
-    const d30 = new Date(today.getTime() + 30 * 86400000).toISOString().slice(0, 10);
-    const d90 = new Date(today.getTime() + 90 * 86400000).toISOString().slice(0, 10);
+    const d30 = getLocalIsoDate(new Date(today.getTime() + 30 * 86400000));
+    const d90 = getLocalIsoDate(new Date(today.getTime() + 90 * 86400000));
 
     return state.concerts.filter((c) => {
+      if (isPastConcert(c, today)) return false;
       if (state.onlySaved && !isSavedConcert(c)) return false;
       if (state.region !== 'all' && c.region !== state.region) return false;
       if (state.type !== 'all' && c.type !== state.type) return false;

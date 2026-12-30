@@ -1073,7 +1073,7 @@ def fetch_ticketmaster_uk_guide(today: date) -> list[dict[str, Any]]:
             continue
         if end_d and end_d < today.isoformat():
             continue
-        if not end_d and start_d < (today - timedelta(days=1)).isoformat():
+        if not end_d and start_d < today.isoformat():
             continue
 
         low = artist.lower()
@@ -1607,8 +1607,8 @@ def _dedupe_key(item: dict[str, Any]) -> str:
 
 
 def main() -> None:
-    today = datetime.now(timezone.utc).date()
-    cutoff = (today - timedelta(days=1)).isoformat()
+    today = datetime.now(timezone(timedelta(hours=8))).date()
+    cutoff = today.isoformat()
 
     existing_items: list[dict[str, Any]] = []
     if DATA_FILE.exists():
