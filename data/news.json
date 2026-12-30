@@ -1149,44 +1149,6 @@
     "editorial_mode": "distilled_v1"
   },
   {
-    "id": "https://www.xxlmag.com/?p=1091683",
-    "title": "Diddy 或将迎来 2027 年出狱的可能",
-    "url": "https://www.xxlmag.com/diddy-moves-closer-2027-prison-release/",
-    "source": "XXL Mag",
-    "published_at": "2026-12-29T19:58:13+00:00",
-    "summary": "相关法律日期经历多次变更，Diddy 距离可能的监禁释放时间更近一步。",
-    "image": "https://townsquare.media/site/812/files/2026/12/attachment-diddy-new-release-date.jpg?format=natural",
-    "content_blocks": [
-      {
-        "type": "heading",
-        "content": "刑期动态"
-      },
-      {
-        "type": "text",
-        "content": "相关法律日期已经历了十几次变更，Diddy 的案件进展使其距离 2027 年潜在的获释时间更近了一步。"
-      }
-    ],
-    "category": "news",
-    "tags": [
-      "资讯"
-    ],
-    "source_type": "media",
-    "image_type": "article",
-    "title_en": "Diddy Moves Closer to Potential Prison Release in 2027",
-    "summary_en": "tiero/iStock/Getty Images Plus/Megan Briggs/Getty Images",
-    "raw_en_blocks": [
-      {
-        "type": "text",
-        "content": "The date has changed over a dozen times."
-      },
-      {
-        "type": "text",
-        "content": "Continue reading…"
-      }
-    ],
-    "editorial_mode": "distilled_v1"
-  },
-  {
     "id": "https://www.revolt.tv/article/dont-owe-internet-transformation-rethink-end-of-year-glow-up",
     "title": "不必向互联网展示蜕变：反思年底的“焕新”文化",
     "url": "https://www.revolt.tv/article/dont-owe-internet-transformation-rethink-end-of-year-glow-up",
@@ -4887,6 +4849,72 @@
       {
         "type": "text",
         "content": "Foxx and Tyga’s participation in the Lockwood Elementary bike donation event was a part of Rasing Cane’s seventh annual holiday bike giveaway. With their help, the chicken tenders and fries supplier pulled off its largest giveaway to date, donating over 5,000 bikes across 30 markets nationwide."
+      }
+    ],
+    "editorial_mode": "distilled_v1"
+  },
+  {
+    "id": "https://www.xxlmag.com/?p=1091646",
+    "title": "Blueface 第五个孩子疑似出生，生母产子时其未在现场",
+    "url": "https://www.xxlmag.com/blueface-fifth-child-birth-absent-rela-coleman/",
+    "source": "XXL Mag",
+    "published_at": "2026-12-28T19:50:39+00:00",
+    "summary": "网名为 Rela 的女子近日产下一女，这可能是 Blueface 的第五个孩子，但这位身处牢狱或身兼争议的 rapper 及其母亲均未现身医院。",
+    "image": "https://townsquare.media/site/812/files/2026/12/attachment-blueface-rela-birth.jpg?format=natural",
+    "content_blocks": [
+      {
+        "type": "heading",
+        "content": "生产过程"
+      },
+      {
+        "type": "text",
+        "content": "12月26日周六，Rela Coleman 经历了长达18个多小时的分娩后迎来了她的女儿。她通过 Kick 直播平台记录了部分待产过程，从早晨9点左右在医院开播，到下午展示新生儿的身影。关于孩子的名字有不同说法，目前报道最多的是 Rela John'iqua Blue Porter。"
+      },
+      {
+        "type": "heading",
+        "content": "争议与背景"
+      },
+      {
+        "type": "text",
+        "content": "Rela 早在4月份因声称怀上 Blueface 的孩子而引发关注。当时 Blueface 在直播中播放了一通孕妇的语音留言，随后 Rela 公开并展示了孕检结果。尽管 Blueface 此前曾对亲子关系产生质疑，并暗示自己每月只能负担500美元的抚养费，但 Rela 表示无论男方是否参与，她都会独自抚养女儿。随着孕期推进，Blueface 的母亲 Karlissa Saffold 最初的支持态度也逐渐变得不再稳定。"
+      },
+      {
+        "type": "heading",
+        "content": "现有子女情况"
+      },
+      {
+        "type": "text",
+        "content": "如果亲子关系最终得到证实，这个新生儿将是 Blueface 的第五个孩子。他此前与 Jaidyn Alexis 育有两名子女（儿子 Javaughn 和女儿 Journey），与 Chrisean Rock 育有儿子 Chrisean Jr.（尽管他曾多次否认），以及与今年8月产子的 Nevaeh Akira 育有儿子 Johnathan Jamall Porter Jr."
+      }
+    ],
+    "category": "news",
+    "tags": [
+      "资讯"
+    ],
+    "source_type": "media",
+    "image_type": "article",
+    "title_en": "Blueface’s Alleged Fifth Child Born But He Wasn’t There For It",
+    "summary_en": "JC Olivera/Getty Images/rela-baybee/Kick",
+    "raw_en_blocks": [
+      {
+        "type": "text",
+        "content": "Blueface 's alleged fifth child has entered the world as a woman named Rela has given birth, though Blue nor his mother were by her side in the hospital."
+      },
+      {
+        "type": "text",
+        "content": "On Saturday (Dec. 26), Rela Coleman welcomed a baby girl after reportedly spending more than 18 hours in labor. She documented portions of her experience through multiple Kick livestreams, first going live around 9 a.m. PST to reveal she was at the hospital and in labor. She later returned to the platform that afternoon, where viewers caught glimpses of the newborn before the broadcast ended shortly ahead of the completion of her delivery. There are conflicting reports on the baby's name, though the most widely-reported name is Rela John'iqua Blue Porter."
+      },
+      {
+        "type": "text",
+        "content": "Rela first made headlines in April when she claimed Blueface had gotten her pregnant. The situation became public after the rapper played a voicemail from a woman claiming to be pregnant during a livestream. Rela subsequently came forward with her own pregnancy claims and shared what she presented as positive pregnancy results. Blueface, however, questioned the paternity and expressed reluctance about having another child, at one point suggesting he could only afford to pay $500 a month in child support."
+      },
+      {
+        "type": "text",
+        "content": "Throughout the pregnancy, Rela maintained that she intended to raise her daughter regardless of Blueface's involvement. His mother, Karlissa Saffold, initially appeared supportive of Rela, even speaking positively about her during livestreams. However, that support reportedly became less consistent as the pregnancy progressed."
+      },
+      {
+        "type": "text",
+        "content": "If paternity is established, the newborn would be Blueface's fifth child. He already shares two children, son Javaughn and daughter Journey, with Jaidyn Alexis, son Chrisean Jr. with Chrisean Rock (though he periodically denies paternity) and son Johnathan Jamall Porter Jr. with Nevaeh Akira, who gave birth in August."
       }
     ],
     "editorial_mode": "distilled_v1"
