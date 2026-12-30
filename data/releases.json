@@ -1,5 +1,1216 @@
 [
   {
+    "id": "https://hiphopa.net/2026/12/30/big-sad-1900-living-with-purpose/",
+    "title": "Big Sad 1900 - Living with Purpose",
+    "artist": "Big Sad 1900",
+    "url": "https://hiphopa.net/2026/12/30/big-sad-1900-living-with-purpose/",
+    "source": "HipHopa",
+    "published_at": "2026-12-30T17:03:21+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/7818600d5ab2ded18da4e135e9263cad/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Big Sad 1900 – Living with Purpose",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Big Sad 1900",
+      "duration": "00:13:05"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Big Sad 1900 – BOA"
+      },
+      {
+        "type": "track",
+        "text": "02. Big Sad 1900 – CAP SOUND"
+      },
+      {
+        "type": "track",
+        "text": "03. Big Sad 1900 – DOSE OFF"
+      },
+      {
+        "type": "track",
+        "text": "04. Big Sad 1900 – DAPPER DAN"
+      },
+      {
+        "type": "track",
+        "text": "05. Big Sad 1900 – BIG HOMIE"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_url": "https://open.spotify.com/album/1Nb1dxYzjxwsvml9J8lQfI",
+    "spotify_id": "1Nb1dxYzjxwsvml9J8lQfI",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=618410160",
+    "netease_id": "618410160",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/30/kahdami-mutiny/",
+    "title": "KA$HDAMI - MUTINY",
+    "artist": "KA$HDAMI",
+    "url": "https://hiphopa.net/2026/12/30/kahdami-mutiny/",
+    "source": "HipHopa",
+    "published_at": "2026-12-30T17:02:11+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-863-e1798650118956.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "KA$HDAMI – MUTINY",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "KA$HDAMI",
+      "featuring": "SOSMULA & Jasiah",
+      "duration": "00:11:23"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. KA$HDAMI – Paint Da City Red"
+      },
+      {
+        "type": "track",
+        "text": "02. KA$HDAMI – Shooting The Rock"
+      },
+      {
+        "type": "track",
+        "text": "03. KA$HDAMI – Been A Villain"
+      },
+      {
+        "type": "track",
+        "text": "04. KA$HDAMI, SOSMULA & Jasiah – Call The Reaper"
+      },
+      {
+        "type": "track",
+        "text": "05. KA$HDAMI – Digital Dash"
+      },
+      {
+        "type": "track",
+        "text": "06. KA$HDAMI – N.W.O."
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/30/andre-nickatina-x-equipto-bullet-symphony-horns-and-halos-3/",
+    "title": "Andre Nickatina x Equipto - Bullet Symphony Horns And Halos #3",
+    "artist": "Andre Nickatina x Equipto",
+    "url": "https://hiphopa.net/2026/12/30/andre-nickatina-x-equipto-bullet-symphony-horns-and-halos-3/",
+    "source": "HipHopa",
+    "published_at": "2026-12-30T16:59:51+00:00",
+    "summary": "经典回顾 · 2006年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/56c33ea9922b19350fda87ebcd580d70/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Andre Nickatina x Equipto – Bullet Symphony Horns And Halos #3",
+      "genre": "Rap | Hip-Hop",
+      "year": "2006",
+      "artist": "Andre Nickatina x Equipto",
+      "featuring": "Jacka, Shag Nasty",
+      "duration": "00:41:57"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Andre Nickatina x Equipto – A Peez Paradise"
+      },
+      {
+        "type": "track",
+        "text": "02. Andre Nickatina x Equipto – Ate Miles From The City Of Dope"
+      },
+      {
+        "type": "track",
+        "text": "03. Andre Nickatina x Equipto – Comb My Hair Like"
+      },
+      {
+        "type": "track",
+        "text": "04. Andre Nickatina x Equipto – Balla Race"
+      },
+      {
+        "type": "track",
+        "text": "05. Andre Nickatina x Equipto – Y-U-Smilin"
+      },
+      {
+        "type": "track",
+        "text": "06. Andre Nickatina x Equipto – Monday Like A Friday (feat. Jacka)"
+      },
+      {
+        "type": "track",
+        "text": "07. Andre Nickatina x Equipto – N-My World"
+      },
+      {
+        "type": "track",
+        "text": "08. Andre Nickatina x Equipto – Da Whip (feat. Shag Nasty)"
+      },
+      {
+        "type": "track",
+        "text": "09. Andre Nickatina x Equipto – Purrfect Storm"
+      },
+      {
+        "type": "track",
+        "text": "10. Andre Nickatina x Equipto – Oh God"
+      },
+      {
+        "type": "track",
+        "text": "11. Andre Nickatina x Equipto – Rap Candy Bars"
+      },
+      {
+        "type": "track",
+        "text": "12. Andre Nickatina x Equipto – Pieces Of A Broken Man"
+      },
+      {
+        "type": "track",
+        "text": "13. Andre Nickatina x Equipto – N Yo Eyes"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_url": "https://open.spotify.com/album/172VeoRV327ljAfzhw8DaF",
+    "spotify_id": "172VeoRV327ljAfzhw8DaF",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=75181461",
+    "netease_id": "75181461",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "jonathanstevens8753",
+        "content": "idk how this doesn't have millions of views ...... andre nickatina is wayy tooo underrated hes in my top 4 all time favorite rappers 💯",
+        "likes": 93,
+        "source": "YouTube",
+        "content_zh": "真纳闷这首歌怎么还没几百万播放……Andre Nickatina 实在太被低估了，他绝对是我心目中历代最喜欢的 Top 4 说唱歌手之一 💯"
+      },
+      {
+        "author": "isaaka4277",
+        "content": "Perfect duo. One more album is all I want. No two people can rap so well together as these cats.",
+        "likes": 88,
+        "source": "YouTube",
+        "content_zh": "绝配组合。我只求他们能再出一张专辑。没有人能像这两位老兄一样配合得这么默契。"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/30/whatuprg-pleasant-hill/",
+    "title": "WHATUPRG - Pleasant Hill",
+    "artist": "WHATUPRG",
+    "url": "https://hiphopa.net/2026/12/30/whatuprg-pleasant-hill/",
+    "source": "HipHopa",
+    "published_at": "2026-12-30T16:58:02+00:00",
+    "summary": "经典回顾 · 2018年",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/de/58/fc/de58fc19-6379-bde1-543f-3cefeacefe7d/cover.jpg/600x600bb.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "WHATUPRG – Pleasant Hill",
+      "genre": "Rap | Hip-Hop",
+      "year": "2018",
+      "artist": "WHATUPRG",
+      "duration": "00:21:48"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. WHATUPRG – YellowPaint"
+      },
+      {
+        "type": "track",
+        "text": "02. WHATUPRG – Lil Holy"
+      },
+      {
+        "type": "track",
+        "text": "03. WHATUPRG – Rosegold"
+      },
+      {
+        "type": "track",
+        "text": "04. WHATUPRG – Wesside"
+      },
+      {
+        "type": "track",
+        "text": "05. WHATUPRG – RoleModels"
+      },
+      {
+        "type": "track",
+        "text": "06. WHATUPRG – Exit 104"
+      },
+      {
+        "type": "track",
+        "text": "07. WHATUPRG – Lovely"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_url": "https://open.spotify.com/album/1wOdIUnNvAqnT9sKC3tAWk",
+    "spotify_id": "1wOdIUnNvAqnT9sKC3tAWk",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=78294706",
+    "netease_id": "78294706",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "yohanyemba5295",
+        "content": "Yellow Paint was such a strong opener. When I heard the sample in the beginning and the drums with that autotune... I knew I was in for a legendary piece of art. As far as I'm concerned there wasn't a weak song on this album, aside from…",
+        "likes": 6,
+        "source": "YouTube",
+        "content_zh": "《Yellow Paint》是个极具分量的开场曲。当我听到开头的采样、鼓点伴随着那个自动电音（autotune）响起时……我就知道自己要迎来一件传奇的艺术品了。依我来看，这张专辑里除了……之外没有一首弱曲"
+      },
+      {
+        "author": "FAMOUSdaboss",
+        "content": "Yellow paint to me makes the album, it’s such a cool style",
+        "likes": 5,
+        "source": "YouTube",
+        "content_zh": "对我来说《Yellow Paint》这首歌撑起了整张专辑，这种风格太酷了"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/30/raininglol-momma-ashney-vera-king/",
+    "title": "RainingLol - Momma (Ashney Vera King)",
+    "artist": "RainingLol",
+    "url": "https://hiphopa.net/2026/12/30/raininglol-momma-ashney-vera-king/",
+    "source": "HipHopa",
+    "published_at": "2026-12-30T16:56:45+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-860-e1798649790425.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "RainingLol – Momma (Ashney Vera King)",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "RainingLol",
+      "duration": "00:31:04"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. RainingLol – Pony"
+      },
+      {
+        "type": "track",
+        "text": "02. RainingLol – Fried"
+      },
+      {
+        "type": "track",
+        "text": "03. RainingLol – Blood Wrist"
+      },
+      {
+        "type": "track",
+        "text": "04. RainingLol – Gritz"
+      },
+      {
+        "type": "track",
+        "text": "05. RainingLol & hailmonte – Cookiez"
+      },
+      {
+        "type": "track",
+        "text": "06. RainingLol – Like Dat"
+      },
+      {
+        "type": "track",
+        "text": "07. RainingLol – why u starin hoe!"
+      },
+      {
+        "type": "track",
+        "text": "08. RainingLol – Bitter"
+      },
+      {
+        "type": "track",
+        "text": "09. RainingLol – Ophellia"
+      },
+      {
+        "type": "track",
+        "text": "10. RainingLol – Evil Lil World"
+      },
+      {
+        "type": "track",
+        "text": "11. RainingLol – Count On You"
+      },
+      {
+        "type": "track",
+        "text": "12. RainingLol – Fantasy"
+      },
+      {
+        "type": "track",
+        "text": "13. RainingLol – Pretty Ting"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=618167786",
+    "netease_id": "618167786",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/30/wifigawd-wifi-season/",
+    "title": "WiFiGawd - WiFi Season",
+    "artist": "WiFiGawd",
+    "url": "https://hiphopa.net/2026/12/30/wifigawd-wifi-season/",
+    "source": "HipHopa",
+    "published_at": "2026-12-30T16:55:09+00:00",
+    "summary": "经典回顾 · 2016年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/3cb935370951ca6111220424d018b9f8/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "WiFiGawd – WiFi Season",
+      "genre": "Rap | Hip-Hop",
+      "year": "2016",
+      "artist": "WiFiGawd",
+      "featuring": "Dj Smokey, Warhollss, CHXPO etc…",
+      "duration": "00:34:30"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. WiFiGawd – Foreign"
+      },
+      {
+        "type": "track",
+        "text": "02. WiFiGawd – Dis Side"
+      },
+      {
+        "type": "track",
+        "text": "03. WiFiGawd – Lil Saks Fith (feat. Warhollss)"
+      },
+      {
+        "type": "track",
+        "text": "04. WiFiGawd – Stackuhh"
+      },
+      {
+        "type": "track",
+        "text": "05. WiFiGawd – Add It Up"
+      },
+      {
+        "type": "track",
+        "text": "06. WiFiGawd – Gwap Shad"
+      },
+      {
+        "type": "track",
+        "text": "07. WiFiGawd – Stop Folding Start Thumbing (feat. CHXPO)"
+      },
+      {
+        "type": "track",
+        "text": "08. WiFiGawd – Check"
+      },
+      {
+        "type": "track",
+        "text": "09. WiFiGawd – Baby Girl Jam, Pt. 2"
+      },
+      {
+        "type": "track",
+        "text": "10. WiFiGawd – Pulled Up"
+      },
+      {
+        "type": "track",
+        "text": "11. WiFiGawd – 2 Grams (feat. 5 Finger Posse)"
+      },
+      {
+        "type": "track",
+        "text": "12. WiFiGawd – Shooters (feat. Dj Smokey)"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_url": "https://open.spotify.com/album/58zeLaC1qx4kZwHXXZiBbK",
+    "spotify_id": "58zeLaC1qx4kZwHXXZiBbK",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=282752028",
+    "netease_id": "282752028",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "danechip.4",
+        "content": "Very very very underrated. Appreciate the greatness",
+        "likes": 2,
+        "source": "YouTube",
+        "content_zh": "真的真的真的太被低估了。致敬伟大"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/30/akhsosa-b4ss/",
+    "title": "Akhsosa - B4SS",
+    "artist": "Akhsosa",
+    "url": "https://hiphopa.net/2026/12/30/akhsosa-b4ss/",
+    "source": "HipHopa",
+    "published_at": "2026-12-30T16:53:45+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/682657edab4b0c8ef6f26ec8503ef891/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Akhsosa – B4SS",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Akhsosa",
+      "duration": "00:12:28"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Akhsosa – JAMES BOND"
+      },
+      {
+        "type": "track",
+        "text": "02. Akhsosa – HEADSTONE"
+      },
+      {
+        "type": "track",
+        "text": "03. Akhsosa – HOCUS POCUS"
+      },
+      {
+        "type": "track",
+        "text": "04. Akhsosa – KINGS KROWN"
+      },
+      {
+        "type": "track",
+        "text": "05. Akhsosa – POSE 4 THE HOES"
+      },
+      {
+        "type": "track",
+        "text": "06. Akhsosa – BLOWIN YA BRAIN (feat. Sn8ke)"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_url": "https://open.spotify.com/album/3X27YxUJFyThyZozBOHyd1",
+    "spotify_id": "3X27YxUJFyThyZozBOHyd1",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=617456826",
+    "netease_id": "617456826",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/30/kreepa-slept-on/",
+    "title": "Kreepa - Slept On",
+    "artist": "Kreepa",
+    "url": "https://hiphopa.net/2026/12/30/kreepa-slept-on/",
+    "source": "HipHopa",
+    "published_at": "2026-12-30T16:52:29+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-857-e1798649480562.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Kreepa – Slept On",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Kreepa",
+      "featuring": "Young Buck, Lil Nate Tha Goer & Doc 9, DRODi, Hot Boy Turk, A-Wax & Derez De’shon etc…",
+      "duration": "00:55:48"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Kreepa feat. A-Wax & Derez De’shon – ZZZ"
+      },
+      {
+        "type": "track",
+        "text": "02. Kreepa feat. 33loco – The Rain"
+      },
+      {
+        "type": "track",
+        "text": "03. Kreepa feat. 7thlettahsav & BTx4 – Don’t Play Wit Us"
+      },
+      {
+        "type": "track",
+        "text": "04. Kreepa feat. Atak – Keep It Playa"
+      },
+      {
+        "type": "track",
+        "text": "05. Kreepa feat. Band$ From Tha Rose & Bfd – No Approval"
+      },
+      {
+        "type": "track",
+        "text": "06. Kreepa feat. Big Tone – Playmakers"
+      },
+      {
+        "type": "track",
+        "text": "07. Kreepa feat. Lil Nate Tha Goer – Touchdown"
+      },
+      {
+        "type": "track",
+        "text": "08. Kreepa feat. TheReal4Nick & A.N.G GhettoBoy – GoodFellaz"
+      },
+      {
+        "type": "track",
+        "text": "09. Kreepa feat. Brick Wolfpack – No Fake Shit"
+      },
+      {
+        "type": "track",
+        "text": "10. Kreepa feat. Jr Boomin – Lets Slide"
+      },
+      {
+        "type": "track",
+        "text": "11. Kreepa feat. Young Buck, Lil Nate Tha Goer & Doc 9 – Underestimated"
+      },
+      {
+        "type": "track",
+        "text": "12. Kreepa – Everclear"
+      },
+      {
+        "type": "track",
+        "text": "13. Kreepa – Betray"
+      },
+      {
+        "type": "track",
+        "text": "14. Kreepa feat. DRODi – Exotic"
+      },
+      {
+        "type": "track",
+        "text": "15. Kreepa feat. Skramz – Awkward"
+      },
+      {
+        "type": "track",
+        "text": "16. Kreepa feat. Vv$ Dez – All I Know"
+      },
+      {
+        "type": "track",
+        "text": "17. Kreepa feat. Hot Boy Turk – Cheesed Up"
+      },
+      {
+        "type": "track",
+        "text": "18. Kreepa feat. Truly Goonie – Roll Through"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=414238737",
+    "netease_id": "414238737",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/30/willie-the-kid-x-don-cannon-twenty-eight-grams-part-5/",
+    "title": "Willie The Kid x Don Cannon - Twenty Eight Grams Part 5",
+    "artist": "Willie The Kid x Don Cannon",
+    "url": "https://hiphopa.net/2026/12/30/willie-the-kid-x-don-cannon-twenty-eight-grams-part-5/",
+    "source": "HipHopa",
+    "published_at": "2026-12-30T16:48:45+00:00",
+    "summary": "经典回顾 · 2006年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/00-va-don_cannon_and_willie_the_kid-twenty_eight_grams_part_5-bootleg-2006-front-e1798649288192.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Willie The Kid x Don Cannon – Twenty Eight Grams Part 5",
+      "genre": "Rap | Hip-Hop",
+      "year": "2006",
+      "artist": "Willie The Kid x Don Cannon",
+      "duration": "01:19:41"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. VA-Don Cannon & Willie The Kid – Twenty Eight Grams Part 5"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/30/moove-raw-sessions-vol-5/",
+    "title": "$moove - Raw Sessions, Vol. 5",
+    "artist": "$moove",
+    "url": "https://hiphopa.net/2026/12/30/moove-raw-sessions-vol-5/",
+    "source": "HipHopa",
+    "published_at": "2026-12-30T16:45:21+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-856-e1798649095263.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "$moove – Raw Sessions, Vol. 5",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "$moove",
+      "featuring": "The Musalini, YL, Silent Snipers, Henry Puffington",
+      "duration": "00:12:11"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. $moove feat. The Musalini – asianrouge"
+      },
+      {
+        "type": "track",
+        "text": "02. $moove – slippers"
+      },
+      {
+        "type": "track",
+        "text": "03. $moove feat. YL – crispy"
+      },
+      {
+        "type": "track",
+        "text": "04. $moove feat. Henry Puffington – givethanks"
+      },
+      {
+        "type": "track",
+        "text": "05. $moove – mackin’"
+      },
+      {
+        "type": "track",
+        "text": "06. $moove feat. Silent Snipers – snowfall"
+      },
+      {
+        "type": "track",
+        "text": "07. $moove – progression"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/30/rasaq-chrome-woman-music/",
+    "title": "Rasaq - CHROME WOMAN MUSIC",
+    "artist": "Rasaq",
+    "url": "https://hiphopa.net/2026/12/30/rasaq-chrome-woman-music/",
+    "source": "HipHopa",
+    "published_at": "2026-12-30T16:43:33+00:00",
+    "summary": "经典回顾 · 2025年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/e889f0b55d6e3825a58df6109a1125fd/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Rasaq – CHROME WOMAN MUSIC",
+      "genre": "Rap | Hip-Hop",
+      "year": "2025",
+      "artist": "Rasaq",
+      "featuring": "Stone SpRx & Royal Green",
+      "duration": "00:41:00"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Rasaq – No Stains (feat. Royal Green)"
+      },
+      {
+        "type": "track",
+        "text": "02. Rasaq – Can’t Make A Pit Stop (feat. Royal Green)"
+      },
+      {
+        "type": "track",
+        "text": "03. Rasaq – Ha Ha Ha (feat. Stone SpRx & Royal Green)"
+      },
+      {
+        "type": "track",
+        "text": "04. Rasaq – Carry On Freesytle (feat. Royal Green)"
+      },
+      {
+        "type": "track",
+        "text": "05. Rasaq – Tailor Made (feat. Royal Green)"
+      },
+      {
+        "type": "track",
+        "text": "06. Rasaq – Go Far (feat. Royal Green)"
+      },
+      {
+        "type": "track",
+        "text": "07. Rasaq – Stairway To Heaven (feat. Royal Green)"
+      },
+      {
+        "type": "track",
+        "text": "08. Rasaq – No Time Outs (feat. Royal Green)"
+      },
+      {
+        "type": "track",
+        "text": "09. Rasaq – Unique (feat. Royal Green)"
+      },
+      {
+        "type": "track",
+        "text": "10. Rasaq – Life Is Your Oyster (feat. Stone SpRx & Royal Green)"
+      },
+      {
+        "type": "track",
+        "text": "11. Rasaq – Another Love Freestyle (feat. Royal Green)"
+      },
+      {
+        "type": "track",
+        "text": "12. Rasaq – Off The Strength (feat. Stone SpRx & Royal Green)"
+      },
+      {
+        "type": "track",
+        "text": "13. Rasaq – Debonaire (feat. Royal Green)"
+      },
+      {
+        "type": "track",
+        "text": "14. Rasaq – Improvement (feat. Royal Green)"
+      },
+      {
+        "type": "track",
+        "text": "15. Rasaq – Slow Motion (feat. Royal Green)"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_url": "https://open.spotify.com/album/6cMYYK1dMKZXYlvshp8RYY",
+    "spotify_id": "6cMYYK1dMKZXYlvshp8RYY",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=281817870",
+    "netease_id": "281817870",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/30/ill-gordon-x-custom-made-full-plate-deluxe-version/",
+    "title": "Ill Gordon x Custom Made - Full Plate (Deluxe Version)",
+    "artist": "Ill Gordon x Custom Made",
+    "url": "https://hiphopa.net/2026/12/30/ill-gordon-x-custom-made-full-plate-deluxe-version/",
+    "source": "HipHopa",
+    "published_at": "2026-12-30T16:41:42+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-854-e1798648860785.jpg",
+    "image_type": "cover",
+    "release_type": "Deluxe",
+    "tags": [
+      "Deluxe"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Ill Gordon x Custom Made – Full Plate (Deluxe Version)",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Ill Gordon x Custom Made",
+      "featuring": "Andreaus Haley, Le’Aire XCIV & Griffen etc…",
+      "duration": "00:38:14"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Ill Gordon & Custom Made – Trolls"
+      },
+      {
+        "type": "track",
+        "text": "02. Ill Gordon & Custom Made feat. Le’Aire XCIV – High"
+      },
+      {
+        "type": "track",
+        "text": "03. Ill Gordon & Custom Made feat. Joey Childz – Seeds"
+      },
+      {
+        "type": "track",
+        "text": "04. Ill Gordon & Custom Made feat. Andreaus Haley – On the Guys"
+      },
+      {
+        "type": "track",
+        "text": "05. Ill Gordon & Custom Made feat. Akua Taylor – Open Minded"
+      },
+      {
+        "type": "track",
+        "text": "06. Ill Gordon & Custom Made feat. Andreaus Haley, Le’Aire XCIV & Griffen – House Of Chen Masters"
+      },
+      {
+        "type": "track",
+        "text": "07. Ill Gordon & Custom Made – Click Clacks"
+      },
+      {
+        "type": "track",
+        "text": "08. Ill Gordon & Custom Made – Nothing Nice"
+      },
+      {
+        "type": "track",
+        "text": "09. Ill Gordon & Custom Made feat. Akua Taylor – Brand New"
+      },
+      {
+        "type": "track",
+        "text": "10. Ill Gordon & Custom Made – Above All"
+      },
+      {
+        "type": "track",
+        "text": "11. Ill Gordon & Custom Made – I Wonder"
+      },
+      {
+        "type": "track",
+        "text": "12. Ill Gordon & Custom Made feat. Jurisdiction Da Necessity, Ang13, CRYSTAL LAJUENE & Tina World Order – House of Chen Masters (Remix)"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=618056350",
+    "netease_id": "618056350",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/30/plus-juan-two-pain/",
+    "title": "PLUS JUAN - TWO PAIN",
+    "artist": "PLUS JUAN",
+    "url": "https://hiphopa.net/2026/12/30/plus-juan-two-pain/",
+    "source": "HipHopa",
+    "published_at": "2026-12-30T16:38:55+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-853-e1798648717935.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "PLUS JUAN – TWO PAIN",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "PLUS JUAN",
+      "featuring": "Millyz & GNipsey, Nas Gotti etc…",
+      "duration": "00:30:49"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. PLUS JUAN – SAY CHEESE"
+      },
+      {
+        "type": "track",
+        "text": "02. PLUS JUAN – 6TH SENSE"
+      },
+      {
+        "type": "track",
+        "text": "03. PLUS JUAN – LOVE SONG"
+      },
+      {
+        "type": "track",
+        "text": "04. PLUS JUAN, Millyz & GNipsey – FEEL INSIDE"
+      },
+      {
+        "type": "track",
+        "text": "05. PLUS JUAN – TRAGIC"
+      },
+      {
+        "type": "track",
+        "text": "06. PLUS JUAN – ROLLING LOUD"
+      },
+      {
+        "type": "track",
+        "text": "07. PLUS JUAN feat. Day Lee – PRAY 4 U"
+      },
+      {
+        "type": "track",
+        "text": "08. PLUS JUAN – IN MY FEELINGS INTERLUDE"
+      },
+      {
+        "type": "track",
+        "text": "09. PLUS JUAN – GET AWAY DRIVER"
+      },
+      {
+        "type": "track",
+        "text": "10. PLUS JUAN feat. Nas Gotti – PLUS MARTY"
+      },
+      {
+        "type": "track",
+        "text": "11. PLUS JUAN – NO 2 DAYS THE SAME"
+      },
+      {
+        "type": "track",
+        "text": "12. PLUS JUAN – SEOUL"
+      },
+      {
+        "type": "track",
+        "text": "13. PLUS JUAN – I HATE EVERYTHING"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=415869586",
+    "netease_id": "415869586",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/30/murchman-shadow-banned/",
+    "title": "MurchMan - Shadow Banned",
+    "artist": "MurchMan",
+    "url": "https://hiphopa.net/2026/12/30/murchman-shadow-banned/",
+    "source": "HipHopa",
+    "published_at": "2026-12-30T16:37:07+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-852-e1798648603860.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "MurchMan – Shadow Banned",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "MurchMan",
+      "featuring": "Hell Rell, Mistah F.A.B feat. K.E. On The Track, Allstar JR etc…",
+      "duration": "00:23:06"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. MurchMan & Mistah F.A.B feat. K.E. On The Track – Tired Of Ballin"
+      },
+      {
+        "type": "track",
+        "text": "02. MurchMan, Meel & Dutch089 – Rollin"
+      },
+      {
+        "type": "track",
+        "text": "03. MurchMan feat. Hell Rell – Even (Radio Edit)"
+      },
+      {
+        "type": "track",
+        "text": "04. MurchMan feat. Allstar JR – Chicago Detroit"
+      },
+      {
+        "type": "track",
+        "text": "05. MurchMan feat. Sauce Gohan – Bust A Move (Remix)"
+      },
+      {
+        "type": "track",
+        "text": "06. MurchMan & GoodMurch Meel – On"
+      },
+      {
+        "type": "track",
+        "text": "07. MurchMan feat. J.R. Boss – Destination"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=618380011",
+    "netease_id": "618380011",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/30/quaillo-elite-leaks-part-iv/",
+    "title": "Quaillo - ELITE LEAKS PART: IV",
+    "artist": "Quaillo",
+    "url": "https://hiphopa.net/2026/12/30/quaillo-elite-leaks-part-iv/",
+    "source": "HipHopa",
+    "published_at": "2026-12-30T16:35:21+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/c2976e8ade4b7032b55f2ae773f29386/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Quaillo – ELITE LEAKS PART: IV",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Quaillo",
+      "featuring": "Fendi P, Laina J, Ray T.E. & Sierra Denise etc…",
+      "duration": "00:13:09"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Quaillo – I LIKE DIS"
+      },
+      {
+        "type": "track",
+        "text": "02. Quaillo feat. Fendi P – SMOOVE SAILING"
+      },
+      {
+        "type": "track",
+        "text": "03. Quaillo feat. MSC Freako – HANDS DIRTY"
+      },
+      {
+        "type": "track",
+        "text": "04. Quaillo feat. Laina J, Ray T.E. & Sierra Denise – DO WHAT YOU LOVE"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_url": "https://open.spotify.com/album/6p12rRq2z42jW6R2WbwyIm",
+    "spotify_id": "6p12rRq2z42jW6R2WbwyIm",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=618176752",
+    "netease_id": "618176752",
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "darealheemyguapo",
+        "content": "Take Life 4 Wah It Is Most Take It 4 A Joke ♠️🔥🔥",
+        "likes": 1,
+        "source": "YouTube",
+        "content_zh": "把生活当回事的人没几个，大都当成个笑话 ♠️🔥🔥"
+      }
+    ],
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/30/aveme-the-royal-mint/",
+    "title": "$aveme - The Royal Mint",
+    "artist": "$aveme",
+    "url": "https://hiphopa.net/2026/12/30/aveme-the-royal-mint/",
+    "source": "HipHopa",
+    "published_at": "2026-12-30T16:33:30+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/ed4c53c9d6be315e1651dce355c48ad4/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "$aveme – The Royal Mint",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "$aveme",
+      "featuring": "Herbal T the God, Catsmoke, Caneva etc…",
+      "duration": "00:17:49"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. $aveme – The Royal Mint"
+      },
+      {
+        "type": "track",
+        "text": "02. $aveme – 4DAMONEY (feat. Beni LayLo)"
+      },
+      {
+        "type": "track",
+        "text": "03. $aveme – When He’s Gone (feat. Herbal T the God)"
+      },
+      {
+        "type": "track",
+        "text": "04. $aveme – For The Culture (Skit)"
+      },
+      {
+        "type": "track",
+        "text": "05. $aveme – All In One Go (feat. Donny illfiger)"
+      },
+      {
+        "type": "track",
+        "text": "06. $aveme – Duck & Cover (feat. Catsmoke)"
+      },
+      {
+        "type": "track",
+        "text": "07. $aveme – Window Shopping In Bond Street (Skit)"
+      },
+      {
+        "type": "track",
+        "text": "08. $aveme – Time Lapse (feat. King Grubb)"
+      },
+      {
+        "type": "track",
+        "text": "09. $aveme – Everything Within Sight (feat. Caneva)"
+      },
+      {
+        "type": "track",
+        "text": "10. $aveme – Legal Tender"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_url": "https://open.spotify.com/album/00hZ6qhhE4ORdIE9bEZF6R",
+    "spotify_id": "00hZ6qhhE4ORdIE9bEZF6R",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=411093076",
+    "netease_id": "411093076",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
     "id": "https://hiphopa.net/2026/12/30/the-alchemist-museum-of-sound/",
     "title": "The Alchemist - The Alchemist Museum Of Sound",
     "artist": "The Alchemist",
@@ -11418,6 +12629,110 @@
     "overseas_reviews_checked": true,
     "cover_checked": true,
     "artist_region": "US"
+  },
+  {
+    "id": "https://respecta.is/albums/143971-yelawolf-45-320-flac.html",
+    "title": "Yelawolf - 45",
+    "artist": "Yelawolf",
+    "url": "https://respecta.is/albums/143971-yelawolf-45-320-flac.html",
+    "source": "Respecta",
+    "published_at": "2026-12-03T12:00:00+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://respecta.is/uploads/posts/2026-12/1796301778_yelawolf-45.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "artist_region": "US",
+    "release_details": {
+      "name": "Yelawolf - 45",
+      "genre": "Hip-Hop",
+      "year": "2026",
+      "artist": "Yelawolf",
+      "label": "Slumerican Records",
+      "featuring": "DJ Paul, SIX60",
+      "duration": "00:37:50",
+      "description": "New",
+      "description_zh": "新音乐"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "[02:07] 01. My Country"
+      },
+      {
+        "type": "track",
+        "text": "[03:13] 02. That's How My Rock Rolled"
+      },
+      {
+        "type": "track",
+        "text": "[03:59] 03. Blood In, Blood Out"
+      },
+      {
+        "type": "track",
+        "text": "[02:49] 04. Falling Star"
+      },
+      {
+        "type": "track",
+        "text": "[02:25] 05. Fences"
+      },
+      {
+        "type": "track",
+        "text": "[02:57] 06. Uphill feat. SIX60"
+      },
+      {
+        "type": "track",
+        "text": "[03:06] 07. Arson feat. DJ Paul"
+      },
+      {
+        "type": "track",
+        "text": "[02:45] 08. Ruby Slipper"
+      },
+      {
+        "type": "track",
+        "text": "[03:03] 09. Paper Wasted"
+      },
+      {
+        "type": "track",
+        "text": "[02:33] 10. Simple"
+      },
+      {
+        "type": "track",
+        "text": "[03:15] 11. Gadsden Blue"
+      },
+      {
+        "type": "track",
+        "text": "[03:01] 12. Ghost in the Waterwell"
+      },
+      {
+        "type": "track",
+        "text": "[02:45] 13. Pair of Dice"
+      }
+    ],
+    "detail_fetched": true,
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_checked": true,
+    "fan_reviews": [
+      {
+        "author": "kermitleforg",
+        "content": "I’m going through hell right now and these lyrics are a perfect reflection of it all. Love you wolf, thanks for always being there through your lyrics.",
+        "likes": 61,
+        "source": "YouTube",
+        "content_zh": "我现在正经历水深火热的生活，这些歌词简直是它的完美写照。爱你，Wolf，谢谢你通过歌词一直陪伴着我。"
+      },
+      {
+        "author": "jessica03784",
+        "content": "Heartbreak and healing are painful and powerful emotions that are beautifully written all over this album 💕💝❤️‍🩹❤️‍🩹 I’m excited to see what the rest of the album hold",
+        "likes": 19,
+        "source": "YouTube",
+        "content_zh": "心碎与治愈是痛苦却又充满力量的情感，这张专辑的字里行间把这些展现得淋漓尽致 💕💝❤️‍🩹❤️‍🩹 我很期待这张专辑剩下的部分会带来什么"
+      }
+    ],
+    "overseas_reviews_checked": true
   },
   {
     "id": "https://respecta.is/albums/124947-dj-jazzy-jeff-the-fresh-prince-hes-the-dj-im-the-rapper-expanded-edition.html",
