@@ -976,76 +976,6 @@
     "editorial_mode": "distilled_v1"
   },
   {
-    "id": "https://www.xxlmag.com/?p=1091707",
-    "title": "Lil Wayne 将获得 2027 年度首个好莱坞星光大道之星",
-    "url": "https://www.xxlmag.com/lil-wayne-walk-of-fame-first-star-2027/",
-    "source": "XXL Mag",
-    "published_at": "2026-12-30T01:42:26+00:00",
-    "summary": "Lil Wayne 将于 2027 年 1 月 14 日正式获得好莱坞星光大道第 2867 颗星，以表彰其对嘻哈音乐与文化的巨大贡献。",
-    "image": "https://townsquare.media/site/812/files/2026/12/attachment-lil-wayne-gets-first-walk-of-fame-star.jpg?format=natural",
-    "content_blocks": [
-      {
-        "type": "heading",
-        "content": "历史性荣誉与授星仪式"
-      },
-      {
-        "type": "text",
-        "content": "洛杉矶好莱坞商会宣布，Lil Wayne 将成为 2027 年首位获得好莱坞星光大道之星的音乐人。授星仪式定于 1 月 14 日上午 11 点 30 分举行，他将获得星光大道的第 2867 颗星，以表彰他对嘻哈界和整个音乐产业不可磨灭的深远影响。"
-      },
-      {
-        "type": "heading",
-        "content": "从最初的震惊到实至名归"
-      },
-      {
-        "type": "text",
-        "content": "Lil Wayne 入选 2027 年度星光大道名单的消息最初于 7 月公布。得知这一消息时，Weezy 曾一度以为是团队在和自己开玩笑，并在社交媒体上表达了极大的震惊与难以置信。如今，他将正式加入 Queen Latifah、Snoop Dogg、Missy Elliott 等众多获得该荣誉的传奇说唱歌手行列。"
-      }
-    ],
-    "category": "news",
-    "tags": [
-      "资讯"
-    ],
-    "source_type": "media",
-    "image_type": "article",
-    "title_en": "Lil Wayne to Get First Hollywood Walk of Fame Star of 2027",
-    "summary_en": "Julia Beverly/travelview/iStock/Getty Images (2)",
-    "raw_en_blocks": [
-      {
-        "type": "text",
-        "content": "Lil Wayne is set to kick off 2027 on a high note as he will be the first recipient of the new year to receive a Hollywood Walk of Fame star."
-      },
-      {
-        "type": "text",
-        "content": "On Tuesday (Dec. 29), the Hollywood Chamber of Commerce, which administers the Walk of Fame for the city of Los Angeles, announced that Weezy will be honored with the 2,867th star on the Hollywood Walk of Fame on Jan. 14 at 11:30 a.m. PST. The New Orleans rapper is getting his flowers for his indelible contributions to hip-hop and the music industry."
-      },
-      {
-        "type": "text",
-        "content": "\"Honoring Lil Wayne with a star on the Hollywood Walk of Fame is a celebration of a cultural icon whose influence has transcended music and generations,\" said Ana Martinez, Walk of Fame producer, in a statement. \"His creativity, originality, and undeniable impact on hip-hop have helped shape the sound and culture of an era.\""
-      },
-      {
-        "type": "text",
-        "content": "\"This recognition is well deserved, and it is an honor to celebrate his remarkable legacy and the lasting mark he has made on the entertainment industry,\" she concluded."
-      },
-      {
-        "type": "text",
-        "content": "Tunechi joins a stellar list of rappers who have received Walk of Fame stars. Among them are Queen Latifah, Busta Rhymes, LL Cool J, Ice Cube, 50 Cent, Missy Elliott, DJ Khaled, Snoop Dogg, Salt-N-Peppa, Bone Thugs-N-Harmony and others."
-      },
-      {
-        "type": "text",
-        "content": "Lil Wayne was initially announced as a member of the 2027 Hollywood Walk of Fame class in July. When Wayne found out, he expressed total shock about the honor. So much so, he thought his team was pulling a prank on him."
-      },
-      {
-        "type": "text",
-        "content": "\"Ok so my brother is Fabian right, and he play too fkn much like brothers do,\" he wrote on X. \"This man just told me that it's been confirmed that im getting my own star on the Hollywood walk of fame. Wtf boy!! This man play too much bruh! U serious boy.\""
-      },
-      {
-        "type": "text",
-        "content": "Lil Wayne's Hollywood Walk of Fame star dedication event will be livestreamed exclusively at walkoffame.com."
-      }
-    ],
-    "editorial_mode": "distilled_v1"
-  },
-  {
     "id": "https://allhiphop.com/?p=6179433",
     "title": "Queensbridge众传奇齐聚追思Tragedy Khadafi，作品流媒体播放量暴涨75%",
     "url": "https://allhiphop.com/features/tragedy-khadafi-queensbridge-tribute-hip-hop-legends/",
@@ -2184,6 +2114,76 @@
       {
         "type": "text",
         "content": "He acknowledged that Ross had helped him and said he hoped Ross would forgive him."
+      }
+    ],
+    "editorial_mode": "distilled_v1"
+  },
+  {
+    "id": "https://www.xxlmag.com/?p=1091707",
+    "title": "Lil Wayne 将获得 2027 年度首个好莱坞星光大道之星",
+    "url": "https://www.xxlmag.com/lil-wayne-walk-of-fame-first-star-2027/",
+    "source": "XXL Mag",
+    "published_at": "2026-12-30T01:42:26+00:00",
+    "summary": "Lil Wayne 将于 2027 年 1 月 14 日正式获得好莱坞星光大道第 2867 颗星，以表彰其对嘻哈音乐与文化的巨大贡献。",
+    "image": "https://townsquare.media/site/812/files/2026/12/attachment-lil-wayne-gets-first-walk-of-fame-star.jpg?format=natural",
+    "content_blocks": [
+      {
+        "type": "heading",
+        "content": "历史性荣誉与授星仪式"
+      },
+      {
+        "type": "text",
+        "content": "洛杉矶好莱坞商会宣布，Lil Wayne 将成为 2027 年首位获得好莱坞星光大道之星的音乐人。授星仪式定于 1 月 14 日上午 11 点 30 分举行，他将获得星光大道的第 2867 颗星，以表彰他对嘻哈界和整个音乐产业不可磨灭的深远影响。"
+      },
+      {
+        "type": "heading",
+        "content": "从最初的震惊到实至名归"
+      },
+      {
+        "type": "text",
+        "content": "Lil Wayne 入选 2027 年度星光大道名单的消息最初于 7 月公布。得知这一消息时，Weezy 曾一度以为是团队在和自己开玩笑，并在社交媒体上表达了极大的震惊与难以置信。如今，他将正式加入 Queen Latifah、Snoop Dogg、Missy Elliott 等众多获得该荣誉的传奇说唱歌手行列。"
+      }
+    ],
+    "category": "news",
+    "tags": [
+      "资讯"
+    ],
+    "source_type": "media",
+    "image_type": "article",
+    "title_en": "Lil Wayne to Get First Hollywood Walk of Fame Star of 2027",
+    "summary_en": "Julia Beverly/travelview/iStock/Getty Images (2)",
+    "raw_en_blocks": [
+      {
+        "type": "text",
+        "content": "Lil Wayne is set to kick off 2027 on a high note as he will be the first recipient of the new year to receive a Hollywood Walk of Fame star."
+      },
+      {
+        "type": "text",
+        "content": "On Tuesday (Dec. 29), the Hollywood Chamber of Commerce, which administers the Walk of Fame for the city of Los Angeles, announced that Weezy will be honored with the 2,867th star on the Hollywood Walk of Fame on Jan. 14 at 11:30 a.m. PST. The New Orleans rapper is getting his flowers for his indelible contributions to hip-hop and the music industry."
+      },
+      {
+        "type": "text",
+        "content": "\"Honoring Lil Wayne with a star on the Hollywood Walk of Fame is a celebration of a cultural icon whose influence has transcended music and generations,\" said Ana Martinez, Walk of Fame producer, in a statement. \"His creativity, originality, and undeniable impact on hip-hop have helped shape the sound and culture of an era.\""
+      },
+      {
+        "type": "text",
+        "content": "\"This recognition is well deserved, and it is an honor to celebrate his remarkable legacy and the lasting mark he has made on the entertainment industry,\" she concluded."
+      },
+      {
+        "type": "text",
+        "content": "Tunechi joins a stellar list of rappers who have received Walk of Fame stars. Among them are Queen Latifah, Busta Rhymes, LL Cool J, Ice Cube, 50 Cent, Missy Elliott, DJ Khaled, Snoop Dogg, Salt-N-Peppa, Bone Thugs-N-Harmony and others."
+      },
+      {
+        "type": "text",
+        "content": "Lil Wayne was initially announced as a member of the 2027 Hollywood Walk of Fame class in July. When Wayne found out, he expressed total shock about the honor. So much so, he thought his team was pulling a prank on him."
+      },
+      {
+        "type": "text",
+        "content": "\"Ok so my brother is Fabian right, and he play too fkn much like brothers do,\" he wrote on X. \"This man just told me that it's been confirmed that im getting my own star on the Hollywood walk of fame. Wtf boy!! This man play too much bruh! U serious boy.\""
+      },
+      {
+        "type": "text",
+        "content": "Lil Wayne's Hollywood Walk of Fame star dedication event will be livestreamed exclusively at walkoffame.com."
       }
     ],
     "editorial_mode": "distilled_v1"
@@ -5077,6 +5077,76 @@
       {
         "type": "text",
         "content": "Tems, a two-time Grammy winner, is nominated twice for “What You Need,” alongside nominations for “Big Daddy” and Love Is A Kingdom , at the 2027 awards scheduled for February 7 ."
+      }
+    ],
+    "editorial_mode": "distilled_v1"
+  },
+  {
+    "id": "https://www.xxlmag.com/?p=1091670",
+    "title": "Ye 发布婚礼纪录短片《Our Wedding》 首次曝光派对打碟与表演画面",
+    "url": "https://www.xxlmag.com/ye-bianca-censori-wedding-film-unseen-after-party-footage/",
+    "source": "XXL Mag",
+    "published_at": "2026-12-29T00:21:06+00:00",
+    "summary": "Ye 公开了与妻子 Bianca Censori 的婚礼短片《Our Wedding》，展示了仪式及派对现场的未公开画面，并澄清本次仪式为补办婚礼而非重温婚誓。",
+    "image": "https://townsquare.media/site/812/files/2026/12/attachment-ye-bianca-cinematic-wedding-film.jpeg?format=natural",
+    "content_blocks": [
+      {
+        "type": "heading",
+        "content": "电影质感短片《Our Wedding》"
+      },
+      {
+        "type": "text",
+        "content": "Ye 在社交平台发布了一部名为《Our Wedding》的婚礼纪录短片。整部影片分为六个以圣经语录分隔的章节，伴随着凄美幽暗的小提琴配乐。画面展现了 Bianca Censori 致敬苏美尔爱与战争女神 Inanna 的造型、白色长袍合唱团环绕麦克风献唱、红色玫瑰花瓣飘落，以及二人拥吻和抛花球的温馨瞬间。"
+      },
+      {
+        "type": "heading",
+        "content": "派对现场与 Ye 的 DJ 环节"
+      },
+      {
+        "type": "text",
+        "content": "短片还首次公布了婚宴派对的未公开片段。全场宾客均身穿白色服饰，传奇乐团 Earth, Wind & Fire 的贝斯手 Verdine White 在现场进行了贝斯演奏。随后 Ye 在红色激光照射下的 DJ 台前亲自上阵，播放了一套替代摇滚与垃圾摇滚（Grunge）曲目为现场助兴。"
+      },
+      {
+        "type": "heading",
+        "content": "澄清仪式性质"
+      },
+      {
+        "type": "text",
+        "content": "针对此前多家媒体关于“重温婚誓”的误报，Ye 在 X 上发文澄清，表示这是两人首次正式举办婚礼庆典，而非重温誓言。两人于 2022 年 11 月 Ye 与 Kim Kardashian 完成离婚手续后不久秘密登记结婚，但此前一直未曾举办婚礼仪式。"
+      }
+    ],
+    "category": "news",
+    "tags": [
+      "资讯"
+    ],
+    "source_type": "media",
+    "image_type": "article",
+    "title_en": "Ye Shares Wedding Short Film With Unseen After-Party Footage",
+    "summary_en": "Matt Winkelmeyer/Presley Ann/Getty Images (2)",
+    "raw_en_blocks": [
+      {
+        "type": "text",
+        "content": "Ye shares cinematic short film from his wedding with Bianca Censori, including unseen after-party footage."
+      },
+      {
+        "type": "text",
+        "content": "Just days after the couple jointly shared an Instagram video of their four-year wedding anniversary ceremony in Beverly Hills, Calif., Ye posted a beautiful recap video of their nuptials on Sunday (Dec. 27). The visual, which can be viewed below, has six chapters separated by biblical messages and features clips from their reception."
+      },
+      {
+        "type": "text",
+        "content": "The film opens with several curtains dropping to reveal Censori, and she mentioned in her previous video that she was paying homage to Inanna, the Sumerian goddess of love, beauty, and war. Then we see stunning clips of a white-robed choir surrounding one microphone, Censori's head veil flowing in the air, falling red rose petals, Ye and Censori's kiss and a bouquet toss. After that, the fun begins as we watch guests — who are all dressed in white — enjoy themselves at the reception."
+      },
+      {
+        "type": "text",
+        "content": "Also in the clip, we see legendary musician Verdine White jamming on the bass guitar, confirming earlier reports of Earth, Wind & Fire performing at the event. Then Ye takes over the DJ booth beneath a ceiling red laser, spinning a mix of alternative rock and grunge music while hyping up the crowd. The captivating visual is all set to an eerie, haunting violin score. Ye titled his cinematic film, \"Our Wedding.\""
+      },
+      {
+        "type": "text",
+        "content": "The Grammy-winning artist clarified last week that the ceremony was actually their wedding celebration rather than a vow renewal, which many outlets erroneously reported. \"It was our wedding We got married but we never had a wedding untill now It was not a vow renewal,\" Ye wrote on X on Dec. 23."
+      },
+      {
+        "type": "text",
+        "content": "Ye and Censori have been happily married for four years. They secretly wed in December of 2022, shortly after Ye finalized his divorce from Kim Kardashian in November of 2022."
       }
     ],
     "editorial_mode": "distilled_v1"
