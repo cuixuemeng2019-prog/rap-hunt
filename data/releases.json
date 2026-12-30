@@ -101,12 +101,12 @@
       }
     ],
     "detail_fetched": true,
+    "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true,
-    "artist_region": "US"
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/snoop-dogg-smokefest-world-tour/",
@@ -178,6 +178,7 @@
       }
     ],
     "detail_fetched": true,
+    "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
     "netease_checked": true,
@@ -191,8 +192,7 @@
         "content_zh": "Snoop搞的这个Big Jeffrey整活太搞笑了吧，我从04年左右就开始找这个了"
       }
     ],
-    "cover_checked": true,
-    "artist_region": "US"
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/blizz-from-juice-x-fiveeight-fever-ultraviolence/",
@@ -272,6 +272,7 @@
       }
     ],
     "detail_fetched": true,
+    "artist_region": "US",
     "spotify_url": "https://open.spotify.com/album/4gGvD0si11kwnqsyKFDFXv",
     "spotify_id": "4gGvD0si11kwnqsyKFDFXv",
     "spotify_checked": true,
@@ -280,8 +281,7 @@
     "netease_id": "616914543",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true,
-    "artist_region": "US"
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/doja-cat-girljunk-mixtape/",
@@ -388,6 +388,7 @@
       }
     ],
     "detail_fetched": true,
+    "artist_region": "US",
     "spotify_url": "https://open.spotify.com/album/7GPdsqrWGj2mVC5BOBxspd",
     "spotify_id": "7GPdsqrWGj2mVC5BOBxspd",
     "spotify_checked": true,
@@ -412,8 +413,7 @@
         "content_zh": "不瞒你说这盘mixtape我真的是单曲循环停不下来，等她发《What U Wanting For》这首真的等太久了啦 😩💕"
       }
     ],
-    "cover_checked": true,
-    "artist_region": "US"
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/roc-marciano-x-the-alchemist-the-elephant-mans-bones-pimpire-edition/",
@@ -505,6 +505,7 @@
       }
     ],
     "detail_fetched": true,
+    "artist_region": "US",
     "spotify_url": "https://open.spotify.com/album/3Kkrsa5dgEgl2fYyO51EEf",
     "spotify_id": "3Kkrsa5dgEgl2fYyO51EEf",
     "spotify_checked": true,
@@ -529,8 +530,7 @@
         "content_zh": "我的老天爷，这专辑简直疯了你在瞎扯啥。JJ flash那首的beat听得我奶奶的骨灰都快冒烟了"
       }
     ],
-    "cover_checked": true,
-    "artist_region": "US"
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/method-man-tical-deluxe-edition/",
@@ -672,6 +672,7 @@
       }
     ],
     "detail_fetched": true,
+    "artist_region": "US",
     "spotify_url": "https://open.spotify.com/album/7DyAbrlPQTi2v6DAmgC8Qa",
     "spotify_id": "7DyAbrlPQTi2v6DAmgC8Qa",
     "spotify_checked": true,
@@ -696,8 +697,7 @@
         "content_zh": "不错，让我们看看这首能挂多久才被版权狗拿下。25年以上的绝对经典"
       }
     ],
-    "cover_checked": true,
-    "artist_region": "US"
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/method-man-meth-lab-season-3-the-rehab/",
@@ -773,6 +773,7 @@
       }
     ],
     "detail_fetched": true,
+    "artist_region": "US",
     "spotify_url": "https://open.spotify.com/album/3KdYXyQFMJcVztymJP5ELB",
     "spotify_id": "3KdYXyQFMJcVztymJP5ELB",
     "spotify_checked": true,
@@ -797,8 +798,7 @@
         "content_zh": "Hip-Hop还没死，Boom Bap就是它的命脉。Dr. Meth正在输血！这是我好久好久以来听过最棒的Hip-Hop专辑了！"
       }
     ],
-    "cover_checked": true,
-    "artist_region": "US"
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/1900rugrat-rugrat-and-rudolph/",
@@ -824,12 +824,12 @@
       "duration": "00:15:05"
     },
     "detail_fetched": true,
+    "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true,
-    "artist_region": "US"
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/sickboyrari-field-musik/",
@@ -876,6 +876,7 @@
       }
     ],
     "detail_fetched": true,
+    "artist_region": "US",
     "spotify_url": "https://open.spotify.com/album/5LfWy9NUzfClMukooJup0I",
     "spotify_id": "5LfWy9NUzfClMukooJup0I",
     "spotify_checked": true,
@@ -900,8 +901,7 @@
         "content_zh": "Black Kray的音乐带我去了另一个维度，那里除了身边的白鸽什么都没有 😌🖤🕊"
       }
     ],
-    "cover_checked": true,
-    "artist_region": "US"
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/mac-dre-young-black-brotha/",
@@ -1013,6 +1013,7 @@
       }
     ],
     "detail_fetched": true,
+    "artist_region": "US",
     "spotify_url": "https://open.spotify.com/album/5hmltrWFcExTmq2rx8j0C9",
     "spotify_id": "5hmltrWFcExTmq2rx8j0C9",
     "spotify_checked": true,
@@ -1021,8 +1022,7 @@
     "netease_id": "162943064",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true,
-    "artist_region": "US"
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/51-june-never-ending-run/",
@@ -1121,6 +1121,7 @@
       }
     ],
     "detail_fetched": true,
+    "artist_region": "US",
     "spotify_url": "https://open.spotify.com/album/26iFVVDnJV2vDSqKC9qEQm",
     "spotify_id": "26iFVVDnJV2vDSqKC9qEQm",
     "spotify_checked": true,
@@ -1145,8 +1146,7 @@
         "content_zh": "兄弟，你这首给我的感觉太像 90 年代和 2000 年代初的 flow 了。你太纯粹了，respect 💪🏾🤞🏾💪🏾"
       }
     ],
-    "cover_checked": true,
-    "artist_region": "US"
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/iyrus-young-stoner/",
@@ -1238,6 +1238,7 @@
       }
     ],
     "detail_fetched": true,
+    "artist_region": "US",
     "spotify_url": "https://open.spotify.com/album/4TpRTZDVlu80SskvW69vc5",
     "spotify_id": "4TpRTZDVlu80SskvW69vc5",
     "spotify_checked": true,
@@ -1246,8 +1247,7 @@
     "netease_id": "617032115",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true,
-    "artist_region": "US"
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/nine-vicious-merry-christmas/",
@@ -1286,6 +1286,7 @@
       }
     ],
     "detail_fetched": true,
+    "artist_region": "US",
     "spotify_url": "https://open.spotify.com/album/70Uvjgh2LS25NhhbMesEZg",
     "spotify_id": "70Uvjgh2LS25NhhbMesEZg",
     "spotify_checked": true,
@@ -1310,8 +1311,7 @@
         "content_zh": "这张专辑我一直听个不停，开启了单曲循环"
       }
     ],
-    "cover_checked": true,
-    "artist_region": "US"
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/29/krayzie-bone-thug-without-a-cause/",
@@ -1367,6 +1367,7 @@
       }
     ],
     "detail_fetched": true,
+    "artist_region": "US",
     "spotify_url": "https://open.spotify.com/album/6osZ2YPpkZrsF66ytAJnhL",
     "spotify_id": "6osZ2YPpkZrsF66ytAJnhL",
     "spotify_checked": true,
@@ -1391,8 +1392,7 @@
         "content_zh": "这首太炸了，二十多年后听依然如此。今天听的时候我在想 Kendrick 是不是也是这张专辑/这首歌的粉丝……他有时也会搞这种人声堆叠的技巧……这张专辑真的被严重低估了"
       }
     ],
-    "cover_checked": true,
-    "artist_region": "US"
+    "cover_checked": true
   },
   {
     "id": "https://respecta.is/albums/144096-le-tavaras-jordan-365.html",
@@ -10674,7 +10674,12 @@
         "type": "track",
         "text": "11. Let It Out"
       }
-    ]
+    ],
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=413534039",
+    "netease_id": "413534039",
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/128183-kokane-westcoast-stone-finger-roll-music-for-the-soul.html",
@@ -11473,7 +11478,10 @@
       "artist": "法老 Pharaoh",
       "label": "BEIJING STAGE ART GROUPS（S.A.G）"
     },
-    "detail_fetched": true
+    "detail_fetched": true,
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_checked": true
   },
   {
     "id": "https://music.apple.com/us/album/%E4%BC%8A%E5%8A%9B%E7%89%B9/6809426907",
@@ -11530,7 +11538,12 @@
         "type": "track",
         "text": "07. Gentle Monster"
       }
-    ]
+    ],
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=413534039",
+    "netease_id": "413534039",
+    "netease_checked": true
   },
   {
     "id": "https://music.apple.com/us/album/%E5%A4%AA%E7%83%AD%E7%88%B1-ep/6789059723",
@@ -11557,7 +11570,12 @@
       "artist": "Yitai Wang & AIR",
       "label": "1520Vandal Music/Dream Music Group"
     },
-    "detail_fetched": true
+    "detail_fetched": true,
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=386145067",
+    "netease_id": "386145067",
+    "netease_checked": true
   },
   {
     "id": "https://music.apple.com/us/album/%E5%AD%90%E5%BC%B9%E4%B8%8E%E8%8A%B1%E6%9C%9F-bullet-bloom/6797466085",
@@ -11614,7 +11632,12 @@
         "type": "track",
         "text": "07. 镜中人: Mirror to me"
       }
-    ]
+    ],
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=382412149",
+    "netease_id": "382412149",
+    "netease_checked": true
   },
   {
     "id": "https://music.apple.com/us/album/real-g/6769134770",
@@ -11707,7 +11730,10 @@
         "type": "track",
         "text": "16. 安安-Good Trip"
       }
-    ]
+    ],
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_checked": true
   },
   {
     "id": "https://music.apple.com/us/album/%E6%9C%80%E9%AB%98-ep/1880263837",
@@ -11752,7 +11778,12 @@
         "type": "track",
         "text": "04. How High Can We Reach"
       }
-    ]
+    ],
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=34776010",
+    "netease_id": "34776010",
+    "netease_checked": true
   },
   {
     "id": "https://music.apple.com/us/album/%E5%85%A8%E5%AE%B6%E7%A6%8F-my-family-picture/1877193410",
@@ -11837,6 +11868,9 @@
         "type": "track",
         "text": "14. 终身自由 (Freedom In Our Lifetime) [Outro.]"
       }
-    ]
+    ],
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "netease_checked": true
   }
 ]
