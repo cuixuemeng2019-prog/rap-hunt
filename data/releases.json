@@ -854,10 +854,10 @@
     "spotify_id": "0y0203cBHFC4TgiiLBgseX",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=406630593",
     "netease_id": "406630593",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "coloradocatchcleanandcook3426",
@@ -874,7 +874,8 @@
         "content_zh": "100 rounds，200 rounds，现在直接来到 300 rounds，BRAIN 给力，冲！"
       }
     ],
-    "overseas_reviews_checked": true
+    "artist_region": "US",
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/30/lloyd-banks-money-in-the-bank-pt-6/",
