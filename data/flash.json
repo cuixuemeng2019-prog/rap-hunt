@@ -1,5 +1,364 @@
 [
   {
+    "id": "https://x.com/HotNewHipHop/status/2138283355841999232",
+    "title": "Ye 新歌《ALL IS LOVE》即将发布",
+    "url": "https://x.com/HotNewHipHop/status/2138283355841999232",
+    "source": "@HotNewHipHop",
+    "source_type": "x",
+    "published_at": "2026-12-30T14:37:34+00:00",
+    "summary": "Ye 宣布其全新单曲《ALL IS LOVE》即将重磅发布。",
+    "image": "https://pbs.twimg.com/media/Hay1YSaXIAAG0YJ.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "YE"
+      },
+      {
+        "type": "text",
+        "content": "ALL IS LOVE (新歌)",
+        "content_en": "ALL IS LOVE (NEW SONG)"
+      },
+      {
+        "type": "text",
+        "content": "即将发布 🚨",
+        "content_en": "DROPPING SOON 🚨"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Hay1YSaXIAAG0YJ.jpg?name=orig",
+        "alt": "@HotNewHipHop 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HotNewHipHop",
+    "likes": 51,
+    "retweets": 2,
+    "replies": 3,
+    "engagement": 55,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
+    "title_en": "YE ALL IS LOVE (NEW SONG) DROPPING SOON 🚨",
+    "summary_en": "YE ALL IS LOVE (NEW SONG) DROPPING SOON 🚨"
+  },
+  {
+    "id": "https://x.com/Rap/status/2138303007255367955",
+    "title": "Frank Ocean 新歌在未登陆流媒体平台的情况下首日播放量接近 8000 万",
+    "url": "https://x.com/Rap/status/2138303007255367955",
+    "source": "@Rap",
+    "source_type": "x",
+    "published_at": "2026-12-30T15:55:39+00:00",
+    "summary": "Frank Ocean 的新歌在未发行流媒体的情况下，首日播放量逼近 8000 万次。相比之下，其经典专辑《Blonde》在发行首周的 Apple Music 总播放量为 6540 万次。",
+    "image": "https://pbs.twimg.com/media/HazHP5iWoAE3ZY4.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Frank Ocean的新歌在未登陆流媒体平台的情况下，首日播放量接近 8000 万次‼️🤯",
+        "content_en": "Frank Ocean’s new song received nearly 80M views in its first 24 hours without a streaming release‼️🤯"
+      },
+      {
+        "type": "text",
+        "content": "《Blonde》在整个首周期间的Apple Music总播放量为6540万次。",
+        "content_en": "'Blonde' generated 65.4 million Apple Music streams in its entire opening week."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HazHP5iWoAE3ZY4.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HazHP5fXoAAxJS4.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "RapTV",
+    "likes": 21,
+    "retweets": 3,
+    "replies": 2,
+    "engagement": 27,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
+    "title_en": "Frank Ocean’s new song received nearly 80M views in its first 24 hours without a streaming r...",
+    "summary_en": "Frank Ocean’s new song received nearly 80M views in its first 24 hours without a streaming release‼️🤯 'Blonde' generated 65.4 million Apple Music streams in its entire opening week."
+  },
+  {
+    "id": "https://x.com/HotNewHipHop/status/2138299563169464820",
+    "title": "Joe Budden 认为 Meek Mill 再次推出热门个人单曲可能还要等很久",
+    "url": "https://x.com/HotNewHipHop/status/2138299563169464820",
+    "source": "@HotNewHipHop",
+    "source_type": "x",
+    "published_at": "2026-12-30T15:41:58+00:00",
+    "summary": "Joe Budden 在节目中表示，Meek Mill 很难再独立打造出热门金曲。他强调这无关乎其与其他艺人的合作，而是指 Meek Mill 的个人单曲表现。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2138299470110425089/img/08LRHWmVhUsdxt90.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Joe Budden 认为 Meek Mill 想要再次推出热门个人单曲可能还要等上一段时间 👀",
+        "content_en": "Joe Budden argues that it could be a while before Meek Mill drops a hit solo record again 👀"
+      },
+      {
+        "type": "text",
+        "content": "“我短期内甚至以后都很难看到 Meek 还能有热单。我说的是他靠自己单打独斗，我可不是指他和 Ella Mai 的合作，不是指他和 Drake 的合作，也不是指他和 Uzi 的合作……”",
+        "content_en": "“I don’t see Meek having a hit no time soon, if ever again. I’m talkin’ about on his own. I ain’t talkin’ about him & Ella Mai, I ain’t talkin’ about him & Drake, I ain’t talkin’ about him & Uzi…”"
+      },
+      {
+        "type": "text",
+        "content": "（来自 The Joe Budden Podcast）",
+        "content_en": "(Via The Joe Budden Podcast)"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2138299470110425089/img/08LRHWmVhUsdxt90.jpg",
+        "alt": "@HotNewHipHop 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HotNewHipHop",
+    "likes": 10,
+    "retweets": 2,
+    "replies": 1,
+    "engagement": 14,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
+    "title_en": "Joe Budden argues that it could be a while before Meek Mill drops a hit solo record again 👀...",
+    "summary_en": "Joe Budden argues that it could be a while before Meek Mill drops a hit solo record again 👀 “I don’t see Meek having a hit no time soon, if ever again. I’m talkin’ about on his own. I ain’t talkin’ about him & Ella Mai, "
+  },
+  {
+    "id": "https://x.com/XXL/status/2138292777821655214",
+    "title": "Lil Wayne 将荣获 2027 年度好莱坞星光大道首颗星星",
+    "url": "https://x.com/XXL/status/2138292777821655214",
+    "source": "@XXL",
+    "source_type": "x",
+    "published_at": "2026-12-30T15:15:00+00:00",
+    "summary": "Lil Wayne 将于 2027 年 1 月 14 日正式入驻好莱坞星光大道，成为该年度首位获得此殊荣的艺人。这也让这位来自路易斯安那州的传奇说唱歌手收获了属于自己的第 2867 颗星光大道星标。",
+    "image": "https://pbs.twimg.com/media/Hay7UetWQAA6W_u.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Lil Wayne 将获得好莱坞星光大道 2027 年度的第一颗星。",
+        "content_en": "Lil Wayne is set to receive the Hollywood Walk of Fame’s first star of 2027."
+      },
+      {
+        "type": "text",
+        "content": "在今年夏天被宣布为 2027 届入选成员后，好莱坞星光大道委员会于周二（12 月 29 日）透露，这位路易斯安那州说唱歌手的授星仪式将于 2027 年 1 月 14 日举行。Big Boy 将主持此次活动，届时 Weezy 将被授予好莱坞星光大道的第 2,867 颗星星。",
+        "content_en": "After being announced as a member of the 2027 class over the summer, on Tuesday (Dec. 29), the HWOF committee revealed the Louisiana rapper’s ceremony will take place on Jan. 14, 2027. Big Boy will host the event, during which Weezy will be honored with the 2,867th star on the Hollywood Walk of Fame."
+      },
+      {
+        "type": "text",
+        "content": "“好莱坞商会非常高兴地欢迎 Lil Wayne 加入好莱坞星光大道，”星光大道制作人 Ana Martinez 表示。“向 Lil Wayne 颁发好莱坞星光大道星星，是对一位跨越音乐与代际的文化偶像的庆祝。他的创造力、独创性以及对嘻哈音乐不可否认的影响力，共同塑造了一个时代的音乐声音与文化。这一荣誉实至名归，能够庆祝他卓越的传奇色彩以及他对娱乐产业作出的持久贡献，我们深感荣幸。”",
+        "content_en": "“The Hollywood Chamber of Commerce is proud to welcome Lil Wayne to the Hollywood Walk of Fame,” stated Walk of Fame producer Ana Martinez. “Honoring Lil Wayne with a star on the Hollywood Walk of Fame is a celebration of a cultural icon whose influence has transcended music and generations. His creativity, originality, and undeniable impact on hip-hop have helped shape the sound and culture of an era. This recognition is well deserved, and it is an honor to celebrate his remarkable legacy and the lasting mark he has made on the entertainment industry.”"
+      },
+      {
+        "type": "text",
+        "content": "Tune 加入了不断壮大的获得星标的说唱歌手名单，其中包括 Queen Latifah、Pharrell、Ice Cube、50 Cent、Missy Elliott、Tupac Shakur、Dr. Dre 等人。",
+        "content_en": "Tune joins a growing list of rappers who have received stars, including Queen Latifah, Pharrell, Ice Cube, 50 Cent, Missy Elliott, Tupac Shakur, Dr. Dre and others."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Hay7UetWQAA6W_u.jpg?name=orig",
+        "alt": "@XXL 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "XXL Magazine",
+    "likes": 91,
+    "retweets": 25,
+    "replies": 8,
+    "engagement": 141,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
+    "title_en": "Lil Wayne is set to receive the Hollywood Walk of Fame’s first star of 2027.",
+    "summary_en": "Lil Wayne is set to receive the Hollywood Walk of Fame’s first star of 2027. After being announced as a member of the 2027 class over the summer, on Tuesday (Dec. 29), the HWOF committee revealed the Louisiana rapper’s c"
+  },
+  {
+    "id": "https://x.com/RapUp/status/2138294728395563115",
+    "title": "Lil Wayne 斩获好莱坞星光大道殊荣",
+    "url": "https://x.com/RapUp/status/2138294728395563115",
+    "source": "@RapUp",
+    "source_type": "x",
+    "published_at": "2026-12-30T15:22:45+00:00",
+    "summary": "好莱坞商会刚刚官宣 Lil Wayne 的星光大道授星仪式定于 2027 年 1 月 14 日举行，这将是 2027 年揭幕的第一颗星星。这位说唱巨星终于在好莱坞获得了应有的认可。",
+    "image": "https://pbs.twimg.com/media/Hay_uMNWQAANaFW.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Lil Wayne 在好莱坞迎来了属于他的高光时刻 👑⭐ 好莱坞商会刚刚宣布 Wayne 的星光大道授星仪式将于 2027 年 1 月 14 日举行，这将是 2027 年揭幕的第一颗星星。Wayne 终于得到他应有的尊重了吗？",
+        "content_en": "Lil Wayne is getting his flowers in Hollywood 👑⭐ The Hollywood Chamber of Commerce just announced Wayne's Walk of Fame ceremony for January 14, 2027, and his will be the first star unveiled in 2027. Is Wayne finally getting the respect he deserves?"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Hay_uMNWQAANaFW.jpg?name=orig",
+        "alt": "@RapUp 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Rap-Up",
+    "likes": 2,
+    "retweets": 1,
+    "replies": 0,
+    "engagement": 4,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
+    "title_en": "Lil Wayne is getting his flowers in Hollywood 👑⭐ The Hollywood Chamber of Commerce just anno...",
+    "summary_en": "Lil Wayne is getting his flowers in Hollywood 👑⭐ The Hollywood Chamber of Commerce just announced Wayne's Walk of Fame ceremony for January 14, 2027, and his will be the first star unveiled in 2027. Is Wayne finally gett"
+  },
+  {
+    "id": "https://x.com/DailyLoud/status/2138292273666515353",
+    "title": "女子发文称若男友最爱 Future 则是恋爱危险信号引发热议",
+    "url": "https://x.com/DailyLoud/status/2138292273666515353",
+    "source": "@DailyLoud",
+    "source_type": "x",
+    "published_at": "2026-12-30T15:13:00+00:00",
+    "summary": "一位女性在社媒发文称，如果一个男生的最爱说唱歌手是 Future，那就是一个明显的危险信号，该言论迅速引发了病毒式传播与广泛讨论。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2138287006526353408/img/slnpryqbhgfxofXB.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "一位女子发文称如果一个男生的最爱说唱歌手是 Future，那就是一个恋爱危险信号，该言论目前正在网络上走红 👀",
+        "content_en": "A woman is going viral after saying it’s a red flag if a man’s favorite rapper is Future 👀"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2138287006526353408/img/slnpryqbhgfxofXB.jpg",
+        "alt": "@DailyLoud 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Daily Loud",
+    "likes": 243,
+    "retweets": 33,
+    "replies": 55,
+    "engagement": 309,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
+    "title_en": "A woman is going viral after saying it’s a red flag if a man’s favorite rapper is Future 👀",
+    "summary_en": "A woman is going viral after saying it’s a red flag if a man’s favorite rapper is Future 👀"
+  },
+  {
+    "id": "https://x.com/DailyLoud/status/2138289758199800293",
+    "title": "Jay-Z 拒绝在法律诉讼中交出与 Diddy 参加派对的记录",
+    "url": "https://x.com/DailyLoud/status/2138289758199800293",
+    "source": "@DailyLoud",
+    "source_type": "x",
+    "published_at": "2026-12-30T15:03:00+00:00",
+    "summary": "在持续的法律纠纷中，Jay-Z 拒绝交出他与 Diddy 一同参加派对的记录。该案件涉及一项指控两人在 2000 年性侵一名 13 岁女孩的诉讼，目前该诉讼已被驳回，Jay-Z 也已否认相关指控。",
+    "image": "https://pbs.twimg.com/media/Hay4fA-WUAEYsLZ.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "作为正在进行的一场法律纠纷的一部分，Jay-Z 拒绝交出他与 Diddy 一起参加派对的记录。",
+        "content_en": "Jay-Z is refusing to turn over records about parties he attended with Diddy as part of an ongoing legal dispute."
+      },
+      {
+        "type": "text",
+        "content": "该案件涉及一项指控这两人在 2000 年性侵一名 13 岁女孩的诉讼。该诉讼随后被驳回，Jay-Z 也否认了这些指控。",
+        "content_en": "The case involves a lawsuit that accused both men of sexually assaulting a 13-year-old girl in 2000. The lawsuit was later dismissed, and Jay-Z has denied the allegations."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Hay4fA-WUAEYsLZ.jpg?name=orig",
+        "alt": "@DailyLoud 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Daily Loud",
+    "likes": 271,
+    "retweets": 51,
+    "replies": 36,
+    "engagement": 373,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
+    "title_en": "Jay-Z is refusing to turn over records about parties he attended with Diddy as part of an on...",
+    "summary_en": "Jay-Z is refusing to turn over records about parties he attended with Diddy as part of an ongoing legal dispute. The case involves a lawsuit that accused both men of sexually assaulting a 13-year-old girl in 2000. The la"
+  },
+  {
+    "id": "https://x.com/RedMedia_us/status/2138289187514200209",
+    "title": "他们没有这样做",
+    "url": "https://x.com/RedMedia_us/status/2138289187514200209",
+    "source": "@RedMedia_us",
+    "source_type": "x",
+    "published_at": "2026-12-30T15:00:44+00:00",
+    "summary": "他们没有这样做。",
+    "image": "https://pbs.twimg.com/media/G9wUjqmWEAAe0mq.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "他们没有这样做。",
+        "content_en": "They did not."
+      },
+      {
+        "type": "text",
+        "content": "引用 @RedMedia_us：Beyoncé and Megan Thee Stallion will Release ACT III in 2026."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/G9wUjqmWEAAe0mq.jpg?name=orig",
+        "alt": "@RedMedia_us 引用推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/G9wUjqmWYAAL8A0.jpg?name=orig",
+        "alt": "@RedMedia_us 引用推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Red Media",
+    "likes": 46,
+    "retweets": 2,
+    "replies": 4,
+    "engagement": 50,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
+    "quote": {
+      "author_name": "Red Media",
+      "handle": "@RedMedia_us",
+      "avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
+      "text": "Beyoncé and Megan Thee Stallion will Release ACT III in 2026.",
+      "url": "https://x.com/RedMedia_us/status/2007502157311029287",
+      "images": [
+        "https://pbs.twimg.com/media/G9wUjqmWEAAe0mq.jpg?name=orig",
+        "https://pbs.twimg.com/media/G9wUjqmWYAAL8A0.jpg?name=orig"
+      ]
+    },
+    "title_en": "They did not.",
+    "summary_en": "They did not."
+  },
+  {
     "id": "https://x.com/HotNewHipHop/status/2138289090424349093",
     "title": "Drake 成为 2026 年 Billboard Hot 100 前十中唯一的说唱歌手",
     "url": "https://x.com/HotNewHipHop/status/2138289090424349093",
@@ -38,10 +397,10 @@
       "X快讯"
     ],
     "author_name": "HotNewHipHop",
-    "likes": 1,
-    "retweets": 0,
-    "replies": 1,
-    "engagement": 1,
+    "likes": 69,
+    "retweets": 16,
+    "replies": 3,
+    "engagement": 101,
     "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
     "title_en": "Drake was officially the only rapper to land a solo track in the top 10 of the Billboard Hot...",
     "summary_en": "Drake was officially the only rapper to land a solo track in the top 10 of the Billboard Hot 100 in 2026 📈🔥 Drake accounted for all 10 rap songs that reached the chart’s top 10 this year. The only other rappers to achiev"
@@ -85,13 +444,60 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 41,
-    "retweets": 4,
-    "replies": 7,
-    "engagement": 49,
+    "likes": 80,
+    "retweets": 8,
+    "replies": 10,
+    "engagement": 96,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Happy birthday, @NardoWick! 🎉 What's your favorite song of his?",
     "summary_en": "Happy birthday, @NardoWick! 🎉 What's your favorite song of his?"
+  },
+  {
+    "id": "https://x.com/Rap/status/2138287347091530096",
+    "title": "今天是 XXXTentacion 在 SoundCloud 发布 \"Look At Me!\" 11 周年",
+    "url": "https://x.com/Rap/status/2138287347091530096",
+    "source": "@Rap",
+    "source_type": "x",
+    "published_at": "2026-12-30T14:53:25+00:00",
+    "summary": "11 年前的今天，XXXTentacion 在 SoundCloud 上发布了 \"Look At Me!\" 🕊️，这首歌彻底改变了他的一生。",
+    "image": "https://pbs.twimg.com/media/Hay5AZvW4AAEt-W.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "11 年前的今天，XXXTentacion 在 SoundCloud 上发布了 \"Look At Me!\" 🕊️",
+        "content_en": "11 years ago today, XXXTentacion released \"Look At Me!\" on SoundCloud 🕊️"
+      },
+      {
+        "type": "text",
+        "content": "正是这首歌永远改变了他的人生。",
+        "content_en": "It was the song that changed his life forever."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Hay5AZvW4AAEt-W.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Hay5AZgXAAA3jHn.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "RapTV",
+    "likes": 194,
+    "retweets": 11,
+    "replies": 5,
+    "engagement": 216,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
+    "title_en": "11 years ago today, XXXTentacion released \"Look At Me!",
+    "summary_en": "11 years ago today, XXXTentacion released \"Look At Me!\" on SoundCloud 🕊️ It was the song that changed his life forever."
   },
   {
     "id": "https://x.com/2Cool2Blog/status/2138285109241586100",
@@ -127,58 +533,13 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 1,
-    "retweets": 0,
+    "likes": 22,
+    "retweets": 5,
     "replies": 1,
-    "engagement": 1,
+    "engagement": 32,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Fans crowding over Davido’s Rolls Royce after his performance 😳",
     "summary_en": "Fans crowding over Davido’s Rolls Royce after his performance 😳"
-  },
-  {
-    "id": "https://x.com/HotNewHipHop/status/2138283355841999232",
-    "title": "Ye 新歌《ALL IS LOVE》即将发布",
-    "url": "https://x.com/HotNewHipHop/status/2138283355841999232",
-    "source": "@HotNewHipHop",
-    "source_type": "x",
-    "published_at": "2026-12-30T14:37:34+00:00",
-    "summary": "Ye 宣布其全新单曲《ALL IS LOVE》即将重磅发布。",
-    "image": "https://pbs.twimg.com/media/Hay1YSaXIAAG0YJ.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "YE"
-      },
-      {
-        "type": "text",
-        "content": "ALL IS LOVE (新歌)",
-        "content_en": "ALL IS LOVE (NEW SONG)"
-      },
-      {
-        "type": "text",
-        "content": "即将发布 🚨",
-        "content_en": "DROPPING SOON 🚨"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Hay1YSaXIAAG0YJ.jpg?name=orig",
-        "alt": "@HotNewHipHop 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "HotNewHipHop",
-    "likes": 13,
-    "retweets": 1,
-    "replies": 2,
-    "engagement": 15,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
-    "title_en": "YE ALL IS LOVE (NEW SONG) DROPPING SOON 🚨",
-    "summary_en": "YE ALL IS LOVE (NEW SONG) DROPPING SOON 🚨"
   },
   {
     "id": "https://x.com/RollingStone/status/2138281404811088076",
@@ -213,44 +574,45 @@
       "X快讯"
     ],
     "author_name": "Rolling Stone",
-    "likes": 16,
-    "retweets": 2,
+    "likes": 42,
+    "retweets": 4,
     "replies": 2,
-    "engagement": 20,
+    "engagement": 50,
     "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
     "title_en": ".@slayyyter talks about the many genres of “Crank”: “I feel like we were joking when we made...",
     "summary_en": ".@slayyyter talks about the many genres of “Crank”: “I feel like we were joking when we made it about that end bit. We were like, oh, this is the kind of Playboi Carti, like straight boy moment where people like mosh. Yo"
   },
   {
-    "id": "https://x.com/hiphopcnation/status/2138078989985988856",
-    "title": "Lil Wayne 将于 2027 年 1 月 14 日星期四正式获得好莱坞星光大道星星",
-    "url": "https://x.com/hiphopcnation/status/2138078989985988856",
-    "source": "@hiphopcnation",
+    "id": "https://x.com/HotNewHipHop/status/2138278625950470551",
+    "title": "Lil Wayne 将正式获得好莱坞星光大道之星荣誉",
+    "url": "https://x.com/HotNewHipHop/status/2138278625950470551",
+    "source": "@HotNewHipHop",
     "source_type": "x",
-    "published_at": "2026-12-30T01:05:29+00:00",
-    "summary": "Lil Wayne 将于 2027 年 1 月 14 日星期四正式获得 2027 年度的首颗好莱坞星光大道星星。好莱坞商会于 12 月 29 日星期二公布了这一消息。",
-    "image": "https://pbs.twimg.com/media/Hav6fdUW8AAEjc8.jpg?name=orig",
+    "published_at": "2026-12-30T14:18:46+00:00",
+    "summary": "Lil Wayne 将正式荣获好莱坞星光大道之星 ⭐️ 典礼定于 1 月 14 日上午 11 点 30 分（太平洋时间）在好莱坞大道举行。",
+    "image": "https://pbs.twimg.com/media/HayxE_YXoAAAbub.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Lil Wayne 将于 2027 年 1 月 14 日星期四正式获得好莱坞星光大道星星",
-        "content_en": "Lil Wayne will officially receive the first Hollywood Walk of Fame star of 2027 on Thursday, January 14"
+        "content": "Lil Wayne 将正式荣获好莱坞星光大道之星 ⭐️",
+        "content_en": "Lil Wayne is officially being honored with a star on the Hollywood Walk of Fame ⭐️"
       },
       {
         "type": "text",
-        "content": "好莱坞商会于 12 月 29 日星期二宣布了这一消息，此前 Lil Wayne 于 2026 年 7 月入选 2027 年度表彰名单",
-        "content_en": "The Hollywood Chamber of Commerce announced on Tuesday (Dec. 29) following Lil Wayne’s selection in July 2026 for the 2027 class"
-      },
-      {
-        "type": "text",
-        "content": "Grandmaster Flash 也是该年度的荣誉获得者之一。",
-        "content_en": "Grandmaster Flash also honoree in that class."
+        "content": "该颁奖典礼定于 1 月 14 日上午 11 点 30 分（太平洋时间）在好莱坞大道举行。",
+        "content_en": "The ceremony is set to take place on January 14th at 11:30 AM PT on Hollywood Boulevard."
       },
       {
         "type": "image",
-        "url": "https://pbs.twimg.com/media/Hav6fdUW8AAEjc8.jpg?name=orig",
-        "alt": "@hiphopcnation 推文配图",
+        "url": "https://pbs.twimg.com/media/HayxE_YXoAAAbub.jpg?name=orig",
+        "alt": "@HotNewHipHop 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/HayxE_VXIAE5pXC.jpg?name=orig",
+        "alt": "@HotNewHipHop 推文配图",
         "media_kind": "photo"
       }
     ],
@@ -258,14 +620,61 @@
     "tags": [
       "X快讯"
     ],
-    "author_name": "HIPHOP CROWN NATION",
-    "likes": 70,
-    "retweets": 31,
-    "replies": 2,
-    "engagement": 132,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
-    "title_en": "Lil Wayne will officially receive the first Hollywood Walk of Fame star of 2027 on Thursday,...",
-    "summary_en": "Lil Wayne will officially receive the first Hollywood Walk of Fame star of 2027 on Thursday, January 14 The Hollywood Chamber of Commerce announced on Tuesday (Dec. 29) following Lil Wayne’s selection in July 2026 for th"
+    "author_name": "HotNewHipHop",
+    "likes": 132,
+    "retweets": 23,
+    "replies": 5,
+    "engagement": 178,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
+    "title_en": "Lil Wayne is officially being honored with a star on the Hollywood Walk of Fame ⭐️ The cerem...",
+    "summary_en": "Lil Wayne is officially being honored with a star on the Hollywood Walk of Fame ⭐️ The ceremony is set to take place on January 14th at 11:30 AM PT on Hollywood Boulevard."
+  },
+  {
+    "id": "https://x.com/Rap/status/2138278232818417795",
+    "title": "Frank Ocean 因新歌发布在 Spotify 全球艺人排行榜上飙升 31 位",
+    "url": "https://x.com/Rap/status/2138278232818417795",
+    "source": "@Rap",
+    "source_type": "x",
+    "published_at": "2026-12-30T14:17:12+00:00",
+    "summary": "在发布新歌后，Frank Ocean 在 Spotify 全球艺人排行榜上跃升了 31 位‼️ 然而这首歌甚至都没有在 Spotify 上线 😭",
+    "image": "https://pbs.twimg.com/media/Haywt02XgAA5_sj.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "在发布新歌后，Frank Ocean 在 Spotify 全球艺人排行榜上跃升了 31 位‼️",
+        "content_en": "Frank Ocean jumped 31 spots on Spotify’s Global Artists chart following his new song‼️"
+      },
+      {
+        "type": "text",
+        "content": "这首歌甚至都没有在 Spotify 上线 😭",
+        "content_en": "The song isn't even available on Spotify 😭"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Haywt02XgAA5_sj.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Haywt04X0AARKSo.jpg?name=orig",
+        "alt": "@Rap 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "RapTV",
+    "likes": 446,
+    "retweets": 10,
+    "replies": 3,
+    "engagement": 466,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
+    "title_en": "Frank Ocean jumped 31 spots on Spotify’s Global Artists chart following his new song‼️ The s...",
+    "summary_en": "Frank Ocean jumped 31 spots on Spotify’s Global Artists chart following his new song‼️ The song isn't even available on Spotify 😭"
   },
   {
     "id": "https://x.com/2Cool2Blog/status/2138277782735950005",
@@ -301,10 +710,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 1,
-    "retweets": 0,
+    "likes": 2,
+    "retweets": 1,
     "replies": 1,
-    "engagement": 1,
+    "engagement": 4,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Quavo signing autographs in the airport in Thailand after performing in Abidjan, Côte d’Ivoire",
     "summary_en": "Quavo signing autographs in the airport in Thailand after performing in Abidjan, Côte d’Ivoire"
@@ -342,10 +751,10 @@
       "X快讯"
     ],
     "author_name": "Pitchfork",
-    "likes": 30,
-    "retweets": 2,
+    "likes": 45,
+    "retweets": 8,
     "replies": 3,
-    "engagement": 34,
+    "engagement": 61,
     "author_avatar": "https://pbs.twimg.com/profile_images/1605611024236822528/Gc7Tp50B_200x200.jpg",
     "title_en": "Weaving psych rock and shoegaze textures into her mellifluous R&B ethos, Kelela’s new album...",
     "summary_en": "Weaving psych rock and shoegaze textures into her mellifluous R&B ethos, Kelela’s new album turns to guitars at a moment fraught with social and emotional tension Read our review: https://pitchfork.visitlink.me/-FxOOk"
@@ -389,10 +798,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 2009,
-    "retweets": 70,
-    "replies": 88,
-    "engagement": 2149,
+    "likes": 3530,
+    "retweets": 117,
+    "replies": 139,
+    "engagement": 3764,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "Ken Carson on current underground rappers: \"im 26 go look up the \" ug \" rappers they all 23+...",
     "summary_en": "Ken Carson on current underground rappers: \"im 26 go look up the \" ug \" rappers they all 23+ with no hits it's sad\""
@@ -431,10 +840,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 1324,
-    "retweets": 72,
-    "replies": 18,
-    "engagement": 1468,
+    "likes": 1884,
+    "retweets": 93,
+    "replies": 23,
+    "engagement": 2070,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "Ken Carson says he wants Travis Scott featured on “BLUSH” & confirms he’s producing on Lil U...",
     "summary_en": "Ken Carson says he wants Travis Scott featured on “BLUSH” & confirms he’s producing on Lil Uzi Vert’s upcoming album 👀"
@@ -467,10 +876,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 18,
+    "likes": 23,
     "retweets": 0,
-    "replies": 8,
-    "engagement": 18,
+    "replies": 12,
+    "engagement": 23,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Joe Budden says he doesn’t see Meek Mill having a Hit Record on his own anytime soon.",
     "summary_en": "Joe Budden says he doesn’t see Meek Mill having a Hit Record on his own anytime soon. The JBP cast disagrees"
@@ -513,10 +922,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 3010,
-    "retweets": 202,
-    "replies": 48,
-    "engagement": 3414,
+    "likes": 3502,
+    "retweets": 236,
+    "replies": 51,
+    "engagement": 3974,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "YE ALL IS LOVE COMING SOON 🚨 ▫️ Now available for pre-save",
     "summary_en": "YE ALL IS LOVE COMING SOON 🚨 ▫️ Now available for pre-save"
@@ -549,10 +958,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 276,
-    "retweets": 23,
+    "likes": 616,
+    "retweets": 54,
     "replies": 0,
-    "engagement": 322,
+    "engagement": 724,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Remember when Cardi B was giving Normani emotional support on the set of WAP 😭",
     "summary_en": "Remember when Cardi B was giving Normani emotional support on the set of WAP 😭"
@@ -585,10 +994,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 2,
+    "likes": 3,
     "retweets": 2,
     "replies": 1,
-    "engagement": 6,
+    "engagement": 7,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Liam Gallagher Won't Stand for Oasis Slander, Goes Off on 'Sh*tC*nt' Troll",
     "summary_en": "Liam Gallagher Won't Stand for Oasis Slander, Goes Off on 'Sh*tC*nt' Troll"
@@ -621,10 +1030,10 @@
       "X快讯"
     ],
     "author_name": "HipHopDX",
-    "likes": 37,
-    "retweets": 9,
-    "replies": 3,
-    "engagement": 55,
+    "likes": 51,
+    "retweets": 10,
+    "replies": 4,
+    "engagement": 71,
     "author_avatar": "https://pbs.twimg.com/profile_images/2001016756895207428/5mV7HeBB_200x200.jpg",
     "title_en": "The Game says Clipse’s “Grindin’” pissed him off when it dropped.⁣ ⁣ Is he valid for this?",
     "summary_en": "The Game says Clipse’s “Grindin’” pissed him off when it dropped.⁣ ⁣ Is he valid for this?"
@@ -714,53 +1123,13 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 358,
-    "retweets": 45,
-    "replies": 5,
-    "engagement": 448,
+    "likes": 386,
+    "retweets": 47,
+    "replies": 6,
+    "engagement": 480,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Only 10 songs by rappers reached the Top 10 of the Billboard Hot 100 in 2026… and all of the...",
     "summary_en": "Only 10 songs by rappers reached the Top 10 of the Billboard Hot 100 in 2026… and all of them were by Drake 😳 Here’s where each song peaked: #1 - “Janice STFU” #2 - “Ran To Atlanta” ft. Future & Molly Santana #3 - “Whisp"
-  },
-  {
-    "id": "https://x.com/Kurrco/status/2138138011359441398",
-    "title": "11年前的今天，XXXTENTACION 发布了神曲 Look At Me!",
-    "url": "https://x.com/Kurrco/status/2138138011359441398",
-    "source": "@Kurrco",
-    "source_type": "x",
-    "published_at": "2026-12-30T05:00:01+00:00",
-    "summary": "本文回顾了已故说唱歌手 XXXTENTACION 的代表作 Look At Me! 发布 11 周年。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2138133374401224704/img/SLaXBiSz-1EMb-a3.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "11年前的今天...",
-        "content_en": "11 years ago today..."
-      },
-      {
-        "type": "text",
-        "content": "XXXTENTACION — Look At Me!"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2138133374401224704/img/SLaXBiSz-1EMb-a3.jpg",
-        "alt": "@Kurrco 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Kurrco",
-    "likes": 3076,
-    "retweets": 433,
-    "replies": 50,
-    "engagement": 3942,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
-    "title_en": "11 years ago today... XXXTENTACION — Look At Me!",
-    "summary_en": "11 years ago today... XXXTENTACION — Look At Me!"
   },
   {
     "id": "https://x.com/nfr_podcast/status/2138138008193016100",
@@ -806,10 +1175,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 4556,
-    "retweets": 332,
-    "replies": 75,
-    "engagement": 5220,
+    "likes": 4990,
+    "retweets": 363,
+    "replies": 82,
+    "engagement": 5716,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Happy birthday to producer MANEESH ON THE BEAT 🎂 His credits: • Champagne Poetry — Drake • M...",
     "summary_en": "Happy birthday to producer MANEESH ON THE BEAT 🎂 His credits: • Champagne Poetry — Drake • Maria I’m Drunk — Travis Scott, Justin Bieber & Young Thug • Too Good — Drake & Rihanna • 9 5 . s o u th — J. Cole • Sandra’s Ros"
@@ -842,10 +1211,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 7,
+    "likes": 8,
     "retweets": 2,
     "replies": 0,
-    "engagement": 11,
+    "engagement": 12,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Nicki Minaj's Husband Kenneth Petty Reportedly Cuts Ties With Lawyer Through Text",
     "summary_en": "Nicki Minaj's Husband Kenneth Petty Reportedly Cuts Ties With Lawyer Through Text"
@@ -878,10 +1247,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 324,
-    "retweets": 33,
-    "replies": 25,
-    "engagement": 390,
+    "likes": 364,
+    "retweets": 37,
+    "replies": 26,
+    "engagement": 438,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "G Herbo is addicted to “Power,” calling it the greatest TV show ever and saying it's on anot...",
     "summary_en": "G Herbo is addicted to “Power,” calling it the greatest TV show ever and saying it's on another level compared to “The Wire.” 👀"
@@ -914,49 +1283,13 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 815,
-    "retweets": 122,
-    "replies": 140,
-    "engagement": 1059,
+    "likes": 872,
+    "retweets": 128,
+    "replies": 153,
+    "engagement": 1128,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Looze Cannon performs his track “Now or Never” for Blockwork TV.",
     "summary_en": "Looze Cannon performs his track “Now or Never” for Blockwork TV."
-  },
-  {
-    "id": "https://x.com/mymixtapez/status/2138100096474771947",
-    "title": "Jay-Z 拒绝交出与 Diddy 参加派对的记录",
-    "url": "https://x.com/mymixtapez/status/2138100096474771947",
-    "source": "@mymixtapez",
-    "source_type": "x",
-    "published_at": "2026-12-30T02:29:21+00:00",
-    "summary": "在一场已被驳回的诉讼相关的法律大战中，Jay-Z 拒绝交出他与 Diddy 共同参加派对的记录。该诉讼此前指控他们在 2000 年性侵了一名 13 岁女孩。",
-    "image": "https://pbs.twimg.com/media/HawMOTsX0AA-a8_.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "在一场持续的法律战中，Jay-Z 拒绝交出他与 Diddy 参加派对的记录。此前有一起已被驳回的诉讼，指控他们在 2000 年性侵了一名 13 岁女孩。",
-        "content_en": "Jay-Z refuses to hand over records of parties he attended with Diddy in an ongoing legal battle over a dismissed lawsuit that accused them of sexually assaulting a 13-year-old girl in 2000."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HawMOTsX0AA-a8_.jpg?name=orig",
-        "alt": "@mymixtapez 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "My Mixtapez",
-    "likes": 1325,
-    "retweets": 384,
-    "replies": 75,
-    "engagement": 2093,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
-    "title_en": "Jay-Z refuses to hand over records of parties he attended with Diddy in an ongoing legal bat...",
-    "summary_en": "Jay-Z refuses to hand over records of parties he attended with Diddy in an ongoing legal battle over a dismissed lawsuit that accused them of sexually assaulting a 13-year-old girl in 2000."
   },
   {
     "id": "https://x.com/nfr_podcast/status/2137925591990927636",
@@ -995,10 +1328,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 11144,
-    "retweets": 935,
-    "replies": 231,
-    "engagement": 13014,
+    "likes": 11240,
+    "retweets": 943,
+    "replies": 235,
+    "engagement": 13126,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "DRAKE 🚨 PIECE OF ME (NEW HQ SNIPPET) • Previewed by Adin Ross",
     "summary_en": "DRAKE 🚨 PIECE OF ME (NEW HQ SNIPPET) • Previewed by Adin Ross"
@@ -1031,10 +1364,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 3,
+    "likes": 4,
     "retweets": 4,
     "replies": 1,
-    "engagement": 11,
+    "engagement": 12,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Watch Rick Ross Stay Silent in Newly Released Bodycam Arrest Footage",
     "summary_en": "Watch Rick Ross Stay Silent in Newly Released Bodycam Arrest Footage"
@@ -1076,10 +1409,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 145,
+    "likes": 147,
     "retweets": 19,
     "replies": 7,
-    "engagement": 183,
+    "engagement": 185,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "CHOW LEE SAD SONG! (MUSIC VIDEO) OUT NOW 🚨",
     "summary_en": "CHOW LEE SAD SONG! (MUSIC VIDEO) OUT NOW 🚨"
@@ -1154,10 +1487,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 5184,
-    "retweets": 544,
-    "replies": 75,
-    "engagement": 6272,
+    "likes": 5361,
+    "retweets": 558,
+    "replies": 77,
+    "engagement": 6477,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "NFR's Album of the Year is J. Cole's 'THE FALL-OFF' 🏆",
     "summary_en": "NFR's Album of the Year is J. Cole's 'THE FALL-OFF' 🏆"
@@ -1196,65 +1529,13 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 588,
-    "retweets": 41,
+    "likes": 630,
+    "retweets": 42,
     "replies": 6,
-    "engagement": 670,
+    "engagement": 714,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Travis Scott hard at work in the studio working on his next album 👀",
     "summary_en": "Travis Scott hard at work in the studio working on his next album 👀"
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2138062269116285360",
-    "title": "Lil Wayne 将荣获 2027 年度好莱坞星光大道首颗之星",
-    "url": "https://x.com/ComplexMusic/status/2138062269116285360",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-29T23:59:02+00:00",
-    "summary": "Lil Wayne 将于 1 月 14 日在好莱坞星光大道接受 2027 年的第一颗星，星光大道制作人称赞其对嘻哈音乐有着不可磨灭的巨大影响。",
-    "image": "https://pbs.twimg.com/media/HavsSzmXoAAgKlB.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Lil Wayne 正在好莱坞获得属于他的至高荣誉 ⭐️",
-        "content_en": "Lil Wayne is getting his flowers in Hollywood ⭐️"
-      },
-      {
-        "type": "text",
-        "content": "Weezy 即将获得 2027 年度好莱坞星光大道的第一颗之星，入选仪式定于 1 月 14 日举行。",
-        "content_en": "Weezy is set to receive the first star of 2027 on the Hollywood Walk of Fame, with his induction ceremony taking place on Jan. 14."
-      },
-      {
-        "type": "text",
-        "content": "星光大道制作人 Ana Martinez 在一份声明中表示：“他的创造力、原创性以及对说唱音乐不可否认的影响力，共同塑造了一个时代的音色与文化。”",
-        "content_en": "“His creativity, originality, and undeniable impact on hip-hop have helped shape the sound and culture of an era,” Walk of Fame producer Ana Martinez said in a statement."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HavsSzmXoAAgKlB.jpg?name=orig",
-        "alt": "@ComplexMusic 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HavsSzYW0AAWqYx.jpg?name=orig",
-        "alt": "@ComplexMusic 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 800,
-    "retweets": 145,
-    "replies": 9,
-    "engagement": 1090,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "Lil Wayne is getting his flowers in Hollywood ⭐️ Weezy is set to receive the first star of 2...",
-    "summary_en": "Lil Wayne is getting his flowers in Hollywood ⭐️ Weezy is set to receive the first star of 2027 on the Hollywood Walk of Fame, with his induction ceremony taking place on Jan. 14. “His creativity, originality, and undeni"
   },
   {
     "id": "https://x.com/Rap/status/2138062225860415799",
@@ -1397,10 +1678,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 3052,
-    "retweets": 245,
+    "likes": 4008,
+    "retweets": 312,
     "replies": 14,
-    "engagement": 3542,
+    "engagement": 4632,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg"
   },
   {
@@ -1431,10 +1712,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 2237,
-    "retweets": 122,
-    "replies": 12,
-    "engagement": 2481,
+    "likes": 2359,
+    "retweets": 131,
+    "replies": 13,
+    "engagement": 2621,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Young Buck shares a heartwarming phone call with his mom who’s battling dementia as 2Pac’s “...",
     "summary_en": "Young Buck shares a heartwarming phone call with his mom who’s battling dementia as 2Pac’s “Dear Mama” plays in the background. 🥹❤️"
@@ -1476,10 +1757,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 4182,
-    "retweets": 338,
-    "replies": 55,
-    "engagement": 4858,
+    "likes": 4290,
+    "retweets": 349,
+    "replies": 56,
+    "engagement": 4988,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "DIAMOND* BØRN TØ SHINE (MIXTAPE) JANUARY 2027 🚨",
     "summary_en": "DIAMOND* BØRN TØ SHINE (MIXTAPE) JANUARY 2027 🚨"
@@ -1534,42 +1815,6 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1721997387810357248/OgJajAW8_200x200.jpg",
     "title_en": "We're closing out 2026 with hot takes, big hip-hop moments, and plenty of laughs!",
     "summary_en": "We're closing out 2026 with hot takes, big hip-hop moments, and plenty of laughs! @Torae, @swaggysie, @PARISNIC0LE, and @GrayRizzy are bringing all the energy for THE VIP COUNTDOWN! 🥳 December 31 10PM ET SiriusXM Hip-Hop"
-  },
-  {
-    "id": "https://x.com/mymixtapez/status/2138045524599247148",
-    "title": "Lil Wayne 将于 1 月 14 日留名好莱坞星光大道",
-    "url": "https://x.com/mymixtapez/status/2138045524599247148",
-    "source": "@mymixtapez",
-    "source_type": "x",
-    "published_at": "2026-12-29T22:52:30+00:00",
-    "summary": "在经历了长达 30 多年的传奇音乐生涯后，Lil Wayne 终于将在 1 月 14 日荣获好莱坞星光大道星星表彰。",
-    "image": "https://pbs.twimg.com/media/HavdEvEaQAAVg3Q.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "在经历了长达 30 多年的传奇音乐生涯后，Lil Wayne 终于将在 1 月 14 日荣获好莱坞星光大道星星表彰🌟🔥",
-        "content_en": "Lil Wayne will finally be honored with a star on the Hollywood Walk of Fame after over 30 years of a legendary career on January 14🌟🔥"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HavdEvEaQAAVg3Q.jpg?name=orig",
-        "alt": "@mymixtapez 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "My Mixtapez",
-    "likes": 4800,
-    "retweets": 965,
-    "replies": 126,
-    "engagement": 6730,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
-    "title_en": "Lil Wayne will finally be honored with a star on the Hollywood Walk of Fame after over 30 ye...",
-    "summary_en": "Lil Wayne will finally be honored with a star on the Hollywood Walk of Fame after over 30 years of a legendary career on January 14🌟🔥"
   },
   {
     "id": "https://x.com/RapUp/status/2138044696505250263",
@@ -1687,10 +1932,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 1473,
-    "retweets": 57,
+    "likes": 1501,
+    "retweets": 58,
     "replies": 31,
-    "engagement": 1587,
+    "engagement": 1617,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Lil Uzi Vert posted an IG story saying \"Remember this day\" 1 year ago today‼️👀 Fans think th...",
     "summary_en": "Lil Uzi Vert posted an IG story saying \"Remember this day\" 1 year ago today‼️👀 Fans think this means Uzi could be dropping 'Forever Young' tonight 💿"
@@ -1818,10 +2063,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 384,
-    "retweets": 23,
-    "replies": 68,
-    "engagement": 430,
+    "likes": 421,
+    "retweets": 27,
+    "replies": 76,
+    "engagement": 475,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Red Media's Sexiest Male celebrities 2026 🔥 1.",
     "summary_en": "Red Media's Sexiest Male celebrities 2026 🔥 1.Maduka Okoye 2. Jude Bellingham 3.Jay-Z 4. Damson Idris 5. Theo James 6. Tom Holland 7. Kendrick Lamar 8. Rico Ross 9. Morris Chestnut 10. Stefon Diggs 11. Rema 13.Terell Car"
@@ -1901,10 +2146,10 @@
       "X快讯"
     ],
     "author_name": "HIPHOP CROWN NATION",
-    "likes": 64,
+    "likes": 72,
     "retweets": 17,
-    "replies": 63,
-    "engagement": 98,
+    "replies": 67,
+    "engagement": 106,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
     "title_en": "Nick Cannon warned people to stop provoking his baby mama, Bre Tiesi, claiming she “got hand...",
     "summary_en": "Nick Cannon warned people to stop provoking his baby mama, Bre Tiesi, claiming she “got hands for real” & is ready to fight if disrespected 👊 Nick admitted he has to tell her to “chill out” so she doesn’t actually punch "
@@ -2014,10 +2259,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 743,
-    "retweets": 97,
-    "replies": 22,
-    "engagement": 937,
+    "likes": 792,
+    "retweets": 103,
+    "replies": 24,
+    "engagement": 998,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Artists if your manager not behind you like Sexxy Red’s is behind her fire them. 😂",
     "summary_en": "Artists if your manager not behind you like Sexxy Red’s is behind her fire them. 😂"
@@ -2202,10 +2447,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 43,
+    "likes": 45,
     "retweets": 5,
     "replies": 4,
-    "engagement": 53,
+    "engagement": 55,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Blueface shows off his iced-out jewelry collection.",
     "summary_en": "Blueface shows off his iced-out jewelry collection. The polyamorous Los Angeles rapper received a number of Christmas gifts from his multiple partners, including a jewelry box from his girlfriend, Ashley. On Dec. 26, Blu"
@@ -2279,10 +2524,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 257,
-    "retweets": 14,
-    "replies": 19,
-    "engagement": 285,
+    "likes": 261,
+    "retweets": 15,
+    "replies": 20,
+    "engagement": 291,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "PlaqueBoyMax revealed that he plans to sign his first artist in 2027 and change their life.",
     "summary_en": "PlaqueBoyMax revealed that he plans to sign his first artist in 2027 and change their life. 👀 Who do you think he should sign? ⬇️"
@@ -2331,8 +2576,8 @@
     "source_type": "x",
     "published_at": "2026-12-29T19:36:23+00:00",
     "summary": "本文盘点了 Billboard 美国 Afrobeats 歌曲榜历史上上榜次数最多的艺人。其中 Asake 以 81 首高居榜首，Seyi Vibez 和 Wizkid 分别位列二三位。",
-    "image": "https://cdn-images.dzcdn.net/images/artist/a4bb37d57962c1270f5d31ebc2637981/1000x1000-000000-80-0-0.jpg",
-    "image_type": "artist_photo",
+    "image": null,
+    "image_type": "none",
     "content_blocks": [
       {
         "type": "text",
@@ -2350,10 +2595,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 6216,
-    "retweets": 766,
+    "likes": 6321,
+    "retweets": 772,
     "replies": 86,
-    "engagement": 7748,
+    "engagement": 7865,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Artists with the most entries in Billboard U.",
     "summary_en": "Artists with the most entries in Billboard U.S. Afrobeats Songs chart history: #1 Asake 81 #2 Seyi Vibez 71 #3 Wizkid 64 #4 Davido 59 #4 Burna Boy 59"
@@ -2391,10 +2636,10 @@
       "X快讯"
     ],
     "author_name": "HIPHOP CROWN NATION",
-    "likes": 179,
+    "likes": 182,
     "retweets": 54,
     "replies": 31,
-    "engagement": 287,
+    "engagement": 290,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
     "title_en": "Dame Dash just went off on DJ Vlad on his “America Nu Network” 19-minute response to him cal...",
     "summary_en": "Dame Dash just went off on DJ Vlad on his “America Nu Network” 19-minute response to him calling him out! 😲 “He’s known as the guy that when you get interviewed by him, there's a chance that your interview will be [playe"
@@ -2427,10 +2672,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 3202,
-    "retweets": 966,
-    "replies": 39,
-    "engagement": 5134,
+    "likes": 3267,
+    "retweets": 986,
+    "replies": 40,
+    "engagement": 5239,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Jhene Aiko releases the video to “He Belongs.”",
     "summary_en": "Jhene Aiko releases the video to “He Belongs.”"
@@ -2463,10 +2708,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 377,
-    "retweets": 26,
-    "replies": 47,
-    "engagement": 429,
+    "likes": 384,
+    "retweets": 27,
+    "replies": 48,
+    "engagement": 438,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "DDG says you don’t need a lawyer if you have ChatGPT and predicts college will become irrele...",
     "summary_en": "DDG says you don’t need a lawyer if you have ChatGPT and predicts college will become irrelevant within the next five to 10 years during a recent livestream. 👀"
@@ -2546,10 +2791,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 874,
-    "retweets": 71,
+    "likes": 899,
+    "retweets": 73,
     "replies": 13,
-    "engagement": 1016,
+    "engagement": 1045,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Cee Chyna is back with new music coming soon.",
     "summary_en": "Cee Chyna is back with new music coming soon."
@@ -2618,10 +2863,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 4623,
-    "retweets": 323,
+    "likes": 4714,
+    "retweets": 329,
     "replies": 22,
-    "engagement": 5269,
+    "engagement": 5372,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Victony, Don Toliver and Summer Walker's \"Slick\" rises to #1 on the Billboard US Afrobeats S...",
     "summary_en": "Victony, Don Toliver and Summer Walker's \"Slick\" rises to #1 on the Billboard US Afrobeats Songs chart for the first time."
@@ -2634,7 +2879,7 @@
     "source_type": "x",
     "published_at": "2026-12-29T18:20:01+00:00",
     "summary": "SZA 的 2022 年热门专辑《SOS》近期释出了全新音乐录影带，持续为专辑带来热度。",
-    "image": "https://cdn-images.dzcdn.net/images/artist/8ced041da2bed70d5715f0860956169b/1000x1000-000000-80-0-0.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f4/KendrickSZASPurs230725-19_-_54683179509_%28cropped%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "image_type": "artist_photo",
     "content_blocks": [
       {
@@ -2648,10 +2893,10 @@
       "X快讯"
     ],
     "author_name": "Pitchfork",
-    "likes": 85,
+    "likes": 87,
     "retweets": 16,
     "replies": 1,
-    "engagement": 117,
+    "engagement": 119,
     "author_avatar": "https://pbs.twimg.com/profile_images/1605611024236822528/Gc7Tp50B_200x200.jpg",
     "title_en": "SZA’s 2022 album SOS is still spawning new music videos https://pitchfork.",
     "summary_en": "SZA’s 2022 album SOS is still spawning new music videos https://pitchfork.com/story/watch-sza-drag-race-through-a-new-low-video?utm_source=twitter&utm_medium=social&utm_campaign=dhtwitter&utm_content=null"
@@ -2684,10 +2929,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 2475,
-    "retweets": 343,
+    "likes": 2517,
+    "retweets": 346,
     "replies": 63,
-    "engagement": 3161,
+    "engagement": 3209,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Burna Boy's \"Gbona\" has now surpassed 300 million streams on Spotify.",
     "summary_en": "Burna Boy's \"Gbona\" has now surpassed 300 million streams on Spotify."
@@ -3107,10 +3352,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 3976,
-    "retweets": 569,
+    "likes": 4017,
+    "retweets": 571,
     "replies": 85,
-    "engagement": 5114,
+    "engagement": 5159,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Katy Perry's \"Legendary Lovers\" enters the top 100 on the global Spotify chart for the first...",
     "summary_en": "Katy Perry's \"Legendary Lovers\" enters the top 100 on the global Spotify chart for the first time ever at #91 with 1.39 million streams."
@@ -3143,10 +3388,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 1553,
-    "retweets": 158,
+    "likes": 1563,
+    "retweets": 160,
     "replies": 12,
-    "engagement": 1869,
+    "engagement": 1883,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "BESTie's \"Love Options\" reaches a new peak of #60 on the global Spotify chart with 1.",
     "summary_en": "BESTie's \"Love Options\" reaches a new peak of #60 on the global Spotify chart with 1.6 million streams."
@@ -3711,11 +3956,11 @@
       "X快讯"
     ],
     "author_name": "Daily Loud",
-    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
-    "likes": 10905,
-    "retweets": 917,
+    "likes": 10938,
+    "retweets": 922,
     "replies": 93,
-    "engagement": 12739,
+    "engagement": 12782,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
     "title_en": "Young Thug gifted a fan his glasses after she sang along to every word at his Lagos show.",
     "summary_en": "Young Thug gifted a fan his glasses after she sang along to every word at his Lagos show."
   },
@@ -3823,10 +4068,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 98,
+    "likes": 99,
     "retweets": 13,
     "replies": 12,
-    "engagement": 124,
+    "engagement": 125,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Not they made the Nigerian version of Cardi B's UP for this chaotic AI Video 😭😭",
     "summary_en": "Not they made the Nigerian version of Cardi B's UP for this chaotic AI Video 😭😭"
@@ -3988,10 +4233,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 1257,
-    "retweets": 155,
+    "likes": 1301,
+    "retweets": 160,
     "replies": 16,
-    "engagement": 1567,
+    "engagement": 1621,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Cardi B's \"AM I THE DRAMA?\" Survives Christmas album bomb and remains in the Billboard 200 c...",
     "summary_en": "Cardi B's \"AM I THE DRAMA?\" Survives Christmas album bomb and remains in the Billboard 200 chart despite the re-entry of 25 more more albums. It is now on pace to become the longest charting female rap album released thi"
@@ -4004,8 +4249,8 @@
     "source_type": "x",
     "published_at": "2026-12-29T11:06:17+00:00",
     "summary": "Billboard 潜力热曲榜：YoungBoy Never Broke Again 的歌曲《Exit》以全新姿态空降第 3 位。",
-    "image": "https://cdn-images.dzcdn.net/images/artist/a4bb37d57962c1270f5d31ebc2637981/1000x1000-000000-80-0-0.jpg",
-    "image_type": "artist_photo",
+    "image": null,
+    "image_type": "none",
     "content_blocks": [
       {
         "type": "text",
@@ -4018,10 +4263,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 1559,
+    "likes": 1565,
     "retweets": 113,
     "replies": 28,
-    "engagement": 1785,
+    "engagement": 1791,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Billboard Bubbling Under Hot 100: #3(new) Exit, YoungBoy Never Broke Again.",
     "summary_en": "Billboard Bubbling Under Hot 100: #3(new) Exit, YoungBoy Never Broke Again."
@@ -4091,540 +4336,5 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Sabrin Carpenter's \"Manchild\" now ranks among the top 1000 most streamed songs in Spotify hi...",
     "summary_en": "Sabrin Carpenter's \"Manchild\" now ranks among the top 1000 most streamed songs in Spotify history."
-  },
-  {
-    "id": "https://x.com/RollingStone/status/2137825048417157239",
-    "title": "Olivia Rodrigo 的《Take Me Home (4 Christmas)》创下 Billboard 纪录",
-    "url": "https://x.com/RollingStone/status/2137825048417157239",
-    "source": "@RollingStone",
-    "source_type": "x",
-    "published_at": "2026-12-29T08:16:25+00:00",
-    "summary": "Olivia Rodrigo 的《Take Me Home (4 Christmas)》成为历史上首支同时登顶 Billboard 热门摇滚与另类歌曲榜以及热门另类歌曲榜的假日单曲。",
-    "image": "https://pbs.twimg.com/media/HasUidXWkAAqKHe.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Olivia Rodrigo 的单曲《Take Me Home (4 Christmas)》成为了 Billboard 榜单上第一首同时登顶 Hot Rock & Alternative Songs 榜和 Hot Alternative Songs 榜的节日单曲。",
-        "content_en": "Olivia Rodrigo‘s “Take Me Home (4 Christmas)” became the first holiday track to top both the Hot Rock & Alternative Songs and Hot Alternative Songs charts on Billboard."
-      },
-      {
-        "type": "text",
-        "content": "More: https://www.rollingstone.com/music/music-news/olivia-rodrigo-take-me-home-4-christmas-chart-history-1235684581/"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HasUidXWkAAqKHe.jpg?name=orig",
-        "alt": "@RollingStone 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Rolling Stone",
-    "likes": 1256,
-    "retweets": 100,
-    "replies": 10,
-    "engagement": 1456,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
-    "title_en": "Olivia Rodrigo‘s “Take Me Home (4 Christmas)” became the first holiday track to top both the...",
-    "summary_en": "Olivia Rodrigo‘s “Take Me Home (4 Christmas)” became the first holiday track to top both the Hot Rock & Alternative Songs and Hot Alternative Songs charts on Billboard. More: https://www.rollingstone.com/music/music-news"
-  },
-  {
-    "id": "https://x.com/chartdata/status/2137819470316085447",
-    "title": "Wizkid 单曲《Kese (Dance)》Spotify 播放量突破一亿",
-    "url": "https://x.com/chartdata/status/2137819470316085447",
-    "source": "@chartdata",
-    "source_type": "x",
-    "published_at": "2026-12-29T07:54:15+00:00",
-    "summary": "Wizkid 的热门单曲《Kese (Dance)》在 Spotify 平台上的播放量已经正式突破一亿次。这展现了该单曲在流媒体上的强劲表现与广泛影响力。",
-    "image": "https://pbs.twimg.com/media/HasPYOvaIAAO7Ab.png?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Wizkid 的单曲《Kese (Dance)》在 Spotify 上的播放量现已突破 1 亿次。",
-        "content_en": "Wizkid's \"Kese (Dance)\" has now surpassed 100 million streams on Spotify."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HasPYOvaIAAO7Ab.png?name=orig",
-        "alt": "@chartdata 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 10167,
-    "retweets": 2202,
-    "replies": 169,
-    "engagement": 14571,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "Wizkid's \"Kese (Dance)\" has now surpassed 100 million streams on Spotify.",
-    "summary_en": "Wizkid's \"Kese (Dance)\" has now surpassed 100 million streams on Spotify."
-  },
-  {
-    "id": "https://x.com/hiphopcnation/status/2137809307257172449",
-    "title": "流出的Lil Baby录音室文件引发AI使用猜测",
-    "url": "https://x.com/hiphopcnation/status/2137809307257172449",
-    "source": "@hiphopcnation",
-    "source_type": "x",
-    "published_at": "2026-12-29T07:13:52+00:00",
-    "summary": "流出的Lil Baby与Pharrell Williams合作单曲《Dead Fresh》录音室文件显示他可能使用了ChatGPT和Suno AI，音频中可以听到酷似Lil Baby的声音在创作主歌。",
-    "image": "https://pbs.twimg.com/media/HasFW_7X0AA3NQ4.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "流出的Lil Baby与Pharrell Williams合作单曲《Dead Fresh》录音室文件据称显示他使用了ChatGPT和Suno AI。",
-        "content_en": "A leaked studio session files for Lil Baby’s Pharrell Williams-produced single “Dead Fresh” allegedly show him using ChatGPT & Suno AI."
-      },
-      {
-        "type": "text",
-        "content": "可以听到一个听起来像是Lil Baby的声音在录音中推敲主歌歌词。",
-        "content_en": "A voice sounding like Lil Baby can be heard working through verses."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HasFW_7X0AA3NQ4.jpg?name=orig",
-        "alt": "@hiphopcnation 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137808340809916416/img/IfNBZOp9fuAvFA32.jpg",
-        "alt": "@hiphopcnation 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "HIPHOP CROWN NATION",
-    "likes": 19,
-    "retweets": 15,
-    "replies": 0,
-    "engagement": 49,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
-    "title_en": "A leaked studio session files for Lil Baby’s Pharrell Williams-produced single “Dead Fresh”...",
-    "summary_en": "A leaked studio session files for Lil Baby’s Pharrell Williams-produced single “Dead Fresh” allegedly show him using ChatGPT & Suno AI. A voice sounding like Lil Baby can be heard working through verses."
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2137780985852789036",
-    "title": "Doja Cat在与网络黑粉的骂战中语出惊人",
-    "url": "https://x.com/ComplexMusic/status/2137780985852789036",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-29T05:21:19+00:00",
-    "summary": "Doja Cat在与网络黑粉的口水战中发表了惊人言论，引发关注。",
-    "image": "https://pbs.twimg.com/media/HarselyXwAAc8Zj.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Doja Cat在与网络黑粉的骂战中宣称自己“一周做爱6次”。",
-        "content_en": "Doja Cat Declares She Gets 'F*cked Down 6 Times a Week' in Spat With Online Troll"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HarselyXwAAc8Zj.jpg?name=orig",
-        "alt": "Doja Cat Declares She Gets 'F*cked Down 6 Times a Week' in Spat With Online Troll",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 166,
-    "retweets": 13,
-    "replies": 7,
-    "engagement": 192,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "Doja Cat Declares She Gets 'F*cked Down 6 Times a Week' in Spat With Online Troll",
-    "summary_en": "Doja Cat Declares She Gets 'F*cked Down 6 Times a Week' in Spat With Online Troll"
-  },
-  {
-    "id": "https://x.com/2Cool2Blog/status/2137778933823135877",
-    "title": "Pusha T 与儿子打篮球时展现惊艳身姿",
-    "url": "https://x.com/2Cool2Blog/status/2137778933823135877",
-    "source": "@2Cool2Blog",
-    "source_type": "x",
-    "published_at": "2026-12-29T05:13:10+00:00",
-    "summary": "Pusha T 在与儿子打篮球时展现出惊艳的球场身姿。",
-    "image": "https://pbs.twimg.com/media/HarqMUSW8AAQk9k.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Pusha T 在与儿子打篮球时展现出惊艳的球场身姿。",
-        "content_en": "Crazy form from Pusha T as he plays basketball with his son"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HarqMUSW8AAQk9k.jpg",
-        "alt": "@2Cool2Blog 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "2Cool2Blog",
-    "likes": 361,
-    "retweets": 39,
-    "replies": 34,
-    "engagement": 439,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
-    "title_en": "Crazy form from Pusha T as he plays basketball with his son",
-    "summary_en": "Crazy form from Pusha T as he plays basketball with his son"
-  },
-  {
-    "id": "https://x.com/chartdata/status/2137772768867516598",
-    "title": "Tinashe 迎来首支 Spotify 播放量破亿的单曲",
-    "url": "https://x.com/chartdata/status/2137772768867516598",
-    "source": "@chartdata",
-    "source_type": "x",
-    "published_at": "2026-12-29T04:48:40+00:00",
-    "summary": "Tinashe 迎来了她的第一首在 Spotify 上播放量突破 10 亿次的歌曲。",
-    "image": "https://pbs.twimg.com/media/Hark-LobEAAWfSg.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Tinashe 迎来了她的第一首在 Spotify 上播放量突破 10 亿次的歌曲。",
-        "content_en": "Tinashe earns her first song with 1 billion streams on Spotify."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Hark-LobEAAWfSg.jpg?name=orig",
-        "alt": "@chartdata 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 8247,
-    "retweets": 524,
-    "replies": 52,
-    "engagement": 9295,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "Tinashe earns her first song with 1 billion streams on Spotify.",
-    "summary_en": "Tinashe earns her first song with 1 billion streams on Spotify."
-  },
-  {
-    "id": "https://x.com/chartdata/status/2137772057807225297",
-    "title": "Disco Lines 与 Tinashe 合作单曲破十亿播放量",
-    "url": "https://x.com/chartdata/status/2137772057807225297",
-    "source": "@chartdata",
-    "source_type": "x",
-    "published_at": "2026-12-29T04:45:51+00:00",
-    "summary": "Disco Lines 与 Tinashe 合作的 \"No Broke Boys\" 在 Spotify 上的播放量已突破 10 亿次，这也是他们首支达成这一里程碑的歌曲。",
-    "image": "https://pbs.twimg.com/media/HarkHIoaUAALw2h.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Disco Lines 和 Tinashe 的 \"No Broke Boys\" 在 Spotify 上的播放量现已突破 10 亿次。",
-        "content_en": "Disco Lines and Tinashe's \"No Broke Boys\" has now surpassed 1 billion streams on Spotify."
-      },
-      {
-        "type": "text",
-        "content": "这是他们首支达到这一里程碑的歌曲。",
-        "content_en": "It's their first song to reach this milestone."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HarkHIoaUAALw2h.jpg?name=orig",
-        "alt": "@chartdata 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/HarkKk-aUAAmASS.jpg?name=orig",
-        "alt": "@chartdata 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 1308,
-    "retweets": 96,
-    "replies": 10,
-    "engagement": 1500,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "Disco Lines and Tinashe's \"No Broke Boys\" has now surpassed 1 billion streams on Spotify.",
-    "summary_en": "Disco Lines and Tinashe's \"No Broke Boys\" has now surpassed 1 billion streams on Spotify. It's their first song to reach this milestone."
-  },
-  {
-    "id": "https://x.com/chartdata/status/2137769434320400543",
-    "title": "Olivia Dean单曲《The Christmas Song》冲上公告牌百大单曲榜第67位",
-    "url": "https://x.com/chartdata/status/2137769434320400543",
-    "source": "@chartdata",
-    "source_type": "x",
-    "published_at": "2026-12-29T04:35:25+00:00",
-    "summary": "Olivia Dean的歌曲《The Christmas Song》在公告牌百大单曲榜上上升15位至第67位，达成上榜3周以来的全新最高排名。",
-    "image": "https://cdn-images.dzcdn.net/images/artist/a4bb37d57962c1270f5d31ebc2637981/1000x1000-000000-80-0-0.jpg",
-    "image_type": "artist_photo",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Billboard Hot 100 榜单：第 67 位（上升 15 位）The Christmas Song，Olivia Dean [在榜 3 周]。*创下排名新高*",
-        "content_en": "Billboard Hot 100: #67(+15) The Christmas Song, Olivia Dean [3 weeks]. *new peak*"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 131,
-    "retweets": 3,
-    "replies": 3,
-    "engagement": 137,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "Billboard Hot 100: #67(+15) The Christmas Song, Olivia Dean [3 weeks]. *new peak*",
-    "summary_en": "Billboard Hot 100: #67(+15) The Christmas Song, Olivia Dean [3 weeks]. *new peak*"
-  },
-  {
-    "id": "https://x.com/nfr_podcast/status/2137768396020457623",
-    "title": "2026 年度说唱 MVP 🏆",
-    "url": "https://x.com/nfr_podcast/status/2137768396020457623",
-    "source": "@NFR_Podcast",
-    "source_type": "x",
-    "published_at": "2026-12-29T04:31:18+00:00",
-    "summary": "探讨谁将成为 2026 年度说唱界的 MVP 🏆。让我们拭目以待这位最具统治力的说唱歌手。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137768018578964480/img/av29iJRAhuiFkDUE.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "2026 年度说唱 MVP 🏆",
-        "content_en": "The 2026 Rap MVP 🏆"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137768018578964480/img/av29iJRAhuiFkDUE.jpg",
-        "alt": "@NFR_Podcast 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "NFR Podcast",
-    "likes": 309,
-    "retweets": 17,
-    "replies": 21,
-    "engagement": 343,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
-    "title_en": "The 2026 Rap MVP 🏆",
-    "summary_en": "The 2026 Rap MVP 🏆"
-  },
-  {
-    "id": "https://x.com/2Cool2Blog/status/2137768346804531572",
-    "title": "Rick Ross造访塞拉利昂引发狂热追捧，安保人员紧急筑起人墙护驾",
-    "url": "https://x.com/2Cool2Blog/status/2137768346804531572",
-    "source": "@2Cool2Blog",
-    "source_type": "x",
-    "published_at": "2026-12-29T04:31:06+00:00",
-    "summary": "Rick Ross在塞拉利昂引发了巨大轰动，现场一片混乱，安保人员不得不组成人墙维持秩序。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137768315414093824/img/0gB265RFyayLzobH.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "在塞拉利昂引发狂热混乱后，安保人员不得不为Rick Ross筑起一道人墙。",
-        "content_en": "Security had to create a wall for Rick Ross after causing pandemonium in Sierra Leone"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137768315414093824/img/0gB265RFyayLzobH.jpg",
-        "alt": "@2Cool2Blog 视频封面",
-        "media_kind": "video"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137768315418193920/img/ez8QtcgLPHOJg5NX.jpg",
-        "alt": "@2Cool2Blog 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "2Cool2Blog",
-    "likes": 97,
-    "retweets": 17,
-    "replies": 1,
-    "engagement": 131,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
-    "title_en": "Security had to create a wall for Rick Ross after causing pandemonium in Sierra Leone",
-    "summary_en": "Security had to create a wall for Rick Ross after causing pandemonium in Sierra Leone"
-  },
-  {
-    "id": "https://x.com/rapalert6/status/2137764282251215197",
-    "title": "Mariah the Scientist 预热新歌",
-    "url": "https://x.com/rapalert6/status/2137764282251215197",
-    "source": "@rapalert6",
-    "source_type": "x",
-    "published_at": "2026-12-29T04:14:57+00:00",
-    "summary": "Mariah the Scientist 在社交媒体上释出新歌片段进行预热。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137764270133944321/img/Fx3bUzVSX6UjBI2C.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Mariah the Scientist 正在预热一首新歌。",
-        "content_en": "Mariah the Scientist teases a new song."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137764270133944321/img/Fx3bUzVSX6UjBI2C.jpg",
-        "alt": "@rapalert6 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Rap Alert",
-    "likes": 1655,
-    "retweets": 171,
-    "replies": 27,
-    "engagement": 1997,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
-    "title_en": "Mariah the Scientist teases a new song.",
-    "summary_en": "Mariah the Scientist teases a new song."
-  },
-  {
-    "id": "https://x.com/RedMedia_us/status/2137762784712503516",
-    "title": "Akbar V 宣布退出说唱骂战",
-    "url": "https://x.com/RedMedia_us/status/2137762784712503516",
-    "source": "@RedMedia_us",
-    "source_type": "x",
-    "published_at": "2026-12-29T04:09:00+00:00",
-    "summary": "Akbar V 声称自己将不再参与说唱骂战，此前她曾在 2026 年频繁攻击 Megan Thee Stallion 和 Cardi B。这场所谓的转型重塑究竟能维持多久？",
-    "image": "https://pbs.twimg.com/media/Harb6sLXcAAWbm4.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "应声虫 Akbar V 声称自己将不再参与说唱骂战，此前她在整个 2026 年表现惨淡，并一直在攻击 Megan Thee Stallion 和 Cardi B。",
-        "content_en": "Lap dog Akbar V, claim she is done with rap beef after spending the whole of 2026 being a flop and attacking Megan Thee Stallion and Cardi B."
-      },
-      {
-        "type": "text",
-        "content": "这场品牌重塑究竟能持续多久？",
-        "content_en": "How long will this rebranding last?"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Harb6sLXcAAWbm4.jpg?name=orig",
-        "alt": "@RedMedia_us 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Red Media",
-    "likes": 367,
-    "retweets": 38,
-    "replies": 42,
-    "engagement": 443,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
-    "title_en": "Lap dog Akbar V, claim she is done with rap beef after spending the whole of 2026 being a fl...",
-    "summary_en": "Lap dog Akbar V, claim she is done with rap beef after spending the whole of 2026 being a flop and attacking Megan Thee Stallion and Cardi B. How long will this rebranding last?"
-  },
-  {
-    "id": "https://x.com/rapalert6/status/2137759863065452726",
-    "title": "我倒上饮料并播放着 Jodeci",
-    "url": "https://x.com/rapalert6/status/2137759863065452726",
-    "source": "@rapalert6",
-    "source_type": "x",
-    "published_at": "2026-12-29T03:57:23+00:00",
-    "summary": "我倒上饮料并播放着 Jodeci。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137759779837919233/img/AbQxmbURV703a2z3.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "我倒上饮料并播放着 Jodeci。",
-        "content_en": "I pour grove and I bump Jodeci."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137759779837919233/img/AbQxmbURV703a2z3.jpg",
-        "alt": "@rapalert6 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Rap Alert",
-    "likes": 63,
-    "retweets": 14,
-    "replies": 4,
-    "engagement": 91,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
-    "title_en": "I pour grove and I bump Jodeci.",
-    "summary_en": "I pour grove and I bump Jodeci."
-  },
-  {
-    "id": "https://x.com/DailyLoud/status/2137753152367829218",
-    "title": "阿拉巴马州说唱歌手 Doe B 在 13 年前的今天离世",
-    "url": "https://x.com/DailyLoud/status/2137753152367829218",
-    "source": "@DailyLoud",
-    "source_type": "x",
-    "published_at": "2026-12-29T03:30:43+00:00",
-    "summary": "阿拉巴马州说唱歌手 Doe B 在 13 年前的今天离世。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2137718208735952896/img/3lodQnQBa98el9DR.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "阿拉巴马州说唱歌手 Doe B 在 13 年前的今天离世",
-        "content_en": "Alabama rapper Doe B passed away 13 years ago today"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2137718208735952896/img/3lodQnQBa98el9DR.jpg",
-        "alt": "@DailyLoud 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Daily Loud",
-    "likes": 276,
-    "retweets": 38,
-    "replies": 10,
-    "engagement": 352,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
-    "title_en": "Alabama rapper Doe B passed away 13 years ago today",
-    "summary_en": "Alabama rapper Doe B passed away 13 years ago today"
   }
 ]
