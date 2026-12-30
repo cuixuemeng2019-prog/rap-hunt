@@ -474,6 +474,7 @@ button:active:not(:disabled),
 }
 
 .brand-logo-wrap {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -485,18 +486,178 @@ button:active:not(:disabled),
   box-shadow: none;
   border-radius: 0;
   overflow: visible;
-  transition: transform 0.16s ease, filter 0.2s ease;
+  perspective: 260px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
 }
 
-.brand-link:hover .brand-logo-wrap {
-  transform: translateY(-1px) scale(1.03);
+/* 柔和流光光晕（跟随 3D 飘带紫红橙主色呼吸） */
+.brand-logo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -4px -5px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 52%,
+    rgba(116, 43, 240, 0.34) 0%,
+    rgba(223, 29, 120, 0.28) 48%,
+    rgba(255, 138, 30, 0.22) 78%,
+    transparent 100%
+  );
+  filter: blur(8px);
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+  animation: brandHaloBreath 4.4s ease-in-out infinite;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+/* 严格按 DM 透明轮廓裁切的斜向流光扫过效果 */
+.brand-logo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.68) 48%,
+    rgba(255, 242, 224, 0.85) 52%,
+    transparent 74%
+  );
+  background-size: 260% 100%;
+  background-position: 140% 0;
+  -webkit-mask-image: url("./assets/logo.png");
+  mask-image: url("./assets/logo.png");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  animation: brandLogoSheen 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .brand-logo {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
+  transform-origin: center center;
+  will-change: transform, filter;
+  animation: brandLogoFloat 4.4s ease-in-out infinite;
+}
+
+/* 悬停触发清脆微抬与加速光泽 */
+.brand-link:hover .brand-logo-wrap {
+  transform: translateY(-1.5px) scale(1.07);
+}
+
+.brand-link:hover .brand-logo-wrap::before {
+  opacity: 0.52;
+  transform: scale(1.12);
+}
+
+.brand-link:hover .brand-logo-wrap::after {
+  animation-duration: 1.4s;
+}
+
+.brand-link:hover .brand-logo {
+  filter: drop-shadow(0 4px 10px rgba(223, 29, 120, 0.28));
+}
+
+/* 24小时说唱电台播放时，LOGO 自动同步进入 Hip-Hop 节拍律动 */
+body.is-radio-playing .brand-logo {
+  animation: brandLogoBeat 0.68s cubic-bezier(0.34, 1.45, 0.64, 1) infinite;
+}
+
+body.is-radio-playing .brand-logo-wrap::before {
+  animation: brandHaloBeat 0.68s ease-out infinite;
+}
+
+@keyframes brandLogoFloat {
+  0%, 100% {
+    transform: translateY(0) rotateY(-5deg) rotateZ(0deg) scale(1);
+    filter: drop-shadow(0 2px 4px rgba(116, 43, 240, 0.14));
+  }
+  50% {
+    transform: translateY(-2px) rotateY(7deg) rotateZ(1deg) scale(1.035);
+    filter: drop-shadow(0 5px 10px rgba(223, 29, 120, 0.24));
+  }
+}
+
+@keyframes brandHaloBreath {
+  0%, 100% {
+    opacity: 0.16;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.38;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes brandLogoSheen {
+  0%, 58% {
+    background-position: 140% 0;
+    opacity: 0;
+  }
+  65% {
+    opacity: 0.95;
+  }
+  86% {
+    background-position: -60% 0;
+    opacity: 0.9;
+  }
+  92%, 100% {
+    background-position: -60% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes brandLogoBeat {
+  0%, 100% {
+    transform: translateY(0) scale(1) rotateZ(0deg);
+    filter: drop-shadow(0 2px 6px rgba(223, 29, 120, 0.22));
+  }
+  28% {
+    transform: translateY(-2px) scale(1.075) rotateZ(-2deg);
+    filter: drop-shadow(0 5px 12px rgba(255, 138, 30, 0.36));
+  }
+  55% {
+    transform: translateY(0.5px) scale(0.985) rotateZ(1deg);
+  }
+}
+
+@keyframes brandHaloBeat {
+  0%, 100% {
+    opacity: 0.24;
+    transform: scale(0.96);
+  }
+  28% {
+    opacity: 0.56;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes brandTitleFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo,
+  .brand-logo-wrap::before,
+  .brand-logo-wrap::after,
+  .brand-title {
+    animation: none !important;
+  }
 }
 
 .brand-text {
@@ -513,12 +674,14 @@ button:active:not(:disabled),
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
-  background: linear-gradient(102deg, #742bf0 0%, #df1d78 44%, #f2354d 72%, #ff8a1e 100%);
+  background: linear-gradient(102deg, #742bf0 0%, #df1d78 34%, #f2354d 58%, #ff8a1e 82%, #742bf0 100%);
+  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   display: inline-block;
   width: fit-content;
+  animation: brandTitleFlow 7.5s ease-in-out infinite;
 }
 
 .brand-sub {

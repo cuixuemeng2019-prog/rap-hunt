@@ -307,6 +307,9 @@
   }
 
   function setHeaderBtnState(expanded, playing) {
+    if (document.body) {
+      document.body.classList.toggle('is-radio-playing', Boolean(playing));
+    }
     const btn = document.getElementById('radioToggleBtn');
     if (!btn) return;
     btn.classList.toggle('is-active', Boolean(expanded || playing || shouldBePlaying));
