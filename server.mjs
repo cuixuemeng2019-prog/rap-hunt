@@ -728,9 +728,18 @@ async function handleRadioStreamProxy(req, res, reqUrl) {
     return;
   }
 
+  if (typeof req.setTimeout === 'function') req.setTimeout(0);
+  if (typeof res.setTimeout === 'function') res.setTimeout(0);
+  if (req.socket && typeof req.socket.setNoDelay === 'function') {
+    req.socket.setNoDelay(true);
+  }
+
   const controller = new AbortController();
   const connectTimeout = setTimeout(() => controller.abort(), 12000);
+  let cleaned = false;
   const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
     clearTimeout(connectTimeout);
     try {
       controller.abort();
@@ -738,7 +747,9 @@ async function handleRadioStreamProxy(req, res, reqUrl) {
       // ignore
     }
   };
-  req.on('close', cleanup);
+  res.on('close', () => {
+    if (!res.writableEnded) cleanup();
+  });
 
   try {
     const upstream = await fetch(station.url, {
@@ -764,9 +775,13 @@ async function handleRadioStreamProxy(req, res, reqUrl) {
     res.writeHead(200, {
       'Content-Type': contentType,
       'Cache-Control': 'no-store, no-cache',
+      'X-Accel-Buffering': 'no',
       'Access-Control-Allow-Origin': '*',
       'X-Content-Type-Options': 'nosniff',
     });
+    if (typeof res.flushHeaders === 'function') {
+      res.flushHeaders();
+    }
 
     if (req.method === 'HEAD') {
       res.end();

@@ -42,6 +42,10 @@
   ];
 
   const STATE_KEY = 'dopemusic_radio_card_v1';
+  const SESSION_KEY = 'dopemusic_radio_session_v1';
+  const NAV_RESUME_WINDOW_MS = 15000;
+  const STALL_RECONNECT_MS = 8500;
+  const TAB_ID = `tab_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
   function loadState() {
     try {
@@ -63,52 +67,202 @@
     }
   }
 
+  function loadSessionState() {
+    try {
+      const raw = sessionStorage.getItem(SESSION_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveSessionState(patch) {
+    try {
+      const prev = loadSessionState();
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({ ...prev, ...patch, updatedAt: Date.now() }));
+    } catch {
+      // ignore sessionStorage errors
+    }
+  }
+
   function getStation(id) {
     return STATIONS.find((s) => s.id === id) || STATIONS[0];
   }
 
-  function getStreamUrl(station) {
+  function getStreamUrl(station, { cacheBust = false } = {}) {
     if (USE_RADIO_PROXY) {
-      return `${window.location.origin}/api/radio?station=${encodeURIComponent(station.id)}`;
+      const base = `${window.location.origin}/api/radio?station=${encodeURIComponent(station.id)}`;
+      return cacheBust ? `${base}&_t=${Date.now()}` : base;
     }
     return station.directUrl;
   }
 
   const saved = loadState();
-  let isOpen = true;
-  let isMinimized = true;
+  const sessionSaved = loadSessionState();
+  const shouldAutoResumeOnLoad =
+    sessionSaved.playing === true &&
+    typeof sessionSaved.resumableAt === 'number' &&
+    Date.now() - sessionSaved.resumableAt >= 0 &&
+    Date.now() - sessionSaved.resumableAt <= NAV_RESUME_WINDOW_MS;
+
+  let isOpen = shouldAutoResumeOnLoad ? sessionSaved.open !== false : true;
+  let isMinimized = shouldAutoResumeOnLoad ? Boolean(sessionSaved.minimized) : true;
   let isPlaying = false;
   let isBuffering = false;
-  let activeStationId = getStation(saved.stationId).id;
+  let shouldBePlaying = false;
+  let intentionalPause = false;
+  let activeStationId = getStation(shouldAutoResumeOnLoad ? sessionSaved.stationId || saved.stationId : saved.stationId).id;
   let volume = typeof saved.volume === 'number' && saved.volume >= 0 && saved.volume <= 1 ? saved.volume : 0.85;
   let isMuted = Boolean(saved.muted);
   let pendingGestureResume = false;
-  let nowPlayingTrack = '';
-  let nowPlayingStationId = '';
+  let nowPlayingTrack =
+    shouldAutoResumeOnLoad && sessionSaved.trackStationId === activeStationId ? String(sessionSaved.track || '') : '';
+  let nowPlayingStationId = nowPlayingTrack ? activeStationId : '';
   let nowPlayingTimer = null;
+  let stallWatchdogTimer = null;
+  let unexpectedPauseTimer = null;
   let consecutiveFailCount = 0;
+  let sameStationRetryCount = 0;
+  let unexpectedPauseRetries = 0;
+  let lastProgressAt = 0;
+  let isUnloading = false;
 
   let cardEl = null;
   let audioEl = null;
+  let radioChannel = null;
+
+  try {
+    if (typeof BroadcastChannel !== 'undefined') {
+      radioChannel = new BroadcastChannel('dopemusic_radio_sync_v1');
+      radioChannel.addEventListener('message', (ev) => {
+        const msg = ev && ev.data;
+        if (!msg || msg.tabId === TAB_ID) return;
+        if (msg.type === 'playing' && (isPlaying || isBuffering || shouldBePlaying)) {
+          stopPlayback({ clearSrc: false, syncSession: true });
+        }
+      });
+    }
+  } catch {
+    radioChannel = null;
+  }
+
+  function broadcastPlayingState() {
+    if (!radioChannel) return;
+    try {
+      radioChannel.postMessage({ type: 'playing', tabId: TAB_ID, stationId: activeStationId });
+    } catch {
+      // ignore
+    }
+  }
 
   function getNextStationId(currentId) {
     const idx = STATIONS.findIndex((s) => s.id === currentId);
     return STATIONS[(idx + 1 + STATIONS.length) % STATIONS.length].id;
   }
 
+  function getPrevStationId(currentId) {
+    const idx = STATIONS.findIndex((s) => s.id === currentId);
+    return STATIONS[(idx - 1 + STATIONS.length) % STATIONS.length].id;
+  }
+
+  function persistSessionSnapshot({ resumable = false } = {}) {
+    saveSessionState({
+      playing: Boolean(shouldBePlaying),
+      stationId: activeStationId,
+      open: isOpen,
+      minimized: isMinimized,
+      track: nowPlayingTrack,
+      trackStationId: nowPlayingStationId,
+      resumableAt: resumable && shouldBePlaying ? Date.now() : 0,
+    });
+  }
+
   function updateMediaSession(st) {
-    if (typeof navigator === 'undefined' || !('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) {
       return;
     }
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({
-        title: nowPlayingTrack || st.shortName,
-        artist: nowPlayingTrack ? st.shortName : st.tag,
-        album: 'DopeMusicCN · 24小时说唱电台',
-      });
+      if (typeof MediaMetadata !== 'undefined') {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: nowPlayingTrack || st.shortName,
+          artist: nowPlayingTrack ? st.shortName : st.tag,
+          album: 'DopeMusicCN · 24小时说唱电台',
+        });
+      }
+      navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused';
     } catch {
       // ignore
     }
+  }
+
+  function registerMediaSessionHandlers() {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
+    const bind = (action, handler) => {
+      try {
+        navigator.mediaSession.setActionHandler(action, handler);
+      } catch {
+        // unsupported action
+      }
+    };
+    bind('play', () => {
+      if (!isPlaying && !isBuffering) {
+        isOpen = true;
+        startPlayback(activeStationId, { forceReconnect: true });
+      }
+    });
+    bind('pause', () => {
+      stopPlayback({ clearSrc: false });
+    });
+    bind('stop', () => {
+      stopPlayback({ clearSrc: true });
+    });
+    bind('nexttrack', () => {
+      isOpen = true;
+      startPlayback(getNextStationId(activeStationId), { forceReconnect: true });
+    });
+    bind('previoustrack', () => {
+      isOpen = true;
+      startPlayback(getPrevStationId(activeStationId), { forceReconnect: true });
+    });
+  }
+
+  function clearStallWatchdog() {
+    if (stallWatchdogTimer) {
+      window.clearTimeout(stallWatchdogTimer);
+      stallWatchdogTimer = null;
+    }
+  }
+
+  function clearUnexpectedPauseTimer() {
+    if (unexpectedPauseTimer) {
+      window.clearTimeout(unexpectedPauseTimer);
+      unexpectedPauseTimer = null;
+    }
+  }
+
+  function armStallWatchdog() {
+    clearStallWatchdog();
+    if (!shouldBePlaying || isUnloading) return;
+    const snapshotAt = lastProgressAt;
+    stallWatchdogTimer = window.setTimeout(() => {
+      stallWatchdogTimer = null;
+      if (!shouldBePlaying || isUnloading || !audioEl) return;
+      // Only reconnect if no playback progress happened during the stall window
+      if (lastProgressAt === snapshotAt && (audioEl.paused || audioEl.readyState < 3)) {
+        if (sameStationRetryCount < 2) {
+          sameStationRetryCount += 1;
+          updateUI('重连电台流…');
+          startPlayback(activeStationId, { forceReconnect: true });
+        } else if (consecutiveFailCount < STATIONS.length - 1) {
+          sameStationRetryCount = 0;
+          consecutiveFailCount += 1;
+          updateUI('切换下一频道…');
+          startPlayback(getNextStationId(activeStationId), { forceReconnect: true });
+        }
+      }
+    }, STALL_RECONNECT_MS);
   }
 
   async function fetchNowPlaying(stationId) {
@@ -125,6 +279,7 @@
       nowPlayingStationId = reqStation;
       if (nextTitle !== nowPlayingTrack) {
         nowPlayingTrack = nextTitle;
+        persistSessionSnapshot();
         updateMediaSession(getStation(activeStationId));
         updateUI();
       }
@@ -154,7 +309,7 @@
   function setHeaderBtnState(expanded, playing) {
     const btn = document.getElementById('radioToggleBtn');
     if (!btn) return;
-    btn.classList.toggle('is-active', Boolean(expanded || playing));
+    btn.classList.toggle('is-active', Boolean(expanded || playing || shouldBePlaying));
     btn.classList.toggle('is-playing', Boolean(playing));
     btn.setAttribute('aria-pressed', expanded ? 'true' : 'false');
     btn.title = expanded ? '收起 24小时说唱电台' : '打开 24小时说唱电台';
@@ -164,71 +319,170 @@
     if (audioEl) return audioEl;
     audioEl = document.createElement('audio');
     audioEl.preload = 'none';
-    audioEl.crossOrigin = 'anonymous';
+    audioEl.setAttribute('playsinline', '');
+    audioEl.setAttribute('webkit-playsinline', '');
     audioEl.volume = isMuted ? 0 : volume;
     document.body.appendChild(audioEl);
 
+    audioEl.addEventListener('timeupdate', () => {
+      if (!audioEl.paused) {
+        lastProgressAt = Date.now();
+        clearStallWatchdog();
+      }
+    });
+
     audioEl.addEventListener('waiting', () => {
+      if (!shouldBePlaying) return;
       isBuffering = true;
+      armStallWatchdog();
       updateUI();
     });
+
+    audioEl.addEventListener('stalled', () => {
+      if (!shouldBePlaying) return;
+      isBuffering = true;
+      armStallWatchdog();
+      updateUI();
+    });
+
     audioEl.addEventListener('playing', () => {
       consecutiveFailCount = 0;
+      sameStationRetryCount = 0;
+      unexpectedPauseRetries = 0;
+      lastProgressAt = Date.now();
+      clearStallWatchdog();
+      clearUnexpectedPauseTimer();
       isBuffering = false;
       isPlaying = true;
-      saveState({ playing: true });
+      shouldBePlaying = true;
+      saveState({ playing: true, stationId: activeStationId });
+      persistSessionSnapshot();
+      updateMediaSession(getStation(activeStationId));
+      broadcastPlayingState();
       startNowPlayingPolling(activeStationId);
       updateUI();
     });
+
     audioEl.addEventListener('pause', () => {
+      clearStallWatchdog();
       isBuffering = false;
       isPlaying = false;
       stopNowPlayingPolling();
+      updateMediaSession(getStation(activeStationId));
+
+      if (intentionalPause || isUnloading) {
+        intentionalPause = false;
+        updateUI();
+        return;
+      }
+
+      // Unexpected pause (e.g., browser background throttling / transient audio interruption)
+      if (shouldBePlaying && isOpen && !audioEl.ended && unexpectedPauseRetries < 3) {
+        unexpectedPauseRetries += 1;
+        updateUI('恢复播放中…');
+        clearUnexpectedPauseTimer();
+        unexpectedPauseTimer = window.setTimeout(() => {
+          unexpectedPauseTimer = null;
+          if (!shouldBePlaying || !isOpen || isUnloading || !audioEl || !audioEl.paused) return;
+          startPlayback(activeStationId, { forceReconnect: true, autoResume: true });
+        }, 450 * unexpectedPauseRetries);
+        return;
+      }
+
       updateUI();
     });
+
     audioEl.addEventListener('ended', () => {
+      clearStallWatchdog();
       isBuffering = false;
       isPlaying = false;
       stopNowPlayingPolling();
-      if (isOpen) {
-        startPlayback(getNextStationId(activeStationId));
-      } else {
+      if (!shouldBePlaying || !isOpen || isUnloading) {
         updateUI();
+        return;
+      }
+      // Reconnect the SAME station first (handles proxy/stream idle EOF seamlessly)
+      if (sameStationRetryCount < 2) {
+        sameStationRetryCount += 1;
+        updateUI('重连当前频道…');
+        startPlayback(activeStationId, { forceReconnect: true });
+      } else if (consecutiveFailCount < STATIONS.length - 1) {
+        sameStationRetryCount = 0;
+        consecutiveFailCount += 1;
+        updateUI('切换下一频道…');
+        startPlayback(getNextStationId(activeStationId), { forceReconnect: true });
+      } else {
+        consecutiveFailCount = 0;
+        sameStationRetryCount = 0;
+        updateUI('频道连接波动，点击重试');
       }
     });
+
     audioEl.addEventListener('error', () => {
+      clearStallWatchdog();
       isBuffering = false;
       isPlaying = false;
       stopNowPlayingPolling();
-      if (isOpen && audioEl.src && consecutiveFailCount < STATIONS.length - 1) {
+      if (!shouldBePlaying || !isOpen || isUnloading || !audioEl.src) {
+        updateUI();
+        return;
+      }
+      if (sameStationRetryCount < 1) {
+        sameStationRetryCount += 1;
+        updateUI('重连电台流…');
+        window.setTimeout(() => {
+          if (shouldBePlaying && isOpen && !isUnloading) {
+            startPlayback(activeStationId, { forceReconnect: true });
+          }
+        }, 600);
+        return;
+      }
+      if (consecutiveFailCount < STATIONS.length - 1) {
+        sameStationRetryCount = 0;
         consecutiveFailCount += 1;
         const nextId = getNextStationId(activeStationId);
         updateUI('切换下一频道…');
-        startPlayback(nextId);
+        startPlayback(nextId, { forceReconnect: true });
         return;
       }
       consecutiveFailCount = 0;
+      sameStationRetryCount = 0;
       updateUI('频道连接波动，点击重试');
     });
+
+    registerMediaSessionHandlers();
     return audioEl;
   }
 
   function bindOneShotGestureResume() {
     if (pendingGestureResume) return;
     pendingGestureResume = true;
-    const resume = () => {
+    const cleanup = () => {
       pendingGestureResume = false;
       window.removeEventListener('pointerdown', resume, true);
+      window.removeEventListener('touchstart', resume, true);
+      window.removeEventListener('click', resume, true);
       window.removeEventListener('keydown', resume, true);
-      if (isOpen && !isPlaying) {
-        startPlayback(activeStationId);
+    };
+    const resume = (ev) => {
+      // Do not fight an explicit click on play/pause/close controls
+      const target = ev && ev.target;
+      if (target && typeof target.closest === 'function' && target.closest('#radioStationPanel, #radioToggleBtn')) {
+        cleanup();
+        return;
+      }
+      cleanup();
+      if (shouldBePlaying && isOpen && !isPlaying && !isBuffering) {
+        startPlayback(activeStationId, { forceReconnect: true });
       }
     };
     window.addEventListener('pointerdown', resume, true);
+    window.addEventListener('touchstart', resume, true);
+    window.addEventListener('click', resume, true);
     window.addEventListener('keydown', resume, true);
   }
 
-  function startPlayback(stationId) {
+  function startPlayback(stationId, { forceReconnect = false, autoResume = false } = {}) {
     const st = getStation(stationId);
     const stationChanged = activeStationId !== st.id;
     activeStationId = st.id;
@@ -237,52 +491,86 @@
       nowPlayingStationId = st.id;
     }
     const audio = ensureAudio();
-    const nextUrl = getStreamUrl(st);
-    const needSwitch = audio.dataset.stationId !== st.id || !audio.src;
+    const needSwitch = forceReconnect || audio.dataset.stationId !== st.id || !audio.src;
+    const nextUrl = getStreamUrl(st, { cacheBust: needSwitch });
 
+    clearUnexpectedPauseTimer();
+    intentionalPause = false;
+    shouldBePlaying = true;
     isBuffering = true;
     saveState({ open: true, playing: true, stationId: st.id });
+    persistSessionSnapshot();
     updateUI();
 
     if (needSwitch) {
       audio.dataset.stationId = st.id;
       audio.src = nextUrl;
+      audio.load();
     }
 
     audio.volume = isMuted ? 0 : volume;
-    audio
-      .play()
-      .then(() => {
-        consecutiveFailCount = 0;
-        isBuffering = false;
-        isPlaying = true;
-        updateMediaSession(st);
-        startNowPlayingPolling(st.id);
-        updateUI();
-      })
-      .catch(() => {
-        isBuffering = false;
-        isPlaying = false;
-        stopNowPlayingPolling();
-        updateUI('点击播放按钮开始收听');
-        bindOneShotGestureResume();
-      });
+    armStallWatchdog();
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          consecutiveFailCount = 0;
+          sameStationRetryCount = 0;
+          unexpectedPauseRetries = 0;
+          lastProgressAt = Date.now();
+          clearStallWatchdog();
+          isBuffering = false;
+          isPlaying = true;
+          updateMediaSession(st);
+          broadcastPlayingState();
+          startNowPlayingPolling(st.id);
+          updateUI();
+        })
+        .catch((err) => {
+          clearStallWatchdog();
+          isBuffering = false;
+          isPlaying = false;
+          stopNowPlayingPolling();
+          const isAutoplayBlocked = err && (err.name === 'NotAllowedError' || err.name === 'AbortError');
+          if (autoResume && isAutoplayBlocked) {
+            updateUI('切页已暂挂 · 轻触继续');
+            bindOneShotGestureResume();
+          } else {
+            updateUI('点击播放按钮开始收听');
+            bindOneShotGestureResume();
+          }
+        });
+    }
   }
 
-  function stopPlayback({ clearSrc = false } = {}) {
+  function stopPlayback({ clearSrc = false, syncSession = true } = {}) {
+    clearStallWatchdog();
+    clearUnexpectedPauseTimer();
     stopNowPlayingPolling();
     consecutiveFailCount = 0;
-    if (!audioEl) return;
-    audioEl.pause();
-    if (clearSrc) {
-      audioEl.removeAttribute('src');
-      delete audioEl.dataset.stationId;
-      audioEl.load();
-      nowPlayingTrack = '';
+    sameStationRetryCount = 0;
+    unexpectedPauseRetries = 0;
+    shouldBePlaying = false;
+    intentionalPause = true;
+    if (audioEl) {
+      audioEl.pause();
+      if (clearSrc) {
+        audioEl.removeAttribute('src');
+        delete audioEl.dataset.stationId;
+        audioEl.load();
+        nowPlayingTrack = '';
+        nowPlayingStationId = '';
+      }
+    } else {
+      intentionalPause = false;
     }
     isBuffering = false;
     isPlaying = false;
     saveState({ playing: false });
+    if (syncSession) {
+      persistSessionSnapshot({ resumable: false });
+    }
+    updateMediaSession(getStation(activeStationId));
     updateUI();
   }
 
@@ -313,7 +601,7 @@
     const tagEl = cardEl.querySelector('.radio-now-tag');
     if (nameEl) nameEl.textContent = st.shortName;
     if (tagEl) {
-      const hasLiveTrack = Boolean(isPlaying && nowPlayingTrack && nowPlayingStationId === st.id);
+      const hasLiveTrack = Boolean((isPlaying || isBuffering) && nowPlayingTrack && nowPlayingStationId === st.id);
       const displayText = hasLiveTrack ? `♪ ${nowPlayingTrack}` : st.tag;
       tagEl.title = hasLiveTrack ? nowPlayingTrack : st.tag;
       tagEl.classList.toggle('is-live-track', hasLiveTrack);
@@ -438,18 +726,22 @@
           isMinimized = false;
           saveState({ open: true, minimized: false });
         }
-        startPlayback(activeStationId);
+        startPlayback(activeStationId, { forceReconnect: true });
       }
     });
 
     const expandAndPlayIfMinimized = () => {
-      if (!isMinimized) return;
-      isOpen = true;
-      isMinimized = false;
-      saveState({ open: true, minimized: false });
-      updateUI();
-      if (!isPlaying && !isBuffering) {
-        startPlayback(activeStationId);
+      if (isMinimized) {
+        isOpen = true;
+        isMinimized = false;
+        saveState({ open: true, minimized: false });
+        persistSessionSnapshot();
+        updateUI();
+        if (!isPlaying && !isBuffering) {
+          startPlayback(activeStationId, { forceReconnect: true });
+        }
+      } else if (shouldBePlaying && !isPlaying && !isBuffering) {
+        startPlayback(activeStationId, { forceReconnect: true });
       }
     };
     card.querySelector('.radio-now-text')?.addEventListener('click', expandAndPlayIfMinimized);
@@ -458,6 +750,7 @@
     card.querySelector('.radio-panel-min')?.addEventListener('click', () => {
       isMinimized = !isMinimized;
       saveState({ open: true, minimized: isMinimized });
+      persistSessionSnapshot();
       updateUI();
     });
 
@@ -466,6 +759,7 @@
       isOpen = false;
       isMinimized = false;
       saveState({ open: false, minimized: false, playing: false });
+      persistSessionSnapshot({ resumable: false });
       updateUI();
     });
 
@@ -490,7 +784,7 @@
       btn.addEventListener('click', () => {
         const nextId = btn.dataset.stationId;
         if (nextId === activeStationId && isPlaying) return;
-        startPlayback(nextId);
+        startPlayback(nextId, { forceReconnect: true });
       });
     });
 
@@ -507,22 +801,68 @@
       isMinimized = false;
       const startId = wasClosed ? STATIONS[0].id : activeStationId;
       saveState({ open: true, minimized: false, stationId: startId });
+      persistSessionSnapshot();
       updateUI();
       if (!isPlaying && !isBuffering) {
-        startPlayback(startId);
+        startPlayback(startId, { forceReconnect: true });
       }
     } else {
       isMinimized = true;
       saveState({ open: true, minimized: true });
+      persistSessionSnapshot();
       updateUI();
     }
   }
+
+  // Persist active playback state on same-tab page transitions so destination page resumes seamlessly
+  function markNavigatingOut() {
+    isUnloading = true;
+    clearStallWatchdog();
+    clearUnexpectedPauseTimer();
+    if (shouldBePlaying || isPlaying || isBuffering) {
+      shouldBePlaying = true;
+      persistSessionSnapshot({ resumable: true });
+    }
+  }
+  window.addEventListener('pagehide', markNavigatingOut);
+  window.addEventListener('beforeunload', markNavigatingOut);
+
+  // Recover seamlessly if returning from bfcache (browser Back/Forward) or background tab
+  window.addEventListener('pageshow', (ev) => {
+    isUnloading = false;
+    if (ev && ev.persisted && shouldBePlaying && isOpen) {
+      if (!audioEl || audioEl.paused || audioEl.ended) {
+        startPlayback(activeStationId, { forceReconnect: true, autoResume: true });
+      }
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (isUnloading || !shouldBePlaying || !isOpen) return;
+    if (document.visibilityState === 'visible') {
+      if (audioEl && (audioEl.paused || audioEl.ended)) {
+        unexpectedPauseRetries = 0;
+        startPlayback(activeStationId, { forceReconnect: true, autoResume: true });
+      } else if (isPlaying) {
+        fetchNowPlaying(activeStationId);
+      }
+    } else {
+      // Keep session snapshot fresh while playing in a background tab
+      persistSessionSnapshot();
+    }
+  });
 
   const radioBtn = document.getElementById('radioToggleBtn');
   if (radioBtn) {
     radioBtn.addEventListener('click', toggleCard);
   }
 
-  // Always mount minimized in bottom-right on entry without auto-playing; user click expands & plays
+  // On fresh visit: mount minimized without auto-playing.
+  // On same-tab intra-site page switch while playing: auto-resume exact station & panel state.
   ensureCard();
+  if (shouldAutoResumeOnLoad) {
+    // Clear resumableAt immediately so a future unrelated reload won't replay stale state
+    persistSessionSnapshot({ resumable: false });
+    startPlayback(activeStationId, { forceReconnect: true, autoResume: true });
+  }
 })();
