@@ -55,11 +55,11 @@
     "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=414736904",
     "netease_id": "414736904",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/31/ruste-juxx-x-preed-one-imperishable-artistry/",
@@ -125,11 +125,11 @@
     "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617949983",
     "netease_id": "617949983",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/31/malachi-x-made-by-harry-ferry-tales/",
@@ -204,11 +204,11 @@
     "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=616501561",
     "netease_id": "616501561",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/31/provisions-a-f-r-o-x-yeti-mane-frovisions/",
@@ -254,11 +254,11 @@
     "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=618101524",
     "netease_id": "618101524",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/31/mondo-slade-x-godblessbeatz-masks-bandannas-2/",
@@ -325,11 +325,11 @@
     "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617184719",
     "netease_id": "617184719",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/31/kingdom-kome-x-tali-rodriguez-inside-looking-out/",
@@ -408,11 +408,11 @@
     "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=410804176",
     "netease_id": "410804176",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/31/starlito-jupiters-gravity/",
@@ -491,11 +491,11 @@
     "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617180557",
     "netease_id": "617180557",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/31/dz-washingtons-most-wanted/",
@@ -570,11 +570,11 @@
     "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=616330864",
     "netease_id": "616330864",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/31/jamil-new-me/",
@@ -641,9 +641,9 @@
     "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/31/joe-fresco-mapa%c2%b3/",
@@ -845,11 +845,11 @@
     "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=415247171",
     "netease_id": "415247171",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/31/ray-kincaid-god-lives-in-mississippi/",
@@ -898,11 +898,11 @@
     "spotify_id": "15eXtI5nVCpRbcHoqfbX3P",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=618266937",
     "netease_id": "618266937",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2026/12/30/krate-killer-x-don-sazon-x-wrd-life-welcome-to-the-kumite/",
