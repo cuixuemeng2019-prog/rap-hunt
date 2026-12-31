@@ -1,5 +1,778 @@
 [
   {
+    "id": "https://hiphopa.net/2026/12/31/malachi-x-made-by-harry-ferry-tales/",
+    "title": "MALACHI x Made.by.Harry - Ferry Tales",
+    "artist": "MALACHI x Made.by.Harry",
+    "url": "https://hiphopa.net/2026/12/31/malachi-x-made-by-harry-ferry-tales/",
+    "source": "HipHopa",
+    "published_at": "2026-12-31T19:00:50+00:00",
+    "summary": "新发行专辑 · 2027年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-878-e1798743622358.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "MALACHI x Made.by.Harry – Ferry Tales",
+      "genre": "Rap | Hip-Hop",
+      "year": "2027",
+      "artist": "MALACHI x Made.by.Harry",
+      "featuring": "Claydough & Hokage Simon, LaRussell etc…",
+      "duration": "00:26:32"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. MALACHI & Madeby Harry – Tiettas Word"
+      },
+      {
+        "type": "track",
+        "text": "02. MALACHI, Madeby Harry, Claydough & Hokage Simon – Lord Help Me"
+      },
+      {
+        "type": "track",
+        "text": "03. MALACHI & Madeby Harry – Simons Word"
+      },
+      {
+        "type": "track",
+        "text": "04. MALACHI, Madeby Harry & Claydough – In Ur Shoes"
+      },
+      {
+        "type": "track",
+        "text": "05. MALACHI & Madeby Harry feat. LaRussell – That’s What Counts!"
+      },
+      {
+        "type": "track",
+        "text": "06. MALACHI, Madeby Harry, Claydough & Hokage Simon – Come Around!"
+      },
+      {
+        "type": "track",
+        "text": "07. MALACHI, Madeby Harry & Hokage Simon – Lemme In"
+      },
+      {
+        "type": "track",
+        "text": "08. MALACHI, Madeby Harry & LeibythePen – The Late Ferry"
+      },
+      {
+        "type": "track",
+        "text": "09. MALACHI & Madeby Harry – Waste Away"
+      },
+      {
+        "type": "track",
+        "text": "10. MALACHI, Madeby Harry & Hokage Simon – To The Sky"
+      },
+      {
+        "type": "track",
+        "text": "11. MALACHI & Madeby Harry – 1-800-Holla (a lil mo)"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=616501561",
+    "netease_id": "616501561",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/31/provisions-a-f-r-o-x-yeti-mane-frovisions/",
+    "title": "PROVISIONS (A-F-R-O x YETI MANE) - FROVISIONS",
+    "artist": "PROVISIONS (A-F-R-O x YETI MANE)",
+    "url": "https://hiphopa.net/2026/12/31/provisions-a-f-r-o-x-yeti-mane-frovisions/",
+    "source": "HipHopa",
+    "published_at": "2026-12-31T18:58:56+00:00",
+    "summary": "新发行专辑 · 2027年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-877-e1798743524613.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "PROVISIONS (A-F-R-O x YETI MANE) – FROVISIONS",
+      "genre": "Rap | Hip-Hop",
+      "year": "2027",
+      "artist": "PROVISIONS (A-F-R-O x YETI MANE)",
+      "duration": "00:08:30"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Provisions – YETI MANE on the Controls"
+      },
+      {
+        "type": "track",
+        "text": "02. Provisions – The Alley"
+      },
+      {
+        "type": "track",
+        "text": "03. Provisions – Know About Him"
+      },
+      {
+        "type": "track",
+        "text": "04. Provisions – Amen"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=618101524",
+    "netease_id": "618101524",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/31/mondo-slade-x-godblessbeatz-masks-bandannas-2/",
+    "title": "Mondo Slade x godBLESSbeatz - Masks & Bandannas 2",
+    "artist": "Mondo Slade x godBLESSbeatz",
+    "url": "https://hiphopa.net/2026/12/31/mondo-slade-x-godblessbeatz-masks-bandannas-2/",
+    "source": "HipHopa",
+    "published_at": "2026-12-31T18:56:58+00:00",
+    "summary": "新发行专辑 · 2027年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-876-e1798743396667.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Mondo Slade x godBLESSbeatz – Masks & Bandannas 2",
+      "genre": "Rap | Hip-Hop",
+      "year": "2027",
+      "artist": "Mondo Slade x godBLESSbeatz",
+      "featuring": "Pro Dillinger, Vic Spencer, Chubs & Bub Styles etc…",
+      "duration": "00:28:22"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Mondo Slade & godBLESSbeatz – Rap Junkies"
+      },
+      {
+        "type": "track",
+        "text": "02. Mondo Slade & godBLESSbeatz feat. Pro Dillinger – Pink Cocaine"
+      },
+      {
+        "type": "track",
+        "text": "03. Mondo Slade & godBLESSbeatz feat. Vic Spencer – Day Shift"
+      },
+      {
+        "type": "track",
+        "text": "04. Mondo Slade & godBLESSbeatz feat. Minister Hyde – Noah’s Ark"
+      },
+      {
+        "type": "track",
+        "text": "05. Mondo Slade & godBLESSbeatz – Dirt Bomb"
+      },
+      {
+        "type": "track",
+        "text": "06. Mondo Slade & godBLESSbeatz feat. Primo Jab – Trizzy"
+      },
+      {
+        "type": "track",
+        "text": "07. Mondo Slade & godBLESSbeatz – Flossin’"
+      },
+      {
+        "type": "track",
+        "text": "08. Mondo Slade & godBLESSbeatz feat. Chubs & Bub Styles – Warning Shotz"
+      },
+      {
+        "type": "track",
+        "text": "09. Mondo Slade & godBLESSbeatz – Cobra"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=617184719",
+    "netease_id": "617184719",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/31/kingdom-kome-x-tali-rodriguez-inside-looking-out/",
+    "title": "Kingdom Kome x Tali Rodriguez - Inside Looking Out",
+    "artist": "Kingdom Kome x Tali Rodriguez",
+    "url": "https://hiphopa.net/2026/12/31/kingdom-kome-x-tali-rodriguez-inside-looking-out/",
+    "source": "HipHopa",
+    "published_at": "2026-12-31T18:54:41+00:00",
+    "summary": "新发行专辑 · 2027年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-875-e1798743241947.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Kingdom Kome x Tali Rodriguez – Inside Looking Out",
+      "genre": "Rap | Hip-Hop",
+      "year": "2027",
+      "artist": "Kingdom Kome x Tali Rodriguez",
+      "featuring": "P-Ro & G Fam Black, Crotona P, Mike Titan & Sankofa etc…",
+      "duration": "00:35:29"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Kingdom Kome & Tali Rodriguez – Inside Looking Out"
+      },
+      {
+        "type": "track",
+        "text": "02. Kingdom Kome & Tali Rodriguez – Hip Hop Saved Me"
+      },
+      {
+        "type": "track",
+        "text": "03. Kingdom Kome & Tali Rodriguez – Fortune Teller"
+      },
+      {
+        "type": "track",
+        "text": "04. Kingdom Kome & Tali Rodriguez – Saffron Paella"
+      },
+      {
+        "type": "track",
+        "text": "05. Kingdom Kome & Tali Rodriguez – Two Wolves Inside"
+      },
+      {
+        "type": "track",
+        "text": "06. Kingdom Kome & Tali Rodriguez feat. G Fam Black – Six Wing Seraphim"
+      },
+      {
+        "type": "track",
+        "text": "07. Kingdom Kome & Tali Rodriguez – Gonzo"
+      },
+      {
+        "type": "track",
+        "text": "08. Kingdom Kome & Tali Rodriguez feat. Crotona P, Mike Titan & Sankofa – Windows Facing In"
+      },
+      {
+        "type": "track",
+        "text": "09. Kingdom Kome & Tali Rodriguez feat. Ruen – Single Handed"
+      },
+      {
+        "type": "track",
+        "text": "10. Kingdom Kome & Tali Rodriguez feat. Che Uno & Los Chicos Criollos – Piramides En Miami"
+      },
+      {
+        "type": "track",
+        "text": "11. Kingdom Kome & Tali Rodriguez feat. P-Ro & G Fam Black – Tale of the Knuckle Dragguz"
+      },
+      {
+        "type": "track",
+        "text": "12. Kingdom Kome & Tali Rodriguez – Abuela’s Hand"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=410804176",
+    "netease_id": "410804176",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/31/starlito-jupiters-gravity/",
+    "title": "Starlito - JUPITER’s GRAVITY",
+    "artist": "Starlito",
+    "url": "https://hiphopa.net/2026/12/31/starlito-jupiters-gravity/",
+    "source": "HipHopa",
+    "published_at": "2026-12-31T18:51:49+00:00",
+    "summary": "新发行专辑 · 2027年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-874-e1798743085198.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Starlito – JUPITER’s GRAVITY",
+      "genre": "Rap | Hip-Hop",
+      "year": "2027",
+      "artist": "Starlito",
+      "featuring": "Fetty P Franklin, Tha Landlord & MobSquad Nard etc…",
+      "duration": "00:33:23"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Starlito – Karma’s Cruel"
+      },
+      {
+        "type": "track",
+        "text": "02. Starlito – Somebody’s Favorite"
+      },
+      {
+        "type": "track",
+        "text": "03. Starlito feat. Fetty P Franklin – Calling Me Back"
+      },
+      {
+        "type": "track",
+        "text": "04. Starlito – Thief’s Betrayal"
+      },
+      {
+        "type": "track",
+        "text": "05. Starlito – IAFWU"
+      },
+      {
+        "type": "track",
+        "text": "06. Starlito – Swimming In Egypt"
+      },
+      {
+        "type": "track",
+        "text": "07. Starlito feat. Summer Shack – Jupiter’s Gravity"
+      },
+      {
+        "type": "track",
+        "text": "08. Starlito feat. Tim Gent & Tekitha – Beautiful Mistake"
+      },
+      {
+        "type": "track",
+        "text": "09. Starlito feat. Tha Landlord & MobSquad Nard – Lady Luck"
+      },
+      {
+        "type": "track",
+        "text": "10. Starlito – Waiting For You"
+      },
+      {
+        "type": "track",
+        "text": "11. Starlito feat. Robin Raynelle – Close My Eyes"
+      },
+      {
+        "type": "track",
+        "text": "12. Starlito – November 17th"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=617180557",
+    "netease_id": "617180557",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/31/dz-washingtons-most-wanted/",
+    "title": "DZ - Washington’s Most Wanted",
+    "artist": "DZ",
+    "url": "https://hiphopa.net/2026/12/31/dz-washingtons-most-wanted/",
+    "source": "HipHopa",
+    "published_at": "2026-12-31T18:50:00+00:00",
+    "summary": "新发行专辑 · 2027年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-873-e1798742970999.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "DZ – Washington’s Most Wanted",
+      "genre": "Rap | Hip-Hop",
+      "year": "2027",
+      "artist": "DZ",
+      "featuring": "Twin G & Kev B, Kid Sensation & Bo Roc, Anthony Danza, Fatal Lucciauno etc…",
+      "duration": "00:35:44"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. DZ feat. Lil Seeto – Air Force"
+      },
+      {
+        "type": "track",
+        "text": "02. DZ feat. Gangsta Nutt – D Boy"
+      },
+      {
+        "type": "track",
+        "text": "03. DZ feat. Twin G & Kev B – Get Money Wit Us"
+      },
+      {
+        "type": "track",
+        "text": "04. DZ feat. Grynch – Change"
+      },
+      {
+        "type": "track",
+        "text": "05. DZ feat. Kid Sensation & Bo Roc – Stand in My Way"
+      },
+      {
+        "type": "track",
+        "text": "06. DZ feat. Anthony Danza – Criticize"
+      },
+      {
+        "type": "track",
+        "text": "07. DZ feat. Vitamin D & Domino – Smoke Session"
+      },
+      {
+        "type": "track",
+        "text": "08. DZ feat. Only1wizer – So Christ-E"
+      },
+      {
+        "type": "track",
+        "text": "09. DZ feat. OG MAMBO – Top Dawg"
+      },
+      {
+        "type": "track",
+        "text": "10. DZ feat. YK-TMV – Count It Up"
+      },
+      {
+        "type": "track",
+        "text": "11. DZ feat. Fatal Lucciauno – Make a Toast"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=616330864",
+    "netease_id": "616330864",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/31/jamil-new-me/",
+    "title": "Jamil - NEW ME",
+    "artist": "Jamil",
+    "url": "https://hiphopa.net/2026/12/31/jamil-new-me/",
+    "source": "HipHopa",
+    "published_at": "2026-12-31T18:48:04+00:00",
+    "summary": "新发行专辑 · 2027年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-872-e1798742859384.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Jamil – NEW ME",
+      "genre": "Rap | Hip-Hop",
+      "year": "2027",
+      "artist": "Jamil",
+      "featuring": "350, Aaron Cole, Trendsetter Sense etc…",
+      "duration": "00:22:18"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Jamil & Mission – GET EM GONE"
+      },
+      {
+        "type": "track",
+        "text": "02. Jamil – NEED SOME MORE"
+      },
+      {
+        "type": "track",
+        "text": "03. Jamil & 350 – GET RIGHT"
+      },
+      {
+        "type": "track",
+        "text": "04. Jamil feat. Trendsetter Sense – WELCOME TO THE PARTY"
+      },
+      {
+        "type": "track",
+        "text": "05. Jamil & De’Aris – DON’T TRY ME"
+      },
+      {
+        "type": "track",
+        "text": "06. Jamil & Th3 Saga – DON’T COME NEAR ME"
+      },
+      {
+        "type": "track",
+        "text": "07. Jamil & Anike – HOLY"
+      },
+      {
+        "type": "track",
+        "text": "08. Jamil & Adriel Cruz – TIME"
+      },
+      {
+        "type": "track",
+        "text": "09. Jamil & Aaron Cole – NOTHING BUT LOVE"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/31/joe-fresco-mapa%c2%b3/",
+    "title": "Joe Fresco - MAPA³",
+    "artist": "Joe Fresco",
+    "url": "https://hiphopa.net/2026/12/31/joe-fresco-mapa%c2%b3/",
+    "source": "HipHopa",
+    "published_at": "2026-12-31T18:46:00+00:00",
+    "summary": "新发行专辑 · 2027年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-871-e1798742697759.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Joe Fresco – MAPA³",
+      "genre": "Rap | Hip-Hop",
+      "year": "2027",
+      "artist": "Joe Fresco",
+      "featuring": "Paul Wall, So Vicious, Tha Realest, Keak Da Sneak & Yung Lott, Anthony Danza, Beeda Weeda etc…",
+      "duration": "02:05:49"
+    },
+    "tracklist": [
+      {
+        "type": "section",
+        "text": "CD1",
+        "text_zh": "CD 1"
+      },
+      {
+        "type": "track",
+        "text": "01. Joe Fresco – MAPA 3 Intro"
+      },
+      {
+        "type": "track",
+        "text": "02. Joe Fresco – What You Came For"
+      },
+      {
+        "type": "track",
+        "text": "03. Joe Fresco feat. Gucci Smoke – Spittin That Game Sittin On Thangs"
+      },
+      {
+        "type": "track",
+        "text": "04. Joe Fresco feat. Mr. White Dogg & Terri Rimson – Love Who Loves You"
+      },
+      {
+        "type": "track",
+        "text": "05. Joe Fresco feat. Jayshawn Champion – Make America Player Again"
+      },
+      {
+        "type": "track",
+        "text": "06. Joe Fresco feat. CZARnicholas – Bank"
+      },
+      {
+        "type": "track",
+        "text": "07. Joe Fresco feat. So Vicious, Tha Realest & Barney Rubble – Love Is Just A Word"
+      },
+      {
+        "type": "track",
+        "text": "08. Joe Fresco feat. CZARnicholas, Justin Engel, Rag Doll, Woofy Woof & Shang Manson – Time For Some Action"
+      },
+      {
+        "type": "track",
+        "text": "09. Joe Fresco feat. DoggyStyleee & Jayshawn Champion – Make Sure You Know"
+      },
+      {
+        "type": "track",
+        "text": "10. Joe Fresco – Fuckin With The Club"
+      },
+      {
+        "type": "track",
+        "text": "11. Joe Fresco feat. Craig G & Big Tonka – Ball and Parlay"
+      },
+      {
+        "type": "track",
+        "text": "12. Joe Fresco feat. H2mg Ar – Dom Perignon, Pt. 1"
+      },
+      {
+        "type": "track",
+        "text": "13. Joe Fresco feat. JPZ – Rated PG, Pt. 2"
+      },
+      {
+        "type": "section",
+        "text": "CD2",
+        "text_zh": "CD 2"
+      },
+      {
+        "type": "track",
+        "text": "01. Joe Fresco feat. Jayshawn Champion – Fuck That Nigga"
+      },
+      {
+        "type": "track",
+        "text": "02. Joe Fresco feat. Keak Da Sneak & Yung Lott – The Most"
+      },
+      {
+        "type": "track",
+        "text": "03. Joe Fresco feat. Paul Wall & CZARnicholas – Good Game (MAPA Remix)"
+      },
+      {
+        "type": "track",
+        "text": "04. Joe Fresco feat. Agerman – Together"
+      },
+      {
+        "type": "track",
+        "text": "05. Joe Fresco – Check Game"
+      },
+      {
+        "type": "track",
+        "text": "06. Joe Fresco feat. CZARnicholas – All The Time"
+      },
+      {
+        "type": "track",
+        "text": "07. Joe Fresco feat. Anthony Danza – Gotta Get Mine"
+      },
+      {
+        "type": "track",
+        "text": "08. Joe Fresco – Mack Spots"
+      },
+      {
+        "type": "track",
+        "text": "09. Joe Fresco feat. Deja Carter & D-Loc The GoGetta – Girls In San Jo"
+      },
+      {
+        "type": "track",
+        "text": "10. Joe Fresco feat. Cutty Dre – OG’z Move"
+      },
+      {
+        "type": "track",
+        "text": "11. Joe Fresco – Stop Messin Around (Bay Area)"
+      },
+      {
+        "type": "track",
+        "text": "12. Joe Fresco – In The Mix"
+      },
+      {
+        "type": "section",
+        "text": "CD3",
+        "text_zh": "CD 3"
+      },
+      {
+        "type": "track",
+        "text": "01. Joe Fresco – Disc 3 Intro"
+      },
+      {
+        "type": "track",
+        "text": "02. Joe Fresco feat. Beeda Weeda – The Audacity"
+      },
+      {
+        "type": "track",
+        "text": "03. Joe Fresco feat. K-BO & Ave the Don – Plush"
+      },
+      {
+        "type": "track",
+        "text": "04. Joe Fresco feat. Jayshawn Champion & T. Mariie – Peace In You"
+      },
+      {
+        "type": "track",
+        "text": "05. Joe Fresco – More KBLX NIGHTS"
+      },
+      {
+        "type": "track",
+        "text": "06. Joe Fresco feat. Fly Papi, Chris-X & Young Hyphy – Dom Perignon, Pt. 2"
+      },
+      {
+        "type": "track",
+        "text": "07. Joe Fresco feat. Chris-X – Make It Look Good"
+      },
+      {
+        "type": "track",
+        "text": "08. Joe Fresco feat. Cutty Dre – Do You"
+      },
+      {
+        "type": "track",
+        "text": "09. Joe Fresco feat. DJ Habanero – I Ain’t Rich"
+      },
+      {
+        "type": "track",
+        "text": "10. Joe Fresco feat. Anthony Danza & Rj Payne – Game Will Bring"
+      },
+      {
+        "type": "track",
+        "text": "11. Joe Fresco – The Price Of Game"
+      },
+      {
+        "type": "track",
+        "text": "12. Joe Fresco feat. REY RESURRECION – Uno Flow"
+      },
+      {
+        "type": "track",
+        "text": "13. Joe Fresco – DJ Dab Call In"
+      },
+      {
+        "type": "track",
+        "text": "14. Joe Fresco – Star In The East"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=415247171",
+    "netease_id": "415247171",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/31/ray-kincaid-god-lives-in-mississippi/",
+    "title": "Ray Kincaid - God Lives In Mississippi",
+    "artist": "Ray Kincaid",
+    "url": "https://hiphopa.net/2026/12/31/ray-kincaid-god-lives-in-mississippi/",
+    "source": "HipHopa",
+    "published_at": "2026-12-31T18:39:21+00:00",
+    "summary": "新发行专辑 · 2026年",
+    "image": "https://cdn-images.dzcdn.net/images/cover/0b4b50d9d667f74af205bff98975b23e/1000x1000-000000-80-0-0.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Ray Kincaid – God Lives In Mississippi",
+      "genre": "Rap | Hip-Hop",
+      "year": "2026",
+      "artist": "Ray Kincaid",
+      "featuring": "Akeem Ali & TRICKY HUDSON, Don Trip etc…",
+      "duration": "00:49:05"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Ray Kincaid – Lurkin"
+      },
+      {
+        "type": "track",
+        "text": "02. Ray Kincaid – Work (Deluxe Version)"
+      },
+      {
+        "type": "track",
+        "text": "03. Ray Kincaid – Ex’s & O’s Redux (Deluxe version) (feat. Akeem Ali & Don Trip)"
+      },
+      {
+        "type": "track",
+        "text": "04. Ray Kincaid – Cut You Off"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_url": "https://open.spotify.com/album/15eXtI5nVCpRbcHoqfbX3P",
+    "spotify_id": "15eXtI5nVCpRbcHoqfbX3P",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=618266937",
+    "netease_id": "618266937",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
     "id": "https://hiphopa.net/2026/12/30/krate-killer-x-don-sazon-x-wrd-life-welcome-to-the-kumite/",
     "title": "Krate Killer x Don Sazón x WRD Life - Welcome To The Kumite",
     "artist": "Krate Killer x Don Sazón x WRD Life",
@@ -78,7 +851,7 @@
     "source": "HipHopa",
     "published_at": "2026-12-30T17:28:15+00:00",
     "summary": "新发行专辑 · 2026年",
-    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-868-e1798651669114.jpg",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7c/90/ed/7c90ed52-140a-886d-2d97-92bae281581f/1874539.jpg/600x600bb.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
