@@ -1,5 +1,137 @@
 [
   {
+    "id": "https://hiphopa.net/2026/12/31/dj-hoppa-x-kail-problems-x-marley-b-shot-clock-2/",
+    "title": "DJ Hoppa x Kail Problems x Marley B. - Shot Clock 2",
+    "artist": "DJ Hoppa x Kail Problems x Marley B.",
+    "url": "https://hiphopa.net/2026/12/31/dj-hoppa-x-kail-problems-x-marley-b-shot-clock-2/",
+    "source": "HipHopa",
+    "published_at": "2026-12-31T19:04:24+00:00",
+    "summary": "新发行专辑 · 2027年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-880-e1798743854175.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "DJ Hoppa x Kail Problems x Marley B. – Shot Clock 2",
+      "genre": "Rap | Hip-Hop",
+      "year": "2027",
+      "artist": "DJ Hoppa x Kail Problems x Marley B.",
+      "duration": "00:17:03"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. DJ Hoppa x Kail Problems x Marley B. – Out The Huddle"
+      },
+      {
+        "type": "track",
+        "text": "02. DJ Hoppa x Kail Problems x Marley B. – Thought You Knew"
+      },
+      {
+        "type": "track",
+        "text": "03. DJ Hoppa x Kail Problems x Marley B. – Space Jam"
+      },
+      {
+        "type": "track",
+        "text": "04. DJ Hoppa x Kail Problems x Marley B. – Nothing Left"
+      },
+      {
+        "type": "track",
+        "text": "05. DJ Hoppa x Kail Problems x Marley B. – Close The Window"
+      },
+      {
+        "type": "track",
+        "text": "06. DJ Hoppa x Kail Problems x Marley B. – Winner’s Circle"
+      },
+      {
+        "type": "track",
+        "text": "07. DJ Hoppa x Kail Problems x Marley B. – Find My Peace"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=414736904",
+    "netease_id": "414736904",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
+    "id": "https://hiphopa.net/2026/12/31/ruste-juxx-x-preed-one-imperishable-artistry/",
+    "title": "Ruste Juxx x Preed One - Imperishable Artistry",
+    "artist": "Ruste Juxx x Preed One",
+    "url": "https://hiphopa.net/2026/12/31/ruste-juxx-x-preed-one-imperishable-artistry/",
+    "source": "HipHopa",
+    "published_at": "2026-12-31T19:02:37+00:00",
+    "summary": "新发行专辑 · 2027年",
+    "image": "https://hiphopa.net/wp-content/uploads/2026/12/cover-879-e1798743738677.jpg",
+    "image_type": "cover",
+    "release_type": "Album",
+    "tags": [
+      "Album"
+    ],
+    "category": "releases",
+    "release_details": {
+      "name": "Ruste Juxx x Preed One – Imperishable Artistry",
+      "genre": "Rap | Hip-Hop",
+      "year": "2027",
+      "artist": "Ruste Juxx x Preed One",
+      "duration": "00:22:15"
+    },
+    "tracklist": [
+      {
+        "type": "track",
+        "text": "01. Ruste Juxx & Preed One feat. Dj Tmb – Imperishable Artistry Intro"
+      },
+      {
+        "type": "track",
+        "text": "02. Ruste Juxx & Preed One feat. Dj Tmb – Unified Frontline"
+      },
+      {
+        "type": "track",
+        "text": "03. Ruste Juxx & Preed One feat. Dj Tmb – Depression"
+      },
+      {
+        "type": "track",
+        "text": "04. Ruste Juxx & Preed One – Work"
+      },
+      {
+        "type": "track",
+        "text": "05. Ruste Juxx & Preed One – For My People"
+      },
+      {
+        "type": "track",
+        "text": "06. Ruste Juxx & Preed One – See You Win"
+      },
+      {
+        "type": "track",
+        "text": "07. Ruste Juxx & Preed One – Feels Like"
+      },
+      {
+        "type": "track",
+        "text": "08. Ruste Juxx & Preed One feat. Dj Tmb – BlabberMouth"
+      },
+      {
+        "type": "track",
+        "text": "09. Ruste Juxx & Preed One feat. Dj Tmb – Raw Material"
+      }
+    ],
+    "detail_fetched": true,
+    "artist_region": "US",
+    "spotify_checked": true,
+    "spotify_api_checked": true,
+    "cover_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=617949983",
+    "netease_id": "617949983",
+    "netease_checked": true,
+    "overseas_reviews_checked": true
+  },
+  {
     "id": "https://hiphopa.net/2026/12/31/malachi-x-made-by-harry-ferry-tales/",
     "title": "MALACHI x Made.by.Harry - Ferry Tales",
     "artist": "MALACHI x Made.by.Harry",
