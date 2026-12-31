@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-30T12:03:13Z",
+  "updated_at": "2026-12-31T12:33:13Z",
   "sources": {
     "ticketmaster_api": false,
     "ticketmaster_api_count": 0,
     "ticketmaster_uk_count": 17,
-    "us_eu_featured_count": 12,
+    "us_eu_featured_count": 10,
     "showstart_cn_count": 36
   },
-  "total": 62,
+  "total": 63,
   "items": [
     {
       "id": "ss_987da9bb71e0",
@@ -152,7 +152,7 @@
       "url": "https://www.showstart.com/event/317743",
       "source": "秀动 ShowStart",
       "popularity": 92,
-      "featured": false,
+      "featured": true,
       "zh_enhanced": true
     },
     {
@@ -845,45 +845,6 @@
       "zh_enhanced": true
     },
     {
-      "id": "ss_f0d6ee77e2a3",
-      "artist": "陈苛铭DiorGoFlex",
-      "title": "【免票】龙头2027",
-      "title_en": "",
-      "subtitle": "阵容：陈苛铭DiorGoFlex/老紫是Luckyboi/泰格西/DD Ma Shawty/ASH-1/Bsh-1/九莲/FOUR4444/迪诺Dinosuperfast/YoungCashJason/北星Tec9 · 登陆成都 东区超现场，秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "成都",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "东区超现场",
-      "address": "成都 · 东区超现场",
-      "type": "club",
-      "type_label": "Livehouse",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥0",
-      "support": "老紫是Luckyboi / 泰格西 / DD Ma Shawty / ASH-1",
-      "image": "https://s2.showstart.com/img/2026/1209/19/30/b910c9e435e124f0d97d3dadaf14a0f0_1200_1600_428496.0x0.jpg",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1209/19/30/f3263e19f9664487ad2db01b45249bb3_1200_5291_5859296.0x0.jpg"
-        }
-      ],
-      "url": "https://www.showstart.com/event/318189",
-      "source": "秀动 ShowStart",
-      "popularity": 92,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
       "id": "ss_ad1c907585d8",
       "artist": "沧桑CangSang",
       "title": "[三火沧桑联合巡演]元旦专场！1.1武汉站",
@@ -917,6 +878,45 @@
         }
       ],
       "url": "https://www.showstart.com/event/314374",
+      "source": "秀动 ShowStart",
+      "popularity": 92,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_f0d6ee77e2a3",
+      "artist": "陈苛铭DiorGoFlex",
+      "title": "【免票】龙头2027",
+      "title_en": "",
+      "subtitle": "阵容：陈苛铭DiorGoFlex/老紫是Luckyboi/泰格西/DD Ma Shawty/ASH-1/Bsh-1/九莲/FOUR4444/迪诺Dinosuperfast/YoungCashJason/北星Tec9 · 登陆成都 东区超现场，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-01",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-01 20:00 (北京时间)",
+      "city": "成都",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "东区超现场",
+      "address": "成都 · 东区超现场",
+      "type": "club",
+      "type_label": "Livehouse",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥0",
+      "support": "老紫是Luckyboi / 泰格西 / DD Ma Shawty / ASH-1",
+      "image": "https://s2.showstart.com/img/2026/1209/19/30/b910c9e435e124f0d97d3dadaf14a0f0_1200_1600_428496.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1209/19/30/f3263e19f9664487ad2db01b45249bb3_1200_5291_5859296.0x0.jpg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/318189",
       "source": "秀动 ShowStart",
       "popularity": 92,
       "featured": false,
@@ -1233,45 +1233,6 @@
       "zh_enhanced": true
     },
     {
-      "id": "ss_da1bdaff0ca8",
-      "artist": "愚月FoolMoon",
-      "title": "愚月FoolMoon & 江上青山JasonYama 葱头新年限定特别专场",
-      "title_en": "",
-      "subtitle": "阵容：愚月FoolMoon/江上青山JasonYama · 登陆郑州 onion葱头俱乐部，秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "郑州",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "onion葱头俱乐部",
-      "address": "郑州 · onion葱头俱乐部",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥168起",
-      "support": "江上青山JasonYama",
-      "image": "https://s2.showstart.com/img/2026/1203/20/30/02bac2122b30e5a4d0d51507444bb980_1021_1361_2778675.0x0.png",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1203/22/30/51cab2dba7526a84b8b717ce824b910a_1206_14817_2806166.0x0.jpg"
-        }
-      ],
-      "url": "https://www.showstart.com/event/317241",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
       "id": "ss_ef689ad4efcc",
       "artist": "龙飘飘 skiboyvv",
       "title": "TACO in55!w! 个人巡演北京站",
@@ -1305,6 +1266,45 @@
         }
       ],
       "url": "https://www.showstart.com/event/317219",
+      "source": "秀动 ShowStart",
+      "popularity": 82,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_da1bdaff0ca8",
+      "artist": "愚月FoolMoon",
+      "title": "愚月FoolMoon & 江上青山JasonYama 葱头新年限定特别专场",
+      "title_en": "",
+      "subtitle": "阵容：愚月FoolMoon/江上青山JasonYama · 登陆郑州 onion葱头俱乐部，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-01",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-01 20:00 (北京时间)",
+      "city": "郑州",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "onion葱头俱乐部",
+      "address": "郑州 · onion葱头俱乐部",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥168起",
+      "support": "江上青山JasonYama",
+      "image": "https://s2.showstart.com/img/2026/1203/20/30/02bac2122b30e5a4d0d51507444bb980_1021_1361_2778675.0x0.png",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1203/22/30/51cab2dba7526a84b8b717ce824b910a_1206_14817_2806166.0x0.jpg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/317241",
       "source": "秀动 ShowStart",
       "popularity": 82,
       "featured": false,
@@ -1938,6 +1938,69 @@
       "zh_enhanced": true
     },
     {
+      "id": "ss_ef9c6330bfc1",
+      "artist": "DJLP",
+      "title": "街头fortune说唱派对上海站(丘比特主题巡演) | 嘉宾Alyway&迪诺哥",
+      "title_en": "",
+      "subtitle": "阵容：DJLP/Alyway/野毛/迪诺Dinosuperfast/3anDu · 登陆上海 MAO Livehouse上海，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-08",
+      "end_date": "",
+      "time": "19:30",
+      "beijing_time": "2027-01-08 19:30 (北京时间)",
+      "city": "上海",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "MAO Livehouse上海",
+      "address": "上海 · MAO Livehouse上海",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥98起",
+      "support": "Alyway / 野毛 / 迪诺Dinosuperfast / 3anDu",
+      "image": "https://s2.showstart.com/img/2026/1209/18/00/f782217b416ec94e72f727531c9a0a79_1920_2717_2484823.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "街头fortune说唱派对1月8日降临上海，我们将携手Alyway&迪诺哥带来最爆的说唱派对现场\n说唱是送给所有街头孩子的礼物，感谢大家关注街头fortune说唱派对。\nfortune是财富、好运的意思，希望我们都可以在街头富起来，耍起来！\n不多说了，现场见，燥候！！！"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1209/18/00/f782217b416ec94e72f727531c9a0a79_1920_2717_2484823.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1130/22/30/ca31e1360c186093be0be32c0d2a7e86_1920_2717_1991282.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1130/22/30/aaaeaa3462701982b87a49bd0d4c2c67_1920_2717_1577464.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1130/22/30/fb000172dfc87a24805f2ea865ea3af6_1920_2717_2592920.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1130/22/30/9504c54ef024d2fd160ebc8e64333dda_1920_2717_1800237.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1203/18/30/6ed036dd3b4446caae0da225b85b25e0_1920_2560_2778129.0x0.jpg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/317349",
+      "source": "秀动 ShowStart",
+      "popularity": 92,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
       "id": "tmuk_3505c7cbd18e",
       "artist": "Isaiah Rashad",
       "title": "Isaiah Rashad · 2027 英国巡演",
@@ -2176,10 +2239,6 @@
       "detail_blocks": [
         {
           "type": "text",
-          "content": "作为当下备受瞩目的 Melodic Drill 饶舌歌手兼制作人，Cash Cobain 将作为特别嘉宾助阵 A Boogie Wit Da Hoodie 纪念专辑十周年的 10 Years of Artist 英国巡演。现场将带来极具个人特色的旋律钻头音浪，为英国乐迷呈现前沿的纽约 Hip-Hop 现场。"
-        },
-        {
-          "type": "text",
           "content": "The melodic drill rapper will support A Boogie Wit Da Hoodie on the UK leg of his 10 Years of Artist tour – get tickets now."
         }
       ],
@@ -2217,10 +2276,6 @@
       "image_kind": "artist",
       "tour_poster": "",
       "detail_blocks": [
-        {
-          "type": "text",
-          "content": "来自伦敦的潜力 Rapper Ceebo 将携其全新巡演 “Bloccstar” 强势登陆英国多城。作为本土街头说唱的先锋力量之一，Ceebo 将在各大场馆带来极具爆发力的现场演出，向乐迷展现独特的街头韵律与硬核气场。"
-        },
         {
           "type": "text",
           "content": "The London rapper will embark on his “Bloccstar” tour in January – tickets are on sale now."
@@ -2622,10 +2677,6 @@
       "detail_blocks": [
         {
           "type": "text",
-          "content": "曾斩获格莱美奖的牙买加新世代音乐人 Koffee 将于英国多地展开巡演。她将标志性的 Reggae 律动与 Modern Dancehall、Hip-Hop 完美结合，为现场观众呈现能量爆棚的跨界说唱盛宴。"
-        },
-        {
-          "type": "text",
           "content": "Koffee is heading on tour around the UK in March 2027."
         }
       ],
@@ -2663,10 +2714,6 @@
       "image_kind": "artist",
       "tour_poster": "",
       "detail_blocks": [
-        {
-          "type": "text",
-          "content": "跨界音乐先锋 Jelly Roll 将在 Country To Country Festival 2027 伦敦站带来精彩绝伦的演出。他将硬核说唱的叙事深度与乡村摇滚的灵魂感染力融为一体，打造一场充满真情实感与跨界魅力的舞台秀。"
-        },
         {
           "type": "text",
           "content": "See the boundary-breaking rapper and singer at the London edition of Country To Country Festival 2027."
@@ -2900,10 +2947,6 @@
       "image_kind": "poster",
       "tour_poster": "https://cdn.prod.website-files.com/68fa05ec4b2e6fa1ff78fe0f/6a96e5cfaf60f59670b17a6a_Frame%201.jpg",
       "detail_blocks": [
-        {
-          "type": "text",
-          "content": "作为英国最负盛名的音乐节之一，Leeds Festival 2027 汇聚了全球顶尖的 Hip-Hop、摇滚及流行艺人。本次活动将在英国多地场馆联动展开，为现场乐迷带来高能无极限的现场音乐体验。"
-        },
         {
           "type": "text",
           "content": "英国老牌大型户外音乐节 Leeds Festival 2027（8月26–29日，Bramham Park），历年汇聚欧美顶级说唱、另类与流行阵容。"
