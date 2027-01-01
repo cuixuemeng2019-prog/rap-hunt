@@ -18,6 +18,11 @@ import {
   updateDoc,
   writeBatch,
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+import {
+  createXhsStudioState,
+  openItemInXhsStudio,
+  renderXhsStudioView,
+} from './xhs-studio.js?v=20270101a';
 
 const ADMIN_EMAIL = 'cuixuemeng2019@gmail.com';
 const CHANNELS = {
@@ -52,7 +57,7 @@ const state = {
   user: null,
   isAdmin: false,
   loading: true,
-  activeView: 'overview', // 'overview' | 'content' | 'users' | 'comments'
+  activeView: 'overview', // 'overview' | 'content' | 'users' | 'comments' | 'xhs'
   scraped: { news: [], flash: [], releases: [], reviews: [], concerts: [] },
   cmsItems: [],
   users: [],
@@ -63,6 +68,7 @@ const state = {
   commentFilter: { channel: 'all', status: 'all', q: '', authorId: '', authorLabel: '' },
   editor: null, // { kind: 'custom' | 'override', docId: string|null, existingDoc: object|null, scrapedItem: object|null }
   editingUser: null,
+  xhs: createXhsStudioState(),
 };
 
 /* ==========================================
@@ -745,6 +751,29 @@ function setActiveView(viewName) {
   renderActiveView();
 }
 
+function rowToXhsItem(r) {
+  const base = r.scrapedItem ? { ...r.scrapedItem } : {};
+  return {
+    ...base,
+    id: r.rowKey,
+    url: r.sourceUrl || base.url || r.rowKey,
+    title: r.title || base.title || '',
+    summary: r.summary || base.summary || '',
+    source: r.source || base.source || '',
+    image: r.image || base.image || '',
+    tags: Array.isArray(r.tags) ? r.tags : base.tags || [],
+    published_at: r.publishedAt || base.published_at || '',
+    bodyText: (r.cmsDoc && r.cmsDoc.bodyText) || base.bodyText || '',
+  };
+}
+
+function getXhsChannelItems(channel) {
+  const rows = buildMergedContentRows(channel);
+  return rows
+    .filter((r) => !r.deleted && !r.hidden && r.published !== false)
+    .map(rowToXhsItem);
+}
+
 function renderActiveView() {
   const root = document.getElementById('adminViewRoot');
   if (!root) return;
@@ -758,6 +787,12 @@ function renderActiveView() {
     renderUsersView(root);
   } else if (state.activeView === 'comments') {
     renderCommentsView(root);
+  } else if (state.activeView === 'xhs') {
+    renderXhsStudioView(root, {
+      studioState: state.xhs,
+      getChannelItems: getXhsChannelItems,
+      setBanner,
+    });
   } else {
     renderOverviewView(root);
   }
@@ -1148,6 +1183,7 @@ function renderContentView(root) {
                       `
                     : `
                         <button type="button" class="admin-btn admin-btn--sm admin-btn--accent" data-edit-row="${escapeHtml(r.rowKey)}">编辑</button>
+                        <button type="button" class="admin-btn admin-btn--sm" data-xhs-row="${escapeHtml(r.rowKey)}" title="一键生成小红书 3:4 封面与合规文案">小红书</button>
                         <button type="button" class="admin-btn admin-btn--sm" data-pin-row="${escapeHtml(r.rowKey)}">${r.pinned ? '取消置顶' : '置顶'}</button>
                         <button type="button" class="admin-btn admin-btn--sm" data-hide-row="${escapeHtml(r.rowKey)}">${r.hidden ? '恢复显示' : '隐藏'}</button>
                         ${
@@ -1246,6 +1282,15 @@ function renderContentView(root) {
       } else {
         openCmsEditorForScraped(row.channel, row.scrapedItem, row.cmsDoc);
       }
+    });
+  });
+
+  root.querySelectorAll('[data-xhs-row]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const row = rowIndexMap.get(btn.dataset.xhsRow);
+      if (!row) return;
+      openItemInXhsStudio(state.xhs, rowToXhsItem(row), row.channel);
+      setActiveView('xhs');
     });
   });
 
