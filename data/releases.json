@@ -60,8 +60,8 @@
     "artist_region": "US",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "BSchnyd",
@@ -78,7 +78,7 @@
         "content_zh": "这歌听得我直乐。真希望伊利诺伊州也能有这样的社群氛围"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2027/01/01/sevin-soprano-x-stereo-capo-dead-serious/",
@@ -147,11 +147,11 @@
     "spotify_id": "4OU21ackQDN0WaGNSlv68h",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=618412096",
     "netease_id": "618412096",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2027/01/01/thot-squad-ungovernable/",
@@ -248,10 +248,10 @@
     "spotify_id": "6TT2IJjeusS2mdoRk9SINh",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=401466152",
     "netease_id": "401466152",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "ddgandme",
@@ -268,7 +268,7 @@
         "content_zh": "哦，当这首歌在巡演中演唱时，全场观众一遍又一遍地高呼“Wayne Brady”，那种能量绝对会燃爆全场。"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2027/01/01/longmoney-phil-x-hoodrich-keem-x-dj-scream-trap-back/",
@@ -349,11 +349,11 @@
     "spotify_id": "1bgAlVOLTQ7fLZ3O1NAZKU",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617639177",
     "netease_id": "617639177",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2027/01/01/uncle-murda-rap-up-2026/",
@@ -389,10 +389,10 @@
     "spotify_id": "0kmhQZ3DakVB6MhjVJb757",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=618588615",
     "netease_id": "618588615",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "flawlessroseCierrea",
@@ -409,7 +409,7 @@
         "content_zh": "明年在真正的报道上做个直播吧"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2027/01/01/forgiato-blow-x-keith-cash-wanted-in-all-50/",
@@ -474,11 +474,11 @@
     "spotify_id": "48B5LlV5Jl5ESLPSi9iMEi",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=616502491",
     "netease_id": "616502491",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2027/01/01/wallo267-loveweforgotabout/",
@@ -530,11 +530,11 @@
     "spotify_id": "3osFsjuBQPgxKR4wmcwWNi",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617201293",
     "netease_id": "617201293",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2027/01/01/deko-wanted/",
@@ -650,11 +650,11 @@
     "spotify_id": "0lLfQqce4Klyykd5D6yTmF",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=618666303",
     "netease_id": "618666303",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2027/01/01/kp-skywalka-everything-but-rappin/",
@@ -710,10 +710,10 @@
     "spotify_id": "4GfkBG08333E1K6KDQrnl7",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=618665753",
     "netease_id": "618665753",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "1waymoook",
@@ -730,7 +730,7 @@
         "content_zh": "不不不 KP 我们需要第一部分完整版"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2027/01/01/intell-x-rekami-x-lx-beats-intelligent-design-ep/",
@@ -782,8 +782,8 @@
     "spotify_id": "36rfl12wITRva0fwIWwc7q",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "xxlaceylacexx",
@@ -800,7 +800,7 @@
         "content_zh": "很酷的歌，继续保持！DISL 和 Teq 你们俩太强了。"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2027/01/01/oddwin-ayo/",
@@ -885,10 +885,10 @@
     "spotify_id": "7pXVEQPlcE97gKFPYWJPFs",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=618296475",
     "netease_id": "618296475",
     "netease_checked": true,
+    "overseas_reviews_checked": true,
     "fan_reviews": [
       {
         "author": "creathechiboii",
@@ -905,7 +905,7 @@
         "content_zh": "6:21 采样了一首叫 wajang woman 的歌，我知道是因为我以前用过那个采样哈哈"
       }
     ],
-    "overseas_reviews_checked": true
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2027/01/01/baby9-nefarious/",
@@ -977,11 +977,11 @@
     "spotify_id": "12qVdmlBcFAFmrgWlJbWPg",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=617724596",
     "netease_id": "617724596",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2027/01/01/jaking-the-divine-even-h-chx0s-f33l-c0mp0ed/",
@@ -1049,11 +1049,11 @@
     "spotify_id": "4qsxfLDZj0h06t49ONuKAy",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "cover_checked": true,
     "netease_url": "https://music.163.com/#/album?id=408402585",
     "netease_id": "408402585",
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2027/01/01/vexed-back-from-the-dead/",
