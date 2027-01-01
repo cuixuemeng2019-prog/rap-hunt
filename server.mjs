@@ -247,6 +247,7 @@ const ALLOWED_IMG_DOMAINS = [
   'fusicology.com',
   'website-files.com',
   'bizzle-entertainment.co.uk',
+  'wtlcfm.com',
 ];
 
 const IMG_CACHE_MAX_ENTRIES = 180;
@@ -306,7 +307,9 @@ async function _fetchSingleImageUrl(urlObj, { allowRedirectCheck = true, extraAl
         'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
       Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
     };
-    if (
+    if (currentUrl.hostname.endsWith('showstart.com')) {
+      headers.Referer = 'https://www.showstart.com/';
+    } else if (
       currentUrl.hostname.endsWith('hiphopa.net') ||
       currentUrl.hostname.endsWith('respecta.is') ||
       currentUrl.hostname.endsWith('allhiphop.com')
