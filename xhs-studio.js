@@ -415,6 +415,10 @@ function readUploadedImageAsDataUrl(file, { preserveAlpha = false, maxEdge = 160
 /* ==========================================
    COPY & DRAFT GENERATOR (PRESERVED)
    ========================================== */
+function isSingleSlideChannel(channel) {
+  return channel === 'news';
+}
+
 function extractBodyParagraphs(item) {
   const out = [];
   if (Array.isArray(item.content_blocks)) {
@@ -433,6 +437,13 @@ function extractBodyParagraphs(item) {
       }
     }
   }
+  if (!out.length && item.bodyText) {
+    const parts = String(item.bodyText)
+      .split(/\n{2,}|\n/)
+      .map((s) => stripUrlsAndRiskText(s))
+      .filter((s) => s.length >= 8);
+    out.push(...parts);
+  }
   if (!out.length && item.notes) {
     const clean = stripUrlsAndRiskText(item.notes);
     if (clean) out.push(clean);
@@ -444,6 +455,15 @@ function extractBodyParagraphs(item) {
   return out;
 }
 
+function formatBadgeDate(raw) {
+  const s = String(raw || '').trim();
+  const m = s.match(/(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+  if (m) {
+    return `${m[1]}.${m[2].padStart(2, '0')}.${m[3].padStart(2, '0')}`;
+  }
+  return 'NEWS';
+}
+
 function buildXhsDraftFromItem(item, channel) {
   const meta = CHANNEL_META[channel] || CHANNEL_META.news;
   const rawTitle = stripUrlsAndRiskText(item.title || '');
@@ -451,6 +471,7 @@ function buildXhsDraftFromItem(item, channel) {
   const paragraphs = extractBodyParagraphs(item);
   const artist = String(item.artist || '').trim();
   const source = String(item.source || '').trim();
+  const publishedDate = formatBadgeDate(item.published_at || item.date);
 
   // 1) Compact ≤20-char Xiaohongshu hook title
   let shortCore = rawTitle
@@ -507,8 +528,29 @@ function buildXhsDraftFromItem(item, channel) {
       item.price_range ? `🎫 票价参考：${item.price_range}` : '',
       ...paragraphs.slice(0, 2),
     ].filter(Boolean);
+  } else if (channel === 'news') {
+    detailHeading = '新闻详情';
+    if (!cardSub && paragraphs.length) {
+      cardSub = paragraphs[0].slice(0, 96);
+    }
+    const mergedNewsParas = [];
+    const seenPrefix = new Set();
+    const pushPara = (txt) => {
+      const clean = String(txt || '').trim();
+      if (!clean) return;
+      const sig = clean.slice(0, 26);
+      if (seenPrefix.has(sig)) return;
+      seenPrefix.add(sig);
+      mergedNewsParas.push(clean.length > 220 ? `${clean.slice(0, 218)}…` : clean);
+    };
+    if (rawSummary) pushPara(rawSummary);
+    for (const p of paragraphs) {
+      if (mergedNewsParas.length >= 4) break;
+      pushPara(p);
+    }
+    detailLines = mergedNewsParas.length ? mergedNewsParas : [cardHeadline];
   } else {
-    detailHeading = channel === 'reviews' ? '乐评核心观点' : channel === 'flash' ? '快讯详情' : '事件核心要点';
+    detailHeading = channel === 'reviews' ? '乐评核心观点' : '快讯详情';
     if (!cardSub && paragraphs.length) {
       cardSub = paragraphs[0].slice(0, 88);
     }
@@ -586,13 +628,14 @@ function buildXhsDraftFromItem(item, channel) {
     cardSub,
     detailHeading,
     detailLines,
+    publishedDate,
     coverUrl: item.image || item.tour_poster || '',
     customCoverDataUrl: '',
     sourceLabel: source || 'DopeMusicCN',
     xhsTitle,
     xhsBody: bodyParts.join('\n\n'),
     xhsTags: tagsLine,
-    slideIndex: 0, // 0 = Cover, 1 = Detail Card
+    slideIndex: 0, // 0 = Cover (or Single News Card), 1 = Detail Card
   };
 }
 
@@ -639,8 +682,19 @@ function drawCoverImageCropped(ctx, img, x, y, w, h, radius = 0, focusY = 0.25) 
   ctx.restore();
 }
 
+const NO_LINE_START_PUNCT_RE = /^[，。！？、；：）》」』”’.,!?;:)\]]$/;
+
 function tokenizeForWrap(str) {
-  return str.match(/[A-Za-z0-9]+(?:['’.-][A-Za-z0-9]+)*|[ \t]+|./gu) || [];
+  const raw = str.match(/[A-Za-z0-9]+(?:['’.-][A-Za-z0-9]+)*|[ \t]+|./gu) || [];
+  const out = [];
+  for (const tok of raw) {
+    if (NO_LINE_START_PUNCT_RE.test(tok) && out.length && !/^[ \t]+$/.test(out[out.length - 1])) {
+      out[out.length - 1] += tok;
+    } else {
+      out.push(tok);
+    }
+  }
+  return out;
 }
 
 function wrapLines(ctx, text, maxWidth, maxLines = 4) {
@@ -850,6 +904,305 @@ function drawFallbackBackdrop(ctx, x, y, w, h, radius, style, dark = true) {
   ctx.restore();
 }
 
+function drawNewsDetailPanel(ctx, paragraphs, { x, y, w, h }, style, { dark = true, frosted = false } = {}) {
+  const list = (Array.isArray(paragraphs) ? paragraphs : [])
+    .map((p) => String(p || '').trim())
+    .filter(Boolean);
+  if (!list.length || h < 120) return;
+
+  const padTop = 26;
+  const padBot = 24;
+  const padLeft = 40;
+  const padRight = 30;
+  const innerW = w - padLeft - padRight;
+  const headerH = 38;
+  const availH = h - padTop - padBot - headerH;
+
+  // Card surface container
+  ctx.save();
+  roundRectPath(ctx, x, y, w, h, 24);
+  if (frosted) {
+    ctx.fillStyle = 'rgba(12, 11, 18, 0.72)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  } else {
+    ctx.fillStyle = dark ? 'rgba(255, 255, 255, 0.065)' : 'rgba(20, 18, 25, 0.045)';
+    ctx.fill();
+    ctx.strokeStyle = dark ? 'rgba(255, 255, 255, 0.09)' : 'rgba(20, 18, 25, 0.07)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+  }
+
+  // Left vertical gradient accent stripe
+  const stripeGrad = ctx.createLinearGradient(0, y + 24, 0, y + h - 24);
+  stripeGrad.addColorStop(0, style.accentColor || '#df1d78');
+  stripeGrad.addColorStop(1, style.accentColor2 || style.accentColor || '#ff8a1e');
+  roundRectPath(ctx, x + 16, y + 24, 6, Math.max(40, h - 48), 3);
+  ctx.fillStyle = stripeGrad;
+  ctx.fill();
+
+  // Micro kicker inside detail panel
+  ctx.fillStyle = style.accentColor2 || style.accentColor || (dark ? '#ff8a1e' : '#4d49fc');
+  ctx.font = '700 20px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText('NEWS DETAIL · 新闻详情', x + padLeft, y + padTop + 18);
+
+  // Pick largest readable font size that fits maximum news content cleanly
+  const startFont = Math.min(28, Math.max(23, style.subSize - 2));
+  const candidates = Array.from(new Set([startFont, 26, 24, 22])).filter((s) => s <= startFont);
+  let chosen = null;
+
+  for (const fontSize of candidates) {
+    const lineH = Math.round(fontSize * 1.5);
+    const paraGap = Math.round(fontSize * 0.56);
+    ctx.font = `400 ${fontSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+    const blocks = [];
+    let totalH = 0;
+    for (let i = 0; i < list.length; i += 1) {
+      const wrapped = wrapLines(ctx, list[i], innerW, 12);
+      const blockH = wrapped.length * lineH;
+      totalH += blockH + (i > 0 ? paraGap : 0);
+      blocks.push(wrapped);
+    }
+    chosen = { fontSize, lineH, paraGap, blocks, totalH };
+    if (totalH <= availH) break;
+  }
+
+  const { fontSize, lineH, paraGap, blocks } = chosen;
+  ctx.font = `400 ${fontSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+  ctx.fillStyle = frosted
+    ? 'rgba(255, 255, 255, 0.92)'
+    : dark
+      ? 'rgba(246, 244, 250, 0.88)'
+      : '#221f29';
+
+  const maxBaselineY = y + h - padBot;
+  let curY = y + padTop + headerH + Math.round(fontSize * 0.85);
+  const align = style.textAlign === 'center' ? 'center' : 'left';
+  ctx.textAlign = align;
+  const anchorX = align === 'center' ? x + padLeft + innerW / 2 : x + padLeft;
+
+  outer: for (let bi = 0; bi < blocks.length; bi += 1) {
+    const lines = blocks[bi];
+    if (bi > 0) curY += paraGap;
+    for (let li = 0; li < lines.length; li += 1) {
+      if (curY > maxBaselineY) break outer;
+      const isLastFittingLine =
+        curY + lineH > maxBaselineY && (li < lines.length - 1 || bi < blocks.length - 1);
+      let textToDraw = lines[li];
+      if (isLastFittingLine && !textToDraw.endsWith('…')) {
+        while (textToDraw.length > 1 && ctx.measureText(`${textToDraw}…`).width > innerW) {
+          textToDraw = textToDraw.slice(0, -1).trimEnd();
+        }
+        textToDraw = `${textToDraw.replace(/[，,、；;：:\s]+$/, '')}…`;
+      }
+      ctx.fillText(textToDraw, anchorX, curY);
+      curY += lineH;
+      if (isLastFittingLine) break outer;
+    }
+  }
+  ctx.restore();
+}
+
+function renderSingleNewsCard(ctx, { draft, style, coverImg, logoImg, bgImg, frameImg, padX, contentW, isBgDark, focusY, footerLeft }) {
+  const badgeText = draft.publishedDate || 'NEWS';
+  const footerRight =
+    !style.footerRight || style.footerRight === '右滑看详情 →'
+      ? style.detailFooterRight || '搜 DopeMusicCN 看更多'
+      : style.footerRight;
+  const newsParas =
+    Array.isArray(draft.detailLines) && draft.detailLines.length
+      ? draft.detailLines
+      : [draft.cardSub || draft.cardHeadline];
+  const bottomLimit = CARD_H - 134;
+
+  // 1) Full-bleed Poster Single News Card
+  if (style.layout === 'poster') {
+    if (coverImg) {
+      drawCoverImageCropped(ctx, coverImg, 0, 0, CARD_W, CARD_H, 0, focusY);
+    } else if (bgImg) {
+      drawCoverImageCropped(ctx, bgImg, 0, 0, CARD_W, CARD_H, 0, 0.5);
+    } else {
+      drawBaseBackground(ctx, style, null, true);
+    }
+
+    const scrimAlpha = style.scrimOpacity / 100;
+    const topScrim = ctx.createLinearGradient(0, 0, 0, 300);
+    topScrim.addColorStop(0, `rgba(10, 9, 14, ${Math.min(0.92, scrimAlpha)})`);
+    topScrim.addColorStop(1, 'rgba(10, 9, 14, 0)');
+    ctx.fillStyle = topScrim;
+    ctx.fillRect(0, 0, CARD_W, 300);
+
+    const botScrim = ctx.createLinearGradient(0, 340, 0, CARD_H);
+    botScrim.addColorStop(0, 'rgba(10, 9, 14, 0)');
+    botScrim.addColorStop(0.28, `rgba(10, 9, 14, ${Math.min(0.92, scrimAlpha * 0.88)})`);
+    botScrim.addColorStop(1, `rgba(10, 9, 14, ${Math.min(0.98, scrimAlpha + 0.16)})`);
+    ctx.fillStyle = botScrim;
+    ctx.fillRect(0, 340, CARD_W, CARD_H - 340);
+
+    drawBrandHeader(ctx, logoImg, style, { dark: true, kicker: draft.kicker, slideBadge: badgeText });
+
+    drawAccentBar(ctx, {
+      x: padX,
+      y: 470,
+      width: 112,
+      containerW: contentW,
+      height: 8,
+      align: style.textAlign,
+      color1: style.accentColor,
+      color2: style.accentColor2,
+    });
+
+    const headSize = Math.min(style.titleSize, 48);
+    const titleLH = Math.round(headSize * 1.28);
+    ctx.fillStyle = style.textColor || '#ffffff';
+    ctx.font = `800 ${headSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+    const titleLines = wrapLines(ctx, draft.cardHeadline, contentW, 3);
+    const afterTitleY = drawAlignedTextLines(ctx, titleLines, {
+      x: padX,
+      width: contentW,
+      startY: 536,
+      lineHeight: titleLH,
+      align: style.textAlign,
+      maxY: 740,
+    });
+
+    const boxY = Math.min(afterTitleY + 4, 740);
+    drawNewsDetailPanel(ctx, newsParas, { x: padX, y: boxY, w: contentW, h: bottomLimit - boxY }, style, {
+      dark: true,
+      frosted: true,
+    });
+
+    drawBrandFooter(ctx, style, { dark: true, leftText: footerLeft, rightText: footerRight });
+    drawCustomFrameOverlay(ctx, frameImg, style, 0);
+    return;
+  }
+
+  // 2) Editorial Text-Top Single News Card (Headline -> Photo -> Full News Details)
+  if (style.layout === 'text_top') {
+    drawBaseBackground(ctx, style, bgImg, isBgDark);
+    drawBrandHeader(ctx, logoImg, style, { dark: isBgDark, kicker: draft.kicker, slideBadge: badgeText });
+
+    drawAccentBar(ctx, {
+      x: padX,
+      y: 146,
+      width: 96,
+      containerW: contentW,
+      height: 7,
+      align: style.textAlign,
+      color1: style.accentColor,
+      color2: style.accentColor2,
+    });
+
+    const headSize = Math.min(style.titleSize, 46);
+    const titleLH = Math.round(headSize * 1.28);
+    ctx.fillStyle = style.textColor;
+    ctx.font = `800 ${headSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+    const hLines = wrapLines(ctx, draft.cardHeadline, contentW, 3);
+    const afterTitleY = drawAlignedTextLines(ctx, hLines, {
+      x: padX,
+      width: contentW,
+      startY: 206,
+      lineHeight: titleLH,
+      align: style.textAlign,
+      maxY: 390,
+    });
+
+    const imgY = Math.min(afterTitleY + 4, 386);
+    const imgH = 348;
+    if (!isBgDark) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.10)';
+      ctx.shadowBlur = 32;
+      ctx.shadowOffsetY = 12;
+      roundRectPath(ctx, padX, imgY, contentW, imgH, style.imgRadius);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.restore();
+    }
+    if (coverImg) {
+      drawCoverImageCropped(ctx, coverImg, padX, imgY, contentW, imgH, style.imgRadius, focusY);
+    } else {
+      drawFallbackBackdrop(ctx, padX, imgY, contentW, imgH, style.imgRadius, style, isBgDark);
+      ctx.fillStyle = isBgDark ? '#ffffff' : '#16141a';
+      ctx.font = '800 46px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      ctx.fillText(style.brandName || 'DOPEMUSICCN', padX + 40, imgY + imgH - 48);
+    }
+
+    const boxY = imgY + imgH + 24;
+    drawNewsDetailPanel(ctx, newsParas, { x: padX, y: boxY, w: contentW, h: bottomLimit - boxY }, style, {
+      dark: isBgDark,
+      frosted: false,
+    });
+
+    drawBrandFooter(ctx, style, { dark: isBgDark, leftText: footerLeft, rightText: footerRight });
+    drawCustomFrameOverlay(ctx, frameImg, style, 0);
+    return;
+  }
+
+  // 3) Card (Vinyl) / Gallery Single News Card (Photo -> Headline -> Full News Details)
+  const isGallery = style.layout === 'gallery';
+  drawBaseBackground(ctx, style, bgImg, isBgDark);
+  drawBrandHeader(ctx, logoImg, style, { dark: isBgDark, kicker: draft.kicker, slideBadge: badgeText });
+
+  const imgY = 148;
+  const imgH = 408;
+  if (isGallery || !isBgDark) {
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.11)';
+    ctx.shadowBlur = 38;
+    ctx.shadowOffsetY = 14;
+    roundRectPath(ctx, padX, imgY, contentW, imgH, style.imgRadius);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.restore();
+  }
+  if (coverImg) {
+    drawCoverImageCropped(ctx, coverImg, padX, imgY, contentW, imgH, style.imgRadius, focusY);
+  } else {
+    drawFallbackBackdrop(ctx, padX, imgY, contentW, imgH, style.imgRadius, style, isBgDark);
+    ctx.fillStyle = isBgDark ? '#ffffff' : '#16141a';
+    ctx.font = '800 48px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+    ctx.fillText(style.brandName || 'DOPEMUSICCN', padX + 44, imgY + imgH - 52);
+  }
+
+  const barY = imgY + imgH + 34;
+  drawAccentBar(ctx, {
+    x: padX,
+    y: barY,
+    width: 96,
+    containerW: contentW,
+    height: 7,
+    align: style.textAlign,
+    color1: style.accentColor,
+    color2: style.accentColor2,
+  });
+
+  const headSize = Math.min(style.titleSize, 46);
+  const titleLH = Math.round(headSize * 1.28);
+  ctx.fillStyle = style.textColor;
+  ctx.font = `${isGallery ? '700' : '800'} ${headSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+  const hLines = wrapLines(ctx, draft.cardHeadline, contentW, 3);
+  const afterTitleY = drawAlignedTextLines(ctx, hLines, {
+    x: padX,
+    width: contentW,
+    startY: barY + 60,
+    lineHeight: titleLH,
+    align: style.textAlign,
+    maxY: 825,
+  });
+
+  const boxY = Math.min(afterTitleY + 4, 822);
+  drawNewsDetailPanel(ctx, newsParas, { x: padX, y: boxY, w: contentW, h: bottomLimit - boxY }, style, {
+    dark: isBgDark,
+    frosted: false,
+  });
+
+  drawBrandFooter(ctx, style, { dark: isBgDark, leftText: footerLeft, rightText: footerRight });
+  drawCustomFrameOverlay(ctx, frameImg, style, 0);
+}
+
 async function renderXhsCanvas(canvas, draft, styleInput, slideIndex = 0) {
   const ctx = canvas.getContext('2d');
   canvas.width = CARD_W;
@@ -871,6 +1224,24 @@ async function renderXhsCanvas(canvas, draft, styleInput, slideIndex = 0) {
   const footerLeft = style.footerLeftOverride || `${draft.sourceLabel} · 中文速递`;
 
   ctx.clearRect(0, 0, CARD_W, CARD_H);
+
+  // Official News (`news`): single self-contained cover card including full news details
+  if (isSingleSlideChannel(draft.channel)) {
+    renderSingleNewsCard(ctx, {
+      draft,
+      style,
+      coverImg,
+      logoImg,
+      bgImg,
+      frameImg,
+      padX,
+      contentW,
+      isBgDark,
+      focusY,
+      footerLeft,
+    });
+    return;
+  }
 
   // ==========================
   // SLIDE 0: COVER CARD (3:4)
@@ -1264,6 +1635,10 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
   }
 
   const draft = studioState.draft;
+  const isSingleNews = isSingleSlideChannel(draft.channel);
+  if (isSingleNews) {
+    draft.slideIndex = 0;
+  }
   const style = normalizeStyle(studioState.style);
   studioState.style = style;
 
@@ -1281,7 +1656,9 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
           <p class="view-subtitle">支持可视化自定义模板、上传 1080×1440 背景底图与透明装饰边框、保存我的模板库，并自动体检站外导流敏感词。</p>
         </div>
         <div class="xhs-head-actions">
-          <button type="button" id="xhsDownloadBothBtn" class="admin-primary-btn">↓ 一键下载全套（封面 + 详情卡）</button>
+          <button type="button" id="xhsDownloadBothBtn" class="admin-primary-btn">${
+            isSingleNews ? '↓ 下载新闻单图 PNG (1080×1440)' : '↓ 一键下载全套（封面 + 详情卡）'
+          }</button>
         </div>
       </div>
 
@@ -1335,8 +1712,14 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
         <div class="panel xhs-preview-panel">
           <div class="xhs-preview-toolbar">
             <div class="xhs-slide-tabs" role="group" aria-label="切换卡片页">
-              <button type="button" class="admin-btn admin-btn--sm ${draft.slideIndex === 0 ? 'admin-btn--accent' : ''}" data-xhs-slide="0">封面图 (01/02)</button>
-              <button type="button" class="admin-btn admin-btn--sm ${draft.slideIndex === 1 ? 'admin-btn--accent' : ''}" data-xhs-slide="1">详情干货卡 (02/02)</button>
+              ${
+                isSingleNews
+                  ? `<span class="xhs-single-mode-pill">单图新闻卡 · 封面含新闻详情</span>`
+                  : `
+                      <button type="button" class="admin-btn admin-btn--sm ${draft.slideIndex === 0 ? 'admin-btn--accent' : ''}" data-xhs-slide="0">封面图 (01/02)</button>
+                      <button type="button" class="admin-btn admin-btn--sm ${draft.slideIndex === 1 ? 'admin-btn--accent' : ''}" data-xhs-slide="1">详情干货卡 (02/02)</button>
+                    `
+              }
             </div>
             <button type="button" id="xhsToggleCustomizerBtn" class="admin-btn admin-btn--sm ${studioState.showCustomizer ? 'admin-btn--accent' : ''}">
               🎨 自定义模板 ${studioState.showCustomizer ? '▴' : '▾'}
@@ -1566,22 +1949,32 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
           </div>
 
           <div class="xhs-download-bar">
-            <button type="button" id="xhsDownloadCurBtn" class="admin-btn admin-btn--accent">↓ 下载当前页 PNG (1080×1440)</button>
+            <button type="button" id="xhsDownloadCurBtn" class="admin-btn admin-btn--accent">${
+              isSingleNews ? '↓ 下载新闻单图 PNG (1080×1440)' : '↓ 下载当前页 PNG (1080×1440)'
+            }</button>
             <button type="button" id="xhsRegenerateBtn" class="admin-btn">↻ 重置文字</button>
           </div>
 
           <div class="xhs-card-tweaks">
             <label class="editor-field">
-              <span>图片主标题（实时渲染到封面）</span>
+              <span>${isSingleNews ? '新闻主标题（实时渲染到单图）' : '图片主标题（实时渲染到封面）'}</span>
               <input id="xhsCardHeadline" type="text" class="editor-input" value="${escapeHtml(draft.cardHeadline)}" />
             </label>
+            ${
+              isSingleNews
+                ? ''
+                : `<label class="editor-field">
+                    <span>图片副导语（实时渲染到封面）</span>
+                    <textarea id="xhsCardSub" rows="2" class="editor-input editor-textarea">${escapeHtml(draft.cardSub)}</textarea>
+                  </label>`
+            }
             <label class="editor-field">
-              <span>图片副导语（实时渲染到封面）</span>
-              <textarea id="xhsCardSub" rows="2" class="editor-input editor-textarea">${escapeHtml(draft.cardSub)}</textarea>
-            </label>
-            <label class="editor-field">
-              <span>详情卡要点（每行一条，实时渲染到 02/02 详情卡）</span>
-              <textarea id="xhsDetailLines" rows="4" class="editor-input editor-textarea">${escapeHtml((draft.detailLines || []).join('\n'))}</textarea>
+              <span>${
+                isSingleNews
+                  ? '新闻详情正文（实时渲染到当前封面图，每行一段）'
+                  : '详情卡要点（每行一条，实时渲染到 02/02 详情卡）'
+              }</span>
+              <textarea id="xhsDetailLines" rows="${isSingleNews ? '6' : '4'}" class="editor-input editor-textarea">${escapeHtml((draft.detailLines || []).join('\n'))}</textarea>
             </label>
           </div>
         </div>
@@ -1632,7 +2025,11 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
 
           <div class="xhs-publish-tip">
             <strong>发布小贴士：</strong>
-            上传导出的 <code>01封面 + 02详情卡</code>，粘贴标题与正文即可。若已保存自己的专属模板（含 Canva/PS 透明边框），换电脑时可用「导出 / 导入」一键迁移。
+            ${
+              isSingleNews
+                ? `官方资讯已整合为 <code>1 张高清新闻图（含新闻详情）</code>，直接上传这张图并粘贴标题与正文即可发布。`
+                : `上传导出的 <code>01封面 + 02详情卡</code>，粘贴标题与正文即可。若已保存自己的专属模板（含 Canva/PS 透明边框），换电脑时可用「导出 / 导入」一键迁移。`
+            }
           </div>
         </div>
       </div>
@@ -2067,16 +2464,29 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
 
   root.querySelector('#xhsDownloadCurBtn')?.addEventListener('click', async () => {
     if (!canvas) return;
-    await renderXhsCanvas(canvas, studioState.draft, studioState.style, studioState.draft.slideIndex);
-    const suffix = studioState.draft.slideIndex === 0 ? '01_cover' : '02_detail';
-    downloadCanvasPng(canvas, `XHS_${slugify(studioState.draft.cardHeadline)}_${suffix}.png`);
-    setBanner(`已导出 1080×1440 高清 PNG（${studioState.draft.slideIndex === 0 ? '封面图' : '详情卡'}）`, 'ok');
+    const single = isSingleSlideChannel(studioState.draft.channel);
+    const idx = single ? 0 : studioState.draft.slideIndex;
+    await renderXhsCanvas(canvas, studioState.draft, studioState.style, idx);
+    if (single) {
+      downloadCanvasPng(canvas, `XHS_${slugify(studioState.draft.cardHeadline)}.png`);
+      setBanner('已导出 1080×1440 高清新闻单图 PNG（含新闻详情）', 'ok');
+    } else {
+      const suffix = idx === 0 ? '01_cover' : '02_detail';
+      downloadCanvasPng(canvas, `XHS_${slugify(studioState.draft.cardHeadline)}_${suffix}.png`);
+      setBanner(`已导出 1080×1440 高清 PNG（${idx === 0 ? '封面图' : '详情卡'}）`, 'ok');
+    }
   });
 
-  // Download both cover + detail PNGs
+  // Download full set (1 PNG for official news, 2 PNGs for other channels)
   root.querySelector('#xhsDownloadBothBtn')?.addEventListener('click', async () => {
     if (!canvas) return;
     const base = slugify(studioState.draft.cardHeadline);
+    if (isSingleSlideChannel(studioState.draft.channel)) {
+      await renderXhsCanvas(canvas, studioState.draft, studioState.style, 0);
+      downloadCanvasPng(canvas, `XHS_${base}.png`);
+      setBanner('已导出 1080×1440 高清新闻单图 PNG（含新闻详情）', 'ok');
+      return;
+    }
     const prevIdx = studioState.draft.slideIndex;
     await renderXhsCanvas(canvas, studioState.draft, studioState.style, 0);
     downloadCanvasPng(canvas, `XHS_${base}_01_cover.png`);
