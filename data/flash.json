@@ -1,243 +1,23 @@
 [
   {
-    "id": "https://x.com/XXL/status/2139089280089649491",
-    "title": "想找工作吗？Jay-Z 正在招人",
-    "url": "https://x.com/XXL/status/2139089280089649491",
-    "source": "@XXL",
-    "source_type": "x",
-    "published_at": "2027-01-01T20:00:01+00:00",
-    "summary": "想找工作吗？Jay-Z 正在招人。",
-    "image": null,
-    "image_type": "none",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "想找工作吗？Jay-Z 正在招人。",
-        "content_en": "Need a job? Hov is hiring."
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "XXL Magazine",
-    "likes": 0,
-    "retweets": 1,
-    "replies": 0,
-    "engagement": 2,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
-    "title_en": "Need a job? Hov is hiring. https://www.",
-    "summary_en": "Need a job? Hov is hiring. https://www.xxlmag.com/jay-z-2027-super-bowl-halftime-show-18-47-pay/"
-  },
-  {
-    "id": "https://x.com/2Cool2Blog/status/2139085339373269346",
-    "title": "Druski 针对 Nick Cannon 发布了一个封神级别的短剧",
-    "url": "https://x.com/2Cool2Blog/status/2139085339373269346",
-    "source": "@2Cool2Blog",
-    "source_type": "x",
-    "published_at": "2027-01-01T19:44:21+00:00",
-    "summary": "Druski 针对 Nick Cannon 发布了一个封神级别的短剧 😨😭",
-    "image": "https://pbs.twimg.com/media/Ha-Ll9tXoAAu5kS.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Druski 针对 Nick Cannon 发布了一个封神级别的短剧 😨😭",
-        "content_en": "Druski just dropped a Hall of Fame skit on Nick Cannon 😨😭"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha-Ll9tXoAAu5kS.jpg",
-        "alt": "@2Cool2Blog 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "2Cool2Blog",
-    "likes": 10,
-    "retweets": 4,
-    "replies": 0,
-    "engagement": 18,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
-    "title_en": "Druski just dropped a Hall of Fame skit on Nick Cannon 😨😭",
-    "summary_en": "Druski just dropped a Hall of Fame skit on Nick Cannon 😨😭"
-  },
-  {
-    "id": "https://x.com/mymixtapez/status/2139021446991016158",
-    "title": "三年前的今天：Playboi Carti 联手 Travis Scott 发布歌曲",
-    "url": "https://x.com/mymixtapez/status/2139021446991016158",
-    "source": "@mymixtapez",
-    "source_type": "x",
-    "published_at": "2027-01-01T15:30:28+00:00",
-    "summary": "三年前的今天，Playboi Carti 携手 Travis Scott 推出了单曲“BACKR00MS”。",
-    "image": "https://pbs.twimg.com/ext_tw_video_thumb/1742011512665890816/pu/img/RKL0BVyBHT-eyy5L.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "三年前的今天……",
-        "content_en": "3 years ago today…"
-      },
-      {
-        "type": "text",
-        "content": "Playboi Carti 联手 Travis Scott 推出 “BACKR00MS” (2024) 🧛",
-        "content_en": "Playboi Carti — BACKR00MS ft. Travis Scott (2024) 🧛"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/ext_tw_video_thumb/1742011512665890816/pu/img/RKL0BVyBHT-eyy5L.jpg",
-        "alt": "@mymixtapez 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "My Mixtapez",
-    "likes": 50,
-    "retweets": 5,
-    "replies": 1,
-    "engagement": 60,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
-    "title_en": "3 years ago today… Playboi Carti — BACKR00MS ft. Travis Scott (2024) 🧛",
-    "summary_en": "3 years ago today… Playboi Carti — BACKR00MS ft. Travis Scott (2024) 🧛"
-  },
-  {
-    "id": "https://x.com/mymixtapez/status/2139073267856248949",
-    "title": "Lil Wayne 与儿子们及 23 岁未婚妻共度 2027 年跨年夜",
-    "url": "https://x.com/mymixtapez/status/2139073267856248949",
-    "source": "@mymixtapez",
-    "source_type": "x",
-    "published_at": "2027-01-01T18:56:23+00:00",
-    "summary": "Lil Wayne 在跨年夜与家人和未婚妻共同庆祝，迎接 2027 年的到来。",
-    "image": "https://pbs.twimg.com/media/Ha-BroGXMAAaz7b.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Lil Wayne 和他的儿子们以及他 23 岁的未婚妻一起庆祝了 2027 年的跨年夜 🎉🥂",
-        "content_en": "Lil Wayne celebrated New Year’s Eve 2027 with his sons and his 23-year-old fiancée 🎉🥂"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha-BroGXMAAaz7b.jpg?name=orig",
-        "alt": "@mymixtapez 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "My Mixtapez",
-    "likes": 135,
-    "retweets": 11,
-    "replies": 3,
-    "engagement": 157,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
-    "title_en": "Lil Wayne celebrated New Year’s Eve 2027 with his sons and his 23-year-old fiancée 🎉🥂",
-    "summary_en": "Lil Wayne celebrated New Year’s Eve 2027 with his sons and his 23-year-old fiancée 🎉🥂"
-  },
-  {
-    "id": "https://x.com/XXL/status/2139059090819256517",
-    "title": "Lil Wayne 将以高昂姿态开启 2027 年",
-    "url": "https://x.com/XXL/status/2139059090819256517",
-    "source": "@XXL",
-    "source_type": "x",
-    "published_at": "2027-01-01T18:00:03+00:00",
-    "summary": "Lil Wayne 即将在 2027 年迎来高光时刻，相关活动备受期待。",
-    "image": "https://cdn-images.dzcdn.net/images/artist/3ced6f5ba94b771cf704fec83c58c798/1000x1000-000000-80-0-0.jpg",
-    "image_type": "artist_photo",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Lil Wayne 将以高昂姿态开启 2027 年。",
-        "content_en": "Lil Wayne is set to kick off 2027 on a high note."
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "XXL Magazine",
-    "likes": 93,
-    "retweets": 14,
-    "replies": 7,
-    "engagement": 121,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
-    "title_en": "Lil Wayne is set to kick off 2027 on a high note.",
-    "summary_en": "Lil Wayne is set to kick off 2027 on a high note. https://www.xxlmag.com/lil-wayne-walk-of-fame-first-star-2027/"
-  },
-  {
-    "id": "https://x.com/nfr_podcast/status/2139009623633834444",
-    "title": "Travis Scott 与 MIKE DEAN 官方宣布再度联手",
-    "url": "https://x.com/nfr_podcast/status/2139009623633834444",
-    "source": "@NFR_Podcast",
-    "source_type": "x",
-    "published_at": "2027-01-01T14:43:29+00:00",
-    "summary": "Travis Scott 与 MIKE DEAN 确认再度合体进录音室制作新音乐。",
-    "image": "https://pbs.twimg.com/media/Ha9J6r8XMAAvhDE.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Travis Scott 与 MIKE DEAN 官方宣布回归 🚨",
-        "content_en": "Travis Scott & MIKE DEAN are OFFICIALLY BACK 🚨"
-      },
-      {
-        "type": "text",
-        "content": "“是的，这是第一天。没错，我和 Mike 正在录音室里。”",
-        "content_en": "“Yes it’s the first. Yes me and Mike in the studio.”"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha9J6r8XMAAvhDE.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha9J6r_XMAELNcq.jpg?name=orig",
-        "alt": "@NFR_Podcast 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "NFR Podcast",
-    "likes": 4986,
-    "retweets": 262,
-    "replies": 42,
-    "engagement": 5510,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
-    "title_en": "Travis Scott & MIKE DEAN are OFFICIALLY BACK 🚨 “Yes it’s the first.",
-    "summary_en": "Travis Scott & MIKE DEAN are OFFICIALLY BACK 🚨 “Yes it’s the first. Yes me and Mike in the studio.”"
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2139058578426380475",
-    "title": "Ken Carson 与 Destroy Lonely 的全新音乐即将发布",
-    "url": "https://x.com/ComplexMusic/status/2139058578426380475",
+    "id": "https://x.com/ComplexMusic/status/2139104375393943838",
+    "title": "今年所有人的目光无疑都聚焦在 Pooh Shiesty 身上",
+    "url": "https://x.com/ComplexMusic/status/2139104375393943838",
     "source": "@ComplexMusic",
     "source_type": "x",
-    "published_at": "2027-01-01T17:58:01+00:00",
-    "summary": "Ken Carson 和 Destroy Lonely 的新作品即将和大家见面。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2139009619859017728/img/dM1YJurO08vkZKTB.jpg",
+    "published_at": "2027-01-01T21:00:00+00:00",
+    "summary": "今年所有人的目光无疑都聚焦在 Pooh Shiesty 身上。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2139050393980035073/img/iAlBUJNCAkBicsMa.jpg",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "Ken Carson 和 Destroy Lonely 的新作品即将发布 🔜",
-        "content_en": "New Ken Carson and Destroy Lonely OTW 🔜"
+        "content": "今年所有人的目光无疑都聚焦在 Pooh Shiesty 身上 👀 #BESTof2026",
+        "content_en": "All eyes were definitely on Pooh Shiesty this year 👀 #BESTof2026"
       },
       {
         "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2139009619859017728/img/dM1YJurO08vkZKTB.jpg",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2139050393980035073/img/iAlBUJNCAkBicsMa.jpg",
         "alt": "@ComplexMusic 视频封面",
         "media_kind": "video"
       }
@@ -247,60 +27,39 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 89,
-    "retweets": 12,
-    "replies": 3,
-    "engagement": 113,
+    "likes": 1,
+    "retweets": 0,
+    "replies": 1,
+    "engagement": 1,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "New Ken Carson and Destroy Lonely OTW 🔜",
-    "summary_en": "New Ken Carson and Destroy Lonely OTW 🔜"
+    "title_en": "All eyes were definitely on Pooh Shiesty this year 👀 #BESTof2026",
+    "summary_en": "All eyes were definitely on Pooh Shiesty this year 👀 #BESTof2026"
   },
   {
-    "id": "https://x.com/ComplexMusic/status/2138863216881197433",
-    "title": "祝独一无二的 Ice Spice 生日快乐",
-    "url": "https://x.com/ComplexMusic/status/2138863216881197433",
+    "id": "https://x.com/ComplexMusic/status/2139102280117043567",
+    "title": "PARTYNEXTDOOR 正在预热他的下一张专辑《P5》",
+    "url": "https://x.com/ComplexMusic/status/2139102280117043567",
     "source": "@ComplexMusic",
     "source_type": "x",
-    "published_at": "2027-01-01T05:01:43+00:00",
-    "summary": "来自布朗克斯的说唱歌手 Ice Spice 于今天迎来了她的 27 岁生日。",
-    "image": "https://pbs.twimg.com/media/Ha7Eh9wbcAA4lnN.jpg?name=orig",
+    "published_at": "2027-01-01T20:51:40+00:00",
+    "summary": "PARTYNEXTDOOR 正在预热他的下一张专辑《P5》。",
+    "image": "https://pbs.twimg.com/media/Ha-eL5-WsAA1-ea.jpg?name=orig",
     "image_type": "article",
     "content_blocks": [
       {
         "type": "text",
-        "content": "祝独一无二的 Ice Spice 生日快乐 🧡",
-        "content_en": "Happy Birthday to the one and only, Ice Spice 🧡"
-      },
-      {
-        "type": "text",
-        "content": "这位来自布朗克斯的说唱歌手今天迎来了 27 岁生日。",
-        "content_en": "The Bronx rapper turns 27 today."
-      },
-      {
-        "type": "text",
-        "content": "(📸: GETTY)"
+        "content": "PARTYNEXTDOOR 正在预热他的下一张专辑《P5》 👀",
+        "content_en": "PARTYNEXTDOOR teasing his next album ‘P5’ 👀"
       },
       {
         "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha7Eh9wbcAA4lnN.jpg?name=orig",
+        "url": "https://pbs.twimg.com/media/Ha-eL5-WsAA1-ea.jpg?name=orig",
         "alt": "@ComplexMusic 推文配图",
         "media_kind": "photo"
       },
       {
         "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha7Eh9yaAAA4Wtx.jpg?name=orig",
-        "alt": "@ComplexMusic 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha7Ej8yb0AEKEKd.jpg?name=orig",
-        "alt": "@ComplexMusic 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha7ElIwakAALkGY.jpg?name=orig",
+        "url": "https://pbs.twimg.com/media/Ha-eL58XQAAWOG5.jpg?name=orig",
         "alt": "@ComplexMusic 推文配图",
         "media_kind": "photo"
       }
@@ -310,89 +69,13 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 301,
-    "retweets": 25,
-    "replies": 0,
-    "engagement": 351,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "Happy Birthday to the one and only, Ice Spice 🧡 The Bronx rapper turns 27 today. (📸: GETTY)",
-    "summary_en": "Happy Birthday to the one and only, Ice Spice 🧡 The Bronx rapper turns 27 today. (📸: GETTY)"
-  },
-  {
-    "id": "https://x.com/chartdata/status/2139058206903267708",
-    "title": "本周 Spotify 播放量最高的专辑盘点",
-    "url": "https://x.com/chartdata/status/2139058206903267708",
-    "source": "@chartdata",
-    "source_type": "x",
-    "published_at": "2027-01-01T17:56:32+00:00",
-    "summary": "本周 Spotify 上播放量领先的专辑名单出炉，多张热门作品上榜。",
-    "image": "https://cdn-images.dzcdn.net/images/artist/8fd642e4cfc4dc47a77f2ffd8d2017b7/1000x1000-000000-80-0-0.jpg",
-    "image_type": "artist_photo",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "本周 Spotify 上播放量最高的专辑：",
-        "content_en": "Most streamed albums on Spotify this week:"
-      },
-      {
-        "type": "text",
-        "content": "#1 侠盗猎车手 6 #2 对于一个陷入爱河的女孩来说你看起来挺难过的 #3 Real Hasta La Muerte II #4 圣诞节 #5 DeBÍ TiRAR Más FOToS #6 ARIRANG #7 +-=÷x (巡演精选集：现场版) #8 杜阿·利帕 - 墨西哥现场秀 #9 爱之艺术 #10 AM",
-        "content_en": "#1 Grand Theft Auto VI #2 you seem pretty sad for a girl so in love #3 Real Hasta La Muerte II #4 Christmas #5 DeBÍ TiRAR Más FOToS #6 ARIRANG #7 +-=÷x (Tour Collection: Live) #8 Dua Lipa - Live From Mexico #9 The Art of Loving #10 AM"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 473,
-    "retweets": 65,
-    "replies": 18,
-    "engagement": 603,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "Most streamed albums on Spotify this week: #1 Grand Theft Auto VI #2 you seem pretty sad for...",
-    "summary_en": "Most streamed albums on Spotify this week: #1 Grand Theft Auto VI #2 you seem pretty sad for a girl so in love #3 Real Hasta La Muerte II #4 Christmas #5 DeBÍ TiRAR Más FOToS #6 ARIRANG #7 +-=÷x (Tour Collection: Live) #"
-  },
-  {
-    "id": "https://x.com/Rap/status/2139057288279416909",
-    "title": "65岁大爷看到 Playboi Carti 工作室抱女视频后彻底疯狂",
-    "url": "https://x.com/Rap/status/2139057288279416909",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2027-01-01T17:52:53+00:00",
-    "summary": "一位 65 岁的老爷子在观看 Playboi Carti 抱着女孩在工作室的画面时反应极度搞笑，完整节目可在 YouTube 观看。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2139057174965792768/img/oUXznnpwHU0oP_Sl.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "65岁大爷在录音室里腿上坐着个辣妹，听着 Playboi Carti 的歌直接嗨翻了 😂",
-        "content_en": "65 year old guy loses his mind reacting to Playboi Carti in the studio with a girl on his lap 😂"
-      },
-      {
-        "type": "text",
-        "content": "快去我们的 YouTube 观看完整版 Generation Gap 节目：https://youtu.be/EJMGNGwiDGY 🔥",
-        "content_en": "Watch the full episode of Generation Gap on our YouTube: https://youtu.be/EJMGNGwiDGY 🔥"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2139057174965792768/img/oUXznnpwHU0oP_Sl.jpg",
-        "alt": "@Rap 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "likes": 23,
-    "retweets": 2,
-    "replies": 0,
+    "likes": 21,
+    "retweets": 3,
+    "replies": 1,
     "engagement": 27,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
-    "title_en": "65 year old guy loses his mind reacting to Playboi Carti in the studio with a girl on his la...",
-    "summary_en": "65 year old guy loses his mind reacting to Playboi Carti in the studio with a girl on his lap 😂 Watch the full episode of Generation Gap on our YouTube: https://youtu.be/EJMGNGwiDGY 🔥"
+    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
+    "title_en": "PARTYNEXTDOOR teasing his next album ‘P5’ 👀",
+    "summary_en": "PARTYNEXTDOOR teasing his next album ‘P5’ 👀"
   },
   {
     "id": "https://x.com/nfr_podcast/status/2139051528208199812",
@@ -536,13 +219,656 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 1548,
-    "retweets": 124,
-    "replies": 36,
-    "engagement": 1796,
+    "likes": 1826,
+    "retweets": 148,
+    "replies": 38,
+    "engagement": 2122,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Albums turning 5 in 2027 💿",
     "summary_en": "Albums turning 5 in 2027 💿"
+  },
+  {
+    "id": "https://x.com/2Cool2Blog/status/2139101691719143914",
+    "title": "Lil Wayne 与未婚妻 Madi Mannon 一同迎接 2027 年",
+    "url": "https://x.com/2Cool2Blog/status/2139101691719143914",
+    "source": "@2Cool2Blog",
+    "source_type": "x",
+    "published_at": "2027-01-01T20:49:20+00:00",
+    "summary": "Lil Wayne 与未婚妻 Madi Mannon 一同迎接 2027 年。",
+    "image": "https://pbs.twimg.com/media/Ha-dpdZXYAAHFK-.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Lil Wayne 与他的未婚妻 Madi Mannon 一起迎接 2027 年",
+        "content_en": "Lil Wayne brings in 2027 with his fiancé Madi Mannon"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha-dpdZXYAAHFK-.jpg?name=orig",
+        "alt": "@2Cool2Blog 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha-dpdbWcAAJ-6Y.jpg?name=orig",
+        "alt": "@2Cool2Blog 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "2Cool2Blog",
+    "likes": 2,
+    "retweets": 0,
+    "replies": 0,
+    "engagement": 2,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
+    "title_en": "Lil Wayne brings in 2027 with his fiancé Madi Mannon",
+    "summary_en": "Lil Wayne brings in 2027 with his fiancé Madi Mannon"
+  },
+  {
+    "id": "https://x.com/ComplexMusic/status/2138863216881197433",
+    "title": "祝独一无二的 Ice Spice 生日快乐",
+    "url": "https://x.com/ComplexMusic/status/2138863216881197433",
+    "source": "@ComplexMusic",
+    "source_type": "x",
+    "published_at": "2027-01-01T05:01:43+00:00",
+    "summary": "来自布朗克斯的说唱歌手 Ice Spice 于今天迎来了她的 27 岁生日。",
+    "image": "https://pbs.twimg.com/media/Ha7Eh9wbcAA4lnN.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "祝独一无二的 Ice Spice 生日快乐 🧡",
+        "content_en": "Happy Birthday to the one and only, Ice Spice 🧡"
+      },
+      {
+        "type": "text",
+        "content": "这位来自布朗克斯的说唱歌手今天迎来了 27 岁生日。",
+        "content_en": "The Bronx rapper turns 27 today."
+      },
+      {
+        "type": "text",
+        "content": "(📸: GETTY)"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7Eh9wbcAA4lnN.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7Eh9yaAAA4Wtx.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7Ej8yb0AEKEKd.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7ElIwakAALkGY.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Complex Music",
+    "likes": 301,
+    "retweets": 25,
+    "replies": 0,
+    "engagement": 351,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
+    "title_en": "Happy Birthday to the one and only, Ice Spice 🧡 The Bronx rapper turns 27 today. (📸: GETTY)",
+    "summary_en": "Happy Birthday to the one and only, Ice Spice 🧡 The Bronx rapper turns 27 today. (📸: GETTY)"
+  },
+  {
+    "id": "https://x.com/mymixtapez/status/2139098783589744861",
+    "title": "Druski 发布了一部关于 Nick Cannon 的节日短剧",
+    "url": "https://x.com/mymixtapez/status/2139098783589744861",
+    "source": "@mymixtapez",
+    "source_type": "x",
+    "published_at": "2027-01-01T20:37:47+00:00",
+    "summary": "Druski 发布了一部名为《Meet the Canons》的节日搞笑短剧，内容调侃了 Nick Cannon、他的六位孩子的母亲以及他们的孩子们。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2139098719156883456/img/okAIWfKTkuwHbvt6.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Druski 释出了一部以 Nick Cannon、他的六位孩子母亲及孩子们为主题的节日短剧，名为《Meet the Canons》。😂😂",
+        "content_en": "Druski drops a holiday skit about Nick Cannon, his six baby mamas, and their kids titled “Meet the Canons.” 😂😂"
+      },
+      {
+        "type": "text",
+        "content": "“我对安全套过敏。你们就只想让我疯狂开炮……你们在利用我！”",
+        "content_en": "“I'm allergic to condoms. Y'all just want me to fuck, fuck, fuck... Y'all using me!”"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2139098719156883456/img/okAIWfKTkuwHbvt6.jpg",
+        "alt": "@mymixtapez 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "My Mixtapez",
+    "likes": 14,
+    "retweets": 5,
+    "replies": 3,
+    "engagement": 24,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
+    "title_en": "Druski drops a holiday skit about Nick Cannon, his six baby mamas, and their kids titled “Me...",
+    "summary_en": "Druski drops a holiday skit about Nick Cannon, his six baby mamas, and their kids titled “Meet the Canons.” 😂😂 “I'm allergic to condoms. Y'all just want me to fuck, fuck, fuck... Y'all using me!”"
+  },
+  {
+    "id": "https://x.com/Kurrco/status/2139095216212832670",
+    "title": "你预测谁将在 2027 年迎来最辉煌的一年？",
+    "url": "https://x.com/Kurrco/status/2139095216212832670",
+    "source": "@Kurrco",
+    "source_type": "x",
+    "published_at": "2027-01-01T20:23:36+00:00",
+    "summary": "你预测谁将在 2027 年迎来最辉煌的一年？",
+    "image": null,
+    "image_type": "none",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "你预测谁将在 2027 年迎来最辉煌的一年？ 🤔",
+        "content_en": "Who do you predict will have their biggest year in 2027? 🤔"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Kurrco",
+    "likes": 144,
+    "retweets": 7,
+    "replies": 89,
+    "engagement": 158,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
+    "title_en": "Who do you predict will have their biggest year in 2027? 🤔",
+    "summary_en": "Who do you predict will have their biggest year in 2027? 🤔"
+  },
+  {
+    "id": "https://x.com/chartdata/status/2139094179699667438",
+    "title": "2026年Spotify每日播放量最高的艺人记录",
+    "url": "https://x.com/chartdata/status/2139094179699667438",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2027-01-01T20:19:29+00:00",
+    "summary": "本文详细盘点了2026年全年每一天在Spotify上播放量最高的艺人，涵盖了Bad Bunny、Taylor Swift、Drake等众多顶流音乐人。",
+    "image": "https://cdn-images.dzcdn.net/images/artist/8fd642e4cfc4dc47a77f2ffd8d2017b7/1000x1000-000000-80-0-0.jpg",
+    "image_type": "artist_photo",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "2026年Spotify每日播放量最高艺人：",
+        "content_en": "Most streamed artist on Spotify each day in 2026:"
+      },
+      {
+        "type": "text",
+        "content": "1月1日 - Bad Bunny 1月2日 - Taylor Swift 1月3日 - Taylor Swift 1月4日 - Taylor Swift 1月5日 - Taylor Swift 1月6日 - Taylor Swift 1月7日 - Taylor Swift 1月8日 - Taylor Swift 1月9日 - Taylor Swift 1月10日 - Taylor Swift 1月11日 - Taylor Swift 1月12日 - Taylor Swift 1月13日 - Taylor Swift 1月14日 - Taylor Swift 1月15日 - Taylor Swift 1月16日 - Bad Bunny 1月17日 - Bad Bunny 1月18日 - Bad Bunny 1月19日 - Bad Bunny 1月20日 - Bad Bunny 1月21日 - Bad Bunny 1月22日 - Bad Bunny 1月23日 - Bad Bunny 1月24日 - Bad Bunny 1月25日 - Bad Bunny 1月26日 - Bad Bunny 1月27日 - Bad Bunny 1月28日 - Bad Bunny 1月29日 - Bad Bunny 1月30日 - Bad Bunny 1月31日 - Bad Bunny 2月1日 - Bad Bunny 2月2日 - Bad Bunny 2月3日 - Bad Bunny 2月4日 - Bad Bunny 2月5日 - Bad Bunny 2月6日 - Bad Bunny 2月7日 - Bad Bunny 2月8日 - Bad Bunny 2月9日 - Bad Bunny 2月10日 - Bad Bunny 2月11日 - Bad Bunny 2月12日 - Bad Bunny 2月13日 - Bad Bunny 2月14日 - Bad Bunny 2月15日 - Bad Bunny 2月16日 - Bad Bunny 2月17日 - Bad Bunny 2月18日 - Bad Bunny 2月19日 - Bad Bunny 2月20日 - Bad Bunny 2月21日 - Bad Bunny 2月22日 - Bad Bunny 2月23日 - Bad Bunny 2月24日 - Bad Bunny 2月25日 - Bad Bunny 2月26日 - Bad Bunny 2月27日 - Bad Bunny 2月28日 - Bad Bunny 3月1日 - Bad Bunny 3月2日 - Bad Bunny 3月3日 - Bad Bunny 3月4日 - Bad Bunny 3月5日 - Bad Bunny 3月6日 - Bad Bunny 3月7日 - Bad Bunny 3月8日 - Bad Bunny 3月9日 - Bad Bunny 3月10日 - Bad Bunny 3月11日 - Bad Bunny 3月12日 - Bad Bunny 3月13日 - Bad Bunny 3月14日 - Bad Bunny 3月15日 - Bad Bunny 3月16日 - Bad Bunny 3月17日 - Bad Bunny 3月18日 - Bad Bunny 3月19日 - Bad Bunny 3月20日 - BTS 3月21日 - BTS 3月22日 - BTS 3月23日 - BTS 3月24日 - BTS 3月25日 - BTS 3月26日 - BTS 3月27日 - BTS 3月28日 - BTS 3月29日 - BTS 3月30日 - BTS 3月31日 - BTS 4月1日 - BTS 4月2日 - BTS 4月3日 - BTS 4月4日 - Bad Bunny 4月5日 - Bad Bunny 4月6日 - Bad Bunny 4月7日 - Bad Bunny 4月8日 - Bad Bunny 4月9日 - Bad Bunny 4月10日 - Bad Bunny 4月11日 - Bad Bunny 4月12日 - Bad Bunny 4月13日 - Justin Bieber 4月14日 - Justin Bieber 4月15日 - Justin Bieber 4月16日 - Justin Bieber 4月17日 - Justin Bieber 4月18日 - Justin Bieber 4月19日 - Justin Bieber 4月20日 - Justin Bieber 4月21日 - Justin Bieber 4月22日 - Justin Bieber 4月23日 - Justin Bieber 4月24日 - Justin Bieber 4月25日 - Justin Bieber 4月26日 - Justin Bieber 4月27日 - Justin Bieber 4月28日 - Justin Bieber 4月29日 - Justin Bieber 4月30日 - Justin Bieber 5月1日 - Justin Bieber 5月2日 - Justin Bieber 5月3日 - Justin Bieber 5月4日 - Justin Bieber 5月5日 - Justin Bieber 5月6日 - Bad Bunny 5月7日 - Bad Bunny 5月8日 - Bad Bunny 5月9日 - Michael Jackson 5月10日 - Michael Jackson 5月11日 - Michael Jackson 5月12日 - Bad Bunny 5月13日 - Bad Bunny 5月14日 - Bad Bunny 5月15日 - Drake 5月16日 - Drake 5月17日 - Drake 5月18日 - Drake 5月19日 - Drake 5月20日 - Drake 5月21日 - Drake 5月22日 - Drake 5月23日 - Drake 5月24日 - Drake 5月25日 - Drake 5月26日 - Drake 5月27日 - Drake 5月28日 - Drake 5月29日 - Drake 5月30日 - Drake 5月31日 - Drake 6月1日 - Drake 6月2日 - Drake 6月3日 - Drake 6月4日 - Drake 6月5日 - Drake 6月6日 - Drake 6月7日 - Drake 6月8日 - Drake 6月9日 - Drake 6月10日 - Drake 6月11日 - Drake 6月12日 - Olivia Rodrigo 6月13日 - Olivia Rodrigo 6月14日 - Olivia Rodrigo 6月15日 - Olivia Rodrigo 6月16日 - Olivia Rodrigo 6月17日 - Olivia Rodrigo 6月18日 - Olivia Rodrigo 6月19日 - Bad Bunny 6月20日 - Bad Bunny 6月21日 - Bad Bunny 6月22日 - Drake 6月23日 - Bad Bunny 6月24日 - Bad Bunny 6月25日 - Bad Bunny 6月26日 - Bad Bunny 6月27日 - Bad Bunny 6月28日 - Drake 6月29日 - Drake 6月30日 - Bad Bunny 7月1日 - Bad Bunny 7月2日 - Bad Bunny 7月3日 - Bad Bunny 7月4日 - Bad Bunny 7月5日 - Bad Bunny 7月6日 - Bad Bunny 7月7日 - Bad Bunny 7月8日 - Bad Bunny 7月9日 - Bad Bunny 7月10日 - Bad Bunny 7月11日 - Bad Bunny 7月12日 - Bad Bunny 7月13日 - Bad Bunny 7月14日 - Bad Bunny 7月15日 - Bad Bunny 7月16日 - Bad Bunny 7月17日 - Bad Bunny 7月18日 - Bad Bunny 7月19日 - Bad Bunny 7月20日 - Bad Bunny 7月21日 - Bad Bunny 7月22日 - Bad Bunny 7月23日 - Bad Bunny 7月24日 - Bad Bunny 7月25日 - Bad Bunny 7月26日 - Bad Bunny 7月27日 - Bad Bunny 7月28日 - Bad Bunny 7月29日 - Bad Bunny 7月30日 - Bad Bunny 7月31日 - Ariana Grande 8月1日 - Ariana Grande 8月2日 - Ariana Grande 8月3日 - Ariana Grande 8月4日 - Ariana Grande 8月5日 - Ariana Grande 8月6日 - Bad Bunny 8月7日 - Bad Bunny 8月8日 - Bad Bunny 8月9日 - Bad Bunny 8月10日 - Bad Bunny 8月11日 - Bad Bunny 8月12日 - Bad Bunny 8月13日 - Bad Bunny 8月14日 - Bad Bunny 8月15日 - Bad Bunny 8月16日 - Bad Bunny 8月17日 - Bad Bunny 8月18日 - Bad Bunny 8月19日 - Bad Bunny 8月20日 - Bad Bunny 8月21日 - Bad Bunny 8月22日 - Bad Bunny 8月23日 - Bad Bunny 8月24日 - Bad Bunny 8月25日 - Bad Bunny 8月26日 - Bad Bunny 8月27日 - Bad Bunny 8月28日 - Bad Bunny 8月29日 - Bad Bunny 8月30日 - Bad Bunny 8月31日 - Bad Bunny 9月1日 - Bad Bunny 9月2日 - Bad Bunny 9月3日 - Bad Bunny 9月4日 - Bad Bunny 9月5日 - Bad Bunny 9月6日 - Bad Bunny 9月7日 - Bad Bunny 9月8日 - Bad Bunny 9月9日 - Bad Bunny 9月10日 - Bad Bunny 9月11日 - Bad Bunny 9月12日 - Bad Bunny 9月13日 - Bad Bunny 9月14日 - Bad Bunny 9月15日 - Bad Bunny 9月16日 - Drake 9月17日 - Drake 9月18日 - Drake 9月19日 - Bad Bunny 9月20日 - Bad Bunny 9月21日 - Drake 9月22日 - Drake 9月23日 - Taylor Swift 9月24日 - Taylor Swift 9月25日 - Taylor Swift 9月26日 - Taylor Swift 9月27日 - Taylor Swift 9月28日 - Taylor Swift 9月29日 - Taylor Swift 9月30日 - Taylor Swift 10月1日 - Taylor Swift 10月2日 - Taylor Swift 10月3日 - Drake 10月4日 - Taylor Swift 10月5日 - Drake 10月6日 - Drake 10月7日 - Drake 10月8日 - Drake 10月9日 - Drake 10月10日 - Drake 10月11日 - Drake 10月12日 - Drake 10月13日 - Drake 10月14日 - Drake 10月15日 - Drake 10月16日 - Drake 10月17日 - Drake 10月18日 - Drake 10月19日 - Drake 10月20日 - Drake 10月21日 - Drake 10月22日 - Drake 10月23日 - Drake 10月24日 - Drake 10月25日 - Drake 10月26日 - Drake 10月27日 - Drake 10月28日 - Drake 10月29日 - Drake 10月30日 - Drake 10月31日 - Bad Bunny 11月1日 - Drake 11月2日 - Drake 11月3日 - Drake 11月4日 - Drake 11月5日 - Drake 11月6日 - Drake 11月7日 - Bad Bunny 11月8日 - Drake 11月9日 - Drake 11月10日 - Drake 11月11日 - Drake 11月12日 - Drake 11月13日 - Drake 11月14日 - Drake 11月15日 - Drake 11月16日 - Drake 11月17日 - Drake 11月18日 - Drake 11月19日 - Drake 11月20日 - Bad Bunny 11月21日 - Bad Bunny 11月22日 - Drake 11月23日 - Drake 11月24日 - Drake 11月25日 - Drake 11月26日 - Bad Bunny 11月27日 - Anuel AA 11月28日 - Anuel AA 11月29日 - Drake 11月30日 - Drake 12月1日 - Drake 12月2日 - Drake 12月3日 - Drake 12月4日 - Drake 12月5日 - Drake 12月6日 - Drake 12月7日 - Drake 12月8日 - Drake 12月9日 - Drake 12月10日 - Drake 12月11日 - Drake 12月12日 - Drake 12月13日 - Drake 12月14日 - Drake 12月15日 - Drake 12月16日 - Drake 12月17日 - Drake 12月18日 - Drake 12月19日 - Drake 12月20日 - Drake 12月21日 - Drake 12月22日 - Drake 12月23日 - Drake 12月24日 - Ariana Grande 12月25日 - Michael Bublé 12月26日 - Drake 12月27日 - Drake 12月28日 - Drake 12月29日 - Drake 12月30日 - Bad Bunny 12月31日 - Bad Bunny",
+        "content_en": "January 1 - Bad Bunny January 2 - Taylor Swift January 3 - Taylor Swift January 4 - Taylor Swift January 5 - Taylor Swift January 6 - Taylor Swift January 7 - Taylor Swift January 8 - Taylor Swift January 9 - Taylor Swift January 10 - Taylor Swift January 11 - Taylor Swift January 12 - Taylor Swift January 13 - Taylor Swift January 14 - Taylor Swift January 15 - Taylor Swift January 16 - Bad Bunny January 17 - Bad Bunny January 18 - Bad Bunny January 19 - Bad Bunny January 20 - Bad Bunny January 21 - Bad Bunny January 22 - Bad Bunny January 23 - Bad Bunny January 24 - Bad Bunny January 25 - Bad Bunny January 26 - Bad Bunny January 27 - Bad Bunny January 28 - Bad Bunny January 29 - Bad Bunny January 30 - Bad Bunny January 31 - Bad Bunny February 1 - Bad Bunny February 2 - Bad Bunny February 3 - Bad Bunny February 4 - Bad Bunny February 5 - Bad Bunny February 6 - Bad Bunny February 7 - Bad Bunny February 8 - Bad Bunny February 9 - Bad Bunny February 10 - Bad Bunny February 11 - Bad Bunny February 12 - Bad Bunny February 13 - Bad Bunny February 14 - Bad Bunny February 15 - Bad Bunny February 16 - Bad Bunny February 17 - Bad Bunny February 18 - Bad Bunny February 19 - Bad Bunny February 20 - Bad Bunny February 21 - Bad Bunny February 22 - Bad Bunny February 23 - Bad Bunny February 24 - Bad Bunny February 25 - Bad Bunny February 26 - Bad Bunny February 27 - Bad Bunny February 28 - Bad Bunny March 1 - Bad Bunny March 2 - Bad Bunny March 3 - Bad Bunny March 4 - Bad Bunny March 5 - Bad Bunny March 6 - Bad Bunny March 7 - Bad Bunny March 8 - Bad Bunny March 9 - Bad Bunny March 10 - Bad Bunny March 11 - Bad Bunny March 12 - Bad Bunny March 13 - Bad Bunny March 14 - Bad Bunny March 15 - Bad Bunny March 16 - Bad Bunny March 17 - Bad Bunny March 18 - Bad Bunny March 19 - Bad Bunny March 20 - BTS March 21 - BTS March 22 - BTS March 23 - BTS March 24 - BTS March 25 - BTS March 26 - BTS March 27 - BTS March 28 - BTS March 29 - BTS March 30 - BTS March 31 - BTS April 1 - BTS April 2 - BTS April 3 - BTS April 4 - Bad Bunny April 5 - Bad Bunny April 6 - Bad Bunny April 7 - Bad Bunny April 8 - Bad Bunny April 9 - Bad Bunny April 10 - Bad Bunny April 11 - Bad Bunny April 12 - Bad Bunny April 13 - Justin Bieber April 14 - Justin Bieber April 15 - Justin Bieber April 16 - Justin Bieber April 17 - Justin Bieber April 18 - Justin Bieber April 19 - Justin Bieber April 20 - Justin Bieber April 21 - Justin Bieber April 22 - Justin Bieber April 23 - Justin Bieber April 24 - Justin Bieber April 25 - Justin Bieber April 26 - Justin Bieber April 27 - Justin Bieber April 28 - Justin Bieber April 29 - Justin Bieber April 30 - Justin Bieber May 1 - Justin Bieber May 2 - Justin Bieber May 3 - Justin Bieber May 4 - Justin Bieber May 5 - Justin Bieber May 6 - Bad Bunny May 7 - Bad Bunny May 8 - Bad Bunny May 9 - Michael Jackson May 10 - Michael Jackson May 11 - Michael Jackson May 12 - Bad Bunny May 13 - Bad Bunny May 14 - Bad Bunny May 15 - Drake May 16 - Drake May 17 - Drake May 18 - Drake May 19 - Drake May 20 - Drake May 21 - Drake May 22 - Drake May 23 - Drake May 24 - Drake May 25 - Drake May 26 - Drake May 27 - Drake May 28 - Drake May 29 - Drake May 30 - Drake May 31 - Drake June 1 - Drake June 2 - Drake June 3 - Drake June 4 - Drake June 5 - Drake June 6 - Drake June 7 - Drake June 8 - Drake June 9 - Drake June 10 - Drake June 11 - Drake June 12 - Oliva Rodrigo June 13 - Oliva Rodrigo June 14 - Oliva Rodrigo June 15 - Oliva Rodrigo June 16 - Oliva Rodrigo June 17 - Oliva Rodrigo June 18 - Oliva Rodrigo June 19 - Bad Bunny June 20 - Bad Bunny June 21 - Bad Bunny June 22 - Drake June 23 - Bad Bunny June 24 - Bad Bunny June 25 - Bad Bunny June 26 - Bad Bunny June 27 - Bad Bunny June 28 - Drake June 29 - Drake June 30 - Bad Bunny July 1 - Bad Bunny July 2 - Bad Bunny July 3 - Bad Bunny July 4 - Bad Bunny July 5 - Bad Bunny July 6 - Bad Bunny July 7 - Bad Bunny July 8 - Bad Bunny July 9 - Bad Bunny July 10 - Bad Bunny July 11 - Bad Bunny July 12 - Bad Bunny July 13 - Bad Bunny July 14 - Bad Bunny July 15 - Bad Bunny July 16 - Bad Bunny July 17 - Bad Bunny July 18 - Bad Bunny July 19 - Bad Bunny July 20 - Bad Bunny July 21 - Bad Bunny July 22 - Bad Bunny July 23 - Bad Bunny July 24 - Bad Bunny July 25 - Bad Bunny July 26 - Bad Bunny July 27 - Bad Bunny July 28 - Bad Bunny July 29 - Bad Bunny July 30 - Bad Bunny July 31 - Ariana Grande August 1 - Ariana Grande August 2 - Ariana Grande August 3 - Ariana Grande August 4 - Ariana Grande August 5 - Ariana Grande August 6 - Bad Bunny August 7 - Bad Bunny August 8 - Bad Bunny August 9 - Bad Bunny August 10 - Bad Bunny August 11 - Bad Bunny August 12 - Bad Bunny August 13 - Bad Bunny August 14 - Bad Bunny August 15 - Bad Bunny August 16 - Bad Bunny August 17 - Bad Bunny August 18 - Bad Bunny August 19 - Bad Bunny August 20 - Bad Bunny August 21 - Bad Bunny August 22 - Bad Bunny August 23 - Bad Bunny August 24 - Bad Bunny August 25 - Bad Bunny August 26 - Bad Bunny August 27 - Bad Bunny August 28 - Bad Bunny August 29 - Bad Bunny August 30 - Bad Bunny August 31 - Bad Bunny September 1 - Bad Bunny September 2 - Bad Bunny September 3 - Bad Bunny September 4 - Bad Bunny September 5 - Bad Bunny September 6 - Bad Bunny September 7 - Bad Bunny September 8 - Bad Bunny September 9 - Bad Bunny September 10 - Bad Bunny September 11 - Bad Bunny September 12 - Bad Bunny September 13 - Bad Bunny September 14 - Bad Bunny September 15 - Bad Bunny September 16 - Drake September 17 - Drake September 18 - Drake September 19 - Bad Bunny September 20 - Bad Bunny September 21 - Drake September 22 - Drake September 23 - Taylor Swift September 24 - Taylor Swift September 25 - Taylor Swift September 26 - Taylor Swift September 27 - Taylor Swift September 28 - Taylor Swift September 29 - Taylor Swift September 30 - Taylor Swift October 1 - Taylor Swift October 2 - Taylor Swift October 3 - Drake October 4 - Taylor Swift October 5 - Drake October 6 - Drake October 7 - Drake October 8 - Drake October 9 - Drake October 10 - Drake October 11 - Drake October 12 - Drake October 13 - Drake October 14 - Drake October 15 - Drake October 16 - Drake October 17 - Drake October 18 - Drake October 19 - Drake October 20 - Drake October 21 - Drake October 22 - Drake October 23 - Drake October 24 - Drake October 25 - Drake October 26 - Drake October 27 - Drake October 28 - Drake October 29 - Drake October 30 - Drake October 31 - Bad Bunny November 1 - Drake November 2 - Drake November 3 - Drake November 4 - Drake November 5 - Drake November 6 - Drake November 7 - Bad Bunny November 8 - Drake November 9 - Drake November 10 - Drake November 11 - Drake November 12 - Drake November 13 - Drake November 14 - Drake November 15 - Drake November 16 - Drake November 17 - Drake November 18 - Drake November 19 - Drake November 20 - Bad Bunny November 21 - Bad Bunny November 22 - Drake November 23 - Drake November 24 - Drake November 25 - Drake November 26 - Bad Bunny November 27 - Anuel AA November 28 - Anuel AA November 29 - Drake November 30 - Drake December 1 - Drake December 2 - Drake December 3 - Drake December 4 - Drake December 5 - Drake December 6 - Drake December 7 - Drake December 8 - Drake December 9 - Drake December 10 - Drake December 11 - Drake December 12 - Drake December 13 - Drake December 14 - Drake December 15 - Drake December 16 - Drake December 17 - Drake December 18 - Drake December 19 - Drake December 20 - Drake December 21 - Drake December 22 - Drake December 23 - Drake December 24 - Ariana Grande December 25 - Michael Bublé December 26 - Drake December 27 - Drake December 28 - Drake December 29 - Drake December 30 - Bad Bunny December 31 - Bad Bunny"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 598,
+    "retweets": 71,
+    "replies": 47,
+    "engagement": 740,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Most streamed artist on Spotify each day in 2026: January 1 - Bad Bunny January 2 - Taylor S...",
+    "summary_en": "Most streamed artist on Spotify each day in 2026: January 1 - Bad Bunny January 2 - Taylor Swift January 3 - Taylor Swift January 4 - Taylor Swift January 5 - Taylor Swift January 6 - Taylor Swift January 7 - Taylor Swif"
+  },
+  {
+    "id": "https://x.com/mymixtapez/status/2139021446991016158",
+    "title": "三年前的今天：Playboi Carti 联手 Travis Scott 发布歌曲",
+    "url": "https://x.com/mymixtapez/status/2139021446991016158",
+    "source": "@mymixtapez",
+    "source_type": "x",
+    "published_at": "2027-01-01T15:30:28+00:00",
+    "summary": "三年前的今天，Playboi Carti 携手 Travis Scott 推出了单曲“BACKR00MS”。",
+    "image": "https://pbs.twimg.com/ext_tw_video_thumb/1742011512665890816/pu/img/RKL0BVyBHT-eyy5L.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "三年前的今天……",
+        "content_en": "3 years ago today…"
+      },
+      {
+        "type": "text",
+        "content": "Playboi Carti 联手 Travis Scott 推出 “BACKR00MS” (2024) 🧛",
+        "content_en": "Playboi Carti — BACKR00MS ft. Travis Scott (2024) 🧛"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/ext_tw_video_thumb/1742011512665890816/pu/img/RKL0BVyBHT-eyy5L.jpg",
+        "alt": "@mymixtapez 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "My Mixtapez",
+    "likes": 51,
+    "retweets": 5,
+    "replies": 1,
+    "engagement": 61,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
+    "title_en": "3 years ago today… Playboi Carti — BACKR00MS ft. Travis Scott (2024) 🧛",
+    "summary_en": "3 years ago today… Playboi Carti — BACKR00MS ft. Travis Scott (2024) 🧛"
+  },
+  {
+    "id": "https://x.com/DailyLoud/status/2139093225050649059",
+    "title": "Lil Baby 与 Young Thug 在迈阿密聚首",
+    "url": "https://x.com/DailyLoud/status/2139093225050649059",
+    "source": "@DailyLoud",
+    "source_type": "x",
+    "published_at": "2027-01-01T20:15:41+00:00",
+    "summary": "说唱歌手 Lil Baby 与 Young Thug 近日在迈阿密合体碰面。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2139069109375549441/img/fLQ-Au3o4z3onX0M.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Lil Baby 与 Young Thug 在迈阿密碰面",
+        "content_en": "Lil Baby and Young Thug link in Miami"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2139069109375549441/img/fLQ-Au3o4z3onX0M.jpg",
+        "alt": "@DailyLoud 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Daily Loud",
+    "likes": 1062,
+    "retweets": 77,
+    "replies": 24,
+    "engagement": 1216,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
+    "title_en": "Lil Baby and Young Thug link in Miami",
+    "summary_en": "Lil Baby and Young Thug link in Miami"
+  },
+  {
+    "id": "https://x.com/OnThinlce/status/2139090350769869260",
+    "title": "Frank Ocean 和 Veeze 是我们仅有的信仰",
+    "url": "https://x.com/OnThinlce/status/2139090350769869260",
+    "source": "@OnThinlce",
+    "source_type": "x",
+    "published_at": "2027-01-01T20:04:16+00:00",
+    "summary": "乐迷感慨 Frank Ocean 与 Veeze 是当今乐坛不可或缺的两位音乐人。",
+    "image": "https://cdn-images.dzcdn.net/images/artist/882155c08dc31d6464d6d580083c968c/1000x1000-000000-80-0-0.jpg",
+    "image_type": "artist_photo",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Frank Ocean 和 Veeze 是我们仅需的两位神仙 🙏",
+        "content_en": "Frank Ocean & Veeze are the only 2 we need 🙏"
+      },
+      {
+        "type": "text",
+        "content": "引用 @Kalshi_Music：Who is long overdue for a new album in 2027?"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "OnThinIce",
+    "likes": 49,
+    "retweets": 2,
+    "replies": 0,
+    "engagement": 53,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
+    "quote": {
+      "author_name": "Kalshi Music",
+      "handle": "@Kalshi_Music",
+      "avatar": "https://pbs.twimg.com/profile_images/2054300691842191361/0RTKwMrp_200x200.jpg",
+      "text": "Who is long overdue for a new album in 2027?",
+      "url": "https://x.com/Kalshi_Music/status/2139082341548998870",
+      "images": []
+    },
+    "title_en": "Frank Ocean & Veeze are the only 2 we need 🙏",
+    "summary_en": "Frank Ocean & Veeze are the only 2 we need 🙏"
+  },
+  {
+    "id": "https://x.com/XXL/status/2139089280089649491",
+    "title": "想找工作吗？Jay-Z 正在招人",
+    "url": "https://x.com/XXL/status/2139089280089649491",
+    "source": "@XXL",
+    "source_type": "x",
+    "published_at": "2027-01-01T20:00:01+00:00",
+    "summary": "想找工作吗？Jay-Z 正在招人。",
+    "image": null,
+    "image_type": "none",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "想找工作吗？Jay-Z 正在招人。",
+        "content_en": "Need a job? Hov is hiring."
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "XXL Magazine",
+    "likes": 13,
+    "retweets": 1,
+    "replies": 3,
+    "engagement": 15,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
+    "title_en": "Need a job? Hov is hiring. https://www.",
+    "summary_en": "Need a job? Hov is hiring. https://www.xxlmag.com/jay-z-2027-super-bowl-halftime-show-18-47-pay/"
+  },
+  {
+    "id": "https://x.com/mymixtapez/status/2139073267856248949",
+    "title": "Lil Wayne 与儿子们及 23 岁未婚妻共度 2027 年跨年夜",
+    "url": "https://x.com/mymixtapez/status/2139073267856248949",
+    "source": "@mymixtapez",
+    "source_type": "x",
+    "published_at": "2027-01-01T18:56:23+00:00",
+    "summary": "Lil Wayne 在跨年夜与家人和未婚妻共同庆祝，迎接 2027 年的到来。",
+    "image": "https://pbs.twimg.com/media/Ha-BroGXMAAaz7b.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Lil Wayne 和他的儿子们以及他 23 岁的未婚妻一起庆祝了 2027 年的跨年夜 🎉🥂",
+        "content_en": "Lil Wayne celebrated New Year’s Eve 2027 with his sons and his 23-year-old fiancée 🎉🥂"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha-BroGXMAAaz7b.jpg?name=orig",
+        "alt": "@mymixtapez 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "My Mixtapez",
+    "likes": 237,
+    "retweets": 15,
+    "replies": 6,
+    "engagement": 267,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
+    "title_en": "Lil Wayne celebrated New Year’s Eve 2027 with his sons and his 23-year-old fiancée 🎉🥂",
+    "summary_en": "Lil Wayne celebrated New Year’s Eve 2027 with his sons and his 23-year-old fiancée 🎉🥂"
+  },
+  {
+    "id": "https://x.com/XXL/status/2139059090819256517",
+    "title": "Lil Wayne 将以高昂姿态开启 2027 年",
+    "url": "https://x.com/XXL/status/2139059090819256517",
+    "source": "@XXL",
+    "source_type": "x",
+    "published_at": "2027-01-01T18:00:03+00:00",
+    "summary": "Lil Wayne 即将在 2027 年迎来高光时刻，相关活动备受期待。",
+    "image": "https://cdn-images.dzcdn.net/images/artist/3ced6f5ba94b771cf704fec83c58c798/1000x1000-000000-80-0-0.jpg",
+    "image_type": "artist_photo",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Lil Wayne 将以高昂姿态开启 2027 年。",
+        "content_en": "Lil Wayne is set to kick off 2027 on a high note."
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "XXL Magazine",
+    "likes": 113,
+    "retweets": 17,
+    "replies": 8,
+    "engagement": 147,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
+    "title_en": "Lil Wayne is set to kick off 2027 on a high note.",
+    "summary_en": "Lil Wayne is set to kick off 2027 on a high note. https://www.xxlmag.com/lil-wayne-walk-of-fame-first-star-2027/"
+  },
+  {
+    "id": "https://x.com/nfr_podcast/status/2139009623633834444",
+    "title": "Travis Scott 与 MIKE DEAN 官方宣布再度联手",
+    "url": "https://x.com/nfr_podcast/status/2139009623633834444",
+    "source": "@NFR_Podcast",
+    "source_type": "x",
+    "published_at": "2027-01-01T14:43:29+00:00",
+    "summary": "Travis Scott 与 MIKE DEAN 确认再度合体进录音室制作新音乐。",
+    "image": "https://pbs.twimg.com/media/Ha9J6r8XMAAvhDE.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Travis Scott 与 MIKE DEAN 官方宣布回归 🚨",
+        "content_en": "Travis Scott & MIKE DEAN are OFFICIALLY BACK 🚨"
+      },
+      {
+        "type": "text",
+        "content": "“是的，这是第一天。没错，我和 Mike 正在录音室里。”",
+        "content_en": "“Yes it’s the first. Yes me and Mike in the studio.”"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha9J6r8XMAAvhDE.jpg?name=orig",
+        "alt": "@NFR_Podcast 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha9J6r_XMAELNcq.jpg?name=orig",
+        "alt": "@NFR_Podcast 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "NFR Podcast",
+    "likes": 5196,
+    "retweets": 271,
+    "replies": 45,
+    "engagement": 5738,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
+    "title_en": "Travis Scott & MIKE DEAN are OFFICIALLY BACK 🚨 “Yes it’s the first.",
+    "summary_en": "Travis Scott & MIKE DEAN are OFFICIALLY BACK 🚨 “Yes it’s the first. Yes me and Mike in the studio.”"
+  },
+  {
+    "id": "https://x.com/ComplexMusic/status/2139058578426380475",
+    "title": "Ken Carson 与 Destroy Lonely 的全新音乐即将发布",
+    "url": "https://x.com/ComplexMusic/status/2139058578426380475",
+    "source": "@ComplexMusic",
+    "source_type": "x",
+    "published_at": "2027-01-01T17:58:01+00:00",
+    "summary": "Ken Carson 和 Destroy Lonely 的新作品即将和大家见面。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2139009619859017728/img/dM1YJurO08vkZKTB.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Ken Carson 和 Destroy Lonely 的新作品即将发布 🔜",
+        "content_en": "New Ken Carson and Destroy Lonely OTW 🔜"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2139009619859017728/img/dM1YJurO08vkZKTB.jpg",
+        "alt": "@ComplexMusic 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Complex Music",
+    "likes": 132,
+    "retweets": 14,
+    "replies": 4,
+    "engagement": 160,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
+    "title_en": "New Ken Carson and Destroy Lonely OTW 🔜",
+    "summary_en": "New Ken Carson and Destroy Lonely OTW 🔜"
+  },
+  {
+    "id": "https://x.com/ComplexMusic/status/2138866731263332855",
+    "title": "Ice Spice 在日本庆祝她的 27 岁生日",
+    "url": "https://x.com/ComplexMusic/status/2138866731263332855",
+    "source": "@ComplexMusic",
+    "source_type": "x",
+    "published_at": "2027-01-01T05:15:41+00:00",
+    "summary": "知名说唱歌手 Ice Spice 目前身处日本，正在当地庆祝她的 27 岁生日。",
+    "image": "https://pbs.twimg.com/media/Ha7H5qUaMAA1OvK.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Ice Spice 在日本庆祝她的 27 岁生日 🇯🇵❤️",
+        "content_en": "Ice Spice celebrating her 27th birthday in Japan 🇯🇵❤️"
+      },
+      {
+        "type": "text",
+        "content": "(📸: @icespice)"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7H5qUaMAA1OvK.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7H5qYb0AE7nxP.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7H5qbakAAbA_D.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7H5qYbEAAJ6tZ.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Complex Music",
+    "likes": 598,
+    "retweets": 35,
+    "replies": 2,
+    "engagement": 668,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
+    "title_en": "Ice Spice celebrating her 27th birthday in Japan 🇯🇵❤️ (📸: @icespice)",
+    "summary_en": "Ice Spice celebrating her 27th birthday in Japan 🇯🇵❤️ (📸: @icespice)"
+  },
+  {
+    "id": "https://x.com/chartdata/status/2139058206903267708",
+    "title": "本周 Spotify 播放量最高的专辑盘点",
+    "url": "https://x.com/chartdata/status/2139058206903267708",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2027-01-01T17:56:32+00:00",
+    "summary": "本周 Spotify 上播放量领先的专辑名单出炉，多张热门作品上榜。",
+    "image": "https://cdn-images.dzcdn.net/images/artist/8fd642e4cfc4dc47a77f2ffd8d2017b7/1000x1000-000000-80-0-0.jpg",
+    "image_type": "artist_photo",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "本周 Spotify 上播放量最高的专辑：",
+        "content_en": "Most streamed albums on Spotify this week:"
+      },
+      {
+        "type": "text",
+        "content": "#1 侠盗猎车手 6 #2 对于一个陷入爱河的女孩来说你看起来挺难过的 #3 Real Hasta La Muerte II #4 圣诞节 #5 DeBÍ TiRAR Más FOToS #6 ARIRANG #7 +-=÷x (巡演精选集：现场版) #8 杜阿·利帕 - 墨西哥现场秀 #9 爱之艺术 #10 AM",
+        "content_en": "#1 Grand Theft Auto VI #2 you seem pretty sad for a girl so in love #3 Real Hasta La Muerte II #4 Christmas #5 DeBÍ TiRAR Más FOToS #6 ARIRANG #7 +-=÷x (Tour Collection: Live) #8 Dua Lipa - Live From Mexico #9 The Art of Loving #10 AM"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 810,
+    "retweets": 101,
+    "replies": 23,
+    "engagement": 1012,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "Most streamed albums on Spotify this week: #1 Grand Theft Auto VI #2 you seem pretty sad for...",
+    "summary_en": "Most streamed albums on Spotify this week: #1 Grand Theft Auto VI #2 you seem pretty sad for a girl so in love #3 Real Hasta La Muerte II #4 Christmas #5 DeBÍ TiRAR Más FOToS #6 ARIRANG #7 +-=÷x (Tour Collection: Live) #"
+  },
+  {
+    "id": "https://x.com/Rap/status/2139057288279416909",
+    "title": "65岁大爷看到 Playboi Carti 工作室抱女视频后彻底疯狂",
+    "url": "https://x.com/Rap/status/2139057288279416909",
+    "source": "@Rap",
+    "source_type": "x",
+    "published_at": "2027-01-01T17:52:53+00:00",
+    "summary": "一位 65 岁的老爷子在观看 Playboi Carti 抱着女孩在工作室的画面时反应极度搞笑，完整节目可在 YouTube 观看。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2139057174965792768/img/oUXznnpwHU0oP_Sl.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "65岁大爷在录音室里腿上坐着个辣妹，听着 Playboi Carti 的歌直接嗨翻了 😂",
+        "content_en": "65 year old guy loses his mind reacting to Playboi Carti in the studio with a girl on his lap 😂"
+      },
+      {
+        "type": "text",
+        "content": "快去我们的 YouTube 观看完整版 Generation Gap 节目：https://youtu.be/EJMGNGwiDGY 🔥",
+        "content_en": "Watch the full episode of Generation Gap on our YouTube: https://youtu.be/EJMGNGwiDGY 🔥"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2139057174965792768/img/oUXznnpwHU0oP_Sl.jpg",
+        "alt": "@Rap 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "RapTV",
+    "likes": 26,
+    "retweets": 2,
+    "replies": 0,
+    "engagement": 30,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
+    "title_en": "65 year old guy loses his mind reacting to Playboi Carti in the studio with a girl on his la...",
+    "summary_en": "65 year old guy loses his mind reacting to Playboi Carti in the studio with a girl on his lap 😂 Watch the full episode of Generation Gap on our YouTube: https://youtu.be/EJMGNGwiDGY 🔥"
   },
   {
     "id": "https://x.com/ComplexMusic/status/2139049853443588133",
@@ -572,10 +898,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 5,
-    "retweets": 4,
+    "likes": 15,
+    "retweets": 5,
     "replies": 2,
-    "engagement": 13,
+    "engagement": 25,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Rylo Rodriguez took his grind to new heights with his 2026 album ‘S.K.A.T.E’ 🛹",
     "summary_en": "Rylo Rodriguez took his grind to new heights with his 2026 album ‘S.K.A.T.E’ 🛹"
@@ -620,10 +946,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 3233,
-    "retweets": 67,
-    "replies": 166,
-    "engagement": 3367,
+    "likes": 3600,
+    "retweets": 76,
+    "replies": 192,
+    "engagement": 3752,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Frank Ocean has released new “Focusing” Hoodies 🚨",
     "summary_en": "Frank Ocean has released new “Focusing” Hoodies 🚨"
@@ -661,10 +987,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 569,
-    "retweets": 40,
-    "replies": 9,
-    "engagement": 649,
+    "likes": 629,
+    "retweets": 44,
+    "replies": 11,
+    "engagement": 717,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Starting today, YouTube streams will once again count toward the Billboard charts in the US.",
     "summary_en": "Starting today, YouTube streams will once again count toward the Billboard charts in the US. NBA YoungBoy was the most-streamed artist on YouTube in 2026. 📊🔥"
@@ -702,10 +1028,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 822,
-    "retweets": 64,
+    "likes": 1117,
+    "retweets": 78,
     "replies": 8,
-    "engagement": 950,
+    "engagement": 1273,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Carly Rae Jepsen's \"Run Away With Me\" re-enters the global Spotify chart at #99 with 1.",
     "summary_en": "Carly Rae Jepsen's \"Run Away With Me\" re-enters the global Spotify chart at #99 with 1.742 million streams on New Year's Eve. It previously peaked at #98 in 2015."
@@ -758,10 +1084,10 @@
       "X快讯"
     ],
     "author_name": "Rap-Up",
-    "likes": 608,
-    "retweets": 174,
-    "replies": 8,
-    "engagement": 956,
+    "likes": 679,
+    "retweets": 196,
+    "replies": 10,
+    "engagement": 1071,
     "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
     "title_en": "🕊️ Four years ago today, hip-hop lost Gangsta Boo.",
     "summary_en": "🕊️ Four years ago today, hip-hop lost Gangsta Boo. She was 43. 🖤 Born Lola Mitchell in Memphis, she joined Three 6 Mafia at 14 and was the group's only female member. Her confident flow helped define Southern rap and ope"
@@ -805,10 +1131,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 109,
-    "retweets": 7,
+    "likes": 131,
+    "retweets": 9,
     "replies": 8,
-    "engagement": 123,
+    "engagement": 149,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "The first Billboard Hot Rap Songs top 5 of 2027: 👀 ▪️Drake — ‘Janice STFU’ ▪️Lil Baby — ‘Dea...",
     "summary_en": "The first Billboard Hot Rap Songs top 5 of 2027: 👀 ▪️Drake — ‘Janice STFU’ ▪️Lil Baby — ‘Dead Fresh’ ▪️Don Toliver & SZA — ‘MSG’ ▪️Belly Gang Kushington & 21 Savage — ‘WTF GOIN’ ▪️BigXthaPlug — ‘Give It All’"
@@ -841,10 +1167,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 1982,
-    "retweets": 256,
-    "replies": 70,
-    "engagement": 2494,
+    "likes": 2168,
+    "retweets": 277,
+    "replies": 76,
+    "engagement": 2722,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Katy Perry's \"Hot N Cold\" debuts at #143 on the global Spotify chart with 1.",
     "summary_en": "Katy Perry's \"Hot N Cold\" debuts at #143 on the global Spotify chart with 1.537 million streams."
@@ -883,10 +1209,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 2647,
-    "retweets": 200,
+    "likes": 2910,
+    "retweets": 217,
     "replies": 15,
-    "engagement": 3047,
+    "engagement": 3344,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Slayyyter's \"brand new chanel$\" re-enters the global Spotify chart at a new peak of #133 with 1.",
     "summary_en": "Slayyyter's \"brand new chanel$\" re-enters the global Spotify chart at a new peak of #133 with 1.572 million streams on New Year's Eve."
@@ -919,10 +1245,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 385,
-    "retweets": 26,
+    "likes": 416,
+    "retweets": 27,
     "replies": 5,
-    "engagement": 437,
+    "engagement": 470,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "ABBA's \"Dancing Queen\" re-enters the global Spotify chart at a new peak of #57 with 1.",
     "summary_en": "ABBA's \"Dancing Queen\" re-enters the global Spotify chart at a new peak of #57 with 1.941 million streams on New Year's Eve."
@@ -955,10 +1281,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 836,
-    "retweets": 104,
-    "replies": 22,
-    "engagement": 1044,
+    "likes": 908,
+    "retweets": 115,
+    "replies": 24,
+    "engagement": 1138,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Rihanna's \"Don't Stop the Music\" reaches a new peak of #53 on the global Spotify chart with 1.",
     "summary_en": "Rihanna's \"Don't Stop the Music\" reaches a new peak of #53 on the global Spotify chart with 1.97 million streams on New Year's Eve."
@@ -1042,10 +1368,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 11338,
-    "retweets": 1530,
-    "replies": 131,
-    "engagement": 14398,
+    "likes": 12605,
+    "retweets": 1700,
+    "replies": 143,
+    "engagement": 16005,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "PARTYNEXTDOOR ALBUM 🚨 PARTYNEXTDOOR 5 💿 DROPPING 2027.",
     "summary_en": "PARTYNEXTDOOR ALBUM 🚨 PARTYNEXTDOOR 5 💿 DROPPING 2027."
@@ -1083,10 +1409,10 @@
       "X快讯"
     ],
     "author_name": "Pitchfork",
-    "likes": 22,
+    "likes": 23,
     "retweets": 3,
     "replies": 1,
-    "engagement": 28,
+    "engagement": 29,
     "author_avatar": "https://pbs.twimg.com/profile_images/1605611024236822528/Gc7Tp50B_200x200.jpg",
     "title_en": "On a daring new album, singer-songwriter and guitar virtuoso Wendy Eisenberg examines happin...",
     "summary_en": "On a daring new album, singer-songwriter and guitar virtuoso Wendy Eisenberg examines happiness, love, and memory with a forensic curiosity Read our review: https://pitchfork.visitlink.me/XZFM5w"
@@ -1130,10 +1456,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 749,
-    "retweets": 38,
+    "likes": 799,
+    "retweets": 41,
     "replies": 4,
-    "engagement": 825,
+    "engagement": 881,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Ye is set to perform his first stadium concert of 2027 just two days into the year‼️🔥 Tomorr...",
     "summary_en": "Ye is set to perform his first stadium concert of 2027 just two days into the year‼️🔥 Tomorrow’s sold-out Abu Dhabi show will be his first performance in the city since 2013."
@@ -1231,10 +1557,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 3766,
-    "retweets": 178,
-    "replies": 44,
-    "engagement": 4122,
+    "likes": 4401,
+    "retweets": 199,
+    "replies": 50,
+    "engagement": 4799,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Happy birthday, @icespice! 🎉 What’s her best song?",
     "summary_en": "Happy birthday, @icespice! 🎉 What’s her best song?"
@@ -1354,10 +1680,10 @@
       "X快讯"
     ],
     "author_name": "Rolling Stone",
-    "likes": 116,
+    "likes": 129,
     "retweets": 21,
     "replies": 3,
-    "engagement": 158,
+    "engagement": 171,
     "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
     "title_en": "Louis Pérez, Los Lobos' Grammy-winning songwriter and multi-instrumentalist, died at 73.",
     "summary_en": "Louis Pérez, Los Lobos' Grammy-winning songwriter and multi-instrumentalist, died at 73. More: https://www.rollingstone.com/music/music-news/louis-perez-los-lobos-obituary-1235687334/"
@@ -1405,42 +1731,6 @@
     "summary_en": "Alicia Keys to host 2027 #GRAMMYs."
   },
   {
-    "id": "https://x.com/chartdata/status/2139017837213798847",
-    "title": "Bad Bunny 成为跨年夜全球 Spotify 流媒体播放量最高的艺人",
-    "url": "https://x.com/chartdata/status/2139017837213798847",
-    "source": "@chartdata",
-    "source_type": "x",
-    "published_at": "2027-01-01T15:16:08+00:00",
-    "summary": "Bad Bunny 在跨年夜当天的全球 Spotify 平台上斩获流媒体播放量第一的佳绩。",
-    "image": "https://pbs.twimg.com/media/Ha9RXKebUAE6hxF.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Bad Bunny 成为了跨年夜全球 Spotify 上播放量最高的艺人（@sanbenito）。",
-        "content_en": "Bad Bunny was the #1 most streamed artist on global Spotify on New Year's Eve (@sanbenito)."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha9RXKebUAE6hxF.jpg?name=orig",
-        "alt": "@chartdata 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "chart data",
-    "likes": 1129,
-    "retweets": 99,
-    "replies": 14,
-    "engagement": 1327,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
-    "title_en": "Bad Bunny was the #1 most streamed artist on global Spotify on New Year's Eve (@sanbenito).",
-    "summary_en": "Bad Bunny was the #1 most streamed artist on global Spotify on New Year's Eve (@sanbenito)."
-  },
-  {
     "id": "https://x.com/nfr_podcast/status/2139016973899932071",
     "title": "Frank Ocean 再次上架 ‘BLONDE’ 黑胶唱片 🔥🔥",
     "url": "https://x.com/nfr_podcast/status/2139016973899932071",
@@ -1474,10 +1764,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 4721,
-    "retweets": 133,
-    "replies": 31,
-    "engagement": 4987,
+    "likes": 4981,
+    "retweets": 140,
+    "replies": 32,
+    "engagement": 5261,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Frank Ocean has restocked ‘BLONDE’ on Vinyl 🔥🔥",
     "summary_en": "Frank Ocean has restocked ‘BLONDE’ on Vinyl 🔥🔥"
@@ -1521,10 +1811,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 482,
-    "retweets": 29,
+    "likes": 555,
+    "retweets": 38,
     "replies": 3,
-    "engagement": 540,
+    "engagement": 631,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Don Toliver’s ‘NITROUS’ is officially the first #1 album on Billboard’s Top Rap Albums chart...",
     "summary_en": "Don Toliver’s ‘NITROUS’ is officially the first #1 album on Billboard’s Top Rap Albums chart of 2027‼️🤯 It is also starting the year at #1 on US Apple Music across all genres."
@@ -1557,10 +1847,10 @@
       "X快讯"
     ],
     "author_name": "Rap-Up",
-    "likes": 4,
+    "likes": 5,
     "retweets": 0,
     "replies": 1,
-    "engagement": 4,
+    "engagement": 5,
     "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
     "title_en": "Dave Chappelle to Andy Cohen on live TV: \"I thought you was a wife\" 😂💍 Andy confirmed he pro...",
     "summary_en": "Dave Chappelle to Andy Cohen on live TV: \"I thought you was a wife\" 😂💍 Andy confirmed he proposed to his fiancé on CNN's New Year's Eve special"
@@ -1587,10 +1877,10 @@
       "X快讯"
     ],
     "author_name": "Pitchfork",
-    "likes": 35,
+    "likes": 38,
     "retweets": 5,
     "replies": 1,
-    "engagement": 45,
+    "engagement": 48,
     "author_avatar": "https://pbs.twimg.com/profile_images/1605611024236822528/Gc7Tp50B_200x200.jpg",
     "title_en": "Otto Benson slouches into 2027 with a new album of ambient downtempo https://pitchfork.",
     "summary_en": "Otto Benson slouches into 2027 with a new album of ambient downtempo https://pitchfork.com/story/otto-benson-drops-new-batch-of-pocket-loops?utm_source=twitter&utm_medium=social&utm_campaign=dhtwitter&utm_content=null"
@@ -1721,10 +2011,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 866,
-    "retweets": 101,
+    "likes": 978,
+    "retweets": 112,
     "replies": 10,
-    "engagement": 1068,
+    "engagement": 1202,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Drake’s \"Janice STFU\" is officially the first #1 song on Billboard’s Hot R&B/Hip-Hop Songs c...",
     "summary_en": "Drake’s \"Janice STFU\" is officially the first #1 song on Billboard’s Hot R&B/Hip-Hop Songs chart of 2027 ‼️🤯 The song is now spending its ninth week atop the chart."
@@ -1757,10 +2047,10 @@
       "X快讯"
     ],
     "author_name": "HipHopDX",
-    "likes": 44,
-    "retweets": 9,
+    "likes": 50,
+    "retweets": 10,
     "replies": 2,
-    "engagement": 62,
+    "engagement": 70,
     "author_avatar": "https://pbs.twimg.com/profile_images/2001016756895207428/5mV7HeBB_200x200.jpg",
     "title_en": "AZ Chike picks “Sing About Me, I’m Dying of Thirst” over “DUCKWORTH.",
     "summary_en": "AZ Chike picks “Sing About Me, I’m Dying of Thirst” over “DUCKWORTH.”⁣ ⁣ “‘Sing About Me’ is, like, very laid back, cool, chill. It’s almost emotional.”⁣ ⁣ Is “Sing About Me” Kendrick’s best storytelling track?"
@@ -1793,10 +2083,10 @@
       "X快讯"
     ],
     "author_name": "HipHopDX",
-    "likes": 25,
+    "likes": 29,
     "retweets": 3,
     "replies": 2,
-    "engagement": 31,
+    "engagement": 35,
     "author_avatar": "https://pbs.twimg.com/profile_images/2001016756895207428/5mV7HeBB_200x200.jpg",
     "title_en": "The LOX used their pass rather than pick a winner between Wu-Tang Clan and Mobb Deep.",
     "summary_en": "The LOX used their pass rather than pick a winner between Wu-Tang Clan and Mobb Deep.⁣ ⁣ “This is the one we take a pass on.”⁣ ⁣ Who wins song for song: Wu-Tang or Mobb Deep?"
@@ -1865,10 +2155,10 @@
       "X快讯"
     ],
     "author_name": "HipHopDX",
-    "likes": 4,
+    "likes": 5,
     "retweets": 0,
     "replies": 0,
-    "engagement": 4,
+    "engagement": 5,
     "author_avatar": "https://pbs.twimg.com/profile_images/2001016756895207428/5mV7HeBB_200x200.jpg",
     "title_en": "Denzel Curry says Billie Eilish sang backing vocals on “SIRENS,” but her label wouldn’t let...",
     "summary_en": "Denzel Curry says Billie Eilish sang backing vocals on “SIRENS,” but her label wouldn’t let her be billed as a feature.⁣ ⁣ “Her label was like, she only could be credited. She couldn’t be featured.”⁣ ⁣ Should Billie have"
@@ -1948,10 +2238,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 6199,
-    "retweets": 313,
-    "replies": 80,
-    "engagement": 6825,
+    "likes": 6385,
+    "retweets": 324,
+    "replies": 81,
+    "engagement": 7033,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "Is Travi$ Scott coming back? 👀 Travis just changed his IG bio for the first time in over a y...",
     "summary_en": "Is Travi$ Scott coming back? 👀 Travis just changed his IG bio for the first time in over a year to “TRAVI$,” bringing back the classic spelling of his stage name... 🤔"
@@ -1984,10 +2274,10 @@
       "X快讯"
     ],
     "author_name": "Rap-Up",
-    "likes": 16,
-    "retweets": 1,
+    "likes": 17,
+    "retweets": 0,
     "replies": 0,
-    "engagement": 18,
+    "engagement": 17,
     "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
     "title_en": "Alicia Keys to host the 2027 GRAMMYs for the third time 🏆 She announced it live bringing in...",
     "summary_en": "Alicia Keys to host the 2027 GRAMMYs for the third time 🏆 She announced it live bringing in the New Year: \"I'm gonna host the 2027 Grammys, baby!\""
@@ -2031,10 +2321,10 @@
       "X快讯"
     ],
     "author_name": "Kurrco",
-    "likes": 3399,
-    "retweets": 189,
+    "likes": 3523,
+    "retweets": 197,
     "replies": 42,
-    "engagement": 3777,
+    "engagement": 3917,
     "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
     "title_en": "\"its 2027 stop larping\" — Yeat via IG",
     "summary_en": "\"its 2027 stop larping\" — Yeat via IG"
@@ -2067,10 +2357,10 @@
       "X快讯"
     ],
     "author_name": "HipHopDX",
-    "likes": 51,
+    "likes": 58,
     "retweets": 1,
     "replies": 0,
-    "engagement": 53,
+    "engagement": 60,
     "author_avatar": "https://pbs.twimg.com/profile_images/2001016756895207428/5mV7HeBB_200x200.jpg",
     "title_en": "JPEGMAFIA picks Carly Rae Jepsen over Three 6 Mafia in a Sound Check round.",
     "summary_en": "JPEGMAFIA picks Carly Rae Jepsen over Three 6 Mafia in a Sound Check round.⁣ ⁣ “I’ve always thought people don’t notice pop stars make good music because they’re popular.”⁣ ⁣ Is Carly Rae Jepsen the most underrated pop s"
@@ -2123,10 +2413,10 @@
       "X快讯"
     ],
     "author_name": "Rap-Up",
-    "likes": 268,
-    "retweets": 51,
-    "replies": 17,
-    "engagement": 370,
+    "likes": 288,
+    "retweets": 53,
+    "replies": 19,
+    "engagement": 394,
     "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
     "title_en": "🎂 Happy 69th birthday to Grandmaster Flash!",
     "summary_en": "🎂 Happy 69th birthday to Grandmaster Flash! 🔥 Born Joseph Saddler in Bridgetown, Barbados, on Jan 1, 1958, he grew up in the South Bronx. He went on to help create the DJ techniques that built hip-hop. In 2019, the Polar"
@@ -2163,10 +2453,10 @@
       "X快讯"
     ],
     "author_name": "HIPHOP CROWN NATION",
-    "likes": 79,
-    "retweets": 22,
+    "likes": 81,
+    "retweets": 23,
     "replies": 1,
-    "engagement": 123,
+    "engagement": 127,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
     "title_en": "T.I. celebrating the New Year 2027 in Miami 🎤 #newyear2027 #newyear",
     "summary_en": "T.I. celebrating the New Year 2027 in Miami 🎤 #newyear2027 #newyear"
@@ -2210,10 +2500,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 695,
-    "retweets": 33,
+    "likes": 715,
+    "retweets": 35,
     "replies": 8,
-    "engagement": 761,
+    "engagement": 785,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "“HAPPY NEW YEAR TO ALLL THE RAGERS 2k27 WE FEAST” Travis Scott via Twitter/X‼️🔥",
     "summary_en": "“HAPPY NEW YEAR TO ALLL THE RAGERS 2k27 WE FEAST” Travis Scott via Twitter/X‼️🔥"
@@ -2246,10 +2536,10 @@
       "X快讯"
     ],
     "author_name": "HipHopDX",
-    "likes": 169,
-    "retweets": 18,
+    "likes": 175,
+    "retweets": 19,
     "replies": 5,
-    "engagement": 205,
+    "engagement": 213,
     "author_avatar": "https://pbs.twimg.com/profile_images/2001016756895207428/5mV7HeBB_200x200.jpg",
     "title_en": "The Game picks JAY-Z’s “Dear Summer” freestyle as the best diss aimed at him.",
     "summary_en": "The Game picks JAY-Z’s “Dear Summer” freestyle as the best diss aimed at him.⁣ ⁣ “I think the best version was Hov. I think it was the ‘Dear Summer’ freestyle at Hot 97.”⁣ ⁣ Is JAY-Z the GOAT?"
@@ -2381,10 +2671,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 309,
+    "likes": 315,
     "retweets": 37,
     "replies": 33,
-    "engagement": 383,
+    "engagement": 389,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "New year, new music... hopefully.",
     "summary_en": "New year, new music... hopefully. 😭 If you could guarantee ONE artist drops an album in 2027, who are you picking? (📸: GETTY)"
@@ -2426,10 +2716,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 161,
+    "likes": 162,
     "retweets": 26,
-    "replies": 3,
-    "engagement": 213,
+    "replies": 4,
+    "engagement": 214,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Alicia Keys will officially host the 2027 Grammy Awards.",
     "summary_en": "Alicia Keys will officially host the 2027 Grammy Awards. 🏆 This marks her third time hosting the ceremony, following her appearances in 2019 and 2020. (📸: GETTY)"
@@ -2592,64 +2882,6 @@
     "summary_en": "Nettspend and OsamaSon did NOT release 'NXO' at midnight. 😔 (📸: GETTY)"
   },
   {
-    "id": "https://x.com/ComplexMusic/status/2138866731263332855",
-    "title": "Ice Spice 在日本庆祝她的 27 岁生日",
-    "url": "https://x.com/ComplexMusic/status/2138866731263332855",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2027-01-01T05:15:41+00:00",
-    "summary": "知名说唱歌手 Ice Spice 目前身处日本，正在当地庆祝她的 27 岁生日。",
-    "image": "https://pbs.twimg.com/media/Ha7H5qUaMAA1OvK.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Ice Spice 在日本庆祝她的 27 岁生日 🇯🇵❤️",
-        "content_en": "Ice Spice celebrating her 27th birthday in Japan 🇯🇵❤️"
-      },
-      {
-        "type": "text",
-        "content": "(📸: @icespice)"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha7H5qUaMAA1OvK.jpg?name=orig",
-        "alt": "@ComplexMusic 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha7H5qYb0AE7nxP.jpg?name=orig",
-        "alt": "@ComplexMusic 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha7H5qbakAAbA_D.jpg?name=orig",
-        "alt": "@ComplexMusic 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha7H5qYbEAAJ6tZ.jpg?name=orig",
-        "alt": "@ComplexMusic 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 598,
-    "retweets": 35,
-    "replies": 2,
-    "engagement": 668,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "Ice Spice celebrating her 27th birthday in Japan 🇯🇵❤️ (📸: @icespice)",
-    "summary_en": "Ice Spice celebrating her 27th birthday in Japan 🇯🇵❤️ (📸: @icespice)"
-  },
-  {
     "id": "https://x.com/ComplexMusic/status/2138863287534047656",
     "title": "新年快乐",
     "url": "https://x.com/ComplexMusic/status/2138863287534047656",
@@ -2719,10 +2951,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 62,
-    "retweets": 7,
+    "likes": 63,
+    "retweets": 8,
     "replies": 0,
-    "engagement": 76,
+    "engagement": 79,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Happy New Year! Wishing everyone a wonderful and prosperous 2027! 🥂",
     "summary_en": "Happy New Year! Wishing everyone a wonderful and prosperous 2027! 🥂"
@@ -2749,10 +2981,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 605,
-    "retweets": 140,
-    "replies": 16,
-    "engagement": 885,
+    "likes": 627,
+    "retweets": 141,
+    "replies": 17,
+    "engagement": 909,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "🎉 HAPPY NEW YEAR!!! 🎉",
     "summary_en": "🎉 HAPPY NEW YEAR!!! 🎉"
@@ -2779,10 +3011,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 522,
+    "likes": 527,
     "retweets": 29,
     "replies": 218,
-    "engagement": 580,
+    "engagement": 585,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "What’s the first song you’re playing in 2027? 🎉",
     "summary_en": "What’s the first song you’re playing in 2027? 🎉"
@@ -2857,10 +3089,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 1222,
-    "retweets": 81,
-    "replies": 128,
-    "engagement": 1384,
+    "likes": 1269,
+    "retweets": 87,
+    "replies": 132,
+    "engagement": 1443,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Lil Durk’s baby mama Travonna says she’s single and wants to link with Blueface, but he has...",
     "summary_en": "Lil Durk’s baby mama Travonna says she’s single and wants to link with Blueface, but he has to be respectful: “I’m ready to get rich” 👀"
@@ -3263,10 +3495,10 @@
       "X快讯"
     ],
     "author_name": "HIPHOP CROWN NATION",
-    "likes": 36,
-    "retweets": 24,
+    "likes": 37,
+    "retweets": 25,
     "replies": 1,
-    "engagement": 84,
+    "engagement": 87,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
     "title_en": "Quavo celebrating New Year’s “2027” in Bali 🎉 #newyears #happynewyear",
     "summary_en": "Quavo celebrating New Year’s “2027” in Bali 🎉 #newyears #happynewyear"
@@ -3467,10 +3699,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 2565,
+    "likes": 2603,
     "retweets": 127,
-    "replies": 119,
-    "engagement": 2819,
+    "replies": 122,
+    "engagement": 2857,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Tyler, The Creator calls out “smear campaigns” against him in 2026 👀 “shout out to the smeer...",
     "summary_en": "Tyler, The Creator calls out “smear campaigns” against him in 2026 👀 “shout out to the smeer campaigns this year something new every other month with these bots … thank you for all the support this year.”"
@@ -3508,9 +3740,9 @@
     ],
     "author_name": "HIPHOP CROWN NATION",
     "likes": 26,
-    "retweets": 16,
+    "retweets": 17,
     "replies": 2,
-    "engagement": 58,
+    "engagement": 60,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947501969238581248/owoNY9p2_200x200.jpg",
     "title_en": "Kanye West aka Ye & his wife Bianca Censori bringing in the #NewYear in Abu Dhabi 🎉 #newyear...",
     "summary_en": "Kanye West aka Ye & his wife Bianca Censori bringing in the #NewYear in Abu Dhabi 🎉 #newyears #happynewyear"
@@ -3543,10 +3775,10 @@
       "X快讯"
     ],
     "author_name": "Rap-Up",
-    "likes": 268,
-    "retweets": 34,
-    "replies": 11,
-    "engagement": 336,
+    "likes": 272,
+    "retweets": 35,
+    "replies": 13,
+    "engagement": 342,
     "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
     "title_en": "Ciara & Russell Wilson welcome baby No.",
     "summary_en": "Ciara & Russell Wilson welcome baby No. 5 on New Year's Eve 🤍 \"The sweetest way to end the year.\""
@@ -3767,10 +3999,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 1316,
+    "likes": 1352,
     "retweets": 101,
     "replies": 5,
-    "engagement": 1518,
+    "engagement": 1554,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Kehlani shot by the legendary Markus Klinko.",
     "summary_en": "Kehlani shot by the legendary Markus Klinko."
@@ -3810,421 +4042,5 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Drake Was the Only Rapper to Crack the Hot 100 Top 10 in 2026",
     "summary_en": "Drake Was the Only Rapper to Crack the Hot 100 Top 10 in 2026"
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2138783527764209856",
-    "title": "DJ Quik 表示不再分享 Prince 的故事：“我的嘴闭得死死的”",
-    "url": "https://x.com/ComplexMusic/status/2138783527764209856",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-31T23:45:04+00:00",
-    "summary": "DJ Quik 表态将不再透露任何关于 Prince 的故事，并直言自己会守口如瓶。",
-    "image": "https://pbs.twimg.com/media/Ha58SNGWEAIWqXM.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "DJ Quik 表示不再分享 Prince 的故事：“我的嘴闭得死死的”",
-        "content_en": "DJ Quik Says No More Prince Stories: 'My Mouth Is Shut'"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha58SNGWEAIWqXM.jpg?name=orig",
-        "alt": "DJ Quik Says No More Prince Stories: 'My Mouth Is Shut'",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 7,
-    "retweets": 1,
-    "replies": 0,
-    "engagement": 9,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "DJ Quik Says No More Prince Stories: 'My Mouth Is Shut'",
-    "summary_en": "DJ Quik Says No More Prince Stories: 'My Mouth Is Shut'"
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2138782134588608899",
-    "title": "ADÉLA 的单曲 NASTY DIRTY GROSS 现已正式上线",
-    "url": "https://x.com/ComplexMusic/status/2138782134588608899",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-31T23:39:32+00:00",
-    "summary": "ADÉLA 的全新力作 NASTY DIRTY GROSS 现已全面发布，各大音乐平台均可收听。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2138681026561900544/img/58KUe4-X-TYGgfzu.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "ADÉLA NASTY DIRTY GROSS 现已正式发布",
-        "content_en": "ADÉLA NASTY DIRTY GROSS OUT NOW"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2138681026561900544/img/58KUe4-X-TYGgfzu.jpg",
-        "alt": "@ComplexMusic 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 92,
-    "retweets": 8,
-    "replies": 2,
-    "engagement": 108,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "ADÉLA NASTY DIRTY GROSS OUT NOW",
-    "summary_en": "ADÉLA NASTY DIRTY GROSS OUT NOW"
-  },
-  {
-    "id": "https://x.com/Kurrco/status/2138774603166269591",
-    "title": "NINE VICIOUS 的新单曲 CRACKER 音乐录影带现已发布",
-    "url": "https://x.com/Kurrco/status/2138774603166269591",
-    "source": "@Kurrco",
-    "source_type": "x",
-    "published_at": "2026-12-31T23:09:36+00:00",
-    "summary": "NINE VICIOUS 带来全新视觉单曲 CRACKER，MV 现已火热上线。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2138773585032343553/img/lxGnhK19IuGqNI5S.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "九号恶棍",
-        "content_en": "NINE VICIOUS"
-      },
-      {
-        "type": "text",
-        "content": "CRACKER (音乐录影带)",
-        "content_en": "CRACKER (MUSIC VIDEO)"
-      },
-      {
-        "type": "text",
-        "content": "现已上线 🚨",
-        "content_en": "OUT NOW 🚨"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2138773585032343553/img/lxGnhK19IuGqNI5S.jpg",
-        "alt": "@Kurrco 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Kurrco",
-    "likes": 7120,
-    "retweets": 383,
-    "replies": 227,
-    "engagement": 7886,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
-    "title_en": "NINE VICIOUS CRACKER (MUSIC VIDEO) OUT NOW 🚨",
-    "summary_en": "NINE VICIOUS CRACKER (MUSIC VIDEO) OUT NOW 🚨"
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2138769861593760107",
-    "title": "《POPSTAR》是 Tinashe 注定要打造的专辑",
-    "url": "https://x.com/ComplexMusic/status/2138769861593760107",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-31T22:50:46+00:00",
-    "summary": "Tinashe 的《POPSTAR》被认为是一张注定要诞生的精彩专辑，展现出独特的音乐魅力。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2138769672371679232/img/M41LE0r3v3O5MY8U.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "《POPSTAR》是 Tinashe 注定要打造的专辑 ✨ #BESTof2026",
-        "content_en": "‘POPSTAR’ was the album Tinashe was DESTINED to make ✨ #BESTof2026"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2138769672371679232/img/M41LE0r3v3O5MY8U.jpg",
-        "alt": "@ComplexMusic 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 89,
-    "retweets": 21,
-    "replies": 2,
-    "engagement": 131,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "‘POPSTAR’ was the album Tinashe was DESTINED to make ✨ #BESTof2026",
-    "summary_en": "‘POPSTAR’ was the album Tinashe was DESTINED to make ✨ #BESTof2026"
-  },
-  {
-    "id": "https://x.com/XXL/status/2138769227142271115",
-    "title": "Coi Leray 已经准备好迎接 2027 年",
-    "url": "https://x.com/XXL/status/2138769227142271115",
-    "source": "@XXL",
-    "source_type": "x",
-    "published_at": "2026-12-31T22:48:14+00:00",
-    "summary": "Coi Leray 发文迎接 2027 年的到来，向粉丝送上新年祝福并表达爱意。",
-    "image": "https://pbs.twimg.com/media/Ha5uzIWWgAA4pc_.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Coi Leray 已经准备好迎接 2027 年。🎉",
-        "content_en": "Coi Leray is ready for 2027. 🎉"
-      },
-      {
-        "type": "text",
-        "content": "“新年快乐。爱你们大家”",
-        "content_en": "\"Happy New Year. Love y'all\""
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha5uzIWWgAA4pc_.jpg?name=orig",
-        "alt": "@XXL 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "XXL Magazine",
-    "likes": 1060,
-    "retweets": 36,
-    "replies": 8,
-    "engagement": 1132,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
-    "title_en": "Coi Leray is ready for 2027. 🎉 \"Happy New Year. Love y'all\"",
-    "summary_en": "Coi Leray is ready for 2027. 🎉 \"Happy New Year. Love y'all\""
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2138763571282784297",
-    "title": "Offset 与 Ye 在跨年夜合体现身",
-    "url": "https://x.com/ComplexMusic/status/2138763571282784297",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-31T22:25:46+00:00",
-    "summary": "Offset 和 Ye 在新年夜一同现身，引发关注。",
-    "image": "https://pbs.twimg.com/media/Ha5qIhJW0AAADj5.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Offset 与 Ye 在跨年夜合体现身 🎆",
-        "content_en": "Offset and Ye posted up on NYE 🎆"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha5qIhJW0AAADj5.jpg?name=orig",
-        "alt": "@ComplexMusic 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 572,
-    "retweets": 42,
-    "replies": 2,
-    "engagement": 656,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "Offset and Ye posted up on NYE 🎆",
-    "summary_en": "Offset and Ye posted up on NYE 🎆"
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2138761243263426863",
-    "title": "Tyrese 称 Jacquees“没有足够的热门单曲”来戴上 R&B 之王桂冠",
-    "url": "https://x.com/ComplexMusic/status/2138761243263426863",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-31T22:16:31+00:00",
-    "summary": "Tyrese 公开表示 Jacquees 缺乏足够的热门歌曲，因此还不足以加冕 R&B 之王。",
-    "image": "https://pbs.twimg.com/media/Ha5oBEXWYAAWIo7.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Tyrese 称 Jacquees“没有足够的热门单曲”来戴上 R&B 之王桂冠",
-        "content_en": "Tyrese Says Jacquees 'Doesn't Have the Hits' to Wear King of R&B Crown"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha5oBEXWYAAWIo7.jpg?name=orig",
-        "alt": "Tyrese Says Jacquees 'Doesn't Have the Hits' to Wear King of R&B Crown",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 6,
-    "retweets": 4,
-    "replies": 0,
-    "engagement": 14,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "Tyrese Says Jacquees 'Doesn't Have the Hits' to Wear King of R&B Crown",
-    "summary_en": "Tyrese Says Jacquees 'Doesn't Have the Hits' to Wear King of R&B Crown"
-  },
-  {
-    "id": "https://x.com/mymixtapez/status/2138758705927631161",
-    "title": "Jayda Wayda 在尼日利亚度假期间通过 FaceTime 连线粉丝，圆了粉丝的梦",
-    "url": "https://x.com/mymixtapez/status/2138758705927631161",
-    "source": "@mymixtapez",
-    "source_type": "x",
-    "published_at": "2026-12-31T22:06:26+00:00",
-    "summary": "Lil Baby 的前女友 Jayda Wayda 在尼日利亚度假时，通过 FaceTime 与粉丝视频连线，圆了对方的一个梦想。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2138758461710008320/img/O-PhOF8w9OqvB5NY.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Lil Baby 的前女友 Jayda Wayda 在尼日利亚度假时，通过 FaceTime 与粉丝视频连线，圆了对方的一个梦想。 👀",
-        "content_en": "Lil Baby’s BM Jayda Wayda makes a fan’s dream come true by Facetiming him while on vacation in Nigeria. 👀"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2138758461710008320/img/O-PhOF8w9OqvB5NY.jpg",
-        "alt": "@mymixtapez 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "My Mixtapez",
-    "likes": 793,
-    "retweets": 34,
-    "replies": 4,
-    "engagement": 861,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
-    "title_en": "Lil Baby’s BM Jayda Wayda makes a fan’s dream come true by Facetiming him while on vacation...",
-    "summary_en": "Lil Baby’s BM Jayda Wayda makes a fan’s dream come true by Facetiming him while on vacation in Nigeria. 👀"
-  },
-  {
-    "id": "https://x.com/RapUp/status/2138757256095347087",
-    "title": "Ye 在阿布扎比与 Bianca 一同合唱 Phil Collins 的经典歌曲迎接新年",
-    "url": "https://x.com/RapUp/status/2138757256095347087",
-    "source": "@RapUp",
-    "source_type": "x",
-    "published_at": "2026-12-31T22:00:40+00:00",
-    "summary": "Ye 在阿布扎比跨年派对上与 Bianca 紧紧相依，一同合唱 Phil Collins 的 \"In The Air Tonight\" 迎接新年。祝大家新年快乐，你的跨年夜必听曲目是什么？",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2138757200428363776/img/gBAuLYzZbL2dXs-3.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Ye 在阿布扎比与 Bianca 一同伴随着 Phil Collins 的 \"In The Air Tonight\" 迎接新年，Bianca 就站在他身旁 🎆🥂 来自 Ye 的新年祝福。你的跨年夜必听曲目是什么？",
-        "content_en": "Ye rang in the New Year in Abu Dhabi singing along to Phil Collins' \"In The Air Tonight\" with Bianca right beside him 🎆🥂 Happy New Year from Ye. What's your New Year's Eve anthem?"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2138757200428363776/img/gBAuLYzZbL2dXs-3.jpg",
-        "alt": "@RapUp 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Rap-Up",
-    "likes": 18,
-    "retweets": 2,
-    "replies": 1,
-    "engagement": 22,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
-    "title_en": "Ye rang in the New Year in Abu Dhabi singing along to Phil Collins' \"In The Air Tonight\" wit...",
-    "summary_en": "Ye rang in the New Year in Abu Dhabi singing along to Phil Collins' \"In The Air Tonight\" with Bianca right beside him 🎆🥂 Happy New Year from Ye. What's your New Year's Eve anthem?"
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2138756683673571550",
-    "title": "YE 推出 《BULLY DELIXE》 并喊话角逐格莱美",
-    "url": "https://x.com/ComplexMusic/status/2138756683673571550",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-31T21:58:24+00:00",
-    "summary": "YE 带来全新动作，为其 《BULLY DELIXE》 项目展开造势，向 #GRAMMY 发起冲击。",
-    "image": "https://pbs.twimg.com/media/Ha5j3f2WkAADCJK.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "艺人 YE — 专辑《BULLY DELUXE》",
-        "content_en": "YE — BULLY DELIXE"
-      },
-      {
-        "type": "text",
-        "content": "“请予 #GRAMMY 考虑”",
-        "content_en": "“For your #GRAMMY consideration”"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha5j3f2WkAADCJK.jpg?name=orig",
-        "alt": "@ComplexMusic 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 15,
-    "retweets": 3,
-    "replies": 0,
-    "engagement": 21,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "YE — BULLY DELIXE “For your #GRAMMY consideration”",
-    "summary_en": "YE — BULLY DELIXE “For your #GRAMMY consideration”"
-  },
-  {
-    "id": "https://x.com/ComplexMusic/status/2138754664602710464",
-    "title": "LANA DEL REY 将于 1 月 14 日发行全新同名单曲 《YOU’VE GOT A FRIEND》",
-    "url": "https://x.com/ComplexMusic/status/2138754664602710464",
-    "source": "@ComplexMusic",
-    "source_type": "x",
-    "published_at": "2026-12-31T21:50:22+00:00",
-    "summary": "LANA DEL REY 官宣将于 1 月 14 日推出全新同名主打单曲 《YOU’VE GOT A FRIEND》。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2138746625052794880/img/wds2b6-AQhN_ZskR.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "LANA DEL REY 你拥有一个朋友（同名主打歌） 1月14日",
-        "content_en": "LANA DEL REY YOU’VE GOT A FRIEND (TITLE TRACK) JANUARY 14"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2138746625052794880/img/wds2b6-AQhN_ZskR.jpg",
-        "alt": "@ComplexMusic 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Complex Music",
-    "likes": 47,
-    "retweets": 3,
-    "replies": 2,
-    "engagement": 53,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
-    "title_en": "LANA DEL REY YOU’VE GOT A FRIEND (TITLE TRACK) JANUARY 14",
-    "summary_en": "LANA DEL REY YOU’VE GOT A FRIEND (TITLE TRACK) JANUARY 14"
   }
 ]
