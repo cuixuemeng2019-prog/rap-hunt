@@ -1,5 +1,79 @@
 [
   {
+    "id": "https://allhiphop.com/?p=6179882",
+    "title": "Tony Buzbee 要求法官驳回 Jay-Z 查阅手机记录的动议",
+    "url": "https://allhiphop.com/news/exclusive-tony-buzbee-tells-judge-to-reject-jay-zs-phone-search-demands/",
+    "source": "AllHipHop",
+    "published_at": "2027-01-01T17:00:00+00:00",
+    "summary": "Tony Buzbee 的律师在曼哈顿联邦法院提交文件，要求法官驳回 Jay-Z 调取其手机及律师执业申请记录的要求，指责此举纯属骚扰。",
+    "image": "https://allhiphop.com/wp-content/uploads/2026/07/Jay-Z-1-1200x675.jpg",
+    "content_blocks": [
+      {
+        "type": "heading",
+        "content": "案件核心与手机查阅争议"
+      },
+      {
+        "type": "text",
+        "content": "Tony Buzbee 的法律团队于 12 月 31 日向曼哈顿联邦法官提交文件，要求驳回 Jay-Z 关于查阅其团队手机记录及 Buzbee 律所执业申请记录的请求。Buzbee 的律师 Jessica N. Meyers 在文件中表示，原告的这一要求纯粹是为了骚扰和加重被告负担。此前，原告 Jane Doe 曾指控 Jay-Z 与 Diddy 在 2000 年 MTV 音乐录影带大奖后对她进行性侵，但该诉讼已于 2025 年 2 月被撤销。随后，Jay-Z 对 Buzbee 及其团队提起诉讼，指控他们明知指控虚假仍执意起诉。"
+      },
+      {
+        "type": "heading",
+        "content": "细节与后续审理"
+      },
+      {
+        "type": "text",
+        "content": "Jay-Z 的律师此前要求搜查设备，旨在寻找 Jane Doe 在原始诉讼中接受测谎仪测试的相关记录。Meyers 对此回应称，相关联络数据早已妥善收集或受到法律保护，搜查设备属于重复取证，且 Buzbee 的执业申请记录与本案毫无关联。美国地区法官 Dale Ho 尚未对手机查阅纠纷做出裁决，并已安排在 2027 年 1 月 6 日举行证据共享听证会。"
+      }
+    ],
+    "category": "news",
+    "tags": [
+      "资讯"
+    ],
+    "source_type": "media",
+    "image_type": "article",
+    "title_en": "EXCLUSIVE: Tony Buzbee Tells Judge To Reject Jay-Z’s Phone Search Demands",
+    "summary_en": "Tony Buzbee asks a New York judge to deny Jay-Z's bid for a search of his phones and his law practice admission records.",
+    "raw_en_blocks": [
+      {
+        "type": "text",
+        "content": "Jay-Z faces a harassment accusation from Tony Buzbee’s lawyers over his request for two attorneys’ cellphone records. In a December 31 filing, they asked a Manhattan federal judge to deny the searches and withhold records of Buzbee’s failed application to practice there."
+      },
+      {
+        "type": "text",
+        "content": "“Plaintiff’s demand, like this spurious action, appears to be made solely to harass and burden the Buzbee Defendants, and Buzbee in particular,” Buzbee’s attorney Jessica N. Meyers wrote. She said Buzbee communicated about his former client Jane Doe by email or phone, and any relevant texts would’ve gone to attorney David Fortney."
+      },
+      {
+        "type": "text",
+        "content": "Meyers said Fortney’s phone data had been collected and offered to have Buzbee confirm her account under oath. She said Jay-Z’s team accepted an offer to identify relevant calls under oath. Meyers argued communications with lawyers on other Diddy cases were legally protected."
+      },
+      {
+        "type": "text",
+        "content": "Jay-Z’s attorneys argued that searching the devices could uncover records of a lie detector test Doe took during the original lawsuit. In their December 28 request for cellphone searches , they wrote, “Discovery has confirmed that Doe sat for the polygraph, yet no documents evidencing the results of the polygraph have been provided.”"
+      },
+      {
+        "type": "text",
+        "content": "Meyers said Fortney, not Buzbee, accompanied Doe to the test and argued that searching attorney Colby Holler’s phone would duplicate evidence obtained or promised. She also described Buzbee’s application records as irrelevant to Jay-Z’s lawsuit."
+      },
+      {
+        "type": "text",
+        "content": "Doe named Jay-Z alongside Diddy in December 2024, alleging both sexually assaulted her after MTV’s 2000 Video Music Awards, when she was 13. Both men denied the allegations, and she dismissed the lawsuit in February 2025, barring those claims from being brought again. Jay-Z called the dismissal a victory in a statement that Roc Nation posted that day."
+      },
+      {
+        "type": "text",
+        "content": "Jay-Z sued Buzbee and others the following month, accusing them of knowingly pursuing false claims. He withdrew his claims against Doe in September 2026 after she recanted under oath, leaving him free to refile them."
+      },
+      {
+        "type": "text",
+        "content": "Buzbee’s lawyers said in an October filing that “Defendants prosecuted the Underlying Action in good faith” because Doe had previously sworn to her account. “That is self-evident probable cause and negates any suggestion of malice or deceptive intent,” the lawyers added as they asked the judge to dismiss Jay-Z’s case."
+      },
+      {
+        "type": "text",
+        "content": "U.S. District Judge Dale Ho hasn’t ruled on the cellphone dispute and previously scheduled a conference on sharing evidence for January 6, 2027, at 11 a.m. ET."
+      }
+    ],
+    "editorial_mode": "distilled_v1"
+  },
+  {
     "id": "https://www.rollingstone.com/?p=1235687334",
     "title": "Los Lobos 联合创始人兼传奇唱作人 Louis Pérez 去世，享年 73 岁",
     "url": "https://www.rollingstone.com/music/music-news/louis-perez-los-lobos-obituary-1235687334/",
@@ -65,6 +139,60 @@
       {
         "type": "text",
         "content": "“There’s a thread of certain politics that comes through the songs,” he told Rolling Stone in 1987. “But the songs end up emphasizing the pressures on the family. We’re not going into flag-waving or banner waving. It’s easier to communicate without hitting somebody across the eyebrows. Just the idea we’re Mexican American and doing something is a political statement in itself. Just the fact we’re called Los Lobos and there are four Mexican Americans onstage and there are people in a small town in North Carolina lined up to see us.”"
+      }
+    ],
+    "editorial_mode": "distilled_v1"
+  },
+  {
+    "id": "https://www.hotnewhiphop.com/1019264-travis-scott-name-change-new-album",
+    "title": "Travis Scott 更改社交平台名字并暗示 2027 年将发布新专辑",
+    "url": "https://www.hotnewhiphop.com/1019264-travis-scott-name-change-new-album",
+    "source": "HotNewHipHop",
+    "published_at": "2027-01-01T15:16:04+00:00",
+    "summary": "Travis Scott 在跨年之际将 Instagram 名字改回带有美元符号的 Travi$ Scott，并暗示今年将有新专辑推出。",
+    "image": "https://www.hotnewhiphop.com/imgprst/2292x1200-fit-81-auto/2027/01/2026-11-19T011149Z_231488296_MT1USATODAY30370368_RTRMADP_3_NBA-MILWAUKEE-BUCKS-AT-MIAMI-HEAT-scaled.jpg",
+    "content_blocks": [
+      {
+        "type": "heading",
+        "content": "致敬早期风格并暗示新专辑"
+      },
+      {
+        "type": "text",
+        "content": "Travis Scott 自 2023 年推出专辑《UTOPIA》以来尚未发布过个人录音室专辑。在跨年夜当晚，他在 Instagram 上将名字的拼写改回了《Travi$ Scott》，重新启用了曾在 2013 年至 2014 年早期音乐生涯中使用的美元符号。这一细微的改动迅速引发了粉丝对其回归早期音乐根源的猜测。同时，Scott 在社交媒体上向粉丝送上新年祝福，并直言粉丝们今年将大饱耳福，暗示新专辑正在路上。"
+      }
+    ],
+    "category": "news",
+    "tags": [
+      "Album"
+    ],
+    "source_type": "media",
+    "image_type": "article",
+    "title_en": "Travis Scott Changes His Name And Hints At New Album In 2027",
+    "summary_en": "Travis Scott has not released a solo album since 2023's UTOPIA , and fans have been hoping for something new. He has been teasing some studio sessions on social media, which has led to increased specu...",
+    "raw_en_blocks": [
+      {
+        "type": "text",
+        "content": "Travis Scott has not released a solo album since 2023's UTOPIA , and fans have been hoping for something new. He has been teasing some studio sessions on social media, which has led to increased speculation that something is coming."
+      },
+      {
+        "type": "text",
+        "content": "On Thursday night, Scott rang in the New Year by changing his name on social media. As you will see below, he changed the spelling of his name on Instagram to Travi$ Scott . The dollar sign is important as it signals a return to his earlier roots. In 2013 and 2014, Scott used the dollar sign in his name, and for the longest time, that is how fans knew him. However, by the time RODEO came out, he had changed it to just \"Travis.\""
+      },
+      {
+        "type": "heading",
+        "content": "Travis Scott Takes It Back To 2013"
+      },
+      {
+        "type": "text",
+        "content": "Of course, this subtle spelling difference has led to speculation and hope that he will be dropping some sort of new project. Furthermore, there is a hope that he returns to those 2013 roots that were responsible for launching his career into orbit."
+      },
+      {
+        "type": "text",
+        "content": "Scott also went on to wish his fans a Happy New Year, and said that they will \"feast\" this year. That can only mean one thing...an album truly is on the way."
+      },
+      {
+        "type": "text",
+        "content": "Let us know if you want a new Travis Scott album in the comments below. Additionally, stay tuned to HNHH for the latest news and updates from around the music world."
       }
     ],
     "editorial_mode": "distilled_v1"
@@ -254,6 +382,68 @@
       {
         "type": "text",
         "content": "Strickland told TMZ she was seeking a restraining order against both Barber and Larry June. Barber hadn’t responded to the outlet’s request for comment. A San Diego police representative said the case appeared to remain open with a detective assigned."
+      }
+    ],
+    "editorial_mode": "distilled_v1"
+  },
+  {
+    "id": "https://www.hotnewhiphop.com/1019261-drake-spotify-streams-2026",
+    "title": "2026 年 Spotify 流媒体播放量出炉：Drake 斩获 216 亿次播放",
+    "url": "https://www.hotnewhiphop.com/1019261-drake-spotify-streams-2026",
+    "source": "HotNewHipHop",
+    "published_at": "2027-01-01T14:20:22+00:00",
+    "summary": "凭借三张专辑的重磅发行以及强劲的后续势头，Drake 在 2026 年创下了 216 亿次的 Spotify 流媒体播放量，连续第 12 年领跑说唱歌手。",
+    "image": "https://www.hotnewhiphop.com/imgprst/2292x1200-fit-81-auto/2027/01/2022-01-15T051324Z_1436598143_MT1USATODAY17506721_RTRMADP_3_JAN-14-2022-MIAMI-FLORIDA-USA-CANADIAN-RAPPER-DRAKE-15-scaled.jpg",
+    "content_blocks": [
+      {
+        "type": "heading",
+        "content": "三张专辑大获成功与惊人播放量"
+      },
+      {
+        "type": "text",
+        "content": "2026 年 5 月 15 日，Drake 一举推出了三张专辑《ICEMAN》、《MAID OF HONOUR》和《HABIBTI》，迎来了全面的艺术复兴。其中《ICEMAN》被评为全年度最佳专辑之一。凭借这些全新作品以及庞大的经典曲库支持，Drake 在 2026 年的 Spotify 平台上全网累计播放量达到了惊人的 21.6 亿次，连续第 12 年成为播放量最高的说唱歌手。展望 2027 年，虽然短期内可能不会再有三专辑连发的壮举，但他即将开启的世界巡演依然备受期待。"
+      }
+    ],
+    "category": "news",
+    "tags": [
+      "Album"
+    ],
+    "source_type": "media",
+    "image_type": "article",
+    "title_en": "Drake Ends 2026 With A Truly Absurd Number Of Spotify Streams",
+    "summary_en": "Drake was all over the airwaves in 2026 thanks to his triple album release. On May 15, the artist came through with ICEMAN, MAID OF HONOUR , and HABIBTI . Fans thought they were getting one album. Ins...",
+    "raw_en_blocks": [
+      {
+        "type": "text",
+        "content": "Drake was all over the airwaves in 2026 thanks to his triple album release. On May 15, the artist came through with ICEMAN, MAID OF HONOUR , and HABIBTI . Fans thought they were getting one album. Instead, they got three."
+      },
+      {
+        "type": "text",
+        "content": "It was a glorious night, and it led to a full-fledged Drake renaissance. Despite a loss to Kendrick Lamar in 2024, Drizzy was able to overcome a gap that some felt was insurmountable. It was impressive, and ICEMAN remains one of the best albums of the entire year."
+      },
+      {
+        "type": "text",
+        "content": "His perseverance led to some major streaming numbers. In fact, Drake led all rappers with the most streams on Spotify, for the 12th consecutive year. Across all of his credits (solo songs and features), Drake had 21. 6 billion streams on the platform."
+      },
+      {
+        "type": "heading",
+        "content": "Drake Dominated 2026"
+      },
+      {
+        "type": "text",
+        "content": "This number is completely and utterly absurd. Drake has always put up massive streaming numbers, but 21.6 billion streams feels like an almost impossible number. It just goes to show that there is a real appetite for his music, as well as his extensive back catalog."
+      },
+      {
+        "type": "text",
+        "content": "Going into 2027, it is very unlikely that we get three more albums from Drake. However, that doesn't mean we won't get new music altogether. He is slated to go on a World Tour, and that could very well get the creative juices flowing."
+      },
+      {
+        "type": "text",
+        "content": "Whatever the case may be, Drake is back, and one has to wonder how much longer his reign will last."
+      },
+      {
+        "type": "text",
+        "content": "Let us know what you thought of the year Drake had in the comments below. Additionally, stay tuned to HNHH for the latest news and updates from around the music world."
       }
     ],
     "editorial_mode": "distilled_v1"
@@ -928,88 +1118,6 @@
       {
         "type": "text",
         "content": "The single became available on streaming services on December 11 after MGK’s December 9 appeal."
-      }
-    ],
-    "editorial_mode": "distilled_v1"
-  },
-  {
-    "id": "https://allhiphop.com/?p=6179873",
-    "title": "Tory Lanez 与 Diddy 狱中元旦菜单曝光",
-    "url": "https://allhiphop.com/news/tory-lanez-diddy-face-different-new-years-day-prison-menus/",
-    "source": "AllHipHop",
-    "published_at": "2027-01-01T08:00:00+00:00",
-    "summary": "Tory Lanez 在加州监狱迎来了汉堡晚餐，而 Diddy 在宾州联邦监狱则享用披萨与鸡翅。",
-    "image": "https://allhiphop.com/wp-content/uploads/2022/12/Tory-Lanez-2-1200x675.jpg",
-    "content_blocks": [
-      {
-        "type": "heading",
-        "content": "Tory Lanez 的加州监狱元旦饮食"
-      },
-      {
-        "type": "text",
-        "content": "正在加州监狱服刑十年刑期的 Tory Lanez 其元旦菜单被 Page Six 曝光。加州男子收容所为囚犯准备了牛肉汉堡、辣椒豆加玉米片以及布丁作为晚餐。早餐则包括炒蛋、香肠、燕麦粥、酸奶和饼干，午餐为花生酱果酱三明治搭配香蕉。加州惩教系统允许各机构为包括元旦在内的四个节日安排特色餐食。"
-      },
-      {
-        "type": "heading",
-        "content": "Diddy 的宾州联邦监狱节日餐谱"
-      },
-      {
-        "type": "text",
-        "content": "关押在宾州 Allenwood Low 联邦监狱的 Diddy 则遵循联邦监狱局的标准菜单系统。其元旦午餐菜单提供八个鸡翅和乳酪披萨，并为不吃肉的囚犯准备了黑豆汉堡；早餐提供豆腐炒蛋替代品，晚餐则为肉酱意面或鹰嘴豆红酱意面。"
-      },
-      {
-        "type": "heading",
-        "content": "二人目前的法律与服刑状态"
-      },
-      {
-        "type": "text",
-        "content": "Diddy 因 2025 年 7 月的定罪被判处 50 个月监禁，在经历监狱转移后，其预计释放日期提前至 2028 年 1 月 7 日，上诉仍在审理中。Tory Lanez 因 2022 年 12 月在 Megan Thee Stallion 枪击案中被判三项重罪，于 2023 年 8 月获刑，加州最高法院于 2026 年 11 月驳回了其另一项法律挑战，他最早将于 2029 年 9 月获得假释资格。"
-      }
-    ],
-    "category": "news",
-    "tags": [
-      "资讯"
-    ],
-    "source_type": "media",
-    "image_type": "article",
-    "title_en": "Tory Lanez & Diddy Face Different New Year’s Day Prison Menus",
-    "summary_en": "Tory Lanez's California prison plans a burger and Diddy's Pennsylvania facility has pizza and wings on its New Year's Day menu.",
-    "raw_en_blocks": [
-      {
-        "type": "text",
-        "content": "Tory Lanez has a hamburger on the New Year’s Day menu at the California prison where he’s serving a decade-long sentence. His holiday meals were revealed on December 31 in prison menus obtained by Page Six , which already disclosed Diddy’s holiday spread on December 17."
-      },
-      {
-        "type": "text",
-        "content": "California Men’s Colony in San Luis Obispo has a beef patty on a bun lined up for dinner, along with chili beans and corn chips. The prison plans to offer pudding for dessert, while lunch consists of a peanut butter and jelly sandwich with a banana and a snack."
-      },
-      {
-        "type": "text",
-        "content": "The New Year’s Day breakfast menu includes scrambled eggs, a sausage link and oatmeal, along with yogurt and a biscuit. California’s prison system allows its facilities to plan special meals for four holidays, including New Year’s Day."
-      },
-      {
-        "type": "text",
-        "content": "“CDCR can put out a recommendation, but they would rather let the institutions decide what they want to order,” according to state prison family council minutes from 2024. The three other holidays are Christmas, Thanksgiving and the Fourth of July, and each institution pays for its own special meals."
-      },
-      {
-        "type": "text",
-        "content": "Diddy’s prison, Allenwood Low in Pennsylvania, operates under the Federal Bureau of Prisons’ national menu system. The agency’s audit response says its menu “ensures standardized food service operations across its institutions and provides inmates with three nutritionally adequate meals each day.”"
-      },
-      {
-        "type": "text",
-        "content": "Diddy’s facility has eight chicken wings and cheese pizza on the holiday lunch menu, with a black bean burger among the meat-free choices. Breakfast includes tofu scramble as an alternative to eggs, while pasta with meat sauce or chickpea marinara is planned for dinner."
-      },
-      {
-        "type": "text",
-        "content": "Diddy received a 50-month sentence after his July 2025 conviction on two counts of transportation for prostitution and acquittal on sex trafficking and racketeering conspiracy charges. It’ll be his first New Year’s Day at Allenwood since his October 2026 transfer there from Fort Dix in New Jersey."
-      },
-      {
-        "type": "text",
-        "content": "His projected release date moved up to January 7, 2028 , and his appeal remains pending. Lanez was convicted in December 2022 of three felonies in the July 2020 shooting of Megan Thee Stallion and sentenced in August 2023. The California Supreme Court rejected another legal challenge from Lanez on November 24, 2026."
-      },
-      {
-        "type": "text",
-        "content": "Lanez’s current sentence makes him eligible for parole consideration starting in September 2029."
       }
     ],
     "editorial_mode": "distilled_v1"
@@ -4186,182 +4294,6 @@
       {
         "type": "text",
         "content": "Let us know your expectations for the next Travis Scott album in the comments below. Additionally, stay tuned to HNHH for the latest news and updates from around the music world."
-      }
-    ],
-    "editorial_mode": "distilled_v1"
-  },
-  {
-    "id": "https://allhiphop.com/?p=6179303",
-    "title": "Atlantic与Warner联手驳回NBA YoungBoy制作人200亿美元诉讼",
-    "url": "https://allhiphop.com/news/atlantic-warner-fight-nba-youngboy-producers-new-bid-in-20-billion-lawsuit/",
-    "source": "AllHipHop",
-    "published_at": "2026-12-30T21:00:00+00:00",
-    "summary": "各大唱片公司正试图彻底终结由制作人Yatta Beats发起的200亿美元诉讼，双方围绕版权协议效力及未成年人法律效力展开激烈交锋。",
-    "image": "https://allhiphop.com/wp-content/uploads/2026/01/NBA-YoungBoy-1200x675.jpg",
-    "content_blocks": [
-      {
-        "type": "heading",
-        "content": "诉讼核心与唱片公司的驳回动议"
-      },
-      {
-        "type": "text",
-        "content": "Yatta Beats（本名Kenyatta Harrell）于2026年9月对Atlantic Records和Warner Music Group提起200亿美元的诉讼，指控其在NBA YoungBoy 2017年的单曲《Graffiti》及其官方MV中未经合法授权使用了他的器乐及标志性制作人音效（Producer Tag）。12月28日，两家唱片公司联合反对原告在简短陈述期结束后追加辩论意见的请求，并敦促法院彻底驳回此案。"
-      },
-      {
-        "type": "heading",
-        "content": "协议有效性与年龄争议"
-      },
-      {
-        "type": "text",
-        "content": "案件的关键争议在于Yatta Beats签署制作协议时的年龄及合同效力。原告声称签约时自己未成年，且密西西比州法律将其法定成年年龄定为21岁，其监护人及涉案律师也存在授权问题。而唱片公司则指出，各方曾通过律师协商达成过包含1万美元预付款及制作人版税的修订协议，原告试图以此推翻早期合同的诉求站不住脚。"
-      }
-    ],
-    "category": "news",
-    "tags": [
-      "热点"
-    ],
-    "source_type": "media",
-    "image_type": "article",
-    "title_en": "Atlantic & Warner Fight NBA YoungBoy Producer’s New Bid In $20 Billion Lawsuit",
-    "summary_en": "Atlantic and Warner oppose Yatta Beats' request to add arguments as the NBA YoungBoy producer's $20 billion lawsuit continues.",
-    "raw_en_blocks": [
-      {
-        "type": "text",
-        "content": "Yatta Beats is facing another push from Atlantic Records and Warner Music Group to end his $20 billion lawsuit."
-      },
-      {
-        "type": "text",
-        "content": "On December 28, the labels opposed the NBA YoungBoy producer’s request to add arguments after briefing on their November 23 dismissal motion had closed."
-      },
-      {
-        "type": "text",
-        "content": "The companies’ lawyers argued in their filing: “Plaintiff’s Motion should be denied because it constitutes an impermissible attempt to supplement his Opposition after briefing has concluded.” They also argued that amending his complaint wouldn’t salvage the case."
-      },
-      {
-        "type": "text",
-        "content": "Yatta Beats, whose real name is Kenyatta Harrell, sued Atlantic and Warner on September 22, 2026."
-      },
-      {
-        "type": "text",
-        "content": "He challenged the use of his instrumental and name-identifying producer tag in YoungBoy’s 2017 single “Graffiti” and its official video. YoungBoy isn’t a defendant in the lawsuit, which seeks damages, an accounting and other relief."
-      },
-      {
-        "type": "text",
-        "content": "“Plaintiff alleges that the challenged use began when he was a minor, at 15 years of age,” the producer wrote in his complaint. He contends that neither company obtained valid consent to use his recorded voice and identity in the recording."
-      },
-      {
-        "type": "text",
-        "content": "The labels say Yatta Beats originally signed a production agreement with YoungBoy and that attorneys negotiated a replacement after he sought to void the deal in 2019."
-      },
-      {
-        "type": "text",
-        "content": "Both companies say they weren’t parties to either agreement."
-      },
-      {
-        "type": "text",
-        "content": "“The Revised Agreement also establishes a negotiated compensation structure, including a $10,000 advance and producer royalties,” the companies wrote in their dismissal memorandum."
-      },
-      {
-        "type": "text",
-        "content": "Yatta Beats challenged the validity of both agreements because of his age. He says the replacement contract was dated July 15, 2019, and a Warner payment authorization was signed August 10 while he was still 17."
-      },
-      {
-        "type": "text",
-        "content": "His complaint states that he signed the revised contract on September 28, five days after turning 18, but he argues Mississippi law treated him as a minor until 21."
-      },
-      {
-        "type": "text",
-        "content": "The producer also claims the lawyer who handled the deal didn’t have permission from his aunt, who had court-ordered temporary custody of him."
-      },
-      {
-        "type": "text",
-        "content": "“Defendants cannot rely on an assent given on a basis that the court’s order contradicts,” he wrote in his December 7 opposition ."
-      },
-      {
-        "type": "text",
-        "content": "Yatta Beats asked for permission on December 14 to raise additional arguments over the lawsuit’s filing deadline. The labels argue the impairment he says prevented him from managing his affairs began years after the conduct at issue, so it can’t extend that deadline."
-      },
-      {
-        "type": "text",
-        "content": "“The Court should deny the Supplemental Motion and dismiss the Complaint in its entirety with prejudice,” the labels’ attorneys wrote in their latest memorandum, asking to end the case permanently."
-      },
-      {
-        "type": "text",
-        "content": "The producer has asked the judge to let him revise his complaint if the court finds his claims deficient."
-      }
-    ],
-    "editorial_mode": "distilled_v1"
-  },
-  {
-    "id": "https://allhiphop.com/?p=6179430",
-    "title": "Ashanti自曝与Nelly在求婚三天后秘密完婚",
-    "url": "https://allhiphop.com/news/ashanti-nelly-three-day-engagement-christmas-eve-married/",
-    "source": "AllHipHop",
-    "published_at": "2026-12-30T20:30:00+00:00",
-    "summary": "R&B歌手Ashanti近日透露，Nelly于2023年圣诞夜向她求婚，仅仅三天后两人便低调结为夫妻。",
-    "image": "https://allhiphop.com/wp-content/uploads/2023/10/Nelly-and-Ashanti-1200x675.jpg",
-    "content_blocks": [
-      {
-        "type": "heading",
-        "content": "三天闪婚的浪漫细节"
-      },
-      {
-        "type": "text",
-        "content": "Ashanti在与环球音乐企业集团（UMe）的互动中透露，Nelly于2023年12月24日圣诞夜在家中看电视时向她求婚，当时她正穿着Nelly的T恤和男士平角裤，场面温馨而私密。求婚仅仅三天后，两人便在12月27日低调完婚，开启了这段极短的未婚妻阶段。"
-      },
-      {
-        "type": "heading",
-        "content": "复合历程与家庭生活"
-      },
-      {
-        "type": "text",
-        "content": "两人最初于2003年相识，在经历长达十年的分手后，于2021年在Fat Joe和Ja Rule的Verzuz对决活动中重新产生交集并破镜重圆。两人于2024年4月公开订婚并宣布怀孕，7月迎来了儿子的降生，目前他们的家庭生活及婚后点滴正通过真人秀节目《Nelly & Ashanti: We Belong Together》向公众展出。"
-      }
-    ],
-    "category": "news",
-    "tags": [
-      "资讯"
-    ],
-    "source_type": "media",
-    "image_type": "article",
-    "title_en": "Ashanti Reveals She Married Nelly Three Days After His Proposal",
-    "summary_en": "Ashanti revealed that Nelly proposed on Christmas Eve in 2023, three days before they quietly became husband and wife.",
-    "raw_en_blocks": [
-      {
-        "type": "text",
-        "content": "Ashanti revealed why Christmas Eve means so much to her after rapper Nelly proposed just three days before their wedding. The singer picked Christmas Eve over Christmas morning in a holiday game of “This or That?” with Universal Music Enterprises, shared on her Instagram . Nelly proposed on December 24, 2023, and the couple married on December 27."
-      },
-      {
-        "type": "text",
-        "content": "“It was a very short engagement. It was about three days,” Ashanti said in the clip. “So yeah, Christmas Eve is one of my favorites from now on.”"
-      },
-      {
-        "type": "text",
-        "content": "Their romance dates back to 2003 when they met at a Grammy Awards nominations event, where Nelly asked Ashanti for an autograph. The couple split up in 2013, then crossed paths at rappers Fat Joe and Ja Rule’s Verzuz battle eight years later. DJ City helped Nelly reconnect by passing along Ashanti’s phone number."
-      },
-      {
-        "type": "text",
-        "content": "After the breakup, Ashanti said she never expected to speak to Nelly again, much less resume their relationship. In an earlier interview , she explained that they handle disagreements differently the second time around. When they were younger, an argument could mean days of silence, but now they’re quicker to make things right and apologize."
-      },
-      {
-        "type": "text",
-        "content": "Nelly caught Ashanti completely off guard when he proposed while they were at home watching television. She was wearing Nelly’s boxers and one of his shirts when he popped the question."
-      },
-      {
-        "type": "text",
-        "content": "“It was just such a beautiful, intimate moment,” Ashanti said. “We were not dressy.” In that same interview, she recalled, “I cried. I gave him the biggest hug and kiss ever.”"
-      },
-      {
-        "type": "text",
-        "content": "The public didn’t find out about the engagement until April 2024, when Ashanti also announced her pregnancy . By the time news of their marriage surfaced in June, the couple had already been married for nearly six months."
-      },
-      {
-        "type": "text",
-        "content": "Their son arrived in July 2024, and the following year the couple began sharing their family life on Nelly & Ashanti: We Belong Together . The Peacock series returned on November 19, 2026, following them as they juggle married life, parenting and conflicting work schedules."
-      },
-      {
-        "type": "text",
-        "content": "In the new season’s sixth episode , Ashanti reunites with Nelly after weeks apart by bringing the family along on his concert trip to the Cayman Islands."
       }
     ],
     "editorial_mode": "distilled_v1"
