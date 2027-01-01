@@ -183,7 +183,7 @@ function getReleaseYearInfo(item) {
 
   return {
     origYear,
-    isClassic: origYear < currentYear,
+    isClassic: origYear < currentYear - 1,
     yearText,
   };
 }

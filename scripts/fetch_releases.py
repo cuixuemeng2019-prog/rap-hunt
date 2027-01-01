@@ -509,7 +509,7 @@ def _clean_hiphopa_title(raw_title: str) -> str:
 
 
 def format_release_summary(release_type: str, published_at: str, release_year: str = "") -> str:
-    """根据详情页发行年份生成卡片副标题：本年度为新发行专辑，本年度之前自动标为经典回顾，仅显示年份。"""
+    """根据详情页发行年份生成卡片副标题：近两年（本年度及上年度）为新发行专辑，更早年份自动标为经典回顾，仅显示年份。"""
     current_year = datetime.now(timezone.utc).year
     years = [int(y) for y in re.findall(r"\b(?:19|20)\d{2}\b", release_year or "")]
     if not years:
@@ -520,7 +520,7 @@ def format_release_summary(release_type: str, published_at: str, release_year: s
             years = [current_year]
 
     orig_year = min(years)
-    if orig_year < current_year:
+    if orig_year < current_year - 1:
         label = "经典回顾"
     else:
         rtype_low = (release_type or "Album").strip().lower()

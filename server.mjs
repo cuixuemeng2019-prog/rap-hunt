@@ -537,16 +537,16 @@ async function handleImageProxy(req, res, reqUrl) {
 let releasesIndexCache = { etag: '', list: [], liteList: [], byId: new Map(), newTotal: 0, classicTotal: 0 };
 
 function isReleaseClassicItem(item) {
-  const curYear = new Date().getFullYear();
+  const minNewYear = new Date().getFullYear() - 1;
   const rawYear = String((item?.release_details && item.release_details.year) || '').trim();
   const years = rawYear.match(/\b(19|20)\d{2}\b/g);
   if (years && years.length) {
     const earliest = Math.min(...years.map(Number));
-    return earliest < curYear;
+    return earliest < minNewYear;
   }
   const pub = String(item?.published_at || '');
   const m = pub.match(/^(19|20)\d{2}/);
-  if (m) return Number(m[0]) < curYear;
+  if (m) return Number(m[0]) < minNewYear;
   return false;
 }
 
