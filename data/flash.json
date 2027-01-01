@@ -1,5 +1,543 @@
 [
   {
+    "id": "https://x.com/ComplexMusic/status/2138875180982407239",
+    "title": "新的一年，新的音乐……希望如此",
+    "url": "https://x.com/ComplexMusic/status/2138875180982407239",
+    "source": "@ComplexMusic",
+    "source_type": "x",
+    "published_at": "2027-01-01T05:49:16+00:00",
+    "summary": "新的一年带来新音乐的期望。粉丝们热议如果能保证哪位艺人在2027年发专辑会选谁。",
+    "image": "https://pbs.twimg.com/media/Ha7PmB-aAAE9ZXQ.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "新的一年，新的音乐……希望如此。😭",
+        "content_en": "New year, new music... hopefully. 😭"
+      },
+      {
+        "type": "text",
+        "content": "如果你能保证有一位艺人在2027年发行专辑，你会选择谁？",
+        "content_en": "If you could guarantee ONE artist drops an album in 2027, who are you picking?"
+      },
+      {
+        "type": "text",
+        "content": "(📸: GETTY)"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7PmB-aAAE9ZXQ.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7PmB8bYAA5470.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7PmB6bwAAXnlD.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7PmB7a0AAE_4l.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7PmB2bYAALcfu.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7PmCKbsAAvTin.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7PmCKaMAAoSQk.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7PmCIaIAAoOMi.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7PmCNbgAA8JDn.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7PpAEbwAE3jpx.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Complex Music",
+    "likes": 3,
+    "retweets": 4,
+    "replies": 1,
+    "engagement": 11,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
+    "title_en": "New year, new music... hopefully.",
+    "summary_en": "New year, new music... hopefully. 😭 If you could guarantee ONE artist drops an album in 2027, who are you picking? (📸: GETTY)"
+  },
+  {
+    "id": "https://x.com/ComplexMusic/status/2138871063861940370",
+    "title": "Alicia Keys将正式主持2027年格莱美颁奖典礼",
+    "url": "https://x.com/ComplexMusic/status/2138871063861940370",
+    "source": "@ComplexMusic",
+    "source_type": "x",
+    "published_at": "2027-01-01T05:32:54+00:00",
+    "summary": "Alicia Keys将担任2027年格莱美颁奖典礼的主持人。这是她继2019年和2020年后第三次主持该颁奖礼。",
+    "image": "https://pbs.twimg.com/media/Ha7L4tcasAAMaoc.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Alicia Keys将正式主持2027年格莱美颁奖典礼。🏆",
+        "content_en": "Alicia Keys will officially host the 2027 Grammy Awards. 🏆"
+      },
+      {
+        "type": "text",
+        "content": "这是她继2019年和2020年主持该典礼之后，第三次担任主持人。",
+        "content_en": "This marks her third time hosting the ceremony, following her appearances in 2019 and 2020."
+      },
+      {
+        "type": "text",
+        "content": "(📸: GETTY)"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7L4tcasAAMaoc.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Complex Music",
+    "likes": 30,
+    "retweets": 5,
+    "replies": 0,
+    "engagement": 40,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
+    "title_en": "Alicia Keys will officially host the 2027 Grammy Awards.",
+    "summary_en": "Alicia Keys will officially host the 2027 Grammy Awards. 🏆 This marks her third time hosting the ceremony, following her appearances in 2019 and 2020. (📸: GETTY)"
+  },
+  {
+    "id": "https://x.com/HipHopDX/status/2138870167480181127",
+    "title": "Wale称从未见过J. Cole在巡演大巴旁发那么大火",
+    "url": "https://x.com/HipHopDX/status/2138870167480181127",
+    "source": "@HipHopDX",
+    "source_type": "x",
+    "published_at": "2027-01-01T05:29:20+00:00",
+    "summary": "Wale回忆起某天晚上在巡演大巴旁看到J. Cole大发雷霆的场景，并探讨J. Cole是否是说唱界最淡定的说唱歌手。",
+    "image": "https://pbs.twimg.com/media/Ha7LFQ_WoAARB_K.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Wale表示，他从来没见过J. Cole像那天晚上在巡演大巴旁那样生气。⁣ ⁣ “直到今天，我也没见过他发那么大火。真的非常生气。”⁣ ⁣ J. Cole是说唱界最淡定的说唱歌手吗？",
+        "content_en": "Wale says he’d never seen J. Cole as mad as he was that night by the tour bus.⁣ ⁣ “To this day, like, I’ve never seen him that mad. Like, he was really mad.”⁣ ⁣ Is J. Cole the most laid-back rapper in hip-hop?"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7LFQ_WoAARB_K.jpg",
+        "alt": "@HipHopDX 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "HipHopDX",
+    "likes": 14,
+    "retweets": 4,
+    "replies": 0,
+    "engagement": 22,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2001016756895207428/5mV7HeBB_200x200.jpg",
+    "title_en": "Wale says he’d never seen J. Cole as mad as he was that night by the tour bus.",
+    "summary_en": "Wale says he’d never seen J. Cole as mad as he was that night by the tour bus.⁣ ⁣ “To this day, like, I’ve never seen him that mad. Like, he was really mad.”⁣ ⁣ Is J. Cole the most laid-back rapper in hip-hop?"
+  },
+  {
+    "id": "https://x.com/Kurrco/status/2138870161687941237",
+    "title": "\"2k27 WE FEAST\" — Travis Scott 🚨",
+    "url": "https://x.com/Kurrco/status/2138870161687941237",
+    "source": "@Kurrco",
+    "source_type": "x",
+    "published_at": "2027-01-01T05:29:19+00:00",
+    "summary": "Travis Scott发布最新动态“2k27 WE FEAST”。",
+    "image": "https://pbs.twimg.com/media/Ha7LEjTXkAAmFR9.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "\"2k27 WE FEAST\" — Travis Scott 🚨"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7LEjTXkAAmFR9.jpg?name=orig",
+        "alt": "@Kurrco 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Kurrco",
+    "likes": 764,
+    "retweets": 28,
+    "replies": 32,
+    "engagement": 820,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
+    "summary_en": "\"2k27 WE FEAST\" — Travis Scott 🚨"
+  },
+  {
+    "id": "https://x.com/chartdata/status/2138867829612884027",
+    "title": "4年前的今天The Weeknd的《Blinding Lights》登顶Spotify历史播放量榜首",
+    "url": "https://x.com/chartdata/status/2138867829612884027",
+    "source": "@chartdata",
+    "source_type": "x",
+    "published_at": "2027-01-01T05:20:03+00:00",
+    "summary": "4年前的今天，The Weeknd的热门歌曲《Blinding Lights》超越Ed Sheeran的《Shape of You》，成为Spotify历史上播放量第一的歌曲。",
+    "image": "https://pbs.twimg.com/media/Ha7I9N-XIAAuUnL.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "4年前的今天，@theweeknd的《Blinding Lights》成为了Spotify历史上播放量第一的歌曲。",
+        "content_en": "4 years ago today, @theweeknd's \"Blinding Lights\" became the #1 most streamed song in Spotify history."
+      },
+      {
+        "type": "text",
+        "content": "它超越了@edsheeran的《Shape of You》。",
+        "content_en": "It surpassed @edsheeran's \"Shape of You\"."
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7I9N-XIAAuUnL.jpg?name=orig",
+        "alt": "@chartdata 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7I9OuXUAAkwnJ.jpg?name=orig",
+        "alt": "@chartdata 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "chart data",
+    "likes": 212,
+    "retweets": 22,
+    "replies": 2,
+    "engagement": 256,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
+    "title_en": "4 years ago today, @theweeknd's \"Blinding Lights\" became the #1 most streamed song in Spotif...",
+    "summary_en": "4 years ago today, @theweeknd's \"Blinding Lights\" became the #1 most streamed song in Spotify history. It surpassed @edsheeran's \"Shape of You\"."
+  },
+  {
+    "id": "https://x.com/RollingStone/status/2138867816099107269",
+    "title": "Alicia Keys 将回归主持 2027 年格莱美颁奖典礼",
+    "url": "https://x.com/RollingStone/status/2138867816099107269",
+    "source": "@RollingStone",
+    "source_type": "x",
+    "published_at": "2027-01-01T05:20:00+00:00",
+    "summary": "Alicia Keys 在跨年晚会上透露，她将在 2027 年回归并担任格莱美颁奖典礼的主持人。",
+    "image": null,
+    "image_type": "none",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Alicia Keys 在 Dick Clark’s Rockin’ New Year’s Eve With Ryan Seacrest 2027 节目中透露，她将回归担任 2027 年格莱美颁奖典礼的主持人。",
+        "content_en": "Alicia Keys revealed during Dick Clark’s Rockin’ New Year’s Eve With Ryan Seacrest 2027 that she will return to the role of Grammy Awards host in 2027."
+      },
+      {
+        "type": "text",
+        "content": "Details ↓ https://www.rollingstone.com/music/music-news/alicia-keys-2027-grammys-host-1235685964/"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Rolling Stone",
+    "likes": 15,
+    "retweets": 2,
+    "replies": 1,
+    "engagement": 19,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
+    "title_en": "Alicia Keys revealed during Dick Clark’s Rockin’ New Year’s Eve With Ryan Seacrest 2027 that...",
+    "summary_en": "Alicia Keys revealed during Dick Clark’s Rockin’ New Year’s Eve With Ryan Seacrest 2027 that she will return to the role of Grammy Awards host in 2027. Details ↓ https://www.rollingstone.com/music/music-news/alicia-keys-"
+  },
+  {
+    "id": "https://x.com/ComplexMusic/status/2138867163851276318",
+    "title": "Nettspend 与 OsamaSon 未能在午夜发布 'NXO'",
+    "url": "https://x.com/ComplexMusic/status/2138867163851276318",
+    "source": "@ComplexMusic",
+    "source_type": "x",
+    "published_at": "2027-01-01T05:17:24+00:00",
+    "summary": "Nettspend 和 OsamaSon 并没有像预期那样在午夜发布 collab 单曲/专辑 'NXO'。",
+    "image": "https://pbs.twimg.com/media/Ha7ITgtaMAAxYdq.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Nettspend 和 OsamaSon 并没有在午夜发布 'NXO'。😔",
+        "content_en": "Nettspend and OsamaSon did NOT release 'NXO' at midnight. 😔"
+      },
+      {
+        "type": "text",
+        "content": "(📸: GETTY)"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7ITgtaMAAxYdq.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Complex Music",
+    "likes": 12,
+    "retweets": 1,
+    "replies": 0,
+    "engagement": 14,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
+    "title_en": "Nettspend and OsamaSon did NOT release 'NXO' at midnight. 😔 (📸: GETTY)",
+    "summary_en": "Nettspend and OsamaSon did NOT release 'NXO' at midnight. 😔 (📸: GETTY)"
+  },
+  {
+    "id": "https://x.com/ComplexMusic/status/2138866731263332855",
+    "title": "Ice Spice 在日本庆祝她的 27 岁生日",
+    "url": "https://x.com/ComplexMusic/status/2138866731263332855",
+    "source": "@ComplexMusic",
+    "source_type": "x",
+    "published_at": "2027-01-01T05:15:41+00:00",
+    "summary": "知名说唱歌手 Ice Spice 目前身处日本，正在当地庆祝她的 27 岁生日。",
+    "image": "https://pbs.twimg.com/media/Ha7H5qUaMAA1OvK.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Ice Spice 在日本庆祝她的 27 岁生日 🇯🇵❤️",
+        "content_en": "Ice Spice celebrating her 27th birthday in Japan 🇯🇵❤️"
+      },
+      {
+        "type": "text",
+        "content": "(📸: @icespice)"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7H5qUaMAA1OvK.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7H5qYb0AE7nxP.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7H5qbakAAbA_D.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7H5qYbEAAJ6tZ.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Complex Music",
+    "likes": 39,
+    "retweets": 2,
+    "replies": 0,
+    "engagement": 43,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
+    "title_en": "Ice Spice celebrating her 27th birthday in Japan 🇯🇵❤️ (📸: @icespice)",
+    "summary_en": "Ice Spice celebrating her 27th birthday in Japan 🇯🇵❤️ (📸: @icespice)"
+  },
+  {
+    "id": "https://x.com/Kurrco/status/2138864439063376354",
+    "title": "今天是 Playboi Carti 与 Travis Scott 合作曲目 'BACKR00MS' 发布三周年纪念日",
+    "url": "https://x.com/Kurrco/status/2138864439063376354",
+    "source": "@Kurrco",
+    "source_type": "x",
+    "published_at": "2027-01-01T05:06:35+00:00",
+    "summary": "回顾三年前的今天，Playboi Carti 与 Travis Scott 合作推出了热门单曲 'BACKR00MS'。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/1901382487479033856/img/Aol9G09a3dPytaoE.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "三年前的今天...",
+        "content_en": "3 years ago today..."
+      },
+      {
+        "type": "text",
+        "content": "Playboi Carti & Travis Scott — BACKR00MS"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/1901382487479033856/img/Aol9G09a3dPytaoE.jpg",
+        "alt": "@Kurrco 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Kurrco",
+    "likes": 1043,
+    "retweets": 105,
+    "replies": 18,
+    "engagement": 1253,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
+    "title_en": "3 years ago today... Playboi Carti & Travis Scott — BACKR00MS",
+    "summary_en": "3 years ago today... Playboi Carti & Travis Scott — BACKR00MS"
+  },
+  {
+    "id": "https://x.com/ComplexMusic/status/2138863216881197433",
+    "title": "祝独一无二的 Ice Spice 生日快乐",
+    "url": "https://x.com/ComplexMusic/status/2138863216881197433",
+    "source": "@ComplexMusic",
+    "source_type": "x",
+    "published_at": "2027-01-01T05:01:43+00:00",
+    "summary": "来自布朗克斯的说唱歌手 Ice Spice 于今天迎来了她的 27 岁生日。",
+    "image": "https://pbs.twimg.com/media/Ha7Eh9wbcAA4lnN.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "祝独一无二的 Ice Spice 生日快乐 🧡",
+        "content_en": "Happy Birthday to the one and only, Ice Spice 🧡"
+      },
+      {
+        "type": "text",
+        "content": "这位来自布朗克斯的说唱歌手今天迎来了 27 岁生日。",
+        "content_en": "The Bronx rapper turns 27 today."
+      },
+      {
+        "type": "text",
+        "content": "(📸: GETTY)"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7Eh9wbcAA4lnN.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7Eh9yaAAA4Wtx.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7Ej8yb0AEKEKd.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha7ElIwakAALkGY.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Complex Music",
+    "likes": 39,
+    "retweets": 5,
+    "replies": 0,
+    "engagement": 49,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
+    "title_en": "Happy Birthday to the one and only, Ice Spice 🧡 The Bronx rapper turns 27 today. (📸: GETTY)",
+    "summary_en": "Happy Birthday to the one and only, Ice Spice 🧡 The Bronx rapper turns 27 today. (📸: GETTY)"
+  },
+  {
+    "id": "https://x.com/ComplexMusic/status/2138863287534047656",
+    "title": "新年快乐",
+    "url": "https://x.com/ComplexMusic/status/2138863287534047656",
+    "source": "@ComplexMusic",
+    "source_type": "x",
+    "published_at": "2027-01-01T05:02:00+00:00",
+    "summary": "艺术家在午夜过后发送了新年祝福。",
+    "image": "https://pbs.twimg.com/media/Ha6OvnRXIAAVzOQ.jpg?name=orig",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "12:02… 新年快乐 🥪",
+        "content_en": "12:02… happy new year 🥪"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha6OvnRXIAAVzOQ.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/media/Ha6OvnOXoAACOTr.jpg?name=orig",
+        "alt": "@ComplexMusic 推文配图",
+        "media_kind": "photo"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Complex Music",
+    "likes": 46,
+    "retweets": 4,
+    "replies": 0,
+    "engagement": 54,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
+    "title_en": "12:02… happy new year 🥪",
+    "summary_en": "12:02… happy new year 🥪"
+  },
+  {
     "id": "https://x.com/rapalert6/status/2138862799401226641",
     "title": "新年快乐！祝大家 2027 年美好且繁荣！🥂",
     "url": "https://x.com/rapalert6/status/2138862799401226641",
@@ -27,10 +565,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 1,
-    "retweets": 1,
+    "likes": 34,
+    "retweets": 4,
     "replies": 0,
-    "engagement": 3,
+    "engagement": 42,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Happy New Year! Wishing everyone a wonderful and prosperous 2027! 🥂",
     "summary_en": "Happy New Year! Wishing everyone a wonderful and prosperous 2027! 🥂"
@@ -57,10 +595,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 4,
-    "retweets": 3,
-    "replies": 0,
-    "engagement": 10,
+    "likes": 171,
+    "retweets": 51,
+    "replies": 5,
+    "engagement": 273,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "🎉 HAPPY NEW YEAR!!! 🎉",
     "summary_en": "🎉 HAPPY NEW YEAR!!! 🎉"
@@ -87,10 +625,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 9,
-    "retweets": 1,
-    "replies": 1,
-    "engagement": 11,
+    "likes": 214,
+    "retweets": 10,
+    "replies": 90,
+    "engagement": 234,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "What’s the first song you’re playing in 2027? 🎉",
     "summary_en": "What’s the first song you’re playing in 2027? 🎉"
@@ -129,10 +667,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 120,
-    "retweets": 24,
-    "replies": 11,
-    "engagement": 168,
+    "likes": 2974,
+    "retweets": 386,
+    "replies": 78,
+    "engagement": 3746,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "YouTube will once again count for the Billboard charts starting today.",
     "summary_en": "YouTube will once again count for the Billboard charts starting today."
@@ -171,10 +709,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 112,
-    "retweets": 12,
-    "replies": 7,
-    "engagement": 136,
+    "likes": 385,
+    "retweets": 36,
+    "replies": 8,
+    "engagement": 457,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "JADE and Lara Raj's \"Angel of My Dreams 222\" earned its biggest streaming day of all-time on...",
     "summary_en": "JADE and Lara Raj's \"Angel of My Dreams 222\" earned its biggest streaming day of all-time on Spotify on December 30, with over 915K streams (@jadethirlwall)."
@@ -207,10 +745,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 40,
-    "retweets": 4,
-    "replies": 7,
-    "engagement": 48,
+    "likes": 186,
+    "retweets": 14,
+    "replies": 25,
+    "engagement": 214,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Lil Durk’s baby mama Travonna says she’s single and wants to link with Blueface, but he has...",
     "summary_en": "Lil Durk’s baby mama Travonna says she’s single and wants to link with Blueface, but he has to be respectful: “I’m ready to get rich” 👀"
@@ -247,10 +785,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 33,
-    "retweets": 3,
-    "replies": 2,
-    "engagement": 39,
+    "likes": 329,
+    "retweets": 30,
+    "replies": 3,
+    "engagement": 389,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Drake officially ends 2026 with the most streams earned by a rapper in a single calendar yea...",
     "summary_en": "Drake officially ends 2026 with the most streams earned by a rapper in a single calendar year in Spotify history. 🦉 (📸: GETTY)"
@@ -283,10 +821,10 @@
       "X快讯"
     ],
     "author_name": "HipHopDX",
-    "likes": 0,
+    "likes": 1,
     "retweets": 0,
     "replies": 1,
-    "engagement": 0,
+    "engagement": 1,
     "author_avatar": "https://pbs.twimg.com/profile_images/2001016756895207428/5mV7HeBB_200x200.jpg",
     "title_en": "DDG says KSI reminds him of a more established version of himself.",
     "summary_en": "DDG says KSI reminds him of a more established version of himself.⁣ ⁣ “KSI reminds me of a more established version of me.”⁣ ⁣ Who made the best jump from YouTube to rap?"
@@ -359,10 +897,10 @@
       "X快讯"
     ],
     "author_name": "Complex Music",
-    "likes": 4,
-    "retweets": 0,
-    "replies": 0,
-    "engagement": 4,
+    "likes": 32,
+    "retweets": 4,
+    "replies": 1,
+    "engagement": 40,
     "author_avatar": "https://pbs.twimg.com/profile_images/1610787437193707522/bTALQN_Z_200x200.jpg",
     "title_en": "Only SEVEN rap albums went No. 1 on the Billboard 200 in 2026. 👀 (📸: GETTY)",
     "summary_en": "Only SEVEN rap albums went No. 1 on the Billboard 200 in 2026. 👀 (📸: GETTY)"
@@ -453,10 +991,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 1521,
-    "retweets": 83,
-    "replies": 72,
-    "engagement": 1687,
+    "likes": 1663,
+    "retweets": 93,
+    "replies": 74,
+    "engagement": 1849,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "Tyler, The Creator calls out “smear campaigns” against him in 2026 👀 “shout out to the smeer...",
     "summary_en": "Tyler, The Creator calls out “smear campaigns” against him in 2026 👀 “shout out to the smeer campaigns this year something new every other month with these bots … thank you for all the support this year.”"
@@ -501,10 +1039,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 4,
+    "likes": 5,
     "retweets": 2,
     "replies": 0,
-    "engagement": 8,
+    "engagement": 9,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Swizz Beatz DJ’ing with his son in Aspen 🔥",
     "summary_en": "Swizz Beatz DJ’ing with his son in Aspen 🔥"
@@ -578,10 +1116,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 1439,
-    "retweets": 223,
-    "replies": 10,
-    "engagement": 1885,
+    "likes": 1832,
+    "retweets": 270,
+    "replies": 17,
+    "engagement": 2372,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Today in 2005, @MariahCarey's \"Don't Forget About Us\" reached #1 on the Hot 100.",
     "summary_en": "Today in 2005, @MariahCarey's \"Don't Forget About Us\" reached #1 on the Hot 100. It became Mariah's 17th #1, tying her with Elvis Presley for the most #1's among soloists in overall Billboard history (she now holds the r"
@@ -620,10 +1158,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 1,
+    "likes": 4,
     "retweets": 1,
     "replies": 0,
-    "engagement": 3,
+    "engagement": 6,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Sexyy Red brings in 2027 in the Bahamas with her friends",
     "summary_en": "Sexyy Red brings in 2027 in the Bahamas with her friends"
@@ -702,10 +1240,10 @@
       "X快讯"
     ],
     "author_name": "2Cool2Blog",
-    "likes": 21,
+    "likes": 28,
     "retweets": 1,
     "replies": 1,
-    "engagement": 23,
+    "engagement": 30,
     "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
     "title_en": "Offset brings in 2027 with Kanye West in Abu Dhabi",
     "summary_en": "Offset brings in 2027 with Kanye West in Abu Dhabi"
@@ -774,10 +1312,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 384,
-    "retweets": 19,
-    "replies": 18,
-    "engagement": 422,
+    "likes": 458,
+    "retweets": 20,
+    "replies": 23,
+    "engagement": 498,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Boosie puts his custom yellow Cadillac Escalade up for sale for $44,000 just hours before 20...",
     "summary_en": "Boosie puts his custom yellow Cadillac Escalade up for sale for $44,000 just hours before 2027 👀"
@@ -893,10 +1431,10 @@
       "X快讯"
     ],
     "author_name": "Rap-Up",
-    "likes": 84,
-    "retweets": 16,
-    "replies": 3,
-    "engagement": 116,
+    "likes": 104,
+    "retweets": 21,
+    "replies": 4,
+    "engagement": 146,
     "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
     "title_en": "Ciara & Russell Wilson welcome baby No.",
     "summary_en": "Ciara & Russell Wilson welcome baby No. 5 on New Year's Eve 🤍 \"The sweetest way to end the year.\""
@@ -944,10 +1482,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 1748,
-    "retweets": 105,
-    "replies": 179,
-    "engagement": 1958,
+    "likes": 1904,
+    "retweets": 114,
+    "replies": 184,
+    "engagement": 2132,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "LIL BABY ALBUM 🚨 DOMINIQUE 💿 DROPPING 2027.",
     "summary_en": "LIL BABY ALBUM 🚨 DOMINIQUE 💿 DROPPING 2027."
@@ -985,10 +1523,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 31,
+    "likes": 34,
     "retweets": 2,
     "replies": 3,
-    "engagement": 35,
+    "engagement": 38,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "A fan's mom falls in love with Playboi Carti‼️😍 Watch the full episode of Generation Gap on...",
     "summary_en": "A fan's mom falls in love with Playboi Carti‼️😍 Watch the full episode of Generation Gap on our YouTube: https://youtu.be/EJMGNGwiDGY 👀"
@@ -1030,52 +1568,6 @@
     "summary_en": "Pz & Ye in Abu Dahbi for New Years Eve 🤩"
   },
   {
-    "id": "https://x.com/Kurrco/status/2138774603166269591",
-    "title": "NINE VICIOUS 的新单曲 CRACKER 音乐录影带现已发布",
-    "url": "https://x.com/Kurrco/status/2138774603166269591",
-    "source": "@Kurrco",
-    "source_type": "x",
-    "published_at": "2026-12-31T23:09:36+00:00",
-    "summary": "NINE VICIOUS 带来全新视觉单曲 CRACKER，MV 现已火热上线。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2138773585032343553/img/lxGnhK19IuGqNI5S.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "九号恶棍",
-        "content_en": "NINE VICIOUS"
-      },
-      {
-        "type": "text",
-        "content": "CRACKER (音乐录影带)",
-        "content_en": "CRACKER (MUSIC VIDEO)"
-      },
-      {
-        "type": "text",
-        "content": "现已上线 🚨",
-        "content_en": "OUT NOW 🚨"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2138773585032343553/img/lxGnhK19IuGqNI5S.jpg",
-        "alt": "@Kurrco 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Kurrco",
-    "likes": 4667,
-    "retweets": 234,
-    "replies": 179,
-    "engagement": 5135,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
-    "title_en": "NINE VICIOUS CRACKER (MUSIC VIDEO) OUT NOW 🚨",
-    "summary_en": "NINE VICIOUS CRACKER (MUSIC VIDEO) OUT NOW 🚨"
-  },
-  {
     "id": "https://x.com/mymixtapez/status/2138795984272658616",
     "title": "Nick Cannon 前财务经理被指控盗用超 220 万美元",
     "url": "https://x.com/mymixtapez/status/2138795984272658616",
@@ -1103,10 +1595,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 57,
+    "likes": 61,
     "retweets": 6,
     "replies": 4,
-    "engagement": 69,
+    "engagement": 73,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Nick Cannon’s former money manager accused of stealing over $2.",
     "summary_en": "Nick Cannon’s former money manager accused of stealing over $2.2 million from his bank accounts and spending it on himself 😳"
@@ -1214,10 +1706,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 799,
-    "retweets": 68,
+    "likes": 858,
+    "retweets": 72,
     "replies": 4,
-    "engagement": 935,
+    "engagement": 1002,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Kehlani shot by the legendary Markus Klinko.",
     "summary_en": "Kehlani shot by the legendary Markus Klinko."
@@ -1358,13 +1850,59 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 396,
-    "retweets": 57,
-    "replies": 25,
-    "engagement": 510,
+    "likes": 420,
+    "retweets": 60,
+    "replies": 27,
+    "engagement": 540,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Baltimore rapper MG BabyK has reportedly lost his life at just 18 years old following a shoo...",
     "summary_en": "Baltimore rapper MG BabyK has reportedly lost his life at just 18 years old following a shooting in his hometown, which police believe was targeted 💔🕊"
+  },
+  {
+    "id": "https://x.com/Kurrco/status/2138774603166269591",
+    "title": "NINE VICIOUS 的新单曲 CRACKER 音乐录影带现已发布",
+    "url": "https://x.com/Kurrco/status/2138774603166269591",
+    "source": "@Kurrco",
+    "source_type": "x",
+    "published_at": "2026-12-31T23:09:36+00:00",
+    "summary": "NINE VICIOUS 带来全新视觉单曲 CRACKER，MV 现已火热上线。",
+    "image": "https://pbs.twimg.com/amplify_video_thumb/2138773585032343553/img/lxGnhK19IuGqNI5S.jpg",
+    "image_type": "article",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "九号恶棍",
+        "content_en": "NINE VICIOUS"
+      },
+      {
+        "type": "text",
+        "content": "CRACKER (音乐录影带)",
+        "content_en": "CRACKER (MUSIC VIDEO)"
+      },
+      {
+        "type": "text",
+        "content": "现已上线 🚨",
+        "content_en": "OUT NOW 🚨"
+      },
+      {
+        "type": "image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2138773585032343553/img/lxGnhK19IuGqNI5S.jpg",
+        "alt": "@Kurrco 视频封面",
+        "media_kind": "video"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Kurrco",
+    "likes": 4992,
+    "retweets": 251,
+    "replies": 182,
+    "engagement": 5494,
+    "author_avatar": "https://pbs.twimg.com/profile_images/2039213047214972928/d5w3SBNJ_200x200.jpg",
+    "title_en": "NINE VICIOUS CRACKER (MUSIC VIDEO) OUT NOW 🚨",
+    "summary_en": "NINE VICIOUS CRACKER (MUSIC VIDEO) OUT NOW 🚨"
   },
   {
     "id": "https://x.com/mymixtapez/status/2138771983248900561",
@@ -1394,10 +1932,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 140,
+    "likes": 148,
     "retweets": 10,
     "replies": 11,
-    "engagement": 160,
+    "engagement": 168,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "GloRilla’s strict bond conditions revealed: She is barred from leaving Georgia without permi...",
     "summary_en": "GloRilla’s strict bond conditions revealed: She is barred from leaving Georgia without permission, prohibited from being around drugs, contacting witnesses or making threats! 👀"
@@ -1471,10 +2009,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 512,
+    "likes": 590,
     "retweets": 19,
     "replies": 4,
-    "engagement": 550,
+    "engagement": 628,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Coi Leray is ready for 2027. 🎉 \"Happy New Year. Love y'all\"",
     "summary_en": "Coi Leray is ready for 2027. 🎉 \"Happy New Year. Love y'all\""
@@ -1579,10 +2117,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 407,
-    "retweets": 23,
+    "likes": 431,
+    "retweets": 24,
     "replies": 4,
-    "engagement": 453,
+    "engagement": 479,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "Lil Baby’s BM Jayda Wayda makes a fan’s dream come true by Facetiming him while on vacation...",
     "summary_en": "Lil Baby’s BM Jayda Wayda makes a fan’s dream come true by Facetiming him while on vacation in Nigeria. 👀"
@@ -1840,10 +2378,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 176,
-    "retweets": 27,
+    "likes": 187,
+    "retweets": 30,
     "replies": 6,
-    "engagement": 230,
+    "engagement": 247,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "12 years ago today, Nipsey Hussle released his iconic project “Mailbox Money” and sold exclu...",
     "summary_en": "12 years ago today, Nipsey Hussle released his iconic project “Mailbox Money” and sold exclusive physical copies for $1,000 each. 🏁"
@@ -1876,10 +2414,10 @@
       "X快讯"
     ],
     "author_name": "HotNewHipHop",
-    "likes": 378,
-    "retweets": 47,
+    "likes": 414,
+    "retweets": 50,
     "replies": 6,
-    "engagement": 472,
+    "engagement": 514,
     "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
     "title_en": "Ye & Bianca Censori brought in the New Year in Abu Dhabi by listening to Phil Collins’ class...",
     "summary_en": "Ye & Bianca Censori brought in the New Year in Abu Dhabi by listening to Phil Collins’ classic track “In The Air Tonight” 🎉🔥"
@@ -1906,10 +2444,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 82,
-    "retweets": 10,
-    "replies": 57,
-    "engagement": 102,
+    "likes": 84,
+    "retweets": 11,
+    "replies": 60,
+    "engagement": 106,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Rap’s MVP of 2026 was ___________.",
     "summary_en": "Rap’s MVP of 2026 was ___________."
@@ -1936,10 +2474,10 @@
       "X快讯"
     ],
     "author_name": "My Mixtapez",
-    "likes": 14,
+    "likes": 15,
     "retweets": 3,
     "replies": 4,
-    "engagement": 20,
+    "engagement": 21,
     "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
     "title_en": "35 years ago today, the Juice soundtrack dropped on New Year's Eve 1991.",
     "summary_en": "35 years ago today, the Juice soundtrack dropped on New Year's Eve 1991. Here's why it's still one of the hardest rap soundtracks ever 🧵 (1/5)"
@@ -2014,10 +2552,10 @@
       "X快讯"
     ],
     "author_name": "OnThinIce",
-    "likes": 198,
+    "likes": 201,
     "retweets": 15,
     "replies": 1,
-    "engagement": 228,
+    "engagement": 231,
     "author_avatar": "https://pbs.twimg.com/profile_images/1833862543632138240/HFwoXP1U_200x200.jpg",
     "title_en": "Ye & Pz’ (2026)",
     "summary_en": "Ye & Pz’ (2026)"
@@ -2061,10 +2599,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 692,
-    "retweets": 95,
+    "likes": 721,
+    "retweets": 99,
     "replies": 11,
-    "engagement": 882,
+    "engagement": 919,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Drake swept three major categories on Billboard’s 2026 year-end R&B/Hip-Hop charts‼️🤯 ▪️#1 A...",
     "summary_en": "Drake swept three major categories on Billboard’s 2026 year-end R&B/Hip-Hop charts‼️🤯 ▪️#1 Artist — Drake ▪️#1 Album — ‘ICEMAN’ ▪️#1 Song — ‘Janice STFU’"
@@ -2095,10 +2633,10 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 5298,
-    "retweets": 1334,
-    "replies": 72,
-    "engagement": 7966,
+    "likes": 5623,
+    "retweets": 1411,
+    "replies": 73,
+    "engagement": 8445,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Most streamed 2026 songs on Spotify: #1 SWIM #2 Risk It All #3 the cure #4 hate that i made...",
     "summary_en": "Most streamed 2026 songs on Spotify: #1 SWIM #2 Risk It All #3 the cure #4 hate that i made you love me #5 I Just Might #6 drop dead #7 BbY WOW #8 Dracula (Remix) #9 Dai Dai #10 stupid song"
@@ -2182,10 +2720,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 1509,
-    "retweets": 83,
+    "likes": 1540,
+    "retweets": 89,
     "replies": 12,
-    "engagement": 1675,
+    "engagement": 1718,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "SZA 🚨 DIAMOND BOY (DTM) 🎥 MUSIC VIDEO — OUT NOW.",
     "summary_en": "SZA 🚨 DIAMOND BOY (DTM) 🎥 MUSIC VIDEO — OUT NOW."
@@ -2265,10 +2803,10 @@
       "X快讯"
     ],
     "author_name": "Red Media",
-    "likes": 436,
-    "retweets": 47,
+    "likes": 470,
+    "retweets": 52,
     "replies": 6,
-    "engagement": 530,
+    "engagement": 574,
     "author_avatar": "https://pbs.twimg.com/profile_images/1947670072841080832/avS6WdXE_200x200.jpg",
     "title_en": "Cardi B earned the highest-grossing tour leg by a female rapper in 2026 from 35 sold-out shows.",
     "summary_en": "Cardi B earned the highest-grossing tour leg by a female rapper in 2026 from 35 sold-out shows. She proved her doubters wrong after many said she couldn't pull it off. 🔥"
@@ -2300,13 +2838,47 @@
       "X快讯"
     ],
     "author_name": "chart data",
-    "likes": 10357,
-    "retweets": 2990,
-    "replies": 88,
-    "engagement": 16337,
+    "likes": 10895,
+    "retweets": 3131,
+    "replies": 92,
+    "engagement": 17157,
     "author_avatar": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_200x200.jpg",
     "title_en": "Most streamed song by release year on Spotify: 2015: The Night We Met 2016: Starboy 2017: Sh...",
     "summary_en": "Most streamed song by release year on Spotify: 2015: The Night We Met 2016: Starboy 2017: Shape of You 2018: Sunflower 2019: Blinding Lights 2020: Heat Waves 2021: Stay 2022: As It Was 2023: Seven 2024: Die With A Smile "
+  },
+  {
+    "id": "https://x.com/RollingStone/status/2138724852861468909",
+    "title": "Pete Townshend 宣布 The Who 将推出新专辑以庆祝新年",
+    "url": "https://x.com/RollingStone/status/2138724852861468909",
+    "source": "@RollingStone",
+    "source_type": "x",
+    "published_at": "2026-12-31T19:51:55+00:00",
+    "summary": "Pete Townshend 在新年之际官宣 The Who 即将发行全新专辑。",
+    "image": null,
+    "image_type": "none",
+    "content_blocks": [
+      {
+        "type": "text",
+        "content": "Pete Townshend 宣布 The Who 将推出全新专辑，以此庆祝新年的到来。",
+        "content_en": "Pete Townshend is celebrating the new year with the announcement of a new album from the Who."
+      },
+      {
+        "type": "text",
+        "content": "Details ↓ https://www.rollingstone.com/music/music-news/the-who-new-album-2027-pete-townshend-1235685908/"
+      }
+    ],
+    "category": "flash",
+    "tags": [
+      "X快讯"
+    ],
+    "author_name": "Rolling Stone",
+    "likes": 296,
+    "retweets": 70,
+    "replies": 9,
+    "engagement": 436,
+    "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
+    "title_en": "Pete Townshend is celebrating the new year with the announcement of a new album from the Who.",
+    "summary_en": "Pete Townshend is celebrating the new year with the announcement of a new album from the Who. Details ↓ https://www.rollingstone.com/music/music-news/the-who-new-album-2027-pete-townshend-1235685908/"
   },
   {
     "id": "https://x.com/chartdata/status/2138724130187014294",
@@ -2345,40 +2917,6 @@
     "summary_en": "BTS’ 'ARIRANG' officially ends 2026 as the #1 most streamed album released this year on Spotify."
   },
   {
-    "id": "https://x.com/RollingStone/status/2138724852861468909",
-    "title": "Pete Townshend 宣布 The Who 将推出新专辑以庆祝新年",
-    "url": "https://x.com/RollingStone/status/2138724852861468909",
-    "source": "@RollingStone",
-    "source_type": "x",
-    "published_at": "2026-12-31T19:51:55+00:00",
-    "summary": "Pete Townshend 在新年之际官宣 The Who 即将发行全新专辑。",
-    "image": null,
-    "image_type": "none",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Pete Townshend 宣布 The Who 将推出全新专辑，以此庆祝新年的到来。",
-        "content_en": "Pete Townshend is celebrating the new year with the announcement of a new album from the Who."
-      },
-      {
-        "type": "text",
-        "content": "Details ↓ https://www.rollingstone.com/music/music-news/the-who-new-album-2027-pete-townshend-1235685908/"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Rolling Stone",
-    "likes": 276,
-    "retweets": 65,
-    "replies": 9,
-    "engagement": 406,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
-    "title_en": "Pete Townshend is celebrating the new year with the announcement of a new album from the Who.",
-    "summary_en": "Pete Townshend is celebrating the new year with the announcement of a new album from the Who. Details ↓ https://www.rollingstone.com/music/music-news/the-who-new-album-2027-pete-townshend-1235685908/"
-  },
-  {
     "id": "https://x.com/pitchfork/status/2138722292352110874",
     "title": "SZA 在 2026 年底前携两支全新音乐录影带回归",
     "url": "https://x.com/pitchfork/status/2138722292352110874",
@@ -2400,10 +2938,10 @@
       "X快讯"
     ],
     "author_name": "Pitchfork",
-    "likes": 39,
+    "likes": 40,
     "retweets": 5,
     "replies": 5,
-    "engagement": 49,
+    "engagement": 50,
     "author_avatar": "https://pbs.twimg.com/profile_images/1605611024236822528/Gc7Tp50B_200x200.jpg",
     "title_en": "SZA is back with two new music videos before 2026 ends https://pitchfork.",
     "summary_en": "SZA is back with two new music videos before 2026 ends https://pitchfork.com/story/watch-sza-bug-out-in-aerobics-class-in-new-scorsese-baby-daddy-video/?utm_source=twitter&utm_medium=social&utm_campaign=dhtwitter&utm_con"
@@ -2472,10 +3010,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 542,
-    "retweets": 64,
-    "replies": 1,
-    "engagement": 670,
+    "likes": 591,
+    "retweets": 70,
+    "replies": 2,
+    "engagement": 731,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Happy New Years Eve‼️🎊",
     "summary_en": "Happy New Years Eve‼️🎊"
@@ -2555,10 +3093,10 @@
       "X快讯"
     ],
     "author_name": "Rap Alert",
-    "likes": 468,
-    "retweets": 72,
-    "replies": 7,
-    "engagement": 612,
+    "likes": 515,
+    "retweets": 81,
+    "replies": 8,
+    "engagement": 677,
     "author_avatar": "https://pbs.twimg.com/profile_images/1515817984316563456/Kp2K-3ND_200x200.jpg",
     "title_en": "Mary J. Blige turning up to “Spend Dat” in the club. 😂",
     "summary_en": "Mary J. Blige turning up to “Spend Dat” in the club. 😂"
@@ -2656,10 +3194,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 91,
-    "retweets": 19,
-    "replies": 71,
-    "engagement": 129,
+    "likes": 95,
+    "retweets": 20,
+    "replies": 77,
+    "engagement": 135,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "What was your favorite song of 2026?",
     "summary_en": "What was your favorite song of 2026?"
@@ -2703,10 +3241,10 @@
       "X快讯"
     ],
     "author_name": "HotNewHipHop",
-    "likes": 126,
-    "retweets": 4,
+    "likes": 127,
+    "retweets": 5,
     "replies": 1,
-    "engagement": 134,
+    "engagement": 137,
     "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
     "title_en": "Lil Durk’s legal team has reportedly filed a new brief in support of his bond package.",
     "summary_en": "Lil Durk’s legal team has reportedly filed a new brief in support of his bond package. This comes after Judge Michael W. Fitzgerald conditionally approved Lil Durk’s release ahead of his upcoming VICAR trial set for Augu"
@@ -2796,10 +3334,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 2851,
-    "retweets": 169,
+    "likes": 3163,
+    "retweets": 181,
     "replies": 5,
-    "engagement": 3189,
+    "engagement": 3525,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "6 years ago today, MF DOOM’s passing was announced to the world🕊️❤️ The legendary rapper had...",
     "summary_en": "6 years ago today, MF DOOM’s passing was announced to the world🕊️❤️ The legendary rapper had passed away two months earlier, on October 31st, 2020, at the age of 49."
@@ -2832,10 +3370,10 @@
       "X快讯"
     ],
     "author_name": "Rap-Up",
-    "likes": 32,
+    "likes": 33,
     "retweets": 5,
     "replies": 0,
-    "engagement": 42,
+    "engagement": 43,
     "author_avatar": "https://pbs.twimg.com/profile_images/2067648734280699904/_Gsjf_Tn_200x200.png",
     "title_en": "Rihanna, Alicia Keys & Swizz Beatz linked up in Aspen.",
     "summary_en": "Rihanna, Alicia Keys & Swizz Beatz linked up in Aspen. Do we need to collab from these three legends?"
@@ -2879,10 +3417,10 @@
       "X快讯"
     ],
     "author_name": "RapTV",
-    "likes": 876,
-    "retweets": 45,
+    "likes": 909,
+    "retweets": 49,
     "replies": 14,
-    "engagement": 966,
+    "engagement": 1007,
     "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
     "title_en": "Don Toliver finished 2026 with both the most-streamed rap album and rap song on Spotify US‼️...",
     "summary_en": "Don Toliver finished 2026 with both the most-streamed rap album and rap song on Spotify US‼️🏆 ▪️Album — 'OCTANE' ▪️Song — \"E85\""
@@ -2920,10 +3458,10 @@
       "X快讯"
     ],
     "author_name": "HotNewHipHop",
-    "likes": 189,
+    "likes": 199,
     "retweets": 21,
     "replies": 14,
-    "engagement": 231,
+    "engagement": 241,
     "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
     "title_en": "Meek Mill says he plans on dropping new music in early 2027 🔥👀 “The meek shall inherit his w...",
     "summary_en": "Meek Mill says he plans on dropping new music in early 2027 🔥👀 “The meek shall inherit his worth!!!!”"
@@ -3084,10 +3622,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 42,
+    "likes": 43,
     "retweets": 10,
     "replies": 5,
-    "engagement": 62,
+    "engagement": 63,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Blueface shows off his new mansion while it’s being renovated and the cops show up.",
     "summary_en": "Blueface shows off his new mansion while it’s being renovated and the cops show up. The Los Angeles rapper recently copped a new pad. On Thursday night (Dec. 30), he showed it off to fans via his Kick stream. The home, w"
@@ -3205,10 +3743,10 @@
       "X快讯"
     ],
     "author_name": "NFR Podcast",
-    "likes": 2682,
-    "retweets": 223,
-    "replies": 91,
-    "engagement": 3128,
+    "likes": 2810,
+    "retweets": 230,
+    "replies": 96,
+    "engagement": 3270,
     "author_avatar": "https://pbs.twimg.com/profile_images/1579858751833735221/GB-xdVzN_200x200.jpg",
     "title_en": "SZA🚨 SCORSESE BABY DADDY 🎥 OFFICIAL MUSIC VIDEO.",
     "summary_en": "SZA🚨 SCORSESE BABY DADDY 🎥 OFFICIAL MUSIC VIDEO."
@@ -3334,10 +3872,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 482,
+    "likes": 509,
     "retweets": 36,
     "replies": 8,
-    "engagement": 554,
+    "engagement": 581,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Young Thug had a lot on his mind in 2026, and he made sure we knew about it.",
     "summary_en": "Young Thug had a lot on his mind in 2026, and he made sure we knew about it. 😂 From trying to sign Kodak Black and Quavo to YSL to questioning who Nas put on and even seemingly questioning the moon landing, Thugger had p"
@@ -3480,10 +4018,10 @@
       "X快讯"
     ],
     "author_name": "XXL Magazine",
-    "likes": 7972,
-    "retweets": 1137,
+    "likes": 8188,
+    "retweets": 1169,
     "replies": 19,
-    "engagement": 10246,
+    "engagement": 10526,
     "author_avatar": "https://pbs.twimg.com/profile_images/1650620495451025410/4c1ZAkiP_200x200.jpg",
     "title_en": "Long live MF DOOM 🕊",
     "summary_en": "Long live MF DOOM 🕊"
@@ -3718,10 +4256,10 @@
       "X快讯"
     ],
     "author_name": "HotNewHipHop",
-    "likes": 321,
-    "retweets": 36,
+    "likes": 352,
+    "retweets": 37,
     "replies": 7,
-    "engagement": 393,
+    "engagement": 426,
     "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
     "title_en": "Jeezy & JAŸ-Z performing their track “Go Crazy” last night in Vegas 🔥",
     "summary_en": "Jeezy & JAŸ-Z performing their track “Go Crazy” last night in Vegas 🔥"
@@ -3796,529 +4334,5 @@
     "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
     "title_en": "On a new episode of My Life in 10 Songs, Sting talks about his collaboration with the Argent...",
     "summary_en": "On a new episode of My Life in 10 Songs, Sting talks about his collaboration with the Argentine hip-hop duo CA7RIEL & Paco Amoroso: “We won a Latin Grammy, which is not the sort of thing I expect to have on my CV ever. W"
-  },
-  {
-    "id": "https://x.com/DailyLoud/status/2138658773115842923",
-    "title": "Jayda 在拉各斯为粉丝视频连线 Lil Baby",
-    "url": "https://x.com/DailyLoud/status/2138658773115842923",
-    "source": "@DailyLoud",
-    "source_type": "x",
-    "published_at": "2026-12-31T15:29:20+00:00",
-    "summary": "Jayda 在拉各斯通过 FaceTime 为粉丝接通了 Lil Baby。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2138619037487632384/img/2LGgDwjgcNHbCEiT.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Jayda 在拉各斯为一名粉丝视频连线了 Lil Baby",
-        "content_en": "Jayda FaceTimed Lil Baby for a fan in Lagos"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2138619037487632384/img/2LGgDwjgcNHbCEiT.jpg",
-        "alt": "@DailyLoud 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Daily Loud",
-    "likes": 4576,
-    "retweets": 203,
-    "replies": 26,
-    "engagement": 4982,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
-    "title_en": "Jayda FaceTimed Lil Baby for a fan in Lagos",
-    "summary_en": "Jayda FaceTimed Lil Baby for a fan in Lagos"
-  },
-  {
-    "id": "https://x.com/DailyLoud/status/2138655401751302207",
-    "title": "Snoop Dogg 倾听年轻粉丝唱歌",
-    "url": "https://x.com/DailyLoud/status/2138655401751302207",
-    "source": "@DailyLoud",
-    "source_type": "x",
-    "published_at": "2026-12-31T15:15:56+00:00",
-    "summary": "Snoop Dogg 倾听年轻粉丝唱歌。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2138481904005337088/img/_xUyBtshnDhDIXKo.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Snoop Dogg 倾听年轻粉丝唱歌",
-        "content_en": "Snoop Dogg listens to a young fan sing"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2138481904005337088/img/_xUyBtshnDhDIXKo.jpg",
-        "alt": "@DailyLoud 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Daily Loud",
-    "likes": 4523,
-    "retweets": 386,
-    "replies": 55,
-    "engagement": 5295,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_200x200.jpg",
-    "title_en": "Snoop Dogg listens to a young fan sing",
-    "summary_en": "Snoop Dogg listens to a young fan sing"
-  },
-  {
-    "id": "https://x.com/RollingStone/status/2138652663969419702",
-    "title": "2026年最佳合作单曲前21名",
-    "url": "https://x.com/RollingStone/status/2138652663969419702",
-    "source": "@RollingStone",
-    "source_type": "x",
-    "published_at": "2026-12-31T15:05:03+00:00",
-    "summary": "盘点2026年度流行、说唱、摇滚、乡村等领域的最佳音乐合作。",
-    "image": "https://pbs.twimg.com/media/Ha4FPWTWsAEWSLi.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "2026年最佳合作单曲前21名",
-        "content_en": "The 21 Best Collab Songs of 2026"
-      },
-      {
-        "type": "text",
-        "content": "盘点本年度在流行、说唱、摇滚、乡村等领域的最强音乐强强联手。",
-        "content_en": "The year's best musical team-ups in pop, rap, rock, country, and more."
-      },
-      {
-        "type": "text",
-        "content": "🎵 https://www.rollingstone.com/music/music-lists/best-collab-songs-of-2026-1235681903/"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha4FPWTWsAEWSLi.jpg?name=orig",
-        "alt": "@RollingStone 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Rolling Stone",
-    "likes": 228,
-    "retweets": 69,
-    "replies": 10,
-    "engagement": 366,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
-    "title_en": "The 21 Best Collab Songs of 2026 The year's best musical team-ups in pop, rap, rock, country...",
-    "summary_en": "The 21 Best Collab Songs of 2026 The year's best musical team-ups in pop, rap, rock, country, and more. 🎵 https://www.rollingstone.com/music/music-lists/best-collab-songs-of-2026-1235681903/"
-  },
-  {
-    "id": "https://x.com/Rap/status/2138652527923200365",
-    "title": "Juice WRLD 在 Spotify 上的生涯总流媒体量即将突破 500 亿次",
-    "url": "https://x.com/Rap/status/2138652527923200365",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-31T15:04:31+00:00",
-    "summary": "Juice WRLD 在 Spotify 上的生涯总流媒体量即将突破 500 亿次‼️🕊️ 他目前每天的播放量约为 1100 万次。",
-    "image": "https://pbs.twimg.com/media/Ha33E4yWIAATaNX.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Juice WRLD 在 Spotify 上的生涯总流媒体量即将突破 500 亿次‼️🕊️",
-        "content_en": "Juice WRLD is approaching 50 BILLION career streams on Spotify‼️🕊️"
-      },
-      {
-        "type": "text",
-        "content": "他目前每天的播放量约为 1100 万次。",
-        "content_en": "He's currently receiving around 11M streams per day."
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha33E4yWIAATaNX.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha33E4vWsAAHeNe.png?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "likes": 1613,
-    "retweets": 119,
-    "replies": 13,
-    "engagement": 1851,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
-    "title_en": "Juice WRLD is approaching 50 BILLION career streams on Spotify‼️🕊️ He's currently receiving...",
-    "summary_en": "Juice WRLD is approaching 50 BILLION career streams on Spotify‼️🕊️ He's currently receiving around 11M streams per day."
-  },
-  {
-    "id": "https://x.com/HotNewHipHop/status/2138651852304515358",
-    "title": "Mal 坚称他“绝不会”与 Joe Budden 重聚",
-    "url": "https://x.com/HotNewHipHop/status/2138651852304515358",
-    "source": "@HotNewHipHop",
-    "source_type": "x",
-    "published_at": "2026-12-31T15:01:50+00:00",
-    "summary": "Mal 坚称他“绝不会”与 Joe Budden 重聚：“绝不。这永远不会发生。没有什么外交辞令。”（通过 New Rory & Mal）",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2138651808989958144/img/Yqf8N_BTbdtdYrka.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Mal 坚称他“绝不会”与 Joe Budden 重聚：",
-        "content_en": "Mal asserts that he will “never” reunite with Joe Budden:"
-      },
-      {
-        "type": "text",
-        "content": "“绝不。这永远不会发生。没有什么外交辞令。”",
-        "content_en": "“Never. It will never happen. No political answer.”"
-      },
-      {
-        "type": "text",
-        "content": "（通过 New Rory & Mal）",
-        "content_en": "(Via New Rory & Mal)"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2138651808989958144/img/Yqf8N_BTbdtdYrka.jpg",
-        "alt": "@HotNewHipHop 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "HotNewHipHop",
-    "likes": 401,
-    "retweets": 19,
-    "replies": 26,
-    "engagement": 439,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
-    "title_en": "Mal asserts that he will “never” reunite with Joe Budden: “Never.",
-    "summary_en": "Mal asserts that he will “never” reunite with Joe Budden: “Never. It will never happen. No political answer.” (Via New Rory & Mal)"
-  },
-  {
-    "id": "https://x.com/HipHopNation/status/2138651667927048587",
-    "title": "回顾2026年说唱文化的高光时刻与难忘瞬间",
-    "url": "https://x.com/HipHopNation/status/2138651667927048587",
-    "source": "@HipHopNation",
-    "source_type": "x",
-    "published_at": "2026-12-31T15:01:06+00:00",
-    "summary": "纽约说唱氛围热烈，流媒体平台持续发力，说唱文化在今年引发了无数讨论。我们一同回顾了2026年那些最不容错过的精彩瞬间，并展望了未来的发展。",
-    "image": "https://pbs.twimg.com/media/Ha4EW2BXoAABqle.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "纽约说唱氛围热烈，流媒体平台持续发力，说唱文化在今年引发了无数讨论。",
-        "content_en": "New York was buzzing, the streamers took over, and the culture kept us talking all year long."
-      },
-      {
-        "type": "text",
-        "content": "我们一同回顾了2026年那些最不容错过的精彩瞬间，并展望了未来的发展！快来收听并告诉我们：哪个回顾时刻让你的2026年难以忘怀？",
-        "content_en": "We’re reflecting on the biggest \"you had to be there\" moments of 2026 and looking forward to what’s next! Tune in and tell us: what recap moment made your 2026 unforgettable?"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha4EW2BXoAABqle.jpg",
-        "alt": "@HipHopNation 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Hip Hop Nation",
-    "likes": 1,
-    "retweets": 0,
-    "replies": 0,
-    "engagement": 1,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1721997387810357248/OgJajAW8_200x200.jpg",
-    "title_en": "New York was buzzing, the streamers took over, and the culture kept us talking all year long.",
-    "summary_en": "New York was buzzing, the streamers took over, and the culture kept us talking all year long. We’re reflecting on the biggest \"you had to be there\" moments of 2026 and looking forward to what’s next! Tune in and tell us:"
-  },
-  {
-    "id": "https://x.com/2Cool2Blog/status/2138649849977622935",
-    "title": "Lil Baby 在2026年底前于迈阿密 Club Liv 进行精彩表演",
-    "url": "https://x.com/2Cool2Blog/status/2138649849977622935",
-    "source": "@2Cool2Blog",
-    "source_type": "x",
-    "published_at": "2026-12-31T14:53:53+00:00",
-    "summary": "Lil Baby 在2026年底前于迈阿密 Club Liv 进行精彩表演。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2138649814816468992/img/1Ji1jQJTZnyIgNA7.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Lil Baby 在2026年底前于迈阿密 Club Liv 进行精彩表演",
-        "content_en": "Lil Baby performing at Club Liv in Miami before the end of 2026"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2138649814816468992/img/1Ji1jQJTZnyIgNA7.jpg",
-        "alt": "@2Cool2Blog 视频封面",
-        "media_kind": "video"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2138649814778748929/img/Sijfp0lN5X2Lh7kf.jpg",
-        "alt": "@2Cool2Blog 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "2Cool2Blog",
-    "likes": 10,
-    "retweets": 2,
-    "replies": 0,
-    "engagement": 14,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1121940193383190529/K4TQqKzE_200x200.jpg",
-    "title_en": "Lil Baby performing at Club Liv in Miami before the end of 2026",
-    "summary_en": "Lil Baby performing at Club Liv in Miami before the end of 2026"
-  },
-  {
-    "id": "https://x.com/mymixtapez/status/2138647605135724655",
-    "title": "今天是 Kendrick Lamar 经典EP发布17周年纪念日",
-    "url": "https://x.com/mymixtapez/status/2138647605135724655",
-    "source": "@mymixtapez",
-    "source_type": "x",
-    "published_at": "2026-12-31T14:44:57+00:00",
-    "summary": "17年前的今天，Kendrick Lamar 发布了同名 EP《Kendrick Lamar EP》。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2138232620664119296/img/qgvd-nJoWXwNNEiS.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "17年前的今天…",
-        "content_en": "17 years ago today…"
-      },
-      {
-        "type": "text",
-        "content": "Kendrick Lamar — Kendrick Lamar EP (2009) 👑"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2138232620664119296/img/qgvd-nJoWXwNNEiS.jpg",
-        "alt": "@mymixtapez 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "My Mixtapez",
-    "likes": 164,
-    "retweets": 29,
-    "replies": 8,
-    "engagement": 222,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1639350973062868994/W8ZamWRZ_200x200.jpg",
-    "title_en": "17 years ago today… Kendrick Lamar — Kendrick Lamar EP (2009) 👑",
-    "summary_en": "17 years ago today… Kendrick Lamar — Kendrick Lamar EP (2009) 👑"
-  },
-  {
-    "id": "https://x.com/HotNewHipHop/status/2138640429293646176",
-    "title": "Jeezy 在拉斯维加斯演唱会上惊喜同台 JAŸ-Z",
-    "url": "https://x.com/HotNewHipHop/status/2138640429293646176",
-    "source": "@HotNewHipHop",
-    "source_type": "x",
-    "published_at": "2026-12-31T14:16:27+00:00",
-    "summary": "Jeezy 在昨晚的拉斯维加斯演唱会上惊喜请出 JAŸ-Z 同台演出，引爆全场。",
-    "image": "https://pbs.twimg.com/amplify_video_thumb/2138640403263844352/img/eF77wN340QcIEru6.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Jeezy 在昨晚的拉斯维加斯演唱会上惊喜请出 JAŸ-Z 同台演出 🤯🔥",
-        "content_en": "Jeezy surprised fans by bringing out JAŸ-Z during his show in Las Vegas last night 🤯🔥"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2138640403263844352/img/eF77wN340QcIEru6.jpg",
-        "alt": "@HotNewHipHop 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "HotNewHipHop",
-    "likes": 312,
-    "retweets": 33,
-    "replies": 6,
-    "engagement": 378,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
-    "title_en": "Jeezy surprised fans by bringing out JAŸ-Z during his show in Las Vegas last night 🤯🔥",
-    "summary_en": "Jeezy surprised fans by bringing out JAŸ-Z during his show in Las Vegas last night 🤯🔥"
-  },
-  {
-    "id": "https://x.com/HotNewHipHop/status/2138637969707631066",
-    "title": "Ye 最新单曲“ALL IS LOVE”疑似在各大流媒体平台下架",
-    "url": "https://x.com/HotNewHipHop/status/2138637969707631066",
-    "source": "@HotNewHipHop",
-    "source_type": "x",
-    "published_at": "2026-12-31T14:06:40+00:00",
-    "summary": "由于未知原因，Ye 的最新单曲“ALL IS LOVE”似乎已经从多个流媒体平台上移除。",
-    "image": "https://pbs.twimg.com/media/Ha335itWwAAS_6P.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "由于未知原因，Ye 的最新单曲“ALL IS LOVE”似乎已经从多个流媒体平台上移除 👀",
-        "content_en": "Ye’s latest track, “ALL IS LOVE,” appears to have been removed from multiple streaming platforms for unknown reasons 👀"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha335itWwAAS_6P.jpg?name=orig",
-        "alt": "@HotNewHipHop 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha335igWcAAukxP.jpg?name=orig",
-        "alt": "@HotNewHipHop 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "HotNewHipHop",
-    "likes": 26,
-    "retweets": 0,
-    "replies": 2,
-    "engagement": 26,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1268167310034055174/PczRNLrc_200x200.jpg",
-    "title_en": "Ye’s latest track, “ALL IS LOVE,” appears to have been removed from multiple streaming platf...",
-    "summary_en": "Ye’s latest track, “ALL IS LOVE,” appears to have been removed from multiple streaming platforms for unknown reasons 👀"
-  },
-  {
-    "id": "https://x.com/Rap/status/2138637013091799493",
-    "title": "Drake的专辑《ICEMAN》杀入Billboard 2026年终榜前十",
-    "url": "https://x.com/Rap/status/2138637013091799493",
-    "source": "@Rap",
-    "source_type": "x",
-    "published_at": "2026-12-31T14:02:52+00:00",
-    "summary": "Drake的专辑《ICEMAN》成为唯一一张进入Billboard 2026年终榜前十的说唱专辑。",
-    "image": "https://pbs.twimg.com/media/Ha329zvWIAAD1t6.jpg?name=orig",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Drake的专辑《ICEMAN》成为唯一一张进入Billboard 2026年终榜前十的说唱专辑‼️🤯",
-        "content_en": "Drake’s ‘ICEMAN’ was the only rap album to finish in the top 10 of Billboard’s 2026 year-end chart‼️🤯"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha329zvWIAAD1t6.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/media/Ha329z-XIAAtiNd.jpg?name=orig",
-        "alt": "@Rap 推文配图",
-        "media_kind": "photo"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "RapTV",
-    "likes": 791,
-    "retweets": 57,
-    "replies": 13,
-    "engagement": 905,
-    "author_avatar": "https://pbs.twimg.com/profile_images/2136835426321362944/1zI0m6tG_200x200.jpg",
-    "title_en": "Drake’s ‘ICEMAN’ was the only rap album to finish in the top 10 of Billboard’s 2026 year-end...",
-    "summary_en": "Drake’s ‘ICEMAN’ was the only rap album to finish in the top 10 of Billboard’s 2026 year-end chart‼️🤯"
-  },
-  {
-    "id": "https://x.com/RollingStone/status/2138636795424178223",
-    "title": "Lindsay Lou谈蓝草音乐中的女性力量",
-    "url": "https://x.com/RollingStone/status/2138636795424178223",
-    "source": "@RollingStone",
-    "source_type": "x",
-    "published_at": "2026-12-31T14:02:00+00:00",
-    "summary": "获得格莱美提名的合作项目Bluegrass Women成员Lindsay Lou分享了她深入探索蓝草音乐的经历，她曾经常是即兴演奏中唯一的女性。",
-    "image": null,
-    "image_type": "none",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "\"当我开始深入研究蓝草音乐时，我听的全部都是男乐手。很多时候，我都是即兴演奏中唯一的女性，\" Lindsay Lou说道。她的合作项目Bluegrass Women目前正竞逐格莱美奖。 https://www.rollingstone.com/music/music-features/lindsay-lou-bluegrass-women-interview-1235682869/",
-        "content_en": "\"When I started doing a deep dive into bluegrass, it was all dudes that I was listening to. A lot of times I was the only woman in the jam,\" says Lindsay Lou, whose collaborative Bluegrass Women is up for a Grammy. https://www.rollingstone.com/music/music-features/lindsay-lou-bluegrass-women-interview-1235682869/"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Rolling Stone",
-    "likes": 7,
-    "retweets": 1,
-    "replies": 1,
-    "engagement": 9,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1976248415068532736/GlyRd63M_200x200.jpg",
-    "title_en": "\"When I started doing a deep dive into bluegrass, it was all dudes that I was listening to.",
-    "summary_en": "\"When I started doing a deep dive into bluegrass, it was all dudes that I was listening to. A lot of times I was the only woman in the jam,\" says Lindsay Lou, whose collaborative Bluegrass Women is up for a Grammy. https"
-  },
-  {
-    "id": "https://x.com/pitchfork/status/2138636371246125061",
-    "title": "Ana Roxanne全新专辑带来宏大而静谧的祈愿",
-    "url": "https://x.com/pitchfork/status/2138636371246125061",
-    "source": "@pitchfork",
-    "source_type": "x",
-    "published_at": "2026-12-31T14:00:19+00:00",
-    "summary": "Ana Roxanne的新专辑在音乐规模上实现了巨大飞跃，静静唤起了一种广阔而如祈祷般的渴望。快来阅读我们的专辑评测。",
-    "image": "https://pbs.twimg.com/ext_tw_video_thumb/2138636361070776320/pu/img/NnqcZNmzSF-6ZRRP.jpg",
-    "image_type": "article",
-    "content_blocks": [
-      {
-        "type": "text",
-        "content": "Ana Roxanne的新专辑在音乐规模上实现了巨大飞跃，静静唤起了一种广阔而如祈祷般的渴望",
-        "content_en": "Ana Roxanne’s new album is a tremendous leap in scale, a quiet conjuring of vast, prayerlike yearning"
-      },
-      {
-        "type": "text",
-        "content": "阅读我们的评测：https://pitchfork.visitlink.me/2_tDHx",
-        "content_en": "Read our review: https://pitchfork.visitlink.me/2_tDHx"
-      },
-      {
-        "type": "image",
-        "url": "https://pbs.twimg.com/ext_tw_video_thumb/2138636361070776320/pu/img/NnqcZNmzSF-6ZRRP.jpg",
-        "alt": "@pitchfork 视频封面",
-        "media_kind": "video"
-      }
-    ],
-    "category": "flash",
-    "tags": [
-      "X快讯"
-    ],
-    "author_name": "Pitchfork",
-    "likes": 43,
-    "retweets": 5,
-    "replies": 7,
-    "engagement": 53,
-    "author_avatar": "https://pbs.twimg.com/profile_images/1605611024236822528/Gc7Tp50B_200x200.jpg",
-    "title_en": "Ana Roxanne’s new album is a tremendous leap in scale, a quiet conjuring of vast, prayerlike...",
-    "summary_en": "Ana Roxanne’s new album is a tremendous leap in scale, a quiet conjuring of vast, prayerlike yearning Read our review: https://pitchfork.visitlink.me/2_tDHx"
   }
 ]
