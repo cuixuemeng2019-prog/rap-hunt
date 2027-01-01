@@ -1,12 +1,19 @@
 /* ==========================================
-   DopeMusicCN · 小红书笔记工坊 (3:4 HD 图文 + 合规文案生成器)
+   DopeMusicCN · 小红书笔记工坊 (3:4 HD 图文 + 自定义模板引擎 + 合规文案生成器)
    - 导出 1080×1440 (3:4) 封面图 + 详情干货卡 PNG（零跨域污染）
-   - 3 套 Hip-Hop 风格模板：黑胶杂志 / 极简白墙 / 街头海报
+   - 4 套内置预设：黑胶杂志 / 极简白墙 / 街头海报 / 上文下图
+   - 方案C 全功能自定义模板：
+     * 可视化参数：版式 / 配色 / 渐变 / 字号 / 对齐 / 圆角 / 构图焦点 / 遮罩 / 品牌与页脚
+     * 自定义 PNG 图层：上传 1080×1440 背景底图、透明装饰边框/水印层、本地替换封面图
+     * 我的模板库：IndexedDB 持久化保存 + 随时套用/覆盖/删除 + JSON 模板包导入导出
    - 自动生成 ≤20 字标题、分段正文、话题标签 + 小红书导流词实时体检
    ========================================== */
 
 const CARD_W = 1080;
 const CARD_H = 1440;
+const IDB_NAME = 'dopemusiccn_xhs_studio_v1';
+const IDB_STORE = 'custom_templates';
+const LS_FALLBACK_KEY = 'dopemusiccn_xhs_custom_templates_v1';
 
 const CHANNEL_META = {
   news: { label: '官方资讯', kicker: 'HIP-HOP NEWS · 每日速递', emoji: '💥', prefix: '说唱头条' },
@@ -16,10 +23,124 @@ const CHANNEL_META = {
   concerts: { label: '演出信息', kicker: 'LIVE TOUR · 演出日历', emoji: '🎤', prefix: '演出情报' },
 };
 
-const TEMPLATES = [
-  { id: 'vinyl', label: '黑胶杂志', desc: '深色唱片质感 · 强对比' },
-  { id: 'gallery', label: '极简白墙', desc: '纯白画廊风 · 高收藏感' },
-  { id: 'poster', label: '街头海报', desc: '满幅大图封面 · 强冲击' },
+const LAYOUT_OPTIONS = [
+  { id: 'card', label: '杂志卡片' },
+  { id: 'gallery', label: '留白画廊' },
+  { id: 'poster', label: '满幅海报' },
+  { id: 'text_top', label: '上文下图' },
+];
+
+const DEFAULT_STYLE = {
+  layout: 'card',
+  bgColor: '#111016',
+  bgColor2: '#23132e',
+  useGradientBg: true,
+  textColor: '#ffffff',
+  subColor: '#d0cadb',
+  accentColor: '#df1d78',
+  accentColor2: '#ff8a1e',
+  titleSize: 54,
+  subSize: 30,
+  textAlign: 'left',
+  imgRadius: 28,
+  imgFocusY: 24,
+  scrimOpacity: 78,
+  showLogo: true,
+  showBadge: true,
+  brandName: 'DopeMusicCN',
+  kickerOverride: '',
+  footerLeftOverride: '',
+  footerRight: '右滑看详情 →',
+  detailFooterRight: '搜 DopeMusicCN 看更多',
+  customBgDataUrl: '',
+  customBgOpacity: 100,
+  customFrameDataUrl: '',
+  customFrameOpacity: 100,
+  frameScope: 'both', // 'both' | 'cover' | 'detail'
+};
+
+const BUILTIN_TEMPLATES = [
+  {
+    id: 'vinyl',
+    name: '黑胶杂志',
+    desc: '深色唱片质感 · 强对比',
+    builtin: true,
+    style: {
+      ...DEFAULT_STYLE,
+      layout: 'card',
+      bgColor: '#111016',
+      bgColor2: '#251332',
+      useGradientBg: true,
+      textColor: '#ffffff',
+      subColor: '#d0cadb',
+      accentColor: '#742bf0',
+      accentColor2: '#ff8a1e',
+      titleSize: 54,
+      subSize: 30,
+      imgRadius: 28,
+    },
+  },
+  {
+    id: 'gallery',
+    name: '极简白墙',
+    desc: '纯白画廊风 · 高收藏感',
+    builtin: true,
+    style: {
+      ...DEFAULT_STYLE,
+      layout: 'gallery',
+      bgColor: '#ffffff',
+      bgColor2: '#f6f4fa',
+      useGradientBg: false,
+      textColor: '#0f0d14',
+      subColor: '#595566',
+      accentColor: '#4d49fc',
+      accentColor2: '#d9254f',
+      titleSize: 52,
+      subSize: 30,
+      imgRadius: 26,
+    },
+  },
+  {
+    id: 'poster',
+    name: '街头海报',
+    desc: '满幅大图封面 · 强冲击',
+    builtin: true,
+    style: {
+      ...DEFAULT_STYLE,
+      layout: 'poster',
+      bgColor: '#0a090e',
+      bgColor2: '#1d1428',
+      useGradientBg: true,
+      textColor: '#ffffff',
+      subColor: '#e4dfee',
+      accentColor: '#df1d78',
+      accentColor2: '#ff8a1e',
+      titleSize: 60,
+      subSize: 32,
+      imgRadius: 0,
+      scrimOpacity: 82,
+    },
+  },
+  {
+    id: 'editorial',
+    name: '上文下图',
+    desc: '杂志刊头排版 · 标题吸睛',
+    builtin: true,
+    style: {
+      ...DEFAULT_STYLE,
+      layout: 'text_top',
+      bgColor: '#f7f4ee',
+      bgColor2: '#efe9dd',
+      useGradientBg: true,
+      textColor: '#141218',
+      subColor: '#5a554c',
+      accentColor: '#d9254f',
+      accentColor2: '#ff7a1a',
+      titleSize: 56,
+      subSize: 30,
+      imgRadius: 24,
+    },
+  },
 ];
 
 const RISK_PATTERNS = [
@@ -32,6 +153,48 @@ const RISK_PATTERNS = [
 
 const imageCache = new Map();
 let brandLogoPromise = null;
+
+function normalizeStyle(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {};
+  const merged = { ...DEFAULT_STYLE, ...src };
+  merged.layout = LAYOUT_OPTIONS.some((o) => o.id === merged.layout) ? merged.layout : 'card';
+  merged.titleSize = clampNum(merged.titleSize, 38, 76, 54);
+  merged.subSize = clampNum(merged.subSize, 22, 42, 30);
+  merged.imgRadius = clampNum(merged.imgRadius, 0, 56, 28);
+  merged.imgFocusY = clampNum(merged.imgFocusY, 0, 100, 24);
+  merged.scrimOpacity = clampNum(merged.scrimOpacity, 0, 95, 78);
+  merged.customBgOpacity = clampNum(merged.customBgOpacity, 10, 100, 100);
+  merged.customFrameOpacity = clampNum(merged.customFrameOpacity, 10, 100, 100);
+  merged.textAlign = merged.textAlign === 'center' ? 'center' : 'left';
+  merged.frameScope = ['both', 'cover', 'detail'].includes(merged.frameScope) ? merged.frameScope : 'both';
+  merged.useGradientBg = Boolean(merged.useGradientBg);
+  merged.showLogo = merged.showLogo !== false;
+  merged.showBadge = merged.showBadge !== false;
+  return merged;
+}
+
+function clampNum(v, min, max, fallback) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.max(min, Math.min(max, Math.round(n)));
+}
+
+function hexToRgb(hex) {
+  const clean = String(hex || '').replace('#', '').trim();
+  const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+  if (!/^[0-9a-fA-F]{6}$/.test(full)) return { r: 17, g: 16, b: 22 };
+  return {
+    r: parseInt(full.slice(0, 2), 16),
+    g: parseInt(full.slice(2, 4), 16),
+    b: parseInt(full.slice(4, 6), 16),
+  };
+}
+
+function isLightHex(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return lum >= 0.56;
+}
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -65,6 +228,110 @@ function detectComplianceRisks(text) {
   return hits;
 }
 
+/* ==========================================
+   INDEXEDDB STORAGE FOR CUSTOM TEMPLATES
+   ========================================== */
+function openTemplatesDb() {
+  return new Promise((resolve, reject) => {
+    if (typeof indexedDB === 'undefined') {
+      reject(new Error('IndexedDB unavailable'));
+      return;
+    }
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) {
+        db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error || new Error('IDB open failed'));
+  });
+}
+
+async function idbLoadAllTemplates() {
+  try {
+    const db = await openTemplatesDb();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const req = tx.objectStore(IDB_STORE).getAll();
+      req.onsuccess = () => {
+        const list = (req.result || [])
+          .filter((x) => x && x.id && x.name && x.style)
+          .map((x) => ({
+            id: String(x.id),
+            name: String(x.name).slice(0, 24),
+            builtin: false,
+            updatedAt: Number(x.updatedAt) || 0,
+            style: normalizeStyle(x.style),
+          }))
+          .sort((a, b) => b.updatedAt - a.updatedAt);
+        resolve(list);
+      };
+      req.onerror = () => reject(req.error);
+    });
+  } catch {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_FALLBACK_KEY) || '[]');
+      return Array.isArray(raw)
+        ? raw.map((x) => ({ ...x, builtin: false, style: normalizeStyle(x.style) }))
+        : [];
+    } catch {
+      return [];
+    }
+  }
+}
+
+async function idbPutTemplate(tpl) {
+  const clean = {
+    id: String(tpl.id),
+    name: String(tpl.name).trim().slice(0, 24) || '自定义模板',
+    builtin: false,
+    updatedAt: Date.now(),
+    style: normalizeStyle(tpl.style),
+  };
+  try {
+    const db = await openTemplatesDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(clean);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch {
+    try {
+      const cur = await idbLoadAllTemplates();
+      const next = [clean, ...cur.filter((x) => x.id !== clean.id)];
+      localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage quota fallback error
+    }
+  }
+  return clean;
+}
+
+async function idbDeleteTemplate(id) {
+  try {
+    const db = await openTemplatesDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch {
+    try {
+      const cur = await idbLoadAllTemplates();
+      localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify(cur.filter((x) => x.id !== id)));
+    } catch {
+      // Ignore
+    }
+  }
+}
+
+/* ==========================================
+   IMAGE LOADING & FILE UPLOAD HELPERS
+   ========================================== */
 function loadLocalLogo() {
   if (!brandLogoPromise) {
     brandLogoPromise = new Promise((resolve) => {
@@ -84,23 +351,70 @@ function loadCoverImage(rawUrl) {
 
   const p = new Promise((resolve) => {
     const img = new Image();
-    img.crossOrigin = 'anonymous';
+    if (!url.startsWith('data:')) {
+      img.crossOrigin = 'anonymous';
+    }
     img.onload = () => {
       if (img.naturalWidth > 0 && img.naturalHeight > 0) resolve(img);
       else resolve(null);
     };
     img.onerror = () => resolve(null);
-    // Use same-origin /api/img proxy for full-res CORS-clean canvas export
     if (/^https?:\/\//i.test(url)) {
       img.src = `/api/img?url=${encodeURIComponent(url)}`;
     } else {
       img.src = url;
     }
   });
-  imageCache.set(url, p);
+  // Keep data: URL cache bounded
+  if (!url.startsWith('data:') || imageCache.size < 40) {
+    imageCache.set(url, p);
+  }
   return p;
 }
 
+function readUploadedImageAsDataUrl(file, { preserveAlpha = false, maxEdge = 1600 } = {}) {
+  return new Promise((resolve, reject) => {
+    if (!file || !/^image\/(png|jpeg|jpg|webp)$/i.test(file.type || '')) {
+      reject(new Error('仅支持 PNG / JPG / WebP 格式图片'));
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      reject(new Error('单张图片请控制在 15MB 以内'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('图片读取失败'));
+    reader.onload = () => {
+      const rawDataUrl = String(reader.result || '');
+      const img = new Image();
+      img.onerror = () => reject(new Error('无法解析该图片文件'));
+      img.onload = () => {
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
+        // If already reasonable size and PNG alpha needed, keep crisp original or scale down proportionally
+        if (w <= maxEdge && h <= maxEdge && (preserveAlpha || file.size <= 1.2 * 1024 * 1024)) {
+          resolve(rawDataUrl);
+          return;
+        }
+        const scale = Math.min(1, maxEdge / Math.max(w, h));
+        const nw = Math.max(1, Math.round(w * scale));
+        const nh = Math.max(1, Math.round(h * scale));
+        const c = document.createElement('canvas');
+        c.width = nw;
+        c.height = nh;
+        const cx = c.getContext('2d');
+        cx.drawImage(img, 0, 0, nw, nh);
+        resolve(preserveAlpha ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.9));
+      };
+      img.src = rawDataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ==========================================
+   COPY & DRAFT GENERATOR (PRESERVED)
+   ========================================== */
 function extractBodyParagraphs(item) {
   const out = [];
   if (Array.isArray(item.content_blocks)) {
@@ -206,7 +520,6 @@ function buildXhsDraftFromItem(item, channel) {
   // 3) Xiaohongshu Body Copy (clean, emoji-structured, zero external URLs)
   const bodyParts = [];
   if (channel === 'releases') {
-    const rd = item.release_details || {};
     const tracks = (item.tracklist || [])
       .filter((t) => t && t.type === 'track' && t.text)
       .map((t) => t.text.trim())
@@ -274,20 +587,20 @@ function buildXhsDraftFromItem(item, channel) {
     detailHeading,
     detailLines,
     coverUrl: item.image || item.tour_poster || '',
+    customCoverDataUrl: '',
     sourceLabel: source || 'DopeMusicCN',
     xhsTitle,
     xhsBody: bodyParts.join('\n\n'),
     xhsTags: tagsLine,
     slideIndex: 0, // 0 = Cover, 1 = Detail Card
-    template: 'vinyl',
   };
 }
 
 /* ==========================================
-   CANVAS DRAWING HELPERS (1080×1440 HD)
+   CANVAS DRAWING ENGINE (1080×1440 HD)
    ========================================== */
 function roundRectPath(ctx, x, y, w, h, r) {
-  const rad = Math.min(r, w / 2, h / 2);
+  const rad = Math.max(0, Math.min(r, w / 2, h / 2));
   ctx.beginPath();
   ctx.moveTo(x + rad, y);
   ctx.arcTo(x + w, y, x + w, y + h, rad);
@@ -297,7 +610,7 @@ function roundRectPath(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-function drawCoverImageCropped(ctx, img, x, y, w, h, radius = 0, focusY = 0.28) {
+function drawCoverImageCropped(ctx, img, x, y, w, h, radius = 0, focusY = 0.25) {
   ctx.save();
   if (radius > 0) {
     roundRectPath(ctx, x, y, w, h, radius);
@@ -327,7 +640,6 @@ function drawCoverImageCropped(ctx, img, x, y, w, h, radius = 0, focusY = 0.28) 
 }
 
 function tokenizeForWrap(str) {
-  // Keep ASCII/Latin words (including internal apostrophes/hyphens/dots) intact so English never breaks mid-word
   return str.match(/[A-Za-z0-9]+(?:['’.-][A-Za-z0-9]+)*|[ \t]+|./gu) || [];
 }
 
@@ -356,7 +668,6 @@ function wrapLines(ctx, text, maxWidth, maxLines = 4) {
           return lines;
         }
         cur = /^[ \t]+$/.test(tok) ? '' : tok;
-        // If a single long token still exceeds maxWidth on an empty line, split it cleanly
         if (ctx.measureText(cur).width > maxWidth) {
           let piece = '';
           for (const ch of cur) {
@@ -385,25 +696,100 @@ function wrapLines(ctx, text, maxWidth, maxLines = 4) {
   return lines;
 }
 
-function drawBrandHeader(ctx, logoImg, { dark = true, kicker = '', slideBadge = '' } = {}) {
-  const padX = 76;
-  const topY = 66;
-  const fg = dark ? '#f6f4fa' : '#141219';
-  const muted = dark ? 'rgba(246,244,250,0.68)' : '#5c5868';
-
-  if (logoImg) {
-    ctx.drawImage(logoImg, padX, topY, 64, 52);
+function drawAlignedTextLines(ctx, lines, { x, width, startY, lineHeight, align = 'left', maxY = Infinity }) {
+  let y = startY;
+  ctx.save();
+  ctx.textAlign = align === 'center' ? 'center' : 'left';
+  const anchorX = align === 'center' ? x + width / 2 : x;
+  for (const line of lines) {
+    if (y > maxY) break;
+    ctx.fillText(line, anchorX, y);
+    y += lineHeight;
   }
-  const textX = logoImg ? padX + 80 : padX;
-  ctx.fillStyle = fg;
-  ctx.font = '800 32px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
-  ctx.fillText('DopeMusicCN', textX, topY + 28);
+  ctx.restore();
+  return y;
+}
 
-  ctx.fillStyle = muted;
-  ctx.font = '500 20px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText(kicker.toUpperCase(), textX, topY + 54);
+function drawAccentBar(ctx, { x, y, width, containerW, height = 8, align = 'left', color1, color2 }) {
+  const bx = align === 'center' ? x + Math.round((containerW - width) / 2) : x;
+  const grad = ctx.createLinearGradient(bx, 0, bx + width, 0);
+  grad.addColorStop(0, color1);
+  grad.addColorStop(1, color2 || color1);
+  roundRectPath(ctx, bx, y, width, height, Math.round(height / 2));
+  ctx.fillStyle = grad;
+  ctx.fill();
+}
 
-  if (slideBadge) {
+function drawBaseBackground(ctx, style, bgImg, isDarkUi) {
+  if (style.useGradientBg) {
+    const grad = ctx.createLinearGradient(0, 0, CARD_W, CARD_H);
+    grad.addColorStop(0, style.bgColor);
+    grad.addColorStop(1, style.bgColor2 || style.bgColor);
+    ctx.fillStyle = grad;
+  } else {
+    ctx.fillStyle = style.bgColor;
+  }
+  ctx.fillRect(0, 0, CARD_W, CARD_H);
+
+  // Ambient subtle accent halo when dark and no custom bg image
+  if (isDarkUi && !bgImg) {
+    const { r, g, b } = hexToRgb(style.accentColor);
+    const glow = ctx.createRadialGradient(840, 220, 40, 840, 220, 560);
+    glow.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.22)`);
+    glow.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
+  }
+
+  // Optional custom uploaded background image (Plan B)
+  if (bgImg) {
+    ctx.save();
+    ctx.globalAlpha = clampNum(style.customBgOpacity, 10, 100, 100) / 100;
+    drawCoverImageCropped(ctx, bgImg, 0, 0, CARD_W, CARD_H, 0, 0.5);
+    ctx.restore();
+  }
+}
+
+function drawCustomFrameOverlay(ctx, frameImg, style, slideIndex) {
+  if (!frameImg) return;
+  if (style.frameScope === 'cover' && slideIndex !== 0) return;
+  if (style.frameScope === 'detail' && slideIndex !== 1) return;
+  ctx.save();
+  ctx.globalAlpha = clampNum(style.customFrameOpacity, 10, 100, 100) / 100;
+  ctx.drawImage(frameImg, 0, 0, CARD_W, CARD_H);
+  ctx.restore();
+}
+
+function drawBrandHeader(ctx, logoImg, style, { dark = true, kicker = '', slideBadge = '' } = {}) {
+  const padX = 76;
+  const topY = 64;
+  const fg = style.layout === 'poster' ? '#ffffff' : style.textColor || (dark ? '#f6f4fa' : '#141219');
+  const muted = style.layout === 'poster'
+    ? 'rgba(255,255,255,0.74)'
+    : style.subColor || (dark ? 'rgba(246,244,250,0.68)' : '#5c5868');
+
+  let textX = padX;
+  if (style.showLogo && logoImg) {
+    ctx.drawImage(logoImg, padX, topY, 64, 52);
+    textX = padX + 80;
+  }
+
+  const brandLabel = String(style.brandName || '').trim();
+  const kickerLabel = String(style.kickerOverride || kicker || '').trim();
+
+  if (brandLabel) {
+    ctx.fillStyle = fg;
+    ctx.font = '800 32px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText(brandLabel, textX, topY + 28);
+  }
+
+  if (kickerLabel) {
+    ctx.fillStyle = muted;
+    ctx.font = '500 20px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText(kickerLabel.toUpperCase(), textX, brandLabel ? topY + 54 : topY + 34);
+  }
+
+  if (style.showBadge && slideBadge) {
     ctx.save();
     ctx.font = '600 22px ui-monospace, SFMono-Regular, Menlo, monospace';
     const tw = ctx.measureText(slideBadge).width;
@@ -412,7 +798,7 @@ function drawBrandHeader(ctx, logoImg, { dark = true, kicker = '', slideBadge = 
     const bx = CARD_W - padX - bw;
     const by = topY + 6;
     roundRectPath(ctx, bx, by, bw, bh, 22);
-    ctx.fillStyle = dark ? 'rgba(255,255,255,0.12)' : 'rgba(20,18,25,0.07)';
+    ctx.fillStyle = dark ? 'rgba(255,255,255,0.14)' : 'rgba(20,18,25,0.08)';
     ctx.fill();
     ctx.fillStyle = fg;
     ctx.fillText(slideBadge, bx + 18, by + 30);
@@ -420,36 +806,40 @@ function drawBrandHeader(ctx, logoImg, { dark = true, kicker = '', slideBadge = 
   }
 }
 
-function drawBrandFooter(ctx, { dark = true, leftText = '', rightText = '搜 DopeMusicCN 看完整内容' } = {}) {
+function drawBrandFooter(ctx, style, { dark = true, leftText = '', rightText = '' } = {}) {
   const padX = 76;
   const yLine = CARD_H - 116;
   ctx.save();
-  ctx.strokeStyle = dark ? 'rgba(255,255,255,0.14)' : 'rgba(20,18,25,0.10)';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = dark ? 'rgba(255,255,255,0.15)' : 'rgba(20,18,25,0.11)';
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(padX, yLine);
   ctx.lineTo(CARD_W - padX, yLine);
   ctx.stroke();
 
-  ctx.fillStyle = dark ? 'rgba(246,244,250,0.68)' : '#5c5868';
-  ctx.font = '500 24px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
-  ctx.fillText(leftText || 'DopeMusicCN · 追踪街头最新声音', padX, CARD_H - 64);
+  ctx.fillStyle = style.layout === 'poster'
+    ? 'rgba(255,255,255,0.72)'
+    : style.subColor || (dark ? 'rgba(246,244,250,0.68)' : '#5c5868');
+  ctx.font = '500 23px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+  if (leftText) ctx.fillText(leftText, padX, CARD_H - 64);
 
-  ctx.fillStyle = dark ? '#ff8a1e' : '#d9254f';
-  ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
-  const rw = ctx.measureText(rightText).width;
-  ctx.fillText(rightText, CARD_W - padX - rw, CARD_H - 64);
+  if (rightText) {
+    ctx.fillStyle = style.accentColor2 || style.accentColor || (dark ? '#ff8a1e' : '#4d49fc');
+    ctx.font = '600 23px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+    const rw = ctx.measureText(rightText).width;
+    ctx.fillText(rightText, CARD_W - padX - rw, CARD_H - 64);
+  }
   ctx.restore();
 }
 
-function drawFallbackBackdrop(ctx, x, y, w, h, radius, dark = true) {
+function drawFallbackBackdrop(ctx, x, y, w, h, radius, style, dark = true) {
   ctx.save();
   roundRectPath(ctx, x, y, w, h, radius);
   const grad = ctx.createLinearGradient(x, y, x + w, y + h);
   if (dark) {
-    grad.addColorStop(0, '#271744');
-    grad.addColorStop(0.55, '#681c4c');
-    grad.addColorStop(1, '#1d1828');
+    grad.addColorStop(0, style.accentColor || '#271744');
+    grad.addColorStop(0.6, '#3a183e');
+    grad.addColorStop(1, style.bgColor || '#1d1828');
   } else {
     grad.addColorStop(0, '#f3eef8');
     grad.addColorStop(0.55, '#fbe8ef');
@@ -460,21 +850,25 @@ function drawFallbackBackdrop(ctx, x, y, w, h, radius, dark = true) {
   ctx.restore();
 }
 
-async function renderXhsCanvas(canvas, draft, slideIndex = 0) {
+async function renderXhsCanvas(canvas, draft, styleInput, slideIndex = 0) {
   const ctx = canvas.getContext('2d');
   canvas.width = CARD_W;
   canvas.height = CARD_H;
 
-  const [coverImg, logoImg] = await Promise.all([
-    loadCoverImage(draft.coverUrl),
-    loadLocalLogo(),
+  const style = normalizeStyle(styleInput);
+  const coverSrc = draft.customCoverDataUrl || draft.coverUrl;
+  const [coverImg, logoImg, bgImg, frameImg] = await Promise.all([
+    loadCoverImage(coverSrc),
+    style.showLogo ? loadLocalLogo() : Promise.resolve(null),
+    style.customBgDataUrl ? loadCoverImage(style.customBgDataUrl) : Promise.resolve(null),
+    style.customFrameDataUrl ? loadCoverImage(style.customFrameDataUrl) : Promise.resolve(null),
   ]);
 
-  const tpl = draft.template || 'vinyl';
-  const isGallery = tpl === 'gallery';
-  const isPoster = tpl === 'poster';
   const padX = 76;
   const contentW = CARD_W - padX * 2;
+  const isBgDark = !isLightHex(style.bgColor);
+  const focusY = style.imgFocusY / 100;
+  const footerLeft = style.footerLeftOverride || `${draft.sourceLabel} · 中文速递`;
 
   ctx.clearRect(0, 0, CARD_W, CARD_H);
 
@@ -482,184 +876,248 @@ async function renderXhsCanvas(canvas, draft, slideIndex = 0) {
   // SLIDE 0: COVER CARD (3:4)
   // ==========================
   if (slideIndex === 0) {
-    if (isPoster) {
-      // Full-bleed street poster template
+    if (style.layout === 'poster') {
+      // Full-bleed poster layout
       if (coverImg) {
-        drawCoverImageCropped(ctx, coverImg, 0, 0, CARD_W, CARD_H, 0, 0.22);
+        drawCoverImageCropped(ctx, coverImg, 0, 0, CARD_W, CARD_H, 0, focusY);
+      } else if (bgImg) {
+        drawCoverImageCropped(ctx, bgImg, 0, 0, CARD_W, CARD_H, 0, 0.5);
       } else {
-        drawFallbackBackdrop(ctx, 0, 0, CARD_W, CARD_H, 0, true);
+        drawBaseBackground(ctx, style, null, true);
       }
-      // Top & bottom rich editorial gradients
+
+      const scrimAlpha = style.scrimOpacity / 100;
       const topScrim = ctx.createLinearGradient(0, 0, 0, 340);
-      topScrim.addColorStop(0, 'rgba(10, 9, 14, 0.78)');
+      topScrim.addColorStop(0, `rgba(10, 9, 14, ${Math.min(0.92, scrimAlpha)})`);
       topScrim.addColorStop(1, 'rgba(10, 9, 14, 0)');
       ctx.fillStyle = topScrim;
       ctx.fillRect(0, 0, CARD_W, 340);
 
-      const botScrim = ctx.createLinearGradient(0, 520, 0, CARD_H);
+      const botScrim = ctx.createLinearGradient(0, 480, 0, CARD_H);
       botScrim.addColorStop(0, 'rgba(10, 9, 14, 0)');
-      botScrim.addColorStop(0.42, 'rgba(10, 9, 14, 0.76)');
-      botScrim.addColorStop(1, 'rgba(10, 9, 14, 0.96)');
+      botScrim.addColorStop(0.45, `rgba(10, 9, 14, ${Math.min(0.95, scrimAlpha * 0.92)})`);
+      botScrim.addColorStop(1, `rgba(10, 9, 14, ${Math.min(0.98, scrimAlpha + 0.16)})`);
       ctx.fillStyle = botScrim;
-      ctx.fillRect(0, 520, CARD_W, CARD_H - 520);
+      ctx.fillRect(0, 480, CARD_W, CARD_H - 480);
 
-      drawBrandHeader(ctx, logoImg, { dark: true, kicker: draft.kicker, slideBadge: '01 / 02' });
+      drawBrandHeader(ctx, logoImg, style, { dark: true, kicker: draft.kicker, slideBadge: '01 / 02' });
 
-      // Accent gradient pill bar
-      const barGrad = ctx.createLinearGradient(padX, 0, padX + 180, 0);
-      barGrad.addColorStop(0, '#742bf0');
-      barGrad.addColorStop(0.5, '#df1d78');
-      barGrad.addColorStop(1, '#ff8a1e');
-      roundRectPath(ctx, padX, 828, 124, 10, 5);
-      ctx.fillStyle = barGrad;
-      ctx.fill();
+      drawAccentBar(ctx, {
+        x: padX,
+        y: 806,
+        width: 124,
+        containerW: contentW,
+        height: 10,
+        align: style.textAlign,
+        color1: style.accentColor,
+        color2: style.accentColor2,
+      });
 
-      // Big punchy headline
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '800 62px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+      const titleLH = Math.round(style.titleSize * 1.28);
+      ctx.fillStyle = style.textColor || '#ffffff';
+      ctx.font = `800 ${style.titleSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
       const titleLines = wrapLines(ctx, draft.cardHeadline, contentW, 4);
-      let curY = 918;
-      for (const line of titleLines) {
-        ctx.fillText(line, padX, curY);
-        curY += 80;
-      }
+      let curY = drawAlignedTextLines(ctx, titleLines, {
+        x: padX,
+        width: contentW,
+        startY: 896,
+        lineHeight: titleLH,
+        align: style.textAlign,
+        maxY: CARD_H - 220,
+      });
 
-      // Subtitle
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.84)';
-      ctx.font = '400 32px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = style.subColor || 'rgba(255, 255, 255, 0.85)';
+      ctx.font = `400 ${style.subSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
       const subLines = wrapLines(ctx, draft.cardSub, contentW, 2);
-      curY += 12;
-      for (const line of subLines) {
-        ctx.fillText(line, padX, curY);
-        curY += 48;
-      }
+      drawAlignedTextLines(ctx, subLines, {
+        x: padX,
+        width: contentW,
+        startY: curY + 10,
+        lineHeight: Math.round(style.subSize * 1.5),
+        align: style.textAlign,
+        maxY: CARD_H - 140,
+      });
 
-      drawBrandFooter(ctx, { dark: true, leftText: `${draft.sourceLabel} · 中文速递`, rightText: '右滑看详情 →' });
+      drawBrandFooter(ctx, style, { dark: true, leftText: footerLeft, rightText: style.footerRight });
+      drawCustomFrameOverlay(ctx, frameImg, style, 0);
       return;
     }
 
-    // Vinyl Dark OR Minimal Gallery White
-    ctx.fillStyle = isGallery ? '#ffffff' : '#111016';
-    ctx.fillRect(0, 0, CARD_W, CARD_H);
+    if (style.layout === 'text_top') {
+      // Magazine editorial layout: headline on top, bold artwork card below
+      drawBaseBackground(ctx, style, bgImg, isBgDark);
+      drawBrandHeader(ctx, logoImg, style, { dark: isBgDark, kicker: draft.kicker, slideBadge: '01 / 02' });
 
-    // Subtle radial ambient glow for dark vinyl template
-    if (!isGallery) {
-      const glow = ctx.createRadialGradient(840, 220, 40, 840, 220, 560);
-      glow.addColorStop(0, 'rgba(223, 29, 120, 0.22)');
-      glow.addColorStop(0.5, 'rgba(116, 43, 240, 0.12)');
-      glow.addColorStop(1, 'rgba(17, 16, 22, 0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, CARD_W, CARD_H);
+      drawAccentBar(ctx, {
+        x: padX,
+        y: 162,
+        width: 100,
+        containerW: contentW,
+        height: 8,
+        align: style.textAlign,
+        color1: style.accentColor,
+        color2: style.accentColor2,
+      });
+
+      const titleLH = Math.round(style.titleSize * 1.3);
+      ctx.fillStyle = style.textColor;
+      ctx.font = `800 ${style.titleSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+      const hLines = wrapLines(ctx, draft.cardHeadline, contentW, 3);
+      let cy = drawAlignedTextLines(ctx, hLines, {
+        x: padX,
+        width: contentW,
+        startY: 238,
+        lineHeight: titleLH,
+        align: style.textAlign,
+        maxY: 480,
+      });
+
+      ctx.fillStyle = style.subColor;
+      ctx.font = `400 ${style.subSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+      const sLines = wrapLines(ctx, draft.cardSub, contentW, 2);
+      cy = drawAlignedTextLines(ctx, sLines, {
+        x: padX,
+        width: contentW,
+        startY: cy + 8,
+        lineHeight: Math.round(style.subSize * 1.5),
+        align: style.textAlign,
+        maxY: 590,
+      });
+
+      const imgTop = Math.min(Math.max(cy + 22, 420), 610);
+      const imgBottom = CARD_H - 148;
+      const imgH = Math.max(480, imgBottom - imgTop);
+
+      if (!isBgDark) {
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.10)';
+        ctx.shadowBlur = 38;
+        ctx.shadowOffsetY = 16;
+        roundRectPath(ctx, padX, imgTop, contentW, imgH, style.imgRadius);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      if (coverImg) {
+        drawCoverImageCropped(ctx, coverImg, padX, imgTop, contentW, imgH, style.imgRadius, focusY);
+      } else {
+        drawFallbackBackdrop(ctx, padX, imgTop, contentW, imgH, style.imgRadius, style, isBgDark);
+        ctx.fillStyle = isBgDark ? '#ffffff' : '#16141a';
+        ctx.font = '800 50px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.fillText(style.brandName || 'DOPEMUSICCN', padX + 44, imgTop + imgH - 56);
+      }
+
+      drawBrandFooter(ctx, style, { dark: isBgDark, leftText: footerLeft, rightText: style.footerRight });
+      drawCustomFrameOverlay(ctx, frameImg, style, 0);
+      return;
     }
 
-    drawBrandHeader(ctx, logoImg, { dark: !isGallery, kicker: draft.kicker, slideBadge: '01 / 02' });
+    // Standard Card (Vinyl) OR Gallery layout
+    const isGallery = style.layout === 'gallery';
+    drawBaseBackground(ctx, style, bgImg, isBgDark);
+    drawBrandHeader(ctx, logoImg, style, { dark: isBgDark, kicker: draft.kicker, slideBadge: '01 / 02' });
 
-    // Cover visual frame
     const imgY = 166;
-    const isSquareCover = draft.channel === 'releases';
-    const imgH = isSquareCover ? 660 : 580;
-    const imgW = isSquareCover ? 660 : contentW;
+    const isSquareCover = draft.channel === 'releases' && !draft.customCoverDataUrl;
+    const imgH = isSquareCover ? 650 : 580;
+    const imgW = isSquareCover ? 650 : contentW;
     const imgX = isSquareCover ? Math.round((CARD_W - imgW) / 2) : padX;
 
-    if (isGallery) {
+    if (isGallery || !isBgDark) {
       ctx.save();
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.10)';
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.11)';
       ctx.shadowBlur = 44;
       ctx.shadowOffsetY = 18;
-      roundRectPath(ctx, imgX, imgY, imgW, imgH, 28);
+      roundRectPath(ctx, imgX, imgY, imgW, imgH, style.imgRadius);
       ctx.fillStyle = '#ffffff';
       ctx.fill();
       ctx.restore();
     }
 
     if (coverImg) {
-      drawCoverImageCropped(ctx, coverImg, imgX, imgY, imgW, imgH, 28, isSquareCover ? 0.5 : 0.24);
+      drawCoverImageCropped(ctx, coverImg, imgX, imgY, imgW, imgH, style.imgRadius, isSquareCover ? 0.5 : focusY);
     } else {
-      drawFallbackBackdrop(ctx, imgX, imgY, imgW, imgH, 28, !isGallery);
-      ctx.fillStyle = isGallery ? '#16141a' : '#ffffff';
+      drawFallbackBackdrop(ctx, imgX, imgY, imgW, imgH, style.imgRadius, style, isBgDark);
+      ctx.fillStyle = isBgDark ? '#ffffff' : '#16141a';
       ctx.font = '800 54px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-      ctx.fillText('DOPEMUSICCN', imgX + 48, imgY + imgH - 64);
+      ctx.fillText(style.brandName || 'DOPEMUSICCN', imgX + 48, imgY + imgH - 64);
     }
 
-    // Accent bar above headline
-    const textTopY = imgY + imgH + 54;
-    const accentGrad = ctx.createLinearGradient(padX, 0, padX + 140, 0);
-    if (isGallery) {
-      accentGrad.addColorStop(0, '#4d49fc');
-      accentGrad.addColorStop(1, '#d9254f');
-    } else {
-      accentGrad.addColorStop(0, '#742bf0');
-      accentGrad.addColorStop(0.5, '#df1d78');
-      accentGrad.addColorStop(1, '#ff8a1e');
-    }
-    roundRectPath(ctx, padX, textTopY, 96, 8, 4);
-    ctx.fillStyle = accentGrad;
-    ctx.fill();
+    const textTopY = imgY + imgH + 52;
+    drawAccentBar(ctx, {
+      x: padX,
+      y: textTopY,
+      width: 96,
+      containerW: contentW,
+      height: 8,
+      align: style.textAlign,
+      color1: style.accentColor,
+      color2: style.accentColor2,
+    });
 
-    // Headline
-    ctx.fillStyle = isGallery ? '#000000' : '#ffffff';
-    ctx.font = `${isGallery ? '700' : '800'} 54px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+    const titleLH = Math.round(style.titleSize * 1.32);
+    ctx.fillStyle = style.textColor;
+    ctx.font = `${isGallery ? '700' : '800'} ${style.titleSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
     const hLines = wrapLines(ctx, draft.cardHeadline, contentW, 3);
-    let cy = textTopY + 78;
-    for (const line of hLines) {
-      ctx.fillText(line, padX, cy);
-      cy += 72;
-    }
+    const cy = drawAlignedTextLines(ctx, hLines, {
+      x: padX,
+      width: contentW,
+      startY: textTopY + 74,
+      lineHeight: titleLH,
+      align: style.textAlign,
+      maxY: CARD_H - 220,
+    });
 
-    // Subtitle / excerpt
-    ctx.fillStyle = isGallery ? '#595959' : 'rgba(246, 244, 250, 0.76)';
-    ctx.font = '400 30px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillStyle = style.subColor;
+    ctx.font = `400 ${style.subSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
     const sLines = wrapLines(ctx, draft.cardSub, contentW, 3);
-    cy += 10;
-    for (const line of sLines) {
-      if (cy > CARD_H - 148) break;
-      ctx.fillText(line, padX, cy);
-      cy += 46;
-    }
+    drawAlignedTextLines(ctx, sLines, {
+      x: padX,
+      width: contentW,
+      startY: cy + 8,
+      lineHeight: Math.round(style.subSize * 1.52),
+      align: style.textAlign,
+      maxY: CARD_H - 144,
+    });
 
-    drawBrandFooter(ctx, { dark: !isGallery, leftText: `${draft.sourceLabel} · 精选`, rightText: '右滑看详情 →' });
+    drawBrandFooter(ctx, style, { dark: isBgDark, leftText: footerLeft, rightText: style.footerRight });
+    drawCustomFrameOverlay(ctx, frameImg, style, 0);
     return;
   }
 
   // ==========================
   // SLIDE 1: DETAIL INFO CARD (3:4)
   // ==========================
-  const dark = !isGallery;
-  ctx.fillStyle = dark ? '#111016' : '#ffffff';
-  ctx.fillRect(0, 0, CARD_W, CARD_H);
+  const dark = style.layout === 'poster' ? true : isBgDark;
+  const detailStyle = style.layout === 'poster' ? { ...style, layout: 'card' } : style;
+  drawBaseBackground(ctx, detailStyle, bgImg, dark);
+  drawBrandHeader(ctx, logoImg, detailStyle, { dark, kicker: draft.kicker, slideBadge: '02 / 02' });
 
-  if (dark) {
-    const glow = ctx.createRadialGradient(200, 1240, 40, 200, 1240, 560);
-    glow.addColorStop(0, 'rgba(116, 43, 240, 0.20)');
-    glow.addColorStop(0.55, 'rgba(223, 29, 120, 0.10)');
-    glow.addColorStop(1, 'rgba(17, 16, 22, 0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, CARD_W, CARD_H);
-  }
-
-  drawBrandHeader(ctx, logoImg, { dark, kicker: draft.kicker, slideBadge: '02 / 02' });
+  const surfaceFill = dark ? 'rgba(255,255,255,0.065)' : 'rgba(20,18,25,0.045)';
+  const rowFill = dark ? 'rgba(255,255,255,0.055)' : 'rgba(20,18,25,0.04)';
 
   // Compact header card with mini thumbnail + title
   const topCardY = 166;
   const topCardH = 190;
   roundRectPath(ctx, padX, topCardY, contentW, topCardH, 24);
-  ctx.fillStyle = dark ? 'rgba(255,255,255,0.06)' : '#f5f4f8';
+  ctx.fillStyle = surfaceFill;
   ctx.fill();
 
   const thumbSize = 142;
   if (coverImg) {
-    drawCoverImageCropped(ctx, coverImg, padX + 24, topCardY + 24, thumbSize, thumbSize, 16, 0.35);
+    drawCoverImageCropped(ctx, coverImg, padX + 24, topCardY + 24, thumbSize, thumbSize, Math.min(style.imgRadius, 20), 0.35);
   } else {
-    drawFallbackBackdrop(ctx, padX + 24, topCardY + 24, thumbSize, thumbSize, 16, dark);
+    drawFallbackBackdrop(ctx, padX + 24, topCardY + 24, thumbSize, thumbSize, Math.min(style.imgRadius, 20), style, dark);
   }
 
   const miniTextX = padX + 24 + thumbSize + 28;
   const miniTextW = contentW - thumbSize - 76;
-  ctx.fillStyle = dark ? '#ff8a1e' : '#4d49fc';
+  ctx.fillStyle = style.accentColor2 || style.accentColor || (dark ? '#ff8a1e' : '#4d49fc');
   ctx.font = '700 22px ui-monospace, SFMono-Regular, Menlo, monospace';
   ctx.fillText(draft.detailHeading, miniTextX, topCardY + 54);
 
-  ctx.fillStyle = dark ? '#ffffff' : '#000000';
+  ctx.fillStyle = style.textColor || (dark ? '#ffffff' : '#000000');
   ctx.font = '700 32px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
   const miniTitleLines = wrapLines(ctx, draft.cardHeadline, miniTextW, 2);
   let my = topCardY + 104;
@@ -668,16 +1126,15 @@ async function renderXhsCanvas(canvas, draft, slideIndex = 0) {
     my += 44;
   }
 
-  // Main detail rows (tracks / key points / concert schedule)
   let rowY = topCardY + topCardH + 56;
   const maxY = CARD_H - 165;
-  const linesList = Array.isArray(draft.detailLines) && draft.detailLines.length
-    ? draft.detailLines
-    : [draft.cardSub || draft.cardHeadline];
+  const linesList =
+    Array.isArray(draft.detailLines) && draft.detailLines.length
+      ? draft.detailLines
+      : [draft.cardSub || draft.cardHeadline];
 
   if (draft.channel === 'releases' && linesList.length >= 4) {
-    // Crisp tracklist rows
-    ctx.fillStyle = dark ? 'rgba(246,244,250,0.65)' : '#595959';
+    ctx.fillStyle = style.subColor || (dark ? 'rgba(246,244,250,0.65)' : '#595959');
     ctx.font = '600 24px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.fillText('TRACKLIST · 曲目速览', padX, rowY);
     rowY += 42;
@@ -685,44 +1142,48 @@ async function renderXhsCanvas(canvas, draft, slideIndex = 0) {
     for (let i = 0; i < linesList.length; i += 1) {
       if (rowY + 64 > maxY) break;
       roundRectPath(ctx, padX, rowY, contentW, 68, 14);
-      ctx.fillStyle = dark ? 'rgba(255,255,255,0.05)' : '#f7f7f9';
+      ctx.fillStyle = rowFill;
       ctx.fill();
 
-      ctx.fillStyle = dark ? '#f4f2f7' : '#141219';
+      ctx.fillStyle = style.textColor || (dark ? '#f4f2f7' : '#141219');
       ctx.font = '500 28px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
       const tl = wrapLines(ctx, linesList[i], contentW - 48, 1)[0] || '';
       ctx.fillText(tl, padX + 26, rowY + 44);
       rowY += 82;
     }
   } else {
-    // Editorial bullet cards
     for (let i = 0; i < linesList.length; i += 1) {
       if (rowY + 90 > maxY) break;
-      ctx.font = '400 31px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.font = `400 ${Math.min(34, Math.max(26, style.subSize))}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+      const lineH = Math.round(Math.min(34, Math.max(26, style.subSize)) * 1.52);
       const wrapped = wrapLines(ctx, linesList[i], contentW - 72, 4);
-      const boxH = Math.max(92, wrapped.length * 48 + 44);
+      const boxH = Math.max(90, wrapped.length * lineH + 42);
       if (rowY + boxH > maxY) break;
 
       roundRectPath(ctx, padX, rowY, contentW, boxH, 20);
-      ctx.fillStyle = dark ? 'rgba(255,255,255,0.055)' : '#f7f6fa';
+      ctx.fillStyle = rowFill;
       ctx.fill();
 
-      // Left accent bar
       roundRectPath(ctx, padX + 22, rowY + 24, 6, boxH - 48, 3);
-      ctx.fillStyle = dark ? '#df1d78' : '#4d49fc';
+      ctx.fillStyle = style.accentColor || (dark ? '#df1d78' : '#4d49fc');
       ctx.fill();
 
-      ctx.fillStyle = dark ? 'rgba(255,255,255,0.92)' : '#1a1820';
-      let ly = rowY + 54;
+      ctx.fillStyle = style.textColor || (dark ? 'rgba(255,255,255,0.92)' : '#1a1820');
+      let ly = rowY + 52;
       for (const l of wrapped) {
         ctx.fillText(l, padX + 48, ly);
-        ly += 48;
+        ly += lineH;
       }
       rowY += boxH + 22;
     }
   }
 
-  drawBrandFooter(ctx, { dark, leftText: 'DopeMusicCN · 每日说唱情报站', rightText: '搜 DopeMusicCN 看更多' });
+  drawBrandFooter(ctx, detailStyle, {
+    dark,
+    leftText: style.footerLeftOverride || `${style.brandName || 'DopeMusicCN'} · 每日说唱情报站`,
+    rightText: style.detailFooterRight || '搜 DopeMusicCN 看更多',
+  });
+  drawCustomFrameOverlay(ctx, frameImg, style, 1);
 }
 
 function downloadCanvasPng(canvas, filename) {
@@ -734,8 +1195,20 @@ function downloadCanvasPng(canvas, filename) {
   document.body.removeChild(link);
 }
 
+function downloadJsonFile(obj, filename) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.download = filename;
+  link.href = url;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 /* ==========================================
-   MAIN STUDIO VIEW RENDERER
+   STATE & PUBLIC EXPORTS
    ========================================== */
 export function createXhsStudioState() {
   return {
@@ -743,6 +1216,13 @@ export function createXhsStudioState() {
     q: '',
     selectedKey: '',
     draft: null,
+    activeTemplateId: 'vinyl',
+    style: normalizeStyle(BUILTIN_TEMPLATES[0].style),
+    customTemplates: [],
+    templatesLoaded: false,
+    showCustomizer: false,
+    customizerTab: 'style', // 'style' | 'layers' | 'brand'
+    saveNameInput: '',
   };
 }
 
@@ -752,7 +1232,21 @@ export function openItemInXhsStudio(studioState, item, channel) {
   studioState.draft = buildXhsDraftFromItem(item, studioState.channel);
 }
 
+/* ==========================================
+   MAIN STUDIO VIEW RENDERER
+   ========================================== */
 export function renderXhsStudioView(root, { studioState, getChannelItems, setBanner }) {
+  // Async hydrate saved custom templates from IndexedDB once per session
+  if (!studioState.templatesLoaded) {
+    studioState.templatesLoaded = true;
+    idbLoadAllTemplates().then((saved) => {
+      studioState.customTemplates = saved;
+      if (saved.length && root.querySelector('#xhsSavedTplList')) {
+        renderXhsStudioView(root, { studioState, getChannelItems, setBanner });
+      }
+    });
+  }
+
   const ch = CHANNEL_META[studioState.channel] ? studioState.channel : 'news';
   const rawList = getChannelItems(ch) || [];
   const q = (studioState.q || '').trim().toLowerCase();
@@ -770,16 +1264,21 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
   }
 
   const draft = studioState.draft;
+  const style = normalizeStyle(studioState.style);
+  studioState.style = style;
+
   const allCopyText = `${draft.xhsTitle}\n\n${draft.xhsBody}\n\n${draft.xhsTags}`;
   const risks = detectComplianceRisks(allCopyText);
   const titleLen = Array.from(draft.xhsTitle || '').length;
+
+  const savedTemplates = studioState.customTemplates || [];
 
   root.innerHTML = `
     <section class="view-section">
       <div class="view-header">
         <div>
           <h1 class="view-title">小红书笔记工坊</h1>
-          <p class="view-subtitle">从站内任意内容一键生成 3:4（1080×1440）小红书高清封面、详情干货卡与合规文案，自动过滤站外导流敏感词。</p>
+          <p class="view-subtitle">支持可视化自定义模板、上传 1080×1440 背景底图与透明装饰边框、保存我的模板库，并自动体检站外导流敏感词。</p>
         </div>
         <div class="xhs-head-actions">
           <button type="button" id="xhsDownloadBothBtn" class="admin-primary-btn">↓ 一键下载全套（封面 + 详情卡）</button>
@@ -832,17 +1331,233 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
           </div>
         </div>
 
-        <!-- Center Column: Live 3:4 Canvas Preview & Template Controls -->
+        <!-- Center Column: Live 3:4 Canvas Preview, Presets & Custom Template Studio -->
         <div class="panel xhs-preview-panel">
           <div class="xhs-preview-toolbar">
             <div class="xhs-slide-tabs" role="group" aria-label="切换卡片页">
               <button type="button" class="admin-btn admin-btn--sm ${draft.slideIndex === 0 ? 'admin-btn--accent' : ''}" data-xhs-slide="0">封面图 (01/02)</button>
               <button type="button" class="admin-btn admin-btn--sm ${draft.slideIndex === 1 ? 'admin-btn--accent' : ''}" data-xhs-slide="1">详情干货卡 (02/02)</button>
             </div>
-            <div class="xhs-tpl-tabs" role="group" aria-label="选择视觉风格">
-              ${TEMPLATES.map(
-                (t) => `<button type="button" class="admin-btn admin-btn--sm ${draft.template === t.id ? 'admin-btn--accent' : ''}" data-xhs-tpl="${t.id}" title="${t.desc}">${t.label}</button>`
+            <button type="button" id="xhsToggleCustomizerBtn" class="admin-btn admin-btn--sm ${studioState.showCustomizer ? 'admin-btn--accent' : ''}">
+              🎨 自定义模板 ${studioState.showCustomizer ? '▴' : '▾'}
+            </button>
+          </div>
+
+          <!-- Built-in Presets & Saved Custom Templates -->
+          <div class="xhs-tpl-bank">
+            <div class="xhs-tpl-tabs" role="group" aria-label="内置风格模板">
+              ${BUILTIN_TEMPLATES.map(
+                (t) => `<button type="button" class="admin-btn admin-btn--sm ${studioState.activeTemplateId === t.id ? 'admin-btn--accent' : ''}" data-xhs-tpl="${t.id}" title="${escapeHtml(t.desc)}">${escapeHtml(t.name)}</button>`
               ).join('')}
+            </div>
+
+            <div id="xhsSavedTplList" class="xhs-saved-tpls ${savedTemplates.length ? '' : 'is-hidden'}">
+              <span class="xhs-saved-label">我的模板：</span>
+              ${savedTemplates
+                .map(
+                  (t) => `
+                  <span class="xhs-saved-chip ${studioState.activeTemplateId === t.id ? 'is-active' : ''}">
+                    <button type="button" class="xhs-saved-chip-apply" data-xhs-custom-tpl="${escapeHtml(t.id)}">${escapeHtml(t.name)}</button>
+                    <button type="button" class="xhs-saved-chip-del" data-xhs-del-tpl="${escapeHtml(t.id)}" title="删除此模板" aria-label="删除模板 ${escapeHtml(t.name)}">×</button>
+                  </span>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Collapsible Custom Template Designer (Plan C = A + B) -->
+          <div id="xhsCustomizerBox" class="xhs-customizer ${studioState.showCustomizer ? '' : 'is-hidden'}">
+            <div class="xhs-customizer-tabs" role="tablist">
+              <button type="button" class="xhs-ctab ${studioState.customizerTab === 'style' ? 'is-active' : ''}" data-xhs-ctab="style">版式与配色</button>
+              <button type="button" class="xhs-ctab ${studioState.customizerTab === 'layers' ? 'is-active' : ''}" data-xhs-ctab="layers">底图 / PNG边框</button>
+              <button type="button" class="xhs-ctab ${studioState.customizerTab === 'brand' ? 'is-active' : ''}" data-xhs-ctab="brand">品牌与页脚</button>
+            </div>
+
+            <!-- Tab 1: Style & Layout -->
+            <div class="xhs-cpanel ${studioState.customizerTab === 'style' ? '' : 'is-hidden'}" data-xhs-cpanel="style">
+              <div class="xhs-ctrl-row">
+                <span class="xhs-ctrl-label">版式布局</span>
+                <div class="xhs-seg-group">
+                  ${LAYOUT_OPTIONS.map(
+                    (o) => `<button type="button" class="xhs-seg-btn ${style.layout === o.id ? 'is-active' : ''}" data-xhs-layout="${o.id}">${o.label}</button>`
+                  ).join('')}
+                </div>
+              </div>
+
+              <div class="xhs-color-grid">
+                <label class="xhs-color-chip">
+                  <span>背景主色</span>
+                  <input type="color" id="xhsBgColor" value="${escapeHtml(style.bgColor)}" />
+                </label>
+                <label class="xhs-color-chip">
+                  <span>渐变辅色</span>
+                  <input type="color" id="xhsBgColor2" value="${escapeHtml(style.bgColor2)}" />
+                </label>
+                <label class="xhs-color-chip">
+                  <span>主标题色</span>
+                  <input type="color" id="xhsTextColor" value="${escapeHtml(style.textColor)}" />
+                </label>
+                <label class="xhs-color-chip">
+                  <span>副导语色</span>
+                  <input type="color" id="xhsSubColor" value="${escapeHtml(style.subColor)}" />
+                </label>
+                <label class="xhs-color-chip">
+                  <span>强调色 1</span>
+                  <input type="color" id="xhsAccentColor" value="${escapeHtml(style.accentColor)}" />
+                </label>
+                <label class="xhs-color-chip">
+                  <span>强调色 2</span>
+                  <input type="color" id="xhsAccentColor2" value="${escapeHtml(style.accentColor2)}" />
+                </label>
+              </div>
+
+              <div class="xhs-toggle-row">
+                <label class="xhs-check"><input type="checkbox" id="xhsUseGradBg" ${style.useGradientBg ? 'checked' : ''} /> <span>开启背景渐变</span></label>
+                <div class="xhs-seg-group">
+                  <button type="button" class="xhs-seg-btn ${style.textAlign === 'left' ? 'is-active' : ''}" data-xhs-align="left">左对齐</button>
+                  <button type="button" class="xhs-seg-btn ${style.textAlign === 'center' ? 'is-active' : ''}" data-xhs-align="center">居中</button>
+                </div>
+              </div>
+
+              <div class="xhs-slider-grid">
+                <label class="xhs-slider-field">
+                  <span>标题字号 <strong id="xhsValTitleSize">${style.titleSize}px</strong></span>
+                  <input type="range" id="xhsTitleSize" min="38" max="74" value="${style.titleSize}" />
+                </label>
+                <label class="xhs-slider-field">
+                  <span>副标字号 <strong id="xhsValSubSize">${style.subSize}px</strong></span>
+                  <input type="range" id="xhsSubSize" min="22" max="40" value="${style.subSize}" />
+                </label>
+                <label class="xhs-slider-field">
+                  <span>图片圆角 <strong id="xhsValRadius">${style.imgRadius}px</strong></span>
+                  <input type="range" id="xhsImgRadius" min="0" max="48" value="${style.imgRadius}" />
+                </label>
+                <label class="xhs-slider-field">
+                  <span>构图焦点(上下) <strong id="xhsValFocus">${style.imgFocusY}%</strong></span>
+                  <input type="range" id="xhsImgFocusY" min="0" max="100" value="${style.imgFocusY}" />
+                </label>
+                <label class="xhs-slider-field">
+                  <span>海报遮罩强度 <strong id="xhsValScrim">${style.scrimOpacity}%</strong></span>
+                  <input type="range" id="xhsScrimOpacity" min="20" max="95" value="${style.scrimOpacity}" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Tab 2: Custom PNG Background, Transparent Frame Overlay & Cover Upload (Plan B) -->
+            <div class="xhs-cpanel ${studioState.customizerTab === 'layers' ? '' : 'is-hidden'}" data-xhs-cpanel="layers">
+              <div class="xhs-layer-card">
+                <div class="xhs-layer-head">
+                  <div>
+                    <strong>自定义背景底图</strong>
+                    <small>铺设于卡片最底层（推荐 1080×1440 JPG/PNG）</small>
+                  </div>
+                  <div class="xhs-layer-btns">
+                    <label class="admin-btn admin-btn--sm xhs-file-btn">
+                      上传底图
+                      <input type="file" id="xhsUploadBgInput" accept="image/png,image/jpeg,image/webp" hidden />
+                    </label>
+                    ${style.customBgDataUrl ? `<button type="button" id="xhsClearBgBtn" class="admin-btn admin-btn--sm admin-btn--danger">清除</button>` : ''}
+                  </div>
+                </div>
+                ${
+                  style.customBgDataUrl
+                    ? `<label class="xhs-slider-field">
+                        <span>底图不透明度 <strong id="xhsValBgOp">${style.customBgOpacity}%</strong></span>
+                        <input type="range" id="xhsBgOpacity" min="10" max="100" value="${style.customBgOpacity}" />
+                      </label>`
+                    : `<div class="xhs-layer-status">当前使用纯色/渐变背景</div>`
+                }
+              </div>
+
+              <div class="xhs-layer-card">
+                <div class="xhs-layer-head">
+                  <div>
+                    <strong>自定义透明边框 / 水印图层 (PNG)</strong>
+                    <small>叠加在画布最顶层（Canva/Figma/PS 导出 1080×1440 透明 PNG）</small>
+                  </div>
+                  <div class="xhs-layer-btns">
+                    <label class="admin-btn admin-btn--sm admin-btn--accent xhs-file-btn">
+                      上传透明框
+                      <input type="file" id="xhsUploadFrameInput" accept="image/png,image/webp" hidden />
+                    </label>
+                    ${style.customFrameDataUrl ? `<button type="button" id="xhsClearFrameBtn" class="admin-btn admin-btn--sm admin-btn--danger">清除</button>` : ''}
+                  </div>
+                </div>
+                ${
+                  style.customFrameDataUrl
+                    ? `<div class="xhs-layer-extra">
+                        <div class="xhs-seg-group">
+                          <button type="button" class="xhs-seg-btn ${style.frameScope === 'both' ? 'is-active' : ''}" data-xhs-fscope="both">封面+详情卡</button>
+                          <button type="button" class="xhs-seg-btn ${style.frameScope === 'cover' ? 'is-active' : ''}" data-xhs-fscope="cover">仅封面图</button>
+                          <button type="button" class="xhs-seg-btn ${style.frameScope === 'detail' ? 'is-active' : ''}" data-xhs-fscope="detail">仅详情卡</button>
+                        </div>
+                        <label class="xhs-slider-field">
+                          <span>边框不透明度 <strong id="xhsValFrameOp">${style.customFrameOpacity}%</strong></span>
+                          <input type="range" id="xhsFrameOpacity" min="10" max="100" value="${style.customFrameOpacity}" />
+                        </label>
+                      </div>`
+                    : `<div class="xhs-layer-status">未上传边框层 · 建议安全区：顶部留 140px、底部留 130px</div>`
+                }
+              </div>
+
+              <div class="xhs-layer-card">
+                <div class="xhs-layer-head">
+                  <div>
+                    <strong>替换当前笔记封面图（单篇生效）</strong>
+                    <small>适合换本地高清海报或解决部分源站防盗链</small>
+                  </div>
+                  <div class="xhs-layer-btns">
+                    <label class="admin-btn admin-btn--sm xhs-file-btn">
+                      本地换图
+                      <input type="file" id="xhsUploadCoverInput" accept="image/png,image/jpeg,image/webp" hidden />
+                    </label>
+                    ${draft.customCoverDataUrl ? `<button type="button" id="xhsClearCoverBtn" class="admin-btn admin-btn--sm">恢复原图</button>` : ''}
+                  </div>
+                </div>
+                <div class="xhs-layer-status">${draft.customCoverDataUrl ? '✓ 已使用本地上传封面图' : '当前使用文章默认封面'}</div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Brand Header & Footer -->
+            <div class="xhs-cpanel ${studioState.customizerTab === 'brand' ? '' : 'is-hidden'}" data-xhs-cpanel="brand">
+              <div class="xhs-toggle-row">
+                <label class="xhs-check"><input type="checkbox" id="xhsShowLogo" ${style.showLogo ? 'checked' : ''} /> <span>显示左上角 LOGO</span></label>
+                <label class="xhs-check"><input type="checkbox" id="xhsShowBadge" ${style.showBadge ? 'checked' : ''} /> <span>显示 01/02 角标</span></label>
+              </div>
+              <div class="xhs-brand-grid">
+                <label class="editor-field">
+                  <span>左上角品牌名（可改为你的小红书号）</span>
+                  <input type="text" id="xhsBrandName" class="editor-input" maxlength="28" value="${escapeHtml(style.brandName)}" placeholder="DopeMusicCN" />
+                </label>
+                <label class="editor-field">
+                  <span>顶部副标（留空自动用频道英文标）</span>
+                  <input type="text" id="xhsKickerOverride" class="editor-input" maxlength="40" value="${escapeHtml(style.kickerOverride)}" placeholder="留空自动生成" />
+                </label>
+                <label class="editor-field">
+                  <span>底部左侧署名（留空自动显示来源）</span>
+                  <input type="text" id="xhsFooterLeft" class="editor-input" maxlength="40" value="${escapeHtml(style.footerLeftOverride)}" placeholder="留空自动生成" />
+                </label>
+                <label class="editor-field">
+                  <span>封面右下角引导语</span>
+                  <input type="text" id="xhsFooterRight" class="editor-input" maxlength="28" value="${escapeHtml(style.footerRight)}" />
+                </label>
+                <label class="editor-field">
+                  <span>详情卡右下角引导语</span>
+                  <input type="text" id="xhsDetailFooterRight" class="editor-input" maxlength="28" value="${escapeHtml(style.detailFooterRight)}" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Save / Export / Import Template Bar -->
+            <div class="xhs-save-tpl-bar">
+              <input type="text" id="xhsSaveTplName" class="editor-input" maxlength="24" placeholder="输入模板名称，如：我的黑金周刊…" value="${escapeHtml(studioState.saveNameInput || '')}" />
+              <button type="button" id="xhsSaveTplBtn" class="admin-primary-btn admin-btn--sm">保存为我的模板</button>
+              <button type="button" id="xhsExportTplsBtn" class="admin-btn admin-btn--sm" title="导出全部自定义模板（含底图/边框）为 JSON 备份">导出</button>
+              <label class="admin-btn admin-btn--sm xhs-file-btn" title="从 JSON 文件导入模板包">
+                导入
+                <input type="file" id="xhsImportTplsInput" accept="application/json,.json" hidden />
+              </label>
             </div>
           </div>
 
@@ -852,7 +1567,7 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
 
           <div class="xhs-download-bar">
             <button type="button" id="xhsDownloadCurBtn" class="admin-btn admin-btn--accent">↓ 下载当前页 PNG (1080×1440)</button>
-            <button type="button" id="xhsRegenerateBtn" class="admin-btn">↻ 重置为默认排版</button>
+            <button type="button" id="xhsRegenerateBtn" class="admin-btn">↻ 重置文字</button>
           </div>
 
           <div class="xhs-card-tweaks">
@@ -873,7 +1588,7 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
 
         <!-- Right Column: Compliance-Checked Xiaohongshu Copywriter -->
         <div class="panel xhs-copy-panel">
-          <div class="panel-head" style="margin-bottom: 12px;">
+          <div class="panel-head" style="margin-bottom: 4px;">
             <h2 class="panel-title">小红书发布文案</h2>
             <button type="button" id="xhsCopyAllBtn" class="admin-primary-btn admin-btn--sm">一键复制全部</button>
           </div>
@@ -917,7 +1632,7 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
 
           <div class="xhs-publish-tip">
             <strong>发布小贴士：</strong>
-            上传刚才下载的 <code>01封面 + 02详情卡</code>，粘贴标题与正文即可。不要在评论区或图片里贴外部链接；把小红书头像设为 DopeMusicCN LOGO、简介写明品牌定位，粉丝搜索品牌名即可自然访问官网。
+            上传导出的 <code>01封面 + 02详情卡</code>，粘贴标题与正文即可。若已保存自己的专属模板（含 Canva/PS 透明边框），换电脑时可用「导出 / 导入」一键迁移。
           </div>
         </div>
       </div>
@@ -926,9 +1641,17 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
 
   const canvas = root.querySelector('#xhsPreviewCanvas');
   const redraw = () => {
-    if (canvas) renderXhsCanvas(canvas, studioState.draft, studioState.draft.slideIndex);
+    if (canvas) renderXhsCanvas(canvas, studioState.draft, studioState.style, studioState.draft.slideIndex);
   };
   redraw();
+
+  let redrawTimer = null;
+  const scheduleRedraw = () => {
+    clearTimeout(redrawTimer);
+    redrawTimer = setTimeout(redraw, 80);
+  };
+
+  const rerender = () => renderXhsStudioView(root, { studioState, getChannelItems, setBanner });
 
   const refreshComplianceUi = () => {
     const d = studioState.draft;
@@ -981,14 +1704,14 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
       studioState.q = '';
       studioState.selectedKey = '';
       studioState.draft = null;
-      renderXhsStudioView(root, { studioState, getChannelItems, setBanner });
+      rerender();
     });
   });
 
   // Search filter
   root.querySelector('#xhsSearchInput')?.addEventListener('input', (e) => {
     studioState.q = e.target.value;
-    renderXhsStudioView(root, { studioState, getChannelItems, setBanner });
+    rerender();
     const inp = root.querySelector('#xhsSearchInput');
     if (inp) {
       inp.focus();
@@ -996,20 +1719,18 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
     }
   });
 
-  // Pick source item
+  // Pick source item (keeps active custom template & PNG layers intact!)
   root.querySelectorAll('[data-xhs-pick-idx]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const item = visible[Number(btn.dataset.xhsPickIdx)];
       if (!item) return;
-      const prevTpl = studioState.draft?.template || 'vinyl';
       studioState.selectedKey = item.url || item.id || item.title || '';
       studioState.draft = buildXhsDraftFromItem(item, ch);
-      studioState.draft.template = prevTpl;
-      renderXhsStudioView(root, { studioState, getChannelItems, setBanner });
+      rerender();
     });
   });
 
-  // Slide switcher (Cover vs Detail Card)
+  // Slide switcher
   root.querySelectorAll('[data-xhs-slide]').forEach((btn) => {
     btn.addEventListener('click', () => {
       studioState.draft.slideIndex = Number(btn.dataset.xhsSlide) === 1 ? 1 : 0;
@@ -1020,23 +1741,281 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
     });
   });
 
-  // Template switcher
-  root.querySelectorAll('[data-xhs-tpl]').forEach((btn) => {
+  // Toggle customizer drawer
+  root.querySelector('#xhsToggleCustomizerBtn')?.addEventListener('click', () => {
+    studioState.showCustomizer = !studioState.showCustomizer;
+    rerender();
+  });
+
+  // Customizer sub-tabs
+  root.querySelectorAll('[data-xhs-ctab]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      studioState.draft.template = btn.dataset.xhsTpl;
-      root.querySelectorAll('[data-xhs-tpl]').forEach((b) => {
-        b.classList.toggle('admin-btn--accent', b.dataset.xhsTpl === studioState.draft.template);
-      });
-      redraw();
+      studioState.customizerTab = btn.dataset.xhsCtab;
+      rerender();
     });
   });
 
-  // Live card text edits
-  let redrawTimer = null;
-  const scheduleRedraw = () => {
-    clearTimeout(redrawTimer);
-    redrawTimer = setTimeout(redraw, 120);
+  // Built-in preset switch
+  root.querySelectorAll('[data-xhs-tpl]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const found = BUILTIN_TEMPLATES.find((t) => t.id === btn.dataset.xhsTpl);
+      if (!found) return;
+      studioState.activeTemplateId = found.id;
+      studioState.style = normalizeStyle(found.style);
+      studioState.saveNameInput = '';
+      rerender();
+    });
+  });
+
+  // Saved custom template apply
+  root.querySelectorAll('[data-xhs-custom-tpl]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const found = (studioState.customTemplates || []).find((t) => t.id === btn.dataset.xhsCustomTpl);
+      if (!found) return;
+      studioState.activeTemplateId = found.id;
+      studioState.style = normalizeStyle(found.style);
+      studioState.saveNameInput = found.name;
+      setBanner(`已套用自定义模板「${found.name}」`, 'ok');
+      rerender();
+    });
+  });
+
+  // Saved custom template delete
+  root.querySelectorAll('[data-xhs-del-tpl]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.xhsDelTpl;
+      const target = (studioState.customTemplates || []).find((t) => t.id === id);
+      if (!target) return;
+      if (!window.confirm(`确定删除自定义模板「${target.name}」吗？`)) return;
+      await idbDeleteTemplate(id);
+      studioState.customTemplates = studioState.customTemplates.filter((t) => t.id !== id);
+      if (studioState.activeTemplateId === id) {
+        studioState.activeTemplateId = 'custom_unsaved';
+      }
+      setBanner(`已删除模板「${target.name}」`, 'ok');
+      rerender();
+    });
+  });
+
+  // Style controls
+  const markCustomDirty = () => {
+    if (BUILTIN_TEMPLATES.some((t) => t.id === studioState.activeTemplateId)) {
+      studioState.activeTemplateId = 'custom_unsaved';
+      root.querySelectorAll('[data-xhs-tpl]').forEach((b) => b.classList.remove('admin-btn--accent'));
+    }
   };
+
+  root.querySelectorAll('[data-xhs-layout]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      studioState.style.layout = btn.dataset.xhsLayout;
+      markCustomDirty();
+      rerender();
+    });
+  });
+
+  root.querySelectorAll('[data-xhs-align]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      studioState.style.textAlign = btn.dataset.xhsAlign;
+      markCustomDirty();
+      rerender();
+    });
+  });
+
+  const bindColor = (sel, key) => {
+    root.querySelector(sel)?.addEventListener('input', (e) => {
+      studioState.style[key] = e.target.value;
+      markCustomDirty();
+      scheduleRedraw();
+    });
+  };
+  bindColor('#xhsBgColor', 'bgColor');
+  bindColor('#xhsBgColor2', 'bgColor2');
+  bindColor('#xhsTextColor', 'textColor');
+  bindColor('#xhsSubColor', 'subColor');
+  bindColor('#xhsAccentColor', 'accentColor');
+  bindColor('#xhsAccentColor2', 'accentColor2');
+
+  root.querySelector('#xhsUseGradBg')?.addEventListener('change', (e) => {
+    studioState.style.useGradientBg = e.target.checked;
+    markCustomDirty();
+    redraw();
+  });
+
+  const bindSlider = (sel, valSel, key, unit) => {
+    root.querySelector(sel)?.addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      studioState.style[key] = val;
+      const out = root.querySelector(valSel);
+      if (out) out.textContent = `${val}${unit}`;
+      markCustomDirty();
+      scheduleRedraw();
+    });
+  };
+  bindSlider('#xhsTitleSize', '#xhsValTitleSize', 'titleSize', 'px');
+  bindSlider('#xhsSubSize', '#xhsValSubSize', 'subSize', 'px');
+  bindSlider('#xhsImgRadius', '#xhsValRadius', 'imgRadius', 'px');
+  bindSlider('#xhsImgFocusY', '#xhsValFocus', 'imgFocusY', '%');
+  bindSlider('#xhsScrimOpacity', '#xhsValScrim', 'scrimOpacity', '%');
+  bindSlider('#xhsBgOpacity', '#xhsValBgOp', 'customBgOpacity', '%');
+  bindSlider('#xhsFrameOpacity', '#xhsValFrameOp', 'customFrameOpacity', '%');
+
+  // Layer uploads (Plan B: Background, Transparent PNG Frame, Per-post Cover)
+  root.querySelector('#xhsUploadBgInput')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await readUploadedImageAsDataUrl(file, { preserveAlpha: false, maxEdge: 1440 });
+      studioState.style.customBgDataUrl = dataUrl;
+      markCustomDirty();
+      setBanner('已载入自定义背景底图，可点击「保存为我的模板」长期复用', 'ok');
+      rerender();
+    } catch (err) {
+      setBanner(err.message || '底图载入失败', 'error');
+    }
+  });
+  root.querySelector('#xhsClearBgBtn')?.addEventListener('click', () => {
+    studioState.style.customBgDataUrl = '';
+    markCustomDirty();
+    rerender();
+  });
+
+  root.querySelector('#xhsUploadFrameInput')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await readUploadedImageAsDataUrl(file, { preserveAlpha: true, maxEdge: 1440 });
+      studioState.style.customFrameDataUrl = dataUrl;
+      markCustomDirty();
+      setBanner('已叠加自定义透明边框图层，可点击「保存为我的模板」长期复用', 'ok');
+      rerender();
+    } catch (err) {
+      setBanner(err.message || '透明边框载入失败', 'error');
+    }
+  });
+  root.querySelector('#xhsClearFrameBtn')?.addEventListener('click', () => {
+    studioState.style.customFrameDataUrl = '';
+    markCustomDirty();
+    rerender();
+  });
+  root.querySelectorAll('[data-xhs-fscope]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      studioState.style.frameScope = btn.dataset.xhsFscope;
+      markCustomDirty();
+      rerender();
+    });
+  });
+
+  root.querySelector('#xhsUploadCoverInput')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await readUploadedImageAsDataUrl(file, { preserveAlpha: false, maxEdge: 1440 });
+      studioState.draft.customCoverDataUrl = dataUrl;
+      setBanner('已替换当前笔记的本地封面图', 'ok');
+      rerender();
+    } catch (err) {
+      setBanner(err.message || '封面图载入失败', 'error');
+    }
+  });
+  root.querySelector('#xhsClearCoverBtn')?.addEventListener('click', () => {
+    studioState.draft.customCoverDataUrl = '';
+    setBanner('已恢复文章默认封面图', 'ok');
+    rerender();
+  });
+
+  // Brand & footer controls
+  root.querySelector('#xhsShowLogo')?.addEventListener('change', (e) => {
+    studioState.style.showLogo = e.target.checked;
+    markCustomDirty();
+    redraw();
+  });
+  root.querySelector('#xhsShowBadge')?.addEventListener('change', (e) => {
+    studioState.style.showBadge = e.target.checked;
+    markCustomDirty();
+    redraw();
+  });
+
+  const bindTextStyle = (sel, key) => {
+    root.querySelector(sel)?.addEventListener('input', (e) => {
+      studioState.style[key] = e.target.value;
+      markCustomDirty();
+      scheduleRedraw();
+    });
+  };
+  bindTextStyle('#xhsBrandName', 'brandName');
+  bindTextStyle('#xhsKickerOverride', 'kickerOverride');
+  bindTextStyle('#xhsFooterLeft', 'footerLeftOverride');
+  bindTextStyle('#xhsFooterRight', 'footerRight');
+  bindTextStyle('#xhsDetailFooterRight', 'detailFooterRight');
+
+  // Save / Export / Import custom templates
+  root.querySelector('#xhsSaveTplName')?.addEventListener('input', (e) => {
+    studioState.saveNameInput = e.target.value;
+  });
+
+  root.querySelector('#xhsSaveTplBtn')?.addEventListener('click', async () => {
+    const name = String(studioState.saveNameInput || '').trim().slice(0, 24);
+    if (!name) {
+      setBanner('请先输入自定义模板名称（例如：我的黑金周刊）', 'error');
+      root.querySelector('#xhsSaveTplName')?.focus();
+      return;
+    }
+    const existing = (studioState.customTemplates || []).find((t) => t.name === name);
+    const id = existing ? existing.id : `custom_${Date.now()}`;
+    const saved = await idbPutTemplate({ id, name, style: studioState.style });
+    studioState.customTemplates = [
+      saved,
+      ...(studioState.customTemplates || []).filter((t) => t.id !== saved.id),
+    ];
+    studioState.activeTemplateId = saved.id;
+    setBanner(`已保存自定义模板「${saved.name}」，以后可一键套用`, 'ok');
+    rerender();
+  });
+
+  root.querySelector('#xhsExportTplsBtn')?.addEventListener('click', () => {
+    const list = studioState.customTemplates || [];
+    if (!list.length) {
+      setBanner('暂无已保存的自定义模板，请先保存至少 1 套模板再导出', 'warn');
+      return;
+    }
+    downloadJsonFile(
+      { version: 1, exportedAt: new Date().toISOString(), templates: list },
+      `DopeMusicCN_XHS_Templates_${new Date().toISOString().slice(0, 10)}.json`
+    );
+    setBanner(`已导出 ${list.length} 套自定义模板备份文件`, 'ok');
+  });
+
+  root.querySelector('#xhsImportTplsInput')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const arr = Array.isArray(parsed?.templates) ? parsed.templates : Array.isArray(parsed) ? parsed : [];
+      if (!arr.length) throw new Error('JSON 文件中未找到有效模板');
+      let imported = 0;
+      for (const item of arr.slice(0, 30)) {
+        if (!item || !item.name || !item.style) continue;
+        const saved = await idbPutTemplate({
+          id: item.id && String(item.id).startsWith('custom_') ? item.id : `custom_${Date.now()}_${imported}`,
+          name: item.name,
+          style: item.style,
+        });
+        studioState.customTemplates = [
+          saved,
+          ...(studioState.customTemplates || []).filter((t) => t.id !== saved.id),
+        ];
+        imported += 1;
+      }
+      if (!imported) throw new Error('模板格式不合法');
+      setBanner(`成功导入 ${imported} 套自定义模板`, 'ok');
+      rerender();
+    } catch (err) {
+      setBanner(err.message || '导入模板失败，请确认 JSON 文件有效', 'error');
+    }
+  });
+
+  // Live card text edits
   root.querySelector('#xhsCardHeadline')?.addEventListener('input', (e) => {
     studioState.draft.cardHeadline = e.target.value;
     scheduleRedraw();
@@ -1067,17 +2046,15 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
     refreshComplianceUi();
   });
 
-  // Reset to default layout for current item
+  // Reset text for current item (keeps custom template!)
   root.querySelector('#xhsRegenerateBtn')?.addEventListener('click', () => {
     const match =
       rawList.find((it) => (it.url || it.id || it.title) === studioState.selectedKey) ||
       visible[0];
     if (match) {
-      const prevTpl = studioState.draft.template;
       studioState.draft = buildXhsDraftFromItem(match, ch);
-      studioState.draft.template = prevTpl;
-      renderXhsStudioView(root, { studioState, getChannelItems, setBanner });
-      setBanner('已重置为当前条目的默认图文与文案', 'ok');
+      rerender();
+      setBanner('已重置当前条目的默认文字与文案（保留当前模板样式）', 'ok');
     }
   });
 
@@ -1090,7 +2067,7 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
 
   root.querySelector('#xhsDownloadCurBtn')?.addEventListener('click', async () => {
     if (!canvas) return;
-    await renderXhsCanvas(canvas, studioState.draft, studioState.draft.slideIndex);
+    await renderXhsCanvas(canvas, studioState.draft, studioState.style, studioState.draft.slideIndex);
     const suffix = studioState.draft.slideIndex === 0 ? '01_cover' : '02_detail';
     downloadCanvasPng(canvas, `XHS_${slugify(studioState.draft.cardHeadline)}_${suffix}.png`);
     setBanner(`已导出 1080×1440 高清 PNG（${studioState.draft.slideIndex === 0 ? '封面图' : '详情卡'}）`, 'ok');
@@ -1101,12 +2078,12 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
     if (!canvas) return;
     const base = slugify(studioState.draft.cardHeadline);
     const prevIdx = studioState.draft.slideIndex;
-    await renderXhsCanvas(canvas, studioState.draft, 0);
+    await renderXhsCanvas(canvas, studioState.draft, studioState.style, 0);
     downloadCanvasPng(canvas, `XHS_${base}_01_cover.png`);
     await new Promise((r) => setTimeout(r, 260));
-    await renderXhsCanvas(canvas, studioState.draft, 1);
+    await renderXhsCanvas(canvas, studioState.draft, studioState.style, 1);
     downloadCanvasPng(canvas, `XHS_${base}_02_detail.png`);
-    await renderXhsCanvas(canvas, studioState.draft, prevIdx);
+    await renderXhsCanvas(canvas, studioState.draft, studioState.style, prevIdx);
     setBanner('已依次导出全套 2 张 1080×1440 高清小红书图文（封面 + 详情卡）', 'ok');
   });
 
