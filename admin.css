@@ -34,6 +34,14 @@
        url("./assets/fonts/ibm-plex-mono-latin-500-normal.woff") format("woff");
 }
 
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("./assets/fonts/outfit-latin-800-normal.woff2") format("woff2");
+}
+
 :root {
   color-scheme: light;
   --bg: #f6f4f7;
@@ -2423,6 +2431,112 @@ button, input, select, textarea {
   color: var(--accent);
   font-size: 12px;
   font-weight: 600;
+}
+
+/* Quick Image Typography Controls (Font Family, Weight, Size, Line Height) */
+.xhs-typo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+}
+
+.xhs-typo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.xhs-typo-head strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.xhs-font-row,
+.xhs-size-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 10px;
+}
+
+.xhs-mini-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.xhs-select-sm {
+  min-height: 32px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.xhs-stepper-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.xhs-step-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.xhs-step-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.xhs-step-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.xhs-typo-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.xhs-weight-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.xhs-lh-field {
+  flex: 1 1 130px;
+  min-width: 125px;
+}
+
+@media (max-width: 520px) {
+  .xhs-font-row,
+  .xhs-size-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 

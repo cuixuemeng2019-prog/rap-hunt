@@ -30,6 +30,46 @@ const LAYOUT_OPTIONS = [
   { id: 'text_top', label: '上文下图' },
 ];
 
+const FONT_OPTIONS = [
+  {
+    id: 'sans',
+    label: '现代黑体（默认）',
+    family: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif',
+  },
+  {
+    id: 'serif',
+    label: '杂志宋体（高级感）',
+    family: '"Newsreader", "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif',
+  },
+  {
+    id: 'poster',
+    label: '街头粗黑（海报感）',
+    family: '"Outfit", "PingFang SC", "Heiti SC", "Microsoft YaHei", "Arial Black", sans-serif',
+  },
+  {
+    id: 'kai',
+    label: '文艺楷体（叙事感）',
+    family: '"Kaiti SC", "STKaiti", "KaiTi", "BiauKai", "FangSong", "Noto Serif CJK SC", serif',
+  },
+  {
+    id: 'round',
+    label: '圆润手账（小红书风）',
+    family: '"Yuanti SC", "STYuanti", "Hiragino Maru Gothic ProN", "PingFang SC", "Microsoft YaHei", sans-serif',
+  },
+  {
+    id: 'mono',
+    label: '潮流等宽（机能杂志）',
+    family: '"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, "PingFang SC", "Microsoft YaHei", monospace',
+  },
+];
+
+const TITLE_WEIGHT_OPTIONS = [
+  { value: 600, label: '适中' },
+  { value: 700, label: '加粗' },
+  { value: 800, label: '粗黑' },
+  { value: 900, label: '特粗' },
+];
+
 const DEFAULT_STYLE = {
   layout: 'card',
   bgColor: '#111016',
@@ -39,8 +79,14 @@ const DEFAULT_STYLE = {
   subColor: '#d0cadb',
   accentColor: '#df1d78',
   accentColor2: '#ff8a1e',
-  titleSize: 54,
-  subSize: 30,
+  titleFont: 'sans',
+  bodyFont: 'sans',
+  titleWeight: 800,
+  titleSize: 48,
+  subSize: 27,
+  lineHeight: 1.5,
+  customFontName: '',
+  customFontDataUrl: '',
   textAlign: 'left',
   imgRadius: 28,
   imgFocusY: 24,
@@ -75,8 +121,11 @@ const BUILTIN_TEMPLATES = [
       subColor: '#d0cadb',
       accentColor: '#742bf0',
       accentColor2: '#ff8a1e',
-      titleSize: 54,
-      subSize: 30,
+      titleFont: 'sans',
+      bodyFont: 'sans',
+      titleWeight: 800,
+      titleSize: 48,
+      subSize: 27,
       imgRadius: 28,
     },
   },
@@ -95,8 +144,11 @@ const BUILTIN_TEMPLATES = [
       subColor: '#595566',
       accentColor: '#4d49fc',
       accentColor2: '#d9254f',
-      titleSize: 52,
-      subSize: 30,
+      titleFont: 'serif',
+      bodyFont: 'sans',
+      titleWeight: 700,
+      titleSize: 48,
+      subSize: 27,
       imgRadius: 26,
     },
   },
@@ -115,8 +167,11 @@ const BUILTIN_TEMPLATES = [
       subColor: '#e4dfee',
       accentColor: '#df1d78',
       accentColor2: '#ff8a1e',
-      titleSize: 60,
-      subSize: 32,
+      titleFont: 'poster',
+      bodyFont: 'sans',
+      titleWeight: 900,
+      titleSize: 54,
+      subSize: 28,
       imgRadius: 0,
       scrimOpacity: 82,
     },
@@ -136,8 +191,11 @@ const BUILTIN_TEMPLATES = [
       subColor: '#5a554c',
       accentColor: '#d9254f',
       accentColor2: '#ff7a1a',
-      titleSize: 56,
-      subSize: 30,
+      titleFont: 'serif',
+      bodyFont: 'sans',
+      titleWeight: 800,
+      titleSize: 50,
+      subSize: 27,
       imgRadius: 24,
     },
   },
@@ -152,14 +210,30 @@ const RISK_PATTERNS = [
 ];
 
 const imageCache = new Map();
+const loadedCustomFontMap = new Map();
 let brandLogoPromise = null;
+
+function isValidFontId(id, hasCustom) {
+  if (id === 'custom' && hasCustom) return true;
+  return FONT_OPTIONS.some((o) => o.id === id);
+}
 
 function normalizeStyle(raw) {
   const src = raw && typeof raw === 'object' ? raw : {};
   const merged = { ...DEFAULT_STYLE, ...src };
   merged.layout = LAYOUT_OPTIONS.some((o) => o.id === merged.layout) ? merged.layout : 'card';
-  merged.titleSize = clampNum(merged.titleSize, 38, 76, 54);
-  merged.subSize = clampNum(merged.subSize, 22, 42, 30);
+  const hasCustomFont = Boolean(merged.customFontDataUrl);
+  merged.titleFont = isValidFontId(merged.titleFont, hasCustomFont) ? merged.titleFont : 'sans';
+  merged.bodyFont = isValidFontId(merged.bodyFont, hasCustomFont) ? merged.bodyFont : 'sans';
+  merged.titleWeight = TITLE_WEIGHT_OPTIONS.some((o) => o.value === Number(merged.titleWeight))
+    ? Number(merged.titleWeight)
+    : 800;
+  merged.titleSize = clampNum(merged.titleSize, 28, 84, 48);
+  merged.subSize = clampNum(merged.subSize, 18, 46, 27);
+  const lh = Number(merged.lineHeight);
+  merged.lineHeight = Number.isFinite(lh) ? Math.max(1.2, Math.min(2.0, Math.round(lh * 20) / 20)) : 1.5;
+  merged.customFontName = String(merged.customFontName || '').slice(0, 32);
+  merged.customFontDataUrl = String(merged.customFontDataUrl || '');
   merged.imgRadius = clampNum(merged.imgRadius, 0, 56, 28);
   merged.imgFocusY = clampNum(merged.imgFocusY, 0, 100, 24);
   merged.scrimOpacity = clampNum(merged.scrimOpacity, 0, 95, 78);
@@ -171,6 +245,67 @@ function normalizeStyle(raw) {
   merged.showLogo = merged.showLogo !== false;
   merged.showBadge = merged.showBadge !== false;
   return merged;
+}
+
+function getCustomFontFamilyKey(dataUrl) {
+  if (!dataUrl) return '';
+  if (loadedCustomFontMap.has(dataUrl)) return loadedCustomFontMap.get(dataUrl).family;
+  return '';
+}
+
+async function ensureCustomFontLoaded(style) {
+  const dataUrl = String(style?.customFontDataUrl || '');
+  if (!dataUrl || typeof FontFace === 'undefined') return '';
+  if (loadedCustomFontMap.has(dataUrl)) {
+    const entry = loadedCustomFontMap.get(dataUrl);
+    await entry.promise;
+    return entry.family;
+  }
+  const family = `XhsCustomFont_${loadedCustomFontMap.size + 1}`;
+  const promise = (async () => {
+    try {
+      const ff = new FontFace(family, `url(${dataUrl})`);
+      const loaded = await ff.load();
+      document.fonts.add(loaded);
+      return family;
+    } catch {
+      return '';
+    }
+  })();
+  loadedCustomFontMap.set(dataUrl, { family, promise });
+  return await promise;
+}
+
+function resolveFontFamily(fontId, style) {
+  if (fontId === 'custom' && style?.customFontDataUrl) {
+    const key = getCustomFontFamilyKey(style.customFontDataUrl);
+    if (key) {
+      return `"${key}", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+    }
+  }
+  const found = FONT_OPTIONS.find((o) => o.id === fontId);
+  return found ? found.family : FONT_OPTIONS[0].family;
+}
+
+function readUploadedFontAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const fname = String(file?.name || '');
+    if (!file || !/\.(ttf|otf|woff2?|ttc)$/i.test(fname)) {
+      reject(new Error('仅支持 .ttf / .otf / .woff / .woff2 字体文件'));
+      return;
+    }
+    if (file.size > 12 * 1024 * 1024) {
+      reject(new Error('字体文件请控制在 12MB 以内'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('字体文件读取失败'));
+    reader.onload = () => {
+      const cleanName = fname.replace(/\.[^.]+$/, '').slice(0, 28) || '自定义字体';
+      resolve({ name: cleanName, dataUrl: String(reader.result || '') });
+    };
+    reader.readAsDataURL(file);
+  });
 }
 
 function clampNum(v, min, max, fallback) {
@@ -817,6 +952,7 @@ function drawCustomFrameOverlay(ctx, frameImg, style, slideIndex) {
 function drawBrandHeader(ctx, logoImg, style, { dark = true, kicker = '', slideBadge = '' } = {}) {
   const padX = 76;
   const topY = 64;
+  const titleFamily = resolveFontFamily(style.titleFont, style);
   const fg = style.layout === 'poster' ? '#ffffff' : style.textColor || (dark ? '#f6f4fa' : '#141219');
   const muted = style.layout === 'poster'
     ? 'rgba(255,255,255,0.74)'
@@ -833,19 +969,19 @@ function drawBrandHeader(ctx, logoImg, style, { dark = true, kicker = '', slideB
 
   if (brandLabel) {
     ctx.fillStyle = fg;
-    ctx.font = '800 32px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.font = `800 32px ${titleFamily}`;
     ctx.fillText(brandLabel, textX, topY + 28);
   }
 
   if (kickerLabel) {
     ctx.fillStyle = muted;
-    ctx.font = '500 20px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = '500 20px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.fillText(kickerLabel.toUpperCase(), textX, brandLabel ? topY + 54 : topY + 34);
   }
 
   if (style.showBadge && slideBadge) {
     ctx.save();
-    ctx.font = '600 22px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = '600 22px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
     const tw = ctx.measureText(slideBadge).width;
     const bw = tw + 36;
     const bh = 44;
@@ -863,6 +999,7 @@ function drawBrandHeader(ctx, logoImg, style, { dark = true, kicker = '', slideB
 function drawBrandFooter(ctx, style, { dark = true, leftText = '', rightText = '' } = {}) {
   const padX = 76;
   const yLine = CARD_H - 116;
+  const bodyFamily = resolveFontFamily(style.bodyFont, style);
   ctx.save();
   ctx.strokeStyle = dark ? 'rgba(255,255,255,0.15)' : 'rgba(20,18,25,0.11)';
   ctx.lineWidth = 1.5;
@@ -874,12 +1011,12 @@ function drawBrandFooter(ctx, style, { dark = true, leftText = '', rightText = '
   ctx.fillStyle = style.layout === 'poster'
     ? 'rgba(255,255,255,0.72)'
     : style.subColor || (dark ? 'rgba(246,244,250,0.68)' : '#5c5868');
-  ctx.font = '500 23px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.font = `500 23px ${bodyFamily}`;
   if (leftText) ctx.fillText(leftText, padX, CARD_H - 64);
 
   if (rightText) {
     ctx.fillStyle = style.accentColor2 || style.accentColor || (dark ? '#ff8a1e' : '#4d49fc');
-    ctx.font = '600 23px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.font = `600 23px ${bodyFamily}`;
     const rw = ctx.measureText(rightText).width;
     ctx.fillText(rightText, CARD_W - padX - rw, CARD_H - 64);
   }
@@ -910,15 +1047,14 @@ function drawNewsDetailPanel(ctx, paragraphs, { x, y, w, h }, style, { dark = tr
     .filter(Boolean);
   if (!list.length || h < 120) return;
 
+  const bodyFamily = resolveFontFamily(style.bodyFont, style);
   const padTop = 26;
   const padBot = 24;
   const padLeft = 40;
   const padRight = 30;
   const innerW = w - padLeft - padRight;
   const headerH = 38;
-  const availH = h - padTop - padBot - headerH;
 
-  // Card surface container
   ctx.save();
   roundRectPath(ctx, x, y, w, h, 24);
   if (frosted) {
@@ -935,7 +1071,6 @@ function drawNewsDetailPanel(ctx, paragraphs, { x, y, w, h }, style, { dark = tr
     ctx.stroke();
   }
 
-  // Left vertical gradient accent stripe
   const stripeGrad = ctx.createLinearGradient(0, y + 24, 0, y + h - 24);
   stripeGrad.addColorStop(0, style.accentColor || '#df1d78');
   stripeGrad.addColorStop(1, style.accentColor2 || style.accentColor || '#ff8a1e');
@@ -943,34 +1078,17 @@ function drawNewsDetailPanel(ctx, paragraphs, { x, y, w, h }, style, { dark = tr
   ctx.fillStyle = stripeGrad;
   ctx.fill();
 
-  // Micro kicker inside detail panel
   ctx.fillStyle = style.accentColor2 || style.accentColor || (dark ? '#ff8a1e' : '#4d49fc');
-  ctx.font = '700 20px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.font = '700 20px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
   ctx.fillText('NEWS DETAIL · 新闻详情', x + padLeft, y + padTop + 18);
 
-  // Pick largest readable font size that fits maximum news content cleanly
-  const startFont = Math.min(28, Math.max(23, style.subSize - 2));
-  const candidates = Array.from(new Set([startFont, 26, 24, 22])).filter((s) => s <= startFont);
-  let chosen = null;
+  // Directly respect user-chosen body font size and line height
+  const fontSize = clampNum(style.subSize, 18, 46, 27);
+  const lineH = Math.round(fontSize * (style.lineHeight || 1.5));
+  const paraGap = Math.round(fontSize * 0.56);
+  ctx.font = `400 ${fontSize}px ${bodyFamily}`;
+  const blocks = list.map((p) => wrapLines(ctx, p, innerW, 18));
 
-  for (const fontSize of candidates) {
-    const lineH = Math.round(fontSize * 1.5);
-    const paraGap = Math.round(fontSize * 0.56);
-    ctx.font = `400 ${fontSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
-    const blocks = [];
-    let totalH = 0;
-    for (let i = 0; i < list.length; i += 1) {
-      const wrapped = wrapLines(ctx, list[i], innerW, 12);
-      const blockH = wrapped.length * lineH;
-      totalH += blockH + (i > 0 ? paraGap : 0);
-      blocks.push(wrapped);
-    }
-    chosen = { fontSize, lineH, paraGap, blocks, totalH };
-    if (totalH <= availH) break;
-  }
-
-  const { fontSize, lineH, paraGap, blocks } = chosen;
-  ctx.font = `400 ${fontSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
   ctx.fillStyle = frosted
     ? 'rgba(255, 255, 255, 0.92)'
     : dark
@@ -1006,6 +1124,10 @@ function drawNewsDetailPanel(ctx, paragraphs, { x, y, w, h }, style, { dark = tr
 }
 
 function renderSingleNewsCard(ctx, { draft, style, coverImg, logoImg, bgImg, frameImg, padX, contentW, isBgDark, focusY, footerLeft }) {
+  const titleFamily = resolveFontFamily(style.titleFont, style);
+  const headWeight = style.titleWeight || 800;
+  const headSize = clampNum(style.titleSize, 28, 84, 48);
+  const titleLH = Math.round(headSize * 1.26);
   const badgeText = draft.publishedDate || 'NEWS';
   const footerRight =
     !style.footerRight || style.footerRight === '右滑看详情 →'
@@ -1045,7 +1167,7 @@ function renderSingleNewsCard(ctx, { draft, style, coverImg, logoImg, bgImg, fra
 
     drawAccentBar(ctx, {
       x: padX,
-      y: 470,
+      y: 458,
       width: 112,
       containerW: contentW,
       height: 8,
@@ -1054,21 +1176,20 @@ function renderSingleNewsCard(ctx, { draft, style, coverImg, logoImg, bgImg, fra
       color2: style.accentColor2,
     });
 
-    const headSize = Math.min(style.titleSize, 48);
-    const titleLH = Math.round(headSize * 1.28);
     ctx.fillStyle = style.textColor || '#ffffff';
-    ctx.font = `800 ${headSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+    ctx.font = `${headWeight} ${headSize}px ${titleFamily}`;
     const titleLines = wrapLines(ctx, draft.cardHeadline, contentW, 3);
+    const titleStartY = 478 + Math.round(headSize * 0.98);
     const afterTitleY = drawAlignedTextLines(ctx, titleLines, {
       x: padX,
       width: contentW,
-      startY: 536,
+      startY: titleStartY,
       lineHeight: titleLH,
       align: style.textAlign,
-      maxY: 740,
+      maxY: bottomLimit - 280,
     });
 
-    const boxY = Math.min(afterTitleY + 4, 740);
+    const boxY = Math.min(afterTitleY + 4, bottomLimit - 260);
     drawNewsDetailPanel(ctx, newsParas, { x: padX, y: boxY, w: contentW, h: bottomLimit - boxY }, style, {
       dark: true,
       frosted: true,
@@ -1095,22 +1216,21 @@ function renderSingleNewsCard(ctx, { draft, style, coverImg, logoImg, bgImg, fra
       color2: style.accentColor2,
     });
 
-    const headSize = Math.min(style.titleSize, 46);
-    const titleLH = Math.round(headSize * 1.28);
     ctx.fillStyle = style.textColor;
-    ctx.font = `800 ${headSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+    ctx.font = `${headWeight} ${headSize}px ${titleFamily}`;
     const hLines = wrapLines(ctx, draft.cardHeadline, contentW, 3);
+    const titleStartY = 166 + Math.round(headSize * 0.95);
     const afterTitleY = drawAlignedTextLines(ctx, hLines, {
       x: padX,
       width: contentW,
-      startY: 206,
+      startY: titleStartY,
       lineHeight: titleLH,
       align: style.textAlign,
-      maxY: 390,
+      maxY: 460,
     });
 
-    const imgY = Math.min(afterTitleY + 4, 386);
-    const imgH = 348;
+    const imgY = Math.min(afterTitleY + 4, 456);
+    const imgH = Math.max(260, Math.min(348, bottomLimit - imgY - 300));
     if (!isBgDark) {
       ctx.save();
       ctx.shadowColor = 'rgba(0, 0, 0, 0.10)';
@@ -1126,11 +1246,11 @@ function renderSingleNewsCard(ctx, { draft, style, coverImg, logoImg, bgImg, fra
     } else {
       drawFallbackBackdrop(ctx, padX, imgY, contentW, imgH, style.imgRadius, style, isBgDark);
       ctx.fillStyle = isBgDark ? '#ffffff' : '#16141a';
-      ctx.font = '800 46px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      ctx.font = `800 46px ${titleFamily}`;
       ctx.fillText(style.brandName || 'DOPEMUSICCN', padX + 40, imgY + imgH - 48);
     }
 
-    const boxY = imgY + imgH + 24;
+    const boxY = imgY + imgH + 22;
     drawNewsDetailPanel(ctx, newsParas, { x: padX, y: boxY, w: contentW, h: bottomLimit - boxY }, style, {
       dark: isBgDark,
       frosted: false,
@@ -1147,7 +1267,7 @@ function renderSingleNewsCard(ctx, { draft, style, coverImg, logoImg, bgImg, fra
   drawBrandHeader(ctx, logoImg, style, { dark: isBgDark, kicker: draft.kicker, slideBadge: badgeText });
 
   const imgY = 148;
-  const imgH = 408;
+  const imgH = headSize > 62 ? 356 : 408;
   if (isGallery || !isBgDark) {
     ctx.save();
     ctx.shadowColor = 'rgba(0, 0, 0, 0.11)';
@@ -1163,11 +1283,11 @@ function renderSingleNewsCard(ctx, { draft, style, coverImg, logoImg, bgImg, fra
   } else {
     drawFallbackBackdrop(ctx, padX, imgY, contentW, imgH, style.imgRadius, style, isBgDark);
     ctx.fillStyle = isBgDark ? '#ffffff' : '#16141a';
-    ctx.font = '800 48px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+    ctx.font = `800 48px ${titleFamily}`;
     ctx.fillText(style.brandName || 'DOPEMUSICCN', padX + 44, imgY + imgH - 52);
   }
 
-  const barY = imgY + imgH + 34;
+  const barY = imgY + imgH + 30;
   drawAccentBar(ctx, {
     x: padX,
     y: barY,
@@ -1179,21 +1299,20 @@ function renderSingleNewsCard(ctx, { draft, style, coverImg, logoImg, bgImg, fra
     color2: style.accentColor2,
   });
 
-  const headSize = Math.min(style.titleSize, 46);
-  const titleLH = Math.round(headSize * 1.28);
   ctx.fillStyle = style.textColor;
-  ctx.font = `${isGallery ? '700' : '800'} ${headSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+  ctx.font = `${headWeight} ${headSize}px ${titleFamily}`;
   const hLines = wrapLines(ctx, draft.cardHeadline, contentW, 3);
+  const titleStartY = barY + 20 + Math.round(headSize * 0.95);
   const afterTitleY = drawAlignedTextLines(ctx, hLines, {
     x: padX,
     width: contentW,
-    startY: barY + 60,
+    startY: titleStartY,
     lineHeight: titleLH,
     align: style.textAlign,
-    maxY: 825,
+    maxY: bottomLimit - 280,
   });
 
-  const boxY = Math.min(afterTitleY + 4, 822);
+  const boxY = Math.min(afterTitleY + 4, bottomLimit - 260);
   drawNewsDetailPanel(ctx, newsParas, { x: padX, y: boxY, w: contentW, h: bottomLimit - boxY }, style, {
     dark: isBgDark,
     frosted: false,
@@ -1215,7 +1334,13 @@ async function renderXhsCanvas(canvas, draft, styleInput, slideIndex = 0) {
     style.showLogo ? loadLocalLogo() : Promise.resolve(null),
     style.customBgDataUrl ? loadCoverImage(style.customBgDataUrl) : Promise.resolve(null),
     style.customFrameDataUrl ? loadCoverImage(style.customFrameDataUrl) : Promise.resolve(null),
+    ensureCustomFontLoaded(style),
   ]);
+
+  const titleFamily = resolveFontFamily(style.titleFont, style);
+  const bodyFamily = resolveFontFamily(style.bodyFont, style);
+  const headWeight = style.titleWeight || 800;
+  const bodyLHMult = style.lineHeight || 1.5;
 
   const padX = 76;
   const contentW = CARD_W - padX * 2;
@@ -1248,7 +1373,6 @@ async function renderXhsCanvas(canvas, draft, styleInput, slideIndex = 0) {
   // ==========================
   if (slideIndex === 0) {
     if (style.layout === 'poster') {
-      // Full-bleed poster layout
       if (coverImg) {
         drawCoverImageCropped(ctx, coverImg, 0, 0, CARD_W, CARD_H, 0, focusY);
       } else if (bgImg) {
@@ -1275,7 +1399,7 @@ async function renderXhsCanvas(canvas, draft, styleInput, slideIndex = 0) {
 
       drawAccentBar(ctx, {
         x: padX,
-        y: 806,
+        y: 786,
         width: 124,
         containerW: contentW,
         height: 10,
@@ -1286,25 +1410,25 @@ async function renderXhsCanvas(canvas, draft, styleInput, slideIndex = 0) {
 
       const titleLH = Math.round(style.titleSize * 1.28);
       ctx.fillStyle = style.textColor || '#ffffff';
-      ctx.font = `800 ${style.titleSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+      ctx.font = `${headWeight} ${style.titleSize}px ${titleFamily}`;
       const titleLines = wrapLines(ctx, draft.cardHeadline, contentW, 4);
       let curY = drawAlignedTextLines(ctx, titleLines, {
         x: padX,
         width: contentW,
-        startY: 896,
+        startY: 808 + Math.round(style.titleSize * 0.96),
         lineHeight: titleLH,
         align: style.textAlign,
         maxY: CARD_H - 220,
       });
 
       ctx.fillStyle = style.subColor || 'rgba(255, 255, 255, 0.85)';
-      ctx.font = `400 ${style.subSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+      ctx.font = `400 ${style.subSize}px ${bodyFamily}`;
       const subLines = wrapLines(ctx, draft.cardSub, contentW, 2);
       drawAlignedTextLines(ctx, subLines, {
         x: padX,
         width: contentW,
         startY: curY + 10,
-        lineHeight: Math.round(style.subSize * 1.5),
+        lineHeight: Math.round(style.subSize * bodyLHMult),
         align: style.textAlign,
         maxY: CARD_H - 140,
       });
@@ -1315,7 +1439,6 @@ async function renderXhsCanvas(canvas, draft, styleInput, slideIndex = 0) {
     }
 
     if (style.layout === 'text_top') {
-      // Magazine editorial layout: headline on top, bold artwork card below
       drawBaseBackground(ctx, style, bgImg, isBgDark);
       drawBrandHeader(ctx, logoImg, style, { dark: isBgDark, kicker: draft.kicker, slideBadge: '01 / 02' });
 
@@ -1330,27 +1453,27 @@ async function renderXhsCanvas(canvas, draft, styleInput, slideIndex = 0) {
         color2: style.accentColor2,
       });
 
-      const titleLH = Math.round(style.titleSize * 1.3);
+      const titleLH = Math.round(style.titleSize * 1.28);
       ctx.fillStyle = style.textColor;
-      ctx.font = `800 ${style.titleSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+      ctx.font = `${headWeight} ${style.titleSize}px ${titleFamily}`;
       const hLines = wrapLines(ctx, draft.cardHeadline, contentW, 3);
       let cy = drawAlignedTextLines(ctx, hLines, {
         x: padX,
         width: contentW,
-        startY: 238,
+        startY: 184 + Math.round(style.titleSize * 0.95),
         lineHeight: titleLH,
         align: style.textAlign,
         maxY: 480,
       });
 
       ctx.fillStyle = style.subColor;
-      ctx.font = `400 ${style.subSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+      ctx.font = `400 ${style.subSize}px ${bodyFamily}`;
       const sLines = wrapLines(ctx, draft.cardSub, contentW, 2);
       cy = drawAlignedTextLines(ctx, sLines, {
         x: padX,
         width: contentW,
         startY: cy + 8,
-        lineHeight: Math.round(style.subSize * 1.5),
+        lineHeight: Math.round(style.subSize * bodyLHMult),
         align: style.textAlign,
         maxY: 590,
       });
@@ -1375,7 +1498,7 @@ async function renderXhsCanvas(canvas, draft, styleInput, slideIndex = 0) {
       } else {
         drawFallbackBackdrop(ctx, padX, imgTop, contentW, imgH, style.imgRadius, style, isBgDark);
         ctx.fillStyle = isBgDark ? '#ffffff' : '#16141a';
-        ctx.font = '800 50px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.font = `800 50px ${titleFamily}`;
         ctx.fillText(style.brandName || 'DOPEMUSICCN', padX + 44, imgTop + imgH - 56);
       }
 
@@ -1411,11 +1534,11 @@ async function renderXhsCanvas(canvas, draft, styleInput, slideIndex = 0) {
     } else {
       drawFallbackBackdrop(ctx, imgX, imgY, imgW, imgH, style.imgRadius, style, isBgDark);
       ctx.fillStyle = isBgDark ? '#ffffff' : '#16141a';
-      ctx.font = '800 54px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      ctx.font = `800 54px ${titleFamily}`;
       ctx.fillText(style.brandName || 'DOPEMUSICCN', imgX + 48, imgY + imgH - 64);
     }
 
-    const textTopY = imgY + imgH + 52;
+    const textTopY = imgY + imgH + 48;
     drawAccentBar(ctx, {
       x: padX,
       y: textTopY,
@@ -1427,27 +1550,27 @@ async function renderXhsCanvas(canvas, draft, styleInput, slideIndex = 0) {
       color2: style.accentColor2,
     });
 
-    const titleLH = Math.round(style.titleSize * 1.32);
+    const titleLH = Math.round(style.titleSize * 1.3);
     ctx.fillStyle = style.textColor;
-    ctx.font = `${isGallery ? '700' : '800'} ${style.titleSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+    ctx.font = `${headWeight} ${style.titleSize}px ${titleFamily}`;
     const hLines = wrapLines(ctx, draft.cardHeadline, contentW, 3);
     const cy = drawAlignedTextLines(ctx, hLines, {
       x: padX,
       width: contentW,
-      startY: textTopY + 74,
+      startY: textTopY + 22 + Math.round(style.titleSize * 0.95),
       lineHeight: titleLH,
       align: style.textAlign,
       maxY: CARD_H - 220,
     });
 
     ctx.fillStyle = style.subColor;
-    ctx.font = `400 ${style.subSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+    ctx.font = `400 ${style.subSize}px ${bodyFamily}`;
     const sLines = wrapLines(ctx, draft.cardSub, contentW, 3);
     drawAlignedTextLines(ctx, sLines, {
       x: padX,
       width: contentW,
       startY: cy + 8,
-      lineHeight: Math.round(style.subSize * 1.52),
+      lineHeight: Math.round(style.subSize * bodyLHMult),
       align: style.textAlign,
       maxY: CARD_H - 144,
     });
@@ -1468,7 +1591,6 @@ async function renderXhsCanvas(canvas, draft, styleInput, slideIndex = 0) {
   const surfaceFill = dark ? 'rgba(255,255,255,0.065)' : 'rgba(20,18,25,0.045)';
   const rowFill = dark ? 'rgba(255,255,255,0.055)' : 'rgba(20,18,25,0.04)';
 
-  // Compact header card with mini thumbnail + title
   const topCardY = 166;
   const topCardH = 190;
   roundRectPath(ctx, padX, topCardY, contentW, topCardH, 24);
@@ -1485,16 +1607,17 @@ async function renderXhsCanvas(canvas, draft, styleInput, slideIndex = 0) {
   const miniTextX = padX + 24 + thumbSize + 28;
   const miniTextW = contentW - thumbSize - 76;
   ctx.fillStyle = style.accentColor2 || style.accentColor || (dark ? '#ff8a1e' : '#4d49fc');
-  ctx.font = '700 22px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.font = '700 22px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
   ctx.fillText(draft.detailHeading, miniTextX, topCardY + 54);
 
+  const miniHeadSize = Math.min(38, Math.max(24, Math.round(style.titleSize * 0.62)));
   ctx.fillStyle = style.textColor || (dark ? '#ffffff' : '#000000');
-  ctx.font = '700 32px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.font = `${Math.min(800, headWeight)} ${miniHeadSize}px ${titleFamily}`;
   const miniTitleLines = wrapLines(ctx, draft.cardHeadline, miniTextW, 2);
   let my = topCardY + 104;
   for (const line of miniTitleLines) {
     ctx.fillText(line, miniTextX, my);
-    my += 44;
+    my += Math.round(miniHeadSize * 1.35);
   }
 
   let rowY = topCardY + topCardH + 56;
@@ -1506,46 +1629,49 @@ async function renderXhsCanvas(canvas, draft, styleInput, slideIndex = 0) {
 
   if (draft.channel === 'releases' && linesList.length >= 4) {
     ctx.fillStyle = style.subColor || (dark ? 'rgba(246,244,250,0.65)' : '#595959');
-    ctx.font = '600 24px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = '600 24px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.fillText('TRACKLIST · 曲目速览', padX, rowY);
     rowY += 42;
 
+    const trackFontSize = Math.min(34, Math.max(20, style.subSize));
+    const trackRowH = Math.max(58, Math.round(trackFontSize * 2.35));
     for (let i = 0; i < linesList.length; i += 1) {
-      if (rowY + 64 > maxY) break;
-      roundRectPath(ctx, padX, rowY, contentW, 68, 14);
+      if (rowY + trackRowH > maxY) break;
+      roundRectPath(ctx, padX, rowY, contentW, trackRowH, 14);
       ctx.fillStyle = rowFill;
       ctx.fill();
 
       ctx.fillStyle = style.textColor || (dark ? '#f4f2f7' : '#141219');
-      ctx.font = '500 28px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.font = `500 ${trackFontSize}px ${bodyFamily}`;
       const tl = wrapLines(ctx, linesList[i], contentW - 48, 1)[0] || '';
-      ctx.fillText(tl, padX + 26, rowY + 44);
-      rowY += 82;
+      ctx.fillText(tl, padX + 26, rowY + Math.round(trackRowH * 0.64));
+      rowY += trackRowH + 14;
     }
   } else {
+    const bodySize = clampNum(style.subSize, 18, 42, 27);
+    const lineH = Math.round(bodySize * bodyLHMult);
     for (let i = 0; i < linesList.length; i += 1) {
-      if (rowY + 90 > maxY) break;
-      ctx.font = `400 ${Math.min(34, Math.max(26, style.subSize))}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
-      const lineH = Math.round(Math.min(34, Math.max(26, style.subSize)) * 1.52);
-      const wrapped = wrapLines(ctx, linesList[i], contentW - 72, 4);
-      const boxH = Math.max(90, wrapped.length * lineH + 42);
+      if (rowY + 84 > maxY) break;
+      ctx.font = `400 ${bodySize}px ${bodyFamily}`;
+      const wrapped = wrapLines(ctx, linesList[i], contentW - 72, 5);
+      const boxH = Math.max(84, wrapped.length * lineH + 40);
       if (rowY + boxH > maxY) break;
 
       roundRectPath(ctx, padX, rowY, contentW, boxH, 20);
       ctx.fillStyle = rowFill;
       ctx.fill();
 
-      roundRectPath(ctx, padX + 22, rowY + 24, 6, boxH - 48, 3);
+      roundRectPath(ctx, padX + 22, rowY + 22, 6, boxH - 44, 3);
       ctx.fillStyle = style.accentColor || (dark ? '#df1d78' : '#4d49fc');
       ctx.fill();
 
       ctx.fillStyle = style.textColor || (dark ? 'rgba(255,255,255,0.92)' : '#1a1820');
-      let ly = rowY + 52;
+      let ly = rowY + 24 + Math.round(bodySize * 0.9);
       for (const l of wrapped) {
         ctx.fillText(l, padX + 48, ly);
         ly += lineH;
       }
-      rowY += boxH + 22;
+      rowY += boxH + 20;
     }
   }
 
@@ -1805,14 +1931,6 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
 
               <div class="xhs-slider-grid">
                 <label class="xhs-slider-field">
-                  <span>标题字号 <strong id="xhsValTitleSize">${style.titleSize}px</strong></span>
-                  <input type="range" id="xhsTitleSize" min="38" max="74" value="${style.titleSize}" />
-                </label>
-                <label class="xhs-slider-field">
-                  <span>副标字号 <strong id="xhsValSubSize">${style.subSize}px</strong></span>
-                  <input type="range" id="xhsSubSize" min="22" max="40" value="${style.subSize}" />
-                </label>
-                <label class="xhs-slider-field">
                   <span>图片圆角 <strong id="xhsValRadius">${style.imgRadius}px</strong></span>
                   <input type="range" id="xhsImgRadius" min="0" max="48" value="${style.imgRadius}" />
                 </label>
@@ -1953,6 +2071,93 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
               isSingleNews ? '↓ 下载新闻单图 PNG (1080×1440)' : '↓ 下载当前页 PNG (1080×1440)'
             }</button>
             <button type="button" id="xhsRegenerateBtn" class="admin-btn">↻ 重置文字</button>
+          </div>
+
+          <!-- Always-visible Quick Font & Font Size Controls -->
+          <div class="xhs-typo-card">
+            <div class="xhs-typo-head">
+              <strong>字体与字号调整</strong>
+              <div class="xhs-layer-btns">
+                <label class="admin-btn admin-btn--sm xhs-file-btn" title="上传本地 .ttf / .otf / .woff2 字体文件用于图片渲染">
+                  ＋ 上传字体
+                  <input type="file" id="xhsUploadFontInput" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" hidden />
+                </label>
+                ${
+                  style.customFontDataUrl
+                    ? `<button type="button" id="xhsClearFontBtn" class="admin-btn admin-btn--sm admin-btn--danger" title="移除自传字体">清除</button>`
+                    : ''
+                }
+              </div>
+            </div>
+
+            <div class="xhs-font-row">
+              <label class="xhs-mini-field">
+                <span>标题字体</span>
+                <select id="xhsTitleFont" class="editor-input xhs-select-sm">
+                  ${FONT_OPTIONS.map(
+                    (f) => `<option value="${f.id}" ${style.titleFont === f.id ? 'selected' : ''}>${escapeHtml(f.label)}</option>`
+                  ).join('')}
+                  ${
+                    style.customFontDataUrl
+                      ? `<option value="custom" ${style.titleFont === 'custom' ? 'selected' : ''}>自传：${escapeHtml(style.customFontName || '自定义字体')}</option>`
+                      : ''
+                  }
+                </select>
+              </label>
+
+              <label class="xhs-mini-field">
+                <span>正文字体</span>
+                <select id="xhsBodyFont" class="editor-input xhs-select-sm">
+                  ${FONT_OPTIONS.map(
+                    (f) => `<option value="${f.id}" ${style.bodyFont === f.id ? 'selected' : ''}>${escapeHtml(f.label)}</option>`
+                  ).join('')}
+                  ${
+                    style.customFontDataUrl
+                      ? `<option value="custom" ${style.bodyFont === 'custom' ? 'selected' : ''}>自传：${escapeHtml(style.customFontName || '自定义字体')}</option>`
+                      : ''
+                  }
+                </select>
+              </label>
+            </div>
+
+            <div class="xhs-size-grid">
+              <div class="xhs-slider-field">
+                <span class="xhs-stepper-head">
+                  <span>标题字号 <strong id="xhsValTitleSize">${style.titleSize}px</strong></span>
+                  <span class="xhs-step-btns">
+                    <button type="button" class="xhs-step-btn" data-xhs-step="titleSize:-2" aria-label="减小标题字号">−</button>
+                    <button type="button" class="xhs-step-btn" data-xhs-step="titleSize:2" aria-label="增大标题字号">+</button>
+                  </span>
+                </span>
+                <input type="range" id="xhsTitleSize" min="28" max="84" value="${style.titleSize}" />
+              </div>
+
+              <div class="xhs-slider-field">
+                <span class="xhs-stepper-head">
+                  <span>${isSingleNews ? '正文字号' : '副标/正文字号'} <strong id="xhsValSubSize">${style.subSize}px</strong></span>
+                  <span class="xhs-step-btns">
+                    <button type="button" class="xhs-step-btn" data-xhs-step="subSize:-1" aria-label="减小正文字号">−</button>
+                    <button type="button" class="xhs-step-btn" data-xhs-step="subSize:1" aria-label="增大正文字号">+</button>
+                  </span>
+                </span>
+                <input type="range" id="xhsSubSize" min="18" max="46" value="${style.subSize}" />
+              </div>
+            </div>
+
+            <div class="xhs-typo-foot">
+              <div class="xhs-weight-wrap">
+                <span class="xhs-ctrl-label">标题粗细</span>
+                <div class="xhs-seg-group">
+                  ${TITLE_WEIGHT_OPTIONS.map(
+                    (w) => `<button type="button" class="xhs-seg-btn ${style.titleWeight === w.value ? 'is-active' : ''}" data-xhs-weight="${w.value}">${w.label}</button>`
+                  ).join('')}
+                </div>
+              </div>
+              <label class="xhs-slider-field xhs-lh-field">
+                <span>正文行距 <strong id="xhsValLineHeight">${style.lineHeight.toFixed(2)}×</strong></span>
+                <input type="range" id="xhsLineHeight" min="1.2" max="2.0" step="0.05" value="${style.lineHeight.toFixed(2)}" />
+              </label>
+            </div>
           </div>
 
           <div class="xhs-card-tweaks">
@@ -2255,6 +2460,83 @@ export function renderXhsStudioView(root, { studioState, getChannelItems, setBan
   bindSlider('#xhsScrimOpacity', '#xhsValScrim', 'scrimOpacity', '%');
   bindSlider('#xhsBgOpacity', '#xhsValBgOp', 'customBgOpacity', '%');
   bindSlider('#xhsFrameOpacity', '#xhsValFrameOp', 'customFrameOpacity', '%');
+
+  // Typography quick controls (font family, weight, size steppers, line height, custom font upload)
+  root.querySelector('#xhsTitleFont')?.addEventListener('change', (e) => {
+    studioState.style.titleFont = e.target.value;
+    markCustomDirty();
+    redraw();
+  });
+  root.querySelector('#xhsBodyFont')?.addEventListener('change', (e) => {
+    studioState.style.bodyFont = e.target.value;
+    markCustomDirty();
+    redraw();
+  });
+  root.querySelectorAll('[data-xhs-weight]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      studioState.style.titleWeight = Number(btn.dataset.xhsWeight) || 800;
+      root.querySelectorAll('[data-xhs-weight]').forEach((b) => {
+        b.classList.toggle('is-active', Number(b.dataset.xhsWeight) === studioState.style.titleWeight);
+      });
+      markCustomDirty();
+      redraw();
+    });
+  });
+  root.querySelectorAll('[data-xhs-step]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [key, deltaStr] = String(btn.dataset.xhsStep || '').split(':');
+      const delta = Number(deltaStr) || 0;
+      if (key === 'titleSize') {
+        studioState.style.titleSize = clampNum((studioState.style.titleSize || 48) + delta, 28, 84, 48);
+        const inp = root.querySelector('#xhsTitleSize');
+        const out = root.querySelector('#xhsValTitleSize');
+        if (inp) inp.value = String(studioState.style.titleSize);
+        if (out) out.textContent = `${studioState.style.titleSize}px`;
+      } else if (key === 'subSize') {
+        studioState.style.subSize = clampNum((studioState.style.subSize || 27) + delta, 18, 46, 27);
+        const inp = root.querySelector('#xhsSubSize');
+        const out = root.querySelector('#xhsValSubSize');
+        if (inp) inp.value = String(studioState.style.subSize);
+        if (out) out.textContent = `${studioState.style.subSize}px`;
+      }
+      markCustomDirty();
+      redraw();
+    });
+  });
+  root.querySelector('#xhsLineHeight')?.addEventListener('input', (e) => {
+    const val = Math.max(1.2, Math.min(2.0, Number(e.target.value) || 1.5));
+    studioState.style.lineHeight = Math.round(val * 20) / 20;
+    const out = root.querySelector('#xhsValLineHeight');
+    if (out) out.textContent = `${studioState.style.lineHeight.toFixed(2)}×`;
+    markCustomDirty();
+    scheduleRedraw();
+  });
+  root.querySelector('#xhsUploadFontInput')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const { name, dataUrl } = await readUploadedFontAsDataUrl(file);
+      studioState.style.customFontName = name;
+      studioState.style.customFontDataUrl = dataUrl;
+      await ensureCustomFontLoaded(studioState.style);
+      studioState.style.titleFont = 'custom';
+      studioState.style.bodyFont = 'custom';
+      markCustomDirty();
+      setBanner(`已加载本地字体「${name}」并应用于图片标题与正文（保存模板可长期复用）`, 'ok');
+      rerender();
+    } catch (err) {
+      setBanner(err.message || '字体加载失败', 'error');
+    }
+  });
+  root.querySelector('#xhsClearFontBtn')?.addEventListener('click', () => {
+    studioState.style.customFontName = '';
+    studioState.style.customFontDataUrl = '';
+    if (studioState.style.titleFont === 'custom') studioState.style.titleFont = 'sans';
+    if (studioState.style.bodyFont === 'custom') studioState.style.bodyFont = 'sans';
+    markCustomDirty();
+    setBanner('已移除自传字体并恢复默认字体', 'ok');
+    rerender();
+  });
 
   // Layer uploads (Plan B: Background, Transparent PNG Frame, Per-post Cover)
   root.querySelector('#xhsUploadBgInput')?.addEventListener('change', async (e) => {

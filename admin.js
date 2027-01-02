@@ -22,7 +22,7 @@ import {
   createXhsStudioState,
   openItemInXhsStudio,
   renderXhsStudioView,
-} from './xhs-studio.js?v=20270101c';
+} from './xhs-studio.js?v=20270102a';
 
 const ADMIN_EMAIL = 'cuixuemeng2019@gmail.com';
 const CHANNELS = {
