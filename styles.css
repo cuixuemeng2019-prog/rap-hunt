@@ -8339,4 +8339,33 @@ body[data-page="home"] .site-footer-links a:hover {
   }
 }
 
+@media (max-width: 520px) {
+  body[data-page="home"] .header-inner {
+    gap: 8px;
+    padding: 0 12px;
+  }
+  body[data-page="home"] .brand-link {
+    gap: 7px;
+  }
+  body[data-page="home"] .brand-logo-wrap {
+    width: 34px;
+    height: 27px;
+  }
+  body[data-page="home"] .brand-title {
+    font-size: 16.5px;
+  }
+  body[data-page="home"] .header-right {
+    gap: 5px;
+  }
+  body[data-page="home"] .header-right .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+  body[data-page="home"] .auth-header-btn {
+    height: 34px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+}
+
 
