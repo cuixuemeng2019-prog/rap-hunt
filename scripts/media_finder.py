@@ -41,12 +41,20 @@ ARTIST_SPLIT_RE = re.compile(
 )
 
 
+_CJK_CHAR_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
+_CJK_SPAN_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]+")
+_LATIN_SPAN_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9'&._$-]*(?:\s+[A-Za-z0-9'&._$-]+)*")
+
+
 def _ascii_fold(text: str) -> str:
     return unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode("ascii")
 
 
 def _norm(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "", _ascii_fold(text).lower())
+    """归一化字符串：去除拉丁重音与标点，完整保留中文汉字与英文字母数字。"""
+    nfkd = unicodedata.normalize("NFKD", text or "")
+    stripped = "".join(ch for ch in nfkd if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9\u4e00-\u9fff\u3400-\u4dbf]+", "", stripped.lower())
 
 
 def _all_artists(artist: str) -> list[str]:
@@ -55,9 +63,20 @@ def _all_artists(artist: str) -> list[str]:
         return []
     s = re.sub(r"\([^)]*\)", " ", s).strip()
     parts = [p.strip() for p in ARTIST_SPLIT_RE.split(s) if p and p.strip()]
+    expanded: list[str] = []
+    for p in parts:
+        expanded.append(p)
+        # 兼容中英混排艺名（如 "法老 Pharaoh"、"GAI周延"、"功夫胖 Kungfu-Pen"）
+        if _CJK_CHAR_RE.search(p) and re.search(r"[A-Za-z]", p):
+            for cjk in _CJK_SPAN_RE.findall(p):
+                if len(cjk) >= 2:
+                    expanded.append(cjk)
+            for lat in _LATIN_SPAN_RE.findall(p):
+                if len(_norm(lat)) >= 2:
+                    expanded.append(lat.strip())
     out: list[str] = []
     seen: set[str] = set()
-    for p in parts:
+    for p in expanded:
         k = _norm(p)
         if k and k not in seen:
             seen.add(k)
@@ -85,45 +104,67 @@ def _strip_subtitle(album: str) -> str:
     s = _strip_edition(album)
     if ":" in s:
         head = s.split(":", 1)[0].strip()
-        if len(_norm(head)) >= 4:
+        if len(_norm(head)) >= 2:
             return head
+    # 兼容中文专辑带英文括号副标题，如 "全家福 (My Family Picture)" -> "全家福"
+    if _CJK_CHAR_RE.search(s):
+        no_paren = re.sub(r"\s*[\(\[（【][^)\]）】]*[\)\]）】]", "", s).strip()
+        if len(_norm(no_paren)) >= 2 and no_paren != s:
+            return no_paren
     return s
 
 
 def _artist_matches(target_artist: str, candidate_artist: str) -> bool:
+    if not (target_artist or "").strip():
+        return True
     t_full = _norm(target_artist)
     c_norm = _norm(candidate_artist)
-    if not t_full:
-        return True
-    if not c_norm:
+    if not t_full or not c_norm:
         return False
     if t_full in c_norm or c_norm in t_full:
         return True
     for part in _all_artists(target_artist):
         p_norm = _norm(part)
-        if p_norm and len(p_norm) >= 2 and (p_norm in c_norm or c_norm in p_norm):
+        if not p_norm:
+            continue
+        if len(p_norm) >= 2 and (p_norm in c_norm or c_norm in p_norm):
+            return True
+        if len(p_norm) == 1 and p_norm == c_norm:
             return True
     return False
 
 
 def _album_matches(target_album: str, candidate_album: str) -> bool:
+    if not (target_album or "").strip():
+        return True
     t_full = _norm(target_album)
     t_base = _norm(_strip_edition(target_album))
     t_sub = _norm(_strip_subtitle(target_album))
     c_full = _norm(candidate_album)
     c_base = _norm(_strip_edition(candidate_album))
     c_sub = _norm(_strip_subtitle(candidate_album))
-    if not t_full:
-        return True
-    if not c_full:
+    if not t_full or not c_full:
         return False
-    for tv in (t_full, t_base, t_sub):
-        if not tv or len(tv) < 3:
-            continue
-        for cv in (c_full, c_base, c_sub):
-            if not cv or len(cv) < 3:
-                continue
-            if tv in cv or cv in tv:
+    t_vals = [v for v in (t_full, t_base, t_sub) if v]
+    c_vals = [v for v in (c_full, c_base, c_sub) if v]
+    for tv in t_vals:
+        for cv in c_vals:
+            # 精确相等：支持短标题（如 "45"、"X"、"G$"、"最高"）
+            if tv == cv:
+                return True
+            tv_has_cjk = bool(_CJK_CHAR_RE.search(tv))
+            cv_has_cjk = bool(_CJK_CHAR_RE.search(cv))
+            if tv_has_cjk and cv_has_cjk:
+                if min(len(tv), len(cv)) >= 2 and (tv in cv or cv in tv):
+                    return True
+                # 兼容简繁单字差异（如 "被救贖" vs "被救赎saved"）
+                t_cjk = "".join(_CJK_SPAN_RE.findall(tv))
+                c_cjk = "".join(_CJK_SPAN_RE.findall(cv))
+                if len(t_cjk) >= 3 and len(c_cjk) >= 3:
+                    common = sum(1 for ch in set(t_cjk) if ch in c_cjk)
+                    if common >= max(2, min(len(set(t_cjk)), len(set(c_cjk))) - 1):
+                        return True
+            elif len(tv) >= 3 and len(cv) >= 3 and (tv in cv or cv in tv):
                 return True
     return False
 
@@ -152,10 +193,11 @@ def _query_variants(artist: str, album: str) -> list[tuple[str, str]]:
         (a_clean, b_base),
         (a_prim, b_base),
         (a_prim, b_sub),
-        (a_prim, b_ascii),
         (a_prim, b_no_artist),
     ]
-    for extra_a in artists[1:3]:
+    if b_ascii:
+        candidates.append((a_prim, b_ascii))
+    for extra_a in artists[1:4]:
         candidates.append((extra_a, b_base))
         if b_sub != b_base:
             candidates.append((extra_a, b_sub))
@@ -165,6 +207,8 @@ def _query_variants(artist: str, album: str) -> list[tuple[str, str]]:
     for a, b in candidates:
         a = (a or "").strip()
         b = (b or "").strip()
+        if not b:
+            continue
         q = f"{a} {b}".strip()
         key = _norm(q)
         if q and key and key not in seen:

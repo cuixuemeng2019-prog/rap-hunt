@@ -1182,9 +1182,11 @@ def _merge_release_fields(winner: dict, loser: dict) -> dict:
         "spotify_id",
         "spotify_checked",
         "spotify_api_checked",
+        "spotify_checked_at",
         "netease_url",
         "netease_id",
         "netease_checked",
+        "netease_checked_at",
         "overseas_reviews_checked",
     ):
         if not winner.get(key) and loser.get(key):
@@ -1536,10 +1538,38 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
             rd.get("year", ""),
         )
 
-        # 3) 尝试补全 Spotify / 网易云音乐精确专辑链接与 ID（未匹配则不展示）
+        # 3) 尝试补全 Spotify / 网易云音乐精确专辑链接与 ID（未匹配则不展示；7 天内新专每 6 小时自动重试，避免提前偷跑导致永久漏链）
+        now_utc = datetime.now(timezone.utc)
+        now_iso = now_utc.isoformat()
+
+        def _is_recent_retry_due(checked_flag: str, ts_key: str) -> bool:
+            if not item.get(checked_flag):
+                return True
+            pub_raw = str(item.get("published_at") or "").strip()
+            if not pub_raw:
+                return False
+            try:
+                pub_dt = datetime.fromisoformat(pub_raw.replace("Z", "+00:00"))
+                if pub_dt.tzinfo is None:
+                    pub_dt = pub_dt.replace(tzinfo=timezone.utc)
+            except Exception:
+                return False
+            if (now_utc - pub_dt) > timedelta(days=7):
+                return False
+            last_raw = str(item.get(ts_key) or "").strip()
+            if not last_raw:
+                return True
+            try:
+                last_dt = datetime.fromisoformat(last_raw.replace("Z", "+00:00"))
+                if last_dt.tzinfo is None:
+                    last_dt = last_dt.replace(tzinfo=timezone.utc)
+                return (now_utc - last_dt) >= timedelta(hours=6)
+            except Exception:
+                return True
+
         has_spotify_creds = bool(os.getenv("SPOTIFY_CLIENT_ID", "").strip() and os.getenv("SPOTIFY_CLIENT_SECRET", "").strip())
         sp_flag = "spotify_api_checked" if has_spotify_creds else "spotify_checked"
-        if not item.get("spotify_id") and not item.get(sp_flag):
+        if not item.get("spotify_id") and _is_recent_retry_due(sp_flag, "spotify_checked_at"):
             sp_url, sp_id = find_spotify_album(client, artist, album)
             if sp_url and sp_id:
                 item["spotify_url"] = sp_url
@@ -1547,6 +1577,7 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
             item["spotify_checked"] = True
             if has_spotify_creds:
                 item["spotify_api_checked"] = True
+            item["spotify_checked_at"] = now_iso
 
         # 4) 优先通过 Discogs / iTunes / Deezer / CAA / Spotify 匹配真实高清专辑封面，未匹配则抓取原文封面兜底
         prev_img = item.get("image")
@@ -1568,12 +1599,13 @@ def enrich_release_details_and_covers(client: httpx.Client, items: list[dict]) -
             if item.get("image") and item.get("image_type") == "cover":
                 item["cover_checked"] = True
 
-        if not item.get("netease_url") and not item.get("netease_checked"):
+        if not item.get("netease_url") and _is_recent_retry_due("netease_checked", "netease_checked_at"):
             ne_url, ne_id = find_netease_album(client, artist, album)
             if ne_url and ne_id:
                 item["netease_url"] = ne_url
                 item["netease_id"] = ne_id
             item["netease_checked"] = True
+            item["netease_checked_at"] = now_iso
 
         # 5) 清理旧评分字段与网易云音乐评论，改抓国外乐迷高质量短评（YouTube + CritiqueBrainz 兜底）
         item.pop("community_rating", None)
