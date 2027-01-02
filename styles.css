@@ -3990,10 +3990,13 @@ body.is-radio-playing .brand-logo-wrap::before {
   justify-content: space-between;
   gap: 8px;
   margin-top: 10px;
+  min-width: 0;
+  max-width: 100%;
   line-height: 1.3;
 }
 
 .release-card-year {
+  flex-shrink: 0;
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 600;
@@ -4003,6 +4006,9 @@ body.is-radio-playing .brand-logo-wrap::before {
 }
 
 .release-card-genre {
+  min-width: 0;
+  flex: 0 1 auto;
+  text-align: right;
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 500;
@@ -4016,6 +4022,8 @@ body.is-radio-playing .brand-logo-wrap::before {
 
 .release-card-title {
   margin: 5px 0 0;
+  min-width: 0;
+  max-width: 100%;
   font-family: var(--font-serif);
   font-size: 14.5px;
   font-weight: 700;
@@ -4033,6 +4041,8 @@ body.is-radio-playing .brand-logo-wrap::before {
 
 .release-card-artist {
   margin: 3px 0 0;
+  min-width: 0;
+  max-width: 100%;
   font-family: var(--font-sans);
   font-size: 12.5px;
   line-height: 1.4;
@@ -8111,15 +8121,52 @@ body[data-page="home"] .side-release-item:hover {
 }
 
 body[data-page="home"] .release-card {
+  padding: 10px 10px 14px;
   border-radius: 20px;
   border: var(--slush-border-w) solid var(--slush-carbon);
   background: var(--slush-paper);
   box-shadow: none;
+  overflow: hidden;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+body[data-page="home"] .release-card-cover {
+  border-radius: 12px;
+  border: 1px solid rgba(20, 16, 27, 0.14);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] body[data-page="home"] .release-card-cover {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+body[data-page="home"] .release-card-meta,
+body[data-page="home"] .release-card-title,
+body[data-page="home"] .release-card-artist {
+  padding-inline: 4px;
+  box-sizing: border-box;
 }
 
 body[data-page="home"] .release-card:hover {
   transform: translateY(-3px);
   background: var(--slush-wash-violet);
+}
+
+@media (max-width: 680px) {
+  body[data-page="home"] .release-card {
+    padding: 8px 8px 12px;
+    border-radius: 16px;
+  }
+
+  body[data-page="home"] .release-card-cover {
+    border-radius: 10px;
+  }
+
+  body[data-page="home"] .release-card-meta,
+  body[data-page="home"] .release-card-title,
+  body[data-page="home"] .release-card-artist {
+    padding-inline: 2px;
+  }
 }
 
 body[data-page="home"] .load-more-btn,
