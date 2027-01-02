@@ -58,8 +58,12 @@
     ],
     "detail_fetched": true,
     "artist_region": "US",
+    "spotify_url": "https://open.spotify.com/album/5bJ0LIMZEkxsPRWN1tAxKE",
+    "spotify_id": "5bJ0LIMZEkxsPRWN1tAxKE",
     "spotify_checked": true,
     "spotify_api_checked": true,
+    "netease_url": "https://music.163.com/#/album?id=618396456",
+    "netease_id": "618396456",
     "netease_checked": true,
     "overseas_reviews_checked": true,
     "fan_reviews": [
@@ -78,11 +82,7 @@
         "content_zh": "这歌听得我直乐。真希望伊利诺伊州也能有这样的社群氛围"
       }
     ],
-    "cover_checked": true,
-    "spotify_id": "5bJ0LIMZEkxsPRWN1tAxKE",
-    "spotify_url": "https://open.spotify.com/album/5bJ0LIMZEkxsPRWN1tAxKE",
-    "netease_id": "618396456",
-    "netease_url": "https://music.163.com/#/album?id=618396456"
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2027/01/01/padre-toxico-the-common-thread-volume-1/",
@@ -921,7 +921,8 @@
         "content_zh": "很酷的歌，继续保持！DISL 和 Teq 你们俩太强了。"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "netease_checked_at": "2027-01-02T09:02:57.355007+00:00"
   },
   {
     "id": "https://hiphopa.net/2027/01/01/oddwin-ayo/",
@@ -3081,7 +3082,8 @@
     "overseas_reviews_checked": true,
     "cover_checked": true,
     "spotify_id": "2oMM1u5Lj7gMSELf1sUDBc",
-    "spotify_url": "https://open.spotify.com/album/2oMM1u5Lj7gMSELf1sUDBc"
+    "spotify_url": "https://open.spotify.com/album/2oMM1u5Lj7gMSELf1sUDBc",
+    "netease_checked_at": "2027-01-02T09:03:02.293747+00:00"
   },
   {
     "id": "https://hiphopa.net/2026/12/31/joe-fresco-mapa%c2%b3/",
@@ -3502,7 +3504,8 @@
     "overseas_reviews_checked": true,
     "cover_checked": true,
     "spotify_id": "3yIEdFwLPSqTOZuJ8iW7YP",
-    "spotify_url": "https://open.spotify.com/album/3yIEdFwLPSqTOZuJ8iW7YP"
+    "spotify_url": "https://open.spotify.com/album/3yIEdFwLPSqTOZuJ8iW7YP",
+    "netease_checked_at": "2027-01-02T09:03:02.877355+00:00"
   },
   {
     "id": "https://hiphopa.net/2026/12/30/gibby-stites-x-gamblez-tha-lucky-bastard-gibblez-unleashed/",
@@ -4031,7 +4034,9 @@
         "content_zh": "当年我的收音机就是放着这张 mixtape 叫醒我上学的！"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "spotify_checked_at": "2027-01-02T09:03:05.251085+00:00",
+    "netease_checked_at": "2027-01-02T09:03:05.251085+00:00"
   },
   {
     "id": "https://hiphopa.net/2026/12/30/public-enemy-apocalypse-91-the-enemy-strikes-black-deluxe-edition/",
@@ -4293,7 +4298,9 @@
     "spotify_api_checked": true,
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "spotify_checked_at": "2027-01-02T09:03:09.725728+00:00",
+    "netease_checked_at": "2027-01-02T09:03:09.725728+00:00"
   },
   {
     "id": "https://hiphopa.net/2026/12/30/rome-streetz-i-been-thru-mad-shit/",
@@ -4584,7 +4591,8 @@
     "overseas_reviews_checked": true,
     "cover_checked": true,
     "spotify_id": "0zCHqYjvm6snpuPmP21Wev",
-    "spotify_url": "https://open.spotify.com/album/0zCHqYjvm6snpuPmP21Wev"
+    "spotify_url": "https://open.spotify.com/album/0zCHqYjvm6snpuPmP21Wev",
+    "netease_checked_at": "2027-01-02T09:03:13.708223+00:00"
   },
   {
     "id": "https://hiphopa.net/2026/12/30/andre-nickatina-x-equipto-bullet-symphony-horns-and-halos-3/",
@@ -5156,7 +5164,9 @@
     "spotify_api_checked": true,
     "cover_checked": true,
     "netease_checked": true,
-    "overseas_reviews_checked": true
+    "overseas_reviews_checked": true,
+    "spotify_checked_at": "2027-01-02T09:03:14.884326+00:00",
+    "netease_checked_at": "2027-01-02T09:03:14.884326+00:00"
   },
   {
     "id": "https://hiphopa.net/2026/12/30/moove-raw-sessions-vol-5/",
@@ -5219,7 +5229,8 @@
     "netease_checked": true,
     "overseas_reviews_checked": true,
     "spotify_id": "5PFsuz40Mlxl0hSzwyXriN",
-    "spotify_url": "https://open.spotify.com/album/5PFsuz40Mlxl0hSzwyXriN"
+    "spotify_url": "https://open.spotify.com/album/5PFsuz40Mlxl0hSzwyXriN",
+    "netease_checked_at": "2027-01-02T09:03:18.555315+00:00"
   },
   {
     "id": "https://hiphopa.net/2026/12/30/rasaq-chrome-woman-music/",
@@ -6942,7 +6953,8 @@
     "spotify_api_checked": true,
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "netease_checked_at": "2027-01-02T09:03:19.716013+00:00"
   },
   {
     "id": "https://hiphopa.net/2026/12/30/cambatta-x-nino-bless-3rd-floor-apt1a-the-house-that-abandoned-itself/",
@@ -7156,7 +7168,9 @@
     "spotify_api_checked": true,
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "spotify_checked_at": "2027-01-02T09:03:20.931553+00:00",
+    "netease_checked_at": "2027-01-02T09:03:20.931553+00:00"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/snoop-dogg-smokefest-world-tour/",
@@ -7242,7 +7256,9 @@
         "content_zh": "Snoop搞的这个Big Jeffrey整活太搞笑了吧，我从04年左右就开始找这个了"
       }
     ],
-    "cover_checked": true
+    "cover_checked": true,
+    "spotify_checked_at": "2027-01-02T09:03:23.879448+00:00",
+    "netease_checked_at": "2027-01-02T09:03:23.879448+00:00"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/blizz-from-juice-x-fiveeight-fever-ultraviolence/",
@@ -7879,7 +7895,9 @@
     "spotify_api_checked": true,
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "cover_checked": true
+    "cover_checked": true,
+    "spotify_checked_at": "2027-01-02T09:03:26.028197+00:00",
+    "netease_checked_at": "2027-01-02T09:03:26.028197+00:00"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/sickboyrari-field-musik/",
@@ -8648,7 +8666,10 @@
     "netease_id": "1621541",
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "artist_region": "US"
+    "artist_region": "US",
+    "spotify_url": "https://open.spotify.com/album/3m0cOaqSxd3qhzPH3S4JVT",
+    "spotify_id": "3m0cOaqSxd3qhzPH3S4JVT",
+    "spotify_checked_at": "2027-01-02T09:03:27.876032+00:00"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/jay-christopher-city-on-a-hill/",
@@ -8702,7 +8723,8 @@
     "cover_checked": true,
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "artist_region": "US"
+    "artist_region": "US",
+    "netease_checked_at": "2027-01-02T09:03:28.965977+00:00"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/doseone-x-wino-willy-x-zetroc-sighting/",
@@ -9418,7 +9440,8 @@
     "cover_checked": true,
     "netease_checked": true,
     "overseas_reviews_checked": true,
-    "artist_region": "US"
+    "artist_region": "US",
+    "netease_checked_at": "2027-01-02T09:03:30.188993+00:00"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/young-reese-dude-x-dimaggio-heel-backlund-2/",
@@ -10455,7 +10478,9 @@
       }
     ],
     "cover_checked": true,
-    "artist_region": "US"
+    "artist_region": "US",
+    "spotify_checked_at": "2027-01-02T09:03:32.576304+00:00",
+    "netease_checked_at": "2027-01-02T09:03:32.576304+00:00"
   },
   {
     "id": "https://hiphopa.net/2026/12/29/big-tuck-tha-absolute-truth/",
@@ -11317,7 +11342,9 @@
     "netease_checked": true,
     "overseas_reviews_checked": true,
     "cover_checked": true,
-    "artist_region": "US"
+    "artist_region": "US",
+    "spotify_checked_at": "2027-01-02T09:03:37.388358+00:00",
+    "netease_checked_at": "2027-01-02T09:03:37.388358+00:00"
   },
   {
     "id": "https://hiphopa.net/2026/12/26/yhapojj-out-of-control/",
@@ -16357,13 +16384,13 @@
         "text": "11. Let It Out"
       }
     ],
+    "spotify_url": "https://open.spotify.com/album/72s1j8ndK0vqCsnajPKK6C",
+    "spotify_id": "72s1j8ndK0vqCsnajPKK6C",
     "spotify_checked": true,
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=413534039",
     "netease_id": "413534039",
-    "netease_checked": true,
-    "spotify_id": "72s1j8ndK0vqCsnajPKK6C",
-    "spotify_url": "https://open.spotify.com/album/72s1j8ndK0vqCsnajPKK6C"
+    "netease_checked": true
   },
   {
     "id": "https://respecta.is/albums/128183-kokane-westcoast-stone-finger-roll-music-for-the-soul.html",
@@ -17271,13 +17298,13 @@
       "label": "BEIJING STAGE ART GROUPS（S.A.G）"
     },
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/3p5zyMbwprbpmgIlxxd6qd",
+    "spotify_id": "3p5zyMbwprbpmgIlxxd6qd",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "netease_checked": true,
-    "spotify_id": "3p5zyMbwprbpmgIlxxd6qd",
-    "spotify_url": "https://open.spotify.com/album/3p5zyMbwprbpmgIlxxd6qd",
+    "netease_url": "https://music.163.com/#/album?id=406521987",
     "netease_id": "406521987",
-    "netease_url": "https://music.163.com/#/album?id=406521987"
+    "netease_checked": true
   },
   {
     "id": "https://music.apple.com/us/album/%E4%BC%8A%E5%8A%9B%E7%89%B9/6809426907",
@@ -17335,13 +17362,13 @@
         "text": "07. Gentle Monster"
       }
     ],
+    "spotify_url": "https://open.spotify.com/album/3JYpTPgw5hjlDUwif0cY7W",
+    "spotify_id": "3JYpTPgw5hjlDUwif0cY7W",
     "spotify_checked": true,
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=397819863",
     "netease_id": "397819863",
-    "netease_checked": true,
-    "spotify_id": "3JYpTPgw5hjlDUwif0cY7W",
-    "spotify_url": "https://open.spotify.com/album/3JYpTPgw5hjlDUwif0cY7W"
+    "netease_checked": true
   },
   {
     "id": "https://music.apple.com/us/album/%E5%A4%AA%E7%83%AD%E7%88%B1-ep/6789059723",
@@ -17369,13 +17396,13 @@
       "label": "1520Vandal Music/Dream Music Group"
     },
     "detail_fetched": true,
+    "spotify_url": "https://open.spotify.com/album/22CgEc6OdyL7qd58Y2jH0w",
+    "spotify_id": "22CgEc6OdyL7qd58Y2jH0w",
     "spotify_checked": true,
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=386145067",
     "netease_id": "386145067",
-    "netease_checked": true,
-    "spotify_id": "22CgEc6OdyL7qd58Y2jH0w",
-    "spotify_url": "https://open.spotify.com/album/22CgEc6OdyL7qd58Y2jH0w"
+    "netease_checked": true
   },
   {
     "id": "https://music.apple.com/us/album/%E5%AD%90%E5%BC%B9%E4%B8%8E%E8%8A%B1%E6%9C%9F-bullet-bloom/6797466085",
@@ -17433,13 +17460,13 @@
         "text": "07. 镜中人: Mirror to me"
       }
     ],
+    "spotify_url": "https://open.spotify.com/album/2OB9zC7yCB5KesV3nmVktQ",
+    "spotify_id": "2OB9zC7yCB5KesV3nmVktQ",
     "spotify_checked": true,
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=382412149",
     "netease_id": "382412149",
-    "netease_checked": true,
-    "spotify_id": "2OB9zC7yCB5KesV3nmVktQ",
-    "spotify_url": "https://open.spotify.com/album/2OB9zC7yCB5KesV3nmVktQ"
+    "netease_checked": true
   },
   {
     "id": "https://music.apple.com/us/album/real-g/6769134770",
@@ -17533,11 +17560,11 @@
         "text": "16. 安安-Good Trip"
       }
     ],
+    "spotify_url": "https://open.spotify.com/album/6gS8vGVZ7Po3cjXFFjW2nq",
+    "spotify_id": "6gS8vGVZ7Po3cjXFFjW2nq",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "netease_checked": true,
-    "spotify_id": "6gS8vGVZ7Po3cjXFFjW2nq",
-    "spotify_url": "https://open.spotify.com/album/6gS8vGVZ7Po3cjXFFjW2nq"
+    "netease_checked": true
   },
   {
     "id": "https://music.apple.com/us/album/%E6%9C%80%E9%AB%98-ep/1880263837",
@@ -17583,13 +17610,13 @@
         "text": "04. How High Can We Reach"
       }
     ],
+    "spotify_url": "https://open.spotify.com/album/5hT3TKSXgq6AA6zVIFYbeJ",
+    "spotify_id": "5hT3TKSXgq6AA6zVIFYbeJ",
     "spotify_checked": true,
     "spotify_api_checked": true,
     "netease_url": "https://music.163.com/#/album?id=363421958",
     "netease_id": "363421958",
-    "netease_checked": true,
-    "spotify_id": "5hT3TKSXgq6AA6zVIFYbeJ",
-    "spotify_url": "https://open.spotify.com/album/5hT3TKSXgq6AA6zVIFYbeJ"
+    "netease_checked": true
   },
   {
     "id": "https://music.apple.com/us/album/%E5%85%A8%E5%AE%B6%E7%A6%8F-my-family-picture/1877193410",
@@ -17675,12 +17702,12 @@
         "text": "14. 终身自由 (Freedom In Our Lifetime) [Outro.]"
       }
     ],
+    "spotify_url": "https://open.spotify.com/album/7f6Z3MFSsyD4xI9sFt5ml1",
+    "spotify_id": "7f6Z3MFSsyD4xI9sFt5ml1",
     "spotify_checked": true,
     "spotify_api_checked": true,
-    "netease_checked": true,
-    "spotify_id": "7f6Z3MFSsyD4xI9sFt5ml1",
-    "spotify_url": "https://open.spotify.com/album/7f6Z3MFSsyD4xI9sFt5ml1",
+    "netease_url": "https://music.163.com/#/album?id=362202999",
     "netease_id": "362202999",
-    "netease_url": "https://music.163.com/#/album?id=362202999"
+    "netease_checked": true
   }
 ]
