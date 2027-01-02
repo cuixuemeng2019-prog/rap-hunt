@@ -7837,7 +7837,7 @@ html.dark body[data-page="home"] .auth-header-btn {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  flex-shrink: 0;
+  max-width: 100%;
 }
 
 .slush-pill-btn {
