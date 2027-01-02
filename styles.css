@@ -7451,4 +7451,892 @@ body[data-page="bookmarks"] {
   }
 }
 
+/* =====================================================================
+   SLUSH × DOPEMUSICCN HOMEPAGE LAYER (body[data-page="home"])
+   - Reference: Refero Slush ("inflatable sticker universe on pastel paper")
+   - Palette strictly harmonized around existing DM Logo (#742BF0 · #DF1D78 · #FF8A1E)
+   - Preserves original LOGO & LOGO animation 100% untouched
+   ===================================================================== */
+body[data-page="home"] {
+  --slush-carbon: #14101b;
+  --slush-ink: #14101b;
+  --slush-paper: #ffffff;
+  --slush-bg: #ffffff;
+  --slush-wash-violet: #f3ecff;
+  --slush-wash-magenta: #fdebf3;
+  --slush-wash-orange: #fff1e3;
+  --slush-wash-mist: #f5f2f9;
+  --slush-sticker-violet: #e7d8ff;
+  --slush-sticker-magenta: #ffd6e8;
+  --slush-sticker-orange: #ffe2c4;
+  --slush-violet: #742bf0;
+  --slush-magenta: #df1d78;
+  --slush-orange: #ff8a1e;
+  --slush-border-w: 1.5px;
+  --accent: #df1d78;
+  --accent-fill: #df1d78;
+  --accent-hover: #c31466;
+  --accent-soft: rgba(223, 29, 120, 0.12);
+  background-color: var(--slush-bg);
+  color: var(--slush-ink);
+}
+
+:root[data-theme="dark"] body[data-page="home"],
+html.dark body[data-page="home"] {
+  --slush-carbon: rgba(244, 240, 252, 0.24);
+  --slush-ink: #f5f2fa;
+  --slush-paper: #161221;
+  --slush-bg: #0e0b15;
+  --slush-wash-violet: #1b132b;
+  --slush-wash-magenta: #291322;
+  --slush-wash-orange: #291a11;
+  --slush-wash-mist: #1d1829;
+  --slush-sticker-violet: #281948;
+  --slush-sticker-magenta: #41162c;
+  --slush-sticker-orange: #422211;
+  --accent: #ff4b8e;
+  --accent-fill: #df1d78;
+  --accent-hover: #f2357f;
+  --accent-soft: rgba(255, 75, 142, 0.18);
+  background-color: var(--slush-bg);
+  color: var(--slush-ink);
+}
+
+/* Remove vinyl groove overlay on Slush pastel-paper homepage */
+body[data-page="home"]::before {
+  display: none;
+}
+
+/* 1) Flush Full-Bleed Carbon Marquee Strip */
+.slush-marquee {
+  width: 100%;
+  background: #14101b;
+  color: #ffffff;
+  overflow: hidden;
+  border-bottom: 1.5px solid #14101b;
+  position: relative;
+  z-index: 45;
+}
+
+:root[data-theme="dark"] .slush-marquee,
+html.dark .slush-marquee {
+  background: #07050b;
+  border-bottom-color: rgba(244, 240, 252, 0.16);
+}
+
+.slush-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: slushMarqueeScroll 34s linear infinite;
+}
+
+.slush-marquee:hover .slush-marquee-track {
+  animation-play-state: paused;
+}
+
+.slush-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 0 24px;
+  height: 34px;
+}
+
+.slush-mq-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+  padding: 4px 2px;
+  transition: color 0.15s ease;
+}
+
+.slush-mq-item:hover {
+  color: #ffb36b;
+}
+
+.slush-mq-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.slush-mq-dot--violet { background: #9b6bff; }
+.slush-mq-dot--magenta { background: #ff4b8e; }
+.slush-mq-dot--orange { background: #ff9422; }
+
+@keyframes slushMarqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slush-marquee-track {
+    animation: none;
+  }
+}
+
+/* 2) Crisp Flat Pill-Framed Sticky Header (Logo untouched!) */
+body[data-page="home"] .site-header {
+  background: var(--slush-paper);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: var(--slush-border-w) solid var(--slush-carbon);
+  box-shadow: none;
+}
+
+body[data-page="home"] .header-inner {
+  height: 68px;
+}
+
+body[data-page="home"] .brand-sub {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+body[data-page="home"] .nav-tabs--desktop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: auto;
+}
+
+body[data-page="home"] .nav-tabs--desktop .nav-link,
+body[data-page="home"] .nav-tabs--mobile .nav-link {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: var(--slush-border-w) solid var(--slush-carbon);
+  background: var(--slush-paper);
+  color: var(--slush-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+
+body[data-page="home"] .nav-tabs--desktop .nav-link::after,
+body[data-page="home"] .nav-tabs--mobile .nav-link::after {
+  display: none !important;
+}
+
+body[data-page="home"] .nav-tabs--desktop .nav-link:hover,
+body[data-page="home"] .nav-tabs--mobile .nav-link:hover {
+  background: var(--slush-wash-violet);
+  color: var(--slush-ink);
+  transform: translateY(-1px);
+}
+
+body[data-page="home"] .nav-tabs--desktop .nav-link.is-active,
+body[data-page="home"] .nav-tabs--mobile .nav-link.is-active {
+  background: #14101b;
+  border-color: #14101b;
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] body[data-page="home"] .nav-tabs--desktop .nav-link.is-active,
+:root[data-theme="dark"] body[data-page="home"] .nav-tabs--mobile .nav-link.is-active,
+html.dark body[data-page="home"] .nav-tabs--desktop .nav-link.is-active,
+html.dark body[data-page="home"] .nav-tabs--mobile .nav-link.is-active {
+  background: var(--slush-magenta);
+  border-color: var(--slush-magenta);
+  color: #ffffff;
+}
+
+body[data-page="home"] .nav-dropdown-menu {
+  border-radius: 18px;
+  border: var(--slush-border-w) solid var(--slush-carbon);
+  background: var(--slush-paper);
+  box-shadow: none;
+  padding: 6px;
+}
+
+body[data-page="home"] .nav-dropdown-item {
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+body[data-page="home"] .nav-dropdown-item:hover,
+body[data-page="home"] .nav-dropdown-item.is-active {
+  background: var(--slush-wash-violet);
+  color: var(--slush-violet);
+}
+
+:root[data-theme="dark"] body[data-page="home"] .nav-dropdown-item:hover,
+:root[data-theme="dark"] body[data-page="home"] .nav-dropdown-item.is-active {
+  color: #c7a6ff;
+}
+
+body[data-page="home"] .header-right .icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: var(--slush-border-w) solid var(--slush-carbon);
+  background: var(--slush-paper);
+  color: var(--slush-ink);
+  box-shadow: none;
+}
+
+body[data-page="home"] .header-right .icon-btn:hover {
+  background: var(--slush-wash-magenta);
+  border-color: var(--slush-carbon);
+  color: var(--slush-magenta);
+}
+
+body[data-page="home"] .header-right .admin-trigger-btn {
+  width: auto;
+  padding: 0 13px;
+  font-weight: 700;
+}
+
+body[data-page="home"] .auth-header-btn {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: var(--slush-border-w) solid #14101b;
+  background: #14101b;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+body[data-page="home"] .auth-header-btn:hover {
+  background: var(--slush-magenta);
+  border-color: var(--slush-magenta);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+:root[data-theme="dark"] body[data-page="home"] .auth-header-btn,
+html.dark body[data-page="home"] .auth-header-btn {
+  background: var(--slush-magenta);
+  border-color: var(--slush-magenta);
+  color: #ffffff;
+}
+
+/* 3) Pastel Paper Poster Hero Stage (Slush Tactile Band) */
+.slush-stage {
+  position: relative;
+  width: 100%;
+  background: var(--slush-wash-violet);
+  border-bottom: var(--slush-border-w) solid var(--slush-carbon);
+  overflow: hidden;
+  padding: 28px 0 30px;
+}
+
+.slush-stage-ribbon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.slush-stage-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.slush-stage-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.slush-stage-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.slush-kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: var(--slush-border-w) solid var(--slush-carbon);
+  background: var(--slush-paper);
+  color: var(--slush-ink);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.slush-kicker-pill--warm {
+  background: var(--slush-sticker-orange);
+}
+
+.slush-kicker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #742bf0, #df1d78, #ff8a1e);
+}
+
+.slush-display-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: "Outfit", var(--font-sans);
+  font-size: clamp(36px, 4.4vw, 58px);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--slush-ink);
+}
+
+.slush-display-accent {
+  background: linear-gradient(96deg, #742bf0 0%, #df1d78 48%, #ff8a1e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.slush-stage-sub {
+  margin: 2px 0 4px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  max-width: 520px;
+}
+
+.slush-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.slush-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: var(--slush-border-w) solid var(--slush-carbon);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.slush-pill-btn:hover {
+  transform: translateY(-2px);
+}
+
+.slush-pill-btn--solid {
+  background: #14101b;
+  border-color: #14101b;
+  color: #ffffff;
+}
+
+.slush-pill-btn--solid:hover {
+  background: var(--slush-magenta);
+  border-color: var(--slush-magenta);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .slush-pill-btn--solid,
+html.dark .slush-pill-btn--solid {
+  background: linear-gradient(95deg, #742bf0, #df1d78);
+  border-color: transparent;
+}
+
+.slush-pill-btn--ghost {
+  background: var(--slush-paper);
+  color: var(--slush-ink);
+}
+
+.slush-pill-btn--ghost:hover {
+  background: var(--slush-wash-magenta);
+}
+
+/* 3 Tactile Hand-Cut Sticker Feature Cards */
+.slush-sticker-deck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.slush-sticker-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 152px;
+  padding: 15px 14px;
+  border-radius: 22px;
+  border: var(--slush-border-w) solid var(--slush-carbon);
+  color: var(--slush-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease;
+}
+
+.slush-sticker-card--violet {
+  background: var(--slush-sticker-violet);
+}
+
+.slush-sticker-card--magenta {
+  background: var(--slush-sticker-magenta);
+}
+
+.slush-sticker-card--orange {
+  background: var(--slush-sticker-orange);
+}
+
+.slush-sticker-card:hover {
+  transform: translateY(-4px) rotate(-0.8deg);
+}
+
+.slush-sticker-card:nth-child(2):hover {
+  transform: translateY(-4px) rotate(0.8deg);
+}
+
+.slush-sticker-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.slush-sticker-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--slush-carbon);
+  background: var(--slush-paper);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--slush-ink);
+  white-space: nowrap;
+}
+
+.slush-sticker-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.slush-sticker-title {
+  margin-top: 16px;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--slush-ink);
+}
+
+.slush-sticker-meta {
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+/* 4) Alternating Warm Apricot-White Ticker Band */
+.slush-ticker-band {
+  width: 100%;
+  background: var(--slush-wash-orange);
+  border-bottom: var(--slush-border-w) solid var(--slush-carbon);
+  padding: 12px 0;
+}
+
+.slush-ticker-band:has(#tickerStripWrap.is-hidden),
+.slush-ticker-band:has(#tickerStrip:empty) {
+  display: none;
+}
+
+body[data-page="home"] .ticker-strip-wrap {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+body[data-page="home"] .ticker-card {
+  border-radius: 18px;
+  border: var(--slush-border-w) solid var(--slush-carbon);
+  background: var(--slush-paper);
+  box-shadow: none;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+body[data-page="home"] .ticker-card:hover {
+  transform: translateY(-2px);
+  background: var(--slush-wash-violet);
+  border-color: var(--slush-carbon);
+}
+
+body[data-page="home"] .ticker-cover {
+  border-radius: 12px;
+  border: 1px solid var(--slush-carbon);
+}
+
+body[data-page="home"] .ticker-type {
+  border-radius: 999px;
+  padding: 1px 7px;
+  background: var(--slush-sticker-violet);
+  color: var(--slush-violet);
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] body[data-page="home"] .ticker-type {
+  color: #cfb5ff;
+}
+
+body[data-page="home"] .ticker-more-btn {
+  border-radius: 18px;
+  border: var(--slush-border-w) solid #14101b;
+  background: #14101b;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  box-shadow: none;
+}
+
+body[data-page="home"] .ticker-more-btn:hover {
+  background: var(--slush-magenta);
+  border-color: var(--slush-magenta);
+  color: #ffffff;
+}
+
+/* 5) Main Paper White Portal & Tactile 1.5px Outlined Cards */
+body[data-page="home"] {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body[data-page="home"] .main-shell {
+  flex: 1 0 auto;
+  padding-top: 26px;
+  padding-bottom: 44px;
+}
+
+body[data-page="home"] .hero-mosaic {
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+body[data-page="home"] .hero-card {
+  border-radius: 22px;
+  border: var(--slush-border-w) solid var(--slush-carbon);
+  box-shadow: none;
+}
+
+body[data-page="home"] .hero-card:hover {
+  transform: translateY(-2px);
+}
+
+body[data-page="home"] .hero-kicker {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+body[data-page="home"] .pin-badge {
+  border-radius: 999px;
+  background: var(--slush-magenta);
+  color: #ffffff;
+  border: 1px solid #14101b;
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+body[data-page="home"] .panel-card {
+  border-radius: 24px;
+  border: var(--slush-border-w) solid var(--slush-carbon);
+  background: var(--slush-paper);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+body[data-page="home"] .panel-header {
+  padding: 15px 20px;
+  background: var(--slush-wash-mist);
+  border-bottom: var(--slush-border-w) solid var(--slush-carbon);
+}
+
+/* Distinct logo-harmonized pastel header bands on sidebar cards */
+body[data-page="home"] .portal-sidebar .panel-card:nth-child(1) .panel-header {
+  background: var(--slush-wash-magenta);
+}
+
+body[data-page="home"] .portal-sidebar .panel-card:nth-child(2) .panel-header {
+  background: var(--slush-wash-violet);
+}
+
+body[data-page="home"] .portal-sidebar .panel-card:nth-child(3) .panel-header {
+  background: var(--slush-wash-orange);
+}
+
+body[data-page="home"] .panel-title {
+  font-family: var(--font-sans);
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+body[data-page="home"] .panel-more {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--slush-carbon);
+  background: var(--slush-paper);
+  color: var(--slush-ink);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+body[data-page="home"] .panel-more:hover {
+  background: #14101b;
+  border-color: #14101b;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+body[data-page="home"] .source-dropdown-trigger {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--slush-carbon);
+  background: var(--slush-paper);
+  color: var(--slush-ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+body[data-page="home"] .source-dropdown-menu {
+  border-radius: 18px;
+  border: 1.5px solid var(--slush-carbon);
+  box-shadow: none;
+}
+
+body[data-page="home"] .live-badge {
+  border-radius: 999px;
+  border: 1px solid var(--slush-carbon);
+  background: var(--slush-magenta);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  padding: 2px 9px;
+}
+
+body[data-page="home"] .live-badge .live-dot {
+  background: #ffffff;
+}
+
+body[data-page="home"] .time-pill {
+  border-radius: 999px;
+  background: #14101b;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] body[data-page="home"] .time-pill {
+  background: var(--slush-sticker-magenta);
+  color: #ffd6e8;
+  border: 1px solid rgba(255, 75, 142, 0.35);
+}
+
+body[data-page="home"] .feed-item-thumb,
+body[data-page="home"] .flash-rail-thumb {
+  border-radius: 16px;
+  border: 1.5px solid var(--slush-carbon);
+}
+
+body[data-page="home"] .feed-row:hover,
+body[data-page="home"] .side-review-item:hover,
+body[data-page="home"] .side-release-item:hover {
+  background: var(--slush-wash-mist);
+}
+
+body[data-page="home"] .release-card {
+  border-radius: 20px;
+  border: var(--slush-border-w) solid var(--slush-carbon);
+  background: var(--slush-paper);
+  box-shadow: none;
+}
+
+body[data-page="home"] .release-card:hover {
+  transform: translateY(-3px);
+  background: var(--slush-wash-violet);
+}
+
+body[data-page="home"] .load-more-btn,
+body[data-page="home"] .panel-footer-link {
+  border-radius: 999px;
+  border: var(--slush-border-w) solid var(--slush-carbon);
+  background: var(--slush-paper);
+  color: var(--slush-ink);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+body[data-page="home"] .panel-footer-link {
+  margin: 12px 16px 16px;
+  width: auto;
+  border-top: var(--slush-border-w) solid var(--slush-carbon);
+}
+
+body[data-page="home"] .load-more-btn:hover,
+body[data-page="home"] .panel-footer-link:hover {
+  background: #14101b;
+  border-color: #14101b;
+  color: #ffffff;
+}
+
+/* 6) Bold High-Contrast Carbon Footer with Logo Accent Bar */
+body[data-page="home"] .site-footer {
+  background: #14101b;
+  color: #ffffff;
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #742bf0 0%, #df1d78 50%, #ff8a1e 100%) 1;
+  padding: 28px 0 64px;
+}
+
+body[data-page="home"] .site-footer-brand strong {
+  font-family: "Outfit", var(--font-sans);
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+body[data-page="home"] .site-footer-brand span {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+body[data-page="home"] .site-footer-links a {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+body[data-page="home"] .site-footer-links a:hover {
+  background: var(--slush-magenta);
+  border-color: var(--slush-magenta);
+  color: #ffffff;
+}
+
+/* 7) Responsive Tablet & Mobile (390px) Polish */
+@media (max-width: 1024px) {
+  .slush-stage-inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .slush-sticker-card {
+    min-height: 124px;
+  }
+}
+
+@media (max-width: 960px) {
+  body[data-page="home"] .nav-tabs--desktop {
+    display: none !important;
+  }
+  body[data-page="home"] .nav-tabs--mobile {
+    display: flex;
+    padding: 8px 16px;
+    gap: 6px;
+    border-top: 1px solid var(--slush-carbon);
+    background: var(--slush-wash-mist);
+  }
+  body[data-page="home"] .nav-tabs--mobile .nav-link {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  body[data-page="home"] .header-inner {
+    height: 60px;
+  }
+  .slush-stage {
+    padding: 20px 0 22px;
+  }
+  .slush-display-title {
+    font-size: 34px;
+  }
+  .slush-stage-sub {
+    font-size: 13.5px;
+  }
+  .slush-pill-btn {
+    height: 44px;
+    padding: 0 15px;
+    font-size: 12.5px;
+  }
+  .slush-sticker-deck {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .slush-sticker-card {
+    min-height: 108px;
+    padding: 11px 10px;
+    border-radius: 16px;
+  }
+  .slush-sticker-badge {
+    display: none;
+  }
+  .slush-sticker-icon {
+    font-size: 18px;
+  }
+  .slush-sticker-title {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  .slush-sticker-meta {
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+}
+
 

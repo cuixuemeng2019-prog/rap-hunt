@@ -1648,6 +1648,22 @@ function renderHomePage() {
     }
   }
 
+  const showHomeStage = state.tab === 'home' && !isFilterActive();
+  document.getElementById('slushHomeStage')?.classList.toggle('is-hidden', !showHomeStage);
+  const relCountEl = document.getElementById('slushCountReleases');
+  if (relCountEl && (state.releasesNewTotal || state.data.releases.length)) {
+    const n = state.releasesNewTotal || state.data.releases.length;
+    relCountEl.textContent = `收录 ${n}+ 张新专 · 实时更新`;
+  }
+  const flashCountEl = document.getElementById('slushCountFlash');
+  if (flashCountEl && state.data.flash.length) {
+    flashCountEl.textContent = `${state.data.flash.length} 条街头快讯同步中`;
+  }
+  const revCountEl = document.getElementById('slushCountReviews');
+  if (revCountEl && state.data.reviews.length) {
+    revCountEl.textContent = `${state.data.reviews.length} 篇深度乐评精译`;
+  }
+
   renderTickerStrip();
   const heroUrls = renderHeroMosaic(state.data.news);
   renderSourceAndTags(baseList);
@@ -3295,6 +3311,19 @@ document.getElementById('themeToggle')?.addEventListener('click', () => {
   document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
   localStorage.setItem('raphunt_theme', isDark ? 'dark' : 'light');
   document.getElementById('themeToggle').textContent = isDark ? '☀' : '◐';
+});
+
+document.querySelectorAll('[data-slush-tab]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.slushTab;
+    if (target) switchTab(target);
+  });
+});
+
+document.querySelectorAll('[data-slush-radio]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.getElementById('radioToggleBtn')?.click();
+  });
 });
 
 window.addEventListener('hashchange', () => {

@@ -16,11 +16,31 @@
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/outfit-latin-800-normal.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin-700-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=20261230a" />
+  <link rel="stylesheet" href="./styles.css?v=20270102b" />
 </head>
 <body data-page="home">
 
-  <!-- Sticky Portal Header -->
+  <!-- Flush Full-Bleed Carbon Marquee Strip (Slush Style × DopeMusicCN Logo Palette) -->
+  <div class="slush-marquee" role="region" aria-label="站内快讯导览">
+    <div class="slush-marquee-track">
+      <div class="slush-marquee-group">
+        <a href="./flash.html" class="slush-mq-item"><span class="slush-mq-dot slush-mq-dot--magenta"></span>LIVE X · 7×24 街头实时动态</a>
+        <button type="button" data-slush-tab="releases-new" class="slush-mq-item"><span class="slush-mq-dot slush-mq-dot--violet"></span>NEW DROPS · 美英加中说唱新专</button>
+        <button type="button" data-slush-tab="reviews" class="slush-mq-item"><span class="slush-mq-dot slush-mq-dot--orange"></span>ALBUM REVIEWS · 深度说唱乐评</button>
+        <a href="./concerts.html" class="slush-mq-item"><span class="slush-mq-dot slush-mq-dot--magenta"></span>LIVE TOURS · 欧美与中国演出日历</a>
+        <button type="button" data-slush-radio class="slush-mq-item"><span class="slush-mq-dot slush-mq-dot--orange"></span>24/7 HIP-HOP RADIO · 全天候说唱电台</button>
+      </div>
+      <div class="slush-marquee-group" aria-hidden="true">
+        <a href="./flash.html" class="slush-mq-item" tabindex="-1"><span class="slush-mq-dot slush-mq-dot--magenta"></span>LIVE X · 7×24 街头实时动态</a>
+        <button type="button" data-slush-tab="releases-new" class="slush-mq-item" tabindex="-1"><span class="slush-mq-dot slush-mq-dot--violet"></span>NEW DROPS · 美英加中说唱新专</button>
+        <button type="button" data-slush-tab="reviews" class="slush-mq-item" tabindex="-1"><span class="slush-mq-dot slush-mq-dot--orange"></span>ALBUM REVIEWS · 深度说唱乐评</button>
+        <a href="./concerts.html" class="slush-mq-item" tabindex="-1"><span class="slush-mq-dot slush-mq-dot--magenta"></span>LIVE TOURS · 欧美与中国演出日历</a>
+        <button type="button" data-slush-radio class="slush-mq-item" tabindex="-1"><span class="slush-mq-dot slush-mq-dot--orange"></span>24/7 HIP-HOP RADIO · 全天候说唱电台</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Portal Header (Exact Original Logo & Colors Preserved) -->
   <header class="site-header">
     <div class="container header-inner">
       <div class="header-left">
@@ -104,10 +124,82 @@
     </nav>
   </header>
 
-  <!-- Top Fresh Drops Ticker Strip (WallstreetCN Market Strip Inspired) -->
-  <section id="tickerStripWrap" class="container ticker-strip-wrap" aria-label="最新说唱发行速递">
-    <div id="tickerStrip" class="ticker-strip"></div>
+  <!-- Pastel Poster Stage (Slush Tactile Sticker Band, Logo Violet/Magenta/Orange Palette) -->
+  <section id="slushHomeStage" class="slush-stage" aria-label="DopeMusicCN 精选入口">
+    <svg class="slush-stage-ribbon" viewBox="0 0 1440 340" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="dmStageRibbonGrad" x1="0%" y1="15%" x2="100%" y2="85%">
+          <stop offset="0%" stop-color="#742BF0" />
+          <stop offset="52%" stop-color="#DF1D78" />
+          <stop offset="100%" stop-color="#FF8A1E" />
+        </linearGradient>
+      </defs>
+      <path d="M-90 285 C 190 40, 440 325, 760 150 C 1020 8, 1210 265, 1520 75" stroke="url(#dmStageRibbonGrad)" stroke-width="58" stroke-linecap="round" opacity="0.16" />
+      <path d="M-60 305 C 210 75, 455 340, 775 170 C 1035 32, 1225 280, 1530 98" stroke="#14101B" stroke-width="1.5" stroke-linecap="round" opacity="0.12" />
+    </svg>
+
+    <div class="container slush-stage-inner">
+      <div class="slush-stage-copy">
+        <div class="slush-stage-pill-row">
+          <span class="slush-kicker-pill"><span class="slush-kicker-dot"></span>HIP-HOP CULTURE HUB</span>
+          <span class="slush-kicker-pill slush-kicker-pill--warm">每日自动追踪</span>
+        </div>
+        <h2 class="slush-display-title">
+          <span>HIP-HOP</span>
+          <span class="slush-display-accent">ALWAYS ON RAP</span>
+        </h2>
+        <p class="slush-stage-sub">汇聚欧美与中文 Hip-Hop 最新资讯、新专发行、深度乐评与全球巡演现场。</p>
+        <div class="slush-cta-row">
+          <button type="button" id="slushRadioCta" data-slush-radio class="slush-pill-btn slush-pill-btn--solid">
+            <span>▶ 收听 24H 说唱电台</span>
+          </button>
+          <a href="./flash.html" class="slush-pill-btn slush-pill-btn--ghost">
+            <span class="nav-live-dot" aria-hidden="true"></span>
+            <span>7×24 实时X</span>
+          </a>
+          <a href="./concerts.html" class="slush-pill-btn slush-pill-btn--ghost">
+            <span>全球演出日历 ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="slush-sticker-deck" aria-label="核心频道直达">
+        <button type="button" data-slush-tab="releases-new" class="slush-sticker-card slush-sticker-card--violet">
+          <span class="slush-sticker-top">
+            <span class="slush-sticker-badge">NEW DROPS</span>
+            <span class="slush-sticker-icon" aria-hidden="true">💿</span>
+          </span>
+          <span class="slush-sticker-title">新发行音乐</span>
+          <span class="slush-sticker-meta" id="slushCountReleases">美英加中说唱专辑</span>
+        </button>
+
+        <a href="./flash.html" class="slush-sticker-card slush-sticker-card--magenta">
+          <span class="slush-sticker-top">
+            <span class="slush-sticker-badge">LIVE X · 7×24</span>
+            <span class="slush-sticker-icon" aria-hidden="true">⚡</span>
+          </span>
+          <span class="slush-sticker-title">街头实时X</span>
+          <span class="slush-sticker-meta" id="slushCountFlash">海外大号同步翻译</span>
+        </a>
+
+        <button type="button" data-slush-tab="reviews" class="slush-sticker-card slush-sticker-card--orange">
+          <span class="slush-sticker-top">
+            <span class="slush-sticker-badge">REVIEWS</span>
+            <span class="slush-sticker-icon" aria-hidden="true">🎙</span>
+          </span>
+          <span class="slush-sticker-title">乐评解析</span>
+          <span class="slush-sticker-meta" id="slushCountReviews">权威媒体中文精译</span>
+        </button>
+      </div>
+    </div>
   </section>
+
+  <!-- Top Fresh Drops Ticker Strip -->
+  <div class="slush-ticker-band">
+    <section id="tickerStripWrap" class="container ticker-strip-wrap" aria-label="最新说唱发行速递">
+      <div id="tickerStrip" class="ticker-strip"></div>
+    </section>
+  </div>
 
   <!-- Main Two-Column Portal Body -->
   <main class="container main-shell">
@@ -264,7 +356,7 @@
   </div>
 
   <script type="module" src="./firebase-client.js?v=20261228c"></script>
-  <script src="./app.js?v=20270101a"></script>
+  <script src="./app.js?v=20270102b"></script>
   <script src="./radio-player.js?v=20261230b"></script>
 </body>
 </html>
