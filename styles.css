@@ -7735,7 +7735,7 @@ html.dark body[data-page="home"] .auth-header-btn {
   background: var(--slush-wash-violet);
   border-bottom: var(--slush-border-w) solid var(--slush-carbon);
   overflow: hidden;
-  padding: 28px 0 30px;
+  padding: 22px 0 24px;
 }
 
 .slush-stage-ribbon {
@@ -7750,16 +7750,18 @@ html.dark body[data-page="home"] .auth-header-btn {
 .slush-stage-inner {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 28px;
-  align-items: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 28px;
 }
 
 .slush-stage-copy {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  min-width: 0;
 }
 
 .slush-stage-pill-row {
@@ -7800,11 +7802,14 @@ html.dark body[data-page="home"] .auth-header-btn {
 .slush-display-title {
   margin: 0;
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 14px;
+  row-gap: 2px;
   font-family: "Outfit", var(--font-sans);
-  font-size: clamp(36px, 4.4vw, 58px);
+  font-size: clamp(32px, 4vw, 52px);
   font-weight: 800;
-  line-height: 0.92;
+  line-height: 0.94;
   letter-spacing: -0.035em;
   text-transform: uppercase;
   color: var(--slush-ink);
@@ -7818,13 +7823,13 @@ html.dark body[data-page="home"] .auth-header-btn {
 }
 
 .slush-stage-sub {
-  margin: 2px 0 4px;
+  margin: 2px 0 0;
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--ink-secondary);
-  max-width: 520px;
+  max-width: 600px;
 }
 
 .slush-cta-row {
@@ -7832,6 +7837,7 @@ html.dark body[data-page="home"] .auth-header-btn {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .slush-pill-btn {
@@ -7880,94 +7886,6 @@ html.dark .slush-pill-btn--solid {
 
 .slush-pill-btn--ghost:hover {
   background: var(--slush-wash-magenta);
-}
-
-/* 3 Tactile Hand-Cut Sticker Feature Cards */
-.slush-sticker-deck {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.slush-sticker-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 152px;
-  padding: 15px 14px;
-  border-radius: 22px;
-  border: var(--slush-border-w) solid var(--slush-carbon);
-  color: var(--slush-ink);
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease;
-}
-
-.slush-sticker-card--violet {
-  background: var(--slush-sticker-violet);
-}
-
-.slush-sticker-card--magenta {
-  background: var(--slush-sticker-magenta);
-}
-
-.slush-sticker-card--orange {
-  background: var(--slush-sticker-orange);
-}
-
-.slush-sticker-card:hover {
-  transform: translateY(-4px) rotate(-0.8deg);
-}
-
-.slush-sticker-card:nth-child(2):hover {
-  transform: translateY(-4px) rotate(0.8deg);
-}
-
-.slush-sticker-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.slush-sticker-badge {
-  display: inline-flex;
-  align-items: center;
-  height: 22px;
-  padding: 0 9px;
-  border-radius: 999px;
-  border: 1px solid var(--slush-carbon);
-  background: var(--slush-paper);
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--slush-ink);
-  white-space: nowrap;
-}
-
-.slush-sticker-icon {
-  font-size: 20px;
-  line-height: 1;
-}
-
-.slush-sticker-title {
-  margin-top: 16px;
-  font-family: var(--font-sans);
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--slush-ink);
-}
-
-.slush-sticker-meta {
-  margin-top: 6px;
-  font-family: var(--font-sans);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--ink-secondary);
 }
 
 /* 4) Alternating Warm Apricot-White Ticker Band */
@@ -8266,16 +8184,6 @@ body[data-page="home"] .site-footer-links a:hover {
 }
 
 /* 7) Responsive Tablet & Mobile (390px) Polish */
-@media (max-width: 1024px) {
-  .slush-stage-inner {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .slush-sticker-card {
-    min-height: 124px;
-  }
-}
-
 @media (max-width: 960px) {
   body[data-page="home"] .nav-tabs--desktop {
     display: none !important;
@@ -8301,10 +8209,14 @@ body[data-page="home"] .site-footer-links a:hover {
     height: 60px;
   }
   .slush-stage {
-    padding: 20px 0 22px;
+    padding: 18px 0 20px;
+  }
+  .slush-stage-inner {
+    align-items: flex-start;
+    gap: 14px;
   }
   .slush-display-title {
-    font-size: 34px;
+    font-size: 32px;
   }
   .slush-stage-sub {
     font-size: 13.5px;
@@ -8313,29 +8225,6 @@ body[data-page="home"] .site-footer-links a:hover {
     height: 44px;
     padding: 0 15px;
     font-size: 12.5px;
-  }
-  .slush-sticker-deck {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .slush-sticker-card {
-    min-height: 108px;
-    padding: 11px 10px;
-    border-radius: 16px;
-  }
-  .slush-sticker-badge {
-    display: none;
-  }
-  .slush-sticker-icon {
-    font-size: 18px;
-  }
-  .slush-sticker-title {
-    margin-top: 8px;
-    font-size: 14px;
-  }
-  .slush-sticker-meta {
-    font-size: 10.5px;
-    line-height: 1.3;
   }
 }
 
