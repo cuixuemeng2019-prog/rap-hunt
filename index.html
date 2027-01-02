@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/outfit-latin-800-normal.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin-700-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=20270102f" />
+  <link rel="stylesheet" href="./styles.css?v=20270102g" />
 </head>
 <body data-page="home">
 
@@ -26,6 +26,7 @@
       <div class="slush-marquee-group">
         <a href="./flash.html" class="slush-mq-item"><span class="slush-mq-dot slush-mq-dot--magenta"></span>LIVE X · 7×24 街头实时动态</a>
         <button type="button" data-slush-tab="releases-new" class="slush-mq-item"><span class="slush-mq-dot slush-mq-dot--violet"></span>NEW DROPS · 美英加中说唱新专</button>
+        <a href="./mv.html" class="slush-mq-item"><span class="slush-mq-dot slush-mq-dot--orange"></span>HIP-HOP MV · 为你推荐最街头的HipHop MV</a>
         <button type="button" data-slush-tab="reviews" class="slush-mq-item"><span class="slush-mq-dot slush-mq-dot--orange"></span>ALBUM REVIEWS · 深度说唱乐评</button>
         <a href="./concerts.html" class="slush-mq-item"><span class="slush-mq-dot slush-mq-dot--magenta"></span>LIVE TOURS · 欧美与中国演出日历</a>
         <button type="button" data-slush-radio class="slush-mq-item"><span class="slush-mq-dot slush-mq-dot--orange"></span>24/7 HIP-HOP RADIO · 全天候说唱电台</button>
@@ -33,6 +34,7 @@
       <div class="slush-marquee-group" aria-hidden="true">
         <a href="./flash.html" class="slush-mq-item" tabindex="-1"><span class="slush-mq-dot slush-mq-dot--magenta"></span>LIVE X · 7×24 街头实时动态</a>
         <button type="button" data-slush-tab="releases-new" class="slush-mq-item" tabindex="-1"><span class="slush-mq-dot slush-mq-dot--violet"></span>NEW DROPS · 美英加中说唱新专</button>
+        <a href="./mv.html" class="slush-mq-item" tabindex="-1"><span class="slush-mq-dot slush-mq-dot--orange"></span>HIP-HOP MV · 为你推荐最街头的HipHop MV</a>
         <button type="button" data-slush-tab="reviews" class="slush-mq-item" tabindex="-1"><span class="slush-mq-dot slush-mq-dot--orange"></span>ALBUM REVIEWS · 深度说唱乐评</button>
         <a href="./concerts.html" class="slush-mq-item" tabindex="-1"><span class="slush-mq-dot slush-mq-dot--magenta"></span>LIVE TOURS · 欧美与中国演出日历</a>
         <button type="button" data-slush-radio class="slush-mq-item" tabindex="-1"><span class="slush-mq-dot slush-mq-dot--orange"></span>24/7 HIP-HOP RADIO · 全天候说唱电台</button>
@@ -76,6 +78,9 @@
           </button>
           <a href="./concerts.html" class="nav-link" data-nav="concerts">
             演出信息
+          </a>
+          <a href="./mv.html" class="nav-link" data-nav="mv">
+            精选 MV
           </a>
         </nav>
       </div>
@@ -121,6 +126,7 @@
       </div>
       <button type="button" data-tab="reviews" class="nav-link">乐评解析</button>
       <a href="./concerts.html" class="nav-link" data-nav="concerts">演出信息</a>
+      <a href="./mv.html" class="nav-link" data-nav="mv">精选 MV</a>
     </nav>
   </header>
 
@@ -180,6 +186,19 @@
       <div class="portal-main">
         <!-- 1+4 Featured Official Media Hero Mosaic -->
         <section id="heroMosaic" class="hero-mosaic is-hidden" aria-label="头版要闻"></section>
+
+        <!-- Featured Hip-Hop MV Recommendation Block (Homepage) -->
+        <section id="homeMvSection" class="panel-card home-mv-panel is-hidden" aria-label="精选 MV 推荐">
+          <div class="panel-header home-mv-panel-head">
+            <div class="panel-title-wrap">
+              <span class="home-mv-dot" aria-hidden="true"></span>
+              <h2 class="panel-title">精选 MV</h2>
+              <span class="panel-subtitle">为你推荐最街头的HipHop MV</span>
+            </div>
+            <a href="./mv.html" class="panel-more">全部精选 MV ↗</a>
+          </div>
+          <div id="homeMvGrid" class="home-mv-grid"></div>
+        </section>
 
         <!-- Primary Feed Panel -->
         <section class="panel-card" aria-label="主信息流">
@@ -261,6 +280,7 @@
         <a href="./index.html#releases">音乐分享</a>
         <a href="./index.html#reviews">乐评解析</a>
         <a href="./concerts.html">演出信息</a>
+        <a href="./mv.html">精选 MV</a>
         <a href="./bookmarks.html">我的收藏</a>
         <a href="./auth.html">登录 / 注册</a>
       </nav>
@@ -327,7 +347,7 @@
   </div>
 
   <script type="module" src="./firebase-client.js?v=20261228c"></script>
-  <script src="./app.js?v=20270102d"></script>
+  <script src="./app.js?v=20270102e"></script>
   <script src="./radio-player.js?v=20261230b"></script>
 </body>
 </html>

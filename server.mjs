@@ -11,7 +11,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname);
 const PORT = Number(process.env.PORT || 8080);
 
-const LIVE_DATA_FILES = new Set(['news.json', 'flash.json', 'releases.json', 'reviews.json', 'concerts.json']);
+const LIVE_DATA_FILES = new Set(['news.json', 'flash.json', 'releases.json', 'reviews.json', 'concerts.json', 'mvs.json']);
 const RAW_DATA_BASE = 'https://raw.githubusercontent.com/cuixuemeng2019-prog/rap-hunt/main/data/';
 const DATA_CACHE_TTL_MS = 3 * 60 * 1000;
 const dataCache = new Map();
@@ -248,6 +248,8 @@ const ALLOWED_IMG_DOMAINS = [
   'website-files.com',
   'bizzle-entertainment.co.uk',
   'wtlcfm.com',
+  'hdslb.com',
+  'bilivideo.com',
 ];
 
 const IMG_CACHE_MAX_ENTRIES = 180;
@@ -309,6 +311,8 @@ async function _fetchSingleImageUrl(urlObj, { allowRedirectCheck = true, extraAl
     };
     if (currentUrl.hostname.endsWith('showstart.com')) {
       headers.Referer = 'https://www.showstart.com/';
+    } else if (currentUrl.hostname.endsWith('hdslb.com') || currentUrl.hostname.endsWith('bilivideo.com')) {
+      headers.Referer = 'https://www.bilibili.com/';
     } else if (
       currentUrl.hostname.endsWith('hiphopa.net') ||
       currentUrl.hostname.endsWith('respecta.is') ||
@@ -946,17 +950,291 @@ async function handleRadioNowPlayingApi(req, res, reqUrl) {
   res.end(JSON.stringify(payload));
 }
 
+const BILI_INFO_CACHE = new Map();
+const BILI_INFO_TTL_MS = 10 * 60 * 1000;
+
+function formatDurationLabel(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
+
+function extractBvidFromInput(raw) {
+  const s = String(raw || '').trim();
+  const m = s.match(/BV[0-9A-Za-z]{10}/);
+  return m ? m[0] : '';
+}
+
+async function handleBiliInfoApi(req, res, reqUrl) {
+  const raw = reqUrl.searchParams.get('bvid') || reqUrl.searchParams.get('url') || '';
+  const bvid = extractBvidFromInput(raw);
+  if (!bvid) {
+    res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ ok: false, error: '无效的 B站 BV 号或链接' }));
+    return;
+  }
+
+  const cached = BILI_INFO_CACHE.get(bvid);
+  if (cached && Date.now() - cached.ts < BILI_INFO_TTL_MS) {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
+    res.end(JSON.stringify(cached.payload));
+    return;
+  }
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    const resp = await fetch(`https://api.bilibili.com/x/web-interface/view?bvid=${encodeURIComponent(bvid)}`, {
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36',
+        Referer: 'https://www.bilibili.com/',
+      },
+    });
+    clearTimeout(timer);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const json = await resp.json();
+    if (json.code !== 0 || !json.data) {
+      res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, error: json.message || '未找到该 B站视频' }));
+      return;
+    }
+    const d = json.data;
+    const pic = String(d.pic || '').replace(/^http:\/\//i, 'https://');
+    const payload = {
+      ok: true,
+      bvid: d.bvid || bvid,
+      aid: d.aid || 0,
+      cid: d.cid || 0,
+      title: String(d.title || '').trim(),
+      pic,
+      duration: Number(d.duration) || 0,
+      duration_label: formatDurationLabel(d.duration || 0),
+      owner: String((d.owner && d.owner.name) || '').trim(),
+      pubdate: Number(d.pubdate) || 0,
+    };
+    BILI_INFO_CACHE.set(bvid, { ts: Date.now(), payload });
+    if (BILI_INFO_CACHE.size > 120) {
+      const oldest = BILI_INFO_CACHE.keys().next().value;
+      if (oldest) BILI_INFO_CACHE.delete(oldest);
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
+    res.end(JSON.stringify(payload));
+  } catch (err) {
+    res.writeHead(502, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ ok: false, error: `拉取 B站信息失败：${err.message || err}` }));
+  }
+}
+
+function parseRawLyricsInput(raw) {
+  const text = String(raw || '').replace(/\r\n/g, '\n').trim();
+  if (!text) return [];
+
+  // 1) SRT format check
+  if (/\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->\s*\d{2}:\d{2}:\d{2}/.test(text)) {
+    const blocks = text.split(/\n{2,}/);
+    const out = [];
+    for (const blk of blocks) {
+      const lines = blk.split('\n').map((s) => s.trim()).filter(Boolean);
+      const timeIdx = lines.findIndex((l) => /\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->/.test(l));
+      if (timeIdx === -1) continue;
+      const m = lines[timeIdx].match(/(\d{2}):(\d{2}):(\d{2})[,.](\d{3})/);
+      if (!m) continue;
+      const t = Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) + Number(m[4]) / 1000;
+      const body = lines.slice(timeIdx + 1).join(' ').replace(/<[^>]+>/g, '').trim();
+      if (body) out.push({ t: Math.round(t * 10) / 10, en: body });
+    }
+    if (out.length) return out.slice(0, 120);
+  }
+
+  // 2) LRC [mm:ss] or plain lines
+  const rows = text.split('\n').map((s) => s.trim()).filter(Boolean);
+  const out = [];
+  let fallbackSec = 0;
+  for (const row of rows) {
+    if (/^\[(ti|ar|al|by|offset):/i.test(row)) continue;
+    const m = row.match(/^\[(\d{1,2}):(\d{2}(?:\.\d{1,3})?)\]\s*(.*)$/);
+    if (m) {
+      const t = Number(m[1]) * 60 + Number(m[2]);
+      const en = (m[3] || '').trim();
+      if (en) out.push({ t: Math.round(t * 10) / 10, en });
+      fallbackSec = Math.max(fallbackSec, t + 6);
+    } else {
+      out.push({ t: fallbackSec, en: row });
+      fallbackSec += 8;
+    }
+  }
+  return out.slice(0, 120);
+}
+
+async function readJsonBody(req, maxBytes = 96 * 1024) {
+  const chunks = [];
+  let total = 0;
+  for await (const chunk of req) {
+    total += chunk.length;
+    if (total > maxBytes) throw new Error('Payload too large');
+    chunks.push(chunk);
+  }
+  return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+}
+
+async function handleMvAiPackageApi(req, res) {
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, X-Gemini-Key',
+    });
+    res.end();
+    return;
+  }
+  if (req.method !== 'POST') {
+    res.writeHead(405, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ ok: false, error: 'Method Not Allowed' }));
+    return;
+  }
+
+  let body;
+  try {
+    body = await readJsonBody(req);
+  } catch (err) {
+    res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ ok: false, error: `请求体解析失败：${err.message}` }));
+    return;
+  }
+
+  const artist = String(body.artist || '').trim();
+  const song = String(body.song || '').trim();
+  const director = String(body.director || '').trim();
+  const year = String(body.year || '').trim();
+  const parsedLines = parseRawLyricsInput(body.rawLyrics || '');
+
+  const apiKey = String(process.env.GEMINI_API_KEY || req.headers['x-gemini-key'] || '').trim();
+  if (!apiKey) {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(
+      JSON.stringify({
+        ok: false,
+        needs_key: true,
+        parsed_lines: parsedLines,
+        error: '服务端未配置 GEMINI_API_KEY，请在输入框填入你的 Gemini API Key（仅保存在本地浏览器）后再试。',
+      })
+    );
+    return;
+  }
+
+  const linesJson = JSON.stringify(parsedLines);
+  const prompt = [
+    '你是资深中文 Hip-Hop / 说唱音乐编辑与双语字幕译者（服务于 DopeMusicCN 网站）。',
+    `请为这支说唱 MV 做高质量中文编辑包装：艺人=${artist || '未知'}，曲名=${song || '未知'}，年份=${year || '未知'}，导演=${director || '未知'}。`,
+    '严格只返回一个 JSON 对象，不要包含 Markdown 代码块或任何额外解释，字段结构如下：',
+    '{',
+    '  "headline": "20-36字吸引人的中文编辑标题（格式如：艺人《曲名》：一句话核心亮点）",',
+    '  "editorial": "80-150字编辑部导语与视觉/音乐亮点解析，克制专业，禁用夸张营销词与「熟肉」字样",',
+    '  "lyrics": [',
+    '    { "t": 秒数数字, "en": "原英文歌词", "zh": "地道自然的中文说唱语境翻译", "note_title": "仅在有典故/双关/采样时填写6-16字标题，否则空字符串", "note": "仅在有典故/双关/采样时填写30-80字中文拆解，否则空字符串" }',
+    '  ]',
+    '}',
+    parsedLines.length
+      ? `请逐条翻译下面 ${parsedLines.length} 句带时间戳歌词（保持 t 和 en 不变，挑选其中最有价值的 3-6 句补充 note_title 和 note）：\n${linesJson}`
+      : '用户未提供歌词，请返回空 lyrics 数组 []，仅生成 headline 和 editorial。',
+  ].join('\n');
+
+  const models = [
+    process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+    'gemini-2.5-flash-lite',
+    'gemini-2.0-flash',
+  ];
+  let lastErr = 'Gemini 调用失败';
+
+  for (const model of [...new Set(models.filter(Boolean))]) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 35000);
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        signal: controller.signal,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.35,
+            responseMimeType: 'application/json',
+          },
+        }),
+      });
+      clearTimeout(timer);
+      if (!resp.ok) {
+        const errText = await resp.text().catch(() => '');
+        lastErr = `Gemini (${model}) HTTP ${resp.status}: ${errText.slice(0, 160)}`;
+        continue;
+      }
+      const data = await resp.json();
+      const text =
+        data?.candidates?.[0]?.content?.parts
+          ?.map((p) => p.text || '')
+          .join('')
+          .trim() || '';
+      if (!text) {
+        lastErr = `Gemini (${model}) 返回为空`;
+        continue;
+      }
+      const cleaned = text.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+      const parsed = JSON.parse(cleaned);
+      const outLyrics = Array.isArray(parsed.lyrics)
+        ? parsed.lyrics
+            .filter((row) => row && (row.en || row.zh))
+            .map((row, idx) => ({
+              t: Number.isFinite(Number(row.t)) ? Number(row.t) : parsedLines[idx]?.t ?? idx * 8,
+              en: String(row.en || parsedLines[idx]?.en || '').trim(),
+              zh: String(row.zh || '').trim(),
+              ...(row.note ? { note_title: String(row.note_title || '典故拆解').trim(), note: String(row.note).trim() } : {}),
+            }))
+        : parsedLines.map((l) => ({ t: l.t, en: l.en, zh: '' }));
+
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(
+        JSON.stringify({
+          ok: true,
+          model,
+          headline: String(parsed.headline || `${artist}《${song}》`).trim(),
+          editorial: String(parsed.editorial || '').trim(),
+          lyrics: outLyrics,
+        })
+      );
+      return;
+    } catch (err) {
+      lastErr = err.message || String(err);
+    }
+  }
+
+  res.writeHead(502, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.end(JSON.stringify({ ok: false, error: lastErr, parsed_lines: parsedLines }));
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const method = req.method || 'GET';
+    const reqUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+    let pathname = decodeURIComponent(reqUrl.pathname);
+
+    if (pathname === '/api/mv/ai-package') {
+      await handleMvAiPackageApi(req, res);
+      return;
+    }
+
     if (method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS') {
       res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Method Not Allowed');
       return;
     }
 
-    const reqUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
-    let pathname = decodeURIComponent(reqUrl.pathname);
+    if (pathname === '/api/mv/bili-info') {
+      await handleBiliInfoApi(req, res, reqUrl);
+      return;
+    }
     if (pathname === '/api/img') {
       await handleImageProxy(req, res, reqUrl);
       return;
@@ -981,6 +1259,7 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/auth' || pathname === '/login') pathname = '/auth.html';
     if (pathname === '/admin') pathname = '/admin.html';
     if (pathname === '/concerts') pathname = '/concerts.html';
+    if (pathname === '/mv') pathname = '/mv.html';
 
     const cleanRel = path.normalize(pathname).replace(/^(\.\.(\/|\\|$))+/, '').replace(/^[/\\]+/, '');
     if (!cleanRel || cleanRel.includes('\0')) {

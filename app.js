@@ -775,7 +775,7 @@ function applyCmsOverlay() {
 
   for (const docItem of cmsList) {
     if (!docItem || docItem.published !== true) continue;
-    if (Array.isArray(docItem.tags) && docItem.tags.includes('__concert__')) continue;
+    if (Array.isArray(docItem.tags) && (docItem.tags.includes('__concert__') || docItem.tags.includes('__mv__'))) continue;
     const ch = docItem.channel;
     if (!customByChannel[ch]) continue;
     if (docItem.mode === 'override' && docItem.sourceUrl) {
@@ -956,15 +956,17 @@ async function loadAllData({ force = false } = {}) {
       loadJsonSafe('./data/news.json', [], fetchOpts),
       loadJsonSafe('./data/flash.json', [], fetchOpts),
       loadJsonSafe('./data/reviews.json', [], fetchOpts),
+      loadJsonSafe('./data/mvs.json', [], fetchOpts),
     ]);
 
     await releasesP;
     applyCmsOverlay();
     render();
 
-    const [rawNews, rawFlash, reviews] = await bgP;
+    const [rawNews, rawFlash, reviews, mvs] = await bgP;
     applyNewsAndFlashPair(rawNews, rawFlash);
     state.rawData.reviews = dedupeByUrl(Array.isArray(reviews) ? reviews : []);
+    state.rawMvs = Array.isArray(mvs) ? mvs : [];
     applyCmsOverlay();
     render();
     writeFeedSessionCache();
@@ -977,6 +979,7 @@ async function loadAllData({ force = false } = {}) {
       loadJsonSafe('./data/news.json', [], fetchOpts),
       loadJsonSafe('./data/flash.json', [], fetchOpts),
       loadReleasesPage({ page: 1, size: RELEASES_PAGE_SIZE, group: 'all', force }),
+      loadJsonSafe('./data/mvs.json', [], fetchOpts),
     ]);
 
     const reviews = await reviewsP;
@@ -984,26 +987,29 @@ async function loadAllData({ force = false } = {}) {
     applyCmsOverlay();
     render();
 
-    const [rawNews, rawFlash] = await bgP;
+    const [rawNews, rawFlash, , mvs] = await bgP;
     applyNewsAndFlashPair(rawNews, rawFlash);
+    state.rawMvs = Array.isArray(mvs) ? mvs : [];
     applyCmsOverlay();
     render();
     writeFeedSessionCache();
     return;
   }
 
-  // Default home tab: prioritize news + flash first, then load 1 page of releases + reviews in parallel
+  // Default home tab: prioritize news + flash first, then load 1 page of releases + reviews + mvs in parallel
   const primaryP = Promise.all([
     loadJsonSafe('./data/news.json', [], fetchOpts),
     loadJsonSafe('./data/flash.json', [], fetchOpts),
+    loadJsonSafe('./data/mvs.json', [], fetchOpts),
   ]);
   const secondaryP = Promise.all([
     loadReleasesPage({ page: 1, size: RELEASES_PAGE_SIZE, group: 'all', force }),
     loadJsonSafe('./data/reviews.json', [], fetchOpts),
   ]);
 
-  const [rawNews, rawFlash] = await primaryP;
+  const [rawNews, rawFlash, mvs] = await primaryP;
   applyNewsAndFlashPair(rawNews, rawFlash);
+  state.rawMvs = Array.isArray(mvs) ? mvs : [];
   applyCmsOverlay();
   render();
 
@@ -1606,6 +1612,155 @@ function renderFeedRow(item, idx, activeKey) {
   `;
 }
 
+function getMergedHomeMvs() {
+  const cmsList = Array.isArray(state.cmsItems) ? state.cmsItems : [];
+  const rawList = Array.isArray(state.rawMvs) ? state.rawMvs : [];
+  const deletedBvids = new Set();
+  const overrideByBvid = new Map();
+  const customMvs = [];
+  const metaRe = /^<!--cms-mv:(\{[^\n]+\})-->\s*/;
+  const lyricsRe = /\s*<!--cms-mv-lyrics:(\[[\s\S]*?\])-->\s*$/;
+
+  for (const docItem of cmsList) {
+    if (!docItem || docItem.published !== true) continue;
+    const tags = Array.isArray(docItem.tags) ? docItem.tags : [];
+    if (!tags.includes('__mv__')) continue;
+    let body = String(docItem.bodyText || '');
+    let meta = {};
+    let lyrics = [];
+    const mm = body.match(metaRe);
+    if (mm) {
+      try { meta = JSON.parse(mm[1]) || {}; } catch { meta = {}; }
+      body = body.slice(mm[0].length);
+    }
+    const lm = body.match(lyricsRe);
+    if (lm) {
+      try {
+        const arr = JSON.parse(lm[1]);
+        if (Array.isArray(arr)) lyrics = arr;
+      } catch { lyrics = []; }
+      body = body.slice(0, body.length - lm[0].length);
+    }
+    const bvidMatch = String(meta.bvid || docItem.sourceUrl || '').match(/BV[0-9A-Za-z]{10}/);
+    const bvid = bvidMatch ? bvidMatch[0] : '';
+    if (docItem.hidden || tags.includes('__deleted__')) {
+      if (bvid) deletedBvids.add(bvid);
+      continue;
+    }
+    if (!bvid) continue;
+    const item = {
+      id: docItem.id || `cms-mv-${bvid}`,
+      bvid,
+      artist: String(meta.artist || docItem.source || 'Hip-Hop Artist'),
+      song: String(meta.song || ''),
+      title: String(docItem.title || ''),
+      mode: meta.mode === 'subbed' ? 'subbed' : 'bilingual',
+      era: meta.era === 'classic' ? 'classic' : 'new',
+      year: String(meta.year || ''),
+      duration_label: String(meta.duration_label || ''),
+      director: String(meta.director || ''),
+      image: String(docItem.image || meta.image || '').replace(/^http:\/\//i, 'https://'),
+      editorial: String(body.trim() || docItem.summary || ''),
+      lyrics,
+      published_at: cmsTimestampToIso(docItem.publishedAt || docItem.updatedAt),
+      _pinned: Boolean(docItem.pinned),
+    };
+    if (docItem.mode === 'override') overrideByBvid.set(bvid, item);
+    else customMvs.push(item);
+  }
+
+  const out = [];
+  const seen = new Set();
+  for (const cm of customMvs) {
+    if (!seen.has(cm.bvid)) {
+      seen.add(cm.bvid);
+      out.push(cm);
+    }
+  }
+  for (const raw of rawList) {
+    const bvid = String(raw?.bvid || '');
+    if (!bvid || deletedBvids.has(bvid) || seen.has(bvid)) continue;
+    seen.add(bvid);
+    const ov = overrideByBvid.get(bvid);
+    out.push(ov ? { ...raw, ...ov, image: ov.image || raw.image, editorial: ov.editorial || raw.editorial } : raw);
+  }
+  out.sort((a, b) => {
+    if (Boolean(a._pinned) !== Boolean(b._pinned)) return a._pinned ? -1 : 1;
+    return String(b.published_at || '').localeCompare(String(a.published_at || ''));
+  });
+  return out;
+}
+
+function renderHomeMvSection() {
+  const sec = document.getElementById('homeMvSection');
+  const grid = document.getElementById('homeMvGrid');
+  if (!sec || !grid) return;
+  const shouldShow = state.tab === 'home' && !isFilterActive();
+  const mvs = shouldShow ? getMergedHomeMvs() : [];
+  if (!shouldShow || !mvs.length) {
+    sec.classList.add('is-hidden');
+    return;
+  }
+  sec.classList.remove('is-hidden');
+
+  const lead = mvs[0];
+  const sides = mvs.slice(1, 4);
+  const leadHref = `./mv.html?id=${encodeURIComponent(lead.id || lead.bvid)}`;
+  const leadCover = lead.image ? proxifyImageUrl(lead.image, 720) : '';
+  const leadMode = lead.mode === 'subbed' ? '中字版' : '双语同步';
+
+  const leadHtml = `
+    <a href="${escapeHtml(leadHref)}" class="home-mv-lead">
+      <div class="home-mv-lead-media">
+        ${leadCover ? `<img src="${escapeHtml(leadCover)}" alt="${escapeHtml(lead.title)}" loading="lazy" referrerpolicy="no-referrer" />` : ''}
+        <div class="home-mv-media-scrim"></div>
+        <div class="home-mv-media-badges">
+          <span class="home-mv-badge home-mv-badge--accent">编辑推荐</span>
+          <span class="home-mv-badge">${escapeHtml(leadMode)}</span>
+        </div>
+        ${lead.duration_label ? `<span class="home-mv-dur">${escapeHtml(lead.duration_label)}</span>` : ''}
+        <span class="home-mv-play-btn" aria-hidden="true">▶</span>
+      </div>
+      <div class="home-mv-lead-body">
+        <div class="home-mv-meta-line">
+          <span class="home-mv-year">${escapeHtml(lead.year || '')} · ${lead.era === 'classic' ? '经典殿堂' : '最新热播'}</span>
+          ${lead.director ? `<span class="home-mv-director">导演：${escapeHtml(lead.director)}</span>` : ''}
+        </div>
+        <h3 class="home-mv-lead-title">${escapeHtml(lead.title || `${lead.artist}《${lead.song}》`)}</h3>
+        ${lead.editorial ? `<p class="home-mv-lead-desc">${escapeHtml(lead.editorial)}</p>` : ''}
+      </div>
+    </a>
+  `;
+
+  const sidesHtml = sides
+    .map((mv) => {
+      const href = `./mv.html?id=${encodeURIComponent(mv.id || mv.bvid)}`;
+      const thumb = mv.image ? proxifyImageUrl(mv.image, 360) : '';
+      const modeLbl = mv.mode === 'subbed' ? '中字版' : '双语同步';
+      const noteCnt = Array.isArray(mv.lyrics) ? mv.lyrics.filter((l) => l && l.note).length : 0;
+      return `
+        <a href="${escapeHtml(href)}" class="home-mv-side-card">
+          <div class="home-mv-side-thumb">
+            ${thumb ? `<img src="${escapeHtml(thumb)}" alt="${escapeHtml(mv.song || mv.title)}" loading="lazy" referrerpolicy="no-referrer" />` : ''}
+            <span class="home-mv-side-mode">${escapeHtml(modeLbl)}</span>
+            ${mv.duration_label ? `<span class="home-mv-side-dur">${escapeHtml(mv.duration_label)}</span>` : ''}
+          </div>
+          <div class="home-mv-side-body">
+            <div class="home-mv-side-meta">
+              <span class="home-mv-year">${escapeHtml(mv.year || '')}</span>
+              <span>${mv.era === 'classic' ? '经典殿堂' : '最新热播'}</span>
+            </div>
+            <h4 class="home-mv-side-title">${escapeHtml(mv.artist || '')}《${escapeHtml(mv.song || mv.title || '')}》</h4>
+            <p class="home-mv-side-sub">${escapeHtml(mv.director ? `导演：${mv.director}` : mv.artist || '')}${noteCnt ? ` · 💡 ${noteCnt} 条典故` : ''}</p>
+          </div>
+        </a>
+      `;
+    })
+    .join('');
+
+  grid.innerHTML = `${leadHtml}<div class="home-mv-side-stack">${sidesHtml}</div>`;
+}
+
 function renderHomePage() {
   const activeKey = getActiveDatasetKey();
   const baseList = state.data[activeKey] || [];
@@ -1653,6 +1808,7 @@ function renderHomePage() {
 
   renderTickerStrip();
   const heroUrls = renderHeroMosaic(state.data.news);
+  renderHomeMvSection();
   renderSourceAndTags(baseList);
 
   const hideSidebar = onReleases || state.tab === 'reviews';

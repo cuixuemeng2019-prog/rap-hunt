@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>精选 MV · DopeMusicCN · 为你推荐最街头的HipHop MV</title>
+  <meta name="description" content="DopeMusicCN 精选 MV：为你推荐最街头的HipHop MV，汇聚最新热播与殿堂经典说唱中字及双语同步 MV、歌词精译与典故拆解。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DopeMusicCN" />
+  <meta property="og:title" content="精选 MV · DopeMusicCN" />
+  <meta property="og:description" content="为你推荐最街头的HipHop MV" />
+  <meta property="og:image" content="https://dopemusiccn.cloud.run/assets/logo.png" />
+  <meta property="og:url" content="https://dopemusiccn.cloud.run/mv.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/outfit-latin-800-normal.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin-700-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="./styles.css?v=20270102g" />
+</head>
+<body data-page="mv">
+
+  <!-- Sticky Portal Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="./index.html" class="brand-link" aria-label="返回 DopeMusicCN 首页">
+          <span class="brand-logo-wrap" aria-hidden="true">
+            <img src="./assets/logo.png" alt="" class="brand-logo" width="42" height="33" />
+          </span>
+          <span class="brand-text">
+            <h1 class="brand-title">DopeMusicCN</h1>
+            <span class="brand-sub">汇聚欧美 Hip-Hop 音乐最新资讯，追踪街头最新声音。</span>
+          </span>
+        </a>
+
+        <nav class="nav-tabs nav-tabs--desktop" aria-label="主导航">
+          <a href="./index.html" class="nav-link">首页</a>
+          <a href="./flash.html" class="nav-link" data-nav="flash">
+            <span class="nav-live-dot" aria-hidden="true"></span>
+            实时X
+          </a>
+          <div class="nav-dropdown" data-nav-dropdown="releases">
+            <button type="button" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+              音乐分享 <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a href="./index.html#releases-new" class="nav-dropdown-item" role="menuitem">新发行音乐</a>
+              <a href="./index.html#releases-classic" class="nav-dropdown-item" role="menuitem">经典回顾</a>
+            </div>
+          </div>
+          <a href="./index.html#reviews" class="nav-link">乐评解析</a>
+          <a href="./concerts.html" class="nav-link">演出信息</a>
+          <a href="./mv.html" class="nav-link is-active" aria-current="page">精选 MV</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <button type="button" id="radioToggleBtn" class="icon-btn radio-icon-btn" title="24小时说唱电台" aria-label="24小时说唱电台" aria-pressed="false">
+          <svg class="radio-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 9L16.5 4.2" />
+            <rect x="3" y="9" width="18" height="11" rx="2.5" />
+            <circle cx="8.5" cy="14.5" r="2.3" />
+            <line x1="13.5" y1="12.5" x2="17.5" y2="12.5" />
+            <line x1="13.5" y1="15.5" x2="17.5" y2="15.5" />
+          </svg>
+          <span class="radio-led" aria-hidden="true"></span>
+        </button>
+        <button type="button" id="themeToggle" class="icon-btn" title="切换深浅色" aria-label="切换深浅色">
+          ◐
+        </button>
+        <button type="button" id="adminPanelBtn" class="icon-btn admin-trigger-btn is-hidden" title="管理员后台">
+          后台
+        </button>
+        <button type="button" id="authActionBtn" class="auth-header-btn" title="登录 / 注册">
+          登录 / 注册
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="nav-tabs nav-tabs--mobile" aria-label="移动端主导航">
+      <a href="./index.html" class="nav-link">首页</a>
+      <a href="./flash.html" class="nav-link">
+        <span class="nav-live-dot" aria-hidden="true"></span>
+        实时X
+      </a>
+      <div class="nav-dropdown" data-nav-dropdown="releases">
+        <button type="button" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          音乐分享 <span class="nav-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu">
+          <a href="./index.html#releases-new" class="nav-dropdown-item" role="menuitem">新发行音乐</a>
+          <a href="./index.html#releases-classic" class="nav-dropdown-item" role="menuitem">经典回顾</a>
+        </div>
+      </div>
+      <a href="./index.html#reviews" class="nav-link">乐评解析</a>
+      <a href="./concerts.html" class="nav-link">演出信息</a>
+      <a href="./mv.html" class="nav-link is-active" aria-current="page">精选 MV</a>
+    </nav>
+  </header>
+
+  <!-- Compact Slush MV Hero Band -->
+  <section class="mv-hero-band" aria-label="精选 MV 标头">
+    <div class="container mv-hero-inner">
+      <div class="mv-hero-copy">
+        <span class="mv-kicker-pill"><span class="mv-kicker-dot" aria-hidden="true"></span>HIP-HOP VISUALS · 精选 MV</span>
+        <h2 class="mv-hero-title">为你推荐最街头的HipHop MV</h2>
+      </div>
+      <div class="mv-hero-actions">
+        <a href="#mvCatalogSection" class="mv-hero-pill-btn">浏览全部 <span id="mvHeroCount">0</span> 支 MV ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main MV Theater & Catalog -->
+  <main class="container main-shell mv-shell">
+
+    <!-- Active MV Theater -->
+    <section id="mvTheaterCard" class="mv-theater-card" aria-label="MV 影院播放器">
+      <div class="mv-theater-topbar">
+        <div class="mv-theater-badges">
+          <span id="mvModeBadge" class="mv-badge mv-badge--bilingual">双语同步</span>
+          <span id="mvEraBadge" class="mv-badge mv-badge--new">最新热播</span>
+          <span id="mvBvidBadge" class="mv-bvid-code"></span>
+        </div>
+        <div class="mv-theater-top-actions">
+          <button type="button" id="mvBookmarkBtn" class="mv-outline-pill">☆ 收藏</button>
+          <a id="mvOpenBiliLink" href="#" target="_blank" rel="noopener noreferrer" class="mv-bili-pill">在 B站打开 ↗</a>
+        </div>
+      </div>
+
+      <div class="mv-theater-grid">
+        <!-- Left: Bilibili Embed Player + Active Bilingual Bar + Editorial Packaging -->
+        <div class="mv-theater-main">
+          <div id="mvPlayerWrap" class="mv-player-frame-wrap">
+            <!-- Bilibili iframe injected by mv.js -->
+          </div>
+
+          <!-- Live Floating Bilingual Line Bar (visible when bilingual sync is active) -->
+          <div id="mvActiveSubBar" class="mv-active-sub-bar is-hidden" aria-live="polite">
+            <div class="mv-active-sub-meta">
+              <span id="mvSyncClock" class="mv-sync-clock">00:00</span>
+              <span class="mv-active-sub-tag">双语字幕跟跑</span>
+            </div>
+            <p id="mvActiveSubEn" class="mv-active-sub-en"></p>
+            <p id="mvActiveSubZh" class="mv-active-sub-zh"></p>
+          </div>
+
+          <div id="mvSyncHintBar" class="mv-sync-hint-bar">
+            点击右侧「开始同步」可跟随滚动双语歌词，支持 ±0.5s 校准；点击任意歌词可直接空降跳转 B站对应秒数。
+          </div>
+
+          <!-- Editorial Packaging Info -->
+          <div class="mv-detail-body">
+            <h3 id="mvDetailTitle" class="mv-detail-title">加载中…</h3>
+            <p id="mvDetailMeta" class="mv-detail-meta"></p>
+
+            <div class="mv-editorial-box">
+              <div class="mv-editorial-label">
+                <span class="mv-editorial-dot" aria-hidden="true"></span>
+                <span>DopeMusicCN 编辑部导语 &amp; 视觉拆解</span>
+              </div>
+              <p id="mvDetailEditorial" class="mv-editorial-text"></p>
+            </div>
+
+            <div id="mvCrossLinks" class="mv-cross-links is-hidden"></div>
+          </div>
+        </div>
+
+        <!-- Right: Synced Bilingual Lyrics & Rap Annotations -->
+        <aside class="mv-lyrics-pane" aria-label="双语歌词与典故拆解">
+          <div class="mv-lyrics-head">
+            <div class="mv-lyrics-head-top">
+              <div>
+                <h3 id="mvLyricsTitle" class="mv-lyrics-title">同步双语歌词 &amp; 典故拆解</h3>
+                <p id="mvLyricsSub" class="mv-lyrics-sub">点击任意一句空降对应秒数 · 点「典故」看解析</p>
+              </div>
+              <div class="mv-lyrics-tabs" role="tablist" aria-label="歌词筛选">
+                <button type="button" id="mvTabAll" class="mv-mini-tab is-active" role="tab" aria-selected="true">全部</button>
+                <button type="button" id="mvTabNotes" class="mv-mini-tab" role="tab" aria-selected="false">仅典故</button>
+              </div>
+            </div>
+
+            <div id="mvSyncControls" class="mv-sync-controls">
+              <div class="mv-sync-controls-left">
+                <button type="button" id="mvSyncToggleBtn" class="mv-sync-start-btn">▶ 开始同步</button>
+                <button type="button" id="mvSyncResetBtn" class="mv-sync-reset-btn" title="重置时间到 00:00" aria-label="重置同步时间">↺</button>
+              </div>
+              <div class="mv-sync-offset-group">
+                <span class="mv-sync-offset-label">微调</span>
+                <button type="button" id="mvOffsetMinus" class="mv-offset-btn">-0.5s</button>
+                <span id="mvOffsetDisplay" class="mv-offset-val">+0.0s</span>
+                <button type="button" id="mvOffsetPlus" class="mv-offset-btn">+0.5s</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="mvAnnotationSpotlight" class="mv-anno-spotlight is-hidden">
+            <div class="mv-anno-spotlight-head">
+              <span class="mv-anno-spotlight-kicker">💡 典故 / Punchline 拆解</span>
+              <button type="button" id="mvCloseAnnoBtn" class="mv-anno-close-btn">收起 ×</button>
+            </div>
+            <p id="mvAnnoTitle" class="mv-anno-title"></p>
+            <p id="mvAnnoBody" class="mv-anno-body"></p>
+          </div>
+
+          <div id="mvLyricsList" class="mv-lyrics-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Filter Bar + MV Catalog Grid -->
+    <section id="mvCatalogSection" class="mv-catalog-section" aria-label="全部精选 MV 列表">
+      <div class="mv-filter-bar">
+        <div id="mvFilterPills" class="mv-filter-pills" role="tablist" aria-label="筛选 MV">
+          <button type="button" data-filter="all" class="mv-filter-pill is-active" role="tab" aria-selected="true">全部 MV</button>
+          <button type="button" data-filter="new" class="mv-filter-pill" role="tab" aria-selected="false">最新热播</button>
+          <button type="button" data-filter="classic" class="mv-filter-pill" role="tab" aria-selected="false">经典殿堂</button>
+          <button type="button" data-filter="bilingual" class="mv-filter-pill" role="tab" aria-selected="false">双语同步</button>
+          <button type="button" data-filter="subbed" class="mv-filter-pill" role="tab" aria-selected="false">中字版</button>
+          <button type="button" data-filter="CN" class="mv-filter-pill" role="tab" aria-selected="false">中文说唱</button>
+        </div>
+
+        <div class="mv-search-wrap">
+          <input id="mvSearchInput" type="search" class="mv-search-input" placeholder="搜索艺人、曲名、导演…" aria-label="搜索 MV" />
+        </div>
+      </div>
+
+      <div id="mvCatalogGrid" class="mv-catalog-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div class="site-footer-brand">
+        <strong>DopeMusicCN</strong>
+        <span>汇聚欧美 Hip-Hop 音乐最新资讯，追踪街头最新声音。</span>
+      </div>
+      <nav class="site-footer-links" aria-label="页脚导航">
+        <a href="./index.html">首页</a>
+        <a href="./flash.html">实时X</a>
+        <a href="./index.html#releases">音乐分享</a>
+        <a href="./index.html#reviews">乐评解析</a>
+        <a href="./concerts.html">演出信息</a>
+        <a href="./mv.html">精选 MV</a>
+        <a href="./bookmarks.html">我的收藏</a>
+        <a href="./auth.html">登录 / 注册</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="authModalOverlay" class="site-modal-overlay" aria-hidden="true"></div>
+  <div id="authModal" class="site-modal" role="dialog" aria-modal="true" aria-hidden="true" inert aria-labelledby="authModalTitle">
+    <div class="site-modal-header">
+      <h2 id="authModalTitle" class="site-modal-title">注册 / 登录</h2>
+      <button type="button" id="closeAuthModal" class="icon-btn" aria-label="关闭窗口">×</button>
+    </div>
+    <div id="authModalBody" class="site-modal-body"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="mvToast" class="mv-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./firebase-client.js?v=20261228c"></script>
+  <script src="./mv.js?v=20270102a"></script>
+  <script src="./radio-player.js?v=20261230b"></script>
+</body>
+</html>

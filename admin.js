@@ -23,6 +23,10 @@ import {
   openItemInXhsStudio,
   renderXhsStudioView,
 } from './xhs-studio.js?v=20270102a';
+import {
+  createMvStudioState,
+  renderMvStudioView,
+} from './mv-studio.js?v=20270102a';
 
 const ADMIN_EMAIL = 'cuixuemeng2019@gmail.com';
 const CHANNELS = {
@@ -57,8 +61,8 @@ const state = {
   user: null,
   isAdmin: false,
   loading: true,
-  activeView: 'overview', // 'overview' | 'content' | 'users' | 'comments' | 'xhs'
-  scraped: { news: [], flash: [], releases: [], reviews: [], concerts: [] },
+  activeView: 'overview', // 'overview' | 'content' | 'users' | 'comments' | 'xhs' | 'mv'
+  scraped: { news: [], flash: [], releases: [], reviews: [], concerts: [], mvs: [] },
   cmsItems: [],
   users: [],
   comments: [],
@@ -69,6 +73,7 @@ const state = {
   editor: null, // { kind: 'custom' | 'override', docId: string|null, existingDoc: object|null, scrapedItem: object|null }
   editingUser: null,
   xhs: createXhsStudioState(),
+  mv: createMvStudioState(),
 };
 
 /* ==========================================
@@ -405,6 +410,7 @@ function isCmsDocConcert(docItem) {
 
 function logicalChannelOf(docItem) {
   if (isCmsDocConcert(docItem)) return 'concerts';
+  if (docItem && Array.isArray(docItem.tags) && docItem.tags.includes('__mv__')) return 'mv';
   return docItem?.channel || 'news';
 }
 
@@ -645,12 +651,13 @@ async function loadAllAdminData({ silent = false } = {}) {
   }
 
   try {
-    const [news, flash, releases, reviews, concerts, cmsSnap, usersSnap, privSnap, commentsSnap] = await Promise.all([
+    const [news, flash, releases, reviews, concerts, mvs, cmsSnap, usersSnap, privSnap, commentsSnap] = await Promise.all([
       loadJsonSafe('./data/news.json'),
       loadJsonSafe('./data/flash.json'),
       loadJsonSafe('./data/releases.json'),
       loadJsonSafe('./data/reviews.json'),
       loadConcertsJsonSafe('./data/concerts.json'),
+      loadJsonSafe('./data/mvs.json'),
       getDocs(query(collection(db, 'cms_items'), limit(500))),
       getDocs(query(collection(db, 'users'), limit(200))),
       getDocs(query(collection(db, 'users_private'), limit(200))),
@@ -663,6 +670,7 @@ async function loadAllAdminData({ silent = false } = {}) {
       releases: releases.filter((i) => i && i.url),
       reviews: reviews.filter((i) => i && i.url),
       concerts,
+      mvs: Array.isArray(mvs) ? mvs.filter((i) => i && i.bvid) : [],
     };
 
     const cmsItems = cmsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -774,6 +782,92 @@ function getXhsChannelItems(channel) {
     .map(rowToXhsItem);
 }
 
+async function saveMvToCms({ docId, docMode, bvid, title, summary, source, image, tags, bodyText, pinned }) {
+  const mode = docMode === 'override' ? 'override' : 'custom';
+  const finalId =
+    docId ||
+    (mode === 'override' ? `ovr_mv_${bvid}` : `pub_mv_${bvid}_${Date.now().toString(36)}`);
+  const existingIdx = state.cmsItems.findIndex((c) => c.id === finalId);
+  const safeImage = image && HTTPS_URL_RE.test(image) ? image : '';
+  const sourceUrl = `https://www.bilibili.com/video/${bvid}`;
+  const cleanTags = Array.isArray(tags)
+    ? tags.map((t) => String(t || '').trim().slice(0, 32)).filter(Boolean).slice(0, 10)
+    : ['__mv__'];
+
+  if (existingIdx >= 0) {
+    const updates = {
+      sourceUrl,
+      title: String(title || '').slice(0, 220),
+      summary: String(summary || '').slice(0, 600),
+      source: String(source || 'DopeMusicCN 编辑部').slice(0, 80),
+      image: safeImage,
+      tags: cleanTags,
+      bodyText: String(bodyText || '').slice(0, 30000),
+      hidden: false,
+      pinned: Boolean(pinned),
+      published: true,
+      updatedBy: state.user.uid,
+      updatedAt: serverTimestamp(),
+    };
+    await updateDoc(doc(db, 'cms_items', finalId), updates);
+    state.cmsItems[existingIdx] = { ...state.cmsItems[existingIdx], ...updates, updatedAt: new Date() };
+  } else {
+    const payload = {
+      channel: 'news',
+      mode,
+      sourceUrl,
+      title: String(title || '').slice(0, 220),
+      summary: String(summary || '').slice(0, 600),
+      source: String(source || 'DopeMusicCN 编辑部').slice(0, 80),
+      image: safeImage,
+      tags: cleanTags,
+      bodyText: String(bodyText || '').slice(0, 30000),
+      hidden: false,
+      pinned: Boolean(pinned),
+      published: true,
+      publishedAt: new Date().toISOString().slice(0, 40),
+      updatedBy: state.user.uid,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    };
+    await setDoc(doc(db, 'cms_items', finalId), payload);
+    state.cmsItems.unshift({ id: finalId, ...payload, createdAt: new Date(), updatedAt: new Date() });
+  }
+}
+
+async function deleteMvFromCms(mv) {
+  if (!mv || !mv.bvid) return;
+  if (mv.isCustom && mv.docId) {
+    await deleteDoc(doc(db, 'cms_items', mv.docId));
+    state.cmsItems = state.cmsItems.filter((c) => c.id !== mv.docId);
+  } else {
+    const ovId = mv.docId || `ovr_mv_${mv.bvid}`;
+    const payload = {
+      channel: 'news',
+      mode: 'override',
+      sourceUrl: `https://www.bilibili.com/video/${mv.bvid}`,
+      title: String(mv.title || mv.bvid).slice(0, 220),
+      summary: '',
+      source: String(mv.artist || '').slice(0, 80),
+      image: '',
+      tags: ['__mv__', DELETED_TAG],
+      bodyText: '',
+      hidden: true,
+      pinned: false,
+      published: true,
+      publishedAt: new Date().toISOString().slice(0, 40),
+      updatedBy: state.user.uid,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    };
+    await setDoc(doc(db, 'cms_items', ovId), payload);
+    const idx = state.cmsItems.findIndex((c) => c.id === ovId);
+    if (idx >= 0) state.cmsItems[idx] = { id: ovId, ...payload, updatedAt: new Date() };
+    else state.cmsItems.unshift({ id: ovId, ...payload, createdAt: new Date(), updatedAt: new Date() });
+  }
+  renderActiveView();
+}
+
 function renderActiveView() {
   const root = document.getElementById('adminViewRoot');
   if (!root) return;
@@ -791,6 +885,31 @@ function renderActiveView() {
     renderXhsStudioView(root, {
       studioState: state.xhs,
       getChannelItems: getXhsChannelItems,
+      setBanner,
+    });
+  } else if (state.activeView === 'mv') {
+    renderMvStudioView(root, {
+      studioState: state.mv,
+      scrapedMvs: state.scraped.mvs || [],
+      cmsItems: state.cmsItems,
+      saveMvToCms,
+      deleteMvFromCms,
+      openInXhs: (mv) => {
+        openItemInXhsStudio(
+          state.xhs,
+          {
+            title: mv.title || `${mv.artist}《${mv.song}》`,
+            summary: mv.editorial || '',
+            source: mv.artist || 'DopeMusicCN',
+            image: mv.image || '',
+            url: `https://dopemusiccn.cloud.run/mv.html?id=${encodeURIComponent(mv.id || mv.bvid)}`,
+            published_at: mv.published_at || new Date().toISOString(),
+            bodyText: mv.editorial || '',
+          },
+          'news'
+        );
+        setActiveView('xhs');
+      },
       setBanner,
     });
   } else {
