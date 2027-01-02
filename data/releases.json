@@ -282,7 +282,7 @@
     "source": "HipHopa",
     "published_at": "2027-01-01T14:39:32+00:00",
     "summary": "新发行专辑 · 2027年",
-    "image": "https://i.scdn.co/image/ab67616d0000b273b1252f58d9838b9a33608c0e",
+    "image": "https://cdn-images.dzcdn.net/images/cover/c4ed2638c9e46c9e8b293ce592123a4e/1000x1000-000000-80-0-0.jpg",
     "image_type": "cover",
     "release_type": "Album",
     "tags": [
@@ -904,6 +904,7 @@
     "spotify_checked": true,
     "spotify_api_checked": true,
     "netease_checked": true,
+    "netease_checked_at": "2027-01-02T09:02:57.355007+00:00",
     "overseas_reviews_checked": true,
     "fan_reviews": [
       {
@@ -921,8 +922,7 @@
         "content_zh": "很酷的歌，继续保持！DISL 和 Teq 你们俩太强了。"
       }
     ],
-    "cover_checked": true,
-    "netease_checked_at": "2027-01-02T09:02:57.355007+00:00"
+    "cover_checked": true
   },
   {
     "id": "https://hiphopa.net/2027/01/01/oddwin-ayo/",
