@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T13:00:33Z",
+  "updated_at": "2027-01-02T11:39:26Z",
   "sources": {
     "ticketmaster_api": false,
     "ticketmaster_api_count": 0,
@@ -9,782 +9,6 @@
   },
   "total": 62,
   "items": [
-    {
-      "id": "ss_f1b461183be9",
-      "artist": "Capper（张砚拙）",
-      "title": "雷火·氧气BAOBAO音乐节",
-      "title_en": "",
-      "subtitle": "阵容：Capper（张砚拙）/小坠/郭亭序nonope/马天宇/AK刘彰/卓沅/吴宇恒/鹭卓/牛在在/EVA齐瓦尔/何亦可/谭彦/赵小童/曹骏/厉娜 · 登陆杭州 杭州市·雷火·氧气音乐节，秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "15:30",
-      "beijing_time": "2027-01-01 15:30 (北京时间)",
-      "city": "杭州",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "杭州市·雷火·氧气音乐节",
-      "address": "杭州 · 杭州市·雷火·氧气音乐节",
-      "type": "festival",
-      "type_label": "音乐节 / 拼盘",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥188起",
-      "support": "小坠 / 郭亭序nonope / 马天宇 / AK刘彰",
-      "image": "https://s2.showstart.com/img/2026/1217/15/00/a4c3c5d795bd453c801078aea33238aa_1280_2275_572320.0x0.jpg",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1215/10/00/486216218c824c12ad3819e0441d6990_1600_718_96073.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1217/16/00/6339dd6b0d464d0a0a65bc53f34f9e78_1280_12038_1639798.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1211/18/30/9e3f247c35fe4a19b16a8ead6d3d76cf_4500_32156_6294121.0x0.jpg"
-        }
-      ],
-      "url": "https://www.showstart.com/event/318379",
-      "source": "秀动 ShowStart",
-      "popularity": 92,
-      "featured": true,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_f0d6ee77e2a3",
-      "artist": "陈苛铭DiorGoFlex",
-      "title": "【免票】龙头2027",
-      "title_en": "",
-      "subtitle": "阵容：陈苛铭DiorGoFlex/老紫是Luckyboi/泰格西/DD Ma Shawty/ASH-1/Bsh-1/九莲/FOUR4444/迪诺Dinosuperfast/YoungCashJason/北星Tec9 · 登陆成都 东区超现场，秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "成都",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "东区超现场",
-      "address": "成都 · 东区超现场",
-      "type": "club",
-      "type_label": "Livehouse",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥0",
-      "support": "老紫是Luckyboi / 泰格西 / DD Ma Shawty / ASH-1",
-      "image": "https://s2.showstart.com/img/2026/1209/19/30/b910c9e435e124f0d97d3dadaf14a0f0_1200_1600_428496.0x0.jpg",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1209/19/30/f3263e19f9664487ad2db01b45249bb3_1200_5291_5859296.0x0.jpg"
-        }
-      ],
-      "url": "https://www.showstart.com/event/318189",
-      "source": "秀动 ShowStart",
-      "popularity": 92,
-      "featured": true,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_ad1c907585d8",
-      "artist": "沧桑CangSang",
-      "title": "[三火沧桑联合巡演]元旦专场！1.1武汉站",
-      "title_en": "",
-      "subtitle": "阵容：沧桑CangSang/三火flame/Pearbae小梨/Yugo陈纪宇 · 登陆武汉 不晚InTimeLive（汉阳造店），秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "武汉",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "不晚InTimeLive（汉阳造店）",
-      "address": "武汉 · 不晚InTimeLive（汉阳造店）",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥198起",
-      "support": "三火flame / Pearbae小梨 / Yugo陈纪宇",
-      "image": "https://s2.showstart.com/img/2026/1029/03/00/e9a06c18b894f34ecc83ae50406299d5_3392_5056_10187167.0x0.jpg",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1207/21/00/4ce2d3d71a1a7cdfe650983072f6d2c5_1332_12997_10281863.0x0.jpg"
-        }
-      ],
-      "url": "https://www.showstart.com/event/314374",
-      "source": "秀动 ShowStart",
-      "popularity": 92,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_d0a22a9581c3",
-      "artist": "冯政FireDrippin",
-      "title": "肆野RAW说唱派对上海站鱼专场嘉宾：冯政&Fake持续输出",
-      "title_en": "",
-      "subtitle": "阵容：冯政FireDrippin/FAKE持续输出 · 登陆上海 ENCORE意空间见，秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "19:30",
-      "beijing_time": "2027-01-01 19:30 (北京时间)",
-      "city": "上海",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "ENCORE意空间见",
-      "address": "上海 · ENCORE意空间见",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥68起",
-      "support": "FAKE持续输出",
-      "image": "https://s2.showstart.com/img/2026/1208/18/00/93d13c546813b44c57e16654c71c237a_1080_1920_1664069.0x0.jpg",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "text",
-          "content": "粉丝进群：Ohhh-979"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1208/18/00/93d13c546813b44c57e16654c71c237a_1080_1920_1664069.0x0.jpg"
-        }
-      ],
-      "url": "https://www.showstart.com/event/318090",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_23a3a4b1412e",
-      "artist": "NOBREATH说唱派对",
-      "title": "NB中文说唱派对【2027元旦专场】西安站",
-      "title_en": "",
-      "subtitle": "阵容：NOBREATH说唱派对 · 登陆西安 西演SPACE·塞斯拾陆，秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "19:30",
-      "beijing_time": "2027-01-01 19:30 (北京时间)",
-      "city": "西安",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "西演SPACE·塞斯拾陆",
-      "address": "西安 · 西演SPACE·塞斯拾陆",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥47起",
-      "support": "",
-      "image": "https://s2.showstart.com/img/2026/1103/17/30/04b6fa7f8d394d7327f7c116f7ae698f_1020_1360_408048.0x0.jpg",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1104/21/30/bb58d082b354e1909f6ad4797dc4e6c7_2398_15450_3779426.0x0.jpg"
-        },
-        {
-          "type": "text",
-          "content": "本次活动场地为livehouse，文化演出场所，未成年可入场观演。未成年观众一经购票即代表取得监护人同意。"
-        }
-      ],
-      "url": "https://www.showstart.com/event/314938",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_f7232cbdc290",
-      "artist": "DJLP",
-      "title": "街头fortune说唱派对元旦特别版番茄花专场北京站(丘比特主题巡演) | 嘉宾黄格雷&尹伟泽",
-      "title_en": "",
-      "subtitle": "阵容：DJLP/黄格雷/尹伟泽/野毛/3anDu · 登陆北京 MAO Livehouse北京（东郎店），秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "19:30",
-      "beijing_time": "2027-01-01 19:30 (北京时间)",
-      "city": "北京",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "MAO Livehouse北京（东郎店）",
-      "address": "北京 · MAO Livehouse北京（东郎店）",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥98起",
-      "support": "黄格雷 / 尹伟泽 / 野毛 / 3anDu",
-      "image": "https://s2.showstart.com/img/2026/1130/22/30/b36d0e97b45033215297bdae1128f6d1_1920_2717_2768554.0x0.jpg",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "text",
-          "content": "街头fortune说唱派对1月1日降临北京，我们将携手黄格雷&尹伟泽带来元旦特别版番茄花专场！\n说唱是送给所有街头孩子的礼物，感谢大家关注街头fortune说唱派对。\nfortune是财富、好运的意思，希望我们都可以在街头富起来，耍起来！\n不多说了，现场见，燥候！！！\n更多行程安排/活动详情/群聊资讯/请添加官方小助手\n微信：Losty1314"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1130/22/30/b36d0e97b45033215297bdae1128f6d1_1920_2717_2768554.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1130/22/30/156d86a6cd1fdbe4202074c93b47493a_1280_1812_263692.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1130/22/30/79cdafae0ed2884d509bee0801f845ef_1280_1812_228813.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1130/22/30/c9a1fcb7b72c9a440a251c2c81a4c5eb_1280_1812_221715.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1130/22/30/1601a5b7475fd2547f1951a5454b68a4_1920_2717_2405782.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1223/00/00/bb9d2479a4453b52908cab7e93750aad_1920_2717_2509290.0x0.jpg"
-        }
-      ],
-      "url": "https://www.showstart.com/event/317351",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_d7ec22c3ae8f",
-      "artist": "Kamere",
-      "title": "『靓仔出动』说唱派对丨1.1元旦专场-徐州站",
-      "title_en": "",
-      "subtitle": "阵容：Kamere/岳子鸣ZominY/简神GUK · 登陆徐州 2666 LIVEHOUSE，秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "19:30",
-      "beijing_time": "2027-01-01 19:30 (北京时间)",
-      "city": "徐州",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "2666 LIVEHOUSE",
-      "address": "徐州 · 2666 LIVEHOUSE",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥58起",
-      "support": "岳子鸣ZominY / 简神GUK",
-      "image": "https://s2.showstart.com/img/2026/1202/14/00/6b56fcde76dd6c2aedd0d353257cb341_519_779_917844.0x0.png",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1030/12/30/7f3ec8f577a924cd33f59d55105ceaae_1024_1536_2267560.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1030/12/30/1bba3a5de8b6f8d8d39eec87cb1787eb_1024_1536_2712415.0x0.png"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1030/12/30/acd39eafae8cd9d93945b287136182ab_1024_1536_380193.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1115/02/00/e3b0f020edba377edb59149602746803_1024_1536_2749874.0x0.png"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1030/13/30/e35c12ec317ac5bc4e82126b69c77079_1024_1536_2875458.0x0.jpg"
-        }
-      ],
-      "url": "https://www.showstart.com/event/314516",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_af2c689b7ddf",
-      "artist": "MISTERK",
-      "title": "MISTERK 2027 元旦专场",
-      "title_en": "",
-      "subtitle": "阵容：MISTERK · 登陆成都 MAOLivehouse成都（二号馆），秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "成都",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "MAOLivehouse成都（二号馆）",
-      "address": "成都 · MAOLivehouse成都（二号馆）",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥180起",
-      "support": "",
-      "image": "https://s2.showstart.com/img/2026/1122/18/00/1c656156ccca41ac982ca2a047faa87f_1079_1344_278756.0x0.jpg",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1110/21/00/196892dec265476b3f46efb1b9ef817d_3277_4096_8991198.0x0.jpg"
-        },
-        {
-          "type": "text",
-          "content": "【票务信息】\nVIP票：260元 (提前进场+签名海报+1v1合影)\n普通票：180元\n【时间地点】\n场地: MAOLIVEHOUSE成都（二号馆）\n场址: 四川省成都市成华区仙韵四路1号量子介2号楼1层\n【进场安排】(暂定)\n19:00-19:30 VIP入场\n19:30-20:00 普票入场\n【演出安排】\n19:00-20:00 DJ SET热场\n20:00-22:00 演出\n22:00 演出结束清场\n（以上具体时间以现场执行为准）\n演出清场结束后，VIP票观众重新排队入场，持VIP票合影签售领周边。\n🎫票务信息：\n*本次演出官方购票渠道为【秀动】，请已购票的观众携带电子票二维码依次有序排队兑票 截图、共享屏幕、短信链接等方式将不予验票\n*请大家认准官方票务平台，切勿通过其他第三方渠道购票，以免遭受财产损失；\n*购票网站不支持退换 场地及主办没有任何亲属票 员工票出售 均为诈骗\n*二手票请谨慎购买 避免造成不必要的财产损失\n【艺人介绍】"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1110/21/00/ef87b562e9e2aa43d89d3fdfd65c6fa9_5584_7440_10189488.0x0.jpg"
-        },
-        {
-          "type": "text",
-          "content": "🔥 北京地下声浪：#MISTERK 强势登场\nMISTERK来自北京的地下独立音乐人、亚文化说唱歌手，同时身兼混音师、制作人，并为国家十级打击乐演奏家；亦为 Anime Slayer 厂牌主理人。代表作品包含《没关系》《我撕裂我的身体》《Soul》《Deadstar》《弃子》《Sakana》等，于网易云累积近百首 999+ 评论作品。\nMISTERK已建立鲜明且具辨识度的品牌认知，其作品常带有实验性与情绪张力，例如《我撕裂我的身体》以强烈节奏与意识流式歌词，呈现对自我认知的探索，打破主流音乐框架，吸引追求个性化表达的年轻听众。\n他也是国内较早尝试并推动「二次元说唱」的音乐人之一，将 Cloud Rap、EMO、Trap 等元素融合，塑造出带有强烈蒸汽波与动漫氛围的说唱声响。其音乐演变上，早期更偏二次元与 emo 的人声处理与伴奏质感；创立 Anime Slayer 后走向更成熟的厂牌化与风格拓展，仍以二次元为核心，并融入Pop Punk, Rage 等声响取向；部分作品（如《CIALLO WORLD》《恋爱游戏》《WITHER AND FALL》）亦尝试 Pluggnb，结合 Plugg 的 808 鼓组与 R&B 旋律，使整体更具氛围感与旋律性。"
-        }
-      ],
-      "url": "https://www.showstart.com/event/315617",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_51e9a19b2320",
-      "artist": "陈近南",
-      "title": "陈近南广州专场·新年巴士篇",
-      "title_en": "",
-      "subtitle": "阵容：陈近南/ZesT小天/叶晓粤(Ayuko)/Sammun邓森/陈峥嵘rAnking · 登陆广州 SDlivehouse(北场馆），秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "广州",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "SDlivehouse(北场馆）",
-      "address": "广州 · SDlivehouse(北场馆）",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥150起",
-      "support": "ZesT小天 / 叶晓粤(Ayuko) / Sammun邓森 / 陈峥嵘rAnking",
-      "image": "https://s2.showstart.com/img/2026/1127/22/00/ff0ff98d081f5ebdb60528053a66a349_1467_1961_3883589.0x0.png",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "text",
-          "content": "🎆\n上一站，「生活巴士」在成都慢慢晃过。\n秋风、好友、不赶时间的下午，都留在那段旅程。\n车没停，奔赴下一站。🚌\n这一站是「新年巴士」\n2027.1.1 元旦 广州发车\n-\n陈近南 2027 首场演出\n载着一整年的故事奔赴新年，音乐还在，\n这一站迎来新的朋友，在广州开启 2027 第一天。\n-\n新年巴士 驶来🚌"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1201/12/00/1bd1fa0e5887b8b88febe9c24b266427_900_1787_2916881.0x0.png"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1228/20/00/19c2fdaa84a5b6e0714c0ab3db38aad5_900_2227_3452011.0x0.png"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1201/12/00/f6a9511ec1b4f87d3c1281903f6fedce_900_2174_3485910.0x0.png"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1201/12/00/e6b41473b6adf6700a62a171eaabe57d_900_2627_4182028.0x0.png"
-        }
-      ],
-      "url": "https://www.showstart.com/event/317122",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_da1bdaff0ca8",
-      "artist": "愚月FoolMoon",
-      "title": "愚月FoolMoon & 江上青山JasonYama 葱头新年限定特别专场",
-      "title_en": "",
-      "subtitle": "阵容：愚月FoolMoon/江上青山JasonYama · 登陆郑州 onion葱头俱乐部，秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "郑州",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "onion葱头俱乐部",
-      "address": "郑州 · onion葱头俱乐部",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥168起",
-      "support": "江上青山JasonYama",
-      "image": "https://s2.showstart.com/img/2026/1203/20/30/02bac2122b30e5a4d0d51507444bb980_1021_1361_2778675.0x0.png",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1203/22/30/51cab2dba7526a84b8b717ce824b910a_1206_14817_2806166.0x0.jpg"
-        }
-      ],
-      "url": "https://www.showstart.com/event/317241",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_ef689ad4efcc",
-      "artist": "龙飘飘 skiboyvv",
-      "title": "TACO in55!w! 个人巡演北京站",
-      "title_en": "",
-      "subtitle": "阵容：龙飘飘 skiboyvv/delphia！/ Taco · 登陆北京 魅现场，秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "北京",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "魅现场",
-      "address": "北京 · 魅现场",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥168起",
-      "support": "delphia！ / Taco",
-      "image": "https://s2.showstart.com/img/2026/1128/18/00/35bc8dfd7ea8dedc6b592f2f92cbc551_1200_1600_5208501.0x0.png",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "text",
-          "content": "in55!w! Tour\nin55!w!，是 I Miss You 的另一种写法。\n这次巡演，TACO 将带来同名专辑《in55!w!》中的作品，以及过去的经典作品和未发布的新歌。\n这四年里，生活让 TACO 变得更加敏感，也更容易感到孤独。有些情绪难以解释，有些想念也不知道该如何表达。这些经历最终成为了《in55!w!》的创作起点。\n在这张专辑里，TACO 与制作人们将真实的情绪融入歌词、旋律、节奏与音色之中。不同的声音质感与编曲层次相互交织，让情绪不只停留在文字里，也成为一种可以被听见、被感受到的音乐表达。\n这是一张很私人的专辑。TACO 只是尽可能诚实地记录自己的感受，却也希望这些音乐能够走进更多人的生活。\n因为音乐的意义，从来不只有创作者赋予它的部分。你可以在一段旋律里想起某个人，在一句歌词里找到自己的影子，也可以单纯享受节奏与声音带来的感受。它或许无法解决生活中的问题，却能在某些时刻给予陪伴，让原本难以表达的情绪找到出口。\n这一次，这些作品将从录音室走向舞台。人声、鼓点、低频与旋律将在现场交汇，让每个人都能以自己的方式感受音乐，也让原本私人的表达，成为许多人共同拥有的瞬间。\n希望在这里，你可以暂时放下生活里的伪装，好好享受音乐，享受当下。\nin55!w! Tour，我们现场见。"
-        }
-      ],
-      "url": "https://www.showstart.com/event/317219",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_6988ea7acf4f",
-      "artist": "LSGCsikoriot四口",
-      "title": "罗言 & LSGCsikoriot四口-出来玩ER冬季专场南京站",
-      "title_en": "",
-      "subtitle": "阵容：LSGCsikoriot四口/罗言/出来玩ER · 登陆南京 稻香演艺中心（西城路店），秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "南京",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "稻香演艺中心（西城路店）",
-      "address": "南京 · 稻香演艺中心（西城路店）",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥248起",
-      "support": "罗言 / 出来玩ER",
-      "image": "https://s2.showstart.com/img/2026/1124/23/00/be9727b6d39f1f78c827e26600153f6f_3000_4000_5596192.0x0.jpg",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "text",
-          "content": "罗言 & LSGCsikoriot四口-出来玩ER冬季专场南京站\n添加官方微信(微信号:chulaiwaner08)\n进入官方演出微信粉丝群\n参与抽奖活动得 VIP 门票/亲签海报/艺人专辑"
-        }
-      ],
-      "url": "https://www.showstart.com/event/316597",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_00e5324c8899",
-      "artist": "KeWin",
-      "title": "情绪说唱夜·2027元旦专场",
-      "title_en": "",
-      "subtitle": "阵容：KeWin/WinkoRadio/Babyrolly苏天羿/空虚大人/YC Scott/Tphunk/2SWING/KUDD/林时轩/BurgerK1ng/PUFFER/不要杀死我的爱/刘roundkey/宫水三叶/Snnoke斯摩格 · 登陆郑州 7LIVEHOUSE，秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "郑州",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "7LIVEHOUSE",
-      "address": "郑州 · 7LIVEHOUSE",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥88起",
-      "support": "WinkoRadio / Babyrolly苏天羿 / 空虚大人 / YC Scott",
-      "image": "https://s2.showstart.com/img/2026/1202/13/30/0c6ab8f317c32ed8df18c72b04fa7a99_3114_3840_9479841.0x0.png",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1202/13/30/0c6ab8f317c32ed8df18c72b04fa7a99_3114_3840_9479841.0x0.png"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1204/17/00/f0d4537615f19df2eab2b625c3299882_1280_1944_245679.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1202/13/30/afaf2d358836183e43e39bc0d1d5313f_1280_1710_229133.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1202/13/30/9c5ac712e7788e5328be648a8d41542b_1280_1710_220662.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1202/13/30/c217bf636f2fe1f85134191977e8f0bd_1280_1710_232214.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1202/13/30/ea61ccedcc4cc8cddef601e6c1fb3efa_1280_1710_208471.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1202/13/30/0d90f3e3c37adf0d6777df491d556a84_1280_1710_233413.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1202/13/30/7638aec686b404e9f4ce9a7ac3bb7270_1280_1709_284090.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1202/13/30/50b6adb9a31a82251f9a02f828925da7_1280_1709_305011.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1202/13/30/65a6890ce4e66b581484e8ebbaa783d5_1280_1709_295905.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1202/13/30/efe5148461ef4beb7b9c607bca1e33c1_1280_1709_291529.0x0.jpg"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1202/13/30/1bb0f0c4964418bd62f83d3014a74dfc_1280_1710_211490.0x0.jpg"
-        }
-      ],
-      "url": "https://www.showstart.com/event/317505",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_93902874f0c7",
-      "artist": "Juniorxx小艾斯",
-      "title": "小艾斯《我不能回家》巡演·广州站",
-      "title_en": "",
-      "subtitle": "阵容：Juniorxx小艾斯 · 登陆广州 MAOLivehouse广州（永庆坊店CLUB厅），秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "广州",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "MAOLivehouse广州（永庆坊店CLUB厅）",
-      "address": "广州 · MAOLivehouse广州（永庆坊店CLUB厅）",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥128起",
-      "support": "",
-      "image": "https://s2.showstart.com/img/2026/1112/19/30/77cd0b4d091e8e283291e83ad1097e8a_1036_1554_1375339.0x0.jpg",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "text",
-          "content": "小艾斯《我不能回家》专辑全国巡演\n演出开始时间：晚上八点\nVIP进场时间19：00\n普票进场时间19：30\nVIP权益：提前进场，演出结束后合影/签海报"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1112/19/30/77cd0b4d091e8e283291e83ad1097e8a_1036_1554_1375339.0x0.jpg"
-        }
-      ],
-      "url": "https://www.showstart.com/event/315876",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_7772ca9ee926",
-      "artist": "舒灏Orenda",
-      "title": "舒灏Orenda 「剖开自己给你看」2026 Tour 苏州收官站",
-      "title_en": "",
-      "subtitle": "阵容：舒灏Orenda · 登陆苏州 山丘livehouse红唐店，秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "苏州",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "山丘livehouse红唐店",
-      "address": "苏州 · 山丘livehouse红唐店",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥188起",
-      "support": "",
-      "image": "https://s2.showstart.com/img/2026/1210/23/30/1ea8a4130146705e87cb29147f20b32f_2357_3508_6617879.0x0.jpg",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "text",
-          "content": "剖开自己给你看 —— 跨越旧岁，舒灏Orenda 2026 Tour正式收官！"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1210/23/30/1ea8a4130146705e87cb29147f20b32f_2357_3508_6617879.0x0.jpg"
-        },
-        {
-          "type": "text",
-          "content": "他是舞台上撕裂空气的暴风眼，以凶猛punchline和炸裂flow刻下属于硬核说唱的姓名；他也是夜色深处独自游走的吟唱者，在聚光灯照不到的角落，将刀锋向内——剖开自己，展示那颗跳动着的、滚烫的，却又布满裂痕的心。\n舒灏Orenda，这一次，不再只有烈火与宣言。他将携全新旋律EP，开启一场名为 「剖开自己给你看」 的巡演。这次的新作，保留了hip-hop的基底，却用旋律作画，描绘出城市夜幕下每一颗受伤心灵共同的质感：疏离、潮湿、疼痛。\n「剖开自己给你看」不仅是一次巡演，更是一场交付——交付那些从未示人的柔软、自卑、破碎，以及走不出来的、被眼泪浸透的夜晚。\n然而，剖开自己，并不意味着丢掉坚守着的锋芒。这次巡演的舞台上，你依然会听见那些让你肾上腺素飙升的经典曲目，它们与哀伤的夜色叙事交织成一场完整的对话：暴烈与温柔，强硬与脆弱，坚守与放弃，共同组构出舒灏Orenda的精神世界。"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1211/00/00/50134c5b9784911e32bb4519270c38a6_2162_3215_377899.0x0.jpg"
-        },
-        {
-          "type": "text",
-          "content": "更值得期待的是，每一座城市，都将迎来一次独一无二的“剖开”。舒灏将为巡演的每一站准备专属的舞台设计，在每一座城市剖开自己的一块碎片，拼凑成只属于那个时刻的夜晚，塑造未来回忆中新的记忆碎片。每一次相见，都是一次从未示人的袒露。\n这是一场需要勇气赴约的演出。因为剖开之后，可能是答案，也可能是更深的沉默。但舒灏Orenda选择相信，在这个充满隔阂的时代，总有人愿意倾听一颗心脏破碎又重聚的声音。\n夜色已深，爱的手术灯亮起。\n洞见他者，剖析自己。"
-        },
-        {
-          "type": "image",
-          "url": "https://s2.showstart.com/img/2026/1211/00/00/5b22484bf6a33f5eb9a3d43a5af827bd_2159_6728_1869794.0x0.jpg"
-        }
-      ],
-      "url": "https://www.showstart.com/event/318318",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
-    {
-      "id": "ss_54276418acd9",
-      "artist": "YBX易帮歆",
-      "title": "「醒了没？」上饶天选之子&南昌说唱新势力 联合专场 瓦肆呈现",
-      "title_en": "",
-      "subtitle": "阵容：YBX易帮歆/瑞尔特RealT/PB/Fell-5253/熊好野/上饒天選之子 · 登陆南昌 瓦肆 VAS ear NC，秀动官方在线售票。",
-      "venue_note": "",
-      "date": "2027-01-01",
-      "end_date": "",
-      "time": "20:00",
-      "beijing_time": "2027-01-01 20:00 (北京时间)",
-      "city": "南昌",
-      "city_en": "",
-      "country": "CN",
-      "region": "CN",
-      "country_label": "中国",
-      "venue": "瓦肆 VAS ear NC",
-      "address": "南昌 · 瓦肆 VAS ear NC",
-      "type": "tour",
-      "type_label": "巡演 / 专场",
-      "status": "onsale",
-      "status_label": "在售",
-      "price_range": "¥68起",
-      "support": "瑞尔特RealT / PB / Fell-5253 / 熊好野",
-      "image": "https://s2.showstart.com/img/2026/1113/10/00/bac03426ee55978157f1b0fc2577ffb2_2120_2999_10408210.0x0.png",
-      "image_kind": "poster",
-      "tour_poster": "",
-      "detail_blocks": [
-        {
-          "type": "text",
-          "content": "瓦肆全新说唱企划重磅来袭！\n梦还没做完，闹钟先响了。\n关于成长的标准答案，我们好像一直没找到。\n学历、工作、生活，还有那些来不及实现的计划。\n但依旧有人一边自嘲，一边继续往前。\n新的一年，先把麦克风打开。\n2027 年 1 月 1 日，上饶天选之子携《专升本醒来》、《Trip Remix（好舒服啊）》等大热单来到现场，与南昌本地新势力 熊好野、Fell、Pb、RealT、YBX易帮歆共同开启 2027年新篇章。\n但本次不单单是他们的联合演出，也是一次属于原创的集体发声。\n不论你还在积累自己的听众，还是已经准备好让作品走向更大的舞台，只要你有原创作品，有表达欲望，就欢迎你来。\nOPEN MIC｜原创新人开放地下舞台\n现场特别预留 30–45 分钟，面向原创说唱新人开放招募。\n招募对象"
-        }
-      ],
-      "url": "https://www.showstart.com/event/315902",
-      "source": "秀动 ShowStart",
-      "popularity": 82,
-      "featured": false,
-      "zh_enhanced": true
-    },
     {
       "id": "ss_3a6fd4f2f1c9",
       "artist": "二手玫瑰乐队",
@@ -837,7 +61,7 @@
       "url": "https://www.showstart.com/event/318362",
       "source": "秀动 ShowStart",
       "popularity": 92,
-      "featured": false,
+      "featured": true,
       "zh_enhanced": true
     },
     {
@@ -892,7 +116,7 @@
       "url": "https://www.showstart.com/event/317150",
       "source": "秀动 ShowStart",
       "popularity": 92,
-      "featured": false,
+      "featured": true,
       "zh_enhanced": true
     },
     {
@@ -1538,6 +762,378 @@
       "zh_enhanced": true
     },
     {
+      "id": "ss_e56bac6c25da",
+      "artist": "Max李玄",
+      "title": "XMASwu吴骜《Chapter.2: WU》2026巡演 上海站",
+      "title_en": "",
+      "subtitle": "阵容：Max李玄/XMASwu (吴骜) · 登陆上海 瓦肆 VAS evo（虹口店），秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-02",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-02 20:00 (北京时间)",
+      "city": "上海",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "瓦肆 VAS evo（虹口店）",
+      "address": "上海 · 瓦肆 VAS evo（虹口店）",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥188起",
+      "support": "XMASwu (吴骜)",
+      "image": "https://s2.showstart.com/img/2026/1113/17/00/3223213a1d868b33f77f3d13490ff9f8_4388_5851_7017429.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1113/13/30/1d19e18d69207ffa17e13696a34d9153_2160_20691_9793702.0x0.jpg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/315980",
+      "source": "秀动 ShowStart",
+      "popularity": 82,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_cc8ee9b81479",
+      "artist": "MISTERK",
+      "title": "MISTERK 2027 贵阳专场",
+      "title_en": "",
+      "subtitle": "阵容：MISTERK · 登陆贵阳 KaiLivehouse，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-02",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-02 20:00 (北京时间)",
+      "city": "贵阳",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "KaiLivehouse",
+      "address": "贵阳 · KaiLivehouse",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥180起",
+      "support": "",
+      "image": "https://s2.showstart.com/img/2026/1020/23/30/49e8e191777449c5bccfd95d0115901b_1320_1760_3851019.0x0.png",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1020/23/30/11cc672520e743af898ae0f3f7362b3b_1320_1760_3851019.0x0.png"
+        },
+        {
+          "type": "text",
+          "content": "【票务信息】\nVIP票：260元 (提前进场+签名海报+1v1合影)\n普通票：180元\n【时间地点】\n场地: KAILIVEHOUSE\n场址: 贵州省贵阳市白云区STArtz开始艺术区\n【进场安排】(暂定)\n19:00-19:30 VIP入场\n19:30-20:00 普票入场\n【演出安排】\n19:00-20:00 DJ SET热场\n20:00-22:00 演出\n22:00 演出结束清场\n（以上具体时间以现场执行为准）\n演出清场结束后，VIP票观众重新排队入场，持VIP票合影签售领周边。\n🎫票务信息：\n*本次演出官方购票渠道为【秀动】，请已购票的观众携带电子票二维码依次有序排队兑票 截图、共享屏幕、短信链接等方式将不予验票\n*请大家认准官方票务平台，切勿通过其他第三方渠道购票，以免遭受财产损失；\n*购票网站不支持退换 场地及主办没有任何亲属票 员工票出售 均为诈骗\n*二手票请谨慎购买 避免造成不必要的财产损失\n【艺人介绍】"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1020/23/30/20897467d0af4b558bb13eafb9ca51d4_1280_1707_207604.0x0.jpg"
+        },
+        {
+          "type": "text",
+          "content": "🔥 北京地下声浪：#MISTERK 强势登场\nMISTERK来自北京的地下独立音乐人、亚文化说唱歌手，同时身兼混音师、制作人，并为国家十级打击乐演奏家；亦为 Anime Slayer 厂牌主理人。代表作品包含《没关系》《我撕裂我的身体》《Soul》《Deadstar》《弃子》《Sakana》等，于网易云累积近百首 999+ 评论作品。\nMISTERK已建立鲜明且具辨识度的品牌认知，其作品常带有实验性与情绪张力，例如《我撕裂我的身体》以强烈节奏与意识流式歌词，呈现对自我认知的探索，打破主流音乐框架，吸引追求个性化表达的年轻听众。\n他也是国内较早尝试并推动「二次元说唱」的音乐人之一，将 Cloud Rap、EMO、Trap 等元素融合，塑造出带有强烈蒸汽波与动漫氛围的说唱声响。其音乐演变上，早期更偏二次元与 emo 的人声处理与伴奏质感；创立 Anime Slayer 后走向更成熟的厂牌化与风格拓展，仍以二次元为核心，并融入Pop Punk, Rage 等声响取向；部分作品（如《CIALLO WORLD》《恋爱游戏》《WITHER AND FALL》）亦尝试 Pluggnb，结合 Plugg 的 808 鼓组与 R&B 旋律，使整体更具氛围感与旋律性。"
+        }
+      ],
+      "url": "https://www.showstart.com/event/313434",
+      "source": "秀动 ShowStart",
+      "popularity": 82,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_cf96e0661412",
+      "artist": "Siyan",
+      "title": "反返 × Siyan 联合双专场｜正好RightOn",
+      "title_en": "",
+      "subtitle": "阵容：Siyan/反返 · 登陆广州 声音共和Livehouse（广州塔店），秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-02",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-02 20:00 (北京时间)",
+      "city": "广州",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "声音共和Livehouse（广州塔店）",
+      "address": "广州 · 声音共和Livehouse（广州塔店）",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥108起",
+      "support": "反返",
+      "image": "https://s2.showstart.com/img/2026/1210/19/30/bc4cdf1432db4351e74d835d1fec1d61_1754_2481_3150636.0x0.png",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1115/18/00/328bf8d0d30bea45374f1f3acaac2870_1080_1602_304409.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1115/18/00/0d5f3e10ed651aab9a52c5d730e25f5b_1080_2047_344319.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1116/11/30/35165f5232012029da3da314d54b8ca6_1080_1458_155284.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1115/18/00/51e42d589ec4806baa422bda60e6cdca_1080_3196_440422.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1115/18/00/170824e708a03b104f83eb48250eef81_1080_2551_199181.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1115/18/00/ce0b07867348171e76c5e48e3b563254_1080_4081_545016.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1115/18/00/bcf3922a4c8eac99c836aa6433740cfa_1080_4745_480116.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1115/18/00/a924c9ff02a890afc3d2b9d41515b2dd_1080_4389_505190.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1115/18/00/f43988ae8ff1d30a63d64ee03774bfb8_1080_3096_331914.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1115/18/00/987fa7c9b8a3d029099597501ad52b1b_1080_4078_524802.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1115/18/00/e23b90def0bcf9bb43c90c9bcbc6f880_1080_2305_359080.0x0.jpg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/316054",
+      "source": "秀动 ShowStart",
+      "popularity": 82,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_a2bd14e693be",
+      "artist": "王齐铭",
+      "title": "王齐铭WatchMe & KKLUV-出来玩ER新年专场杭州站",
+      "title_en": "",
+      "subtitle": "阵容：王齐铭/陈苛铭DiorGoFlex/kkluv/出来玩ER · 登陆杭州 湖 LAKE SPACE，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-02",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-02 20:00 (北京时间)",
+      "city": "杭州",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "湖 LAKE SPACE",
+      "address": "杭州 · 湖 LAKE SPACE",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥298起",
+      "support": "陈苛铭DiorGoFlex / kkluv / 出来玩ER",
+      "image": "https://s2.showstart.com/img/2026/1119/21/00/97679bf5f42e6d76446b54fa736d85de_3000_4000_6732721.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "王齐铭WatchMe & KKLUV-出来玩ER新年专场杭州站\n添加官方微信（chulaiwaner08)\n进入官方演出微信粉丝群\n参与抽奖活动得 VIP 门票/亲签海报/艺人专辑"
+        }
+      ],
+      "url": "https://www.showstart.com/event/316455",
+      "source": "秀动 ShowStart",
+      "popularity": 82,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_20e58857135f",
+      "artist": "ICE 杨长青",
+      "title": "ICE杨长青2026 “长青”Tour 杭州站",
+      "title_en": "",
+      "subtitle": "阵容：ICE 杨长青 · 登陆杭州 SoFun Live杭州，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-02",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-02 20:00 (北京时间)",
+      "city": "杭州",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "SoFun Live杭州",
+      "address": "杭州 · SoFun Live杭州",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥288起",
+      "support": "",
+      "image": "https://s2.showstart.com/img/2026/1029/18/30/8618054300c0353b6e8dfa6c625a6dee_2900_3867_10156495.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1019/18/00/82c6a3dfef104c80b1b08db2c9d705ca_1160_11882_3633608.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1019/18/00/a197348ba3af44319809e0ca57c74ff4_1160_2278_434348.0x0.jpg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/314474",
+      "source": "秀动 ShowStart",
+      "popularity": 82,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_5d3c09956ab9",
+      "artist": "加木",
+      "title": "加木「随机播放」2026巡演-广州站",
+      "title_en": "",
+      "subtitle": "阵容：加木 · 登陆广州 CH8蛙厂演艺中心（大学城店），秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-02",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-02 20:00 (北京时间)",
+      "city": "广州",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "CH8蛙厂演艺中心（大学城店）",
+      "address": "广州 · CH8蛙厂演艺中心（大学城店）",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥288起",
+      "support": "",
+      "image": "https://s2.showstart.com/img/2026/1204/16/00/ac443fe950e273658f427b48b4f3248d_600_800_275391.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1106/17/30/ea8a9c7c01c3aca70c40c63009375bd8_1125_9200_8647345.0x0.jpg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/316941",
+      "source": "秀动 ShowStart",
+      "popularity": 82,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_f4371ac7db47",
+      "artist": "GRK陈梓杰",
+      "title": "“WAKEUP”GRK2027生日专场",
+      "title_en": "",
+      "subtitle": "阵容：GRK陈梓杰 · 登陆杭州 迷笛Xlive，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-02",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-02 20:00 (北京时间)",
+      "city": "杭州",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "迷笛Xlive",
+      "address": "杭州 · 迷笛Xlive",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥68起",
+      "support": "",
+      "image": "https://s2.showstart.com/img/2026/1205/01/30/26643dd1a9e2ec140ee1d5add850bc72_1324_2500_6822778.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1205/01/30/26643dd1a9e2ec140ee1d5add850bc72_1324_2500_6822778.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1205/02/00/d5e67a755952e359e8511ffec3d41191_1324_2500_5218718.0x0.jpg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/317869",
+      "source": "秀动 ShowStart",
+      "popularity": 82,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_aa906b4bf830",
+      "artist": "Hidoyard",
+      "title": "[redpower九眼专场]1.2昆明站",
+      "title_en": "",
+      "subtitle": "阵容：Hidoyard/redwhite/蠢春/亚当魔星/redpower说唱演出 · 登陆昆明 空格现场（呈贡店），秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-02",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-02 20:00 (北京时间)",
+      "city": "昆明",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "空格现场（呈贡店）",
+      "address": "昆明 · 空格现场（呈贡店）",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥148起",
+      "support": "redwhite / 蠢春 / 亚当魔星 / redpower说唱演出",
+      "image": "https://s2.showstart.com/img/2026/1212/16/00/ab059c44b1f1ee1bdcaffa009dbe83b1_1280_1908_368696.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1209/20/30/68db177d0114809e1adb107ef450f4da_1280_1908_614029.0x0.jpg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/318193",
+      "source": "秀动 ShowStart",
+      "popularity": 82,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
       "id": "ss_03a74aebce1c",
       "artist": "BOBBYNOPEACE",
       "title": "2026「机会到了我们出」虎哥x周乘羽巡演上海站",
@@ -1561,7 +1157,7 @@
       "status_label": "在售",
       "price_range": "¥158起",
       "support": "虎哥 / 周乘羽 / Saber徐天知",
-      "image": "https://s2.showstart.com/img/2026/1224/18/00/58060ccbc2085c4559ff6de1adf930d9_3508_4961_2990451.0x0.jpg",
+      "image": "https://s2.showstart.com/img/2027/0102/15/30/1dcd33e4f2eb4eb4bc74862983769cf4_3508_4961_3087004.0x0.jpg",
       "image_kind": "poster",
       "tour_poster": "",
       "detail_blocks": [
@@ -1881,6 +1477,362 @@
         }
       ],
       "url": "https://www.showstart.com/event/317703",
+      "source": "秀动 ShowStart",
+      "popularity": 92,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_73a53dca1eb6",
+      "artist": "于意YEE",
+      "title": "于意Yee「E」巡演-郑州站",
+      "title_en": "",
+      "subtitle": "阵容：于意YEE/王齐铭 · 登陆郑州 7LIVEHOUSE，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-09",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-09 20:00 (北京时间)",
+      "city": "郑州",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "7LIVEHOUSE",
+      "address": "郑州 · 7LIVEHOUSE",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥158起",
+      "support": "王齐铭",
+      "image": "https://s2.showstart.com/img/2026/1110/14/30/bef40054ab996cb7891d397df67d4c1d_3000_4213_9288696.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1208/10/30/1b7da73ddaf222679d68954e996c5422_1280_1798_167146.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1110/14/00/829982187122ef1617b71cd10e6dcfd6_1080_5793_5151980.0x0.jpg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/315521",
+      "source": "秀动 ShowStart",
+      "popularity": 92,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_7cab0098c08f",
+      "artist": "CashTrippy",
+      "title": "CashTrippy 2026 RACER MINI TOUR-上海站",
+      "title_en": "",
+      "subtitle": "阵容：CashTrippy /kkluv/LSGCsikoriot四口 · 登陆上海 上海 PHASE蜚声LIVEHOUSE，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-09",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-09 20:00 (北京时间)",
+      "city": "上海",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "上海 PHASE蜚声LIVEHOUSE",
+      "address": "上海 · 上海 PHASE蜚声LIVEHOUSE",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥288起",
+      "support": "kkluv / LSGCsikoriot四口",
+      "image": "https://s2.showstart.com/img/2026/1215/18/30/e9d92641529625548890b5e2a2e95733_2362_3543_9382268.0x0.png",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1125/17/00/4f0c20285bf7b488719a0f2b259e6801_1280_1920_459941.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1125/17/00/ca5653aff50b357f8cbf1b19c1f1efa5_1280_1920_440450.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1201/12/00/53ceb89be86d2f0a2f6ac548a498b498_1280_11233_10260039.0x0.png"
+        }
+      ],
+      "url": "https://www.showstart.com/event/313379",
+      "source": "秀动 ShowStart",
+      "popularity": 92,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_d2132ed8b225",
+      "artist": "PSY.P",
+      "title": "2026「机会到了我们出」虎哥x周乘羽巡演长春站",
+      "title_en": "",
+      "subtitle": "阵容：PSY.P /99 God/虎哥/周乘羽 · 登陆长春 乐活LIVEHOUSE，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-09",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-09 20:00 (北京时间)",
+      "city": "长春",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "乐活LIVEHOUSE",
+      "address": "长春 · 乐活LIVEHOUSE",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥158起",
+      "support": "99 God / 虎哥 / 周乘羽",
+      "image": "https://s2.showstart.com/img/2026/1223/18/00/859def1bb78383d0f2a3971986e648a3_3508_4961_3291852.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1223/18/00/859def1bb78383d0f2a3971986e648a3_3508_4961_3291852.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1013/17/30/cf8f03bfa62340c1a501553235bb3533_1080_2883_2400833.0x0.png"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1224/00/00/f53e65777c2ae64bd774952d661c3d3f_2507_3508_6590566.0x0.png"
+        }
+      ],
+      "url": "https://www.showstart.com/event/319227",
+      "source": "秀动 ShowStart",
+      "popularity": 92,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_3d627dcd6c1b",
+      "artist": "knowknow",
+      "title": "KNOWKNOW Mr.Enjoy Da Melody 2027 巡回演唱会-南京站",
+      "title_en": "",
+      "subtitle": "阵容：knowknow · 登陆南京 稻香演艺中心（西城路店），秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-09",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-09 20:00 (北京时间)",
+      "city": "南京",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "稻香演艺中心（西城路店）",
+      "address": "南京 · 稻香演艺中心（西城路店）",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥328",
+      "support": "",
+      "image": "https://s2.showstart.com/img/2026/1201/14/30/f250d261c2027295c7b9e5074514987d_1200_1600_546151.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "text",
+          "content": "MR.ENJOY DA MELODY\nKNOWKNOW\n2027巡回演唱会\n说唱界天才旋律制造者\n被《纽约时报》赞誉为中国Hip-Hop界突破性明星说唱组合Higher Brothers的唱将担当\n旋律天才Knowknow 2027带来全新演出现场，充满魅力和惊喜的Melody即将呈现！"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1201/15/00/4d69be75b23936c17a527e4c3704a513_1267_950_1074847.0x0.png"
+        },
+        {
+          "type": "text",
+          "content": "——旋律的诗人，节奏的掌控者——\n他是旋律的编织者，用音符勾勒出都市的迷离与浪漫；他是节奏的掌控者，以独特的Flow打破界限，带领听众进入他的音乐宇宙。KnowKnow，这位以“旋律说唱”为标志的艺术家，用他慵懒却不失力量的声线，将情感与律动完美融合，创造出一种独属于他的音乐美学。他的歌词充满画面感，旋律如诗般流淌，既有都市的繁华与孤独，也有内心的柔软与坚定。他是音乐的诗人，用旋律和辨识度极高的嗓音书写新的“音乐画卷”。"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1201/15/00/8a8954888a70dedfbe0b5eeb83592ef1_1080_1080_1606353.0x0.png"
+        },
+        {
+          "type": "text",
+          "content": "——他的音乐，是一场关于浪漫的旅程——\n从《Mr. Enjoy Da Money》到《Mr. Enjoy Da Melody》，出道至今发布了两张个人Mixtape和五张个人专辑以及多首热单金曲，并凭借《R&B ALL NIGHT》、《lover boy 88》、《Midsummer Madness》、《Made in china》等多首单曲屡次在全球范围掀起狂潮，全球试听量远超5亿。"
+        }
+      ],
+      "url": "https://www.showstart.com/event/317400",
+      "source": "秀动 ShowStart",
+      "popularity": 92,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_fc1af55a299a",
+      "artist": "沧桑CangSang",
+      "title": "[三火沧桑联合巡演]1.9宁波站",
+      "title_en": "",
+      "subtitle": "阵容：沧桑CangSang/Top Barry/三火flame/UDIGG · 登陆宁波 177Live音乐现场，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-09",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-09 20:00 (北京时间)",
+      "city": "宁波",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "177Live音乐现场",
+      "address": "宁波 · 177Live音乐现场",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥198起",
+      "support": "Top Barry / 三火flame / UDIGG",
+      "image": "https://s2.showstart.com/img/2026/1029/03/00/e9a06c18b894f34ecc83ae50406299d5_3392_5056_10187167.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1207/21/00/4ce2d3d71a1a7cdfe650983072f6d2c5_1332_12997_10281863.0x0.jpg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/314375",
+      "source": "秀动 ShowStart",
+      "popularity": 92,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_d4c2554e90ce",
+      "artist": "KIV太子",
+      "title": "BOBBYNOPEACE「我们这一代的天王」巡演-杭州站",
+      "title_en": "",
+      "subtitle": "阵容：KIV太子/华云龙KLE/BOBBYNOPEACE · 登陆杭州 SoFun Live杭州，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-09",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-09 20:00 (北京时间)",
+      "city": "杭州",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "SoFun Live杭州",
+      "address": "杭州 · SoFun Live杭州",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥238起",
+      "support": "华云龙KLE / BOBBYNOPEACE",
+      "image": "https://s2.showstart.com/img/2026/1211/10/30/080d6696198eb2d1f2aeb681f0a40f8e_957_1280_1028280.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1211/10/30/a1cecb729e89132b7cb11f176ed9d570_558_4096_3196791.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1225/18/30/2d0af2b0d7a176fcbe988561bd566b9d_1280_1711_434395.0x0.jpg"
+        },
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1225/18/30/dc1a7ac4dfb9c2e704451c9c4e59fbad_1280_1711_433257.0x0.jpg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/318324",
+      "source": "秀动 ShowStart",
+      "popularity": 92,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_50f58b87d357",
+      "artist": "盛宇D-SHINE",
+      "title": "杭州站：AThree「1,2,3」巡演·杭州站（嘉宾：盛宇D-SHINE、DAVANiM&EILSEG）",
+      "title_en": "",
+      "subtitle": "阵容：盛宇D-SHINE/HAS-AThree/EILSEG/毛楽DAVANiM · 登陆杭州 LiveShop Uni由你现场，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-09",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-09 20:00 (北京时间)",
+      "city": "杭州",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "LiveShop Uni由你现场",
+      "address": "杭州 · LiveShop Uni由你现场",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥188起",
+      "support": "HAS-AThree / EILSEG / 毛楽DAVANiM",
+      "image": "https://s2.showstart.com/img/2026/1203/16/30/0ab7dba259dc249a275e1da4fa6defa4_2160_2881_7689472.0x0.png",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1203/15/30/8b1be828c91383e1313a5d3ee6616d1b_640_9485_759685.0x0.jpg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/317631",
+      "source": "秀动 ShowStart",
+      "popularity": 92,
+      "featured": false,
+      "zh_enhanced": true
+    },
+    {
+      "id": "ss_b1dfc7b1f75b",
+      "artist": "沧桑CangSang",
+      "title": "黄之仪Kyra Zilver「冷都女」Tour ·二巡济南站（嘉宾：沧桑Cang333）",
+      "title_en": "",
+      "subtitle": "阵容：沧桑CangSang/黄之仪Kyra Zilver · 登陆济南 Modernsky Lab济南，秀动官方在线售票。",
+      "venue_note": "",
+      "date": "2027-01-10",
+      "end_date": "",
+      "time": "20:00",
+      "beijing_time": "2027-01-10 20:00 (北京时间)",
+      "city": "济南",
+      "city_en": "",
+      "country": "CN",
+      "region": "CN",
+      "country_label": "中国",
+      "venue": "Modernsky Lab济南",
+      "address": "济南 · Modernsky Lab济南",
+      "type": "tour",
+      "type_label": "巡演 / 专场",
+      "status": "onsale",
+      "status_label": "在售",
+      "price_range": "¥138起",
+      "support": "黄之仪Kyra Zilver",
+      "image": "https://s2.showstart.com/img/2026/1221/14/30/c76f3b69db10a09b7900db3948f18988_960_1280_188957.0x0.jpg",
+      "image_kind": "poster",
+      "tour_poster": "",
+      "detail_blocks": [
+        {
+          "type": "image",
+          "url": "https://s2.showstart.com/img/2026/1229/18/30/7b48dd146395f2b0f7c67882ed25851b_1125_11667_1213464.0x0.jpeg"
+        }
+      ],
+      "url": "https://www.showstart.com/event/319028",
       "source": "秀动 ShowStart",
       "popularity": 92,
       "featured": false,
